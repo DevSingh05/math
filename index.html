@@ -5,185 +5,267 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settled conjectures · Dev Singh</title>
 <meta name="description" content="Open conjectures and questions settled by counterexample or proof, each with a public proof or a check you can run yourself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
+/* Layout: a cobalt graph-paper masthead, then a ledger of verdicts. Each entry puts the witness (the actual number) in its own panel. */
 :root{
-  --bg:#f7f6f3; --card:#ffffff; --ink:#22211f; --soft:#55524c; --mute:#8a867e; --line:#e7e4dd;
-  --acc:#b4532a; --box:#faf7f2;
-  --lean:#1f6b43; --leanbg:#e6f3ea; --comp:#2a5aa8; --compbg:#e8eefa; --proof:#8a5a12; --proofbg:#f8eeda;
-  --shadow:0 1px 2px rgba(30,25,15,.04),0 6px 20px rgba(30,25,15,.05);
+  --blue:#1f3fd6; --blue-deep:#142a9c; --on-blue:#ffffff; --on-blue-soft:#cfd8ff;
+  --bg:#eef1f8; --card:#ffffff; --ink:#131a33; --soft:#4a5372; --mute:#7a829e; --line:#dde2f0;
+  --panel:#f3f5fd; --panel-ink:#142a9c;
+  --false:#d6336c; --false-bg:#fde8ef; --ans:#0b7a75; --ans-bg:#dff5f3; --old:#6b7280; --old-bg:#eceef3;
+  --lean:#1b7f4b; --comp:#1f3fd6; --proof:#9a5b00;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#151413; --card:#1d1c1a; --ink:#ebe8e2; --soft:#bdb8ae; --mute:#8d887f; --line:#2d2b28;
-  --acc:#f0935f; --box:#232220;
-  --lean:#8fdcae; --leanbg:#15301f; --comp:#a3c2f5; --compbg:#17233b; --proof:#ecc377; --proofbg:#33290f;
-  --shadow:none;
+  --blue:#2a47d8; --blue-deep:#101c63; --on-blue:#ffffff; --on-blue-soft:#c3ccff;
+  --bg:#0c1022; --card:#141a33; --ink:#eef0fb; --soft:#b3badb; --mute:#8089ad; --line:#252d52;
+  --panel:#0f1530; --panel-ink:#aab8ff;
+  --false:#ff7aa5; --false-bg:#3a1226; --ans:#5fd6cf; --ans-bg:#0d2f2e; --old:#a3a9bd; --old-bg:#222842;
+  --lean:#6fdc9f; --comp:#93a6ff; --proof:#f0b860;
+  color-scheme:dark;
 }}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:16.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased}
-main{max-width:720px;margin:0 auto;padding:72px 22px 96px}
-a{color:var(--acc);text-decoration:none}
-a:hover{text-decoration:underline;text-underline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
 
-header h1{font:600 2.6rem/1.1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.015em;margin:0 0 16px}
-.lede{font-size:1.1rem;color:var(--soft);margin:0 0 22px;max-width:60ch}
-.by{font-size:.9rem;color:var(--mute);margin:0}
-.stats{display:flex;gap:28px;margin:34px 0 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats div{font-size:.84rem;color:var(--mute);line-height:1.3}
-.stats b{display:block;font:600 1.5rem/1.2 "Iowan Old Style",Palatino,Georgia,serif;color:var(--ink)}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
-nav a{font-size:.86rem;color:var(--soft);padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-nav a:hover{text-decoration:none;border-color:var(--acc);color:var(--acc)}
+/* masthead */
+.mast{background:
+   linear-gradient(var(--blue-deep),transparent 140%),
+   linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/28px 28px,
+   linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/28px 28px,
+   var(--blue);
+  color:var(--on-blue);padding-block:64px 44px}
+.eyebrow{font:600 .78rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-blue-soft);margin:0 0 18px}
+.mast h1{font:700 clamp(2.4rem,6.5vw,4.2rem)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+.mast h1 s{text-decoration-thickness:.09em;text-decoration-color:#ff7aa5;opacity:.92}
+.lede{font-size:1.08rem;color:var(--on-blue-soft);max-width:58ch;margin:0 0 30px}
+.stats{display:flex;flex-wrap:wrap;gap:12px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 18px;min-width:132px}
+.stat b{display:block;font:700 1.9rem/1.1 var(--display)}
+.stat span{font-size:.82rem;color:var(--on-blue-soft)}
+.by{margin:26px 0 0;font-size:.88rem;color:var(--on-blue-soft)}
+.by a{color:var(--on-blue);text-underline-offset:3px}
 
-h2{font-size:.78rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin:56px 0 16px;scroll-margin-top:24px}
-article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px 20px;margin:0 0 14px;box-shadow:var(--shadow)}
-article h3{font:600 1.22rem/1.35 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:0 0 6px}
-.src{font-size:.86rem;color:var(--mute);margin:0 0 14px}
-.src a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.src a:hover{color:var(--acc)}
-article p{margin:0 0 12px;color:var(--soft)}
-.res{background:var(--box);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:11px 14px;margin:14px 0 4px;color:var(--ink);font-size:.97rem}
-.res b{font-weight:600}
-.num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
-.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:16px;font-size:.86rem}
-.tag{padding:3px 10px;border-radius:999px;font-weight:600;font-size:.76rem;letter-spacing:.01em}
-.lean{color:var(--lean);background:var(--leanbg)}
-.comp{color:var(--comp);background:var(--compbg)}
-.proof{color:var(--proof);background:var(--proofbg)}
-.row a{font-weight:500}
-.row a::after{content:" →";opacity:.7}
-.sp{flex:1}
-footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-size:.86rem;color:var(--mute)}
-footer p{margin:0 0 10px;max-width:64ch}
-@media (max-width:520px){main{padding:44px 16px 72px}header h1{font-size:2.05rem}article{padding:20px 18px 16px}.stats{gap:20px}}
+/* filter bar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px;align-items:center}
+.bar span{font-size:.82rem;color:var(--mute);margin-right:4px}
+.chip{font:500 .86rem/1 var(--body);color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip:hover{border-color:var(--blue);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ledger */
+main{padding-block:34px 80px}
+h2{font:600 .8rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:34px 0 14px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.list{display:flex;flex-direction:column;gap:14px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.entry:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(20,42,156,.10)}
+.text{padding:22px 24px;min-width:0}
+.verdict{display:inline-block;font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:6px;margin-bottom:12px}
+.v-false{color:var(--false);background:var(--false-bg)}
+.v-ans{color:var(--ans);background:var(--ans-bg)}
+.v-old{color:var(--old);background:var(--old-bg)}
+.entry h3{font:600 1.22rem/1.3 var(--display);letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.src{font-size:.85rem;color:var(--mute);margin:0 0 12px}
+.src a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.src a:hover{color:var(--blue)}
+.text p.say{margin:0;color:var(--soft);font-size:.97rem}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{font:500 .86rem/1 var(--body);text-decoration:none;padding:9px 13px;border-radius:9px;border:1px solid var(--line);color:var(--ink)}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.main{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.btn.main:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.wit{background:var(--panel);border-left:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.wit small{font:600 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.wit .big{font:700 1.7rem/1.2 var(--mono);color:var(--panel-ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.wit .big.m{font-size:1.15rem;line-height:1.4}
+.wit .big.s{font-size:.98rem;line-height:1.45}
+.wit .note{font-size:.84rem;color:var(--soft);margin:0}
+.how{display:flex;align-items:center;gap:8px;font:500 .82rem/1.3 var(--body);color:var(--soft);margin-top:4px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.d-lean{background:var(--lean)} .d-comp{background:var(--comp)} .d-proof{background:var(--proof)}
+footer{border-top:1px solid var(--line);padding-block:26px 60px;font-size:.86rem;color:var(--mute)}
+footer p{margin:0 0 10px;max-width:70ch}
+[hidden]{display:none!important}
+@media (max-width:720px){.entry{grid-template-columns:1fr}.wit{border-left:0;border-top:1px solid var(--line)}.mast{padding-block:44px 34px}.stat{min-width:0;flex:1 1 30%}}
+@media (prefers-reduced-motion:reduce){.entry{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
-<header>
-<h1>Settled conjectures</h1>
-<p class="lede">Open conjectures and questions from recent papers, the OEIS and MathOverflow, settled by counterexample or proof. Each one links to a public repository with a proof or a check you can run yourself.</p>
-<p class="by">Dev Singh · <a href="https://github.com/DevSingh05">github.com/DevSingh05</a> · updated 29 November 2026</p>
-<div class="stats">
-  <div><b>10</b>results</div>
-  <div><b>6</b>checked in Lean 4</div>
-  <div><b>12</b>conjectures disproved</div>
+
+<header class="mast"><div class="wrap">
+  <p class="eyebrow">Counterexamples &amp; proofs</p>
+  <h1>Conjectures that turned out <s>true</s> false.</h1>
+  <p class="lede">Open conjectures and questions from recent papers, the OEIS and MathOverflow, settled by counterexample or proof. Every entry links to a public repository with a proof or a check you can run yourself.</p>
+  <div class="stats">
+    <div class="stat"><b>10</b><span>results</span></div>
+    <div class="stat"><b>12</b><span>conjectures disproved</span></div>
+    <div class="stat"><b>6</b><span>checked in Lean 4</span></div>
+  </div>
+  <p class="by">Dev Singh · <a href="https://github.com/DevSingh05">github.com/DevSingh05</a> · updated 29 November 2026</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <span>Show</span>
+  <button class="chip" id="f-all" data-f="all" aria-pressed="true">All 10</button>
+  <button class="chip" id="f-lean" data-f="lean" aria-pressed="false">Lean-checked</button>
+  <button class="chip" id="f-comp" data-f="comp" aria-pressed="false">Computer-checked</button>
+  <button class="chip" id="f-proof" data-f="proof" aria-pressed="false">Written proof</button>
+</div></div>
+
+<main><div class="wrap">
+
+<section data-sec>
+<h2>Scheduling</h2>
+<div class="list">
+<article class="entry" data-k="comp">
+  <div class="text">
+    <span class="verdict v-false">Disproved</span>
+    <h3>Kawamura's density conjecture for pinwheel scheduling</h3>
+    <p class="src">Conjecture 2 of <a href="https://arxiv.org/abs/2611.10624">arXiv:2611.10624</a> · Conjecture 3 of <a href="https://arxiv.org/abs/2510.24068">arXiv:2510.24068</a></p>
+    <p class="say">Do one task a day forever, with task i at least once every a<sub>i</sub> days. The conjecture: always possible when the density Σ 1/a<sub>i</sub> is at most 1 − (a<sub>1</sub>−1)/(a<sub>1</sub>(a<sub>1</sub>+1)). It fails when the shortest period is 6, 7 or 8. The case 5 is still open.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/arxiv-2611.10624-pinwheel">Repository</a><a class="btn" href="https://isitsolved.com/journal/2c2052efb131">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Counterexample</small><div class="big m">(6, 7, 7, 7, 7, 13, 27, 35, M)</div><p class="note">Within the bound for M ≥ 3072, unschedulable for every M.</p><div class="how"><i class="dot d-comp"></i>Computer check, 3 independent programs</div></div>
+</article>
 </div>
-<nav>
-  <a href="#scheduling">Scheduling</a>
-  <a href="#probability">Probability</a>
-  <a href="#number-theory">Number theory</a>
-  <a href="#rediscovered">Rediscovered</a>
-</nav>
-</header>
+</section>
 
-<h2 id="scheduling">Scheduling</h2>
+<section data-sec>
+<h2>Probability</h2>
+<div class="list">
+<article class="entry" data-k="proof">
+  <div class="text">
+    <span class="verdict v-ans">Answered</span>
+    <h3>How many random shrinking arcs does it take to cover a circle?</h3>
+    <p class="src"><a href="https://mathoverflow.net/questions/485791">MathOverflow 485791</a> · asked January 2025, unanswered</p>
+    <p class="say">Drop arcs of length c/j with random centres on a circle of length 1, for j = m, m+1, … and let N be the fewest arcs that cover it. For c &gt; 1 the expectation is linear in m. In the borderline case c = 1, N is finite but its expectation is infinite.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/mo-485791-random-arc-cover">Repository</a><a class="btn" href="https://isitsolved.com/journal/950325255667">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Result for c = 2</small><div class="big m">m − 1 ≤ E[N] ≤ (2e − 1)m + 2</div><p class="note">For c = 1: E[N] = ∞.</p><div class="how"><i class="dot d-proof"></i>Written proof, with simulation</div></div>
+</article>
+</div>
+</section>
 
-<article>
-<h3>Kawamura's density conjecture for pinwheel scheduling is false</h3>
-<p class="src">Conjecture 2 of <a href="https://arxiv.org/abs/2611.10624">arXiv:2611.10624</a> · Conjecture 3 of <a href="https://arxiv.org/abs/2510.24068">arXiv:2510.24068</a></p>
-<p>Tasks must each be done at least once every a<sub>i</sub> days, one task per day, forever. The conjecture says this is always possible when the density Σ 1/a<sub>i</sub> is at most 1 − (a<sub>1</sub>−1)/(a<sub>1</sub>(a<sub>1</sub>+1)), where a<sub>1</sub> is the shortest period.</p>
-<div class="res">It fails for a<sub>1</sub> = 6, 7 and 8. For example <span class="num">(6, 7, 7, 7, 7, 13, 27, 35, M)</span> is within the bound for every M ≥ 3072 and cannot be scheduled for any M. The case a<sub>1</sub> = 5 is still open.</div>
-<div class="row"><span class="tag comp">Computer check · 3 independent programs</span><span class="sp"></span>
-<a href="https://github.com/DevSingh05/arxiv-2611.10624-pinwheel">Repository</a>
-<a href="https://isitsolved.com/journal/2c2052efb131">Write-up</a></div>
+<section data-sec>
+<h2>Number theory · OEIS</h2>
+<div class="list">
+<article class="entry" data-k="lean">
+  <div class="text">
+    <span class="verdict v-false">Disproved ×3</span>
+    <h3>A234360: three of Sun's four assertions</h3>
+    <p class="src">Zhi-Wei Sun, Conjecture 3.28 of <a href="https://arxiv.org/abs/1211.1588">arXiv:1211.1588</a> · <a href="https://oeis.org/A234360">OEIS A234360</a></p>
+    <p class="say">Each assertion says that for every n, some 0 &lt; k &lt; n makes a certain expression in k and φ(n−k) prime. Three of the four fail, and these are the least n where each does.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a234360">Repository</a></div>
+  </div>
+  <div class="wit"><small>Least counterexamples</small><div class="big" style="font-size:1.4rem">4722 · 7588 · 3998</div><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
 </article>
 
-<h2 id="probability">Probability</h2>
-
-<article>
-<h3>How many random shrinking arcs does it take to cover a circle?</h3>
-<p class="src"><a href="https://mathoverflow.net/questions/485791">MathOverflow question 485791</a> · asked January 2025, unanswered</p>
-<p>Drop arcs of length c/j with random centres on a circle of length 1, for j = m, m+1, … and let N be the fewest arcs that cover it.</p>
-<div class="res">For the question as posed (c = 2), <b>m − 1 ≤ E[N] ≤ (2e − 1)m + 2</b>, so the expectation is finite and linear in m. In the borderline case c = 1, N is finite but <b>E[N] = ∞</b>.</div>
-<div class="row"><span class="tag proof">Written proof · simulation</span><span class="sp"></span>
-<a href="https://github.com/DevSingh05/mo-485791-random-arc-cover">Repository</a>
-<a href="https://isitsolved.com/journal/950325255667">Write-up</a></div>
+<article class="entry" data-k="lean">
+  <div class="text">
+    <span class="verdict v-false">Disproved</span>
+    <h3>A234388, part (ii)</h3>
+    <p class="src">Zhi-Wei Sun, 2013 · <a href="https://oeis.org/A234388">OEIS A234388</a></p>
+    <p class="say">The conjecture: every n &gt; 2 can be written as k + m with 2<sup>k</sup>(2<sup>φ(m)</sup> − 1) − 1 prime. No such pair exists for this n, and it is the least one.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a234388">Repository</a></div>
+  </div>
+  <div class="wit"><small>Least counterexample</small><div class="big">n = 9144</div><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
 </article>
 
-<h2 id="number-theory">Number theory · OEIS conjectures</h2>
-
-<article>
-<h3>A234360: three of Sun's four assertions are false</h3>
-<p class="src">Zhi-Wei Sun, Conjecture 3.28 of <a href="https://arxiv.org/abs/1211.1588">arXiv:1211.1588</a> · <a href="https://oeis.org/A234360">OEIS A234360</a></p>
-<p>Each assertion says that for every n, some 0 &lt; k &lt; n makes a certain expression in k and φ(n−k) prime.</p>
-<div class="res">Least counterexamples: <b>n = 4722</b>, <b>n = 7588</b> and <b>n = 3998</b>.</div>
-<div class="row"><span class="tag lean">Lean 4 · kernel-checked</span><span class="sp"></span>
-<a href="https://github.com/DevSingh05/oeis-a234360">Repository</a></div>
+<article class="entry" data-k="lean">
+  <div class="text">
+    <span class="verdict v-false">Disproved</span>
+    <h3>A234309, part (i)</h3>
+    <p class="src">Zhi-Wei Sun, 2013 · <a href="https://oeis.org/A234309">OEIS A234309</a></p>
+    <p class="say">The conjecture: for every n &gt; 5, some 2 &lt; k ≤ n/2 makes 2<sup>φ(k)</sup> + 2<sup>φ(n−k)</sup> − 1 prime. For this n the number is composite for all 21645 values of k.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a234309">Repository</a><a class="btn" href="https://isitsolved.com/journal/6244489752a6">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Counterexample</small><div class="big">n = 43295</div><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
 </article>
 
-<article>
-<h3>A234388: part (ii) fails at n = 9144</h3>
-<p class="src">Zhi-Wei Sun, 2013 · <a href="https://oeis.org/A234388">OEIS A234388</a></p>
-<p>The conjecture: every n &gt; 2 can be written as k + m with 2<sup>k</sup>(2<sup>φ(m)</sup> − 1) − 1 prime.</p>
-<div class="res">No such pair exists for <b>n = 9144</b>, the least counterexample.</div>
-<div class="row"><span class="tag lean">Lean 4 · kernel-checked</span><span class="sp"></span>
-<a href="https://github.com/DevSingh05/oeis-a234388">Repository</a></div>
+<article class="entry" data-k="lean">
+  <div class="text">
+    <span class="verdict v-false">Disproved</span>
+    <h3>A346149: n<sup>k</sup> + n + 1 can be composite for every k &gt; 1</h3>
+    <p class="src">J. M. Bergot and R. Israel, 2021 · <a href="https://oeis.org/A346149">OEIS A346149</a></p>
+    <p class="say">The conjecture: a prime of this form always exists unless n ≡ 1 (mod 3). For this n, a covering system of 11 primes with period 180 divides every case.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a346149">Repository</a></div>
+  </div>
+  <div class="wit"><small>Counterexample</small><div class="big s">n = 243779134570275685188</div><div class="how"><i class="dot d-lean"></i>Lean 4</div></div>
 </article>
 
-<article>
-<h3>A234309: part (i) fails at n = 43295</h3>
-<p class="src">Zhi-Wei Sun, 2013 · <a href="https://oeis.org/A234309">OEIS A234309</a></p>
-<p>The conjecture: for every n &gt; 5, some 2 &lt; k ≤ n/2 makes 2<sup>φ(k)</sup> + 2<sup>φ(n−k)</sup> − 1 prime.</p>
-<div class="res">For <b>n = 43295</b> the number is composite for all 21645 values of k.</div>
-<div class="row"><span class="tag lean">Lean 4 · kernel-checked</span><span class="sp"></span>
-<a href="https://github.com/DevSingh05/oeis-a234309">Repository</a>
-<a href="https://isitsolved.com/journal/6244489752a6">Write-up</a></div>
+<article class="entry" data-k="lean comp">
+  <div class="text">
+    <span class="verdict v-false">Disproved ×2</span>
+    <h3>A349787: sums of a square, a power and two powers of 2</h3>
+    <p class="src">Zhi-Wei Sun, Conjectures 1 and 2 · <a href="https://oeis.org/A349787">OEIS A349787</a></p>
+    <p class="say">The conjectures: every large enough n is x² + y<sup>k</sup> + 2<sup>a</sup> + 2<sup>b</sup> with k = 2 or 3, or two perfect powers plus two powers of 2. This n is none of these, and is the least counterexample to both.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a349787">Repository</a></div>
+  </div>
+  <div class="wit"><small>Least counterexample</small><div class="big">n = 60104967</div><div class="how"><i class="dot d-lean"></i>Lean 4 for Conjecture 1</div><div class="how"><i class="dot d-comp"></i>Exhaustive check for the rest</div></div>
 </article>
 
-<article>
-<h3>A346149: n<sup>k</sup> + n + 1 can be composite for every k &gt; 1</h3>
-<p class="src">J. M. Bergot and R. Israel, 2021 · <a href="https://oeis.org/A346149">OEIS A346149</a></p>
-<p>The conjecture: a prime of this form always exists unless n ≡ 1 (mod 3).</p>
-<div class="res">It fails for <span class="num">n = 243779134570275685188</span>: a covering system of 11 primes with period 180 divides every case.</div>
-<div class="row"><span class="tag lean">Lean 4</span><span class="sp"></span>
-<a href="https://github.com/DevSingh05/oeis-a346149">Repository</a></div>
+<article class="entry" data-k="comp">
+  <div class="text">
+    <span class="verdict v-false">Disproved</span>
+    <h3>A281648: a Bernoulli-numerator conjecture</h3>
+    <p class="src">Seiichi Manyama, 2017 · <a href="https://oeis.org/A281648">OEIS A281648</a></p>
+    <p class="say">The conjecture: numerator(B<sub>2n</sub>) ≡ n − 1 (mod n) only for n = 6, 10 and powers of 2. It also holds at this n, the least counterexample.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a281648">Repository</a></div>
+  </div>
+  <div class="wit"><small>Least counterexample</small><div class="big">n = 3330</div><div class="how"><i class="dot d-comp"></i>Exact computation</div></div>
 </article>
 
-<article>
-<h3>A349787: 60104967 is not x² + y<sup>k</sup> + 2<sup>a</sup> + 2<sup>b</sup></h3>
-<p class="src">Zhi-Wei Sun, Conjectures 1 and 2 · <a href="https://oeis.org/A349787">OEIS A349787</a></p>
-<p>The conjectures: every large enough n has such a representation with k = 2 or 3, or as two perfect powers plus two powers of 2.</p>
-<div class="res"><b>n = 60104967</b> has none of these. It is the least counterexample to both conjectures.</div>
-<div class="row"><span class="tag lean">Lean 4 · Conjecture 1</span><span class="tag comp">Exhaustive check · the rest</span><span class="sp"></span>
-<a href="https://github.com/DevSingh05/oeis-a349787">Repository</a></div>
+<article class="entry" data-k="comp">
+  <div class="text">
+    <span class="verdict v-false">Disproved ×2</span>
+    <h3>A269400 and A272084: two "only for" lists</h3>
+    <p class="src">Zhi-Wei Sun · <a href="https://oeis.org/A269400">A269400</a> · <a href="https://oeis.org/A272084">A272084</a></p>
+    <p class="say">Each entry conjectures a complete list of the n with a(n) = 1. Each list misses one value.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a269400-a272084">Repository</a></div>
+  </div>
+  <div class="wit"><small>Missing from the lists</small><div class="big">231 · 3013</div><div class="how"><i class="dot d-comp"></i>Verification script</div></div>
 </article>
+</div>
+</section>
 
-<article>
-<h3>A281648: a Bernoulli-numerator conjecture fails at n = 3330</h3>
-<p class="src">Seiichi Manyama, 2017 · <a href="https://oeis.org/A281648">OEIS A281648</a></p>
-<p>The conjecture: numerator(B<sub>2n</sub>) ≡ n − 1 (mod n) only for n = 6, 10 and powers of 2.</p>
-<div class="res">It also holds at <b>n = 3330</b>, the least counterexample.</div>
-<div class="row"><span class="tag comp">Exact computation</span><span class="sp"></span>
-<a href="https://github.com/DevSingh05/oeis-a281648">Repository</a></div>
+<section data-sec>
+<h2>Rediscovered</h2>
+<div class="list">
+<article class="entry" data-k="lean">
+  <div class="text">
+    <span class="verdict v-old">Found earlier by others</span>
+    <h3>A189409: primorial squared plus one is not always squarefree</h3>
+    <p class="src"><a href="https://oeis.org/A189409">OEIS A189409</a></p>
+    <p class="say">First found by the OEIS Open project in August 2026. Listed here only because the Lean proof is public.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a189409">Repository</a></div>
+  </div>
+  <div class="wit"><small>Witness</small><div class="big">29² | a(9)</div><div class="how"><i class="dot d-lean"></i>Lean 4</div></div>
 </article>
+</div>
+</section>
 
-<article>
-<h3>A269400 and A272084: two "only for" lists are incomplete</h3>
-<p class="src">Zhi-Wei Sun · <a href="https://oeis.org/A269400">A269400</a> · <a href="https://oeis.org/A272084">A272084</a></p>
-<p>Each entry conjectures a complete list of the n with a(n) = 1.</p>
-<div class="res">The lists miss <b>n = 231</b> and <b>n = 3013</b>.</div>
-<div class="row"><span class="tag comp">Verification script</span><span class="sp"></span>
-<a href="https://github.com/DevSingh05/oeis-a269400-a272084">Repository</a></div>
-</article>
+</div></main>
 
-<h2 id="rediscovered">Rediscovered</h2>
-
-<article>
-<h3>A189409: primorial squared plus one is not always squarefree</h3>
-<p class="src"><a href="https://oeis.org/A189409">OEIS A189409</a></p>
-<p>First found by the OEIS Open project in August 2026. Listed here only because the Lean proof is public.</p>
-<div class="res">29² divides a(9).</div>
-<div class="row"><span class="tag lean">Lean 4</span><span class="sp"></span>
-<a href="https://github.com/DevSingh05/oeis-a189409">Repository</a></div>
-</article>
-
-<footer>
+<footer><div class="wrap">
 <p>Before posting, each result was checked against the source and its history, arXiv, GitHub and the web for earlier reports. If you know of one I missed, please open an issue on the relevant repository and I will credit it.</p>
 <p>The searches, checks and proofs were produced with AI assistants (Claude by Anthropic; Codex by OpenAI for the random-arc proof).</p>
-</footer>
-</main>
+</div></footer>
+
+<script>
+const chips=[...document.querySelectorAll('.chip')];
+chips.forEach(c=>c.addEventListener('click',()=>{
+  const f=c.dataset.f;
+  chips.forEach(x=>x.setAttribute('aria-pressed',x===c));
+  document.querySelectorAll('.entry').forEach(e=>{e.hidden=f!=='all'&&!e.dataset.k.split(' ').includes(f)});
+  document.querySelectorAll('[data-sec]').forEach(s=>{s.hidden=!s.querySelector('.entry:not([hidden])')});
+}));
+</script>
 </body>
 </html>

@@ -11,6 +11,29 @@ Harald Helfgott asks whether a graph with no isolated vertices and its image und
 
 For example, take $k=100$ and $N=404$, or any larger even $N$. Every test involving at most 100 vertices has exactly its uniform probability, yet the largest possible component has at most 202 vertices.
 
+## Checked in Lean 4
+
+The theorem is proved in Lean 4 with Mathlib, in [lean/](lean/) (about 1,650 lines, no `sorry`, no `native_decide`). The statement, in [lean/MO286057/Statement.lean](lean/MO286057/Statement.lean), reads:
+
+```lean
+def MainStatement : Prop :=
+  ∀ (k N : ℕ), 1 ≤ k → Even N → k ≤ N →
+  ∀ M : SimpleGraph (Fin N), IsPerfectMatchingGraph M →
+    ∃ μ : Perm (Fin N) → ℚ,
+      IsProbabilityWeight μ ∧ TupleUniform k μ ∧
+      ∀ π, μ π ≠ 0 → ComponentsBounded M π (4 * (k / 2) + 2)
+```
+
+Here `IsPerfectMatchingGraph M` says every vertex has exactly one neighbour, `TupleUniform k μ` says that for every `j ≤ k` and injective `a b : Fin j → Fin N` the total weight of the permutations with `π ∘ a = b` is exactly `1/(N)_j`, and `ComponentsBounded` says every connected component of `M ⊔ π(M)` has at most the stated number of vertices. The proof is `MO286057.main`:
+
+```
+'MO286057.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+To check it: `cd lean && lake exe cache get && lake build` (Lean v4.33.1; under a minute once Mathlib is downloaded).
+
+One difference from the written proof below: the Lean proof does not cut individual long cycles. It regroups all alternating cycles with at least $b$ red edges into cycles with between $b$ and $2b-1$ red edges. The theorem is the same; the invariance argument only needs every changed cycle to have more than $k$ vertices before and after.
+
 ## Construction
 
 Color the edges of $M$ red. Start with a genuinely uniform permutation $\sigma$ and color the matching $\sigma M$ blue. Keep both colors when they occupy the same edge. The resulting graph is a disjoint union of even alternating cycles, counting a doubled edge as a cycle of length two.
@@ -47,6 +70,6 @@ Prior-art checks covered the source thread, GitHub issue and code search, the op
 
 The bound $4\lfloor k/2\rfloor+2$ does not depend on $N$, so the construction defeats every threshold $\delta|\Omega|$, not only the $0.9|\Omega|$ in the question. Helfgott wrote that his intuition for (a) was "no"; this confirms it.
 
-**How far it has been checked.** A written proof, checked by hand by a second reader, plus two independent exhaustive computations for $N=8$, $k=3$. Not formalised in Lean and not read by a human specialist.
+**How far it has been checked.** The theorem is machine-checked in Lean 4 (see above), which settles correctness of the statement as formalised; the formal statement is 50 lines and is meant to be read. In addition: a written proof checked by hand by a second reader, and two independent exhaustive computations for $N=8$, $k=3$. Not yet read by a human specialist.
 
 Produced with AI assistants: Codex (OpenAI) found and wrote the proof; Claude (Anthropic) refereed it.

@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`18 results` · `12 conjectures disproved` · `7 open questions answered` · `6 checked in Lean 4`
+`18 results` · `12 conjectures disproved` · `7 open questions answered` · `7 checked in Lean 4`
 
 </div>
 
@@ -22,7 +22,7 @@ Each folder is one result: a README with the statement, the proof and how far it
 |---|---|---|
 | [`mo-499047`](mo-499047/) | How many sites does a planar random walk visit before first returning home? | P(R = n) ~ π / (n log² n) |
 | [`mo-485791`](mo-485791/) | How many random shrinking arcs does it take to cover a circle? | m − 1 ≤ E[N] ≤ (2e − 1)m + 2 |
-| [`mo-286057`](mo-286057/) | Does a shuffle that looks random on every 100 points force a giant component? | No: pieces of at most 202 points *(part a)* |
+| [`mo-286057`](mo-286057/) | Does a shuffle that looks random on every 100 points force a giant component? | No: pieces of at most 202 points *(part a)* · **Lean 4** |
 | [`mo-427292`](mo-427292/) | How likely is a Hamilton cycle in the sparsest admissible random graph? | P ~ C/√n, and uniqueness fails |
 | [`mo-302273`](mo-302273/) | Even against odd descents in a two-row table | Exact generating function *(part a)* |
 | [`mo-347210`](mo-347210/) | A Pólya urn where the extra ball arrives late | Var ≈ 1.785·p(1−p)/d *(partial)* |

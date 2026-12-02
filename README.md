@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`18 results` · `12 conjectures disproved` · `7 open questions answered` · `7 checked in Lean 4`
+`19 results` · `13 conjectures disproved` · `7 open questions answered` · `7 checked in Lean 4`
 
 </div>
 
@@ -40,6 +40,7 @@ Each folder is one result: a README with the statement, the proof and how far it
 | | Conjecture | What we show |
 |---|---|---|
 | [`arxiv-2611.10624`](arxiv-2611.10624/) | Kawamura's density conjecture for pinwheel scheduling | False for shortest period 6, 7, 8 |
+| [`oeis-a016729`](oeis-a016729/) | Recurrence for best additive self-dual codes over GF(4) (OEIS A016729) | False: predicts a(102) = 36, but a(102) ≤ 35 |
 | [`oeis-a281648`](oeis-a281648/) | Bernoulli numerators mod n (OEIS A281648) | False at n = 3330 — now cited in the OEIS entry |
 | [`oeis-a269400-a272084`](oeis-a269400-a272084/) | Two conjectured lists (OEIS A269400, A272084) | Both incomplete |
 

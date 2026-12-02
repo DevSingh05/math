@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`19 results` · `13 conjectures disproved` · `7 open questions answered` · `7 checked in Lean 4`
+`20 results` · `13 conjectures disproved` · `7 open questions answered` · `7 checked in Lean 4`
 
 </div>
 
@@ -25,6 +25,7 @@ Each folder is one result: a README with the statement, the proof and how far it
 | [`mo-286057`](mo-286057/) | Does a shuffle that looks random on every 100 points force a giant component? | No: pieces of at most 202 points *(part a)* · **Lean 4** |
 | [`mo-427292`](mo-427292/) | How likely is a Hamilton cycle in the sparsest admissible random graph? | P ~ C/√n, and uniqueness fails |
 | [`mo-302273`](mo-302273/) | Even against odd descents in a two-row table | Exact generating function *(part a)* |
+| [`mo-481060`](mo-481060/) | Random chords in a circle: which polygons cover the most area? | Limit formula; pentagons ≈ 34.4% *(partial)* |
 | [`mo-347210`](mo-347210/) | A Pólya urn where the extra ball arrives late | Var ≈ 1.785·p(1−p)/d *(partial)* |
 | [`mo-456826`](mo-456826/) | Collecting coupons until the repeats catch up | Sharp transition at mass ½ *(partial)* |
 

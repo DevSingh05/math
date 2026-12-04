@@ -45,8 +45,8 @@ $$T=\sum_{n=1}^{L}\beta(n). \qquad\blacksquare$$
   $\frac1L\sum_{n\le L}\beta(n,k)$ in the positive integers when measured against $j$, which
   is the description of A126959 in the OEIS.
 - A comment on the question mentions that a computation "fails" at $k=10$ and $k=17$. The
-  identity as stated holds for all $k$; `check.py` confirms it directly for $k\le 7$
-  (and $k\le 8$ for the lcm version).
+  identity as stated holds for all $k$; `check.py` confirms it directly for $k\le 8$
+  in both versions.
 
 ## Check it
 

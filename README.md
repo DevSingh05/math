@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`23 results` · `13 conjectures disproved` · `8 open questions answered` · `7 checked in Lean 4`
+`24 results` · `13 conjectures disproved` · `8 open questions answered` · `7 checked in Lean 4`
 
 </div>
 
@@ -36,6 +36,7 @@ Each folder is one result: a README with the statement, the proof and how far it
 | | Question | What we show |
 |---|---|---|
 | [`mo-128796`](mo-128796/) | Infinitely many planets on a line: when is the first collision? | T = (ln 1/ε + ½ ln ln 1/ε)/√(7ζ(3)) + c, c ≈ −0.0971 |
+| [`mo-267191`](mo-267191/) | Can a and b be inverted by one conjugation if [a,b] moves ≤ 4 points? | Yes, for all n (short proof via genus-2 curves) |
 | [`mo-26799`](mo-26799/) | Polynomials with roots of all derivatives in convex position | Real quartics: exactly 8 components *(partial)* |
 | [`mo-35701`](mo-35701/) | Is Hⁿ characteristic in Gⁿ if H² is characteristic in G²? | Yes, for finite groups |
 

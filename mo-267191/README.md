@@ -11,10 +11,11 @@ It was checked by computer for $n\le 11$, and proved in the thread when $a$ and 
 genus 2. It also explains why 4 is the right number: with $n-5$ fixed points the curve has
 genus 3, which need not be hyperelliptic, and the statement fails.
 
-A comment in the thread points to a combinatorial proof claimed in Theorem 4.9 of
-[arXiv:1810.08971v4](https://arxiv.org/abs/1810.08971) (Junyao Pan); the commenter had not
-checked it and neither have we. So the statement itself may not be new. The proof here is
-different and is, as far as we found, not in the thread or in that paper.
+**Prior work.** The statement is not new: Junyao Pan's preprint *On simultaneous conjugation
+of permutations* ([arXiv:1810.08971](https://arxiv.org/abs/1810.08971), 16 pages, pointed out
+in the thread's comments) gives an affirmative answer by a combinatorial argument, which we
+have not checked. What is offered here is a different, short proof, which we did not find in
+the thread or in that paper.
 
 ## Proof
 

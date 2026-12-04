@@ -30,7 +30,7 @@ Here `IsPerfectMatchingGraph M` says every vertex has exactly one neighbour, `Tu
 'MO286057.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-To check it: `cd lean && lake exe cache get && lake build` (Lean v4.33.1; under a minute once Mathlib is downloaded). The Lean proof was also submitted to isitsolved and accepted there: [receipt](https://isitsolved.com/journal/a79f7d857075).
+To check it: `cd lean && lake exe cache get && lake build` (Lean v4.33.1; under a minute once Mathlib is downloaded). The Lean proof was also submitted to isitsolved and accepted there: [receipt](https://isitsolved.com/lean/receipts/a79f7d857075).
 
 One difference from the written proof below: the Lean proof does not cut individual long cycles. It regroups all alternating cycles with at least $b$ red edges into cycles with between $b$ and $2b-1$ red edges. The theorem is the same; the invariance argument only needs every changed cycle to have more than $k$ vertices before and after.
 

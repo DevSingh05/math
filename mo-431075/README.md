@@ -83,8 +83,8 @@ $\theta=\log_3 2$, which is irrational. Contradiction. ∎
 
 ## Remarks
 
-- The same argument works for any two multiplicatively independent bases in place of 2 and 3
-  (with the larger base at least 3, so the digit sets have gaps).
+- The same argument should work for other pairs of multiplicatively independent bases in place of 2 and 3
+  (with the larger base at least 3, so that the digit set has gaps); we only wrote out this case.
 - Stanley also asks for which $G$ the series is rational. This example shows that some
   condition is needed beyond rationality of $\sum G_nx^n$; it does not settle which. A
   natural guess is that a single dominant growth rate is what matters.

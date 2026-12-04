@@ -64,12 +64,14 @@ mark the last $d$ of them. Put $\rho(1)=1$, and for $1\le i<n$:
 - $\rho(i+1)=2$ if $i\notin S$ and $i+1$ is a marked slot;
 - $\rho(i+1)=1$ otherwise.
 
-Steps from $i\in S$ go up as before. For a marked slot $e+2$: the letter at $e+1$ is a $2$ or
+Steps from $i\in S$ go up as before; for $i=i_1$ this uses $\rho(i_1)=1$, which holds because
+$i_1-1\notin S$ and $i_1$ is not a slot (every slot is $e+2$ with $e\ge i_1$). For a marked slot $e+2$: the letter at $e+1$ is a $2$ or
 a leg letter (because $e\in S$), so the step $e+1\to e+2$ does not go up, as required since
 $e+1\notin S$. The step out of a slot goes to a leg letter if the slot is in $S$ and to $1$
 otherwise (two slots are never adjacent), which is correct in both cases. So the descent set
 is $S$. Prefix condition: before any marked slot there is the $1$ at position $1$ and at
-least $d$ unmarked slots, each carrying a $1$, while the word contains only $d+1$ twos in
+least $d$ unmarked slots, each carrying a $1$ (an unmarked slot $e+2$ has $e+1\notin S$ and
+$e+1\ne i_1$, so the last rule applies), while the word contains only $d+1$ twos in
 total. The first leg letter comes after the $2$ at position $i_1+1$. There are $d+1$ twos and
 $|S|-1$ leg letters, the same shape as for $T$. ∎
 
@@ -79,7 +81,9 @@ Choose $S,T$ independently and uniformly. Then $|S|,|T|$ are binomial with mean 
 so $d\le n/20$ outside an event of probability $e^{-cn}$. The number of runs is
 $r(S)=\#\{i: i\in S,\ i-1\notin S\}$; the indicators for odd $i$ are independent with mean
 $1/4$, and likewise for even $i$, so $r(S)\ge n/8$ and $r(T)\ge n/8$ outside an event of
-probability $e^{-cn}$. For $n\ge 40$ these give $r\ge 2d+1$, so the theorem applies. Hence
+probability $e^{-cn}$. For $n\ge 40$ these give $r\ge 2d+1$ for both sets, so the theorem
+applies whichever of the two is smaller, provided neither is empty (probability
+$2^{-(n-1)}$ each). Hence
 all but an exponentially small fraction of the $4^{n-1}$ pairs occur.
 
 ## Check it
@@ -93,15 +97,15 @@ $n=30, 100, 400$; at $n=400$, 299 of 300 random pairs meet the hypotheses.
 
 ## Scope and prior work
 
-- The condition is sufficient, not necessary: at $n=9$ it accounts for 20,630 of the
+- The condition is sufficient, not necessary: at $n=9$ together with the trivial pair $(\emptyset,\emptyset)$ it accounts for 20,630 of the
   $f(9)=38{,}724$ pairs. An exact description of the pairs that occur is still open, as is
   the exact size of $4^{n-1}-f(n)$.
 - $L=4$ and the case $|S|=|T|$ are from the existing answer in the thread (posted with AI
   assistance, by user jvvk). The values $f(1),\dots,f(13)$ are in
   [OEIS A380394](https://oeis.org/A380394). We found no earlier statement that
   $f(n)\sim 4^{n-1}$ (thread, OEIS entry, 4 Dec 2026).
-- Checked by the exhaustive computation above; the proof has not had a second reader and is
-  not formalised in Lean.
+- Checked by the exhaustive computation above, and the proof was read by an independent
+  reviewer (a second AI instance), who also recomputed $f(9)=38{,}724$. Not formalised in Lean.
 
 Produced with an AI assistant: Claude (Anthropic) found the construction and wrote the proof
 and the check.

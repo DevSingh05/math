@@ -72,9 +72,10 @@ $j_0(I)=\lceil(I+1)\theta\rceil$ with $\theta=\log_3 2$.
 ## Proof that $F$ is not rational
 
 Suppose $\sum_n\nu_1(n)x^n$ were rational. Then $\nu_1(n)$ satisfies a linear recurrence for
-large $n$, and so does $w_I=\nu_1(2I+2)-\nu_1(2I)$. By the Skolem–Mahler–Lech theorem, the set
+large $n$, and so does $w_I=\nu_1(2I+2)-\nu_1(2I)$ (a subsequence along an arithmetic
+progression of a recurrence sequence is again one, and so is a difference of two). By the Skolem–Mahler–Lech theorem, the set
 $Z=\{I: w_I=0\}$ is a finite set together with finitely many full arithmetic progressions, so
-it has a rational density.
+it has a rational density (discarding finitely many initial terms does not change this).
 
 By the formula, $w_I=0$ exactly when $j_0(I+1)=j_0(I)+1$, that is (for $I\ge2$) when
 $\lceil (I+2)\theta\rceil=\lceil (I+1)\theta\rceil+1$. Among $2\le I\le N$ this happens
@@ -101,8 +102,9 @@ It expands the products directly and compares $\nu_1(2I)$ with the formula for $
 ## Status
 
 The thread has no answers and its two comments do not address this; the registry entry lists
-it as unanswered. Written proof with a direct computational check of the formula; no second
-reader yet; not formalised in Lean.
+it as unanswered. Written proof with a direct computational check of the formula. It was read by an
+independent reviewer (a second AI instance), who re-derived the gap structure, the cluster
+count and the density and found no error. Not formalised in Lean.
 
 Produced with an AI assistant: Claude (Anthropic) found the example and wrote the proof and
 the check.

@@ -43,7 +43,7 @@ $c$ and $\sigma(P)=P$.
 
 *Genus 2.* Let $\iota$ be the hyperelliptic involution. It acts as $-1$ on the Jacobian of
 $X$, because $X/\iota$ is the projective line. Fix $x_0\in X$. The map
-$x\mapsto\pi(x)-\pi(x_0)$ factors through the Jacobian by a group homomorphism, so
+$x\mapsto\pi(x)-\pi(x_0)$ factors through the Jacobian by a group homomorphism (the push-forward $J(X)\to E$), so
 $\pi(\iota x)-\pi(\iota x_0)=-(\pi(x)-\pi(x_0))$. Hence $\pi\iota=\sigma\pi$ with
 $\sigma(y)=c-y$, $c=\pi(x_0)+\pi(\iota x_0)$. Since $\pi$ and $\pi\iota$ have the same branch
 points, $\sigma$ fixes the only branch point $P$.
@@ -55,8 +55,10 @@ $\pi$ is a group homomorphism, and $\iota(x)=-x$, $\sigma(y)=-y$ work.
 $E^\circ$ and $X^\circ=\pi^{-1}(E^\circ)$. Fix a base point $y_0$ and a path $\gamma$ from
 $y_0$ to $\sigma(y_0)$. Then $\varphi(\ell)=\gamma\,\sigma(\ell)\,\gamma^{-1}$ is an
 automorphism of the free group $\pi_1(E^\circ,y_0)$. Because $\iota$ covers $\sigma$, it
-carries the fibre over $y_0$ to the fibre over $\sigma(y_0)$ compatibly with path lifting; so
-$\rho\circ\varphi$ is conjugate to $\rho$ by a permutation of the fibre.
+carries the fibre over $y_0$ to the fibre over $\sigma(y_0)$ compatibly with path lifting.
+Following $\iota$ by transport back along $\gamma$ gives a permutation $\tau$ of the fibre over
+$y_0$ with $\rho(\varphi(\ell))=\tau\rho(\ell)\tau^{-1}$ for every loop $\ell$; so
+$\rho\circ\varphi$ is conjugate to $\rho$.
 
 $\sigma$ acts as $-1$ on $H_1(E^\circ)=H_1(E)=\mathbb Z^2$, so $\varphi$ acts as $-1$ on the
 abelianisation. So does $\varepsilon:\alpha\mapsto\alpha^{-1},\ \beta\mapsto\beta^{-1}$. By
@@ -76,14 +78,15 @@ by Derek Holt).
 
 For $n=6,9,12,16,24,40$ it draws 400 random pairs $(a,b)$ with $[a,b]$ a 3-cycle and 400
 with a double transposition, and finds an inverting $z$ every time (4,800 pairs). As a
-control it does the same with $[a,b]$ a 5-cycle, where $z$ exists for only about a quarter
-of the pairs.
+control it does the same with $[a,b]$ a 5-cycle, where $z$ exists for only 16% to 38% of the pairs,
+less often as $n$ grows.
 
 ## Status
 
 - A written proof resting on standard facts: the Riemann existence theorem, the hyperelliptic
   involution acting as $-1$ on the Jacobian, and Nielsen's description of $\mathrm{Aut}(F_2)$.
-  It has not had a second reader and is not formalised.
+  It was read by an independent reviewer (a second AI instance), who found no error and
+  also ran an exhaustive test for $n\le 6$. Not formalised.
 - Supported by the random test above, beyond the range $n\le 11$ checked in the thread.
 
 Produced with an AI assistant: Claude (Anthropic) found the proof and wrote the check.

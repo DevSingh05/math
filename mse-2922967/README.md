@@ -10,6 +10,7 @@ solution of
 $$AP+PA^{\top}=-X .$$
 
 **Question.** Is there always such an $X$ with $\|P\|_2=\dfrac{1}{-2\operatorname{tr}A}$?
+(Here $\|\cdot\|_2$ is the spectral norm, the largest singular value.)
 The asker proves it when $A+A^{\top}\preceq 0$ and reports numerical evidence in general.
 
 **Answer: yes.** In fact that number is exactly the smallest possible value of $\|P\|_2$:
@@ -66,21 +67,23 @@ $\mathcal D$ is compact and $X\mapsto\|P(X)\|_2$ is continuous. ∎
   $\max_{X}\lambda_{\min}(P(X))=\dfrac{1}{-2\operatorname{tr}A}$.
 - When $A+A^{\top}\preceq0$ the minimiser can be taken to be the asker's
   $X=(A+A^\top)/(2\operatorname{tr}A)$, for which $P=cI$.
-- In $2\times2$ examples with $A+A^\top$ indefinite, a grid search finds the minimum $c$ at a
-  rank-one $X$.
+- A separate observation, not part of the proof and not in `check.py`: in $2\times2$ examples
+  with $A+A^\top$ indefinite, a grid search finds the minimum $c$ at a rank-one $X$.
 
 ## Check it
 
     pip install numpy
     python check.py        # about a minute
 
-For 150 random Hurwitz matrices with $n=2,\dots,8$ it checks that $\|P(X)\|_2/c\ge1$ on
+For 150 random Hurwitz matrices with $n=2,3,4,6,8$ it checks that $\|P(X)\|_2/c\ge1$ on
 random $X$ (smallest seen 1.0005), that $\lambda_{\min}(Q(Y))/c\le1$ on random $Y$ (largest
-seen 0.9997), and that a saddle-point iteration pushes $\|P(X)\|_2/c$ down towards 1.
+seen 0.9997), and that a saddle-point iteration pushes $\|P(X)\|_2/c$ down towards 1 (after 4,000 steps the
+excess over 1 has median 0.007 and worst case 0.07; this part is supporting evidence only).
 
 ## Status
 
 The question has no answers or comments, and we found no earlier solution. The proof is
-short and uses only standard facts; it has not had a second reader and is not formalised.
+short and uses only standard facts; it was read by an independent reviewer (a second
+AI instance), who found no error. Not formalised.
 
 Produced with an AI assistant: Claude (Anthropic) found the proof and wrote the check.

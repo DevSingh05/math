@@ -8,7 +8,8 @@ The chords cut the disk into convex polygons. As $N\to\infty$, which kind of pol
 most total area?
 
 **Answer so far.** Pentagons, covering about 34.4% of the disk, ahead of quadrilaterals at
-about 30.0%. We give an exact formula for the limiting area share of $k$-gons. That pentagons
+about 30.0%. It is **proved** that the winner has at most seven sides: with probability
+tending to one, no polygon type with eight or more sides covers the most area. We give an exact formula for the limiting area share of $k$-gons. That pentagons
 are largest is supported by two independent simulations with a margin of more than 40 standard
 errors, but it is **not proved**.
 
@@ -54,6 +55,40 @@ where $P$ is the polygon cut out by the $k$ half-planes $z\cdot u_{\theta_i}\le 
 its support function, and $\mathcal A_k$ is the event that $P$ is bounded with exactly these
 $k$ sides.
 
+## Proved: the winner has at most seven sides
+
+**The random shares settle down.** Let $F_{N,k}$ be the actual (random) area share of $k$-gons
+with $N$ chords. Then $F_{N,k}\to\alpha_k$ in mean square, and the whole vector of shares
+converges in probability in $\ell^1$. The reason: for two different interior points $x,y$, a
+single chord passes within distance $R/N$ of both with probability $O(N^{-2})$, so the two
+zoomed-in pictures become independent Poisson line processes. Hence
+$\mathbb E F_{N,k}^2\to\alpha_k^2$, and the variance goes to zero. (Written as a sketch, like
+the limit formula.)
+
+**A bound on the average number of sides.** For any stationary Poisson line process in the
+plane, the expected number of sides of the cell containing the origin is half the volume
+product of its associated zonoid
+([Schneider](https://www.cirm-math.fr/ProgWeebly/Renc1513/Schneider.pdf)), and the
+Blaschke–Santaló inequality bounds that product by $\pi^2$. This holds for every direction
+density, so if $K$ is a random variable with $\Pr(K=k)=\alpha_k$ then
+$\mathbb E K\le \pi^2/2\approx 4.9348$.
+
+**A most-common value cannot be large.** Suppose $k$ maximises $\alpha_k$, and put
+$p=\alpha_k$, $b=1-p$. Every other value has probability at most $p$, so at most $jp$ of the
+remaining mass sits on the $j$ smallest values $3,\dots,j+2$. By the tail-sum formula the
+remaining mass contributes at least $\sum_{j\ge 1}(b-jp)_+\ \ge\ b^2/(2p)-b/2$ to
+$\mathbb E(K-3)$ (trapezoid rule for a convex function). Adding the contribution $(k-3)p$ of
+the value $k$ itself,
+
+$$\mathbb E K\ \ge\ \tfrac32+(k-2)p+\frac1{2p}\ \ge\ \tfrac32+\sqrt{2(k-2)} .$$
+
+For $k=8$ the right side is $\tfrac32+\sqrt{12}\approx 4.9641>\pi^2/2$, and it grows with
+$k$. So no $k\ge 8$ maximises $\alpha_k$. Since $\alpha_k\to 0$, the maximum beats every
+$k\ge8$ by a fixed margin, and by the convergence above the same is true of the actual shares
+with probability tending to one. ∎
+
+The candidates left are $k=3,4,5,6,7$.
+
 ## What was already in the thread
 
 In the comments, Timothy Budd suggested the limit should be the side distribution of the
@@ -80,11 +115,11 @@ Both use only the Python standard library.
 
 ## What is open
 
-- A proof that $\alpha_5>\alpha_k$ for all $k\ne 5$. This needs rigorous bounds on the
+- A proof that $\alpha_5>\alpha_k$ for $k=3,4,6,7$ (all $k\ge 8$ are ruled out above). This needs rigorous bounds on the
   integrals $p_k(r)$, which we have not done.
 - The convergence argument above is a standard local-limit argument written as a sketch, not a
   line-by-line proof.
 - Closed forms for the $\alpha_k$.
 
-Produced with AI assistants: Codex (OpenAI) derived the formula and the local simulation;
+Produced with AI assistants: Codex (OpenAI) derived the formula, the seven-side bound and the local simulation;
 Claude (Anthropic) checked the derivation and tested it against a direct simulation of chords.

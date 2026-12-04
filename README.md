@@ -51,10 +51,10 @@ These keep their own repositories: each carries large generated certificates and
 
 | Repository | Result |
 |---|---|
-| [`oeis-a234360`](https://github.com/DevSingh05/oeis-a234360) | Three of Sun's four assertions are false (least counterexamples 4722, 7588, 3998) |
+| [`oeis-a234360`](https://github.com/DevSingh05/oeis-a234360) | Three of Sun's four assertions are false (least counterexamples 4722, 7588, 3998) — now in the OEIS entry |
 | [`oeis-a234388`](https://github.com/DevSingh05/oeis-a234388) | Part (ii) of Sun's conjecture is false, first at 9144 |
 | [`oeis-a234309`](https://github.com/DevSingh05/oeis-a234309) | Sun's conjecture (i) fails at n = 43295 |
-| [`oeis-a346149`](https://github.com/DevSingh05/oeis-a346149) | A 21-digit counterexample, by a covering system |
+| [`oeis-a346149`](https://github.com/DevSingh05/oeis-a346149) | A 21-digit counterexample, by a covering system — now in the OEIS entry |
 | [`oeis-a349787`](https://github.com/DevSingh05/oeis-a349787) | Two conjectures of Sun are false; 60104967 is least |
 | [`oeis-a189409`](https://github.com/DevSingh05/oeis-a189409) | Not always squarefree |
 

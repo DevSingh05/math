@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`39 results` · `15 conjectures disproved` · `19 open questions answered` · `7 checked in Lean 4`
+`40 results` · `16 conjectures disproved` · `19 open questions answered` · `7 checked in Lean 4`
 
 </div>
 
@@ -55,6 +55,7 @@ Each folder is one result: a README with the statement, the proof and how far it
 | [`arxiv-2611.10624`](arxiv-2611.10624/) | Kawamura's density conjecture for pinwheel scheduling | False for shortest period 6, 7, 8 |
 | [`mse-886041`](mse-886041/) | Sieve of Eratosthenes collision identity S(k) = T(k) (OEIS A126959) | True for every k |
 | [`mo-310301`](mo-310301/) | Sun: is minus a Legendre-symbol determinant always an odd square for p ≡ 1 (mod 4)? | Yes: square (Wu 2021, new short proof here) and odd (new) |
+| [`oeis-a139394`](oeis-a139394/) | Seidov: the n-th prime 6k+1 always comes after the n-th prime 6k−1 (OEIS A139394) | False: first fails at n = 11669295395 |
 | [`oeis-a192820`](oeis-a192820/) | Noe: derived Ramanujan primes satisfy π(a(n)) ≤ 7n (OEIS A192820) | True for every n |
 | [`oeis-a276465`](oeis-a276465/) | Krizek: 16450 is the only n with integral decimal divisor sum (OEIS A276465) | No other solution with ≤ 64 divisors or with two prime factors *(partial)* |
 | [`oeis-a301776`](oeis-a301776/) | Barylski: only seven Goldbach endpoints (OEIS A301776) | At most x·exp(−c√log x) up to x *(partial)* |

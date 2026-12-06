@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`27 results` · `13 conjectures disproved` · `11 open questions answered` · `7 checked in Lean 4`
+`29 results` · `14 conjectures disproved` · `12 open questions answered` · `7 checked in Lean 4`
 
 </div>
 
@@ -28,6 +28,7 @@ Each folder is one result: a README with the statement, the proof and how far it
 | [`mo-431075`](mo-431075/) | Is Stanley's coefficient-count generating function always rational? | No: fails for G = 1, 1, 2, 3, 4, 9, 8, 27, … |
 | [`mo-486548`](mo-486548/) | Which pairs (descent set of w, descent set of w⁻¹) occur? (Stanley) | Almost all: f(n) ∼ 4ⁿ⁻¹ |
 | [`mo-78829`](mo-78829/) | Fewest arrows so every k points have a common successor | 3n for pairs (n ≥ 7), 9n for triples (n ≥ 19) |
+| [`mo-488756`](mo-488756/) | Does adding an element keep an "unfragmented" weighted set unfragmented? | Yes: subsets of fragmented sets are fragmented |
 | [`mo-481060`](mo-481060/) | Random chords in a circle: which polygons cover the most area? | Limit formula; pentagons ≈ 34.4% *(partial)* |
 | [`mo-347210`](mo-347210/) | A Pólya urn where the extra ball arrives late | Var ≈ 1.785·p(1−p)/d *(partial)* |
 | [`mo-456826`](mo-456826/) | Collecting coupons until the repeats catch up | Sharp transition at mass ½ *(partial)* |

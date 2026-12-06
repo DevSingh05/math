@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`32 results` · `14 conjectures disproved` · `15 open questions answered` · `7 checked in Lean 4`
+`35 results` · `15 conjectures disproved` · `17 open questions answered` · `7 checked in Lean 4`
 
 </div>
 
@@ -31,6 +31,9 @@ Each folder is one result: a README with the statement, the proof and how far it
 | [`mo-488756`](mo-488756/) | Does adding an element keep an "unfragmented" weighted set unfragmented? | Yes: subsets of fragmented sets are fragmented |
 | [`mo-473997`](mo-473997/) | Does Frankl's conjecture extend to infinite lattices with no infinite descending chain? | Yes at regular sizes, no at size ℵ_ω *(the chain version stays open)* |
 | [`mo-59634`](mo-59634/) | Is the volume K of the partition polytopes of random Vandermonde matrices bounded below in terms of n and k? | Yes: K ≥ τ^(−1/2) ≥ ((k−1)/2n)^((k−1)/2), τ = number of spanning trees *(sharp constant open)* |
+| [`mo-347002`](mo-347002/) | Do all Cayley–Dickson algebras from the sedenions on satisfy the same equations? | No: a 17-variable identity holds in the sedenions and fails in every larger one |
+| [`mo-309660`](mo-309660/) | Largest dimension of the set of real n × n matrices with a symmetric k-th power | n² − n + 1, reached exactly for k ≥ n (n ≥ 3) |
+| [`mo-195900`](mo-195900/) | Is there a noncommutative C*-algebra whose elements all have path connected spectrum? | Yes *(first question; the simple case stays open)* |
 | [`mo-481060`](mo-481060/) | Random chords in a circle: which polygons cover the most area? | Limit formula; pentagons ≈ 34.4% *(partial)* |
 | [`mo-347210`](mo-347210/) | A Pólya urn where the extra ball arrives late | Var ≈ 1.785·p(1−p)/d *(partial)* |
 | [`mo-456826`](mo-456826/) | Collecting coupons until the repeats catch up | Sharp transition at mass ½ *(partial)* |

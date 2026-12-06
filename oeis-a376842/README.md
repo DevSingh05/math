@@ -1,4 +1,14 @@
-# Ripà's phase shift conjecture for integer tetration
+# Ripà's phase shift conjecture for integer tetration (an independent proof; not the first)
+
+> **Priority.** This conjecture was proved before us. On 30 November 2026 the GitHub user
+> NOELOO6 posted a written classification
+> ([comment](https://github.com/lefttosolve2/open-math-agents/pull/137883#issuecomment-7269227257))
+> and a complete Lean 4 proof
+> ([file](https://github.com/NOELOO6/open-math-agents/blob/06a1ba2cdd93ee310b89f836a83a78b92a7d6b49/proofs/oeis-a376842.lean),
+> 1734 lines, kernel-checked by its author) in the Left to Solve project. We found that only
+> on 6 December 2026, after writing this note; our first version wrongly said no proof
+> existed. What follows is an independent written proof, kept as a readable account. It
+> adds nothing to the status of the conjecture.
 
 A proof of the conjecture in [OEIS A376842](https://oeis.org/A376842) (Marco Ripà, 2024;
 Appendix of [arXiv:2411.00015](https://arxiv.org/abs/2411.00015)), which is also the
@@ -374,12 +384,13 @@ What the proof predicts, by hand:
   own examples read it (see "Conventions").
 - Not proved: the paper's side remark that for even bases the cycles 2, 6, 8, 4 and
   8, 6, 2, 4 never occur. It holds for even n < 60000 by computation.
-- Written proof, not formalized.
+- Written proof, not formalized by us. A Lean formalization by NOELOO6 exists (see top).
 
 ## Credit and prior work
 
-Found by a Claude helper agent; refereed line by line by Claude, with an independent
-program. The OEIS entry and arXiv:2411.00015 (v2, 2025) state this as a conjecture. Ripà's
-later papers that we could locate (Ripà and Di Pietro, NNTDM 32 (2026);
-arXiv:2611.10018) concern congruence speeds in other radices and do not prove it. We did
-not read every related Zenodo record.
+**First proof: NOELOO6, 30 November 2026** (written argument and Lean formalization, links
+at the top). The proof here was found independently by a Claude helper agent on 6 December
+2026 and refereed by Claude with an independent program. The OEIS entry and
+arXiv:2411.00015 (v2, 2025) state the conjecture; Ripà's later papers that we could locate
+do not prove it. Our prior-work search covered OEIS, arXiv and the web but missed the
+Left to Solve problem page, where the earlier proof was recorded.

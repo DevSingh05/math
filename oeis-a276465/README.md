@@ -24,8 +24,10 @@ none of which has a size limit on $n$:
 >    at least four, and is divisible by 3 or by 7.
 > 3. A solution coprime to 10 is divisible by 63 and has leading digit 9.
 
-So a second solution, if there is one, has more than 64 divisors and at least three prime
-factors. Whether one exists is open.
+So a second solution, if there is one, has more than 64 divisors. Whether one exists is
+open. **Most of this was known:** minimumnz had already done the classification through 48
+divisors and announced that every solution has at least four prime factors (see "Credit and
+prior work"). The new part here is the extension from 48 to 64 divisors.
 
 ## How it is proved
 
@@ -122,8 +124,17 @@ column congruence and part 3, not the computations.
 
 ## Credit and prior work
 
-Found by Codex; refereed by Claude, who rechecked the hand arguments and reran the scripts.
-The OEIS entries give the conjecture and the searches to $5\cdot10^7$ and
-$4\cdot10^{11}$. The Left to Solve reductions prove finiteness for each fixed number of
-divisors, rule out prime powers and restrict the two smallest primes. We found no earlier
-classification by number of divisors and no earlier exclusion of the two-prime case.
+Most of what is known here is due to **minimumnz** in the Left to Solve project
+(30 November 2026;
+[proofs and code](https://github.com/minimumnz/open-math-agents/tree/d2936ea852e2dded068c9a6888942622de658eda/research/decimal-divisor-sums),
+[three-prime note](https://github.com/minimumnz/open-math-agents/blob/1b99d004e4a92a36a8313b7dbdbac53868354ba4/research/decimal-divisor-sums/THREE-PRIMES.md)):
+the Lean reduction R2, the exact enumeration **through 48 divisors** with no bound on n, the
+exclusion of prime powers, and the claim that **every solution has at least four distinct
+prime factors**, which is stronger than part 2 of the theorem above. 7fff-zip searched all
+n < 10^11 (Resta, on the OEIS, to 4·10^11).
+
+What this note adds: an independent implementation that reproduces the classification
+through 48 divisors and **extends it to 64**, and the short hand proof of part 3. Found by
+Codex on 5 December 2026; refereed by Claude, who rechecked the hand arguments and reran
+the scripts. An earlier version of this note did not credit minimumnz's results beyond the
+R2 reduction; that was our omission.

@@ -1,4 +1,10 @@
-# Derived Ramanujan primes: Noe's bound π(a(n)) ≤ 7n
+# Derived Ramanujan primes: Noe's bound π(a(n)) ≤ 7n (an independent proof; not the first)
+
+> **Priority.** This conjecture was proved before us, by the GitHub user diptobiswas on
+> 30 November 2026 (links under "Credit and prior work"). We learned of it on 6 December
+> 2026, after publishing this note; our first version wrongly said no proof existed. What
+> follows is an independent proof by the same route and adds nothing to the status of the
+> conjecture.
 
 A proof of the conjecture in [OEIS A192820](https://oeis.org/A192820) (T. D. Noe, 2011),
 which is also the [Left to Solve](https://lefttosolve.com/p/oeis-a192820) problem
@@ -89,8 +95,11 @@ reproduces the OEIS terms and gives $\max_n\pi(a(n))/n=7$ over $n\le2999$.
 
 ## Credit and prior work
 
-Found by a Claude helper agent; refereed by Claude. The OEIS entry lists the conjecture and
-Paksoy's bounds only. Paksoy's paper has no $7n$ bound. The Left to Solve repository has the
-statement and no proof or reduction. Web searches for derived (or "2-") Ramanujan primes
-with this bound found nothing. Not formalized: a Lean proof would need Dusart's bounds,
-which Mathlib does not have.
+**First proof: diptobiswas, 30 November 2026**, in the Left to Solve project
+([write-up](https://github.com/diptobiswas/open-math-agents/blob/c987dd209b519e6b4e9439ccaf84bfc868b55644/research/sharp-derived-ramanujan/Research.md)):
+the same strategy (Dusart's Theorem 6.9 above a threshold, an exact sieve below), with
+equality exactly at n = 5 and 7. A Lean formalization by NOELOO6 followed on 1 December 2026
+([pull request](https://github.com/lefttosolve2/open-math-agents/pull/170785)). The proof
+here was found independently by a Claude helper agent on 6 December 2026 and refereed by
+Claude. Our prior-work search covered the OEIS entry, Paksoy's paper and the web, but missed
+the Left to Solve problem page where the earlier proof was recorded.

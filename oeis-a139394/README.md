@@ -1,4 +1,10 @@
-# The 6k+1 primes do overtake the 6k−1 primes: OEIS A139394 goes negative
+# The 6k+1 primes do overtake the 6k−1 primes: OEIS A139394 goes negative (not first)
+
+> **Priority.** That this conjecture is false was shown before us, by the GitHub user
+> samyycX on 30 November 2026 (links under "Credit and prior work"). We learned of it on
+> 6 December 2026, after publishing this note; our first version wrongly presented the
+> refutation as new. What this note adds is the exact first failure and the surrounding
+> data.
 
 A disproof of the conjecture in [OEIS A139394](https://oeis.org/A139394) (Zak Seidov, 2008),
 which is also the [Left to Solve](https://lefttosolve.com/p/oeis-a139394) problem
@@ -38,8 +44,7 @@ Hudson (*Details of the first region of integers x with π₃,₂(x) < π₃,₁
 (1978)) found that the first $x$ at which the primes $\equiv1\pmod3$ are ahead is
 $x=608981813029$. The count for $2\pmod3$ includes the prime 2, which is not of the form
 $6k-1$, so in terms of $6k\pm1$ the $6k+1$ primes get ahead one prime earlier, at
-$608981813017$. That is the counterexample. The conjecture is a statement about this race
-that predates anyone connecting the entry to it.
+$608981813017$. That is the counterexample. 
 
 ## How it was checked
 
@@ -69,8 +74,13 @@ All steps use exact integer arithmetic.
 
 ## Credit and prior work
 
-Found by a Claude helper agent; refereed by Claude. The OEIS entry has only the conjecture.
-No other OEIS entry refers to it, the Left to Solve repository has no proof or reduction for
-it, and a web search found nothing. The underlying phenomenon is the known mod 3 prime race;
-what is new here is only the observation that it refutes this conjecture, and the exact
-first failure. Not formalized: a Lean proof would need prime counts to $6\cdot10^{11}$.
+**First refutation: samyycX, 30 November 2026**, in the Left to Solve project: a note on the
+[problem page](https://lefttosolve.com/p/oeis-a139394) derives a(n) < 0 from the mod 3 sign
+change at 608981813029 reported in Granville and Martin, *Prime number races*
+([PDF](https://dms.umontreal.ca/~andrew/PDF/PrimeRace.pdf)). A Lean disproof by xor2k
+followed on 1 December 2026
+([pull request](https://github.com/lefttosolve2/open-math-agents/pull/167056)). The
+computation here was done independently by a Claude helper agent on 6 December 2026 and
+refereed by Claude. As far as we know, what it adds is the exact least n, the values of
+a(n) around it, and the counts of negative and zero terms. Our prior-work search covered
+OEIS and the web but missed the Left to Solve problem page.

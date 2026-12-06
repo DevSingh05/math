@@ -18,7 +18,7 @@ of this kind all contain an infinite descending chain.
   instance $L$ countable, or $|L|=\aleph_1$), then (2) holds for $L$.
 - **Theorem B.** There is a DCC lattice of size $\aleph_\omega$ in which every nonempty
   meet-irreducible ideal $I$ has $|I|=\aleph_\omega>|L\setminus I|$. So (2) is false. The
-  same construction works for every cardinal of countable cofinality.
+  same construction works for every singular cardinal of countable cofinality.
 
 So an infinite counterexample needs no descending chain, but it must have singular size.
 Not settled here: singular cardinals of uncountable cofinality, and the asker's statement
@@ -76,8 +76,10 @@ of depth $n$ and the root has depth $0$:
 
 For $\kappa=\aleph_\omega$ one can take: the root has children $c_1,c_2,\dots$; below $c_k$
 hangs a path of $k$ nodes starting at $c_k$, and the last node of the path has $\aleph_k$
-children, which are leaves. Then $|T_n|\le\aleph_{n-1}$. (Property 1 forces
-$\operatorname{cf}\kappa=\omega$.)
+children, which are leaves. Then $|T_n|\le\aleph_{n-1}$ for $n\ge1$. (Property 1 forces
+$\operatorname{cf}\kappa=\omega$, and with property 2 it forces $\kappa$ to be uncountable. For
+another singular $\kappa$ of countable cofinality, use infinite cardinals
+$\lambda_k<\kappa$ with supremum $\kappa$ in place of $\aleph_k$.)
 
 For a node $x$ of depth $m$ and $n\le m$, write $\operatorname{anc}_n(x)$ for its ancestor of
 depth $n$, and for $B\subseteq T_n$ write $D(B)$ for the set of all nodes at depth $\ge n$
@@ -99,8 +101,8 @@ This is a partial order of size $\kappa$. For $n\le m$:
 
 So $L$ is a lattice. **DCC:** along a strictly descending chain the depth never decreases,
 and at a fixed depth the sets strictly shrink, so the depth is unbounded. Each node in a
-later set has its ancestor in each earlier set, and the sets are finite, so König's lemma
-gives an infinite branch of $T$, contradicting property 2.
+later set has its ancestor in each earlier set, and the sets are finite, so König's lemma,
+applied to these finite sets, gives an infinite branch of $T$, contradicting property 2.
 
 **The ideals.** Let $I\ne\{0\}$ be an ideal and $S_n$ the union of all $F$ with $(n,F)\in I$.
 At a fixed depth, $I$ is closed under unions and nonempty subsets, so $(n,F)\in I$ exactly
@@ -128,12 +130,14 @@ $L$ itself.
   $I(n,B)=I(n,B\cup\{u\})\cap I(n,B\cup\{v\})$ with both strictly larger. Hence at most one
   node $A\in T_n$ is missing from $B$.
 
-Now $(m,F)\notin I$ forces $m<n$, or $F$ to contain a node below $A$. Below $A$ the tree has
-finite height $h$ (property 3), so every element outside $I$ has depth at most $n+h$:
+If no node is missing ($B=T_n$), every element outside $I$ has depth less than $n$; put
+$h=0$. Otherwise $(m,F)\notin I$ forces $m<n$, or $F$ to contain $A$ or a node below $A$,
+and below $A$ the tree has finite height $h$ (property 3). In both cases every element
+outside $I$ has depth at most $n+h$:
 
 $$|L\setminus I|\le\bigl|\{(m,F): m\le n+h\}\bigr|<\kappa$$
 
-by property 1. Therefore $|I|=\kappa>|L\setminus I|$ for every nonempty meet-irreducible
+by property 1, since finitely many levels are involved. Therefore $|I|=\kappa>|L\setminus I|$ for every nonempty meet-irreducible
 ideal, and (2) fails for $L$. $\blacksquare$
 
 This is consistent with Theorem A: every atom $a=(m,\{x\})$ of $L$ has

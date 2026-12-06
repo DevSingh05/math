@@ -85,7 +85,7 @@ $h\le15877$ on $[0,400000]$. $\blacksquare$
 and $a(n)$ directly from the definitions. The two agree for all $x\le400000$; the second
 reproduces the OEIS terms and gives $\max_n\pi(a(n))/n=7$ over $n\le2999$.
 
-    python3 check.py        # a few seconds
+    python3 check.py        # needs numpy; a few seconds
 
 ## Credit and prior work
 

@@ -1,4 +1,13 @@
-# Kotěšovec's asymptotic for OEIS A330445
+# Kotěšovec's asymptotic for OEIS A330445 (an independent proof; not the first)
+
+> **Priority.** This conjecture was proved before us. On 4 December 2026 the GitHub user
+> xor2k submitted a complete Lean 4 proof to the Left to Solve project
+> ([pull request](https://github.com/lefttosolve2/open-math-agents/pull/192138), file
+> `proofs/oeis-a330445.lean`, about 2500 lines), by the same idea: the signed divisor counts
+> have mean log 2, and Abel summation transfers this through log-concave weights. We learned
+> of it on 6 December 2026, after publishing this note on 5 December; our first version
+> wrongly said no proof existed. What this note may add is the explicit error term
+> $O(n^{-1/6}\log n)$ and a short written account.
 
 A proof of the conjecture in [OEIS A330445](https://oeis.org/A330445) (Václav Kotěšovec, 2019),
 which is also the [Left to Solve](https://lefttosolve.com/p/oeis-a330445) problem
@@ -117,10 +126,10 @@ With $R\,P_n(1)=(n-1)!\,R^{-(n-1)}(1+O(\eta^n))$ this is the theorem. $\blacksqu
 
       python3 check.py
 
-## Prior work checked
+## Prior work
 
-The OEIS entry lists the asymptotic as a conjecture with no proof or reference. The Left to
-Solve repository has the statement and no proof or reduction for it. Web searches for the
-generating function and the asymptotic found nothing. The ingredients (Voronoï's bound,
-real-rootedness of Stirling-type polynomials, local limit bounds for sums of independent
-indicators) are classical.
+**First proof: xor2k, 4 December 2026** (Lean, link at the top). The proof here was found
+independently by Codex on 5 December 2026 and refereed by Claude. The OEIS entry lists the
+asymptotic as a conjecture. Our prior-work search covered OEIS, the web and the merged files
+of the Left to Solve repository, but missed the open pull request that contained the
+earlier proof.

@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`30 results` · `14 conjectures disproved` · `13 open questions answered` · `7 checked in Lean 4`
+`31 results` · `14 conjectures disproved` · `14 open questions answered` · `7 checked in Lean 4`
 
 </div>
 
@@ -30,6 +30,7 @@ Each folder is one result: a README with the statement, the proof and how far it
 | [`mo-78829`](mo-78829/) | Fewest arrows so every k points have a common successor | 3n for pairs (n ≥ 7), 9n for triples (n ≥ 19) |
 | [`mo-488756`](mo-488756/) | Does adding an element keep an "unfragmented" weighted set unfragmented? | Yes: subsets of fragmented sets are fragmented |
 | [`mo-473997`](mo-473997/) | Does Frankl's conjecture extend to infinite lattices with no infinite descending chain? | Yes at regular sizes, no at size ℵ_ω *(the chain version stays open)* |
+| [`mo-59634`](mo-59634/) | Is the volume K of the partition polytopes of random Vandermonde matrices bounded below in terms of n and k? | Yes: K ≥ τ^(−1/2) ≥ ((k−1)/2n)^((k−1)/2), τ = number of spanning trees *(sharp constant open)* |
 | [`mo-481060`](mo-481060/) | Random chords in a circle: which polygons cover the most area? | Limit formula; pentagons ≈ 34.4% *(partial)* |
 | [`mo-347210`](mo-347210/) | A Pólya urn where the extra ball arrives late | Var ≈ 1.785·p(1−p)/d *(partial)* |
 | [`mo-456826`](mo-456826/) | Collecting coupons until the repeats catch up | Sharp transition at mass ½ *(partial)* |

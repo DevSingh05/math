@@ -1,5 +1,12 @@
 # Frankl's conjecture for infinite lattices with the descending chain condition
 
+> **Priority.** A counterexample to the statement for lattices without infinite descending
+> chains was given before us: a Lean 4 disproof by the GitHub user MBMMurad, using a
+> different lattice built from iterated power sets, was merged into the Left to Solve
+> project on 29 November 2026 ([file](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-473997.lean)). We learned of it on 6 December 2026, after publishing this note on 5 December; our first version did not mention it.
+> What this note adds is Theorem A (the statement is true at regular cardinals) and a
+> second, different counterexample at ℵ_ω.
+
 A partial answer to [MathOverflow question 473997](https://mathoverflow.net/questions/473997)
 (Evan Bailey, June 2024, no answers).
 

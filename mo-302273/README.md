@@ -50,3 +50,7 @@ An independent subset dynamic program chooses the two labels of each new column 
 **How far it has been checked.** A written proof, checked line by line by a second reader who re-derived the kernel, the boundary conditions and the recurrence; two independent programs agree with the formula for $N\le6$ and the series and recurrence agree through $N=9$. Not formalised in Lean.
 
 Produced with AI assistants: Codex (OpenAI) found and wrote the proof; Claude (Anthropic) refereed it.
+
+## Related work on Left to Solve (added 6 December 2026)
+
+A Lean 4 file by the GitHub user Genbox, merged 29 November 2026 ([file](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-302273.lean)), checks the three numerical values 2, 8, 144. The generating function and recurrence here are not covered by it.

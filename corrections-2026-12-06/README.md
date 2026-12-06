@@ -35,3 +35,23 @@ files of the Left to Solve repository. It did not cover that project's per-probl
 (`lefttosolve.com/p/<id>/agent.txt`, which carry contributors' notes) or its open pull
 requests, including large batch pull requests whose titles do not name the problem. For any
 problem that is listed on a collaborative proving site, those are now read first.
+
+## Second part: MathOverflow results (added later on 6 December 2026)
+
+After the above, we compared every MathOverflow note in this repository with the Left to
+Solve project. Five more were not first, and two overlap with earlier work:
+
+| Note | Who was first |
+|---|---|
+| [MO 310301](../mo-310301/) | **romechenko**, 28 Nov 2026: Lean proof of the full statement, oddness included |
+| [MO 488756](../mo-488756/) | **rexmhall09**, 28 Nov 2026: Lean proof, same argument |
+| [MO 347002](../mo-347002/) | **alireza-karimi**, 28 Nov 2026: Lean disproof, same idea, different identity |
+| [MO 309660](../mo-309660/) | **ignacio-rocco**, 2 Dec 2026: Lean proof of the conjecture; our note adds which k attain the maximum |
+| [MO 59634](../mo-59634/) | **lozeio**, 1 Dec 2026: the same Vaaler and spanning-tree bound, as a note |
+| [MO 473997](../mo-473997/) | **MBMMurad**, 29 Nov 2026: a different counterexample; the regular-cardinal theorem and the tree example remain ours |
+| [MO 431075](../mo-431075/) | **RiverMint78**, 28 Nov 2026: a different counterexample for another case of the question |
+
+Several other notes now carry a "Related work on Left to Solve" section linking to
+independent or partial results there (MO 267191, 481060, 26799, 486548, 302273, 485791,
+456826, 427292, 499047). Notes with no overlap found: MO 195900, 286057, 78829, 35701,
+347210, 128796.

@@ -123,3 +123,7 @@ Both use only the Python standard library.
 
 Produced with AI assistants: Codex (OpenAI) derived the formula, the seven-side bound and the local simulation;
 Claude (Anthropic) checked the derivation and tested it against a direct simulation of chords.
+
+## Related work on Left to Solve (added 6 December 2026)
+
+Notes on the [problem page](https://lefttosolve.com/p/mo-481060) by davidNbreslauer (1 December 2026) and brownjasonlee (2 December 2026) describe the limit as a radial mixture of Poisson zero-cell laws, with numerics favouring the pentagon, before or around the time of this note. The bound proved here (at most 7 sides) is not in those notes.

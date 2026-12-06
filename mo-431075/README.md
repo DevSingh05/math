@@ -1,5 +1,12 @@
 # A conjectured rational generating function is not always rational
 
+> **Related earlier work.** A negative answer was merged into the Left to Solve project on
+> 28 November 2026: a Lean 4 disproof by the GitHub user RiverMint78, with a different
+> counterexample (radix-1024 weights, for r = 1023, k = 1; [file](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-431075.lean)). The
+> counterexample here is for r = 1 and was found independently; we learned of the earlier
+> one on 6 December 2026. If the question is read for general r, the negative answer was
+> theirs first.
+
 An answer to [MathOverflow question 431075](https://mathoverflow.net/questions/431075)
 (Richard Stanley, 2022, no answers).
 

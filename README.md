@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`37 results` · `15 conjectures disproved` · `17 open questions answered` · `7 checked in Lean 4`
+`32 results` · `14 conjectures disproved` · `13 open questions answered` · `7 checked in Lean 4`
 
 </div>
 
@@ -25,14 +25,14 @@ Each folder is one result: a README with the statement, the proof and how far it
 | [`mo-286057`](mo-286057/) | Does a shuffle that looks random on every 100 points force a giant component? | No: pieces of at most 202 points *(part a)* · **Lean 4** |
 | [`mo-427292`](mo-427292/) | How likely is a Hamilton cycle in the sparsest admissible random graph? | P ~ C/√n, and uniqueness fails |
 | [`mo-302273`](mo-302273/) | Even against odd descents in a two-row table | Exact generating function *(part a)* |
-| [`mo-431075`](mo-431075/) | Is Stanley's coefficient-count generating function always rational? | No: fails for G = 1, 1, 2, 3, 4, 9, 8, 27, … |
+| [`mo-431075`](mo-431075/) | Is Stanley's coefficient-count generating function always rational? | No: fails for G = 1, 1, 2, 3, 4, 9, 8, 27, … *(earlier different counterexample: RiverMint78, 28 Nov 2026)* |
 | [`mo-486548`](mo-486548/) | Which pairs (descent set of w, descent set of w⁻¹) occur? (Stanley) | Almost all: f(n) ∼ 4ⁿ⁻¹ |
 | [`mo-78829`](mo-78829/) | Fewest arrows so every k points have a common successor | 3n for pairs (n ≥ 7), 9n for triples (n ≥ 19) |
-| [`mo-488756`](mo-488756/) | Does adding an element keep an "unfragmented" weighted set unfragmented? | Yes: subsets of fragmented sets are fragmented |
-| [`mo-473997`](mo-473997/) | Does Frankl's conjecture extend to infinite lattices with no infinite descending chain? | Yes at regular sizes, no at size ℵ_ω *(the chain version stays open)* |
-| [`mo-59634`](mo-59634/) | Is the volume K of the partition polytopes of random Vandermonde matrices bounded below in terms of n and k? | Yes: K ≥ τ^(−1/2) ≥ ((k−1)/2n)^((k−1)/2), τ = number of spanning trees *(sharp constant open)* |
-| [`mo-347002`](mo-347002/) | Do all Cayley–Dickson algebras from the sedenions on satisfy the same equations? | No: a 17-variable identity holds in the sedenions and fails in every larger one |
-| [`mo-309660`](mo-309660/) | Largest dimension of the set of real n × n matrices with a symmetric k-th power | n² − n + 1, reached exactly for k ≥ n (n ≥ 3) |
+| [`mo-488756`](mo-488756/) | Does adding an element keep an "unfragmented" weighted set unfragmented? | Yes: subsets of fragmented sets are fragmented *(not first: rexmhall09, 28 Nov 2026)* |
+| [`mo-473997`](mo-473997/) | Does Frankl's conjecture extend to infinite lattices with no infinite descending chain? | Yes at regular sizes, no at size ℵ_ω *(the chain version stays open)* *(earlier different counterexample: MBMMurad, 29 Nov 2026)* |
+| [`mo-59634`](mo-59634/) | Is the volume K of the partition polytopes of random Vandermonde matrices bounded below in terms of n and k? | Yes: K ≥ τ^(−1/2) ≥ ((k−1)/2n)^((k−1)/2), τ = number of spanning trees *(sharp constant open)* *(not first: lozeio, 1 Dec 2026)* |
+| [`mo-347002`](mo-347002/) | Do all Cayley–Dickson algebras from the sedenions on satisfy the same equations? | No: a 17-variable identity holds in the sedenions and fails in every larger one *(not first: alireza-karimi, 28 Nov 2026)* |
+| [`mo-309660`](mo-309660/) | Largest dimension of the set of real n × n matrices with a symmetric k-th power | n² − n + 1, reached exactly for k ≥ n (n ≥ 3) *(conjecture first proved by ignacio-rocco, 2 Dec 2026)* |
 | [`mo-195900`](mo-195900/) | Is there a noncommutative C*-algebra whose elements all have path connected spectrum? | Yes *(first question; the simple case stays open)* |
 | [`mo-481060`](mo-481060/) | Random chords in a circle: which polygons cover the most area? | Limit formula; pentagons ≈ 34.4% *(partial)* |
 | [`mo-347210`](mo-347210/) | A Pólya urn where the extra ball arrives late | Var ≈ 1.785·p(1−p)/d *(partial)* |
@@ -54,7 +54,7 @@ Each folder is one result: a README with the statement, the proof and how far it
 |---|---|---|
 | [`arxiv-2611.10624`](arxiv-2611.10624/) | Kawamura's density conjecture for pinwheel scheduling | False for shortest period 6, 7, 8 |
 | [`mse-886041`](mse-886041/) | Sieve of Eratosthenes collision identity S(k) = T(k) (OEIS A126959) | True for every k |
-| [`mo-310301`](mo-310301/) | Sun: is minus a Legendre-symbol determinant always an odd square for p ≡ 1 (mod 4)? | Yes: square (Wu 2021, new short proof here) and odd (new) |
+| [`mo-310301`](mo-310301/) | Sun: is minus a Legendre-symbol determinant always an odd square for p ≡ 1 (mod 4)? | Yes: square (Wu 2021, new short proof here) and odd (new) *(not first: romechenko, 28 Nov 2026)* |
 | [`oeis-a376842`](oeis-a376842/) | Ripà: phase shifts of integer tetration lie in a set of 21 values (OEIS A376842) | True, but proved earlier by NOELOO6 (30 Nov 2026); independent proof here |
 | [`oeis-a139394`](oeis-a139394/) | Seidov: the n-th prime 6k+1 always comes after the n-th prime 6k−1 (OEIS A139394) | False, but shown earlier by samyycX (30 Nov 2026); we add the first failure n = 11669295395 |
 | [`oeis-a192820`](oeis-a192820/) | Noe: derived Ramanujan primes satisfy π(a(n)) ≤ 7n (OEIS A192820) | True, but proved earlier by diptobiswas (30 Nov 2026); independent proof here |

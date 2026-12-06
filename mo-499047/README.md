@@ -236,3 +236,7 @@ In particular $p_3-p_2=1/280>0$. This disproves global monotonicity and leaves e
 **Prior work.** A comment in the MathOverflow thread already suggests the scale $1/(n\log^2 n)$, without proof. Den Hollander's thesis treats related Green functions and the first-return time (Appendix C), which counts steps and not sites: [thesis](https://www.ilorentz.org/IL-publications/dissertations/sources/DenHollander_1985.pdf). Den Hollander and Weiss, *On the range of a constrained random walk*, J. Appl. Probab. 25 (1988), 451–463, treat the mean and variance of the range of a walk pinned at a given time (abstract read only). A one-dimensional analogue is in [arXiv:2411.18576](https://arxiv.org/abs/2411.18576). Our searches found no local limit theorem, and no tail law, for the range of a planar excursion; they were not exhaustive. If there is one, please open an issue and we will credit it.
 
 Produced with AI assistants: Codex (OpenAI) found and wrote the proofs; Claude (Anthropic) refereed them and fixed wording.
+
+## Related work on Left to Solve (added 6 December 2026)
+
+This result was first announced on our index page on 30 November 2026. Independently, a note on the [problem page](https://lefttosolve.com/p/mo-499047) by davidNbreslauer (30 November 2026, later the same day) gives a window law on a narrower range and an upper bound for P(R = n) by the same route, and says the pointwise asymptotic is not established there.

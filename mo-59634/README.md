@@ -1,5 +1,12 @@
 # A lower bound for the volumes of the partition polytopes of random Vandermonde matrices
 
+> **Priority.** The main bound here, $K_\rho\ge\tau^{-1/2}$ by Vaaler's theorem and the
+> spanning-tree count, and the observation that the constant 6 in the post cannot be right,
+> were posted before us by the GitHub user lozeio on 1 December 2026, as a note on the
+> [Left to Solve problem page](https://lefttosolve.com/p/mo-59634). We learned of it on
+> 6 December 2026, after publishing this note on 5 December; our first version did not
+> mention it. This note is an independent derivation; it is not the first.
+
 An answer to [MathOverflow question 59634](https://mathoverflow.net/questions/59634)
 (asked in 2011, score 11, no answers).
 

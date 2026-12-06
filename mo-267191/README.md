@@ -90,3 +90,7 @@ less often as $n$ grows.
 - Supported by the random test above, beyond the range $n\le 11$ checked in the thread.
 
 Produced with an AI assistant: Claude (Anthropic) found the proof and wrote the check.
+
+## Related work on Left to Solve (added 6 December 2026)
+
+A Lean 4 proof of the statement for all n by the GitHub user Andyi955 was merged on 29 November 2026 ([file](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-267191.lean)), before this note.

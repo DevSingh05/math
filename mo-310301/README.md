@@ -1,5 +1,10 @@
 # A Legendre-symbol determinant of Sun is minus an odd square
 
+> **Priority.** The full statement, including that the square is odd, was proved before us:
+> a Lean 4 proof by the GitHub user romechenko was merged into the Left to Solve project on
+> 28 November 2026 ([file](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-310301.lean)). We learned of it on 6 December 2026, after publishing this note on 5 December; our first version did not mention it.
+> What follows is an independent short written proof; it is not the first proof.
+
 An answer to [MathOverflow question 310301](https://mathoverflow.net/questions/310301)
 (Zhi-Wei Sun, 2018, score 14, no answers).
 

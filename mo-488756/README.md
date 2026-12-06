@@ -1,5 +1,10 @@
 # Unfragmented sets stay unfragmented when an element is added
 
+> **Priority.** This was proved before us, by the same observation that fragmented sets are
+> closed under taking subsets: a Lean 4 proof by the GitHub user rexmhall09 was merged into
+> the Left to Solve project on 28 November 2026 ([file](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-488756.lean)). We learned of it on 6 December 2026, after publishing this note on 5 December; our first version did not mention it.
+> What follows is an independent written proof; it is not the first.
+
 An answer to [MathOverflow question 488756](https://mathoverflow.net/questions/488756)
 (Yu-Fu Shen, March 2025, no answers).
 

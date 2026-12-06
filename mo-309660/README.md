@@ -1,5 +1,11 @@
 # Matrices with a symmetric power: the largest dimension is n² − n + 1
 
+> **Priority.** The conjecture itself (the maximum is n² − n + 1 and is attained at k = n)
+> was proved before us: a Lean 4 proof by the GitHub user ignacio-rocco was merged into the
+> Left to Solve project on 2 December 2026 ([file](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-309660.lean)). We learned of it on 6 December 2026, after publishing this note on 5 December; our first version did not mention it.
+> What this note adds is the exact set of k attaining the maximum (all k ≥ n, and only those
+> when n ≥ 3), and a written proof.
+
 An answer to [MathOverflow question 309660](https://mathoverflow.net/questions/309660)
 (loup blanc, 2018, score 11, no answers).
 

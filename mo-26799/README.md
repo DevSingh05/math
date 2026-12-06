@@ -103,3 +103,7 @@ set $[-2,2]$ for the cubic on 100,000 random $w$ and 2,001 points of the segment
 
 Produced with AI assistants: Codex (OpenAI) found and wrote the proofs; Claude (Anthropic)
 refereed them and wrote the numerical test.
+
+## Related work on Left to Solve (added 6 December 2026)
+
+Notes on the [problem page](https://lefttosolve.com/p/mo-26799) by kenja-b (29 November 2026) and perturbedmuffin (1 December 2026) sketch that the complex cubic case is connected, before this note. The topological description and the count for real quartics given here are not in those notes.

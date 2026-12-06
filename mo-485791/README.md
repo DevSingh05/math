@@ -108,3 +108,7 @@ The argument was found with OpenAI Codex and checked independently with Claude (
 ## Reference
 
 L. A. Shepp, *Covering the circle with random arcs*, Israel J. Math. 11 (1972), 328–345.
+
+## Related work on Left to Solve (added 6 December 2026)
+
+This result was first announced on our index page on 29 November 2026. A Lean 4 proof that E[N] is finite for radius 1/n, by the GitHub user FelixGraeber, was merged on 1 December 2026 ([file](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-485791.lean)). The linear bounds and the case c = 1 here are not covered by it.

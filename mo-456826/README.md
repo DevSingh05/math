@@ -75,3 +75,7 @@ The subset formula was checked against an independent enumeration of stopped wor
 **Checks.** A written proof, read line by line by a second reader. The referee's own programs ([referee_checks.py](referee_checks.py)) confirm: the exact formula against a direct dynamic program on five unequal vectors (for example $(1/2,1/3,1/6)$ gives $\mathbb E N=17/9$); the survival probability for two and three heavy coupons against a numerical solution of the chain to eight digits; $\mathbb E N/n=0.34078$ at $n=10^5$ against the limit $0.340796$ for $a=1/3$; local growth exponents $0.356,0.345,0.339,0.336$ for $n=10^3,\ldots,10^7$ at $a=1/2$, tending to $1/3$; and $4.998,2.000,1.250$ at $a=0.6,0.75,0.9$ against $1/(2a-1)$. Not formalised in Lean.
 
 Produced with AI assistants: Codex (OpenAI) found and wrote the proofs; Claude (Anthropic) refereed them.
+
+## Related work on Left to Solve (added 6 December 2026)
+
+This result was first announced on our index page on 1 December 2026. Independently, notes on the [problem page](https://lefttosolve.com/p/mo-456826) (2 December 2026) contain the same subset recurrence, and a Lean 4 proof of the uniform-case limit by the GitHub user ECqwq was merged on 2 December 2026 ([file](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-456826.lean)).

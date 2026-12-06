@@ -109,3 +109,7 @@ $n=30, 100, 400$; at $n=400$, 299 of 300 random pairs meet the hypotheses.
 
 Produced with an AI assistant: Claude (Anthropic) found the construction and wrote the proof
 and the check.
+
+## Related work on Left to Solve (added 6 December 2026)
+
+A Lean 4 proof that f(n)^(1/n) tends to 4 (the part this note attributes to the MathOverflow thread) by the GitHub user Air-crypto was merged on 29 November 2026 ([file](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-486548.lean)). The sharper asymptotic here is not covered by it.

@@ -1,5 +1,12 @@
 # The sedenions are not the final stop: an identity that fails beyond them
 
+> **Priority.** The conjecture was refuted before us, by the same idea (an alternating
+> identity in 17 variables that holds in dimension 16 and fails in the 32-dimensional
+> algebra): a Lean 4 disproof by the GitHub user alireza-karimi was merged into the Left to
+> Solve project on 28 November 2026 ([file](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-347002.lean)). We learned of it on 6 December 2026, after publishing this note on 5 December; our first version did not mention it.
+> What this note adds is a different explicit identity with its exact value, and the remark
+> that it fails in every later algebra.
+
 An answer to [MathOverflow question 347002](https://mathoverflow.net/questions/347002)
 (asked in 2019, score 15, no answers).
 

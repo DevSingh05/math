@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`35 results` · `15 conjectures disproved` · `17 open questions answered` · `7 checked in Lean 4`
+`36 results` · `15 conjectures disproved` · `18 open questions answered` · `7 checked in Lean 4`
 
 </div>
 
@@ -55,6 +55,7 @@ Each folder is one result: a README with the statement, the proof and how far it
 | [`arxiv-2611.10624`](arxiv-2611.10624/) | Kawamura's density conjecture for pinwheel scheduling | False for shortest period 6, 7, 8 |
 | [`mse-886041`](mse-886041/) | Sieve of Eratosthenes collision identity S(k) = T(k) (OEIS A126959) | True for every k |
 | [`mo-310301`](mo-310301/) | Sun: is minus a Legendre-symbol determinant always an odd square for p ≡ 1 (mod 4)? | Yes: square (Wu 2021, new short proof here) and odd (new) |
+| [`oeis-a330445`](oeis-a330445/) | Kotěšovec: a(n) ~ (n−1)!/(log 2)ⁿ⁻¹ (OEIS A330445) | True, with error O(n^(−1/6) log n) |
 | [`oeis-a016729`](oeis-a016729/) | Recurrence for best additive self-dual codes over GF(4) (OEIS A016729) | False: predicts a(102) = 36, but a(102) ≤ 35 |
 | [`oeis-a234359`](oeis-a234359/) | Sun's conjecture in OEIS A234359 with a = 8, claimed to hold for all n > 5 | False: fails at n = 35408 and n = 39280 |
 | [`oeis-a281648`](oeis-a281648/) | Bernoulli numerators mod n (OEIS A281648) | False at n = 3330 — now cited in the OEIS entry |

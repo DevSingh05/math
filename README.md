@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`32 results` · `14 conjectures disproved` · `13 open questions answered` · `7 checked in Lean 4`
+`33 results` · `15 conjectures disproved` · `13 open questions answered` · `7 checked in Lean 4`
 
 </div>
 
@@ -62,6 +62,7 @@ Each folder is one result: a README with the statement, the proof and how far it
 | [`oeis-a301776`](oeis-a301776/) | Barylski: only seven Goldbach endpoints (OEIS A301776) | At most x·exp(−c√log x) up to x *(partial)* |
 | [`oeis-a330445`](oeis-a330445/) | Kotěšovec: a(n) ~ (n−1)!/(log 2)ⁿ⁻¹ (OEIS A330445) | True, but proved earlier by xor2k (4 Dec 2026); independent proof with error O(n^(−1/6) log n) here |
 | [`oeis-a016729`](oeis-a016729/) | Recurrence for best additive self-dual codes over GF(4) (OEIS A016729) | False: predicts a(102) = 36, but a(102) ≤ 35 |
+| [`oeis-a234963`](oeis-a234963/) | Sun's conjecture in OEIS A234963: a(n) > 0 for all n ≥ 180 | False: fails at n = 28113 |
 | [`oeis-a234359`](oeis-a234359/) | Sun's conjecture in OEIS A234359 with a = 8, claimed to hold for all n > 5 | False: fails at n = 35408 and n = 39280 |
 | [`oeis-a281648`](oeis-a281648/) | Bernoulli numerators mod n (OEIS A281648) | False at n = 3330 — now cited in the OEIS entry |
 | [`oeis-a269400-a272084`](oeis-a269400-a272084/) | Two conjectured lists (OEIS A269400, A272084) | Both incomplete |

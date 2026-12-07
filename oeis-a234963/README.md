@@ -1,6 +1,6 @@
 # A234963: the conjecture a(n) > 0 for n ≥ 180 fails at n = 28113
 
-**Status: disproved by computer search. Every case has a recorded reason; not checked in Lean.**
+**Status: disproved, and checked in Lean 4.** The whole argument, including all 5964 Fermat tests, is kernel-checked: [Lean proof](https://github.com/DevSingh05/calc/tree/main/lean-a234963), built on GitHub Actions ([run 47769709848](https://github.com/DevSingh05/calc/actions/runs/47769709848)); `#print axioms` gives only `propext`, `Classical.choice`, `Quot.sound`.
 
 ## The conjecture
 

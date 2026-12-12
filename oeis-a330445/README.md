@@ -7,7 +7,8 @@
 > have mean log 2, and Abel summation transfers this through log-concave weights. We learned
 > of it on 6 December 2026, after publishing this note on 5 December; our first version
 > wrongly said no proof existed. What this note may add is the explicit error term
-> $O(n^{-1/6}\log n)$ and a short written account.
+> $O(n^{-1/6}\log n)$ and a short written account. A sharper follow-up, the exact second
+> term, the sharp error order $n^{-1/4}$ and its sign bias, is in [Oscillation.md](Oscillation.md).
 
 A proof of the conjecture in [OEIS A330445](https://oeis.org/A330445) (Václav Kotěšovec, 2019),
 which is also the [Left to Solve](https://lefttosolve.com/p/oeis-a330445) problem

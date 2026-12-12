@@ -1,6 +1,6 @@
 # When can the unrestricted part in Question 12 be composite?
 
-**Status: written proof with exact finite checks** (`check_composite.py`, `check_local.py`: 3,648 prime-power comparisons). Claude additionally checked the first table against a separate brute-force computation of the residue criterion for degrees 1 to 10, every position, and m up to 259 (degrees 1 to 4) or 139 (degrees 5 to 10): 10,430 cases, no mismatch. Found with AI assistance (Codex, then checked by Claude). No independent priority confirmation yet.
+**Status: written proof with exact finite checks** (`check_composite.py`, `check_local.py`: 3,648 prime-power comparisons). Claude additionally checked the first table against a separate brute-force computation of the residue criterion for degrees 1 to 10, every position, and m up to 259 (degrees 1 to 4) or 139 (degrees 5 to 10): 10,430 cases, no mismatch. The same kind of check of the Question 11 table (one free size, degrees 1 to 9, every position, m below 200 or 130) gave 9,105 cases, no mismatch. Found with AI assistance (Codex, then checked by Claude). No independent priority confirmation yet.
 
 This note extends [the partition comparison](STATUS.md) from prime to arbitrary unrestricted part sizes. The interval of consecutive sizes matters here. The source asks only for an odd prime satisfying an extra nondivisibility condition. [Binner, Gupta and Upreti, Question 12](https://arxiv.org/pdf/2205.06033)
 

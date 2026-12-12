@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`37 results` · `15 conjectures disproved` · `13 open questions answered` · `8 checked in Lean 4`
+`38 results` · `15 conjectures disproved` · `13 open questions answered` · `8 checked in Lean 4`
 
 </div>
 
@@ -62,6 +62,7 @@ Each folder is one result: a README with the statement, the proof and how far it
 | [`oeis-a301776`](oeis-a301776/) | Barylski: only seven Goldbach endpoints (OEIS A301776) | At most x·exp(−c√log x) up to x *(partial)* |
 | [`oeis-a330445`](oeis-a330445/) | Kotěšovec: a(n) ~ (n−1)!/(log 2)ⁿ⁻¹ (OEIS A330445) | True, but proved earlier by xor2k (4 Dec 2026); independent proof with error O(n^(−1/6) log n) here |
 | [`oeis-a016729`](oeis-a016729/) | Recurrence for best additive self-dual codes over GF(4) (OEIS A016729) | False: predicts a(102) = 36, but a(102) ≤ 35 |
+| [`arxiv-2205.06033`](arxiv-2205.06033/) | Binner, Gupta and Upreti (2022), Questions 4, 11, 12 on partitions with perfect-power frequencies | Q12 yes (Lean-checked injection); Q4 sharp cutoff 2t+1; Q11 classified for t = 3 |
 | [`oeis-a228993`](oeis-a228993/) | Kimberling's conjecture in OEIS A228993: every irrational x in (3,4) has the same limit under the continued-fraction transform | Partial: all starts agree to 160 decimals after 8 steps; transform injective |
 | [`oeis-a399325`](oeis-a399325/) | Sharma's conjecture in OEIS A399325: odd numbers ≤ X reaching 1 under 7x+1 number X^(0.3735…+o(1)) | Partial: at least c·X^(1/4) |
 | [`iis-n-00003`](iis-n-00003/) | Is It Solved IIS-N-00003: a prime in (k/2, k/2+√k log k] divides C(n,k) for 2k ≤ n < k² | Partial: true for a density-one set of k; worst case ~ √k/2 primes |

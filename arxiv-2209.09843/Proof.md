@@ -1,4 +1,13 @@
-# Letac's dice problem for four equally likely maxima and one lighter label
+# Letac's dice problem
+
+These notes give partial results on the [unfair 0–1 polynomial conjecture](https://arxiv.org/pdf/2209.09843#page=2). The full conjecture remains open here. The first three results work with any probabilities and use the polynomial recording the attainable sums.
+
+* [Ramification and support blocks](Inertia.md) give a criterion in terms of repeated roots modulo primes. In particular a squarefree binary polynomial with cube-free absolute discriminant is fair.
+* [Allocation of roots and products of trinomials](Trinomials.md) give a Galois criterion and an infinite family, allowing arbitrarily many primitive trinomial factors of distinct top degrees.
+* [Doubled exponents](Double.md) and [tripled exponents](Triple.md) allow mixtures of primitive, doubled and tripled trinomials when the base noncyclotomic degrees are distinct and at least five.
+* The five-label proof below and its [spacing extension](Spacing.md) instead impose a condition on one die. They require exactly one submaximal label on that die.
+
+## Four equally likely maxima and one lighter label
 
 **Proposed theorem.** Suppose two independent dice have finite integer supports. One die has exactly five labels. Four have the same probability and the fifth has a strictly smaller positive probability. Then the sum cannot be uniform on its support. There is no bound on the second die or on the spacing of either support.
 

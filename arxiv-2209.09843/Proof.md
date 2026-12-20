@@ -4,7 +4,9 @@
 
 This is a special case of [Letac's problem, Ghidelli, Conjectures 1.1 and 1.2](https://arxiv.org/pdf/2209.09843#page=2), listed at [Left to Solve](https://lefttosolve.com/p/arxiv-2209.09843). The starting point is [twinheterodox, *One lighter label in Letac's dice problem*, v1, pp. 1–2](https://hexagonmath.org/pdf/2612.03716v1#page=2), referred to below as **OL**. That paper identifies the irregular four-unit configuration as the smallest one remaining after its spacing theorems. We resolve that configuration by comparing five coefficients. In particular, in the one-lighter-label setting a counterexample would need at least five maxima on that die.
 
-The general conjecture and the case of arbitrarily many irregularly spaced maxima remain open here. This is a written proof pending independent review. [FiveLabels.lean](FiveLabels.lean) and [LongGap.lean](LongGap.lean) check the final integer obstructions, and [verify.py](verify.py) gives a separate finite check.
+The general conjecture and the case of arbitrarily many irregularly spaced maxima remain open here. The [companion note](Spacing.md) gives a necessary condition for any number of maxima and one lighter label. If $r$ is the first gap between maxima, $m$ is the span and $t$ is the lighter label's distance from the nearer endpoint, then $mr<9t^2$.
+
+These are written proofs pending independent review. [FiveLabels.lean](FiveLabels.lean) and [LongGap.lean](LongGap.lean) check the final integer obstructions, and [verify.py](verify.py) gives a separate finite check.
 
 ## 1. Setup and results used
 
@@ -179,4 +181,4 @@ Equation (10) now gives $|H_1|\ge5$. The only possibility in (9) is $H_1=5$ and 
 
 ## Verification and scope
 
-The argument is uniform in all integer gaps and the degree of the second factor. It does not assume a bound on the number of representations of a sum. The Lean files check the integer inequalities after coefficient extraction. They do not formalize the cited theorems or the polynomial argument. The Python verifier independently enumerates the resulting small integer obstruction. No claim is made here about five-label dice with two or more submaximal labels, or about arbitrary larger supports.
+The argument is uniform in all integer gaps and the degree of the second factor. It does not assume a bound on the number of representations of a sum. The Lean files check the integer inequalities after coefficient extraction. They do not formalize the cited theorems or the polynomial argument. The Python verifier independently enumerates the resulting small integer obstruction. Both this result and the [spacing bound](Spacing.md) require a single submaximal label on the specified die.

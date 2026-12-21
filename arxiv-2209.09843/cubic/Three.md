@@ -1,0 +1,29 @@
+# Three positive probabilities on each die
+
+**Proposed theorem.** Let $X,Y$ be independent integer-valued random variables of finite nonempty support. Suppose each uses at most three distinct positive probability values, with no bound on the number of labels carrying a value. If $X+Y$ is uniform on its support, both $X$ and $Y$ are uniform on theirs, and every attainable sum occurs in exactly one way.
+
+This treats a special case of [Letac's problem, Ghidelli Conjectures 1.1 and 1.2](https://arxiv.org/pdf/2209.09843#page=2). Our main prior input is [twinheterodox, *Three probability values in Letac's dice problem*, v1](https://hexagonmath.org/pdf/2612.03877v1), abbreviated TP. Its Theorem 1 proves that any counterexample in this setting would have exactly three weights per die, each triple forming a rational basis of the same cubic field with one real embedding. We use that theorem as stated. Its Theorem 2 additionally assumes at most four representations of a sum to deduce fairness. The proof here removes that bound. The full problem with arbitrary numbers of probability values remains open here.
+
+## Proof guide
+
+Translate each minimum label to zero, divide weights by the maximum on that die and write $A,B$ for their generating polynomials. Every pair of maxima has weight one. The least sum has only one representation and weight at most one. Uniformity thus forces every attainable sum to have weight one, including both extreme sums. The factors are monic, have constant term one and their product $C$ is binary. If one is already binary, ordinary division gives the other integral, hence binary. Suppose both are unfair. Apply TP Theorem 1 to these normalized weights (rescaling by the probabilities at label zero preserves the field and basis property).
+
+Let $f$ be the first lighter label after orienting toward the earlier end. Then $a=A_f$, $b=B_f=1-a$ are irrational. Denote the two remaining fractional weights by $u,v$, their first positions by $p,q$, and let $w=ab$. The cubic of $a$ is $X^3-TX^2+LX-N$ with negative discriminant. Put $\lambda=L-\binom T2=-\tfrac12\operatorname{Tr}(a^2-a)$.
+
+1. [Trace.md](Trace.md) proves a general trace bound via independent reversals of rational irreducible factors of the sum polynomial. This part allows arbitrary weights. It uses the reversal identity appearing in [Baravelli, §1](https://hexagonmath.org/pdf/2611.00674v3) and builds on the use of difference weights in [the totally real paper](https://hexagonmath.org/pdf/2612.00827v1).
+2. [Shares.md](Shares.md) shows that rational common factors can be reversed in the weight classes themselves. It transfers the trace bound to the weight contributed on one side at ordinary early sums. We get $T\in\{1,2\}$ and $\lambda\ge2$. Unless $p=q=2f$, the only possible initial pair is $\{t^2,t^3\}$ with $t^3+t^2=1$.
+3. [Band.md](Band.md) extends this comparison to sums below $3f$ when both new weights are late and $u+v$ is not affine in $a$. The key is that the lower unit indicators agree after reversal of just the primitive factors, so quadratic terms cancel against the trace of $ab$.
+4. [Early.md](Early.md) excludes $p=q<2f$ by integrality and excludes $p=q=2f$ using the extended comparison and the precise shifts of the indicator polynomials. A final arithmetic reduction leaves nine possible sets of integers, all excluded by [early.py](early.py).
+5. [Late.md](Late.md) treats $p=2f<q$ and the opposite ordering by interchange. Using the shift identities in TP §4, [late.py](late.py) enumerates 18 initial case/table pairs, with no restriction on numbers of representations. Thirteen can supply every weight class pair. After the first discrepancy test and comparison at $3f$, only three weight tables remain, each in two possible order cases. At the first position $q$ of the additional weight of the second die, the row forces a count at $q+f$ not present in any allowed row. The argument also shows why $q$ cannot be arbitrarily late.
+
+These exhaust all orders of first occurrence. With both dice fair, uniformity forces multiplicity one since the least total has multiplicity one.
+
+## Checks, dependencies and status
+
+Run `python3 early.py`, `python3 late.py` and `python3 check_late.py` from this directory with assertions enabled. These use only the Python standard library. The [second implementation](check_late.py) uses a different power basis and splits the eight counts into two groups of four to test the late rows independently. The interval tests, vector operations and enumeration are exact. The enumeration does not test a finite range of label spacings. It tests the finitely many weight possibilities left by the written argument, allowing every nonnegative integer row of total weight one for each. It uses positive weights, so each list terminates.
+
+[Cubic.lean](Cubic.lean) checks nine auxiliary facts. In particular it verifies the second-order product and trace identities over a commutative ring with a cube-zero element, used here with the class of $x^f$ modulo $x^{3f}$. The [separate input check](field_check.py), run with Python 3 and SymPy, repeats the 972 polynomial eliminations in TP §3. It tests the finite part of the earlier field reduction.
+
+The proof is proposed for independent review. The reduction to a cubic field relies on TP Theorem 1, a recent preprint whose general field result is not fully formalized in its accompanying Lean archive. The trace and shift arguments here are written mathematics. The finite scripts check only the listed arithmetic steps. In particular the orientation and transfer of weight-class indicators in [Band.md](Band.md), the case of half-integral quadratic coordinates in [Early.md](Early.md) and the shift at $q+f$ in [Late.md](Late.md) are worth checking separately.
+
+I found no earlier resolution of the unrestricted three-against-three case in the sources inspected. Priority and correctness remain to be independently verified.

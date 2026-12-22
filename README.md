@@ -50,6 +50,8 @@ Each folder is one result: a README with the statement, the proof and how far it
 | [`mo-26799`](mo-26799/) | Polynomials with roots of all derivatives in convex position | Real quartics: exactly 8 components *(partial)* |
 | [`mo-35701`](mo-35701/) | Is Hⁿ characteristic in Gⁿ if H² is characteristic in G²? | Yes, for finite groups |
 
+Code for the tensor results: [`lasertensor`](https://github.com/DevSingh05/lasertensor) (`pip install lasertensor`), the laser method and matrix-multiplication rates with exact certificates.
+
 ### Scheduling & number theory
 
 | | Conjecture | What we show |

@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`42 results` · `15 conjectures disproved` · `13 open questions answered` · `8 checked in Lean 4`
+`44 results` · `15 conjectures disproved` · `13 open questions answered` · `8 checked in Lean 4`
 
 </div>
 
@@ -43,6 +43,8 @@ Each folder is one result: a README with the statement, the proof and how far it
 | | Question | What we show |
 |---|---|---|
 | [`mo-128796`](mo-128796/) | Infinitely many planets on a line: when is the first collision? | T = (ln 1/ε + ½ ln ln 1/ε)/√(7ζ(3)) + c, c ≈ −0.0971 |
+| [`tensor-geometry`](https://github.com/DevSingh05/tensor-geometry) | How fast does the W-tensor convert into matrix multiplication? | 0.4271 ≤ r(W) ≤ 4/9 assuming ω = 9/4; r(W) ≥ 0.4142 unconditionally |
+| [`tensor-geometry`](https://github.com/DevSingh05/tensor-geometry) | Conversion rates of small tensors | Null algebra: rate exactly 1/2 + (log₂ q)/4, unconditionally; equal ranks do not fix the rate (under the rectangular exponent) |
 | [`mse-2922967`](mse-2922967/) | Lyapunov equation: is ‖P‖ = 1/(−2 tr A) always attainable? | Yes, and it is the minimum of ‖P‖ |
 | [`mo-267191`](mo-267191/) | Can a and b be inverted by one conjugation if [a,b] moves ≤ 4 points? | Yes, for all n (short proof via genus-2 curves) |
 | [`mo-26799`](mo-26799/) | Polynomials with roots of all derivatives in convex position | Real quartics: exactly 8 components *(partial)* |

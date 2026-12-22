@@ -7,7 +7,7 @@
 <meta name="description" content="Open conjectures and questions from research papers, the OEIS and MathOverflow, worked out by proof or counterexample, each with a check you can run yourself.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 /* A research log in a single dark theme: serif headlines, mono for the numbers that settle each question.
    Highlights first, then a ledger by field. Entry markup: <article class="entry" data-k="lean comp proof">. */
@@ -19,6 +19,7 @@
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
   --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --math:"STIX Two Text","Cambria Math","Times New Roman",serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -66,7 +67,8 @@ h2 .n{font:500 .78rem/1 var(--mono);color:var(--mute);letter-spacing:.06em}
 .btn.main:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .wit{display:flex;flex-direction:column;gap:8px;min-width:0}
 .wit small{font:500 .68rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.wit .big,.wit .big[style]{font:500 1.05rem/1.4 var(--mono)!important;color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.wit .big,.wit .big[style]{font:500 1.22rem/1.35 var(--math)!important;color:var(--ink);overflow-wrap:break-word;text-wrap:balance;font-variant-numeric:lining-nums}
+.wit sup,.say sup,.note sup{font-size:.68em;line-height:0;vertical-align:.5em}
 .wit .note{font-size:.84rem;color:var(--soft);margin:0}
 .how{display:flex;align-items:center;gap:8px;font-size:.8rem;line-height:1.3;color:var(--mute);margin-top:4px}
 .dot{width:8px;height:8px;border-radius:2px;flex:none}
@@ -80,14 +82,14 @@ h2 .n{font:500 .78rem/1 var(--mono);color:var(--mute);letter-spacing:.06em}
 .features .entry .text{display:flex;flex-direction:column;min-width:0}
 .features .entry .links{margin-top:auto;padding-top:16px}
 .features .entry .wit{order:-1;margin:-28px -28px 0;padding:22px 28px 20px;background:var(--raise);border-bottom:1px solid var(--line)}
-.features .entry .wit .big,.features .entry .wit .big[style]{font:500 clamp(1.25rem,2.4vw,1.6rem)/1.3 var(--mono)!important;letter-spacing:-.01em}
+.features .entry .wit .big,.features .entry .wit .big[style]{font:500 clamp(1.4rem,2.6vw,1.8rem)/1.25 var(--math)!important}
 .features .entry h3{font-size:1.55rem}
 .features .entry:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;padding:40px}
 .features .entry:first-child h3{max-width:26ch}
 .features .entry:first-child .wit{order:0;margin:0;background:none;border:0;padding:0 0 0 32px;border-left:1px solid var(--line);justify-content:center}
 .features .entry:first-child h3{font-size:clamp(1.75rem,3vw,2.3rem);line-height:1.12}
 .features .entry:first-child .say{font-size:1.02rem}
-.features .entry:first-child .wit .big,.features .entry:first-child .wit .big[style]{font-size:clamp(1.3rem,2.3vw,1.75rem)!important}
+.features .entry:first-child .wit .big,.features .entry:first-child .wit .big[style]{font-size:clamp(1.6rem,2.8vw,2.2rem)!important}
 
 /* toolbar */
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:56px}
@@ -104,7 +106,7 @@ h2 .n{font:500 .78rem/1 var(--mono);color:var(--mute);letter-spacing:.06em}
 
 /* ledger */
 .list{display:flex;flex-direction:column}
-.list .entry{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:36px;padding:26px 0;border-bottom:1px solid var(--line)}
+.list .entry{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:36px;padding:26px 0;border-bottom:1px solid var(--line)}
 .list .entry .text{min-width:0}
 .list .entry .wit{padding-left:22px;border-left:1px solid var(--line)}
 .list .say.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -308,10 +310,10 @@ footer .qed{font:400 2rem/1 var(--serif);color:var(--mute)}
     <span class="verdict v-ans">Answered further</span>
     <h3>Descents of a permutation and of its inverse: almost every pair occurs</h3>
     <p class="src"><a href="https://mathoverflow.net/questions/486548">MathOverflow 486548</a> · asked by Richard Stanley in 2025 · strengthens the answer in the thread</p>
-    <p class="say">A permutation has a set of places where it goes down, and so does its inverse. Which pairs of sets can occur together? There are 4ⁿ⁻¹ pairs in all. It was known that enough occur to give growth rate 4. We show nearly all of them occur: the missing share shrinks exponentially fast, with a simple explicit condition that guarantees a pair occurs.</p>
+    <p class="say">A permutation has a set of places where it goes down, and so does its inverse. Which pairs of sets can occur together? There are 4<sup>n−1</sup> pairs in all. It was known that enough occur to give growth rate 4. We show nearly all of them occur: the missing share shrinks exponentially fast, with a simple explicit condition that guarantees a pair occurs.</p>
     <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-486548">Repository</a></div>
   </div>
-  <div class="wit"><small>Number of pairs that occur</small><div class="big m">f(n) ∼ 4ⁿ⁻¹</div><p class="note">Previously known: f(n) ≥ 4ⁿ⁻¹ / n².</p><div class="how"><i class="dot d-proof"></i>Written proof, with an exhaustive check for n ≤ 9</div></div>
+  <div class="wit"><small>Number of pairs that occur</small><div class="big m">f(n) ∼ 4<sup>n−1</sup></div><p class="note">Previously known: f(n) ≥ 4<sup>n−1</sup> / n².</p><div class="how"><i class="dot d-proof"></i>Written proof, with an exhaustive check for n ≤ 9</div></div>
 </article>
 <article class="entry" data-k="proof comp">
   <div class="text">
@@ -397,24 +399,24 @@ footer .qed{font:400 2rem/1 var(--serif);color:var(--mute)}
     <p class="say">If shuffling by a then b differs from b then a in at most four places, is there one relabelling that turns both a and b into their reverses? Yes, always. The proof turns the pair into a surface with two holes and uses its built-in half-turn symmetry. With five places the surface has three holes and the claim fails. A combinatorial proof was also claimed in a 2018 preprint.</p>
     <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-267191">Repository</a></div>
   </div>
-  <div class="wit"><small>For all n</small><div class="big m">z⁻¹az = a⁻¹ and z⁻¹bz = b⁻¹</div><p class="note">Whenever [a, b] moves at most 4 points.</p><div class="how"><i class="dot d-proof"></i>Written proof, with a random test up to n = 40</div></div>
+  <div class="wit"><small>For all n</small><div class="big m">z<sup>−1</sup>az = a<sup>−1</sup> and z<sup>−1</sup>bz = b<sup>−1</sup></div><p class="note">Whenever [a, b] moves at most 4 points.</p><div class="how"><i class="dot d-proof"></i>Written proof, with a random test up to n = 40</div></div>
 </article>
 <article class="entry" data-k="proof">
   <div class="text">
     <span class="verdict v-ans">Answered</span>
     <h3>Characteristic subgroups in copies of a finite group: two copies decide it</h3>
     <p class="src"><a href="https://mathoverflow.net/questions/35701">MathOverflow 35701</a> · asked by Vipul Naik in 2010, score 21, unanswered · the finite case</p>
-    <p class="say">A subgroup H of G is characteristic if every symmetry of G maps it to itself. Is Hⁿ then characteristic in Gⁿ? Not always, even for two copies. For finite groups we show two copies are the whole test: if H × H is characteristic in G × G, then Hⁿ is characteristic in Gⁿ for every n. For infinite groups this is known to fail.</p>
+    <p class="say">A subgroup H of G is characteristic if every symmetry of G maps it to itself. Is H<sup>n</sup> then characteristic in G<sup>n</sup>? Not always, even for two copies. For finite groups we show two copies are the whole test: if H × H is characteristic in G × G, then H<sup>n</sup> is characteristic in G<sup>n</sup> for every n. For infinite groups this is known to fail.</p>
     <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-35701">Repository</a><a class="btn" href="https://isitsolved.com/journal/fc4d0d7110fa">Write-up</a></div>
   </div>
-  <div class="wit"><small>Finite groups</small><div class="big m">H² char in G² ⟹ Hⁿ char in Gⁿ</div><p class="note">For every n ≥ 1. Also gives a finite test inside G, and extends to groups with both chain conditions on normal subgroups.</p><div class="how"><i class="dot d-proof"></i>Written proof · GAP check to order 16</div></div>
+  <div class="wit"><small>Finite groups</small><div class="big m">H² char in G² ⟹ H<sup>n</sup> char in G<sup>n</sup></div><p class="note">For every n ≥ 1. Also gives a finite test inside G, and extends to groups with both chain conditions on normal subgroups.</p><div class="how"><i class="dot d-proof"></i>Written proof · GAP check to order 16</div></div>
 </article>
 <article class="entry" data-k="proof comp">
   <div class="text">
     <span class="verdict v-part">Partial answer</span>
     <h3>Polynomials whose roots stay in convex position under differentiation</h3>
     <p class="src"><a href="https://mathoverflow.net/questions/26799">MathOverflow 26799</a> · asked by Roland Bacher in 2010, score 21, unanswered · degrees 3 and 4</p>
-    <p class="say">Take polynomials where the roots form a convex polygon, and so do the roots of each derivative. Bacher showed the real ones of degree n fall into at least 2ⁿ⁻¹ separate families and asked if there are more. For degree 4 there are exactly 8, no more, told apart by three signs. For complex cubics the space is connected, as he guessed.</p>
+    <p class="say">Take polynomials where the roots form a convex polygon, and so do the roots of each derivative. Bacher showed the real ones of degree n fall into at least 2<sup>n−1</sup> separate families and asked if there are more. For degree 4 there are exactly 8, no more, told apart by three signs. For complex cubics the space is connected, as he guessed.</p>
     <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-26799">Repository</a></div>
   </div>
   <div class="wit"><small>Real quartics</small><div class="big m">exactly 8 components</div><p class="note">Each one is a copy of ℝ⁴. Degree 5 and up is open.</p><div class="how"><i class="dot d-proof"></i>Written proof, with a numerical check</div></div>
@@ -437,7 +439,7 @@ footer .qed{font:400 2rem/1 var(--serif);color:var(--mute)}
     <p class="say">Put a planet at every whole number on a line, all at rest, and nudge the middle one by ε. Gravity makes the row unstable and two planets eventually collide. For a small nudge the first collision comes at the time shown, with an error that tends to zero. Which pair collides first is still unproved: the nudged planet and its right-hand neighbour provably take the lead, and win in every simulation, but by a shrinking margin.</p>
     <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-128796">Repository</a><a class="btn" href="https://isitsolved.com/journal/f728e823e89b">Write-up</a></div>
   </div>
-  <div class="wit"><small>Time of first collision</small><div class="big m">(ln 1/ε + ½ ln ln 1/ε) / √(7ζ(3)) + c</div><p class="note">√(7ζ(3)) ≈ 2.90 and c ≈ −0.0971, an explicit integral. Simulated down to ε = 10⁻¹⁰⁰⁰⁰⁰.</p><div class="how"><i class="dot d-proof"></i>Written proof, with independent simulation</div></div>
+  <div class="wit"><small>Time of first collision</small><div class="big m">(ln 1/ε + ½ ln ln 1/ε) / √(7ζ(3)) + c</div><p class="note">√(7ζ(3)) ≈ 2.90 and c ≈ −0.0971, an explicit integral. Simulated down to ε = 10<sup>−100000</sup>.</p><div class="how"><i class="dot d-proof"></i>Written proof, with independent simulation</div></div>
 </article>
 </div>
 </section>
@@ -702,10 +704,10 @@ footer .qed{font:400 2rem/1 var(--serif);color:var(--mute)}
     <span class="verdict v-old">Found earlier by others</span>
     <h3>Kot&#283;&scaron;ovec's asymptotic for a logarithmic generating function</h3>
     <p class="src"><a href="https://oeis.org/A330445">OEIS A330445</a> · conjectured by Václav Kotěšovec in 2019 · a <a href="https://lefttosolve.com/p/oeis-a330445">Left to Solve</a> problem</p>
-    <p class="say">The sequence with generating function Σ log(1 + (eˣ − 1)ᵏ)/k was conjectured to grow like (n − 1)!/(log 2)ⁿ⁻¹. True, but we were not first: xor2k submitted a full Lean proof on 4 December 2026, a day before Codex found this one independently. The coefficients are a smooth average of a jumpy count (odd divisors minus even divisors) whose mean is exactly log 2; the classical bound in the divisor problem controls the rest. Convergence is slow: the ratio is still 4% off at n = 400. New: the exact second term, an oscillation of size n<sup>−1/4</sup>, and its sign bias: the approximation falls short for a limiting share of n between 50.020% and 50.024%.</p>
+    <p class="say">The sequence with generating function Σ log(1 + (eˣ − 1)ᵏ)/k was conjectured to grow like (n − 1)!/(log 2)<sup>n−1</sup>. True, but we were not first: xor2k submitted a full Lean proof on 4 December 2026, a day before Codex found this one independently. The coefficients are a smooth average of a jumpy count (odd divisors minus even divisors) whose mean is exactly log 2; the classical bound in the divisor problem controls the rest. Convergence is slow: the ratio is still 4% off at n = 400. New: the exact second term, an oscillation of size n<sup>−1/4</sup>, and its sign bias: the approximation falls short for a limiting share of n between 50.020% and 50.024%.</p>
     <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a330445">Repository</a><a class="btn" href="https://isitsolved.com/journal/8887ca879325">Write-up</a><a class="btn" href="https://isitsolved.com/journal/9ca9dfc580f2">Second term</a></div>
   </div>
-  <div class="wit"><small>Result</small><div class="big m">a(n) = (n − 1)!/(log 2)ⁿ⁻¹ · (1 + O(n<sup>−1/6</sup> log n))</div><p class="note">first proved by xor2k (Left to Solve, 4 Dec 2026); independent proof with an explicit error term here</p><div class="how"><i class="dot d-proof"></i>Written proof; the divisor identity is checked in Lean and exactly for n ≤ 36</div></div>
+  <div class="wit"><small>Result</small><div class="big m">a(n) = (n − 1)!/(log 2)<sup>n−1</sup> · (1 + O(n<sup>−1/6</sup> log n))</div><p class="note">first proved by xor2k (Left to Solve, 4 Dec 2026); independent proof with an explicit error term here</p><div class="how"><i class="dot d-proof"></i>Written proof; the divisor identity is checked in Lean and exactly for n ≤ 36</div></div>
 </article>
 <article class="entry" data-k="proof comp">
   <div class="text">
@@ -722,17 +724,17 @@ footer .qed{font:400 2rem/1 var(--serif);color:var(--mute)}
     <span class="verdict v-old">Found earlier by others</span>
     <h3>The 6k + 1 primes do overtake the 6k − 1 primes</h3>
     <p class="src"><a href="https://oeis.org/A139394">OEIS A139394</a> · conjectured by Zak Seidov in 2008 · a <a href="https://lefttosolve.com/p/oeis-a139394">Left to Solve</a> problem</p>
-    <p class="say">The conjecture: the n-th prime of the form 6k + 1 always comes after the n-th prime of the form 6k − 1, apart from five small ties. It holds for the first eleven billion n and then fails. This is the famous prime race modulo 3, where the lead first changes near 6·10¹¹ (Bays and Hudson, 1978); samyycX connected it to this entry on 30 November 2026, a week before our helper did so independently. What we add is the exact first failure.</p>
+    <p class="say">The conjecture: the n-th prime of the form 6k + 1 always comes after the n-th prime of the form 6k − 1, apart from five small ties. It holds for the first eleven billion n and then fails. This is the famous prime race modulo 3, where the lead first changes near 6·10<sup>11</sup> (Bays and Hudson, 1978); samyycX connected it to this entry on 30 November 2026, a week before our helper did so independently. What we add is the exact first failure.</p>
     <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a139394">Repository</a><a class="btn" href="https://isitsolved.com/journal/aba85adbdf07">Write-up</a></div>
   </div>
-  <div class="wit"><small>First failure</small><div class="big m">n = 11,669,295,395</div><p class="note">the n-th prime 6k + 1 is 608981813017; the n-th prime 6k − 1 is 608981813123</p><div class="how"><i class="dot d-comp"></i>Exhaustive sieve to 6·10¹¹, plus an independent prime count</div></div>
+  <div class="wit"><small>First failure</small><div class="big m">n = 11,669,295,395</div><p class="note">the n-th prime 6k + 1 is 608981813017; the n-th prime 6k − 1 is 608981813123</p><div class="how"><i class="dot d-comp"></i>Exhaustive sieve to 6·10<sup>11</sup>, plus an independent prime count</div></div>
 </article>
 <article class="entry" data-k="proof comp">
   <div class="text">
     <span class="verdict v-old">Found earlier by others</span>
     <h3>The phase shifts of power towers take only 21 values</h3>
     <p class="src"><a href="https://oeis.org/A376842">OEIS A376842</a> · conjectured by Marco Ripà in 2024 · a <a href="https://lefttosolve.com/p/oeis-a376842">Left to Solve</a> problem</p>
-    <p class="say">The last digits of the power towers n, nⁿ, n^(nⁿ), … freeze one block at a time. Look at the first digit that has not frozen yet and record how it changes from one tower to the next: the changes repeat with period 1, 2 or 4. Ripà conjectured that, of the 33 patterns that are possible a priori, only 21 ever occur. True, but we were not first: NOELOO6 posted a proof and a full Lean formalisation on 30 November 2026, six days before ours. Our write-up is an independent proof: the powers of 2 and of 5 in the difference of consecutive towers grow along straight lines, and the pattern is decided by which line is lower.</p>
+    <p class="say">The last digits of the power towers n, n<sup>n</sup>, n^(n<sup>n</sup>), … freeze one block at a time. Look at the first digit that has not frozen yet and record how it changes from one tower to the next: the changes repeat with period 1, 2 or 4. Ripà conjectured that, of the 33 patterns that are possible a priori, only 21 ever occur. True, but we were not first: NOELOO6 posted a proof and a full Lean formalisation on 30 November 2026, six days before ours. Our write-up is an independent proof: the powers of 2 and of 5 in the difference of consecutive towers grow along straight lines, and the pattern is decided by which line is lower.</p>
     <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a376842">Repository</a><a class="btn" href="https://isitsolved.com/journal/3e2af22f1888">Write-up</a></div>
   </div>
   <div class="wit"><small>Result</small><div class="big m">only 21 of 33 patterns occur, for every base n</div><p class="note">first proved by NOELOO6 (Left to Solve, 30 Nov 2026); independent proof here</p><div class="how"><i class="dot d-proof"></i>Written proof, with every step checked for all bases below one million</div></div>
@@ -788,6 +790,12 @@ footer .qed{font:400 2rem/1 var(--serif);color:var(--mute)}
     if(t.startsWith('Disproved')){const m=t.match(/×(\d+)/);st.disproved+=m?+m[1]:1}
     else if(t.startsWith('Partial'))st.partial++; else if(!t.startsWith('New'))st.answered++;});
   const bs=document.querySelectorAll('.stat b');['problems','disproved','answered','partial','lean'].forEach((k,i)=>{if(bs[i])bs[i].textContent=st[k]});
+  // Formulas break only at spaces, never inside a term such as 1/ε.
+  document.querySelectorAll('.wit .big').forEach(b=>{
+    const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(t=>{const parts=t.nodeValue.split(/(\s+)/);if(parts.length<2)return;const f=document.createDocumentFragment();
+      parts.forEach(x=>{if(!x)return;if(/^\s+$/.test(x))f.append(x);else{const s=document.createElement('span');s.style.whiteSpace='nowrap';s.textContent=x;f.append(s)}});t.replaceWith(f)});
+  });
   // Long summaries in the ledger open on request.
   document.querySelectorAll('.list .say').forEach(p=>{
     p.classList.add('clamp');

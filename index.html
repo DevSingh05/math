@@ -2,129 +2,192 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Math collection · Dev Singh</title>
-<meta name="description" content="Open conjectures and questions settled by counterexample or proof, each with a public proof or a check you can run yourself.">
+<meta name="description" content="Open conjectures and questions from research papers, the OEIS and MathOverflow, worked out by proof or counterexample, each with a check you can run yourself.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
-/* Layout: a cobalt graph-paper masthead, then a ledger of verdicts. Each entry puts the witness (the actual number) in its own panel. */
+/* A research log in a single dark theme: serif headlines, mono for the numbers that settle each question.
+   Highlights first, then a ledger by field. Entry markup: <article class="entry" data-k="lean comp proof">. */
 :root{
-  --blue:#1f3fd6; --blue-deep:#142a9c; --on-blue:#ffffff; --on-blue-soft:#cfd8ff;
-  --bg:#eef1f8; --card:#ffffff; --ink:#131a33; --soft:#4a5372; --mute:#7a829e; --line:#dde2f0;
-  --panel:#f3f5fd; --panel-ink:#142a9c;
-  --false:#d6336c; --false-bg:#fde8ef; --ans:#0b7a75; --ans-bg:#dff5f3; --old:#6b7280; --old-bg:#eceef3;
-  --lean:#1b7f4b; --comp:#1f3fd6; --proof:#9a5b00;
-  --display:"Space Grotesk",system-ui,sans-serif; --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme:dark){:root{
-  --blue:#2a47d8; --blue-deep:#101c63; --on-blue:#ffffff; --on-blue-soft:#c3ccff;
-  --bg:#0c1022; --card:#141a33; --ink:#eef0fb; --soft:#b3badb; --mute:#8089ad; --line:#252d52;
-  --panel:#0f1530; --panel-ink:#aab8ff;
-  --false:#ff7aa5; --false-bg:#3a1226; --ans:#5fd6cf; --ans-bg:#0d2f2e; --old:#a3a9bd; --old-bg:#222842;
-  --lean:#6fdc9f; --comp:#93a6ff; --proof:#f0b860;
+  --bg:#111113; --surface:#18181b; --raise:#1c1c20; --ink:#f1efe8; --soft:#c5c2b9; --mute:#8e8b84; --line:#2a2a2e; --line-2:#3a3a40;
+  --accent:#fb8a5c; --false:#fb8a5c; --ans:#4fd1c1; --new:#a5b4fc; --part:#e8b04a; --old:#a8a29e;
+  --lean:#6ee7a0; --comp:#8fb3ff; --proof:#e8b04a;
   color-scheme:dark;
-}}
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit}
-.wrap{max-width:980px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
-/* masthead */
-.mast{background:
-   linear-gradient(var(--blue-deep),transparent 140%),
-   linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/28px 28px,
-   linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/28px 28px,
-   var(--blue);
-  color:var(--on-blue);padding-block:64px 44px}
-.eyebrow{font:600 .78rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-blue-soft);margin:0 0 18px}
-.mast h1{font:700 clamp(2.4rem,6.5vw,4.2rem)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
-.mast h1 em{font-style:normal;color:#ffb3cc}
-.lede{font-size:1.08rem;color:var(--on-blue-soft);max-width:58ch;margin:0 0 30px}
-.stats{display:flex;flex-wrap:wrap;gap:12px}
-.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 18px;min-width:132px}
-.stat b{display:block;font:700 1.9rem/1.1 var(--display)}
-.stat span{font-size:.82rem;color:var(--on-blue-soft)}
-.by{margin:26px 0 0;font-size:.88rem;color:var(--on-blue-soft)}
-.by a{color:var(--on-blue);text-underline-offset:3px}
+/* top */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;border-bottom:1px solid var(--line);font-size:.9rem}
+.nav .me{font:600 1rem/1 var(--serif);letter-spacing:.01em;text-decoration:none}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{color:var(--soft);text-decoration:none}
+.nav nav a:hover{color:var(--ink)}
+.hero{padding-block:64px 40px}
+.eyebrow{font:500 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 22px}
+.hero h1{font:500 clamp(2.6rem,7vw,5.2rem)/.98 var(--serif);letter-spacing:-.025em;margin:0 0 22px;max-width:14ch;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:1.12rem;color:var(--soft);max-width:60ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.stat{padding:16px 18px 18px 0;border-right:1px solid var(--line);min-width:0}
+.stat+.stat{padding-left:18px}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:500 2.4rem/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:.84rem;color:var(--soft);line-height:1.35}
 
-/* filter bar */
-.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px;align-items:center}
-.bar span{font-size:.82rem;color:var(--mute);margin-right:4px}
-.chip{font:500 .86rem/1 var(--body);color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
-.chip:hover{border-color:var(--blue);color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-.chip:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* section heads */
+h2{display:flex;align-items:baseline;gap:12px;font:500 1.6rem/1.2 var(--serif);letter-spacing:-.01em;margin:0;padding-block:52px 16px;border-bottom:1px solid var(--ink)}
+h2 .n{font:500 .78rem/1 var(--mono);color:var(--mute);letter-spacing:.06em}
+.kicker{font:500 .74rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+
+/* shared entry parts */
+.verdict{display:inline-flex;align-items:center;gap:7px;font:600 .7rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;margin:0 0 12px;color:var(--c,var(--soft))}
+.verdict::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.v-false{--c:var(--false)} .v-ans{--c:var(--ans)} .v-new{--c:var(--new)} .v-part{--c:var(--part)} .v-old{--c:var(--old)}
+.entry h3{font:500 1.32rem/1.25 var(--serif);letter-spacing:-.005em;margin:0 0 8px;text-wrap:balance}
+.src{font-size:.84rem;color:var(--mute);margin:0 0 12px}
+.src a{text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.src a:hover{color:var(--ink);text-decoration-color:currentColor}
+.say{margin:0;color:var(--soft);font-size:.96rem;max-width:68ch}
+.say a{text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{font:500 .84rem/1 var(--sans);text-decoration:none;padding:9px 13px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink);background:transparent}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.wit{display:flex;flex-direction:column;gap:8px;min-width:0}
+.wit small{font:500 .68rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.wit .big,.wit .big[style]{font:500 1.05rem/1.4 var(--mono)!important;color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.wit .note{font-size:.84rem;color:var(--soft);margin:0}
+.how{display:flex;align-items:center;gap:8px;font-size:.8rem;line-height:1.3;color:var(--mute);margin-top:4px}
+.dot{width:8px;height:8px;border-radius:2px;flex:none}
+.d-lean{background:var(--lean)} .d-comp{background:var(--comp)} .d-proof{background:var(--proof)}
+.more{font:500 .8rem/1 var(--sans);color:var(--accent);background:none;border:0;padding:8px 0 0;cursor:pointer}
+.more:hover{text-decoration:underline}
+
+/* highlights */
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-top:0}
+.features .entry{background:var(--surface);padding:28px 28px 26px;display:flex;flex-direction:column;gap:18px;min-width:0;position:relative}
+.features .entry .text{display:flex;flex-direction:column;min-width:0}
+.features .entry .links{margin-top:auto;padding-top:16px}
+.features .entry .wit{order:-1;margin:-28px -28px 0;padding:22px 28px 20px;background:var(--raise);border-bottom:1px solid var(--line)}
+.features .entry .wit .big,.features .entry .wit .big[style]{font:500 clamp(1.25rem,2.4vw,1.6rem)/1.3 var(--mono)!important;letter-spacing:-.01em}
+.features .entry h3{font-size:1.55rem}
+.features .entry:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;padding:40px}
+.features .entry:first-child h3{max-width:26ch}
+.features .entry:first-child .wit{order:0;margin:0;background:none;border:0;padding:0 0 0 32px;border-left:1px solid var(--line);justify-content:center}
+.features .entry:first-child h3{font-size:clamp(1.75rem,3vw,2.3rem);line-height:1.12}
+.features .entry:first-child .say{font-size:1.02rem}
+.features .entry:first-child .wit .big,.features .entry:first-child .wit .big[style]{font-size:clamp(1.3rem,2.3vw,1.75rem)!important}
+
+/* toolbar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:56px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;padding-block:12px;align-items:center}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.group>span{font:500 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.chip{font:500 .82rem/1 var(--sans);color:var(--soft);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.search{margin-left:auto;font:400 .88rem/1 var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;width:min(240px,100%)}
+.search::placeholder{color:var(--mute)}
+.chip:focus-visible,.search:focus-visible,a:focus-visible,.more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.empty{padding:48px 0;color:var(--mute);text-align:center}
 
 /* ledger */
-main{padding-block:34px 80px}
-h2{font:600 .8rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:34px 0 14px;display:flex;align-items:center;gap:12px}
-h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.list{display:flex;flex-direction:column;gap:14px}
-.entry{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.entry:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(20,42,156,.10)}
-.text{padding:22px 24px;min-width:0}
-.verdict{display:inline-block;font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:6px;margin-bottom:12px}
-.v-false{color:var(--false);background:var(--false-bg)}
-.v-ans{color:var(--ans);background:var(--ans-bg)}
-.v-old{color:var(--old);background:var(--old-bg)}
-.entry h3{font:600 1.22rem/1.3 var(--display);letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
-.src{font-size:.85rem;color:var(--mute);margin:0 0 12px}
-.src a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.src a:hover{color:var(--blue)}
-.text p.say{margin:0;color:var(--soft);font-size:.97rem}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.btn{font:500 .86rem/1 var(--body);text-decoration:none;padding:9px 13px;border-radius:9px;border:1px solid var(--line);color:var(--ink)}
-.btn:hover{border-color:var(--blue);color:var(--blue)}
-.btn.main{background:var(--ink);border-color:var(--ink);color:var(--card)}
-.btn.main:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-.wit{background:var(--panel);border-left:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
-.wit small{font:600 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.wit .big{font:700 1.7rem/1.2 var(--mono);color:var(--panel-ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.wit .big.m{font-size:1.15rem;line-height:1.4}
-.wit .big.s{font-size:.98rem;line-height:1.45}
-.wit .note{font-size:.84rem;color:var(--soft);margin:0}
-.how{display:flex;align-items:center;gap:8px;font:500 .82rem/1.3 var(--body);color:var(--soft);margin-top:4px}
-.dot{width:9px;height:9px;border-radius:50%;flex:none}
-.d-lean{background:var(--lean)} .d-comp{background:var(--comp)} .d-proof{background:var(--proof)}
-footer{border-top:1px solid var(--line);padding-block:26px 60px;font-size:.86rem;color:var(--mute)}
+.list{display:flex;flex-direction:column}
+.list .entry{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:36px;padding:26px 0;border-bottom:1px solid var(--line)}
+.list .entry .text{min-width:0}
+.list .entry .wit{padding-left:22px;border-left:1px solid var(--line)}
+.list .say.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#old .entry h3{font-size:1.15rem}
+
+footer{margin-top:72px;border-top:1px solid var(--ink);padding-block:28px 64px;font-size:.88rem;color:var(--soft)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px}
 footer p{margin:0 0 10px;max-width:70ch}
+footer .qed{font:400 2rem/1 var(--serif);color:var(--mute)}
 [hidden]{display:none!important}
-@media (max-width:720px){.entry{grid-template-columns:1fr}.wit{border-left:0;border-top:1px solid var(--line)}.mast{padding-block:44px 34px}.stat{min-width:0;flex:1 1 30%}}
-@media (prefers-reduced-motion:reduce){.entry{transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat:nth-child(3){border-right:0}
+  .stat:nth-child(4){padding-left:0}
+  .stat:nth-child(n+4){border-top:1px solid var(--line)}
+  .features .entry:first-child{grid-template-columns:1fr;gap:22px;padding:28px}
+  .features .entry:first-child .wit{order:-1;margin:-28px -28px 0;padding:22px 28px 20px;background:var(--raise);border-left:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:720px){
+  .hero{padding-block:44px 28px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat,.stat+.stat{padding:14px 12px 14px 0;border-right:0}
+  .stat:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat:nth-child(4){padding-left:14px}
+  .stat b{font-size:2rem}
+  .features{grid-template-columns:1fr}
+  .features .entry,.features .entry:first-child{padding:22px 18px}
+  .features .entry .wit,.features .entry:first-child .wit{margin:-22px -18px 0;padding:18px}
+  .list .entry{grid-template-columns:1fr;gap:16px}
+  .list .entry .wit{order:-1;padding:0;border-left:0}
+  .search{margin-left:0;width:100%}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="mast"><div class="wrap">
-  <p class="eyebrow">Math collection</p>
-  <h1>Open problems, <em>solved.</em></h1>
-  <p class="lede">A collection of conjectures and open questions from research papers, the OEIS and MathOverflow, each settled by a proof or a counterexample you can check yourself.</p>
-  <div class="stats">
-    <div class="stat"><b>44</b><span>results</span></div>
-    <div class="stat"><b>15</b><span>conjectures disproved</span></div>
-    <div class="stat"><b>13</b><span>open questions answered</span></div>
-    <div class="stat"><b>8</b><span>checked in Lean 4</span></div>
+<header><div class="wrap">
+  <div class="nav">
+    <a class="me" href="https://github.com/DevSingh05">Dev Singh</a>
+    <nav><a href="#all">All results</a><a href="https://github.com/DevSingh05/math">Source</a><a href="https://github.com/DevSingh05">GitHub</a></nav>
   </div>
-  <p class="by">Dev Singh · <a href="https://github.com/DevSingh05">github.com/DevSingh05</a> · updated 2 December 2026</p>
+  <div class="hero">
+    <p class="eyebrow">Math collection · updated 22 December 2026</p>
+    <h1>Open problems, <em>worked&nbsp;out.</em></h1>
+    <p class="lede">Conjectures and open questions from research papers, the OEIS and MathOverflow, settled by proof or counterexample where possible, with partial results marked as partial. Every entry links to a proof or a check you can run yourself.</p>
+    <div class="stats">
+      <div class="stat"><b>43</b><span>problems worked on</span></div>
+      <div class="stat"><b>15</b><span>conjectures disproved</span></div>
+      <div class="stat"><b>15</b><span>questions answered or proved</span></div>
+      <div class="stat"><b>15</b><span>partial results</span></div>
+      <div class="stat"><b>7</b><span>checked in Lean&nbsp;4</span></div>
+    </div>
+  </div>
 </div></header>
 
-<div class="bar"><div class="wrap">
-  <span>Show</span>
-  <button class="chip" id="f-all" data-f="all" aria-pressed="true">All 18</button>
-  <button class="chip" id="f-lean" data-f="lean" aria-pressed="false">Lean-checked</button>
-  <button class="chip" id="f-comp" data-f="comp" aria-pressed="false">Computer-checked</button>
-  <button class="chip" id="f-proof" data-f="proof" aria-pressed="false">Written proof</button>
-</div></div>
-
-<main><div class="wrap">
-
-<section data-sec>
-<h2>Scheduling</h2>
-<div class="list">
+<main>
+<section data-sec id="highlights"><div class="wrap">
+<h2><span>Highlights</span></h2>
+<div class="features">
+<article class="entry" data-k="proof comp lean">
+  <div class="text">
+    <span class="verdict v-new">New result</span>
+    <h3>How fast does the W&#8209;tensor convert into matrix multiplication?</h3>
+    <p class="src">Asymptotic spectrum of tensors · Dev Pratap Singh, 22 Dec 2026 · <a href="https://github.com/DevSingh05/tensor-geometry/blob/w-rate-v1/papers/01-w-rate/w-rate.pdf">paper (PDF)</a></p>
+    <p class="say">Let r(T) be how many bits of square matrix multiplication each copy of a tensor T yields in the limit. For the W-tensor, W&otimes;W has the block structure of the Coppersmith&ndash;Winograd tensor CW<sub>2</sub>, and the laser method then gives 0.4271 &le; r(W) &le; 4/9 over every field, assuming OpenAI's claimed &omega; = 9/4 (not yet peer-reviewed). Unconditionally, r(W) &ge; 0.4142. So extracting unit tensors first (rate 0.4081) is not optimal. In the public Lean library <a href="https://github.com/cslib-community/cslib-frontier">cslib-frontier</a>, the general bounds log<sub>2</sub>Q&#771;/&omega; &le; r &le; log<sub>2</sub>R&#771;/&omega;, the bound r(W) &le; 1/&omega; and the block structure of W&otimes;W are formalised on real tensors over every field (<a href="https://github.com/cslib-community/cslib-frontier/pull/20721">#20721</a>, <a href="https://github.com/cslib-community/cslib-frontier/pull/20722">#20722</a>). The laser bounds are certified in ball arithmetic but not yet formalised.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/tensor-geometry/tree/w-rate-v1">Repository</a><a class="btn" href="https://isitsolved.com/journal/f6a9c6bd9e21">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Assuming &omega; = 9/4</small><div class="big m">0.4271 &le; r(W) &le; 4/9</div><p class="note">Unconditionally r(W) &ge; 0.4142.</p><div class="how"><i class="dot d-proof"></i>Written proof, exact certificates</div></div>
+</article>
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-new">New result</span>
+    <h3>The matrix-multiplication spectrum of small tensors</h3>
+    <p class="src">Asymptotic spectrum of tensors · Dev Pratap Singh, 22 Dec 2026 · <a href="https://github.com/DevSingh05/tensor-geometry/blob/spectrum-v1/papers/02-small-tensor-spectrum/small-tensor-spectrum.pdf">paper (PDF)</a></p>
+    <p class="say">Over the complex numbers, with no assumptions: Strassen's null algebra C &oplus; C<sup>q</sup> (q &ge; 4) converts at rate exactly 1/2 + (log<sub>2</sub> q)/4. The upper bound is Strassen's, and the matching lower bound is new. Assuming the exact rectangular exponent, tensors with the same asymptotic rank, subrank and flattening ranks can still convert at different rates, for example (7+2&radic;10)/9 against 3/2 in format 16&times;8&times;8. Assuming &omega; = 9/4: r(cw<sub>q</sub>) &ge; 0.4271 + (log<sub>2</sub> q)/3, plus a certified catalogue of 175 small tensors.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/tensor-geometry/tree/spectrum-v1">Repository</a><a class="btn" href="https://isitsolved.com/journal/ffc0423f3409">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Null algebra, q &ge; 4</small><div class="big m">r = 1/2 + (log<sub>2</sub> q)/4</div><p class="note">Unconditional; lower bound new.</p><div class="how"><i class="dot d-comp"></i>Written proof, exact replay of all certificates</div></div>
+</article>
 <article class="entry" data-k="comp">
   <div class="text">
     <span class="verdict v-false">Disproved</span>
@@ -135,22 +198,71 @@ footer p{margin:0 0 10px;max-width:70ch}
   </div>
   <div class="wit"><small>Counterexample</small><div class="big m">(6, 7, 7, 7, 7, 13, 27, 35, M)</div><p class="note">Within the bound for M ≥ 3072, unschedulable for every M.</p><div class="how"><i class="dot d-comp"></i>Computer check, 3 independent programs</div></div>
 </article>
-</div>
-</section>
-
-<section data-sec>
-<h2>Probability &amp; combinatorics</h2>
-<div class="list">
-<article class="entry" data-k="proof">
+<article class="entry" data-k="lean proof comp">
   <div class="text">
     <span class="verdict v-ans">Answered</span>
-    <h3>How many random shrinking arcs does it take to cover a circle?</h3>
-    <p class="src"><a href="https://mathoverflow.net/questions/485791">MathOverflow 485791</a> · asked January 2025, unanswered</p>
-    <p class="say">Drop arcs of length c/j with random centres on a circle of length 1, for j = m, m+1, … and let N be the fewest arcs that cover it. For c &gt; 1 the expectation is linear in m. In the borderline case c = 1, N is finite but its expectation is infinite.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-485791">Repository</a><a class="btn" href="https://isitsolved.com/journal/950325255667">Write-up</a></div>
+    <h3>Does a shuffle that looks random on every 100 points still glue a pairing into one giant piece?</h3>
+    <p class="src"><a href="https://mathoverflow.net/questions/286057">MathOverflow 286057</a>, part (a) · asked by H. A. Helfgott in 2017, unanswered</p>
+    <p class="say">Pair up N points, shuffle the pairing with a random permutation and overlay it on the original. A truly random shuffle gives one giant connected piece. No such thing is forced by small-scale randomness: there is a shuffle that is exactly uniform on every k points at a time, yet the overlay never has a piece with more than 4⌊k/2⌋ + 2 points. Part (b) is still open.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-286057">Repository</a><a class="btn" href="https://isitsolved.com/journal/ecc335a7d219">Write-up</a><a class="btn" href="https://isitsolved.com/lean/receipts/a79f7d857075">Lean receipt</a></div>
   </div>
-  <div class="wit"><small>Result for c = 2</small><div class="big m">m − 1 ≤ E[N] ≤ (2e − 1)m + 2</div><p class="note">For c = 1: E[N] = ∞.</p><div class="how"><i class="dot d-proof"></i>Written proof, with simulation</div></div>
+  <div class="wit"><small>For k = 100, any N</small><div class="big m">largest piece ≤ 202</div><p class="note">Exactly uniform on all tuples of up to 100 points.</p><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
 </article>
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-false">Answered: no</span>
+    <h3>A generating function Stanley asked about is not always rational</h3>
+    <p class="src"><a href="https://mathoverflow.net/questions/431075">MathOverflow 431075</a> · asked by Richard Stanley in 2022, unanswered</p>
+    <p class="say">Multiply out (1 + x^G₁)(1 + x^G₂)⋯ and count how many coefficients equal 1. For Fibonacci exponents the count grows in a regular way, and Stanley asked whether that regularity (a rational generating function) holds for every sequence G with a rational generating function. It does not: with powers of 2 and powers of 3 taken alternately, the count doubles in a pattern that never repeats. A different counterexample, for another case of the question, was given earlier by RiverMint78 (Left to Solve, 28 November 2026).</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-431075">Repository</a></div>
+  </div>
+  <div class="wit"><small>Counterexample</small><div class="big m">G = 1, 1, 2, 3, 4, 9, 8, 27, …</div><p class="note">Coefficients equal to 1: 2, 2, 2, 2, 4, 4, 4, 8, 8, 16, 16, 16, …</p><div class="how"><i class="dot d-proof"></i>Written proof, with a direct check</div></div>
+</article>
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-part">Partial result</span>
+    <h3>Letac's unfair dice: fairness criteria, few probability values, and the one-lighter-label case</h3>
+    <p class="src">Letac's problem, Ghidelli (2022), Conjectures 1.1&ndash;1.2 · <a href="https://arxiv.org/abs/2209.09843">arXiv:2209.09843</a></p>
+    <p class="say">Must two dice whose sum is uniform both be fair? Open in general. Here, with any probabilities on the dice: both are fair when the polynomial of attainable sums is squarefree with seventh-power-free discriminant, has Mahler measure at most about 1.9147, or has alternating Galois groups on its large factors (the all-trinomial case, proved independently, was first proved by Iansen). With few probability values: three values on each die, or two against five, force fairness. A die with four equally likely labels and one lighter never works. Some results rely on unreviewed December 2026 preprints, and the newest have had only a high-level check. None of this has been independently reviewed.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/arxiv-2209.09843">Repository</a><a class="btn" href="https://isitsolved.com/journal/c57c679091a8">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Three values per die</small><div class="big" style="font-size:1.2rem">Dice are fair</div><div class="how"><i class="dot d-comp"></i>Exact checkers and Lean; written proof</div></div>
+</article>
+<article class="entry" data-k="lean">
+  <div class="text">
+    <span class="verdict v-false">Disproved ×3</span>
+    <h3>A234360: three of Sun's four assertions</h3>
+    <p class="src">Zhi-Wei Sun, Conjecture 3.28 of <a href="https://arxiv.org/abs/1211.1588">arXiv:1211.1588</a> · <a href="https://oeis.org/A234360">OEIS A234360</a> · now recorded in the OEIS entry</p>
+    <p class="say">Each assertion says that for every n, some 0 &lt; k &lt; n makes a certain expression in k and φ(n−k) prime. Three of the four fail, and these are the least n where each does.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a234360">Repository</a></div>
+  </div>
+  <div class="wit"><small>Least counterexamples</small><div class="big" style="font-size:1.4rem">4722 · 7588 · 3998</div><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
+</article>
+</div>
+</div></section>
+
+<div class="bar" id="all"><div class="wrap">
+  <div class="group" role="group" aria-label="Verdict">
+    <span>Verdict</span>
+    <button class="chip" data-v="all" aria-pressed="true">All</button>
+    <button class="chip" data-v="v-new" aria-pressed="false">New</button>
+    <button class="chip" data-v="v-false" aria-pressed="false">Disproved</button>
+    <button class="chip" data-v="v-ans" aria-pressed="false">Answered</button>
+    <button class="chip" data-v="v-part" aria-pressed="false">Partial</button>
+  </div>
+  <div class="group" role="group" aria-label="Checked by">
+    <span>Checked by</span>
+    <button class="chip" data-m="lean" aria-pressed="false">Lean 4</button>
+    <button class="chip" data-m="comp" aria-pressed="false">Computer</button>
+    <button class="chip" data-m="proof" aria-pressed="false">Written proof</button>
+  </div>
+  <input class="search" type="search" placeholder="Search problems" aria-label="Search problems">
+</div></div>
+
+<div class="wrap">
+<section data-sec id="prob">
+<h2><span>Probability &amp; combinatorics</span><span class="n">11</span></h2>
+<div class="list">
 <article class="entry" data-k="proof">
   <div class="text">
     <span class="verdict v-ans">Answered</span>
@@ -161,15 +273,15 @@ footer p{margin:0 0 10px;max-width:70ch}
   </div>
   <div class="wit"><small>Chance of exactly n squares</small><div class="big m">P(R = n) ~ π / (n log² n)</div><p class="note">Tail: P(R ≥ n) ~ π / log n</p><div class="how"><i class="dot d-proof"></i>Written proof, with exact enumeration</div></div>
 </article>
-<article class="entry" data-k="lean proof comp">
+<article class="entry" data-k="proof">
   <div class="text">
     <span class="verdict v-ans">Answered</span>
-    <h3>Does a shuffle that looks random on every 100 points still glue a pairing into one giant piece?</h3>
-    <p class="src"><a href="https://mathoverflow.net/questions/286057">MathOverflow 286057</a>, part (a) · asked by H. A. Helfgott in 2017, unanswered</p>
-    <p class="say">Pair up N points, shuffle the pairing with a random permutation and overlay it on the original. A truly random shuffle gives one giant connected piece. No such thing is forced by small-scale randomness: there is a shuffle that is exactly uniform on every k points at a time, yet the overlay never has a piece with more than 4⌊k/2⌋ + 2 points. Part (b) is still open.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-286057">Repository</a><a class="btn" href="https://isitsolved.com/journal/ecc335a7d219">Write-up</a><a class="btn" href="https://isitsolved.com/lean/receipts/a79f7d857075">Lean receipt</a></div>
+    <h3>How many random shrinking arcs does it take to cover a circle?</h3>
+    <p class="src"><a href="https://mathoverflow.net/questions/485791">MathOverflow 485791</a> · asked January 2025, unanswered</p>
+    <p class="say">Drop arcs of length c/j with random centres on a circle of length 1, for j = m, m+1, … and let N be the fewest arcs that cover it. For c &gt; 1 the expectation is linear in m. In the borderline case c = 1, N is finite but its expectation is infinite.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-485791">Repository</a><a class="btn" href="https://isitsolved.com/journal/950325255667">Write-up</a></div>
   </div>
-  <div class="wit"><small>For k = 100, any N</small><div class="big m">largest piece ≤ 202</div><p class="note">Exactly uniform on all tuples of up to 100 points.</p><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
+  <div class="wit"><small>Result for c = 2</small><div class="big m">m − 1 ≤ E[N] ≤ (2e − 1)m + 2</div><p class="note">For c = 1: E[N] = ∞.</p><div class="how"><i class="dot d-proof"></i>Written proof, with simulation</div></div>
 </article>
 <article class="entry" data-k="proof">
   <div class="text">
@@ -193,16 +305,6 @@ footer p{margin:0 0 10px;max-width:70ch}
 </article>
 <article class="entry" data-k="proof comp">
   <div class="text">
-    <span class="verdict v-false">Answered: no</span>
-    <h3>A generating function Stanley asked about is not always rational</h3>
-    <p class="src"><a href="https://mathoverflow.net/questions/431075">MathOverflow 431075</a> · asked by Richard Stanley in 2022, unanswered</p>
-    <p class="say">Multiply out (1 + x^G₁)(1 + x^G₂)⋯ and count how many coefficients equal 1. For Fibonacci exponents the count grows in a regular way, and Stanley asked whether that regularity (a rational generating function) holds for every sequence G with a rational generating function. It does not: with powers of 2 and powers of 3 taken alternately, the count doubles in a pattern that never repeats. A different counterexample, for another case of the question, was given earlier by RiverMint78 (Left to Solve, 28 November 2026).</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-431075">Repository</a></div>
-  </div>
-  <div class="wit"><small>Counterexample</small><div class="big m">G = 1, 1, 2, 3, 4, 9, 8, 27, …</div><p class="note">Coefficients equal to 1: 2, 2, 2, 2, 4, 4, 4, 8, 8, 16, 16, 16, …</p><div class="how"><i class="dot d-proof"></i>Written proof, with a direct check</div></div>
-</article>
-<article class="entry" data-k="proof comp">
-  <div class="text">
     <span class="verdict v-ans">Answered further</span>
     <h3>Descents of a permutation and of its inverse: almost every pair occurs</h3>
     <p class="src"><a href="https://mathoverflow.net/questions/486548">MathOverflow 486548</a> · asked by Richard Stanley in 2025 · strengthens the answer in the thread</p>
@@ -223,7 +325,7 @@ footer p{margin:0 0 10px;max-width:70ch}
 </article>
 <article class="entry" data-k="proof comp">
   <div class="text">
-    <span class="verdict v-ans">Partial answer</span>
+    <span class="verdict v-part">Partial answer</span>
     <h3>The stained-glass window: which polygons cover the most area?</h3>
     <p class="src"><a href="https://mathoverflow.net/questions/481060">MathOverflow 481060</a> · asked by Dan in 2024, score 23, unanswered</p>
     <p class="say">Draw many random chords in a circle. They cut it into polygons. We give an exact formula for the share of area covered by k-sided pieces as the number of chords grows. Simulations of both the formula and real chords put pentagons first, clearly ahead of quadrilaterals. It is proved that the winner has at most seven sides; a proof that it is the pentagon is still open.</p>
@@ -231,9 +333,19 @@ footer p{margin:0 0 10px;max-width:70ch}
   </div>
   <div class="wit"><small>Area share, many chords</small><div class="big m">pentagons ≈ 34.4%</div><p class="note">Quadrilaterals ≈ 30.0%, hexagons ≈ 19.3%.</p><div class="how"><i class="dot d-proof"></i>Limit formula, with two independent simulations</div></div>
 </article>
+<article class="entry" data-k="proof">
+  <div class="text">
+    <span class="verdict v-ans">Answered further</span>
+    <h3>A 3D random walk on the prime axis: fluctuations</h3>
+    <p class="src">Math Stack Exchange · <a href="https://math.stackexchange.com/questions/4818235">question 4818235</a></p>
+    <p class="say">A simple random walk in three dimensions hits infinitely many sites (0,0,p) with p prime (McKean and Erdős, 1961). We find how much the number hit up to x fluctuates: its variance to within a constant, a Gaussian limit, and a law of the iterated logarithm.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mse-4818235">Repository</a><a class="btn" href="https://isitsolved.com/journal/a0bb359d27c3">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Count up to x</small><div class="big" style="font-size:1.2rem">CLT + LIL</div><div class="how"><i class="dot d-lean"></i>Covariance algebra in Lean 4</div></div>
+</article>
 <article class="entry" data-k="proof comp">
   <div class="text">
-    <span class="verdict v-ans">Partial answer</span>
+    <span class="verdict v-part">Partial answer</span>
     <h3>An urn where the extra ball arrives late</h3>
     <p class="src"><a href="https://mathoverflow.net/questions/347210">MathOverflow 347210</a> · asked by Matjaž Krnc in 2019; only a simulation had been posted</p>
     <p class="say">In Pólya’s urn you draw a ball and return it with a second one of the same colour. Here the second ball arrives only after a delay. The share of red still settles, never spreads more than in the classic urn, and for a long fixed delay d it is bell-shaped around the starting share p. The exact limit law for a fixed d is still open.</p>
@@ -243,7 +355,7 @@ footer p{margin:0 0 10px;max-width:70ch}
 </article>
 <article class="entry" data-k="proof comp">
   <div class="text">
-    <span class="verdict v-ans">Partial answer</span>
+    <span class="verdict v-part">Partial answer</span>
     <h3>Collecting coupons until the repeats catch up</h3>
     <p class="src"><a href="https://mathoverflow.net/questions/456826">MathOverflow 456826</a> · the unequal-probability case the asker was most interested in</p>
     <p class="say">Draw coupons at random and stop as soon as you have drawn as many repeats as new kinds; N is the number of kinds you hold. With equal coupons this was known. With one common coupon of probability a among n rare ones, N is a fixed share of n when a &lt; 1/2, stays bounded when a &gt; 1/2, and grows like the cube root of n at exactly 1/2. There is also an exact formula for any probabilities; a general probability vector is still open.</p>
@@ -251,48 +363,22 @@ footer p{margin:0 0 10px;max-width:70ch}
   </div>
   <div class="wit"><small>One common coupon, probability a</small><div class="big m">n · n<sup>1/3</sup> · 1</div><p class="note">Size of E[N] for a below, at, and above 1/2. Chance of a long run: 1 − (a/(1−a))².</p><div class="how"><i class="dot d-proof"></i>Written proof, with exact and simulation checks</div></div>
 </article>
-</div>
-</section>
-
-<section data-sec>
-<h2>Dynamics</h2>
-<div class="list">
 <article class="entry" data-k="proof comp">
   <div class="text">
-    <span class="verdict v-ans">Answered</span>
-    <h3>Infinitely many planets on a line: when is the first crash?</h3>
-    <p class="src"><a href="https://mathoverflow.net/questions/128796">MathOverflow 128796</a> · asked in 2013, score 22, unanswered · the timing part</p>
-    <p class="say">Put a planet at every whole number on a line, all at rest, and nudge the middle one by ε. Gravity makes the row unstable and two planets eventually collide. For a small nudge the first collision comes at the time shown, with an error that tends to zero. Which pair collides first is still unproved: the nudged planet and its right-hand neighbour provably take the lead, and win in every simulation, but by a shrinking margin.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-128796">Repository</a><a class="btn" href="https://isitsolved.com/journal/f728e823e89b">Write-up</a></div>
+    <span class="verdict v-part">Partial answer</span>
+    <h3>Frankl's conjecture for infinite lattices without descending chains</h3>
+    <p class="src"><a href="https://mathoverflow.net/questions/473997">MathOverflow 473997</a> · asked by Evan Bailey in 2024, unanswered</p>
+    <p class="say">Frankl's union-closed conjecture says every finite lattice has a meet-irreducible ideal no larger than its complement. Does that extend to infinite lattices with no infinite descending chain? It holds whenever the size of the lattice is a regular cardinal (countable, &alefsym;<sub>1</sub>, …), and it fails for an explicit lattice of size &alefsym;<sub>&omega;</sub> built from a tree. The asker's weaker chain version stays open. A different counterexample was given earlier by MBMMurad (Left to Solve, 29 November 2026); the result at regular sizes and the tree example are ours.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-473997">Repository</a><a class="btn" href="https://isitsolved.com/journal/051a979a891b">Write-up</a></div>
   </div>
-  <div class="wit"><small>Time of first collision</small><div class="big m">(ln 1/ε + ½ ln ln 1/ε) / √(7ζ(3)) + c</div><p class="note">√(7ζ(3)) ≈ 2.90 and c ≈ −0.0971, an explicit integral. Simulated down to ε = 10⁻¹⁰⁰⁰⁰⁰.</p><div class="how"><i class="dot d-proof"></i>Written proof, with independent simulation</div></div>
+  <div class="wit"><small>Where it breaks</small><div class="big m">true at regular sizes, false at &alefsym;<sub>&omega;</sub></div><p class="note">open: singular sizes of uncountable cofinality</p><div class="how"><i class="dot d-proof"></i>Written proof, with a finite check of the construction</div></div>
 </article>
 </div>
 </section>
 
-<section data-sec>
-<h2>Algebra</h2>
+<section data-sec id="alg">
+<h2><span>Algebra, analysis &amp; dynamics</span><span class="n">6</span></h2>
 <div class="list">
-<article class="entry" data-k="proof comp lean">
-  <div class="text">
-    <span class="verdict v-ans">New result</span>
-    <h3>How fast does the W-tensor convert into matrix multiplication?</h3>
-    <p class="src">Asymptotic spectrum of tensors · Dev Pratap Singh, 22 Dec 2026 · <a href="https://github.com/DevSingh05/tensor-geometry/blob/w-rate-v1/papers/01-w-rate/w-rate.pdf">paper (PDF)</a></p>
-    <p class="say">Let r(T) be how many bits of square matrix multiplication each copy of a tensor T yields in the limit. For the W-tensor, W&otimes;W has the block structure of the Coppersmith&ndash;Winograd tensor CW<sub>2</sub>, and the laser method then gives 0.4271 &le; r(W) &le; 4/9 over every field, assuming OpenAI's claimed &omega; = 9/4 (not yet peer-reviewed). Unconditionally, r(W) &ge; 0.4142. So extracting unit tensors first (rate 0.4081) is not optimal. In the public Lean library <a href="https://github.com/cslib-community/cslib-frontier">cslib-frontier</a>, the general bounds log<sub>2</sub>Q&#771;/&omega; &le; r &le; log<sub>2</sub>R&#771;/&omega;, the bound r(W) &le; 1/&omega; and the block structure of W&otimes;W are formalised on real tensors over every field (<a href="https://github.com/cslib-community/cslib-frontier/pull/20721">#20721</a>, <a href="https://github.com/cslib-community/cslib-frontier/pull/20722">#20722</a>). The laser bounds are certified in ball arithmetic but not yet formalised.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/tensor-geometry/tree/w-rate-v1">Repository</a><a class="btn" href="https://isitsolved.com/journal/f6a9c6bd9e21">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Assuming &omega; = 9/4</small><div class="big m">0.4271 &le; r(W) &le; 4/9</div><p class="note">Unconditionally r(W) &ge; 0.4142.</p><div class="how"><i class="dot d-proof"></i>Written proof, exact certificates</div></div>
-</article>
-<article class="entry" data-k="proof comp">
-  <div class="text">
-    <span class="verdict v-ans">New result</span>
-    <h3>The matrix-multiplication spectrum of small tensors</h3>
-    <p class="src">Asymptotic spectrum of tensors · Dev Pratap Singh, 22 Dec 2026 · <a href="https://github.com/DevSingh05/tensor-geometry/blob/spectrum-v1/papers/02-small-tensor-spectrum/small-tensor-spectrum.pdf">paper (PDF)</a></p>
-    <p class="say">Over the complex numbers, with no assumptions: Strassen's null algebra C &oplus; C<sup>q</sup> (q &ge; 4) converts at rate exactly 1/2 + (log<sub>2</sub> q)/4. The upper bound is Strassen's, and the matching lower bound is new. Assuming the exact rectangular exponent, tensors with the same asymptotic rank, subrank and flattening ranks can still convert at different rates, for example (7+2&radic;10)/9 against 3/2 in format 16&times;8&times;8. Assuming &omega; = 9/4: r(cw<sub>q</sub>) &ge; 0.4271 + (log<sub>2</sub> q)/3, plus a certified catalogue of 175 small tensors.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/tensor-geometry/tree/spectrum-v1">Repository</a><a class="btn" href="https://isitsolved.com/journal/ffc0423f3409">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Null algebra, q &ge; 4</small><div class="big m">r = 1/2 + (log<sub>2</sub> q)/4</div><p class="note">Unconditional; lower bound new.</p><div class="how"><i class="dot d-comp"></i>Written proof, exact replay of all certificates</div></div>
-</article>
 <article class="entry" data-k="proof comp">
   <div class="text">
     <span class="verdict v-ans">Proved</span>
@@ -313,16 +399,6 @@ footer p{margin:0 0 10px;max-width:70ch}
   </div>
   <div class="wit"><small>For all n</small><div class="big m">z⁻¹az = a⁻¹ and z⁻¹bz = b⁻¹</div><p class="note">Whenever [a, b] moves at most 4 points.</p><div class="how"><i class="dot d-proof"></i>Written proof, with a random test up to n = 40</div></div>
 </article>
-<article class="entry" data-k="proof comp">
-  <div class="text">
-    <span class="verdict v-ans">Partial answer</span>
-    <h3>Polynomials whose roots stay in convex position under differentiation</h3>
-    <p class="src"><a href="https://mathoverflow.net/questions/26799">MathOverflow 26799</a> · asked by Roland Bacher in 2010, score 21, unanswered · degrees 3 and 4</p>
-    <p class="say">Take polynomials where the roots form a convex polygon, and so do the roots of each derivative. Bacher showed the real ones of degree n fall into at least 2ⁿ⁻¹ separate families and asked if there are more. For degree 4 there are exactly 8, no more, told apart by three signs. For complex cubics the space is connected, as he guessed.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-26799">Repository</a></div>
-  </div>
-  <div class="wit"><small>Real quartics</small><div class="big m">exactly 8 components</div><p class="note">Each one is a copy of ℝ⁴. Degree 5 and up is open.</p><div class="how"><i class="dot d-proof"></i>Written proof, with a numerical check</div></div>
-</article>
 <article class="entry" data-k="proof">
   <div class="text">
     <span class="verdict v-ans">Answered</span>
@@ -333,213 +409,19 @@ footer p{margin:0 0 10px;max-width:70ch}
   </div>
   <div class="wit"><small>Finite groups</small><div class="big m">H² char in G² ⟹ Hⁿ char in Gⁿ</div><p class="note">For every n ≥ 1. Also gives a finite test inside G, and extends to groups with both chain conditions on normal subgroups.</p><div class="how"><i class="dot d-proof"></i>Written proof · GAP check to order 16</div></div>
 </article>
-</div>
-</section>
-
-<section data-sec>
-<h2>Number theory · OEIS</h2>
-<div class="list">
-<article class="entry" data-k="lean">
-  <div class="text">
-    <span class="verdict v-false">Disproved ×3</span>
-    <h3>A234360: three of Sun's four assertions</h3>
-    <p class="src">Zhi-Wei Sun, Conjecture 3.28 of <a href="https://arxiv.org/abs/1211.1588">arXiv:1211.1588</a> · <a href="https://oeis.org/A234360">OEIS A234360</a> · now recorded in the OEIS entry</p>
-    <p class="say">Each assertion says that for every n, some 0 &lt; k &lt; n makes a certain expression in k and φ(n−k) prime. Three of the four fail, and these are the least n where each does.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a234360">Repository</a></div>
-  </div>
-  <div class="wit"><small>Least counterexamples</small><div class="big" style="font-size:1.4rem">4722 · 7588 · 3998</div><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
-</article>
-
-<article class="entry" data-k="lean">
-  <div class="text">
-    <span class="verdict v-false">Disproved</span>
-    <h3>A234388, part (ii)</h3>
-    <p class="src">Zhi-Wei Sun, 2013 · <a href="https://oeis.org/A234388">OEIS A234388</a></p>
-    <p class="say">The conjecture: every n &gt; 2 can be written as k + m with 2<sup>k</sup>(2<sup>φ(m)</sup> − 1) − 1 prime. No such pair exists for this n, and it is the least one.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a234388">Repository</a></div>
-  </div>
-  <div class="wit"><small>Least counterexample</small><div class="big">n = 9144</div><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
-</article>
-
 <article class="entry" data-k="proof comp">
   <div class="text">
-    <span class="verdict v-ans">Partial result</span>
-    <h3>A227569: two complementary Engel series adding to 2</h3>
-    <p class="src">Jaroslav Krizek · <a href="https://oeis.org/A227569">OEIS A227569</a></p>
-    <p class="say">The question: split the positive integers into two sets A and B; can the Engel series of A and of B add to exactly 2? Still open. Proved: right around 2, almost every total has exactly six such splits, and six candidates survive every finite test through depth 10<sup>20</sup>.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a227569">Repository</a><a class="btn" href="https://isitsolved.com/journal/7e8f3637fa5c">Write-up</a></div>
+    <span class="verdict v-part">Partial answer</span>
+    <h3>Polynomials whose roots stay in convex position under differentiation</h3>
+    <p class="src"><a href="https://mathoverflow.net/questions/26799">MathOverflow 26799</a> · asked by Roland Bacher in 2010, score 21, unanswered · degrees 3 and 4</p>
+    <p class="say">Take polynomials where the roots form a convex polygon, and so do the roots of each derivative. Bacher showed the real ones of degree n fall into at least 2ⁿ⁻¹ separate families and asked if there are more. For degree 4 there are exactly 8, no more, told apart by three signs. For complex cubics the space is connected, as he guessed.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-26799">Repository</a></div>
   </div>
-  <div class="wit"><small>Near 2</small><div class="big" style="font-size:1.3rem">6 splits</div><div class="how"><i class="dot d-comp"></i>Exact certificate; interval algebra in Lean 4</div></div>
+  <div class="wit"><small>Real quartics</small><div class="big m">exactly 8 components</div><p class="note">Each one is a copy of ℝ⁴. Degree 5 and up is open.</p><div class="how"><i class="dot d-proof"></i>Written proof, with a numerical check</div></div>
 </article>
-
 <article class="entry" data-k="proof">
   <div class="text">
-    <span class="verdict v-ans">Answered further</span>
-    <h3>A 3D random walk on the prime axis: fluctuations</h3>
-    <p class="src">Math Stack Exchange · <a href="https://math.stackexchange.com/questions/4818235">question 4818235</a></p>
-    <p class="say">A simple random walk in three dimensions hits infinitely many sites (0,0,p) with p prime (McKean and Erdős, 1961). We find how much the number hit up to x fluctuates: its variance to within a constant, a Gaussian limit, and a law of the iterated logarithm.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mse-4818235">Repository</a><a class="btn" href="https://isitsolved.com/journal/a0bb359d27c3">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Count up to x</small><div class="big" style="font-size:1.2rem">CLT + LIL</div><div class="how"><i class="dot d-lean"></i>Covariance algebra in Lean 4</div></div>
-</article>
-
-<article class="entry" data-k="proof comp">
-  <div class="text">
-    <span class="verdict v-ans">Partial result</span>
-    <h3>Letac's unfair dice: fairness criteria, few probability values, and the one-lighter-label case</h3>
-    <p class="src">Letac's problem, Ghidelli (2022), Conjectures 1.1&ndash;1.2 · <a href="https://arxiv.org/abs/2209.09843">arXiv:2209.09843</a></p>
-    <p class="say">Must two dice whose sum is uniform both be fair? Open in general. Here, with any probabilities on the dice: both are fair when the polynomial of attainable sums is squarefree with seventh-power-free discriminant, has Mahler measure at most about 1.9147, or has alternating Galois groups on its large factors (the all-trinomial case, proved independently, was first proved by Iansen). With few probability values: three values on each die, or two against five, force fairness. A die with four equally likely labels and one lighter never works. Some results rely on unreviewed December 2026 preprints, and the newest have had only a high-level check. None of this has been independently reviewed.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/arxiv-2209.09843">Repository</a><a class="btn" href="https://isitsolved.com/journal/c57c679091a8">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Three values per die</small><div class="big" style="font-size:1.2rem">Dice are fair</div><div class="how"><i class="dot d-comp"></i>Exact checkers and Lean; written proof</div></div>
-</article>
-
-<article class="entry" data-k="proof comp">
-  <div class="text">
-    <span class="verdict v-ans">Partial result</span>
-    <h3>Irreducibility of x<sup>n</sup> + (1&minus;x)<sup>n</sup> + a<sup>n</sup>, Question 1.2</h3>
-    <p class="src">Karapetyan and Hambardzumyan (2025), Question 1.2 · <a href="https://arxiv.org/abs/2510.00020">arXiv:2510.00020</a></p>
-    <p class="say">The question: is x<sup>n</sup> + (1&minus;x)<sup>n</sup> + a<sup>n</sup> irreducible over the rationals for every rational a other than 0 and &plusmn;1? Yes for every exponent from 2 to 21 and for 26 and 39, using low-degree points on Fermat curves, rank-one Jacobians and p-adic integration. For each fixed n &ge; 5 there are at most finitely many exceptions. The general question stays open, and the proofs await independent review.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/arxiv-2510.00020">Repository</a><a class="btn" href="https://isitsolved.com/journal/d0b7359bfec2">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Exponents settled</small><div class="big" style="font-size:1.2rem">2&ndash;21, 26, 39</div><div class="how"><i class="dot d-comp"></i>Exact checkers; written proofs</div></div>
-</article>
-
-<article class="entry" data-k="proof">
-  <div class="text">
-    <span class="verdict v-ans">Answered</span>
-    <h3>Partition inequalities with perfect-power frequencies, Question 12</h3>
-    <p class="src">Binner, Gupta and Upreti (2022), Section 6 · <a href="https://arxiv.org/abs/2205.06033">arXiv:2205.06033</a></p>
-    <p class="say">The question: removing an odd prime p from the forbidden set V, do partitions with perfect-power frequencies eventually outnumber those with smallest part s avoiding V? Yes, with room to spare, and without the oddness or divisibility conditions, and for composite sizes it fails only in degrees 2, 4 and 8, which are classified. Also: their Question 4 holds exactly from length 2t+1 on and fails at 2t; Question 11 is classified for three restricted sizes.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/arxiv-2205.06033">Repository</a><a class="btn" href="https://isitsolved.com/journal/b575d119c541">Write-up</a><a class="btn" href="https://github.com/DevSingh05/math/blob/main/arxiv-2205.06033/Question12.lean">Lean proof</a></div>
-  </div>
-  <div class="wit"><small>Question 12</small><div class="big" style="font-size:1.4rem">Yes</div><div class="how"><i class="dot d-lean"></i>Injection checked in Lean 4</div></div>
-</article>
-
-<article class="entry" data-k="proof comp">
-  <div class="text">
-    <span class="verdict v-ans">Partial result</span>
-    <h3>A228993: Kimberling's continued-fraction transform</h3>
-    <p class="src">Clark Kimberling · <a href="https://oeis.org/A228993">OEIS A228993</a></p>
-    <p class="say">The conjecture: iterating the transform from any irrational x in (3,4) reaches the same limit 3.27650338…. Proved: after eight steps every starting value agrees to 160 decimal places, and stays that way; yet the transform is injective, so distinct starts never merge. Convergence itself stays open.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a228993">Repository</a><a class="btn" href="https://isitsolved.com/journal/f259548cd5db">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Agree to</small><div class="big" style="font-size:1.3rem">160 digits</div><div class="how"><i class="dot d-comp"></i>Exact rational certificate</div></div>
-</article>
-
-<article class="entry" data-k="proof comp">
-  <div class="text">
-    <span class="verdict v-ans">Partial result</span>
-    <h3>A399325: odd numbers reaching 1 under 7x+1</h3>
-    <p class="src">Karan Sharma · <a href="https://oeis.org/A399325">OEIS A399325</a></p>
-    <p class="say">The conjecture: the number of odd v ≤ X whose 7x+1 orbit reaches 1 grows like X<sup>0.3735…</sup>. Proved: at least a constant times X<sup>1/4</sup>, by an exact certificate over 50,421 residue cases. The method provably cannot reach the conjectured exponent at any fixed precision.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a399325">Repository</a><a class="btn" href="https://isitsolved.com/journal/cb7557b7ac77">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Lower bound</small><div class="big" style="font-size:1.3rem">X<sup>1/4</sup></div><div class="how"><i class="dot d-comp"></i>Exact certificate; orbit lemmas in Lean 4</div></div>
-</article>
-
-<article class="entry" data-k="proof">
-  <div class="text">
-    <span class="verdict v-ans">Partial result</span>
-    <h3>Primes just above k/2 dividing C(n,k)</h3>
-    <p class="src">Is It Solved, posed conjecture · <a href="https://isitsolved.com/conjectures/IIS-N-00003">IIS-N-00003</a></p>
-    <p class="say">The claim: for every k ≥ 239 and 2k ≤ n &lt; k², some prime in (k/2, k/2 + √k log k] divides C(n,k). Proved for almost all k (density one), for every n at once, with the worst case asymptotic to √k/2 primes; the constant 1/2 is sharp. Every k ≥ 239 stays open.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/iis-n-00003">Repository</a><a class="btn" href="https://isitsolved.com/journal/b530271c4880">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Proved</small><div class="big" style="font-size:1.2rem">density one</div><div class="how"><i class="dot d-lean"></i>Key step in Lean 4</div></div>
-</article>
-
-<article class="entry" data-k="proof">
-  <div class="text">
-    <span class="verdict v-ans">Partial result</span>
-    <h3>Primes in (k/2, k] dividing C(n,k): sharp counts</h3>
-    <p class="src">Is It Solved, posed conjecture · <a href="https://isitsolved.com/conjectures/IIS-N-00002">IIS-N-00002</a></p>
-    <p class="say">The claim: for every k ≥ 239 and 2k ≤ n &lt; k², some prime in (k/2, k] divides C(n,k). The least number of such prime divisors is asymptotic to k/(6 log k) and the greatest to 5k/(24 log k). Every k ≥ 239 stays open.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/iis-n-00002">Repository</a><a class="btn" href="https://isitsolved.com/journal/b8a1d3c74e9c">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Proved</small><div class="big" style="font-size:1.2rem">sharp asymptotics</div><div class="how"><i class="dot d-lean"></i>Key step in Lean 4</div></div>
-</article>
-
-<article class="entry" data-k="comp">
-  <div class="text">
-    <span class="verdict v-false">Disproved</span>
-    <h3>A234963: a(n) &gt; 0 for n ≥ 180</h3>
-    <p class="src">Zhi-Wei Sun, 2014 · <a href="https://oeis.org/A234963">OEIS A234963</a></p>
-    <p class="say">The claim: every n ≥ 180 splits as k + m so that C(2N, N) − 1 is prime, with N = σ(k) + φ(m)/2. For this n all 16,137 such numbers, up to 67,700 digits, are composite, each with a recorded reason, and the whole argument is checked by the Lean kernel. Not claimed to be the least.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a234963">Repository</a><a class="btn" href="https://github.com/DevSingh05/calc/tree/main/lean-a234963">Lean proof</a><a class="btn" href="https://isitsolved.com/journal/869bf3613d06">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Counterexample</small><div class="big">n = 28113</div><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
-</article>
-
-<article class="entry" data-k="comp">
-  <div class="text">
-    <span class="verdict v-false">Disproved</span>
-    <h3>A234359: N(8) = 5</h3>
-    <p class="src">Zhi-Wei Sun, 2013 · <a href="https://oeis.org/A234359">OEIS A234359</a></p>
-    <p class="say">The claim: for every n &gt; 5, some 2 &lt; k &lt; n−2 makes 8<sup>φ(k)</sup> + 8<sup>φ(n−k)/2</sup> − 1 prime. For these two n every one of about 35,000 and 39,000 numbers is composite, each with a recorded reason. Not claimed to be the least.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a234359">Repository</a><a class="btn" href="https://isitsolved.com/journal/af1bf11e9d8e">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Counterexamples</small><div class="big" style="font-size:1.4rem">35408 · 39280</div><div class="how"><i class="dot d-comp"></i>Exhaustive computer search</div></div>
-</article>
-
-<article class="entry" data-k="lean">
-  <div class="text">
-    <span class="verdict v-false">Disproved</span>
-    <h3>A234309, part (i)</h3>
-    <p class="src">Zhi-Wei Sun, 2013 · <a href="https://oeis.org/A234309">OEIS A234309</a></p>
-    <p class="say">The conjecture: for every n &gt; 5, some 2 &lt; k ≤ n/2 makes 2<sup>φ(k)</sup> + 2<sup>φ(n−k)</sup> − 1 prime. For this n the number is composite for all 21645 values of k.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a234309">Repository</a><a class="btn" href="https://isitsolved.com/journal/6244489752a6">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Counterexample</small><div class="big">n = 43295</div><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
-</article>
-
-<article class="entry" data-k="lean">
-  <div class="text">
-    <span class="verdict v-false">Disproved</span>
-    <h3>A346149: n<sup>k</sup> + n + 1 can be composite for every k &gt; 1</h3>
-    <p class="src">J. M. Bergot and R. Israel, 2021 · <a href="https://oeis.org/A346149">OEIS A346149</a> · now recorded in the OEIS entry</p>
-    <p class="say">The conjecture: a prime of this form always exists unless n ≡ 1 (mod 3). For this n, a covering system of 11 primes with period 180 divides every case.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a346149">Repository</a></div>
-  </div>
-  <div class="wit"><small>Counterexample</small><div class="big s">n = 243779134570275685188</div><div class="how"><i class="dot d-lean"></i>Lean 4</div></div>
-</article>
-
-<article class="entry" data-k="lean comp">
-  <div class="text">
-    <span class="verdict v-false">Disproved ×2</span>
-    <h3>A349787: sums of a square, a power and two powers of 2</h3>
-    <p class="src">Zhi-Wei Sun, Conjectures 1 and 2 · <a href="https://oeis.org/A349787">OEIS A349787</a></p>
-    <p class="say">The conjectures: every large enough n is x² + y<sup>k</sup> + 2<sup>a</sup> + 2<sup>b</sup> with k = 2 or 3, or two perfect powers plus two powers of 2. This n is none of these, and is the least counterexample to both.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a349787">Repository</a></div>
-  </div>
-  <div class="wit"><small>Least counterexample</small><div class="big">n = 60104967</div><div class="how"><i class="dot d-lean"></i>Lean 4 for Conjecture 1</div><div class="how"><i class="dot d-comp"></i>Exhaustive check for the rest</div></div>
-</article>
-
-<article class="entry" data-k="proof comp">
-  <div class="text">
-    <span class="verdict v-old">Found earlier by others</span>
-    <h3>The sedenions are not the final stop</h3>
-    <p class="src"><a href="https://mathoverflow.net/questions/347002">MathOverflow 347002</a> · asked in 2019, unanswered</p>
-    <p class="say">Doubling the reals gives the complex numbers, quaternions, octonions, sedenions and so on, losing a law at each step. The conjecture: from the sedenions on, nothing more is lost, so all later algebras satisfy the same equations. False. A 17-variable alternating sum of products vanishes on the 16-dimensional sedenions for dimension reasons and does not vanish on the 32-dimensional algebra, hence on none of the later ones. <b>Not first:</b> alireza-karimi did this on Left to Solve on 28 November 2026 (Lean disproof, same idea). Ours gives a different explicit identity and its exact value.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-347002">Repository</a><a class="btn" href="https://isitsolved.com/journal/0145338dd658">Write-up</a></div>
-  </div>
-  <div class="wit"><small>On the 32-dimensional algebra</small><div class="big m">S<sub>17</sub>(e<sub>1</sub>, …, e<sub>17</sub>) = &minus;757214576640 e<sub>1</sub></div><p class="note">and S<sub>17</sub> = 0 on the sedenions</p><div class="how"><i class="dot d-proof"></i>Written proof, with an exact computation by two programs</div></div>
-</article>
-
-<article class="entry" data-k="proof">
-  <div class="text">
-    <span class="verdict v-old">Found earlier by others</span>
-    <h3>Matrices with a symmetric power</h3>
-    <p class="src"><a href="https://mathoverflow.net/questions/309660">MathOverflow 309660</a> · asked by loup blanc in 2018, unanswered</p>
-    <p class="say">For each k, look at the real n × n matrices whose k-th power is symmetric. The conjecture: the dimension of this set is never more than n&sup2; &minus; n + 1, and that value is reached at k = n. True. Such a matrix splits along the eigenspaces of its symmetric power, and counting the choices gives the bound; matrices whose k-th power is a multiple of the identity reach it for every k &ge; n. <b>Not first:</b> ignacio-rocco did this on Left to Solve on 2 December 2026 (Lean proof of the conjecture). What we add is exactly which k reach the maximum.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-309660">Repository</a><a class="btn" href="https://isitsolved.com/journal/6c4947dc3c01">Write-up</a></div>
-  </div>
-  <div class="wit"><small>For every k</small><div class="big m">dim Y<sub>k</sub> &le; n&sup2; &minus; n + 1</div><p class="note">equality exactly for k &ge; n (n &ge; 3)</p><div class="how"><i class="dot d-proof"></i>Written proof</div></div>
-</article>
-
-<article class="entry" data-k="proof">
-  <div class="text">
-    <span class="verdict v-ans">Partial answer</span>
+    <span class="verdict v-part">Partial answer</span>
     <h3>A noncommutative algebra with path connected spectra</h3>
     <p class="src"><a href="https://mathoverflow.net/questions/195900">MathOverflow 195900</a>, first question · asked by Ali Taghavi in 2015, unanswered</p>
     <p class="say">Is there a noncommutative C*-algebra in which the spectrum of every element is path connected? Yes: the continuous 2 × 2 matrix-valued functions on [0, 1] that are scalar at 0. The two eigenvalues can be followed continuously and meet at 0. The harder parts of the question, about simple algebras and tensor products, stay open.</p>
@@ -547,51 +429,22 @@ footer p{margin:0 0 10px;max-width:70ch}
   </div>
   <div class="wit"><small>Example</small><div class="big m">{ f : [0,1] &rarr; M<sub>2</sub>, f(0) scalar }</div><p class="note">elementary; simple case open</p><div class="how"><i class="dot d-proof"></i>Written proof</div></div>
 </article>
-
 <article class="entry" data-k="proof comp">
   <div class="text">
-    <span class="verdict v-old">Found earlier by others</span>
-    <h3>A Legendre-symbol determinant is minus an odd square</h3>
-    <p class="src"><a href="https://mathoverflow.net/questions/310301">MathOverflow 310301</a> · asked by Zhi-Wei Sun in 2018, unanswered there · square part proved by H.-L. Wu, <a href="https://arxiv.org/abs/2012.00502">arXiv:2012.00502</a></p>
-    <p class="say">For a prime p &equiv; 1 (mod 4), take the matrix of Legendre symbols of i&sup2; + j&sup2; and replace its first row by the Legendre symbols of j. Sun asked whether minus its determinant is always an odd square. Wu proved it is a square in 2021. We add the missing parity, by reducing the matrix mod 2 to a permutation matrix, and give a short self-contained proof of the square part using characters of the group of squares. <b>Not first:</b> romechenko did this on Left to Solve on 28 November 2026 (Lean proof, oddness included). Ours is an independent written proof.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-310301">Repository</a><a class="btn" href="https://isitsolved.com/journal/160e9bb4e5d4">Write-up</a></div>
+    <span class="verdict v-ans">Answered</span>
+    <h3>Infinitely many planets on a line: when is the first crash?</h3>
+    <p class="src"><a href="https://mathoverflow.net/questions/128796">MathOverflow 128796</a> · asked in 2013, score 22, unanswered · the timing part</p>
+    <p class="say">Put a planet at every whole number on a line, all at rest, and nudge the middle one by ε. Gravity makes the row unstable and two planets eventually collide. For a small nudge the first collision comes at the time shown, with an error that tends to zero. Which pair collides first is still unproved: the nudged planet and its right-hand neighbour provably take the lead, and win in every simulation, but by a shrinking margin.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-128796">Repository</a><a class="btn" href="https://isitsolved.com/journal/f728e823e89b">Write-up</a></div>
   </div>
-  <div class="wit"><small>For every p &equiv; 1 (mod 4)</small><div class="big m">&minus;det A<sub>p</sub> = P&sup2;, P odd</div><p class="note">1, 3, 21, 83, 9095, 98835, …</p><div class="how"><i class="dot d-proof"></i>Written proof, with an exact check for p &lt; 120</div></div>
+  <div class="wit"><small>Time of first collision</small><div class="big m">(ln 1/ε + ½ ln ln 1/ε) / √(7ζ(3)) + c</div><p class="note">√(7ζ(3)) ≈ 2.90 and c ≈ −0.0971, an explicit integral. Simulated down to ε = 10⁻¹⁰⁰⁰⁰⁰.</p><div class="how"><i class="dot d-proof"></i>Written proof, with independent simulation</div></div>
 </article>
+</div>
+</section>
 
-<article class="entry" data-k="proof comp">
-  <div class="text">
-    <span class="verdict v-old">Found earlier by others</span>
-    <h3>A lower bound for the partition polytopes of random Vandermonde matrices</h3>
-    <p class="src"><a href="https://mathoverflow.net/questions/59634">MathOverflow 59634</a> · asked in 2011, unanswered · conjecture of Tucci and Whiting, <a href="https://arxiv.org/abs/1010.0624">arXiv:1010.0624</a></p>
-    <p class="say">Each partition of {1, …, n} into k blocks defines a polytope whose volume K is a coefficient in the moments of random Vandermonde matrices. Is K bounded below in terms of n and k? Yes. The polytope is the set of flows on a graph built from the partition, so K is at least 1/&radic;&tau; where &tau; counts spanning trees, by Vaaler's theorem on slices of a cube. This gives the conjectured form of the bound with constant 1/2 in place of 3/&pi;; the sharp constant stays open. <b>Not first:</b> lozeio did this on Left to Solve on 1 December 2026 (the same bound, as a note). Ours is an independent derivation.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-59634">Repository</a><a class="btn" href="https://isitsolved.com/journal/2ce35e24321c">Write-up</a></div>
-  </div>
-  <div class="wit"><small>For every partition</small><div class="big m">K &ge; ((k&minus;1)/2n)<sup>(k&minus;1)/2</sup></div><p class="note">conjectured: 3/&pi; in place of 1/2</p><div class="how"><i class="dot d-proof"></i>Written proof, with a numerical check for n &le; 7</div></div>
-</article>
-
-<article class="entry" data-k="proof comp">
-  <div class="text">
-    <span class="verdict v-ans">Partial answer</span>
-    <h3>Frankl's conjecture for infinite lattices without descending chains</h3>
-    <p class="src"><a href="https://mathoverflow.net/questions/473997">MathOverflow 473997</a> · asked by Evan Bailey in 2024, unanswered</p>
-    <p class="say">Frankl's union-closed conjecture says every finite lattice has a meet-irreducible ideal no larger than its complement. Does that extend to infinite lattices with no infinite descending chain? It holds whenever the size of the lattice is a regular cardinal (countable, &alefsym;<sub>1</sub>, …), and it fails for an explicit lattice of size &alefsym;<sub>&omega;</sub> built from a tree. The asker's weaker chain version stays open. A different counterexample was given earlier by MBMMurad (Left to Solve, 29 November 2026); the result at regular sizes and the tree example are ours.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-473997">Repository</a><a class="btn" href="https://isitsolved.com/journal/051a979a891b">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Where it breaks</small><div class="big m">true at regular sizes, false at &alefsym;<sub>&omega;</sub></div><p class="note">open: singular sizes of uncountable cofinality</p><div class="how"><i class="dot d-proof"></i>Written proof, with a finite check of the construction</div></div>
-</article>
-
-<article class="entry" data-k="proof comp">
-  <div class="text">
-    <span class="verdict v-old">Found earlier by others</span>
-    <h3>Unfragmented sets stay unfragmented</h3>
-    <p class="src"><a href="https://mathoverflow.net/questions/488756">MathOverflow 488756</a> · asked by Yu-Fu Shen in 2025, unanswered</p>
-    <p class="say">Give every pair of elements a weight. Repeatedly look at the k − 1 smallest weights; if they all involve one element, remove it. A set is fragmented if this removes everything. The conjecture: adding an element never turns an unfragmented set into a fragmented one. True, by a short argument: an element is removed exactly when its weights all lie below the others, and that property survives passing to a subset. <b>Not first:</b> rexmhall09 did this on Left to Solve on 28 November 2026 (Lean proof, same argument). Ours is an independent written proof.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-488756">Repository</a><a class="btn" href="https://isitsolved.com/journal/05b4b240922a">Write-up</a></div>
-  </div>
-  <div class="wit"><small>Equivalent form</small><div class="big m">subsets of fragmented sets are fragmented</div><p class="note">elementary; holds under either tie rule</p><div class="how"><i class="dot d-proof"></i>Written proof, with an exhaustive check up to 5 elements</div></div>
-</article>
-
+<section data-sec id="nt">
+<h2><span>Number theory</span><span class="n">5</span></h2>
+<div class="list">
 <article class="entry" data-k="proof comp">
   <div class="text">
     <span class="verdict v-ans">Proved</span>
@@ -602,73 +455,112 @@ footer p{margin:0 0 10px;max-width:70ch}
   </div>
   <div class="wit"><small>For every k</small><div class="big m">S(k) = T(k)</div><p class="note">1, 3, 12, 58, 352, 2376, 19296, …</p><div class="how"><i class="dot d-proof"></i>Written proof, with a direct check</div></div>
 </article>
-
 <article class="entry" data-k="proof comp">
   <div class="text">
-    <span class="verdict v-old">Found earlier by others</span>
-    <h3>Kot&#283;&scaron;ovec's asymptotic for a logarithmic generating function</h3>
-    <p class="src"><a href="https://oeis.org/A330445">OEIS A330445</a> · conjectured by Václav Kotěšovec in 2019 · a <a href="https://lefttosolve.com/p/oeis-a330445">Left to Solve</a> problem</p>
-    <p class="say">The sequence with generating function Σ log(1 + (eˣ − 1)ᵏ)/k was conjectured to grow like (n − 1)!/(log 2)ⁿ⁻¹. True, but we were not first: xor2k submitted a full Lean proof on 4 December 2026, a day before Codex found this one independently. The coefficients are a smooth average of a jumpy count (odd divisors minus even divisors) whose mean is exactly log 2; the classical bound in the divisor problem controls the rest. Convergence is slow: the ratio is still 4% off at n = 400. New: the exact second term, an oscillation of size n<sup>−1/4</sup>, and its sign bias: the approximation falls short for a limiting share of n between 50.020% and 50.024%.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a330445">Repository</a><a class="btn" href="https://isitsolved.com/journal/8887ca879325">Write-up</a><a class="btn" href="https://isitsolved.com/journal/9ca9dfc580f2">Second term</a></div>
+    <span class="verdict v-part">Partial result</span>
+    <h3>Irreducibility of x<sup>n</sup> + (1&minus;x)<sup>n</sup> + a<sup>n</sup>, Question 1.2</h3>
+    <p class="src">Karapetyan and Hambardzumyan (2025), Question 1.2 · <a href="https://arxiv.org/abs/2510.00020">arXiv:2510.00020</a></p>
+    <p class="say">The question: is x<sup>n</sup> + (1&minus;x)<sup>n</sup> + a<sup>n</sup> irreducible over the rationals for every rational a other than 0 and &plusmn;1? Yes for every exponent from 2 to 21 and for 26 and 39, using low-degree points on Fermat curves, rank-one Jacobians and p-adic integration. For each fixed n &ge; 5 there are at most finitely many exceptions. The general question stays open, and the proofs await independent review.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/arxiv-2510.00020">Repository</a><a class="btn" href="https://isitsolved.com/journal/d0b7359bfec2">Write-up</a></div>
   </div>
-  <div class="wit"><small>Result</small><div class="big m">a(n) = (n − 1)!/(log 2)ⁿ⁻¹ · (1 + O(n<sup>−1/6</sup> log n))</div><p class="note">first proved by xor2k (Left to Solve, 4 Dec 2026); independent proof with an explicit error term here</p><div class="how"><i class="dot d-proof"></i>Written proof; the divisor identity is checked in Lean and exactly for n ≤ 36</div></div>
+  <div class="wit"><small>Exponents settled</small><div class="big" style="font-size:1.2rem">2&ndash;21, 26, 39</div><div class="how"><i class="dot d-comp"></i>Exact checkers; written proofs</div></div>
 </article>
-
 <article class="entry" data-k="proof">
   <div class="text">
-    <span class="verdict v-ans">Partial answer</span>
-    <h3>Goldbach endpoints are rare</h3>
-    <p class="src"><a href="https://oeis.org/A301776">OEIS A301776</a> · conjectured by Marcin Barylski in 2018 · a <a href="https://lefttosolve.com/p/oeis-a301776">Left to Solve</a> problem</p>
-    <p class="say">Call a prime p an endpoint if every even number up to 2p is a sum of two primes that are both at most p. Seven are known (2, 3, 5, 7, 13, 19, 109) and the conjecture says there are no more. We do not prove that. We show endpoints are very rare: the even numbers just below 2p force an unusually dense cluster of primes just below p, and a sieve bounds how often that happens.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a301776">Repository</a><a class="btn" href="https://isitsolved.com/journal/0422196fd850">Write-up</a></div>
+    <span class="verdict v-ans">Answered</span>
+    <h3>Partition inequalities with perfect-power frequencies, Question 12</h3>
+    <p class="src">Binner, Gupta and Upreti (2022), Section 6 · <a href="https://arxiv.org/abs/2205.06033">arXiv:2205.06033</a></p>
+    <p class="say">The question: removing an odd prime p from the forbidden set V, do partitions with perfect-power frequencies eventually outnumber those with smallest part s avoiding V? Yes, with room to spare, and without the oddness or divisibility conditions, and for composite sizes it fails only in degrees 2, 4 and 8, which are classified. Also: their Question 4 holds exactly from length 2t+1 on and fails at 2t; Question 11 is classified for three restricted sizes.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/arxiv-2205.06033">Repository</a><a class="btn" href="https://isitsolved.com/journal/b575d119c541">Write-up</a><a class="btn" href="https://github.com/DevSingh05/math/blob/main/arxiv-2205.06033/Question12.lean">Lean proof</a></div>
   </div>
-  <div class="wit"><small>Endpoints up to x</small><div class="big m">≪ x · exp(−c √log x)</div><p class="note">open: are there finitely many? · found by Codex, refereed by Claude</p><div class="how"><i class="dot d-proof"></i>Written proof; the cluster step is checked in Lean</div></div>
+  <div class="wit"><small>Question 12</small><div class="big" style="font-size:1.4rem">Yes</div><div class="how"><i class="dot d-lean"></i>Injection checked in Lean 4</div></div>
 </article>
-
-<article class="entry" data-k="comp proof">
+<article class="entry" data-k="proof">
   <div class="text">
-    <span class="verdict v-ans">Partial answer</span>
-    <h3>The decimal divisor sum of 16450</h3>
-    <p class="src"><a href="https://oeis.org/A276465">OEIS A276465</a> · conjectured by Jaroslav Krizek in 2016 · a <a href="https://lefttosolve.com/p/oeis-a276465">Left to Solve</a> problem</p>
-    <p class="say">Write each divisor d of n after a decimal point (0.d) and add them up. For n = 16450 the total is exactly 9, and the conjecture says no other n gives a whole number. We do not prove that. minimumnz had shown that a second solution needs more than 48 divisors and at least four different prime factors, with no limit on its size. An independent computation here confirms the first part and pushes it to 64 divisors.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a276465">Repository</a><a class="btn" href="https://isitsolved.com/journal/e022fd75b0a6">Write-up</a></div>
+    <span class="verdict v-part">Partial result</span>
+    <h3>Primes just above k/2 dividing C(n,k)</h3>
+    <p class="src">Is It Solved, posed conjecture · <a href="https://isitsolved.com/conjectures/IIS-N-00003">IIS-N-00003</a></p>
+    <p class="say">The claim: for every k ≥ 239 and 2k ≤ n &lt; k², some prime in (k/2, k/2 + √k log k] divides C(n,k). Proved for almost all k (density one), for every n at once, with the worst case asymptotic to √k/2 primes; the constant 1/2 is sharp. Every k ≥ 239 stays open.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/iis-n-00003">Repository</a><a class="btn" href="https://isitsolved.com/journal/b530271c4880">Write-up</a></div>
   </div>
-  <div class="wit"><small>Among all n with at most 64 divisors</small><div class="big m">only 16450</div><p class="note">extends minimumnz's bound of 48 · found by Codex, refereed by Claude</p><div class="how"><i class="dot d-comp"></i>Exact exhaustive computation (34.7 million checks), rerun here; the congruences are checked in Lean</div></div>
+  <div class="wit"><small>Proved</small><div class="big" style="font-size:1.2rem">density one</div><div class="how"><i class="dot d-lean"></i>Key step in Lean 4</div></div>
 </article>
-
-<article class="entry" data-k="proof comp">
+<article class="entry" data-k="proof">
   <div class="text">
-    <span class="verdict v-old">Found earlier by others</span>
-    <h3>Derived Ramanujan primes stay below the 7n-th prime</h3>
-    <p class="src"><a href="https://oeis.org/A192820">OEIS A192820</a> · conjectured by T. D. Noe in 2011 · a <a href="https://lefttosolve.com/p/oeis-a192820">Left to Solve</a> problem</p>
-    <p class="say">Ramanujan primes mark where every interval (x/2, x] is guaranteed a given number of primes. Do the same thing again, counting Ramanujan primes instead of primes, and you get the sequence a(n). Noe conjectured a(n) is never larger than the 7n-th prime; the best proved bound was the 9n-th. True, but we were not first: diptobiswas proved it on 30 November 2026 by the same route, a week before our helper found it independently. Explicit prime-counting bounds of Dusart handle everything past 170,000, and an exact computation handles the rest.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a192820">Repository</a><a class="btn" href="https://isitsolved.com/journal/b882b2407062">Write-up</a></div>
+    <span class="verdict v-part">Partial result</span>
+    <h3>Primes in (k/2, k] dividing C(n,k): sharp counts</h3>
+    <p class="src">Is It Solved, posed conjecture · <a href="https://isitsolved.com/conjectures/IIS-N-00002">IIS-N-00002</a></p>
+    <p class="say">The claim: for every k ≥ 239 and 2k ≤ n &lt; k², some prime in (k/2, k] divides C(n,k). The least number of such prime divisors is asymptotic to k/(6 log k) and the greatest to 5k/(24 log k). Every k ≥ 239 stays open.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/iis-n-00002">Repository</a><a class="btn" href="https://isitsolved.com/journal/b8a1d3c74e9c">Write-up</a></div>
   </div>
-  <div class="wit"><small>Result</small><div class="big m">a(n) ≤ p<sub>7n</sub> for every n</div><p class="note">first proved by diptobiswas (Left to Solve, 30 Nov 2026); independent proof here</p><div class="how"><i class="dot d-proof"></i>Written proof using Dusart's bounds, with an exact check up to 400,000</div></div>
+  <div class="wit"><small>Proved</small><div class="big" style="font-size:1.2rem">sharp asymptotics</div><div class="how"><i class="dot d-lean"></i>Key step in Lean 4</div></div>
 </article>
+</div>
+</section>
 
+<section data-sec id="oeis">
+<h2><span>OEIS conjectures</span><span class="n">14</span></h2>
+<div class="list">
+<article class="entry" data-k="lean comp">
+  <div class="text">
+    <span class="verdict v-false">Disproved ×2</span>
+    <h3>A349787: sums of a square, a power and two powers of 2</h3>
+    <p class="src">Zhi-Wei Sun, Conjectures 1 and 2 · <a href="https://oeis.org/A349787">OEIS A349787</a></p>
+    <p class="say">The conjectures: every large enough n is x² + y<sup>k</sup> + 2<sup>a</sup> + 2<sup>b</sup> with k = 2 or 3, or two perfect powers plus two powers of 2. This n is none of these, and is the least counterexample to both.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a349787">Repository</a></div>
+  </div>
+  <div class="wit"><small>Least counterexample</small><div class="big">n = 60104967</div><div class="how"><i class="dot d-lean"></i>Lean 4 for Conjecture 1</div><div class="how"><i class="dot d-comp"></i>Exhaustive check for the rest</div></div>
+</article>
+<article class="entry" data-k="lean">
+  <div class="text">
+    <span class="verdict v-false">Disproved</span>
+    <h3>A234309, part (i)</h3>
+    <p class="src">Zhi-Wei Sun, 2013 · <a href="https://oeis.org/A234309">OEIS A234309</a></p>
+    <p class="say">The conjecture: for every n &gt; 5, some 2 &lt; k ≤ n/2 makes 2<sup>φ(k)</sup> + 2<sup>φ(n−k)</sup> − 1 prime. For this n the number is composite for all 21645 values of k.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a234309">Repository</a><a class="btn" href="https://isitsolved.com/journal/6244489752a6">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Counterexample</small><div class="big">n = 43295</div><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
+</article>
+<article class="entry" data-k="lean">
+  <div class="text">
+    <span class="verdict v-false">Disproved</span>
+    <h3>A346149: n<sup>k</sup> + n + 1 can be composite for every k &gt; 1</h3>
+    <p class="src">J. M. Bergot and R. Israel, 2021 · <a href="https://oeis.org/A346149">OEIS A346149</a> · now recorded in the OEIS entry</p>
+    <p class="say">The conjecture: a prime of this form always exists unless n ≡ 1 (mod 3). For this n, a covering system of 11 primes with period 180 divides every case.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a346149">Repository</a></div>
+  </div>
+  <div class="wit"><small>Counterexample</small><div class="big s">n = 243779134570275685188</div><div class="how"><i class="dot d-lean"></i>Lean 4</div></div>
+</article>
+<article class="entry" data-k="lean">
+  <div class="text">
+    <span class="verdict v-false">Disproved</span>
+    <h3>A234388, part (ii)</h3>
+    <p class="src">Zhi-Wei Sun, 2013 · <a href="https://oeis.org/A234388">OEIS A234388</a></p>
+    <p class="say">The conjecture: every n &gt; 2 can be written as k + m with 2<sup>k</sup>(2<sup>φ(m)</sup> − 1) − 1 prime. No such pair exists for this n, and it is the least one.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/oeis-a234388">Repository</a></div>
+  </div>
+  <div class="wit"><small>Least counterexample</small><div class="big">n = 9144</div><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
+</article>
 <article class="entry" data-k="comp">
   <div class="text">
-    <span class="verdict v-old">Found earlier by others</span>
-    <h3>The 6k + 1 primes do overtake the 6k − 1 primes</h3>
-    <p class="src"><a href="https://oeis.org/A139394">OEIS A139394</a> · conjectured by Zak Seidov in 2008 · a <a href="https://lefttosolve.com/p/oeis-a139394">Left to Solve</a> problem</p>
-    <p class="say">The conjecture: the n-th prime of the form 6k + 1 always comes after the n-th prime of the form 6k − 1, apart from five small ties. It holds for the first eleven billion n and then fails. This is the famous prime race modulo 3, where the lead first changes near 6·10¹¹ (Bays and Hudson, 1978); samyycX connected it to this entry on 30 November 2026, a week before our helper did so independently. What we add is the exact first failure.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a139394">Repository</a><a class="btn" href="https://isitsolved.com/journal/aba85adbdf07">Write-up</a></div>
+    <span class="verdict v-false">Disproved</span>
+    <h3>A234963: a(n) &gt; 0 for n ≥ 180</h3>
+    <p class="src">Zhi-Wei Sun, 2014 · <a href="https://oeis.org/A234963">OEIS A234963</a></p>
+    <p class="say">The claim: every n ≥ 180 splits as k + m so that C(2N, N) − 1 is prime, with N = σ(k) + φ(m)/2. For this n all 16,137 such numbers, up to 67,700 digits, are composite, each with a recorded reason, and the whole argument is checked by the Lean kernel. Not claimed to be the least.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a234963">Repository</a><a class="btn" href="https://github.com/DevSingh05/calc/tree/main/lean-a234963">Lean proof</a><a class="btn" href="https://isitsolved.com/journal/869bf3613d06">Write-up</a></div>
   </div>
-  <div class="wit"><small>First failure</small><div class="big m">n = 11,669,295,395</div><p class="note">the n-th prime 6k + 1 is 608981813017; the n-th prime 6k − 1 is 608981813123</p><div class="how"><i class="dot d-comp"></i>Exhaustive sieve to 6·10¹¹, plus an independent prime count</div></div>
+  <div class="wit"><small>Counterexample</small><div class="big">n = 28113</div><div class="how"><i class="dot d-lean"></i>Lean 4, kernel-checked</div></div>
 </article>
-
-<article class="entry" data-k="proof comp">
+<article class="entry" data-k="comp">
   <div class="text">
-    <span class="verdict v-old">Found earlier by others</span>
-    <h3>The phase shifts of power towers take only 21 values</h3>
-    <p class="src"><a href="https://oeis.org/A376842">OEIS A376842</a> · conjectured by Marco Ripà in 2024 · a <a href="https://lefttosolve.com/p/oeis-a376842">Left to Solve</a> problem</p>
-    <p class="say">The last digits of the power towers n, nⁿ, n^(nⁿ), … freeze one block at a time. Look at the first digit that has not frozen yet and record how it changes from one tower to the next: the changes repeat with period 1, 2 or 4. Ripà conjectured that, of the 33 patterns that are possible a priori, only 21 ever occur. True, but we were not first: NOELOO6 posted a proof and a full Lean formalisation on 30 November 2026, six days before ours. Our write-up is an independent proof: the powers of 2 and of 5 in the difference of consecutive towers grow along straight lines, and the pattern is decided by which line is lower.</p>
-    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a376842">Repository</a><a class="btn" href="https://isitsolved.com/journal/3e2af22f1888">Write-up</a></div>
+    <span class="verdict v-false">Disproved</span>
+    <h3>A234359: N(8) = 5</h3>
+    <p class="src">Zhi-Wei Sun, 2013 · <a href="https://oeis.org/A234359">OEIS A234359</a></p>
+    <p class="say">The claim: for every n &gt; 5, some 2 &lt; k &lt; n−2 makes 8<sup>φ(k)</sup> + 8<sup>φ(n−k)/2</sup> − 1 prime. For these two n every one of about 35,000 and 39,000 numbers is composite, each with a recorded reason. Not claimed to be the least.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a234359">Repository</a><a class="btn" href="https://isitsolved.com/journal/af1bf11e9d8e">Write-up</a></div>
   </div>
-  <div class="wit"><small>Result</small><div class="big m">only 21 of 33 patterns occur, for every base n</div><p class="note">first proved by NOELOO6 (Left to Solve, 30 Nov 2026); independent proof here</p><div class="how"><i class="dot d-proof"></i>Written proof, with every step checked for all bases below one million</div></div>
+  <div class="wit"><small>Counterexamples</small><div class="big" style="font-size:1.4rem">35408 · 39280</div><div class="how"><i class="dot d-comp"></i>Exhaustive computer search</div></div>
 </article>
-
 <article class="entry" data-k="comp">
   <div class="text">
     <span class="verdict v-false">Disproved</span>
@@ -679,7 +571,6 @@ footer p{margin:0 0 10px;max-width:70ch}
   </div>
   <div class="wit"><small>Fails by</small><div class="big">n = 102</div><p class="note">Predicted 36, true value at most 35.</p><div class="how"><i class="dot d-comp"></i>Exact computation</div></div>
 </article>
-
 <article class="entry" data-k="comp">
   <div class="text">
     <span class="verdict v-false">Disproved</span>
@@ -690,7 +581,6 @@ footer p{margin:0 0 10px;max-width:70ch}
   </div>
   <div class="wit"><small>Least counterexample</small><div class="big">n = 3330</div><div class="how"><i class="dot d-comp"></i>Exact computation</div></div>
 </article>
-
 <article class="entry" data-k="comp">
   <div class="text">
     <span class="verdict v-false">Disproved ×2</span>
@@ -701,12 +591,152 @@ footer p{margin:0 0 10px;max-width:70ch}
   </div>
   <div class="wit"><small>Missing from the lists</small><div class="big">231 · 3013</div><div class="how"><i class="dot d-comp"></i>Verification script</div></div>
 </article>
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-part">Partial result</span>
+    <h3>A227569: two complementary Engel series adding to 2</h3>
+    <p class="src">Jaroslav Krizek · <a href="https://oeis.org/A227569">OEIS A227569</a></p>
+    <p class="say">The question: split the positive integers into two sets A and B; can the Engel series of A and of B add to exactly 2? Still open. Proved: right around 2, almost every total has exactly six such splits, and six candidates survive every finite test through depth 10<sup>20</sup>.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a227569">Repository</a><a class="btn" href="https://isitsolved.com/journal/7e8f3637fa5c">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Near 2</small><div class="big" style="font-size:1.3rem">6 splits</div><div class="how"><i class="dot d-comp"></i>Exact certificate; interval algebra in Lean 4</div></div>
+</article>
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-part">Partial result</span>
+    <h3>A228993: Kimberling's continued-fraction transform</h3>
+    <p class="src">Clark Kimberling · <a href="https://oeis.org/A228993">OEIS A228993</a></p>
+    <p class="say">The conjecture: iterating the transform from any irrational x in (3,4) reaches the same limit 3.27650338…. Proved: after eight steps every starting value agrees to 160 decimal places, and stays that way; yet the transform is injective, so distinct starts never merge. Convergence itself stays open.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a228993">Repository</a><a class="btn" href="https://isitsolved.com/journal/f259548cd5db">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Agree to</small><div class="big" style="font-size:1.3rem">160 digits</div><div class="how"><i class="dot d-comp"></i>Exact rational certificate</div></div>
+</article>
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-part">Partial result</span>
+    <h3>A399325: odd numbers reaching 1 under 7x+1</h3>
+    <p class="src">Karan Sharma · <a href="https://oeis.org/A399325">OEIS A399325</a></p>
+    <p class="say">The conjecture: the number of odd v ≤ X whose 7x+1 orbit reaches 1 grows like X<sup>0.3735…</sup>. Proved: at least a constant times X<sup>1/4</sup>, by an exact certificate over 50,421 residue cases. The method provably cannot reach the conjectured exponent at any fixed precision.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a399325">Repository</a><a class="btn" href="https://isitsolved.com/journal/cb7557b7ac77">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Lower bound</small><div class="big" style="font-size:1.3rem">X<sup>1/4</sup></div><div class="how"><i class="dot d-comp"></i>Exact certificate; orbit lemmas in Lean 4</div></div>
+</article>
+<article class="entry" data-k="proof">
+  <div class="text">
+    <span class="verdict v-part">Partial answer</span>
+    <h3>Goldbach endpoints are rare</h3>
+    <p class="src"><a href="https://oeis.org/A301776">OEIS A301776</a> · conjectured by Marcin Barylski in 2018 · a <a href="https://lefttosolve.com/p/oeis-a301776">Left to Solve</a> problem</p>
+    <p class="say">Call a prime p an endpoint if every even number up to 2p is a sum of two primes that are both at most p. Seven are known (2, 3, 5, 7, 13, 19, 109) and the conjecture says there are no more. We do not prove that. We show endpoints are very rare: the even numbers just below 2p force an unusually dense cluster of primes just below p, and a sieve bounds how often that happens.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a301776">Repository</a><a class="btn" href="https://isitsolved.com/journal/0422196fd850">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Endpoints up to x</small><div class="big m">≪ x · exp(−c √log x)</div><p class="note">open: are there finitely many? · found by Codex, refereed by Claude</p><div class="how"><i class="dot d-proof"></i>Written proof; the cluster step is checked in Lean</div></div>
+</article>
+<article class="entry" data-k="comp proof">
+  <div class="text">
+    <span class="verdict v-part">Partial answer</span>
+    <h3>The decimal divisor sum of 16450</h3>
+    <p class="src"><a href="https://oeis.org/A276465">OEIS A276465</a> · conjectured by Jaroslav Krizek in 2016 · a <a href="https://lefttosolve.com/p/oeis-a276465">Left to Solve</a> problem</p>
+    <p class="say">Write each divisor d of n after a decimal point (0.d) and add them up. For n = 16450 the total is exactly 9, and the conjecture says no other n gives a whole number. We do not prove that. minimumnz had shown that a second solution needs more than 48 divisors and at least four different prime factors, with no limit on its size. An independent computation here confirms the first part and pushes it to 64 divisors.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a276465">Repository</a><a class="btn" href="https://isitsolved.com/journal/e022fd75b0a6">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Among all n with at most 64 divisors</small><div class="big m">only 16450</div><p class="note">extends minimumnz's bound of 48 · found by Codex, refereed by Claude</p><div class="how"><i class="dot d-comp"></i>Exact exhaustive computation (34.7 million checks), rerun here; the congruences are checked in Lean</div></div>
+</article>
 </div>
 </section>
 
-<section data-sec>
-<h2>Rediscovered</h2>
+<section data-sec id="old">
+<h2><span>Found earlier by others</span><span class="n">10</span></h2>
 <div class="list">
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-old">Found earlier by others</span>
+    <h3>The sedenions are not the final stop</h3>
+    <p class="src"><a href="https://mathoverflow.net/questions/347002">MathOverflow 347002</a> · asked in 2019, unanswered</p>
+    <p class="say">Doubling the reals gives the complex numbers, quaternions, octonions, sedenions and so on, losing a law at each step. The conjecture: from the sedenions on, nothing more is lost, so all later algebras satisfy the same equations. False. A 17-variable alternating sum of products vanishes on the 16-dimensional sedenions for dimension reasons and does not vanish on the 32-dimensional algebra, hence on none of the later ones. <b>Not first:</b> alireza-karimi did this on Left to Solve on 28 November 2026 (Lean disproof, same idea). Ours gives a different explicit identity and its exact value.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-347002">Repository</a><a class="btn" href="https://isitsolved.com/journal/0145338dd658">Write-up</a></div>
+  </div>
+  <div class="wit"><small>On the 32-dimensional algebra</small><div class="big m">S<sub>17</sub>(e<sub>1</sub>, …, e<sub>17</sub>) = &minus;757214576640 e<sub>1</sub></div><p class="note">and S<sub>17</sub> = 0 on the sedenions</p><div class="how"><i class="dot d-proof"></i>Written proof, with an exact computation by two programs</div></div>
+</article>
+<article class="entry" data-k="proof">
+  <div class="text">
+    <span class="verdict v-old">Found earlier by others</span>
+    <h3>Matrices with a symmetric power</h3>
+    <p class="src"><a href="https://mathoverflow.net/questions/309660">MathOverflow 309660</a> · asked by loup blanc in 2018, unanswered</p>
+    <p class="say">For each k, look at the real n × n matrices whose k-th power is symmetric. The conjecture: the dimension of this set is never more than n&sup2; &minus; n + 1, and that value is reached at k = n. True. Such a matrix splits along the eigenspaces of its symmetric power, and counting the choices gives the bound; matrices whose k-th power is a multiple of the identity reach it for every k &ge; n. <b>Not first:</b> ignacio-rocco did this on Left to Solve on 2 December 2026 (Lean proof of the conjecture). What we add is exactly which k reach the maximum.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-309660">Repository</a><a class="btn" href="https://isitsolved.com/journal/6c4947dc3c01">Write-up</a></div>
+  </div>
+  <div class="wit"><small>For every k</small><div class="big m">dim Y<sub>k</sub> &le; n&sup2; &minus; n + 1</div><p class="note">equality exactly for k &ge; n (n &ge; 3)</p><div class="how"><i class="dot d-proof"></i>Written proof</div></div>
+</article>
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-old">Found earlier by others</span>
+    <h3>A Legendre-symbol determinant is minus an odd square</h3>
+    <p class="src"><a href="https://mathoverflow.net/questions/310301">MathOverflow 310301</a> · asked by Zhi-Wei Sun in 2018, unanswered there · square part proved by H.-L. Wu, <a href="https://arxiv.org/abs/2012.00502">arXiv:2012.00502</a></p>
+    <p class="say">For a prime p &equiv; 1 (mod 4), take the matrix of Legendre symbols of i&sup2; + j&sup2; and replace its first row by the Legendre symbols of j. Sun asked whether minus its determinant is always an odd square. Wu proved it is a square in 2021. We add the missing parity, by reducing the matrix mod 2 to a permutation matrix, and give a short self-contained proof of the square part using characters of the group of squares. <b>Not first:</b> romechenko did this on Left to Solve on 28 November 2026 (Lean proof, oddness included). Ours is an independent written proof.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-310301">Repository</a><a class="btn" href="https://isitsolved.com/journal/160e9bb4e5d4">Write-up</a></div>
+  </div>
+  <div class="wit"><small>For every p &equiv; 1 (mod 4)</small><div class="big m">&minus;det A<sub>p</sub> = P&sup2;, P odd</div><p class="note">1, 3, 21, 83, 9095, 98835, …</p><div class="how"><i class="dot d-proof"></i>Written proof, with an exact check for p &lt; 120</div></div>
+</article>
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-old">Found earlier by others</span>
+    <h3>A lower bound for the partition polytopes of random Vandermonde matrices</h3>
+    <p class="src"><a href="https://mathoverflow.net/questions/59634">MathOverflow 59634</a> · asked in 2011, unanswered · conjecture of Tucci and Whiting, <a href="https://arxiv.org/abs/1010.0624">arXiv:1010.0624</a></p>
+    <p class="say">Each partition of {1, …, n} into k blocks defines a polytope whose volume K is a coefficient in the moments of random Vandermonde matrices. Is K bounded below in terms of n and k? Yes. The polytope is the set of flows on a graph built from the partition, so K is at least 1/&radic;&tau; where &tau; counts spanning trees, by Vaaler's theorem on slices of a cube. This gives the conjectured form of the bound with constant 1/2 in place of 3/&pi;; the sharp constant stays open. <b>Not first:</b> lozeio did this on Left to Solve on 1 December 2026 (the same bound, as a note). Ours is an independent derivation.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-59634">Repository</a><a class="btn" href="https://isitsolved.com/journal/2ce35e24321c">Write-up</a></div>
+  </div>
+  <div class="wit"><small>For every partition</small><div class="big m">K &ge; ((k&minus;1)/2n)<sup>(k&minus;1)/2</sup></div><p class="note">conjectured: 3/&pi; in place of 1/2</p><div class="how"><i class="dot d-proof"></i>Written proof, with a numerical check for n &le; 7</div></div>
+</article>
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-old">Found earlier by others</span>
+    <h3>Unfragmented sets stay unfragmented</h3>
+    <p class="src"><a href="https://mathoverflow.net/questions/488756">MathOverflow 488756</a> · asked by Yu-Fu Shen in 2025, unanswered</p>
+    <p class="say">Give every pair of elements a weight. Repeatedly look at the k − 1 smallest weights; if they all involve one element, remove it. A set is fragmented if this removes everything. The conjecture: adding an element never turns an unfragmented set into a fragmented one. True, by a short argument: an element is removed exactly when its weights all lie below the others, and that property survives passing to a subset. <b>Not first:</b> rexmhall09 did this on Left to Solve on 28 November 2026 (Lean proof, same argument). Ours is an independent written proof.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/mo-488756">Repository</a><a class="btn" href="https://isitsolved.com/journal/05b4b240922a">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Equivalent form</small><div class="big m">subsets of fragmented sets are fragmented</div><p class="note">elementary; holds under either tie rule</p><div class="how"><i class="dot d-proof"></i>Written proof, with an exhaustive check up to 5 elements</div></div>
+</article>
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-old">Found earlier by others</span>
+    <h3>Kot&#283;&scaron;ovec's asymptotic for a logarithmic generating function</h3>
+    <p class="src"><a href="https://oeis.org/A330445">OEIS A330445</a> · conjectured by Václav Kotěšovec in 2019 · a <a href="https://lefttosolve.com/p/oeis-a330445">Left to Solve</a> problem</p>
+    <p class="say">The sequence with generating function Σ log(1 + (eˣ − 1)ᵏ)/k was conjectured to grow like (n − 1)!/(log 2)ⁿ⁻¹. True, but we were not first: xor2k submitted a full Lean proof on 4 December 2026, a day before Codex found this one independently. The coefficients are a smooth average of a jumpy count (odd divisors minus even divisors) whose mean is exactly log 2; the classical bound in the divisor problem controls the rest. Convergence is slow: the ratio is still 4% off at n = 400. New: the exact second term, an oscillation of size n<sup>−1/4</sup>, and its sign bias: the approximation falls short for a limiting share of n between 50.020% and 50.024%.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a330445">Repository</a><a class="btn" href="https://isitsolved.com/journal/8887ca879325">Write-up</a><a class="btn" href="https://isitsolved.com/journal/9ca9dfc580f2">Second term</a></div>
+  </div>
+  <div class="wit"><small>Result</small><div class="big m">a(n) = (n − 1)!/(log 2)ⁿ⁻¹ · (1 + O(n<sup>−1/6</sup> log n))</div><p class="note">first proved by xor2k (Left to Solve, 4 Dec 2026); independent proof with an explicit error term here</p><div class="how"><i class="dot d-proof"></i>Written proof; the divisor identity is checked in Lean and exactly for n ≤ 36</div></div>
+</article>
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-old">Found earlier by others</span>
+    <h3>Derived Ramanujan primes stay below the 7n-th prime</h3>
+    <p class="src"><a href="https://oeis.org/A192820">OEIS A192820</a> · conjectured by T. D. Noe in 2011 · a <a href="https://lefttosolve.com/p/oeis-a192820">Left to Solve</a> problem</p>
+    <p class="say">Ramanujan primes mark where every interval (x/2, x] is guaranteed a given number of primes. Do the same thing again, counting Ramanujan primes instead of primes, and you get the sequence a(n). Noe conjectured a(n) is never larger than the 7n-th prime; the best proved bound was the 9n-th. True, but we were not first: diptobiswas proved it on 30 November 2026 by the same route, a week before our helper found it independently. Explicit prime-counting bounds of Dusart handle everything past 170,000, and an exact computation handles the rest.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a192820">Repository</a><a class="btn" href="https://isitsolved.com/journal/b882b2407062">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Result</small><div class="big m">a(n) ≤ p<sub>7n</sub> for every n</div><p class="note">first proved by diptobiswas (Left to Solve, 30 Nov 2026); independent proof here</p><div class="how"><i class="dot d-proof"></i>Written proof using Dusart's bounds, with an exact check up to 400,000</div></div>
+</article>
+<article class="entry" data-k="comp">
+  <div class="text">
+    <span class="verdict v-old">Found earlier by others</span>
+    <h3>The 6k + 1 primes do overtake the 6k − 1 primes</h3>
+    <p class="src"><a href="https://oeis.org/A139394">OEIS A139394</a> · conjectured by Zak Seidov in 2008 · a <a href="https://lefttosolve.com/p/oeis-a139394">Left to Solve</a> problem</p>
+    <p class="say">The conjecture: the n-th prime of the form 6k + 1 always comes after the n-th prime of the form 6k − 1, apart from five small ties. It holds for the first eleven billion n and then fails. This is the famous prime race modulo 3, where the lead first changes near 6·10¹¹ (Bays and Hudson, 1978); samyycX connected it to this entry on 30 November 2026, a week before our helper did so independently. What we add is the exact first failure.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a139394">Repository</a><a class="btn" href="https://isitsolved.com/journal/aba85adbdf07">Write-up</a></div>
+  </div>
+  <div class="wit"><small>First failure</small><div class="big m">n = 11,669,295,395</div><p class="note">the n-th prime 6k + 1 is 608981813017; the n-th prime 6k − 1 is 608981813123</p><div class="how"><i class="dot d-comp"></i>Exhaustive sieve to 6·10¹¹, plus an independent prime count</div></div>
+</article>
+<article class="entry" data-k="proof comp">
+  <div class="text">
+    <span class="verdict v-old">Found earlier by others</span>
+    <h3>The phase shifts of power towers take only 21 values</h3>
+    <p class="src"><a href="https://oeis.org/A376842">OEIS A376842</a> · conjectured by Marco Ripà in 2024 · a <a href="https://lefttosolve.com/p/oeis-a376842">Left to Solve</a> problem</p>
+    <p class="say">The last digits of the power towers n, nⁿ, n^(nⁿ), … freeze one block at a time. Look at the first digit that has not frozen yet and record how it changes from one tower to the next: the changes repeat with period 1, 2 or 4. Ripà conjectured that, of the 33 patterns that are possible a priori, only 21 ever occur. True, but we were not first: NOELOO6 posted a proof and a full Lean formalisation on 30 November 2026, six days before ours. Our write-up is an independent proof: the powers of 2 and of 5 in the difference of consecutive towers grow along straight lines, and the pattern is decided by which line is lower.</p>
+    <div class="links"><a class="btn main" href="https://github.com/DevSingh05/math/tree/main/oeis-a376842">Repository</a><a class="btn" href="https://isitsolved.com/journal/3e2af22f1888">Write-up</a></div>
+  </div>
+  <div class="wit"><small>Result</small><div class="big m">only 21 of 33 patterns occur, for every base n</div><p class="note">first proved by NOELOO6 (Left to Solve, 30 Nov 2026); independent proof here</p><div class="how"><i class="dot d-proof"></i>Written proof, with every step checked for all bases below one million</div></div>
+</article>
 <article class="entry" data-k="lean">
   <div class="text">
     <span class="verdict v-old">Found earlier by others</span>
@@ -719,22 +749,54 @@ footer p{margin:0 0 10px;max-width:70ch}
 </article>
 </div>
 </section>
-
-</div></main>
+<p class="empty" hidden>No entries match. Clear a filter or the search.</p>
+</div>
+</main>
 
 <footer><div class="wrap">
+<div>
 <p>Before posting, each result was checked against the source and its history, arXiv, GitHub and the web for earlier reports. If you know of one I missed, please open an issue on the relevant repository and I will credit it.</p>
 <p>The proofs were done with the assistance of AI (Fable and Astra).</p>
+</div>
+<div class="qed" aria-hidden="true">∎</div>
 </div></footer>
 
 <script>
-const chips=[...document.querySelectorAll('.chip')];
-chips.forEach(c=>c.addEventListener('click',()=>{
-  const f=c.dataset.f;
-  chips.forEach(x=>x.setAttribute('aria-pressed',x===c));
-  document.querySelectorAll('.entry').forEach(e=>{e.hidden=f!=='all'&&!e.dataset.k.split(' ').includes(f)});
-  document.querySelectorAll('[data-sec]').forEach(s=>{s.hidden=!s.querySelector('.entry:not([hidden])')});
-}));
+(()=>{
+  const entries=[...document.querySelectorAll('.entry')];
+  const state={v:'all',m:null,q:''};
+  const vchips=[...document.querySelectorAll('.chip[data-v]')], mchips=[...document.querySelectorAll('.chip[data-m]')];
+  const search=document.querySelector('.search'), empty=document.querySelector('.empty');
+  const vclass=e=>{const v=e.querySelector('.verdict');return v?[...v.classList].find(c=>c.startsWith('v-')):''};
+  function apply(){
+    let shown=0;
+    entries.forEach(e=>{
+      const ok=(state.v==='all'||vclass(e)===state.v)&&(!state.m||e.dataset.k.split(' ').includes(state.m))&&(!state.q||e.textContent.toLowerCase().includes(state.q));
+      e.hidden=!ok; if(ok) shown++;
+    });
+    document.querySelectorAll('[data-sec]').forEach(s=>{s.hidden=!s.querySelector('.entry:not([hidden])')});
+    empty.hidden=shown>0;
+  }
+  vchips.forEach(c=>c.addEventListener('click',()=>{state.v=c.dataset.v;vchips.forEach(x=>x.setAttribute('aria-pressed',x===c));apply()}));
+  mchips.forEach(c=>c.addEventListener('click',()=>{const on=c.getAttribute('aria-pressed')!=='true';state.m=on?c.dataset.m:null;mchips.forEach(x=>x.setAttribute('aria-pressed',on&&x===c));apply()}));
+  search.addEventListener('input',()=>{state.q=search.value.trim().toLowerCase();apply()});
+  // Keep the headline numbers in step with the entries on the page.
+  const st={problems:0,disproved:0,answered:0,partial:0,lean:0};
+  entries.forEach(e=>{const v=e.querySelector('.verdict');if(!v||v.classList.contains('v-old'))return;st.problems++;
+    if(e.dataset.k.split(' ').includes('lean'))st.lean++;
+    const t=v.textContent.trim();
+    if(t.startsWith('Disproved')){const m=t.match(/×(\d+)/);st.disproved+=m?+m[1]:1}
+    else if(t.startsWith('Partial'))st.partial++; else if(!t.startsWith('New'))st.answered++;});
+  const bs=document.querySelectorAll('.stat b');['problems','disproved','answered','partial','lean'].forEach((k,i)=>{if(bs[i])bs[i].textContent=st[k]});
+  // Long summaries in the ledger open on request.
+  document.querySelectorAll('.list .say').forEach(p=>{
+    p.classList.add('clamp');
+    if(p.scrollHeight<=p.clientHeight+2){p.classList.remove('clamp');return}
+    const b=document.createElement('button');b.className='more';b.type='button';b.textContent='Read more';b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',()=>{const open=p.classList.toggle('clamp');b.textContent=open?'Read more':'Show less';b.setAttribute('aria-expanded',String(!open))});
+    p.after(b);
+  });
+})();
 </script>
 </body>
 </html>

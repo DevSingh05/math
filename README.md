@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`44 results` · `15 conjectures disproved` · `13 open questions answered` · `8 checked in Lean 4`
+`43 problems` · `15 conjectures disproved` · `15 questions answered or proved` · `15 partial results` · `7 checked in Lean 4`
 
 </div>
 

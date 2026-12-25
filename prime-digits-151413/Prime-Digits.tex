@@ -1,0 +1,1261 @@
+% Standalone source. Run pdfLaTeX twice (or latexmk -pdf).
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.07in,top=1.09in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{link}{HTML}{135C62}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered,
+ pdftitle={The 15:14:13 Conjecture for Prime Last Digits in Three Neighboring Bases},pdfauthor={Dev Pratap Singh}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape The 15:14:13 Conjecture}
+\fancyhead[R]{\small Dev Pratap Singh}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.4pt plus .4pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\widowpenalty=8000 \clubpenalty=8000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conj}[theorem]{Conjecture}
+\newtheorem{hyp}[theorem]{Hypothesis}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\Ss}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rnd}[1]{\left\lfloor #1+\tfrac12\right\rfloor}
+\newcommand{\av}[1]{\mathop{\mathbb E}_{#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\vct}{(15,14,13)}
+% Horizontal error bars. Each unit on the horizontal scale is 160 pt.
+\newcommand{\whisker}[4]{%
+  \put(#1,#4){\line(1,0){#2}}%
+  \put(#3,#4){\circle*{3.6}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The 15:14:13 Conjecture\par}
+\vspace{3pt}
+{\large Prime Last Digits in Three Neighboring Bases\par}
+\vspace{9pt}
+{\large Dev Pratap Singh\par}
+\vspace{4pt}
+{\small 25 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We ask how often a prime ends in a prime digit when the base is chosen near its square root. Rounding the fourth root to a multiple of three and adding it to the integer square root gives the first of three consecutive bases. We conjecture that the corresponding counts have limiting ratio \(15:14:13\). The two halves of a square interval contribute different local biases, determined by parity and a repeated root modulo three. We derive the prediction from a multivariable Bateman--Horn conjecture and, separately, from a strong fourth-moment hypothesis on prime pairs. We give sieve bounds at the specified bases, an asymptotic for certain semiprime inputs, and almost-everywhere results for perturbed bases. We leave the original prime-input ratio open. Computations include all primes below \(10^{11}\) and samples of integers with up to 100 decimal digits.
+\end{abstract}
+
+\section{The question and the main statements}\label{intro}
+The last digit of \(P\) in base \(b\) is the least nonnegative remainder \(P\bmod b\). Its value can exceed nine. For a positive integer \(P\), put
+\begin{equation}\label{base}
+ n=\lfloor\sqrt P\rfloor,\qquad m_P=\rnd{P^{1/4}/3},\qquad
+ b_a=n+3m_P+a,\qquad d_a=P\bmod b_a
+\end{equation}
+for \(a=0,1,2\). Omit a test if its base is below two. Write
+\[
+ C_a(X)=\#\{p\le X:p\text{ prime},\ d_a(p)\text{ prime}\}.
+\]
+Each column is counted separately. For example, \(p=113\) gives bases \(13,14,15\) and digits \(9,1,8\), hence no hits. For \(p=107\) the same bases give \(3,9,2\), hence two hits.
+
+\begin{conj}[The 15:14:13 Conjecture]\label{main}
+Put
+\[
+ C=\prod_{\ell\ge5\ \mathrm{prime}}\left(1+\frac{1}{\ell(\ell-1)}\right),
+ \qquad (v_0,v_1,v_2)=\vct .
+\]
+For each \(a\), as \(X\to\infty\),
+\begin{equation}\label{prediction}
+ C_a(X)\sim M_a(X),\qquad M_a(X)=\frac{Cv_a}{4}\frac{X}{(\log X)^2}.
+\end{equation}
+\end{conj}
+The ratio conjecture predicts that the three shares tend to
+\((15/42,14/42,13/42)\).\footnote{The weights sum to \(15+14+13=42\). In a small tribute to Douglas Adams \cite{Adams}, we have the answer to life, the universe and everything. We are still working on the proof.}
+The fractions are exact proposed limits. No exact proportion is asserted at a finite cutoff. The middle share, for example, should tend to one third even if its count never equals exactly one third of the total.
+
+\subsection{What can be proved at the specified bases}
+Write \(\Omega(d)\) for the number of prime factors of \(d\), counted with multiplicity, and \(P^-(d)\) for its least prime factor when \(d>1\). Define
+\begin{align*}
+ A_a^{(3)}(X)&=\#\{p\le X:p\text{ prime},\ d_a>1,\ \Omega(d_a)\le3\},\\
+ R_a(X)&=\#\{p\le X:p\text{ prime},\ d_a>1,\ P^-(d_a)\ge(\log X)^2\}.
+\end{align*}
+All logarithms are natural unless a base is indicated.
+\begin{theorem}[Sieve estimates]\label{upper}
+For the bases \eqref{base}, with \(\gamma_*\) defined in \eqref{gamma},
+\[
+ \limsup_{X\to\infty}\frac{C_a(X)}{M_a(X)}
+ \le\frac{2}{\gamma_*}<3.220,\qquad
+ \liminf_{X\to\infty}\frac{A_a^{(3)}(X)}{M_a(X)}\ge1.6.
+\]
+Moreover, with \(\gamma_{\rm E}\) Euler's constant,
+\[
+ R_a(X)\sim \frac{Cv_a e^{-\gamma_{\rm E}}}{8}
+       \frac{X}{\log X\,\log((\log X)^2)} .
+\]
+\end{theorem}
+The first bound has a shorter proof with \(4\) in place of \(2/\gamma_*\). The second allows digits such as \(15\) and \(27\). It leaves open a positive lower bound of order \(M_a(X)\) for \(C_a(X)\).
+
+Fix a block \(N\le n<cN\), \(1<c\le2\), and set
+\[
+ L=\log N,\qquad W=\sum_{N\le n<cN} n .
+\]
+\begin{theorem}[Semiprime inputs]\label{semi}
+Fix \(0<\alpha<\beta<1/8\). Among the integers in this block of the form \(P=uv\) with \(u,v\) prime and \(N^\alpha<v\le N^\beta\), the number with \(d_a(P)\) prime is
+\begin{equation}\label{semicount}
+ (1+o(1))\frac{Cv_a W}{4L^2}\int_\alpha^\beta\frac{dx}{x(2-x)}.
+\end{equation}
+\end{theorem}
+The factor in the specified interval is unique for large \(N\). In particular this is a count of inputs. The proof uses a bilinear estimate in which the digit is centered by a finite Ramanujan series. The same estimate enlarges the support of the sieve in Theorem~\ref{upper}.
+
+\subsection{Perturbing the bases}
+For \(\lambda>0\) and \(r\in\Z\), replace \(3m_P\) in \eqref{base} by
+\[
+ 3\rnd{\lambda P^{1/4}/3}+3r .
+\]
+Write \(C_a(X;\lambda,r)\) for the resulting count, allowing \(r\) to depend on \(n\) when explicitly indicated. For \(K\in\Z\) let
+\begin{align}
+ I_K(\lambda)&=[0,2)\cap[K-\lambda^2,K+1-\lambda^2),\quad w_K=|I_K(\lambda)|,\notag\\
+ B_{aK}&=C(1+\ind_{K\ {\rm odd}})
+       \left(1+\tfrac14\ind_{K\not\equiv 2a\bmod 3}\right),\qquad
+ G_a(\lambda)=\sum_K w_K B_{aK}.\label{G}
+\end{align}
+In particular \(G_a(1)=Cv_a/4\).
+\begin{theorem}[Almost every perturbation]\label{metric}
+For each fixed \(\delta>0\), put \(k=\lfloor\log_2 n\rfloor\) and \(r(n)=\lfloor u k^{2+\delta}\rfloor\). For almost every \(u\in[0,1]\),
+\[
+ C_a(X;1,r(n))\sim M_a(X)\qquad(a=0,1,2).
+\]
+Also, for almost every \(\lambda\in[1,2]\),
+\[
+ C_a(X;\lambda,0)\sim G_a(\lambda)X/(\log X)^2\qquad(a=0,1,2).
+\]
+Both assertions use Lebesgue measure.
+\end{theorem}
+Section~\ref{averaging} proves a block estimate with \(O_\eps(\log N)\) exceptional integral offsets for any fixed tolerance and fixed logarithmic range. Neither assertion selects the point \((\lambda,r)=(1,0)\).
+
+\subsection{Relation to earlier work}
+Two related tests ask whether an integer has prime remainder modulo its integer square root and whether a prime has prime distance from its preceding square \cite{OEIS}. The latter distance is the coordinate used below to identify the carry. For primes of the form \(n^2+k\), Baier and Zhao verified the Hardy--Littlewood prediction in mean square over the shift, first for squarefree \(k\le y\) with \(n\le x\) and \(x^2(\log x)^{-A}\le y\le x^2\) \cite{BZ1}, then for \(k\le K\) with \(z<n^2+k\le2z\) and \(z^{1/2+\eps}\le K\le z/2\) \cite{BZ2}. Blanco-Chac\'on, McGuire and Robinson \cite{BMR} proved the analogue of the first estimate for \(n^2+n+p\) with \(p\) prime and deduced that a set of primes of relative density one has this form. In these results the shift ranges over more than one square interval. Lyall and Rice \cite{LR} count pairs of primes with a fixed polynomial difference over a common long range. Here the digit has length \(O(\sqrt X)\) while the input ranges up to \(X\). The quantitative polynomial-pattern theorem of Matthiesen, Ter\"av\"ainen and Wang \cite[Theorem 1.1]{MTW} has a common variable of scale \(N^2\) in degree two with polynomial parameter of scale \(N\). Its error on the scale \(N^3/(\log N)^A\) does not isolate our region of area \(O(N^2)\).
+
+There is a second issue with applying results on quadratic shifts. With \(t=3m+a\) and carry \(K\), completing the square gives
+\[
+ 4P=(2n+K)^2+4d-(2t-K)^2 .
+\]
+The correction changes every \(O(X^{1/4})\) rows. The full-root estimates in Grimmelt, Merikoski, Pandey and Pascadi \cite[Theorems 1.1 and 1.2]{GMPP} would require additional localization even with the appropriate signs and congruences. Subtracting estimates for a range of length \(X^{1/2}\) would require error \(o(X^{1/4})\) to resolve one typical cell on the weighted scale. For primes \(n^2+h\le X\) with a shift \(h\) independent of \(n\), that paper proves an asymptotic for almost all \(h\le X^{1/2-o(1)}\) and a lower bound of the correct order for almost all \(h\le H\) when \(X^{2/5}\le H\le X/2\). It notes as a corollary a lower bound of the correct order for the number of primes \(n^2+h\le X\) with \(h\) in any set of at least \(H/(\log X)^C\) integers in \([1,H]\). The present paper has no lower bound of the correct order for \(C_a(X)\) at its own bases.
+
+The sieve arguments have standard ancestors. The factor \(4\) noted after Theorem~\ref{upper} is the loss of an upper-bound sieve of level one half on the input scale. Bombieri and Davenport \cite{BD} obtained the same factor for twin primes; see the chronology in \cite{Li}. Iwaniec \cite{Iw} gave the remainder term of the linear sieve a bilinear form, and Motohashi \cite{Mo} and Salerno \cite{Sa} gave bilinear remainder terms for Selberg's sieve. Section~\ref{enlarge} uses a bilinear remainder in a Selberg sieve in a different arrangement, with one prime factor of the modulus marked in a short interval.
+
+We have found no earlier statement of this particular three-base prediction. The underlying conjectural framework already exists. Section~\ref{bh} realizes the prediction as a specialization of Destagnol and Sofos \cite[Conjecture A.3]{DS}. Section~\ref{moment} gives a separate sufficient condition on ordinary prime pairs. Section~\ref{data} reports the numerical tests. Appendix~\ref{appendix} records a separate application of carries to digit sums of consecutive primes. We make no claim of priority.
+
+\section{Square intervals, carries and local densities}\label{geom}
+Write \(P=n^2+z\), \(0\le z\le2n\). In the perturbed problem put
+\(m=\rnd{\lambda\sqrt n/3}\), \(t=3(m+r)+a\). For sufficiently large \(N\), a cell consists of the rows with the same \(m\), namely
+\[
+ (3(m-1/2)/\lambda)^2\le n<(3(m+1/2)/\lambda)^2 .
+\]
+For fixed \(\lambda\), or uniformly on any compact subinterval of \((0,\infty)\), at most \(O(\sqrt N)\) rows in \([N,2N)\) contain a change of rounding within the row. This follows by counting the cell boundaries in the variable \(\sqrt P\in[n,n+1)\).
+For \(|r|\le L^b\) with \(b\) fixed, division starts from
+\begin{equation}\label{div}
+ P=(n+t)(n-t)+z+t^2,\qquad
+ \frac{z+t^2}{n+t}=\frac zn+\lambda^2+O_b((1+L^b)N^{-1/2}).
+\end{equation}
+This explains the fourth root. The term \(t^2\) first becomes comparable to a full base at that scale.
+
+Use \(K=\lfloor z/n+\lambda^2\rfloor\) for the extra quotient, omitting \(z=2n\). Only \(O_b(\sqrt N(1+L^b))\) entries per row can change quotient. For \(z/n\in I_K(\lambda)\) the digit is then
+\begin{equation}\label{D}
+ d=P-D_n,\qquad D_n=D_a(n,K)=(n+t)(n-t+K).
+\end{equation}
+At the original parameters, \(K=1,2\), each on a half of the row, and
+\[
+ D_n=n^2+(K-1)n+O(\sqrt N),\qquad
+ D_{n+1}-D_n=2n+O(\sqrt N).
+\]
+Indeed \(t\) jumps by zero or three. The \(n\) consecutive candidate digits on each half begin at \(t^2-Kt-n=O(\sqrt N)\). Replacing them by \(1\le d\le n\) changes \(O(\sqrt N)\) entries, including all invalid endpoints. The total cost including exceptional rows is \(O(N^{3/2})\) at zero offset, or \(O_b(N^{3/2}(1+L^b))\) for the carry approximation in \eqref{div}. Fixed powers of logarithms in the weights are harmless.
+
+Write \(\theta(j)=\log j\) on positive primes and zero elsewhere. Thus the weighted problem at zero offset is, up to \(O(N^{3/2}L^2)\), to evaluate
+\begin{equation}\label{S}
+ S_a=\sum_{K=1}^2\sum_{N\le n<cN}\sum_{1\le d\le n}
+                  \theta(d)\theta(D_a(n,K)+d).
+\end{equation}
+We use rectangles \(n\in I\subset[N,cN)\), \(d\in J\subset[1,2N]\) of fixed positive relative side lengths, with \(U=|I||J|\). A vertical bar denotes cardinality for integer intervals and length for real intervals.
+
+
+\begin{lemma}[Averaging the cells]\label{cells}
+For a function \(F\) bounded in modulus by one on residue pairs modulo \(q\), and any subinterval \(I\) of the block,
+\begin{equation}\label{cellavg}
+ \sum_{n\in I}F(n,m)=|I|\av{i,j\bmod q}F(i,j)+O(q\sqrt N).
+\end{equation}
+With weight \(n\), replace \(|I|\) by \(\sum_{n\in I}n\) and the error by \(O(qN^{3/2})\).
+\end{lemma}
+\begin{proof}
+Average \(n\) in each complete cell at cost \(O(q)\). The two partial cells have total length \(O(\sqrt N)\). The complete lengths are \(18m/\lambda^2+O(1)\), so partial summation averages \(m\) with error \(O(q\sqrt N)\). Partial summation in \(n\) gives the weighted version.
+\end{proof}
+
+\subsection{Two ways to condition on a prime}
+For independent uniform \(n,m\bmod\ell\) write
+\[
+ g(\ell)=\frac{\Pr(\ell\nmid D_n)}{\ell-1},\qquad
+ \beta_\ell=\frac{1-g(\ell)}{1-1/\ell}.
+\]
+Here \(g(\ell)\) is the chance that a uniform unit \(P\) matches \(D_n\). Alternatively fix a unit digit \(d\), in class \(b=1,5\bmod6\) at the small primes, and set
+\[
+ \rho_b(\ell)=\Pr(\ell\mid D_n+d),\quad
+ \kappa_\ell(d)=\frac{\Pr(\ell\nmid D_n+d)}{1-1/\ell},\quad
+ \B_b=\prod_\ell\frac{1-\rho_b(\ell)}{1-1/\ell}.
+\]
+We use \(\kappa_\ell(d)\) also for nonunits. Both \(g,\rho_b\) extend multiplicatively to squarefree integers. The dependence on \(a,K\) is suppressed.
+
+At \(\ell\ge5\), the affine map to the two factors of \(D_n\) has determinant \(-6\). The factors are independent and uniform. Each nonzero product has \(\ell-1\) preimages. Hence
+\[
+ \rho_b(\ell)=g(\ell)=(\ell-1)/\ell^2,\qquad
+ \beta_\ell=1+1/(\ell(\ell-1)).
+\]
+For odd \(K\) the factors have opposite parity. For even \(K\) they have the same parity. At three the roots in \(n\) are \(-a,a-K\). With a repeated root the product is a square, and otherwise its only nonzero value is two. This gives
+\begin{center}
+\begin{tabular}{llccc}
+\toprule
+\(\ell\)&Condition&\(\rho_1(\ell)\)&\(\rho_5(\ell)\)&\(\beta_\ell\)\\
+\midrule
+2&\(K\) odd&0&0&2\\
+2&\(K\) even&\(1/2\)&\(1/2\)&1\\
+3&\(K\equiv2a\bmod3\)&0&\(2/3\)&1\\
+3&\(K\not\equiv2a\bmod3\)&\(1/3\)&0&\(5/4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the prime three distinguishes the two digit classes. In particular
+\begin{equation}\label{vectors}
+ B_{aK}=\prod_\ell\beta_\ell=\frac{\B_1+\B_5}{2},\qquad
+ \frac4C
+ \begin{pmatrix}B_{01}&B_{11}&B_{21}\\ B_{02}&B_{12}&B_{22}\end{pmatrix}
+ =\begin{pmatrix}10&10&8\\5&4&5\end{pmatrix}.
+\end{equation}
+In the local model the first half favors columns zero and one. The second gives less weight overall and disfavors column one. Addition gives three distinct entries, even though each half has a tie.
+
+\subsection{Normalization on blocks}\label{norm}
+If the weighted count on each rectangle for one carry is \(B_{aK}U+o(N^2)\), positivity gives \(B_{aK}W+o(N^2)\) on the triangle. Indeed finite interior and exterior rectangle approximations of mesh \(\xi N\) differ in area by \(O(\xi N^2)\). Take \(N\to\infty\) before \(\xi\downarrow0\). The same argument applies to one-sided bounds. Removing \(d\le N/L^{10}\) costs \(O(N^2/L^{10})\) candidates. On the rest, \(\log d=L+O(\log L)\) and \(\log P=2L+O(1)\). The unweighted unit of comparison for one rectangle is
+\begin{equation}\label{unit}
+ M_{aK}(I,J)=B_{aK}U/(2L^2).
+\end{equation}
+After summing over carries, use \(2W\sim(c^2-1)N^2\). To pass to \(X\), take full blocks descending in halves of the root scale from \(\sqrt X\), with a possible \(O(\sqrt X)\) boundary row. Below \(\sqrt X\) on the input scale use the trivial bound. Above it the logarithms are comparable and the remaining block lengths have a summable geometric tail. This yields exactly \eqref{prediction} when the requisite estimates hold.
+
+\section{Short progressions and elementary variants}\label{short}
+We record the input from the distribution of primes in short intervals. For \(H=x^\vartheta\), \(1/6+2\eta\le\vartheta\le1\), \(0<\eta\le1/3\), \(Q^2\le H/x^{1/6+\eta}\), Koukoulopoulos \cite[Theorem 1.2]{Kouk} gives, for each fixed \(A\ge1\),
+\begin{equation}\label{kouk}
+ \int_x^{2x}\sum_{q\le Q}\max_{(j,q)=1}
+ \left|\sum_{\substack{y<p\le y+H\\p\equiv j\bmod q}}\log p
+       -\frac H{\varphi(q)}\right|\,dy
+ \ll_{\eta,A} xH(\log x)^{-A}.
+\end{equation}
+We used a common sufficient exponent across the branches of that theorem. For integral \(H\) the integrand is constant on each half-open unit interval. Thus integer starts can be summed by integration.
+
+\begin{lemma}[Divisibility of the digit]\label{digitdist}
+For a fixed rectangle at zero offset and every \(A\),
+\begin{equation}\label{leveld}
+ \sum_{q\le N^{0.33}}\mu^2(q)
+ \left|\sum_{\substack{n\in I,d\in J\\q\mid d}}\theta(D_n+d)-Ug(q)\right|
+ \ll_A N^2L^{-A}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The row asks for \(P\equiv D_n\bmod q\). A nonunit class contributes zero since \(P>q\). Average the interval \(D_n+J\) over forward shifts \(0,\ldots,H-1\) for \(H=\lfloor N/L^F\rfloor\). The endpoint cost per row and modulus is \(O((H/q+1)L)\), summable to the required precision for \(F\) sufficiently large. The smoothed discrepancy is bounded by \(1/H\) times the sum over the row of the maximal progression discrepancy of length \(H\). The rows have bounded overlap by \eqref{D}. Apply \eqref{kouk} on finitely many dyadic ranges \(x\asymp N^2\) with \(\eta=0.001\), since \(N^{0.66}\le H/x^{1/6+\eta}\) eventually. Finally \eqref{cellavg} applied to the unit indicator costs \(O(|J|q\sqrt N/\varphi(q))\) per modulus. Summation gives a power saving and the Chinese remainder theorem gives \(g(q)\).
+\end{proof}
+
+\subsection{The six orders and squarefree digits}\label{six}
+Let \(\lambda=\sqrt j\) for a fixed integer \(j\ge1\), \(r=0\). The two carries now have indices \(j,j+1\). Their normalized sum \(v_a(j)=4G_a(\sqrt j)/C\) gives the following predictions for prime digits.
+\begin{center}
+\begin{tabular}{crrr@{\qquad\qquad}crrr}
+\toprule
+\(j\bmod6\)&\(v_0\)&\(v_1\)&\(v_2\)&\(j\bmod6\)&\(v_0\)&\(v_1\)&\(v_2\)\\
+\midrule
+1&15&14&13&4&15&13&14\\
+2&13&14&15&5&14&13&15\\
+3&13&15&14&0&14&15&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{prop}\label{fixed}
+For a fixed positive integer \(Q\) divisible by six, the proportion among primes with \((d_a,Q)=1\) tends to
+\[
+ \frac{v_a(j)}{24}
+ \prod_{\substack{\ell\mid Q\\\ell\ge5}}
+      \left(1-\frac{\ell-1}{\ell^2}\right).
+\]
+If the digit must also be squarefree, multiply this limit by
+\(\prod_{\ell\ge5,\,\ell\nmid Q}(1-(\ell-1)/\ell^3)\).
+\end{prop}
+\begin{proof}
+For these carries \(D_n=n^2+(K-j)n+O_j(\sqrt N)\), with the same spacing as before. Smoothing as in Lemma~\ref{digitdist} at any fixed modulus makes the input uniform on units, independently of the residue pair in \eqref{cellavg}. Both halves have weight \(1/2\) in the limit. The calculation at two and three gives \(v_a(j)/24\) on averaging the halves. Modulo \(\ell^2\) for \(\ell\ge5\), the two factors of \(D_n\) remain independent and uniform. Their product must be a unit and then match a uniform unit. The probability is \((1-1/\ell)^2/\varphi(\ell^2)=(\ell-1)/\ell^3\).
+
+For completeness, the fixed-modulus calculation can be extended to the square tail using the same smoothing. Sum over \(Y<\ell\le N^{1/8}\) with \(q=\ell^2\) in the proof of Lemma~\ref{digitdist}. The modulus range is within \eqref{kouk}, and \eqref{cellavg} applies unchanged at prime powers. Thus the proportion lost is \(O(\sum_{\ell>Y}\ell^{-2})+o(1)\). For \(\ell>N^{1/8}\) there are \(O(N\sum_{\ell>N^{1/8}}\ell^{-2})\) possible positive digits per row. Summing and dividing by the number of primes gives \(o(1)\). Send \(Y\) to infinity.
+\end{proof}
+
+\subsection{Rough digits}
+An integer is \(z\)-rough if it has no prime factor below \(z\). Apply the one-dimensional linear sieve \cite[Lemma 2.5]{MZ} to \eqref{leveld}, with \(g(\ell)\) the local probability. In the notation of that reference, take \(x=N^2\), size \(U\), level exponent \(0.165\), and \(g_{\rm sieve}(q)=qg(q)\) for squarefree \(q\). Use the nonnegative sequence \(v_d=\ind_J(d)\sum_{n\in I}\theta(D_n+d)\), padded by zeros to \(x\). Then \(x^{0.165}=N^{0.33}\) and the model density is \(g_{\rm sieve}(q)/q=g(q)\). Its dimension condition follows from \(g(\ell)=1/\ell+O(1/\ell^2)\) for \(\ell\ge5\), and Mertens' theorem gives
+\[
+ \prod_{\ell<z}(1-g(\ell))\sim B_{aK}e^{-\gamma_{\rm E}}/\log z .
+\]
+For \(z=(\log X)^2\), the sieve parameter \(0.33L/\log z\) tends to infinity on the retained blocks of Section~\ref{norm}. Both sieve functions tend to one. Removing the input weight \(2L+O(1)\) gives \(B_{aK}U e^{-\gamma_{\rm E}}/(2L\log z)\) to leading order. The digit one costs \(O(N)\) pairs. Summation as in Section~\ref{norm} proves the assertion about \(R_a\).
+
+For \(z=N^{1/8}\), the parameter is \(s=2.64\). The lower sieve function is \(2e^{\gamma_{\rm E}}\log(s-1)/s\). Thus the number of prime inputs on the rectangle with a rough digit is at least
+\begin{equation}\label{rough}
+ \left(\frac{2}{0.33}\log(1.64)+o(1)\right)M_{aK}(I,J).
+\end{equation}
+The coefficient exceeds \(2.99\). We next bound the part with at least four prime factors.
+
+\section{Switching to the input}\label{sieve}
+Fix \(a,K,b\), with \(b\in\{1,5\}\), and abbreviate \(\rho=\rho_b\). Write \(e(x)=\exp(2\pi i x)\), \(\T=\R/\Z\), and let a star on a residue sum denote units. Put
+\(c_q(y)=\sum_{j\bmod q}^{*}e(jy/q)\), with \(c_1=1\). Let \(\tau\) be the divisor function.
+\begin{lemma}[Type I estimate]\label{one}
+Suppose \(|w(d)|\le 2L\) is supported on \(N^{1/8}\)-rough digits of \(J\) in class \(b\bmod6\). Put \(M=|I|\sum_d w(d)\). For fixed \(0<\eps<1/4\) there is \(\kappa>0\) such that
+\begin{equation}\label{typeI}
+ \sum_{q\le N^{1-\eps}}\mu^2(q)
+ \left|\sum_{\substack{n\in I,d\in J\\q\mid D_n+d}}w(d)-M\rho(q)\right|
+ \ll_\eps N^{2-\kappa}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set \(F(\xi)=\sum_d w(d)e(d\xi)\) and \(G(\xi)=\sum_{n\in I}e(D_n\xi)\).
+The exact sum at \(q\) is \(q^{-1}\sum_{r\mid q}U_r\), where
+\(U_r=\sum_{j\bmod r}^{*}G(j/r)F(j/r)\). Its model has
+\(U_r^*=M\prod_{\ell\mid r}(\ell\rho(\ell)-1)\). Multiples of \(r\) cost \(O(L/r)\).
+For \(r\le N^{1/10}\) each digit is a unit modulo \(r\), and \eqref{cellavg} applied to \(c_r(D_n+d)/r\) gives
+\(|U_r-U_r^*|\ll r^2N^{3/2}L\).
+The resulting cost is \(O(N^{17/10}L^2)\). The model tail is
+\(O(|M|L\sum_{r>N^{1/10}}r^{-2})\), since \(\ell\rho(\ell)-1=-1/\ell\) for \(\ell\ge5\).
+
+On \(R<r\le2R\), \(R\le N^{1-\eps}\), we have
+\begin{align*}
+ \sum_r r^{-1}\sum_j^*|G(j/r)|^2&\ll N^{2+o(1)},\\
+ \sum_r r^{-1}\sum_j^*|F(j/r)|^2&\ll (N/R+R)NL^2 .
+\end{align*}
+For the first bound include all numerators and count \(r\mid D_n-D_{n'}\). The diagonal costs \(O(RN)\), and every off-diagonal difference is nonzero with \(N^{o(1)}\) divisors. For the second bound, a trigonometric polynomial \(F\) sampled at points of separation \(\Delta\) satisfies
+\begin{equation}\label{sample}
+ \sum_\xi |F(\xi)|^2\le\Delta^{-1}\|F\|_2^2+2\|F\|_2\|F'\|_2
+\end{equation}
+by averaging on disjoint intervals and integrating the absolute derivative of \(|F|^2\). Use \(\Delta=1/(4R^2)\) and Parseval. Cauchy--Schwarz now bounds the remaining cost by \(N^{2-\min(1/10,\eps)/2+o(1)}\). Thus every \(\kappa<\min(\eps,1/10)/2\) is admissible.
+\end{proof}
+
+\subsection{The elementary upper bound}
+Define \(h(\ell)=\rho(\ell)/(1-\rho(\ell))\) and extend multiplicatively on squarefree integers, setting \(h=0\) otherwise. Then
+\begin{equation}\label{harmonic}
+ G_z^*=\sum_{s\le z}h(s)=\frac{\log z}{\B_b}+O(1).
+\end{equation}
+Indeed the convolution of \(h\) with \(n\mapsto\mu(n)/n\) has coefficients \(O(\ell^{-2})\) at primes and their squares outside two and three and vanishes at higher prime powers. Its absolute sum with a small positive power weight converges. Convolving back with \(1/n\) yields the coefficient \(\prod_\ell(1+h(\ell))(1-1/\ell)\).
+
+On a finite divisor-closed family \(\D\) of indices with \(h(s)>0\), put \(G_*=\sum_{\D}h(s)\) and choose coefficients supported there by inversion from
+\begin{equation}\label{weights}
+ y_s=\sum_{s\mid r}\rho(r)\lambda_r=\mu(s)h(s)/G_*\qquad(s\in\D).
+\end{equation}
+Then \(\lambda_1=1\), \(|\lambda_r|\le h(r)/\rho(r)\ll\tau(r)^{O(1)}\), and
+\begin{equation}\label{square}
+ \sum_{r,t}\lambda_r\lambda_t\rho([r,t])
+ =\sum_{s\in\D}\frac{y_s^2}{h(s)}=1/G_*.
+\end{equation}
+Here \([r,t]\) denotes the least common multiple. Use \(1/\rho((r,t))=\sum_{s\mid(r,t)}1/h(s)\) for the first identity.
+
+Take \(z=N^{(1-\eps)/2}\) and all allowed \(s\le z\). For a set \(E\) of rough digits as in Lemma~\ref{one}, sum \((\sum_{r\mid D_n+d}\lambda_r)^2\) over \(n\in I,d\in E\). Every prime input has weight one. Expansion, \eqref{typeI} and \eqref{square} give an upper bound
+\begin{equation}\label{basic}
+ \frac{|I||E|}{G_z^*}+O(N^{2-\kappa+o(1)})
+\end{equation}
+since the coefficient at a modulus is bounded by a fixed power of its divisor count. Prime digits above \(N^{1/8}\) in each class have size \((1+o(1))|J|/(2L)\). Smaller ones cost \(O(N^{9/8})\) pairs. Summing \eqref{basic} over \(b\) and letting \(\eps\downarrow0\) gives the factor four relative to \eqref{unit}.
+
+\subsection{At most three factors}
+The number of \(N^{1/8}\)-rough digits of \(J\) with \(\Omega(d)\ge4\) is
+\((T_4+o(1))|J|/L\) by \cite[Lemma 2.2]{MZ}, where
+\[
+ T_4=\sum_{j=4}^{8}c_j^*(8),\qquad c_1^*(t)=\ind_{t\ge1},\qquad
+ c_j^*(t)=\int_j^{\max(j,t)}\frac{c_{j-1}^*(u-1)}{u-1}\,du .
+\]
+For this use of the lemma, an endpoint \(x\le N/L^3\) contributes \(o(N/L)\) trivially. At each remaining endpoint \(N/L^3<x\le2N\) the threshold \(z=N^{1/8}\) lies between \(x^{1/9}\) and \(x/\log x\) for large \(N\), and \(\log x/\log z=8+o(1)\). Nine factors are impossible for large \(N\). To split equally between the two classes, order the factors, fix all but the largest and apply the prime number theorem modulo six to the last interval. Its nonempty endpoints can be taken at least \(N^{1/8}\). The summed errors are \(o(N/L)\), since the sum of reciprocal fixed products is bounded by a fixed power of \(\sum_{N^{1/8}\le p\le2N}1/p=O(1)\).
+
+Here is an integer certificate for \(T_4<0.332\). For \(0\le i\le800\) set \(a_{1,i}=10^9\ind_{i\ge100}\). Set \(a_{j,i}=0\) for \(i\le100j\), \(2\le j\le8\), and thereafter use
+\[
+ a_{j,i}=a_{j,i-1}+
+       \left\lceil\frac{a_{j-1,i-100}}{i-101}\right\rceil.
+\]
+Use the right endpoint for the increasing numerator and the left endpoint for the denominator on each interval of length \(1/100\). Hence \(10^9 c_j^*(i/100)\le a_{j,i}\). The five final entries for \(j=4,\ldots,8\) are
+\(303456353,\ 27460732,\ 632300,\ 1119,\ 0\).
+
+By \eqref{basic}, the contribution to subtract from \eqref{rough} has upper coefficient \(4T_4\) in the limit. Removing also \(d=1\), we obtain a lower coefficient
+\[
+ \frac{2}{0.33}\log(1.64)-4T_4>2.99-4(0.332)>1.6 .
+\]
+Section~\ref{norm} now gives the lower bound of Theorem~\ref{upper}. The analogous subtraction for prime digits fails already at \(c_2^*(8)=\log 7\).
+
+\medskip\noindent
+\emph{Remark.} The constant \(1.6\) is not the limit of this argument. Numerical integration of the recursion gives \(T_4=0.32664\) to five places, against the certified bound \(0.332\), and the same subtraction then gives the lower coefficient \(2.998-4(0.32664)>1.69\). Theorem~\ref{upper} states \(1.6\), which needs only the integer certificate.
+
+
+\section{Centering the digit weight}\label{center}
+Let \(B=L^D\), with \(D\) a sufficiently large fixed exponent, and define
+\[
+ R_B(d)=\sum_{r\le B}\frac{\mu(r)c_r(d)}{\varphi(r)},\qquad
+ f(d)=\ind_J(d)(\theta(d)-R_B(d)),\qquad
+ F_f(\xi)=\sum_d f(d)e(d\xi).
+\]
+In this section \(J\subset[1,3N]\) is any interval. We may also restrict \(f\) to \(d\equiv b\bmod6\) in Lemma~\ref{lowfreq}. On a progression of step \(q\le B\) and residue \(j\), the mean of \(R_B\) is \(q\ind_{(j,q)=1}/\varphi(q)\). Exactly the terms \(r\mid q\) survive averaging and their sum factors. The total incomplete-period error is \(O(B^2)\), since each term is bounded by one and has period at most \(r\). Also
+\begin{equation}\label{energy}
+ |f|\ll L+B,\qquad E_f=\int_{\T}|F_f|^2\ll NL .
+\end{equation}
+Indeed \(\sum_{d\le3N}\theta(d)^2\ll NL\). The frequencies of \(R_B\) have separation at least \(B^{-2}\), and the sum of absolute Fourier coefficients is at most \(B\). The squared sum on the interval is therefore \(O(N\sum_{r\le B}1/\varphi(r)+B^4)\). The totient sum is \(O(\log(2B))\) by expanding \(r/\varphi(r)=\sum_{j\mid r}\mu^2(j)/\varphi(j)\).
+
+\begin{lemma}[Concentration near small denominators]\label{lowfreq}
+For fixed \(E>0\), \(D>E+2\) and every \(A\), with \(\|\cdot\|\) denoting distance to an integer,
+\begin{equation}\label{major}
+ \int_{\bigcup_{s\le L^E,\ (j,s)=1}\{\xi:\|\xi-j/s\|\le N^{-0.26}\}}
+              |F_f(\xi)|^2\,d\xi\ll_{A,D,E} NL^{-A}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \(H=\lfloor N^{1/5}\rfloor\). For each center \(j/s\), split into progressions modulo \(6s\le B\). The progression mean just computed and \eqref{kouk} give, for every \(A'\),
+\[
+ \sum_{y\in\Z}\left|\sum_{y<d\le y+H} f(d)e(jd/s)\right|\ll NH L^{-A'}.
+\]
+Starts within \(H\) of the endpoints and starts below \(N/L^{D'}\) cost an acceptable amount by \eqref{energy} for \(D'\) large. On the remaining dyadic intervals use \(\eta=1/100\) in \eqref{kouk}, increasing the logarithmic saving to cover the classes. Nonunit classes contain only possible primes dividing \(6s\). Multiply by the trivial supremum \(O(H(L+B))\) and use Parseval in \(y\). The interval kernel has modulus \(\gg H\) within \(N^{-0.26}\) of zero. Summation over the centers proves the claim.
+\end{proof}
+
+\begin{lemma}[A progression average]\label{prog}
+Take unrestricted \(f\) with \(J=[1,3N]\). Let \(m\) run over \(M\) consecutive integers of size \(\asymp\sqrt N\), with \(\sqrt N/L^{31}\le M\ll\sqrt N\). For integral \(0<|q|\le B\) and \(c'\in\Z\), \(|c'|\le\sqrt N L^{O(1)}\),
+\begin{equation}\label{shift}
+ \sum_{d=1}^{3N}\left|\sum_m f(d+qm+c')\right|\ll_A NM L^{-A}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reverse negative steps. Remove \(d\) within \(N/L^{D'}\) of the endpoints by \eqref{energy} for large \(D'\). Other progressions are inside the support. Use \eqref{kouk} with length \(|q|M\) on dyadic starting ranges between \(N/(2L^{D'})\) and \(4N\). Each start is \(d\) plus a fixed integer. The arbitrary logarithmic saving absorbs \(|q|\), and the incomplete periods contribute \(O(NB^2)\).
+\end{proof}
+
+\subsection{Evaluation with a prime cofactor}
+For \(v=1\), or prime \(N^\alpha<v\le N^\beta\) as in Theorem~\ref{semi}, we claim uniformly
+\begin{equation}\label{model}
+ \sum_{n\in I}\ \sum_{u:\,uv-D_n\in J}\theta(u)R_B(uv-D_n)
+ =\frac{B_{aK}U}{v}+o(N^2/v).
+\end{equation}
+For \(q\le B\), \(v\) is a unit modulo \(q\). The interval in \(u\) has length \(|J|/v+O(1)\). Smooth by \(H=\lfloor N/(vL^F)\rfloor\) as in Lemma~\ref{digitdist}. The endpoint cost is \(O((H+1)L)\) per class and row. The intervals have bounded overlap at scale \(x\asymp N^2/v\), and the exponent of \(H\) stays strictly above \(1/6\). Hence \eqref{kouk} gives smoothed error \(O_{A'}((N^2/v)L^{-A'})\) per class. Take \(F,A'\) large enough to cover all terms. This replaces \(\theta(u)\) by mass \(|J|/(v\varphi(q))\) in each unit class.
+
+Average \(n,m\) by Lemma~\ref{cells}. For squarefree \(q\) the mean of the \(q\)-term is \(\prod_{\ell\mid q}(\beta_\ell-1)\). In fact \(1-c_\ell(P-D_n)/(\ell-1)\) is the normalized unit test on \(P-D_n\), and \(P=uv\) is uniform on units in this calculation. The tail is \(O(B^{-1/2})\), as the absolute series still converges after multiplying each term by \(\sqrt q\). Thus for fixed \(D,A\), with the smoothing parameters chosen sufficiently large, the error in \eqref{model} is \(O((N^2/v)(L^{-A}+B^{-1/2}))\). The sum over the prime window is \(o(N^2)\) since the reciprocal prime sum there is \(O_{\alpha,\beta}(1)\). For \(v=1\) this evaluates only the model.
+
+\section{A bilinear estimate on the rounding cells}\label{bilin}
+The next step uses the variation of \(D_n\) over many cells. The short factor is restricted to primes. This permits an exact relation between two rows sharing their long factor.
+\begin{theorem}[Type II estimate]\label{two}
+Let \(0<\alpha<\beta<1/8\), \(N^\alpha/2\le V\le N^\beta\), and fix \(A,C_0>0\). For \(D\) sufficiently large in Section~\ref{center}, if \(|a_u|\le\tau(u)^{C_0}\) and \(|b_v|\le1\) is supported on primes \(V<v\le2V\), then
+\begin{equation}\label{typeII}
+ \left|\sum_{u\ge1}a_u\sum_v b_v\sum_{n\in I}f(uv-D_n)\right|
+ \ll N^2L^{-A}.
+\end{equation}
+Here \(I\) is any subinterval of the block \([N,cN)\) and, as in Section~\ref{center}, \(J\) is any subinterval of \([1,3N]\). The estimate is uniform in the endpoints of \(I,J\) and allows the restriction \(d\equiv b\bmod6\). Fixed logarithmic factors in the coefficients can be absorbed by increasing \(A\).
+\end{theorem}
+
+\begin{proof}
+\emph{The first Cauchy--Schwarz inequality.}
+On the support, \(u\asymp N^2/V\) and \(\sum|a_u|^2\ll (N^2/V)L^{O_{C_0}(1)}\). Here we use \(\sum_{n\le x}\tau(n)^k\ll_k x(1+\log x)^{2^k-1}\) for fixed positive integral \(k\), by majorizing \(\tau^k\) by the \(2^k\)-fold divisor function. At a prime power of exponent \(e\), a tuple of \(k\) exponents between zero and \(e\) is encoded by the multiplicities of its nested level sets among the \(2^k\) subsets.
+It suffices to bound the second moment in \(u\) of the inner sum by \(N^2 V L^{-A'}\) for any required \(A'\). The diagonal \(v=w\) costs \(O(N^2 L^{O(1)})\), since each \(P=uv\) has boundedly many rows, \(O(L)\) prime divisors and \eqref{energy} holds.
+
+For distinct \(v,w\) let \(\rho=\sqrt{w/v}\). In this proof \(\rho\) denotes this ratio and not a local density. Coprimality makes
+\(w(D_n+d)=v(D_{n'}+d')\) equivalent to the existence of a common integer \(u\). Since \(D_n=n^2+O(N)\), the equality forces \(|n'-\rho n|\le C_1\) for an absolute constant. Insert that strip before orthogonality. The off-diagonal contribution in modulus is at most
+\begin{align}
+ &\sum_{v\ne w}\int_{\T}|F_f(w\xi)F_f(-v\xi)H_{vw}(\xi)|\,d\xi,\label{off}\\
+ &H_{vw}(\xi)=\sum_{\substack{n,n'\in I\\ |n'-\rho n|\le C_1}}
+                     e\big(\xi(wD_n-vD_{n'})\big).\notag
+\end{align}
+A trivial bound here would lose a factor of order \(V\).
+
+\medskip\noindent
+\emph{Three directions in the strip.}
+Put \(Y=N^{1/4}\). Choose consecutive continued fraction convergents \(p'/q',p/q\) of the irrational \(\rho\) with \(q\le Y\) and the next denominator greater than \(Y\). Then
+\[
+ |q\rho-p|\le1/Y,\quad |q'\rho-p'|\le1/q,\quad qp'-q'p=\pm1.
+\]
+Also \(q\gg Y/V\), since \(1\le |wq^2-vp^2|\ll Vq/Y\). Use the three primitive directions
+\[
+ (q_i,p_i)=(q,p),\ (q',p'),\ (q+q',p+p'),\qquad
+ A_i=wq_i^2-vp_i^2 .
+\]
+In each case \(0<|A_i|\ll V\) by \(q_i\le2q\) and \(|q_i\rho-p_i|\le2/q\).
+
+The strip meets \(O(\sqrt N)\) pairs of cells, as each full cell has length \(\asymp\sqrt N\) and the strip has bounded width and bounded positive slope. Within a pair of cells fix \(q_i n'-p_i n\). This integer takes \(O(1+q_i+\sqrt N\,|q_i\rho-p_i|)\) values, hence \(O(Y)\) for the first direction and \(O(VY)\) otherwise. The lattice parameter on each line runs through an interval by primitivity and convexity. The quadratic coefficient is exactly \(A_i\xi\), since both correction terms are constant on their cells. The total length is \(O(N)\) and the number of nonempty lines \(M_0\) is \(O(N^{3/4})\) or \(O(VN^{3/4})\), respectively.
+
+Whenever \(|A_i\xi-a/r|\le1/r^2\) with \((a,r)=1\), we obtain
+\begin{equation}\label{weyl}
+ |H_{vw}(\xi)|\ll N/\sqrt r+
+       \big(\sqrt{NM_0}+M_0\sqrt r\big)\sqrt{\log(2r)}.
+\end{equation}
+Indeed differencing a quadratic sum of length \(J_0\) bounds its squared modulus by a constant times
+\(J_0+\sum_{h\le J_0}\min(J_0,\|2hA_i\xi\|^{-1})\).
+In blocks of \(\max(1,\lfloor r/8\rfloor)\) consecutive \(h\), the points are separated by \(\gg1/r\) for \(r\ge8\). This gives \(O(J_0^2/r+(J_0+r)\log(2r))\), including bounded \(r\). Sum the square roots and use Cauchy--Schwarz.
+
+\medskip\noindent
+\emph{Dirichlet approximation.}
+Fix \(0<\delta<1/8-\beta\) and \(T=N^{1/4-\delta}\). Approximate \(A_1\xi\) by a reduced fraction \(a/r\) with \(r\le\lfloor\sqrt N/T\rfloor\), error at most \(2T/(r\sqrt N)\) and at most \(1/r^2\). Break ties by the least denominator, then the least numerator. For \(r>T\), \eqref{weyl} gives
+\[
+ |H_{vw}|\ll (N/\sqrt T+N^{7/8})\sqrt L
+          \ll (N/V)N^{-\delta/2}.
+\]
+Here \(N/\sqrt r\le N/\sqrt T\) and, for the first direction, \(\sqrt{NM_0}\ll N^{7/8}\) and \(M_0\sqrt r\ll N^{3/4}(\sqrt N/T)^{1/2}=N/\sqrt T\). The last step uses \(\beta+\delta<1/8\). Cauchy--Schwarz and Parseval in \eqref{off} suffice in this range. For \(r\le T\) fix a real representative of \(\xi\), let \(k\) be the integer with \(|A_1\xi-a/r-k|\le2T/(r\sqrt N)\), and reduce \((a+kr)/(rA_1)\) modulo one to \(j/s\). Then
+\begin{equation}\label{arc}
+ s=gr,\quad g=(s,|A_1|)\mid |A_1|,\quad
+ \|\xi-j/s\|\le 2T/(s\sqrt N),\qquad s\ll VT .
+\end{equation}
+In this range \eqref{weyl} gives \(|H_{vw}|\ll N\sqrt{L/r}\).
+
+\medskip\noindent
+\emph{Images of arcs with \(r\le N^\delta\).}
+Under \(\xi\mapsto v\xi\) a reduced denominator \(s\) becomes \(t=s/h_v\), where \(h_v=(s,v)\in\{1,v\}\). For fixed \(s,v\) each image center occurs at most \(h_v\) times. The Jacobian contributes \(1/v\), and the image radius is at most \(2vT/(s\sqrt N)\). The same holds with \(w\) and with reversed signs.
+
+Here \(s\ll VN^\delta\). Distinct reduced image fractions have disjoint arcs by the separation \(1/(tt')\) and \(V^2N^\delta T=o(\sqrt N)\). A given \(t\) can arise only from \(s=t,vt\). In Cauchy--Schwarz on the two Fourier factors weight \(|F_f(v\xi)|^2\) by \(h_w/h_v\) and the other square by its reciprocal. The multiplicity cancels \(h_v\), and \((s,w)=(t,w)\) since \(w\ne v\). For fixed \(t\), \(\sum_w(w,t)\ll VL\) by counting the prime divisors of \(t\). Including \(1/v\) and summing over \(v\), each weighted square summed over pairs and arcs is at most
+\begin{equation}\label{images}
+ O(VL E_f).
+\end{equation}
+More explicitly, at a point covered by the image arcs, disjointness at distinct reduced centers fixes the image denominator \(t\). For the first square the total multiplicity including the weights and Jacobians is at most
+\[
+ 2\sum_v\frac{1}{v}\sum_{w\ne v}(w,t)
+ \ll\sum_v\frac{V+V\omega(t)}v\ll VL.
+\]
+The factor two accounts for \(s=t,vt\), and \(\omega(t)\) counts distinct prime factors. The other square is symmetric.
+The factor \(L\) is not needed. Only \(O_\alpha(1)\) primes \(w>V\) divide \(t\ll VN^\delta\), so the multiplicity is \(O_\alpha(V)\) and \eqref{images} holds with \(O_\alpha(VE_f)\). Likewise the \(O(L)\) prime divisors in the diagonal can be replaced by \(O_\alpha(1)\). The weaker bounds suffice.
+One may replace \(E_f\) by the integral on the union of the image arcs. In this estimate the restrictions involving \(A_1\) can be dropped after passing to \(s\), since for each pair and center the original \(r\) is determined by \(s\).
+
+For \(s>L^E\), one of the three directions has \(r_i=s/(s,A_i)\ge(s/2)^{1/3}\). Indeed a common divisor of \(s,A_1,A_2,A_3\) divides all entries of twice the quadratic form in the unimodular basis given by the first two vectors. It therefore divides \(2\gcd(v,w)=2\), so the least common multiple of the \(r_i\) is at least \(s/2\). The error at \(A_i j/s\) is \(O(VT/(s\sqrt N))=o(s^{-2})\). Even \(M_0\ll VN^{3/4}\) gives power savings relative to \(N\) in the last two terms of \eqref{weyl} since \(s\ll VN^\delta\). Taking \(E\) large saves any required power of \(L\) in \eqref{off} by \eqref{images}.
+
+If \(s\le L^E\) but \(\|\xi-j/s\|>N^{-0.4}\), approximate \(A_1\xi\) again with maximum denominator \(\lfloor N^{0.41}\rfloor\). A denominator \(\le L^{E'}\) for any fixed \(E'\) would force the new rational to equal \(A_1j/s\) modulo one by rational spacing and \eqref{arc}. Its error would then contradict \(|A_1|\ge1\) and the distance condition, since \(|A_1|\|\xi-j/s\|=o(1)\). Now \eqref{weyl} with the first direction saves arbitrary logarithms. On the remaining arcs \(s\le L^E<V<v,w\) for large \(N\), so \(h_v=h_w=1\) and the image denominators are still \(s\le L^E\). Their radii are at most \(2VN^{-0.4}\le N^{-0.26}\). Use Lemma~\ref{lowfreq} in \eqref{images} with \(|H_{vw}|\ll N\).
+
+\medskip\noindent
+\emph{Images with \(N^\delta<r\le T\).}
+Split dyadically into \(r\asymp R\), \(s\asymp S\), so \(S\ll VR\). We bound the summed integrals of the two Fourier factors before multiplication by \(N\sqrt{L/R}\).
+
+\begin{enumerate}
+\item If \(h_v=h_w=1\), fix \(v,w,g\). Image denominators are multiples of \(g\) and have size \(O(gR)\). Their distinct centers are separated by \(\gg1/(gR^2)\), and the radii are \(O(VT/(gR\sqrt N))\). Thus the overlap is \(O(1+VTR/\sqrt N)\). Including the Jacobians, summing over the \(N^{o(1)}\) divisors \(g\mid |A_1|\) and applying Cauchy--Schwarz costs at most
+\[
+ VE_f N^{o(1)}(1+VTR/\sqrt N).
+\]
+\item If \(h_v=v,h_w=w\), the image denominators \(t=s/v\) are \(O(T)\) and the radii are \(O(T/(t\sqrt N))\). Different centers have disjoint arcs since \(T^2=o(\sqrt N)\). The weighted argument of \eqref{images} gives \(O(VL E_f)\).
+\item If \(h_v=1,h_w=w\), for the first square fix \(v\). For each \(s\) only \(O(L)\) primes \(w\) divide it. The image spacing is \(\gg1/S^2\). Including \(1/v\) and summing over \(v\) costs \(O(L E_f(1+VTS/\sqrt N))\). For the other square the reduced denominators are \(O(T)\), with disjoint arcs at distinct centers as above. Multiplicity \(w\) cancels \(1/w\), giving \(O(V^2E_f)\). Take the geometric mean. The reversed case follows by interchanging \(v,w\).
+\end{enumerate}
+After division by \(\sqrt R\) the factors relative to \(VE_f\), up to \(N^{o(1)}\), are bounded by
+\[
+ R^{-1/2}+\frac{VT^{3/2}}{\sqrt N}
+      +\left(\frac{V^2T}{\sqrt N}\right)^{1/2}.
+\]
+These are at most \(N^{-\delta/2},N^{\beta-1/8-3\delta/2},N^{\beta-1/8-\delta/2}\), respectively. All save a fixed power of \(N\), absorbing the dyadic splits. Choose the second-moment saving \(A'\) first, then \(E\) large enough for the factor \(L^{-E/6}\) to absorb logarithmic losses, then \(D>E+2\), and finally the logarithmic savings used in \eqref{major}. This completes the second moment bound and proves \eqref{typeII}.
+\end{proof}
+
+The endpoint \(1/8\) arises from needing \(T\) larger than \(V^2\) in the first approximation and \(V^2T\) smaller than \(\sqrt N\) in the mixed case, both with power margins.
+
+\begin{proof}[Proof of Theorem~\ref{semi}]
+Apply Theorem~\ref{two} dyadically with \(a_u=\theta(u)\) and \(b_v=1/(2-\log v/L)\) on the specified prime interval. Here \(\theta(u)\le3L\) on the support, so \(a_u\) is covered by the last sentence of Theorem~\ref{two}, and \(0<b_v<1\). Take \(V=N^\beta/2^k\) with \(k\ge1\), and in the lowest block put \(b_v=0\) for \(v\le N^\alpha\). The main term comes from \eqref{model}. Since
+\(\log u=(2-\log v/L)L+O(1)\), this removes the varying logarithm with relative error \(O(1/L)\) in the nonnegative original sum. Remove the digit logarithm as in Section~\ref{norm}, using uniqueness of the factorization for the small digits. The prime number theorem and partial summation give
+\[
+ \sum_{\substack{N^\alpha<v\le N^\beta\\v\ {\rm prime}}}
+     \frac{1}{v(2-\log v/L)}\longrightarrow
+       \int_\alpha^\beta\frac{dx}{x(2-x)} .
+\]
+This proves \eqref{semicount} on a rectangle with \(B_{aK}U\) in place of \(Cv_aW/4\). Sum the rectangles and the two carries by \eqref{vectors}.
+\end{proof}
+
+
+\section{Enlarging the upper sieve}\label{enlarge}
+We return to prime inputs. The extra information in \eqref{typeII} is useful for moduli containing a prime in the interval of Theorem~\ref{semi}. First we need to evaluate the model for multiples of moduli longer than a row. Throughout this section \(0<\eps<1/12\), \(b\in\{1,5\}\), and \(\rho=\rho_b\).
+
+\subsection{The model on long moduli}
+\begin{lemma}\label{longmod}
+For squarefree \(Q\le N^{5/3-2\eps}\) and any fixed \(A,D\), let
+\[
+ A_B(Q)=\sum_{\substack{n\in I,d\in J,\ d\equiv b\bmod6\\ Q\mid D_n+d}}R_B(d).
+\]
+For each term \(r\le B\) of \(R_B\), average the term times the class indicator with \(n,m,k\) independent uniform residues modulo \(l=[6,r]\), substituting \(d=Qk-D_n\). Write \(M_B(Q)\) for the sum of these means. Then
+\begin{align}
+ A_B(Q)&=\frac{U}{Q}M_B(Q)+O_{A,D,\eps}(N^2 Q^{-1}L^{-A}),\label{long}\\
+ \left|M_B(Q)-\tfrac12 Q\rho(Q)\right|
+ &\ll\sum_{\substack{r\mid6Q\\r>B}}\tau(r)^{O(1)}/r .\label{tail}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write \(P=Qk\), \(K_0=N^2/Q\ge N^{1/3+2\eps}\). On any subinterval of \(k\asymp K_0\) restricted to one residue class modulo \(l\le6B\), the pair
+\begin{equation}\label{coordinates}
+ \left(\frac{\sqrt{Qk}}l,\frac{(Qk)^{1/4}/3+1/2}l\right)\pmod1
+\end{equation}
+is uniform in rectangles with absolute counting error \(O_{A,D,\eps}(K_0L^{-A})\) for arbitrary \(A\).
+
+To prove this, write \(k=lj+k_0\), \(M_0=K_0/l\). For each nonzero pair of integer frequencies of polylogarithmic size, the phase \(\Phi(j)\) has derivatives of orders \(i=2,3\) of constant sign and magnitude \(\asymp F_0/M_0^i\), where \(N^{1/2}L^{-O(1)}\le F_0\le NL^{O(1)}\) is the scale of the dominant term. The square root dominates whenever present. Put \(\Lambda_0=F_0/M_0^3\) and \(H_0=\lfloor\Lambda_0^{-1/3}\rfloor\). Thus \(\Lambda_0\) is power small and \(1\ll H_0\ll M_0\).
+
+For a phase with second derivative of magnitude \(\asymp\lambda_0<1\) on an interval of length at most \(M_0\), the exponential sum is \(O(M_0\sqrt{\lambda_0}+1/\sqrt{\lambda_0})\). Indeed, the first derivative comes within \(\sqrt{\lambda_0}\) of an integer in \(O(1+M_0\lambda_0)\) pieces of length \(O(1/\sqrt{\lambda_0})\). Each complementary piece costs \(O(1/\sqrt{\lambda_0})\) by summation by parts with monotone phase increments away from the integers, discarding endpoints. For \(\lambda_0\) bounded below use the trivial estimate. Averaging \(H_0\) translates with zero extension and applying Cauchy--Schwarz gives
+\[
+ \left|\sum_j e(\Phi(j))\right|^2
+ \ll \frac{M_0^2}{H_0}+\frac{M_0}{H_0}
+ \sum_{h\le H_0}\left(M_0\sqrt{h\Lambda_0}+
+                        \frac1{\sqrt{h\Lambda_0}}\right),
+\]
+since the difference phase has second derivative \(\asymp h\Lambda_0\) in modulus. After division by \(M_0^2\) this is \(O(\Lambda_0^{1/3}+F_0^{-1/3})\). The bound is uniform for subintervals. To pass to boxes, sandwich the interval indicators by periodic linear ramps of width \(L^{-A-3}\). Their Fourier coefficients at nonzero frequency \(j\) are \(O(L^{A+3}/j^2)\) by integration by parts twice. Truncate at a sufficiently large power of \(L\), proving the assertion about \eqref{coordinates}.
+
+Partition \(I\) into \(O(L^{F_1})\) intervals of widths \(\Delta\le N/L^{F_1}\). In a piece with representative \(n_0\), restrict \(\sqrt P\) to the same real interval. Since \(|\sqrt P-n|=O(1)\) for candidates, this costs \(O(1+N/Q)\) per endpoint. Up to bands of width \(O(L^{-F_1}+N^{-1/2})\), expansion of \eqref{D} gives
+\[
+ \sqrt P-n\ \in\ (K-1)/2+J/(2n_0).
+\]
+Use half-open real intervals of the stated integer lengths, absorbing unit endpoint changes in the bands. For each residue \(n=i\bmod l\), periodize the interval at \(i\) with period \(l\), counting multiplicities if it extends beyond one. Only boundedly many translates meet a fundamental interval. The second coordinate in \eqref{coordinates} specifies \(m\bmod l\) up to a rounding band of width \(O(N^{-1/2})\). The box estimate controls these bands. The number of \(k\) in the piece is \(2n_0\Delta/Q+O(\Delta^2/Q+1)\). The factors for the three residues, including the digit length, are \(|J|/(2n_0 l),1/l,1/l\). For each Ramanujan term and residue triple the accumulated error over the pieces is
+\[
+ \ll K_0(L^{-F_1}+N^{-1/2})+
+       L^{F_1}(1+N/Q+K_0L^{-A'}).
+\]
+Here \((1+N/Q)/K_0=K_0^{-1}+N^{-1}\) saves a power. There are \(O(B^4)\) term and residue choices. Taking \(F_1>A+4D+2\) and \(A'>A+4D+F_1+2\) proves \eqref{long}.
+
+For \eqref{tail}, a prime \(\ell\ge5\) in \(r\) outside \(Q\) kills the mean by uniformity of \(Qk\bmod\ell\). For \(\ell\ge5\) dividing \(Q\), the complete mean of \(c_\ell(-D_n)\) is \(1-1/\ell\), so the nonconstant summand is \(-1/\ell\) and the full local factor is \(\ell\rho(\ell)\). At two and three the class indicator forces a unit digit. Completing the local expansion multiplies its probability by \(\ell/(\ell-1)\). That probability is \(1/\ell\) outside \(Q\) and \(\rho(\ell)\) inside \(Q\). This gives the baseline \(1/\varphi(6)=1/2\). Bounding omitted terms absolutely proves \eqref{tail}.
+\end{proof}
+For any fixed \(C_2\) we will use
+\begin{equation}\label{sumtail}
+ \sum_{Q\le N^2}\frac{\mu^2(Q)\tau(Q)^{C_2}}Q
+ \sum_{\substack{r\mid6Q\\r>B}}\frac{\tau(r)^{O(1)}}r
+ \ll L^{O_{C_2}(1)}B^{-1/2}.
+\end{equation}
+Use \(1/r\le B^{-1/2}/\sqrt r\) and sum first over multiples of \(r/(r,6)\). The remaining series is dominated by a divisor power over \(r^{3/2}\). The exponent is not sharp: since \(r/(r,6)\) divides \(Q\), the left side is in fact \(O(L^{O_{C_2}(1)}B^{-1})\). The stated bound suffices.
+
+\subsection{Separating a marked prime}
+Let \(\PP=\{v\text{ prime}:N^\alpha<v\le N^\beta\}\) and let \(s_*\) be the part of \(s\) remaining after removing the factors in \(\PP\). Use the coefficients \eqref{weights} on
+\[
+ \D=\{s:h(s)>0,\ s\le Y_0=N^{5/6-\eps},\
+                  s_*\le z=N^{(1-\eps)/2}\}.
+\]
+Cut \(J\) at \(N/L^{10}\) before computing \(U\) in the following formula. This costs \(o(N^2/L^2)\) original candidates. We claim
+\begin{equation}\label{big}
+ \sum_{\substack{n\in I,d\in J\\d\equiv b\bmod6}}\theta(d)
+    \left(\sum_{r\mid D_n+d}\lambda_r\right)^2
+        =\frac{U}{2G_*}+o(N^2/L).
+\end{equation}
+For \(Q=[r,t]\) with no factor in \(\PP\), we have \(r,t\le z\). Lemma~\ref{one} applies with digit weight \(\theta(d)\) in the fixed class. The prime number theorem modulo six replaces its sum by \(|J|/2\) with arbitrary logarithmic savings. The absolute main coefficients cost only powers of \(L\) since \(\rho(Q)\ll1/Q\).
+
+In each other term mark a prime \(v\in\PP\) dividing \(Q\), with weight \(1/\omega_\PP(Q)\), where \(\omega_\PP\) counts distinct prime factors in \(\PP\). Write \(P=vu\). If \(v\nmid u\) the coefficient is
+\begin{equation}\label{mark}
+ \sum_{r,t\mid u}
+ \frac{\lambda_{vr}\lambda_t+\lambda_r\lambda_{vt}+
+                 \lambda_{vr}\lambda_{vt}}{1+\omega_\PP([r,t])}.
+\end{equation}
+There are three choices for the occurrence of \(v\) in the two divisors. Terms with \(v\mid u\), including any divisor-power bounded extension of \eqref{mark}, cost \(O(N^{2-\alpha+o(1)})\) for the centered digit weight. Indeed \(\sum_{v\in\PP} N^2/v^2\ll N^{2-\alpha}\), the number of rows per input is bounded and \eqref{energy} applies.
+
+For allowed squarefree \(r\) with \(v\nmid r\), inversion gives
+\[
+ \lambda_{vr}=
+ \frac{-\mu(r)h(r)}{\rho(r)G_*(1-\rho(v))}
+ \sum_{\substack{j\le Y_0/(vr),\ (j,vr)=1\\j_*r_*\le z}}h(j).
+\]
+Removing \((j,v)=1\) and replacing \(1/(1-\rho(v))\) by one costs \(O(\tau(r)^{O(1)}/v)\), since \(h(v)\ll1/v\), \eqref{harmonic} holds and \(G_*\gg L\). The total error is \(O(N^{2-\alpha+o(1)})\) by summing \(N^2/v^2\) again. Extend the modified formula also to \(v\mid r\), keeping zero for forbidden \(r\). Its dependence on \(v\) is a constant times a monotone cutoff sum. Thus the supremum and total variation of the modified \eqref{mark} on the ordered window primes are \(O(\tau(u)^{C_3})\) for an absolute \(C_3\).
+
+On a dyadic list of \(M_1\) such primes we expand the modified coefficient on the entire list, including \(v\mid u\). Its discrete Fourier coefficient at index \(j\), normalized by \(1/M_1\), is
+\[
+ \ll\frac{\tau(u)^{C_3}}{1+\min(j,M_1-j)}\qquad(0\le j<M_1)
+\]
+by summation by parts, including the wraparound. Each Fourier mode separates \(u,v\). For the \(i\)th prime \(v\) of the list, mode \(j\) is \(a_ub_v\) with \(b_v=e(ij/M_1)\) and with \(a_u\) equal to \(1+\min(j,M_1-j)\) times the Fourier coefficient, so \(|a_u|\ll\tau(u)^{C_3}\). Since \(|\lambda_r|\le3^{\omega(r)}\), one may take \(|a_u|\le6\tau(u)^4\). Apply \eqref{typeII} with these coefficients and absorb \(O(L)\) from the harmonic sum and \(O(L)\) from the dyadic pieces. Any fixed \(A>3\) suffices, for instance \(A=4\). Undoing the modifications gives the replacement of \(\theta\) by \(R_B\) in the marked terms with error \(o(N^2/L)\).
+
+\medskip\noindent
+\emph{Remark.} This step uses Theorem~\ref{two} with arbitrary coefficients \(a_u\) within the divisor bound and arbitrary bounded \(b_v\) on the primes of the block. A version for constant or monotone \(b_v\) would not suffice. The modes \(e(ij/M_1)\) have no regularity in \(v\), and separating \(u\) from \(v\) by partial summation instead would leave about \(V/L\) bilinear forms with no decay.
+
+All \(Q\le Y_0^2\). By \eqref{long}--\eqref{sumtail} the resulting main coefficient is \(U\rho(Q)/2\), with total error \(o(N^2/L)\). There are at most \(3^{\omega(Q)}\) ordered divisor pairs per squarefree \(Q\), where \(\omega\) counts distinct prime factors. Take \(D\) large after fixing the required logarithmic savings. The family is divisor closed, so \eqref{square} proves \eqref{big}.
+
+\subsection{A lower bound for the sieve denominator}
+We take \(N\to\infty\) first, then let \(\eps,\alpha\downarrow0\) and \(\beta\uparrow b_0=1/8\). Put \(\sigma(s)=\log s/L\). Without the restriction on \(s_*\), the total \(h\)-mass is \((5/6-\eps)L/\B_b+O(1)\) by \eqref{harmonic}. The mass where the part supported on primes \(\le N^\alpha\) has logarithm exceeding \(\eta L\) is \(O(\alpha L/\eta)\). This follows by weighting by that logarithm and using \(\sum_{\ell\le N^\alpha}h(\ell)\log\ell\ll\alpha L\). Take \(\eta=\sqrt\alpha\). Every remaining excluded \(s\) splits as \(s=rm\) with
+\[
+ P^-(r)>N^\beta,\quad \sigma(r)>(1-\eps)/2-\eta,\quad
+ \sigma(r)+\sigma(m)\le5/6-\eps,
+\]
+where all prime factors of \(m\) are \(\le N^{b_0}\).
+
+For fixed \(\beta\) the limiting \(h\)-mass of such rough \(r\) in the variable \(y=\sigma(r)>0\) has density \(\omega_{\rm B}(y/\beta)/\beta\) away from zero. Indeed \(h(\ell)=1/\ell+O(1/\ell^2)\) for large primes. For each bounded number \(k\) of prime factors, apply the prime number theorem and partial summation in \(t_i=\log\ell_i/(\beta L)\). Repetitions cost \(o(1)\). The density in \(\sum_i t_i\) is the \(k\)-fold convolution of \(\ind_{t\ge1}/t\) divided by \(k!\). Only finitely many \(k\) occur on compact intervals. Their sum is the Buchstab function, since writing \(u=\sum_i t_i\) gives
+\[
+ u\omega_{\rm B}(u)=1+\int_1^{u-1}\omega_{\rm B}(t)\,dt\quad(u\ge2),
+ \qquad \omega_{\rm B}(u)=1/u\quad(1\le u\le2).
+\]
+Convergence is uniform in interval endpoints on compact ranges by monotonicity and continuity of the limiting cumulative integral. On \([2,3]\) the maximum of \((1+\log(u-1))/u\) is the positive root of \(xe^x=1\), below \(0.5675\). For integer \(j\ge3\) use
+\(u\omega_{\rm B}(u)=j\omega_{\rm B}(j)+\int_j^u\omega_{\rm B}(t-1)\,dt\) on \([j,j+1]\). Thus the bound persists for all \(u\ge2\).
+
+Put \(c_0=1/3\). The interval length available to \(r\) is at most \((c_0+\eta-\sigma(m))_+\), and its lower endpoint exceeds \(2\beta\) in the indicated limits. The normalized loss, in units \(L/\B_b\), is consequently at most \(8(0.5675)J_0\) in the limit, where
+\[
+ J_0=\limsup_{N\to\infty}\frac{\B_b}L
+ \sum_{\substack{m:\ \ell\mid m\ \Rightarrow\ \ell\le N^{b_0}\\
+                  \text{for all prime }\ell}}
+             h(m)(c_0-\sigma(m))_+ .
+\]
+The error from \(\eta\) is \(O(\eta)\) after normalization by \eqref{harmonic}.
+
+Apply the first two inclusion-exclusion corrections for primes above \(N^{b_0}\). Partial summation in \eqref{harmonic} gives the unrestricted triangular mass \(c_0^2/2\). A prime factor with exponent \(x=\log\ell/L\) contributes \(h(\ell)(c_0-x)_+^2/2\), with error \(O(h(\ell)/L+h(\ell)^2)\) by excluding repetitions. The calculation for two distinct primes uses their product weight and has summed error \(o(1)\) as well. Consequently
+\begin{align*}
+ J_0&\le \frac{c_0^2}2-\int_{b_0}^{c_0}\frac{(c_0-x)^2}{2x}\,dx+
+ \frac14\iint_{\substack{x,y\ge b_0\\x+y\le c_0}}
+               \frac{(c_0-x-y)^2}{xy}\,dx\,dy\\
+ &\le \frac{c_0^2}2-\frac12\left(c_0^2\log(c_0/b_0)-2c_0(c_0-b_0)
+                   +\frac{c_0^2-b_0^2}2\right)
+                   +\frac{(c_0-2b_0)^4}{48b_0^2}=:J_* .
+\end{align*}
+The last term uses \(1/(xy)\le1/b_0^2\). In particular \(J_*<0.046703\), using \(\log(8/3)>0.98082\) from the first seven terms of \(2\sum_{j\ge0}(5/11)^{2j+1}/(2j+1)\). The attainable lower coefficient of \(L/\B_b\) in \(G_*\) is at least
+\begin{equation}\label{gamma}
+ \gamma_*=\frac56-8(0.5675)J_*,\qquad 2/\gamma_*<3.220 .
+\end{equation}
+All window parameters were fixed before the limit in \(N\).
+
+\medskip\noindent
+\emph{Remark.} The bound \(3.220\) is close to the limit of this choice of weights. If the estimate \(0.5675\) for \(\omega_{\rm B}\) and the truncated inclusion-exclusion are replaced by the Buchstab function and Dickman's function \(\rho_{\rm D}\) themselves, the limiting coefficient of \(L/\B_b\) in \(G_*\) is
+\[
+ \gamma=\frac56-\frac18\int_0^{8/3}\rho_{\rm D}(s)\int_4^{20/3-s}\omega_{\rm B}(u)\,du\,ds .
+\]
+Numerical integration gives \(\gamma=0.62362\) and \(2/\gamma=3.2071\) to the places shown, so the weights \eqref{weights} on the support \(\D\) give nothing below about \(3.2071\).
+
+Prime inputs exceed \(Y_0\), so their weight in \eqref{big} is one. Sum over the two classes and remove the digit logarithm. The upper bound on a rectangle is \(B_{aK}U/(\gamma_* L^2)\) to leading order in the successive limits. Comparing with \eqref{unit} and applying Section~\ref{norm} completes Theorem~\ref{upper}.
+
+\section{Averaging the offset}\label{averaging}
+Return to the perturbed bases and let \(S_{r,a}(\lambda)\) be the actual sum of \(\theta(P)\theta(d_a)\) over a block. In addition to the fixed blocks, allow \(N\le n<N+N/L^{30}\). Define \(W\) using the rows of the block in either case.
+\begin{prop}\label{gram}
+For fixed \(b>1\), uniformly in \(0.9\le\lambda\le2.1\),
+\begin{equation}\label{avg}
+ \sum_{|r|\le L^b}|S_{r,a}(\lambda)/W-G_a(\lambda)|^2\ll_b L .
+\end{equation}
+In particular, on \(N\le n<2N\) all but \(O_{b,\eps}(L)\) of these integers satisfy, in all three columns at \(\lambda=1\),
+\[
+ \left|\frac{2L^2}{3N^2}\#\{N^2\le p<4N^2:p,d_a\text{ prime}\}
+       -\frac{Cv_a}{8}\right|<\eps.
+\]
+\end{prop}
+
+\subsection{A prime-pair bound}
+For \(h\ne0\) put \(F_2(h)=\prod_{\ell\mid h,\ \ell>2}(1+1/(\ell-2))\). In an interval of length \(O(H)\), the number of integers \(y\) for which \(y+A,y+A+h\) are both primes exceeding \(H^{1/20}\) is
+\begin{equation}\label{pair}
+ \ll H F_2(h)/\log^2 H .
+\end{equation}
+Here is a proof uniform in the translates. Call the count \(Y\). The admissible \(y\) avoid \(\nu_\ell=2-\ind_{\ell\mid h}\) classes at every odd prime \(\ell\le H^{1/20}\). Apply \eqref{sample} to their indicator after translating the interval to the origin. The sum of squared Fourier values over all reduced fractions with denominator at most \(\sqrt H\) is \(O(HY)\). For squarefree \(q\) built from the indicated primes the reduced numerators alone contribute at least
+\[
+ Y^2\prod_{\ell\mid q}\frac{\nu_\ell}{\ell-\nu_\ell}.
+\]
+Indeed take the local function one on the allowed classes and \(-(\ell-\nu_\ell)/\nu_\ell\) on the forbidden ones. It has mean zero and mean square \((\ell-\nu_\ell)/\nu_\ell\). Multiply over the primes, expand in Fourier series and use Cauchy--Schwarz. Only reduced frequencies occur.
+
+Under the normalized product weights in the last display the mean of \(\log q\) is at most \(2\sum_{\ell\le H^{1/20}}\log\ell/\ell=(1/10+o(1))\log H\). Thus \(q\le\sqrt H\) retains at least half the mass. The full product is \(\gg(\log H)^2/F_2(h)\) by Mertens' theorem. This proves \eqref{pair}.
+
+\subsection{The Gram matrix}
+\begin{proof}[Proof of Proposition~\ref{gram}]
+Let \(\mathcal M\) be the consecutive list of cells meeting the block, \(M=|\mathcal M|\). Then \(M\asymp\#\{n\}/\sqrt N\), \(W\asymp MN^{3/2}\). For fixed \(a,K\) set
+\[
+ y=P-n^2-Kn,\qquad P_K(s)=(3s+a)^2-K(3s+a).
+\]
+The proxy digit is \(y+P_K(m+r)\). The change of variables keeps the input prime condition independent of \(r\). With \(J=[1,3N]\) and \(D>b+3\) in Section~\ref{center}, put
+\begin{align*}
+ T(m,y)&=\sum_{n\text{ in cell }m\text{ and block}}
+      \theta(n^2+Kn+y)\ind_{(Kn+y)/n\in I_K(\lambda)},\\
+ V_r(m,y)&=f(y+P_K(m+r)).
+\end{align*}
+The inner product on \(\mathcal M\times\Z\) measures the cost of replacing the digit weight by \(R_B\) on the proxy, with zero extension outside \(J\). Boundary and rounding errors from Section~\ref{geom} are \(o(WL^{-A})\) for each fixed \(A\).
+
+We have \(\|V_r\|_2^2\ll MNL\). A direct Cauchy bound gives \(\|T\|_2^2\ll MN^2 L\), but we use the sharper
+\begin{equation}\label{Tnorm}
+ \|T\|_2^2\ll MN^2.
+\end{equation}
+In each cell the diagonal after expansion costs \(O(N^{3/2}L^2)\). For distinct rows the two arguments differ by \(h=(n-n')(n+n'+K)\). The interval in \(y\) has length \(O(N)\). Estimate \eqref{pair} gives weighted cost \(O(N F_2(h))\). For fixed \(n\), expand \(F_2(h)\) over odd squarefree divisors \(e\). The two linear factors give at most \(2^{\omega(e)}\) roots in \(n'\bmod e\). Consequently
+\[
+ \sum_{\substack{n'\ne n\\\text{in the cell}}} F_2(h)
+ \ll\sum_{\substack{e\le 10N^2\\ e\ {\rm odd,\ squarefree}}}
+ \left(\frac{\sqrt N}{e}+1\right)\prod_{\ell\mid e}\frac{2}{\ell-2}
+ \ll\sqrt N+L^2
+\]
+by an absolutely convergent product and Mertens' theorem. This proves \eqref{Tnorm}.
+
+For \(r\ne s\), changing variables to \(d=y+P_K(m+r)\) makes the difference in the two arguments
+\[
+ P_K(m+s)-P_K(m+r)=18(s-r)m+9(s^2-r^2)+(6a-3K)(s-r).
+\]
+The step is nonzero and has modulus at most \(36L^b\). Apply \eqref{shift} and the supremum in \eqref{energy} to obtain \(|\langle V_r,V_s\rangle|\ll_A MNL^{-A}\) for every fixed \(A\). The absolute row sums of the Gram matrix are therefore \(O(MNL)\), which also bounds its operator norm. By duality,
+\[
+ \sum_{|r|\le L^b}|\langle T,V_r\rangle|^2
+       \ll MNL\|T\|_2^2\ll W^2 L .
+\]
+Using the direct Cauchy bound instead would give \(O(W^2L^2)\).
+
+It remains to average \(\theta(P)R_B(P-D_n)\) on the intervals \(z/n\in I_K(\lambda)\). They have lengths \(nw_K+O(1)\) and bounded overlap. The smoothing proof of \eqref{model} with \(v=1\) applies, as \eqref{kouk} absorbs the extra factor \(L^{30}\) on short blocks. Apply the weighted form of Lemma~\ref{cells} to these lengths. The complete residue calculation is unchanged by the translation \(m\mapsto m+r\). The main term is \(Ww_K B_{aK}\) with error \(O(WB^{-1/2})+O_A(WL^{-A})\). Its squared normalized errors sum to \(O(L^b/B)+o(1)\) for \(A\) large. Summing over the bounded set of carries gives \eqref{avg}. Chebyshev's inequality and removal of the log weights as in Section~\ref{norm}, with \(W\sim3N^2/2\), prove the last assertion.
+\end{proof}
+
+\subsection{Two passages to fixed parameters}
+\begin{proof}[Proof of Theorem~\ref{metric}]
+Take \(N=2^k\) and \(b>2+\delta\). Each fiber of \(u\mapsto\lfloor uk^{2+\delta}\rfloor\) has measure at most \(k^{-2-\delta}\). By \eqref{avg} the measure of \(u\) for which a column misses its weighted target by more than \(\eps\) on \([N,cN)\) is \(O_{c,\eps}(k^{-1-\delta})\). This is summable. Borel--Cantelli and a countable intersection over rational tolerances and \(1<c\le2\) rational give convergence for almost every fixed \(u\). Monotonicity sandwiches partial blocks between nearby rational endpoints. Removing log weights and summing the geometric blocks proves the first assertion, including \(r=\lfloor uk^4\rfloor\) when \(\delta=2\).
+
+For the second assertion take short blocks, \(b=10\), \(H=\lfloor L^{10}\rfloor\). By \eqref{avg} and Cauchy--Schwarz,
+\[
+ H^{-1}\sum_{r=1}^H|S_{r,a}(\lambda)/W-G_a(\lambda)|\ll L^{-4}.
+\]
+Translate \(\lambda\) by \(3r/\sqrt N\). For each input the increment inside the rounding differs from \(r\) by \(r(P^{1/4}/\sqrt N-1)=O(L^{-20})\). The rounding disagrees on a set of \(\lambda\) of measure \(O(L^{-20})\), by counting the half-integer boundaries and dividing by the slope. The integrated normalized cost is \(O(L^{-18})\) including log weights. The lengths \(w_K\) and hence \(G_a\) are Lipschitz on the enlarged interval. Integrate there and change variables. Each translated interval contains \([1,2]\), so
+\[
+ \int_1^2 |S_{0,a}(\lambda)/W-G_a(\lambda)|\,d\lambda\ll L^{-4}.
+\]
+Discard \(P\le\sqrt X\) trivially and concatenate short blocks from \(n\) near \(X^{1/4}\) to \(\sqrt X\). The final incomplete block contributes \(O(X(\log X)^{-28})\) even with log weights. The retained block weights sum to \(X/2+O(X(\log X)^{-30})\). Writing \(S_a(X;\lambda)\) for the cumulative weighted count at zero offset, we obtain
+\[
+ \int_1^2|S_a(X;\lambda)/X-G_a(\lambda)/2|\,d\lambda\ll(\log X)^{-4}.
+\]
+Take \(X_j=\exp(\sqrt j)\). The errors are summable, and positivity with \(X_{j+1}/X_j\to1\) gives the full limit almost everywhere. Subtract consecutive dyadic cumulative sums, remove the logarithms and sum as in Section~\ref{norm}.
+\end{proof}
+The step \(18(s-r)\) vanishes on the diagonal. Estimate \eqref{avg} permits an error of order one after normalization at any specified offset. Continuity of \(G_a\) alone gives no control at the specified value \(\lambda=1\).
+
+
+\section{A conditional reduction to polynomial prime values}\label{bh}
+\begin{prop}\label{bateman}
+Conjecture~\ref{main} follows from the multivariable Bateman--Horn conjecture of Destagnol and Sofos \cite[Conjecture A.3]{DS} for the six pairs below on fixed boxes.
+\end{prop}
+\begin{proof}
+Put \(T=X^{1/4}\). In the reduction of Section~\ref{geom}, write \(n=9m^2+v\). Split the digit at its own preceding square, \(d=s^2+r\), \(0\le r\le2s\). Here \(r\) is a remainder and the base offset is zero. The two tests are prime values of fixed polynomials in \((m,v,s,r)\),
+\begin{equation}\label{polys}
+ Q=s^2+r,\qquad
+ P_{a,K}=Q+(9m^2+v+3m+a)(9m^2+v-3m-a+K).
+\end{equation}
+They are distinct irreducibles since each is monic linear in \(r\). Their top-degree forms are \(s^2\) and \(81m^4\).
+
+In scaled coordinates \((u,w,y,z)\), use the fixed region
+\[
+ \mathcal R=\{0<u<1/3,\ |w|<9u,\ 0<y<3u,\ 0\le z\le 2y\}.
+\]
+For each carry the replacement by lattice points of \(T\mathcal R\) costs \(O(T^3)\) candidates. Indeed rounding gives \(-9m+9/4\le v<9m+9/4\), so replacing the endpoints costs \(O(1)\) rows per layer. The last \(O(1)\) layers contain \(O(T^3)\) points. The condition \(s<3m\) replaces \(d\le n\) by \(d<9m^2\), affecting \(O(m)\) digits per row. Section~\ref{geom} accounts for the same order of boundary errors. The volume is
+\[
+ |\mathcal R|=\int_0^{1/3}18u\int_0^{3u}2y\,dy\,du=\tfrac12 .
+\]
+
+First truncate to \(y\ge\delta>0\), so \(u\ge\delta/3\). Approximate this region from inside and outside by finitely many boxes away from \(u=0,y=0\). For each box \(B'\) choose a fixed \(c'\) so large that both top forms exceed one throughout \(c'B'\). Apply \cite[Conjecture A.3]{DS} to that box at scale \(T/c'\). The logarithms of the forms on \(TB'\) are \(2\log T+O_{B'}(1)\) and \(4\log T+O_{B'}(1)\). The predicted main term on this box is
+\[
+ \Ss_{aK}\frac{|B'|T^4}{8(\log T)^2}.
+\]
+Indeed \(r\) makes \(Q\) uniform independently of the other summand and \(v\) makes \(n\) uniform independently of \(m\). Thus the prime-wise factor of \(\Ss_{aK}\) is
+\[
+ \frac{\Pr(\ell\nmid QP_{a,K})}{(1-1/\ell)^2}
+ =1+\frac{\ell\Pr(\ell\mid D_n)-1}{(\ell-1)^2}=\beta_\ell.
+\]
+All factors are positive, and \(\Ss_{aK}=B_{aK}\). Send the mesh to zero after \(T\to\infty\).
+
+For the omitted portion \(s<\delta T\) the digit is at most \(H=2\delta^2T^2\) for large \(T\). For \(D_n\ne0\) apply \eqref{pair} in the digit variable, adding \(O(H^{1/20}+1)\) possible small prime endpoints per row. The average of \(F_2(D_n)\) is bounded. In each \(m\)-layer the two monic linear factors in \(v\) have at most \(2^{\omega(e)}\) roots modulo an odd squarefree \(e\). Expanding the product and summing gives
+\[
+ \sum_{n:\,D_n\ne0}F_2(D_n)\ll
+ \sum_{\substack{e\ll T^4\\ e\ {\rm odd,\ squarefree}}}
+ \left(\frac{T^2}{e}+T\right)\prod_{\ell\mid e}\frac{2}{\ell-2}
+ \ll T^2+T\log^2 T .
+\]
+Only boundedly many small rows have \(D_n=0\). Thus the omitted count divided by \(X/\log^2 X\) has limit superior \(O(\delta^2)\). Send \(\delta\downarrow0\). Since \(\log X=4\log T\), the contribution per carry is \(B_{aK}X/\log^2 X\) to leading order. Equation~\eqref{vectors} completes the proof.
+\end{proof}
+
+\section{A fourth-moment criterion for prime pairs}\label{moment}
+Here the hypothesis concerns two primes of comparable size, without a digit condition. For \(h>0\), let
+\[
+ \Ss(h)=\prod_\ell
+ \frac{1-\#\{0,h\bmod\ell\}/\ell}{(1-1/\ell)^2},
+ \quad
+ E_h(y,H)=\sum_{y<j\le y+H}\theta(j)\theta(j+h)-H\Ss(h).
+\]
+The numerator counts distinct residue classes, so the product vanishes for odd \(h\).
+
+\begin{hyp}\label{fourth}
+For each fixed \(0<h_0\le2\), \(H=\lfloor h_0N\rfloor\), and some \(\zeta>0\),
+\begin{equation}\label{hyp}
+ \sum_{1\le h\le6N^2}\int_{N^2/2}^{6N^2}|E_h(y,H)|^4\,dy
+       \ll_{h_0} N^{7-\zeta}.
+\end{equation}
+\end{hyp}
+This unproved condition allows a fourth-root mean error of order \(N^{3/4-\zeta/4}\) over the full parameter volume. Trivial estimation gives only \(N^{8+o(1)}\) on the left.
+
+Hypothesis~\ref{fourth} is far beyond current knowledge. Take \(h_0=1\), \(X=N^2\), sum \(E_h(y,N)\) over \(1\le h\le X\), and integrate over \(X\le y\le2X-h\). Each pair of primes in \((X,2X]\) away from the two end strips of width \(N\) is counted with weight \(N\), and the model integrates to \(NX^2/2+O(NX\log X)\). H\"older's inequality then gives
+\[
+ \sum_{X<p\le2X}\log p=X+O\big(X^{7/8-\zeta/8}\big).
+\]
+Passing from squares to all \(X\) and summing dyadically gives the prime number theorem with error \(O(x^{7/8-\zeta/8})\), so the Riemann zeta function has no zeros with real part greater than \(7/8-\zeta/8\). The hypothesis is therefore at least as strong as a quasi-Riemann hypothesis. We do not know whether the Riemann hypothesis implies it. Proposition~\ref{four} should be read as a consistency check of the constant against the Hardy--Littlewood model for prime pairs. It is not a route to a proof.
+\begin{prop}\label{four}
+Hypothesis~\ref{fourth} implies Conjecture~\ref{main}.
+\end{prop}
+\begin{proof}
+On a fixed rectangle with \(|J|=H\) set \(U_I(d)=\sum_{n\in I}\theta(D_n+d)\). For \(n<n'\), put \(h=D_{n'}-D_n\) and \(y=D_n+\min J-1\). Average the starting point over a forward interval of length \(\Delta=N/L^{10}\), at cost \(O((\Delta+1)L^2)\) per pair. For fixed \(h\) these intervals are disjoint by spacing and uniqueness of \(n'\) given \(n,h\). They lie in the ranges of \eqref{hyp} for large \(N\). H\"older's inequality on their union bounds the summed averaged errors by
+\[
+ \Delta^{-1}(O(N^2\Delta))^{3/4}N^{(7-\zeta)/4}
+       \ll N^{3-\zeta/4}L^{5/2}.
+\]
+The diagonal costs \(O(N^2L^2)\), so
+\begin{equation}\label{second}
+ \sum_{d\in J}U_I(d)^2=
+ H\sum_{\substack{n,n'\in I\\n\ne n'}}\Ss(|D_n-D_{n'}|)+o(N^3/L).
+\end{equation}
+
+For \(d\ge1\), write \(\Ls(d)=\prod_\ell\kappa_\ell(d)\), with \(\kappa_\ell\) from Section~\ref{geom}. For \(\ell\ge5\) the value at zero modulo \(\ell\) is \(1-1/\ell\). Thus
+\begin{equation}\label{singd}
+ \Ls(d)=C\kappa_2(d)\kappa_3(d)
+ \sum_{\substack{q\mid d\\(q,6)=1}}\nu(q),\qquad
+ \nu(\ell)=-\frac{\ell}{\ell^2-\ell+1}\quad(\ell\ge5),
+\end{equation}
+with \(\nu\) multiplicative on squarefree integers and zero on nonsquarefree ones. Set \(\mathcal C_2=\prod_\ell\av{d\bmod\ell}\kappa_\ell(d)^2\). The product converges since local means are one and the deviations at large primes are \(O(1/\ell)\). We verify the three moments to a precision sufficient for Cauchy--Schwarz.
+
+\medskip\noindent
+\emph{The prime-pair term.}
+The sum on the right of \eqref{second} before multiplication by \(H\) is \(|I|^2\mathcal C_2+o(N^2/L)\). For \(h\ne0\) expand
+\[
+ \Ss(|h|)=2\ind_{2\mid h}
+ \prod_{\ell>2}(1-1/(\ell-1)^2)
+ \sum_{\substack{q\mid h\\q\ {\rm odd}}}\mu^2(q)
+     \prod_{\ell\mid q}(\ell-2)^{-1}.
+\]
+The tail \(q>N^{1/10}\) is \(O(N^{-1/10+o(1)})\) per pair by the divisor bound. For smaller \(q\) restore the diagonal at cost \(N^{1+o(1)}\), then use Lemma~\ref{cells} twice modulo \(2q\) with error \(O(qN^{3/2})\) before the coefficient \(q^{-1+o(1)}\). The model tail has a power saving since \(\Pr(D=D'\bmod\ell)\ll1/\ell\) for independent residue pairs. Each local mean equals \(\av{d\bmod\ell}\kappa_\ell(d)^2\), by averaging the two normalized unit tests over a common translate \(d\) and then over two independent pairs.
+
+\medskip\noindent
+\emph{The model square.}
+We have \(\sum_{d\in J}\Ls(d)^2=H\mathcal C_2+o(N/L)\). Truncate \eqref{singd} at \(q\le L^{20}\). The absolute tail summed over \(d\) is \(\ll N\sum_{q>L^{20}}\tau(q)/q^2\) and the sum of absolute coefficients through \(2N\) is \(O(L^2)\). Squaring and averaging the truncated series by periods costs only powers of \(L\) in endpoint errors. The infinite residue model is absolutely convergent after squaring, since the joint divisibility probability is \(1/[q,q']\le1/\sqrt{qq'}\). Its tail is \(O(L^{-9})\) by the divisor sum estimate.
+
+\medskip\noindent
+\emph{The mixed moment.}
+We have \(\sum_{d\in J}U_I(d)\Ls(d)=|I|H\mathcal C_2+o(N^2/L)\). Truncate as above, bounding \(U_I\ll NL\). For \(q\le L^{20}\) squarefree and coprime to six, smoothing as in \eqref{model} followed by Lemma~\ref{cells} gives
+\[
+ \sum_{\substack{d\in J,\ d\equiv t\bmod6\\ q\mid d}}U_I(d)
+ =\frac{|I|H}{6q}\kappa_2(t)\kappa_3(t)
+        \prod_{\ell\mid q}(1-1/\ell)+O_A(N^2L^{-A}).
+\]
+This is precisely the complete residue mean of \(\Ls\) under the indicated restrictions times \(|I|H\), since unconstrained local means are one. Multiply by the truncated coefficients, sum over \(t,q\) and use the same absolutely convergent limit.
+
+Combining these estimates gives
+\[
+ \sum_{d\in J}|U_I(d)-|I|\Ls(d)|^2=o(N^3/L).
+\]
+Only the upper direction of \eqref{second} was needed. Cauchy--Schwarz against \(\theta(d)\), with squared sum \(O(NL)\), costs \(o(N^2)\). At prime \(d>3\) the exceptional factor at \(d\) changes \(\B_b\) by \(O(1/d)\). The prime number theorem modulo six gives the rectangle main term \(B_{aK}|I|H\). Apply Section~\ref{norm}.
+\end{proof}
+
+\section{What a proof of the ratio still needs}\label{gap}
+\subsection{Two contrasts}
+By the row smoothing of \eqref{model} with endpoints \(1,n\) and the weighted version of Lemma~\ref{cells}, the sums in \eqref{S} satisfy
+\[
+ S_a=Cv_aW/4+E_a+o(W),\quad
+ E_a=\sum_{K=1}^2\sum_{N\le n<cN}\sum_{1\le d\le n}
+       \theta(D_a(n,K)+d)(\theta(d)-R_B(d)).
+\]
+This direct calculation avoids any positivity assumption on \(R_B\). The contrasts \(14S_0-15S_1\) and \(13S_1-14S_2\) leave \(14E_0-15E_1\) and \(13E_1-14E_2\), respectively, up to \(o(W)\). An additive error common to all columns has coefficient \(-1\) in each. If instead the two carry contributions were multiplied by factors \(A,B'\) common to their own three columns, the vector in units \(CW/4\) would be
+\[
+ (10A+5B',\,10A+4B',\,8A+5B').
+\]
+The two contrasts become \(10(B'-A)\) and \(18(A-B')\). A common multiplier across both carries would work if the resulting scale were bounded below. No identity forces this. Increasing \(a\) by one changes \(D_n\) by \(K-2t-1\), which reverses parity only in the second carry. Even \(o(W)\) estimates for the projected errors would need a denominator bound such as \(S_1\gg W\) at this precision.
+
+\subsection{Why residue statistics alone are insufficient}
+Here is a comparison construction. Let \(w=\lfloor L^{1/3}\rfloor\), \(Q_0=\operatorname{lcm}(1,\ldots,w)=N^{o(1)}\), and give integer inputs weight
+\[
+ \rho_0(P)=\frac{Q_0}{\varphi(Q_0)}\ind_{(P,Q_0)=1}.
+\]
+Indeed \(\log Q_0\le w\log w=o(\log N)\), and the distinct prime divisors of \(Q_0\) are exactly the primes up to \(w\). Every fixed modulus divides \(Q_0\) eventually. The unit weight is the same as for the product of these distinct primes.
+
+Omit rounding-exception rows and remove \(O(\sqrt N)\) endpoints per half-row so all three digit formulas hold throughout the retained interior. The discarded cost with log weights is \(N^{3/2+o(1)}\). With \(\theta(d)\) on the digit, the predicted weighted means follow for \(\rho_0\) by using rectangles, Lemma~\ref{cells} modulo \(Q_0\), conditioning on \(d>w\) prime and averaging the two classes modulo six. The product converges to \eqref{vectors}.
+
+Partition each retained half-row into classes modulo \(Q_0\). Uniformly in any such class, the proportion with a prime digit in at least one column is \(o(1)\). Indeed, count prime divisors of a given digit in \((w,N^{1/10}]\). Single and paired congruences give mean \(\sum_{w<\ell\le N^{1/10}}1/\ell+o(1)\to\infty\) and variance at most the mean plus \(o(1)\). The accumulated counting error for pairs is \(O(N^{1/5}Q_0/N)\). A prime digit has at most one such divisor. Apply Chebyshev and the union bound. We can therefore remove every hit and renormalize the other weights within each class to preserve its exact mass. Every fixed congruence test on the retained half-rows is eventually preserved.
+
+Alternatively, double the weight on hits exclusive to column zero and renormalize by \(1+o(1)\) in each class. The overlap with either other column has weighted size \(o(W)\). To see this, fix \(a\ne0\), condition on \(d_a>w\) prime and test \(d_0\) for coprimality to each \(5\le\ell\le Z\), with \(Z\) fixed and prime \(d_0\le Z\) discarded at negligible cost. The congruence \(d_0=0\bmod\ell\) fixes one \(m\), since the digit difference is linear with nonzero slope modulo \(\ell\). At least \(\ell-2\) values of \(n\) then give \(P\) a unit. Thus the extra test reduces the local multiplier by at least \((\ell-2)/(\ell(\ell-1))\). The product of the relative factors tends to zero as \(Z\to\infty\). This proves the assertion with weight \(\theta(d_a)\), and either digit weight may be used by cutting away small digits as in Section~\ref{norm}. These comparison weights change the ratio while preserving fixed congruence statistics. They give no counterexample for primes.
+
+\subsection{Limits of the estimates}
+For the direct circle method on a rectangle the two prime sums have Cauchy--Schwarz cost \(O(N^{3/2}L)\) before bounding the exponential sum in \(D_n\). A supremum argument at this cost would require \(o(\sqrt N/L)\) on the remaining arcs. That sum has squared norm \(|I|\) by spacing, and polylogarithmically many arcs of width \(L^{O(1)}/N^2\) carry only \(L^{O(1)}\) mass by the trivial bound. In the Type I argument, the term \(RN\) in the second sampling estimate loses the power saving at \(R=N\). Theorem~\ref{two} reaches only small prime factors and leaves balanced products of two primes of size \(\asymp N\) untreated. On the input scale the corresponding Type I exponent approaches \(1/2\) and the short factor exponent approaches \(1/16\). Ford and Maynard \cite{FM} study the best bounds that general Type I and Type II information can give. In their notation \(C^-(\tfrac12,0,0.1616)=0\) \cite[Theorem 2.7(c)]{FM}: Type I information of exponent \(1/2\) together with Type II information for general coefficients on exponents up to \(0.1616\) admits no positive lower bound for primes. By monotonicity \cite[Proposition 4.10]{FM} the same holds on any smaller Type II range, such as exponents up to \(1/16\). Their framework concerns wider classes of coefficients. Our prime support is an additional restriction, and these limitations of the estimates do not establish impossibility for the digit sequence.
+
+
+\section{Numerical evidence at zero offset}\label{data}
+All computations in this section use the actual remainders. The supplement contains the programs, batch counts and audit samples. For three hit counts \(H=(H_0,H_1,H_2)\) we report
+\[
+ \widehat v_a=42H_a/(H_0+H_1+H_2).
+\]
+A prime giving two hits contributes twice to the denominator. The rounding threshold from \(m\) to \(m+1\) is tested by \((6m+3)^4\le16P\). Equivalently \(m_P=\lfloor(\lfloor(16P)^{1/4}\rfloor+3)/6\rfloor\), so no floating-point decision at a boundary is needed.
+
+\subsection{Exhaustive intervals and individual prime draws}
+Table~\ref{tabdec} covers disjoint decimal intervals \([10^k,10^{k+1})\). The first panel uses an odd-only segmented sieve and includes all \(4{,}118{,}054{,}813\) primes below \(10^{11}\). Cumulative input counts agree with \cite[A006880]{OEIS}. An independent integer implementation checked all eight joint hit patterns in each interval through \(10^7\).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Prime inputs by decimal interval. The upper panel is exhaustive. The lower panel uses uniform prime draws with replacement. The starred row is a separate follow-up.}\label{tabdec}
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{rrrrrrrr}
+\toprule
+\(k\)&Inputs&\(H_0\)&\(H_1\)&\(H_2\)&\(\widehat v_0\)&\(\widehat v_1\)&\(\widehat v_2\)\\
+\midrule
+0 & 4 & 1 & 1 & 1 & 14.0000 & 14.0000 & 14.0000 \\
+1 & 21 & 15 & 11 & 10 & 17.5000 & 12.8333 & 11.6667 \\
+2 & 143 & 89 & 71 & 73 & 16.0429 & 12.7983 & 13.1588 \\
+3 & 1,061 & 553 & 502 & 448 & 15.4531 & 14.0279 & 12.5190 \\
+4 & 8,363 & 3,630 & 3,312 & 3,117 & 15.1566 & 13.8288 & 13.0146 \\
+5 & 68,906 & 25,587 & 23,201 & 21,372 & 15.3172 & 13.8889 & 12.7940 \\
+6 & 586,081 & 182,271 & 168,841 & 154,958 & 15.1271 & 14.0125 & 12.8603 \\
+7 & 5,096,876 & 1,364,773 & 1,266,294 & 1,172,097 & 15.0718 & 13.9842 & 12.9440 \\
+8 & 45,086,079 & 10,549,007 & 9,788,452 & 9,090,025 & 15.0559 & 13.9704 & 12.9736 \\
+9 & 404,204,977 & 83,828,319 & 78,014,976 & 72,452,434 & 15.0271 & 13.9850 & 12.9879 \\
+10 & 3,663,002,302 & 681,288,278 & 635,211,676 & 589,460,406 & 15.0130 & 13.9976 & 12.9894 \\
+\midrule
+All & 4,118,054,813 & 777,242,523 & 724,477,337 & 672,354,941 & 15.0152 & 13.9959 & 12.9889 \\
+\midrule
+11 & 5,000,000 & 842,000 & 787,158 & 729,427 & 14.9937 & 14.0171 & 12.9891 \\
+12 & 5,000,000 & 770,772 & 720,565 & 666,477 & 15.0024 & 14.0252 & 12.9724 \\
+13 & 5,000,000 & 710,880 & 665,181 & 614,349 & 15.0004 & 14.0361 & 12.9635 \\
+14 & 5,000,000 & 657,468 & 613,424 & 571,090 & 14.9913 & 13.9870 & 13.0217 \\
+15 & 5,000,000 & 614,084 & 572,494 & 531,408 & 15.0127 & 13.9959 & 12.9915 \\
+16 & 5,000,000 & 574,647 & 537,071 & 499,415 & 14.9802 & 14.0007 & 13.0191 \\
+17 & 5,000,000 & 540,145 & 503,682 & 467,743 & 15.0083 & 13.9951 & 12.9966 \\
+18 & 5,000,000 & 509,059 & 475,729 & 440,780 & 14.9979 & 14.0159 & 12.9862 \\
+13$^*$ & 20,000,000 & 2,840,767 & 2,650,559 & 2,459,486 & 15.0063 & 14.0015 & 12.9922 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ratios fit the data more closely than the absolute scale does. At \(X=10^{11}\) the three normalized counts are \((15.0152,13.9959,12.9889)\), whereas
+\[
+ (C_0/M_0,C_1/M_1,C_2/M_2)=(1.1972,1.1957,1.1950)
+\]
+to four decimals. All three raw counts exceed the leading terms by about one fifth. A common relative discrepancy disappears on normalization. These comparisons use the product for \(C\) through \(10^6\), with omitted logarithmic tail bounded by \(\sum_{n>10^6}1/(n(n-1))=10^{-6}\).
+
+The second panel samples odd integers uniformly by rejection from a 64-bit generator, retaining primes until the requested sample size is reached. Miller--Rabin tests to the first twelve prime bases are deterministic over this range \cite{SW}. The seeds for MT19937-64 were \(2026122400+k\). The \(k=13\) interval was revisited after inspecting the first results, using four batches of five million with seeds \(9703421,\ldots,9703424\). The original and follow-up samples are shown separately. All 12,000 saved audit records, one thousand per seed, agreed with an independent implementation.
+
+The sampling errors account for dependence between columns. For independent equal-size sampling units \(i=1,\ldots,m\), let \(Y_i\) be the three counts in unit \(i\), \(T_i=\sum_a Y_{ia}\), \(T=\sum_i T_i\) and \(\widehat p=H/T\). Our delta-method covariance estimate is
+\begin{equation}\label{se}
+ \widehat{\operatorname{Cov}}(\widehat v)
+ =\frac{42^2m}{(m-1)T^2}
+  \sum_i(Y_i-T_i\widehat p)(Y_i-T_i\widehat p)^{\mathsf T}.
+\end{equation}
+For the second panel each unit is a prime draw. The three estimated standard errors for the first \(k=13\) sample are \(0.0128,0.0132,0.0128\), falling to \(0.0064,0.0066,0.0064\) in the follow-up. These errors measure sampling uncertainty within an interval. They give no bound on the distance of the population ratio from its proposed limit.
+
+\subsection{Random windows up to one hundred digits}
+To reach larger inputs, use windows of \(w=16{,}384\) consecutive integers. For \(D\)-digit numbers set \(l=10^{D-1}\), \(h=10^D\). Choose a start uniformly from the integers in \([l-w+1,h)\), then intersect the window with \([l,h)\). Every integer in the target interval has exactly \(w\) possible starts. This avoids the bias that would result from choosing windows immediately above squares, where the first half-row predominates.
+
+Split a window at square boundaries, changes of the rounded base and wraps of any remainder. On each piece the three digits advance by one with the input. Sieve by primes through 6000 and use GMP 6.3.0 \texttt{mpz\_probab\_prime\_p} with parameter 25 on survivors \cite{GMP}. The resulting hits use probable primality. A second implementation checked 1,720 retained records and all eight selected windows, one per size, with integer roots and SymPy primality tests.
+
+Use a batch as the unit in \eqref{se} to retain the dependence within each window. The generator seed is \(123482617+10^6D+i\) for batch \(i=10,\ldots,109\) and \(i=310,\ldots,369\) for the follow-up. Across the two runs there were \(3{,}388{,}211{,}200\) nominal integer positions and \(3{,}846{,}330\) column hits. The equal-weight mean of the eight primary triples, with standard errors, was
+\[
+ (14.9877\pm0.0193,\quad14.0234\pm0.0279,\quad12.9889\pm0.0230).
+\]
+\clearpage
+\begin{table}[!ht]
+\centering\small
+\caption{Large-input samples. Each primary row has 100 batches. Parentheses give one estimated standard error in the last three decimal places. The last two rows show the additional 60 batches and the combined 100-digit result.}\label{tabwin}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+Digits&Windows&\(H_0\)&\(H_1\)&\(H_2\)&\multicolumn{2}{c}{Normalized triple}\\
+\midrule
+20&12,000&420,353&391,988&361,363&\multicolumn{2}{r}{15.042(53)\quad14.027(98)\quad12.931(72)}\\
+25&12,000&263,194&242,503&228,214&\multicolumn{2}{r}{15.062(52)\quad13.878(91)\quad13.060(74)}\\
+30&14,000&209,302&194,641&182,860&\multicolumn{2}{r}{14.981(55)\quad13.931(88)\quad13.088(65)}\\
+40&16,000&134,066&125,790&115,691&\multicolumn{2}{r}{14.994(56)\quad14.068(70)\quad12.939(64)}\\
+50&20,000&106,635&99,439&91,605&\multicolumn{2}{r}{15.045(53)\quad14.030(73)\quad12.925(66)}\\
+64&24,000&76,926&72,236&66,358&\multicolumn{2}{r}{14.991(64)\quad14.077(73)\quad12.932(62)}\\
+80&32,000&64,909&61,076&56,999&\multicolumn{2}{r}{14.898(55)\quad14.019(69)\quad13.083(57)}\\
+100&48,000&61,751&58,717&53,728&\multicolumn{2}{r}{14.889(48)\quad14.157(63)\quad12.954(58)}\\
+\midrule
+100$^*$&28,800&38,134&35,292&32,560&\multicolumn{2}{r}{15.112(72)\quad13.985(84)\quad12.903(76)}\\
+100 total&76,800&99,885&94,009&86,288&\multicolumn{2}{r}{14.973(41)\quad14.092(51)\quad12.935(46)}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Splitting at \(P=n^2+n\) and normalizing the six entries together within each size gives the mean matrix
+\[
+ \begin{pmatrix}
+ 10.0111&10.0074&8.0009\\
+  4.9766& 4.0160&4.9880
+ \end{pmatrix}.
+\]
+This checks the decomposition in \eqref{vectors} more finely than the column totals. These are half-row labels, which can differ from the actual carry near boundaries.
+
+\begin{figure}[!ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(441,151)
+\footnotesize
+\put(0,137){\makebox(38,10)[r]{Digits}}
+\put(66,137){\makebox(100,10){$\widehat v_0-15$}}
+{\color{black!45}\linethickness{0.35pt}\put(116,15){\line(0,1){119}}}
+\put(55,1){\makebox(26,10){$-0.3$}}
+\put(68,13){\line(0,1){3}}
+\put(103,1){\makebox(26,10){$0$}}
+\put(116,13){\line(0,1){3}}
+\put(151,1){\makebox(26,10){$+0.3$}}
+\put(164,13){\line(0,1){3}}
+\put(60,15){\line(1,0){112}}
+\put(194,137){\makebox(100,10){$\widehat v_1-14$}}
+{\color{black!45}\linethickness{0.35pt}\put(244,15){\line(0,1){119}}}
+\put(183,1){\makebox(26,10){$-0.3$}}
+\put(196,13){\line(0,1){3}}
+\put(231,1){\makebox(26,10){$0$}}
+\put(244,13){\line(0,1){3}}
+\put(279,1){\makebox(26,10){$+0.3$}}
+\put(292,13){\line(0,1){3}}
+\put(188,15){\line(1,0){112}}
+\put(322,137){\makebox(100,10){$\widehat v_2-13$}}
+{\color{black!45}\linethickness{0.35pt}\put(372,15){\line(0,1){119}}}
+\put(311,1){\makebox(26,10){$-0.3$}}
+\put(324,13){\line(0,1){3}}
+\put(359,1){\makebox(26,10){$0$}}
+\put(372,13){\line(0,1){3}}
+\put(407,1){\makebox(26,10){$+0.3$}}
+\put(420,13){\line(0,1){3}}
+\put(316,15){\line(1,0){112}}
+\put(0,122){\makebox(38,10)[r]{20}}
+{\color{link}\linethickness{0.8pt}
+\whisker{106.16}{33.10}{122.72}{127}
+\whisker{217.54}{61.54}{248.31}{127}
+\whisker{338.42}{45.10}{360.97}{127}
+}
+\put(0,109){\makebox(38,10)[r]{25}}
+{\color{link}\linethickness{0.8pt}
+\whisker{109.46}{32.90}{125.92}{114}
+\whisker{196.05}{56.82}{224.46}{114}
+\whisker{358.55}{46.15}{381.62}{114}
+}
+\put(0,96){\makebox(38,10)[r]{30}}
+{\color{link}\linethickness{0.8pt}
+\whisker{95.69}{34.42}{112.90}{101}
+\whisker{205.43}{55.16}{233.01}{101}
+\whisker{365.62}{40.95}{386.09}{101}
+}
+\put(0,83){\makebox(38,10)[r]{40}}
+{\color{link}\linethickness{0.8pt}
+\whisker{97.55}{34.83}{114.96}{88}
+\whisker{232.96}{43.82}{254.87}{88}
+\whisker{342.07}{40.19}{362.16}{88}
+}
+\put(0,70){\makebox(38,10)[r]{50}}
+{\color{link}\linethickness{0.8pt}
+\whisker{106.53}{33.43}{123.25}{75}
+\whisker{225.77}{46.07}{248.80}{75}
+\whisker{339.22}{41.47}{359.95}{75}
+}
+\put(0,57){\makebox(38,10)[r]{64}}
+{\color{link}\linethickness{0.8pt}
+\whisker{94.52}{40.12}{114.58}{62}
+\whisker{233.51}{45.68}{256.35}{62}
+\whisker{341.76}{38.62}{361.07}{62}
+}
+\put(0,44){\makebox(38,10)[r]{80}}
+{\color{link}\linethickness{0.8pt}
+\whisker{82.61}{34.28}{99.75}{49}
+\whisker{225.25}{43.47}{246.99}{49}
+\whisker{367.25}{36.02}{385.26}{49}
+}
+\put(0,31){\makebox(38,10)[r]{100}}
+{\color{link}\linethickness{0.8pt}
+\whisker{83.20}{29.97}{98.18}{36}
+\whisker{249.26}{39.77}{269.14}{36}
+\whisker{346.48}{36.39}{364.68}{36}
+}
+\put(0,18){\makebox(38,10)[r]{100$^*$}}
+{\color{black}\linethickness{0.8pt}
+\whisker{111.32}{45.10}{133.87}{23}
+\whisker{215.19}{52.97}{241.68}{23}
+\whisker{332.48}{47.95}{356.45}{23}
+}
+\end{picture}
+\caption{Deviations from the conjectured weights in the primary window samples and the separate 100-digit follow-up (star). Horizontal bars extend 1.96 estimated standard errors on each side. The vertical lines mark the predictions. These are pointwise sampling intervals.}\label{fig:errors}
+\end{figure}
+
+\subsection{A check on the apparent trend}
+Figure~\ref{fig:errors} compares each row with its target. The primary 100-digit row has a low first column and a high second one. An exploratory least-squares fit of each normalized column against digit length, with equal weight per size, gives a fitted change from 20 to 100 digits of
+\[
+ (-0.1566,\ 0.1743,\ -0.0177)
+ \quad\text{with standard errors}\quad(0.0551,\ 0.0825,\ 0.0677).
+\]
+To examine sampling variation in the local factors, give each position in column \(a\) the weight
+\[
+ \prod_{\ell\le23,\ \ell\ {\rm prime}}
+     \big(\ell-2+\ind_{\ell\mid P-d_a}\big).
+\]
+This counts the allowed translates at these small primes up to a shared normalization. Normalize this proxy on the original windows and separately on twenty times as many fresh windows at each size, with batch indices \(910,\ldots,1009\). Subtract the first proxy triple and add the second to the raw triple. The adjusted mean is \((14.9996,14.0032,12.9972)\), and the fitted change becomes
+\[
+ (-0.0404,\ 0.0052,\ 0.0352)
+ \quad\text{with standard errors}\quad(0.0413,\ 0.0462,\ 0.0426).
+\]
+Here the first two terms use paired batch residuals and the independent proxy contributes its own covariance. The change is sensitive to local residue composition. This adjustment was exploratory and uses the same small-prime mechanism that motivates the prediction. The raw rows in Table~\ref{tabwin} remain the primary observations. As a sensitivity check, combining the two 100-digit runs before the same raw fit changes its fitted change to \((-0.0978,0.1291,-0.0312)\). This dependence on the choice of sample limits the interpretation of the trend.
+
+
+\subsection{Changing the carry pair}
+For the six choices of \(j\) in Section~\ref{six}, the first sample below contains all \(5{,}096{,}876\) primes in \([10^7,10^8)\). The second contains the \(254{,}312\) prime draws retained from four million uniform odd draws with replacement in \([10^{13},10^{14})\), using NumPy's \texttt{default\_rng} with seed 108278. Each sample is shared across the six rules. The exact test replaces \(16P\) by \(16j^2P\) in the rounding comparison.
+\begin{center}
+\small
+\begin{tabular}{ccrrrrrr}
+\toprule
+ &Prediction&\multicolumn{3}{c}{Exhaustive hits}&\multicolumn{3}{c}{Sampled hits}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\(j\)&\(v(j)\)&\(H_0\)&\(H_1\)&\(H_2\)&\(H_0\)&\(H_1\)&\(H_2\)\\
+\midrule
+1&\(15,14,13\)&1,364,773&1,266,294&1,172,097&36,041&33,938&31,284\\
+2&\(13,14,15\)&1,177,018&1,265,010&1,361,846&31,590&33,953&36,332\\
+3&\(13,15,14\)&1,184,832&1,361,584&1,257,899&31,137&36,063&33,864\\
+4&\(15,13,14\)&1,337,278&1,179,266&1,262,374&35,977&31,168&33,624\\
+5&\(14,13,15\)&1,295,530&1,182,084&1,363,936&33,673&31,353&36,318\\
+6&\(14,15,13\)&1,254,796&1,333,901&1,178,857&33,609&35,946&31,100\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ordering agrees in every row of both samples. The tests concern prime inputs and do not numerically verify the semiprime asymptotic. Finite agreement cannot exclude a later departure.
+
+\section{Concluding question}
+Can one show, for the precise bases \eqref{base}, that prime digits occur at the same asymptotic rate among the digits coprime to six in the three columns? Proposition~\ref{fixed} already determines the sizes of those three populations. The exceptional prime digits two and three contribute \(O(\sqrt X)\) hits. Relative equality of the conditional rates, with a total large enough to dominate these exceptions, would settle the ratio. A sufficient estimate for the full conjecture is \(E_a=o(W)\) on each fixed block in Section~\ref{gap}. The arguments here leave this correlation at the prescribed offset unresolved.
+
+\appendix
+\section{Carries and digit sums of consecutive primes}\label{appendix}
+Write \(s_b(x)\) for the sum of the digits of \(x\) in base \(b\). Pollack and Thompson \cite{PT} studied runs of digit sums at consecutive primes in a single base. Their method applies the theorem of Banks, Freiberg and Turnage-Butterbaugh \cite{BFT} with a power of the base as modulus, and the proof below uses the same combination. The construction here is elementary and controls two coprime bases at once. It is independent of Conjecture~\ref{main}.
+
+\begin{prop}
+For each \(m\ge2\) there are fixed integers \(0\le i_1<\cdots<i_m\) and infinitely many runs of \(m\) consecutive primes \(p_1<\cdots<p_m\) such that
+\[
+ (s_2(p_j),s_3(p_j))=(A+i_j,B-2i_j^2)\qquad(1\le j\le m)
+\]
+for a translation \((A,B)\) depending on the run. The diameters of these runs are bounded in terms of \(m\).
+\end{prop}
+\begin{proof}
+Take \(k\) sufficiently large for Banks, Freiberg and Turnage-Butterbaugh \cite[Theorem 1]{BFT} with this \(m\). Put \(M=6k!\). For each step \(j=1,\ldots,k-1\), choose a power \(T_j=M^{L_j}\) whose lowest nonzero digit in each of bases two and three lies above all positions previously reserved, including the units place. This is possible because \(M\) is divisible by both bases.
+
+For \(T=T_j\), \(D_b=\lfloor\log_b T\rfloor\), take
+\[
+ r_2=s_2(T)-1,\qquad r_3=s_3(T)/2+2j-1,\qquad
+ U_{b,j}=b^{D_b}(b^{r_b}-1).
+\]
+Both \(r_b\) are nonnegative integers since \(s_3(T)\equiv T\bmod2\). Reserve through position \(D_b+r_b\) before choosing the next power. The identity
+\[
+ s_b(U_{b,j}+T)-s_b(U_{b,j})=s_b(T)-(b-1)r_b
+\]
+follows by writing the leading digit of \(T\) as \(c\). For \(r_b>0\) its replacement \(b^{r_b}+c-1\) has digit sum \(c\), and the lower digits are untouched. The case \(r_b=0\) is immediate. The two changes are \(+1\) and \(-2(2j-1)\).
+
+Choose \(R\) above every reserved position. By the Chinese remainder theorem choose a positive \(c_0\equiv1+\sum_j U_{b,j}\bmod b^R\) in both bases and \(c_0\equiv1\bmod\ell\) at each prime \(5\le\ell\le k\). Set
+\[
+ H_i=c_0+\sum_{j=1}^{i}T_j\quad(0\le i<k),\qquad
+ g=6^R\prod_{5\le\ell\le k,\ \ell\ {\rm prime}}\ell .
+\]
+All \(H_i\) are coprime to \(g\) and are one modulo each prime at most \(k\). The tuple is admissible since a larger prime has more classes than offsets. For each positive \(v\), no addition in the prescribed blocks carries into position \(R\). Summing the changes gives
+\[
+ (s_2(gv+H_i),s_3(gv+H_i))=(A_v+i,B_v-2i^2).
+\]
+The cited theorem selects a fixed subset of \(m\) offsets giving consecutive primes for infinitely many \(v\). Any ordered subset inherits the formula, with diameter at most \(H_{k-1}-H_0\).
+\end{proof}
+
+For example, \(17,19\) give a first step. In binary \(10001\) becomes \(10011\), and in ternary \(122\) becomes \(201\). The changes are one and minus two.
+
+More generally take pairwise coprime bases \(b_1,\ldots,b_d\) and a prescribed ordered list of \(k\) points whose coordinate differences are multiples of \(b_i-1\) in coordinate \(i\). For each step with desired changes \((b_i-1)e_i\), include every \(b_i\) and \(b_i-1\) as factors of \(M\) along with \(k!\). Use as \(T\) a sum of sufficiently many widely separated powers of \(M\) so that \(r_i=s_{b_i}(T)/(b_i-1)-e_i\) are nonnegative integers. Integrality follows from \(s_b(T)\equiv T\bmod(b-1)\). The supports can be separated in all bases simultaneously, so their digit sums add. Use the same blocks \(U_{b_i,j}\), now with these \(r_i\). The Chinese remainder step uses the pairwise coprime powers \(b_i^R\) and the remaining small primes. The argument selects an ordered subsequence of \(m\) points up to a common translation. It does not prescribe which indices are selected.
+
+\section*{AI assistance}
+Astra was involved in the heavy computation \& drafting of this paper.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2.5pt}\setlength{\parsep}{0pt}
+\bibitem{Adams} D. Adams, \emph{The Hitchhiker's Guide to the Galaxy}, Pan Books, London, 1979.
+\bibitem{BZ1} S. Baier and L. Zhao, Primes in quadratic progressions on average, \emph{Math. Ann.} \textbf{338} (2007), 963--982. \arx{math/0605563}.
+\bibitem{BZ2} S. Baier and L. Zhao, On primes in quadratic progressions, \emph{Int. J. Number Theory} \textbf{5} (2009), 1017--1035. \arx{math/0701577}.
+\bibitem{BFT} W. D. Banks, T. Freiberg and C. L. Turnage-Butterbaugh,
+\href{https://www.impan.pl/shop/publication/transaction/download/product/83188}{Consecutive primes in tuples}, \emph{Acta Arith.} \textbf{167} (2015), 261--266.
+\bibitem{BMR} I. Blanco-Chac\'on, G. McGuire and O. Robinson, Primes of the form \(n^2+n+p\) have density 1, \emph{J. Comb. Number Theory} \textbf{9} (2017), 155--167. \arx{1707.06014}.
+\bibitem{BD} E. Bombieri and H. Davenport, Small differences between prime numbers, \emph{Proc. Roy. Soc. London Ser. A} \textbf{293} (1966), 1--18.
+\bibitem{DS} K. Destagnol and E. Sofos, Rational points and prime values of polynomials in moderately many variables, \emph{Bull. Sci. Math.} \textbf{156} (2019), 102794. \arx{1801.03082}.
+\bibitem{FM} K. Ford and J. Maynard, On the theory of prime-producing sieves, \arx{2407.14368}.
+\bibitem{GMP} GNU MP, \emph{The GNU Multiple Precision Arithmetic Library}, version 6.3.0, \href{https://gmplib.org/manual/Number-Theoretic-Functions.html}{Number theoretic functions}, entry for \texttt{mpz\_probab\_prime\_p}.
+\bibitem{GMPP} L. Grimmelt, J. Merikoski, M. Pandey and A. Pascadi, Primes and the M\"obius function over quadratic polynomials, \arx{2610.41356}.
+\bibitem{Iw} H. Iwaniec, A new form of the error term in the linear sieve, \emph{Acta Arith.} \textbf{37} (1980), 307--320.
+\bibitem{Kouk} D. Koukoulopoulos, Primes in short arithmetic progressions, \emph{Int. J. Number Theory} \textbf{11} (2015), 1499--1521. \arx{1405.6592}.
+\bibitem{Li} J. D. Lichtman, A modification of the linear sieve, and the count of twin primes, \emph{Algebra Number Theory} \textbf{19} (2025), 1--38. \arx{2109.02851}.
+\bibitem{LR} N. Lyall and A. Rice, \href{https://alexricemath.com/wp-content/uploads/2013/06/PolyDiffPrimesFinal.pdf}{Polynomial differences in the primes}, in \emph{Combinatorial and Additive Number Theory}, Springer Proc. Math. Stat. \textbf{101} (2014), 129--146. \arx{1103.5030}.
+\bibitem{MZ} K. Matom\"aki and S. Zuniga Alterman, Weighted sieves with switching, \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{179} (2025), 351--372. \arx{2405.19063}.
+\bibitem{MTW} L. Matthiesen, J. Ter\"av\"ainen and M. Wang, Quantitative asymptotics for polynomial patterns in the primes, \emph{Mathematika} \textbf{72} (2026), e70103. \arx{2405.12190}.
+\bibitem{Mo} Y. Motohashi, On the remainder term in the Selberg sieve, in \emph{Number Theory in Progress}, Vol. 2, de Gruyter, Berlin, 1999, 1053--1064.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entries \href{https://oeis.org/A006880}{A006880}, \href{https://oeis.org/A135932}{A135932} and \href{https://oeis.org/A242098}{A242098}.
+\bibitem{PT} P. Pollack and L. Thompson, Arithmetic functions at consecutive shifted primes, \emph{Int. J. Number Theory} \textbf{11} (2015), 1477--1498. \arx{1405.4444}.
+\bibitem{Sa} S. Salerno, Iwaniec's bilinear form of the error term in the Selberg sieve, \emph{Acta Arith.} \textbf{59} (1991), 11--20.
+\bibitem{SW} J. Sorenson and J. Webster, Strong pseudoprimes to twelve prime bases, \emph{Math. Comp.} \textbf{86} (2017), 985--1003. \arx{1509.00864}.
+\end{thebibliography}
+\end{document}

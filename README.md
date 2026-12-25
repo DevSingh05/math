@@ -6,7 +6,7 @@
 
 ### [devsingh05.github.io/math →](https://devsingh05.github.io/math/)
 
-`44 problems` · `15 conjectures disproved` · `16 questions answered or proved` · `15 partial results` · `7 checked in Lean 4`
+`45 problems` · `15 conjectures disproved` · `16 questions answered or proved` · `15 partial results` · `7 checked in Lean 4`
 
 </div>
 
@@ -58,6 +58,7 @@ Code for the tensor results: [`lasertensor`](https://github.com/DevSingh05/laser
 | | Conjecture | What we show |
 |---|---|---|
 | [`arxiv-2611.10624`](arxiv-2611.10624/) | Kawamura's density conjecture for pinwheel scheduling | False for shortest period 6, 7, 8 |
+| [`prime-digits-151413`](prime-digits-151413/) | The 15:14:13 conjecture (new): for a prime p, how often is its last digit prime in the three bases ⌊√p⌋ + 3m + a, with m the fourth root over 3, rounded? | Open conjecture: limiting ratio 15 : 14 : 13 (15.015 : 13.996 : 12.989 over all primes below 10¹¹). Proved: at most 3.220 times the predicted count; lower bound 1.6 for digits with at most three prime factors; asymptotic for semiprime inputs *(AI-refereed, not yet read by a number theorist)* |
 | [`mse-886041`](mse-886041/) | Sieve of Eratosthenes collision identity S(k) = T(k) (OEIS A126959) | True for every k |
 | [`mo-310301`](mo-310301/) | Sun: is minus a Legendre-symbol determinant always an odd square for p ≡ 1 (mod 4)? | Yes: square (Wu 2021, new short proof here) and odd (new) *(not first: romechenko, 28 Nov 2026)* |
 | [`oeis-a376842`](oeis-a376842/) | Ripà: phase shifts of integer tetration lie in a set of 21 values (OEIS A376842) | True, but proved earlier by NOELOO6 (30 Nov 2026); independent proof here |

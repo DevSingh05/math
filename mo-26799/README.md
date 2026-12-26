@@ -86,7 +86,7 @@ $(\mathbb C^*)^2$. With the shift, $\mathcal P_3(\mathbb C)\cong\mathbb C\times(
     pip install numpy
     python check.py        # about a minute
 
-`check.py` (by Claude) draws 200,000 random centred real quartics, tests the definition
+`check.py` draws 200,000 random centred real quartics, tests the definition
 directly from numerically computed roots, and compares with the summary criterion above:
 no mismatches, and exactly 8 sign patterns of $(p,q,r)$ occur. It also checks the forbidden
 set $[-2,2]$ for the cubic on 100,000 random $w$ and 2,001 points of the segment.
@@ -96,13 +96,11 @@ set $[-2,2]$ for the cubic on 100,000 random $w$ and 2,001 points of the segment
 - The lower bound $2^{n-1}$, the question about extra components and the guess
   $\mathbb Z^{n-1}$ are Bacher's. A comment in the thread mentions ideas for a retraction but
   gives no proof. The thread has no answers.
-- We found no earlier classification for degree 4 (thread, web search, sources Codex
-  inspected). The arguments are elementary, and the search was not exhaustive.
+- We found no earlier classification for degree 4 (thread, web search, sources inspected). The arguments are elementary, and the search was not exhaustive.
 - Checked as a written proof by a second reader, with the numerical test above. Not
   formalised in Lean.
 
-Produced with AI assistants: Codex (OpenAI) found and wrote the proofs; Claude (Anthropic)
-refereed them and wrote the numerical test.
+Produced with AI assistance. The proofs had a separate AI review, which also wrote the numerical test.
 
 ## Related work on Left to Solve (added 6 December 2026)
 

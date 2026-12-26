@@ -28,6 +28,10 @@ SUBJECTS = {
 def number(r):
  return f'{r["number"]:02d}'
 
+def title(s):
+ """Escape a title and keep compounds such as W-tensors on one line."""
+ return re.sub(r'\b([A-Z]-[A-Za-z]+)',r'<span class="nb">\1</span>',esc(s))
+
 def ref(r):
  slug=r["slug"]
  for start,short in [('oeis-','OEIS '),('mo-','MO '),('mse-','Math.SE '),('arxiv-','arXiv '),('iis-','IIS-')]:
@@ -64,7 +68,7 @@ def prepare(rows):
 def byline(r):
  bits=[' / '.join(r['subjects'])]
  if ref(r)!='Paper':bits.append(ref(r))
- if r['pdf']:bits.append('PDF')
+ if r['pdf']:bits.append('Research paper')
  if r.get('supplements'):bits.append(str(r['supplements'])+(' supplement' if r['supplements']==1 else ' supplements'))
  return ' · '.join(map(esc,bits))
 
@@ -99,7 +103,7 @@ def listing(r):
  creditline=f'<span class="prior">{esc(credit(r))}</span>' if credit(r) else ''
  return f'''<a class="item" id="r{identifier}" href="{path(r)}" {attrs}>
  <span class="num">{identifier}</span>
- <span class="work"><span class="heading">{esc(r["short_title"])}</span>
+ <span class="work"><span class="heading">{title(r["short_title"])}</span>
  <span class="meta">{byline(r)}</span><span class="tease">{esc(r["teaser"])}</span></span>
  <span class="outcome">{tag(r)}{creditline}<span class="scope-line">{esc(r["extent"])}</span></span>
  <span class="verify-cell">{verification(r)}</span></a>'''
@@ -127,8 +131,8 @@ def mast(r):
  top=f'<a href="../../catalogue/index.html#r{number(r)}">Index / {number(r)}</a>'
  top+=f'<a href="../../catalogue/index.html?topic={quote(r["topic"])}">{esc(r["topic"])}</a>'
  if 'tensor' in r:top+='<a href="../../tensor-geometry/index.html">Tensor series</a>'
- return f'''<div class="mast"><div class="breadcrumb">{top}</div>
- <h1>{r.get("title_html") or esc(r["title"])}</h1>
+ return f'''<div class="mast"><div class="breadcrumb">{top}</div>{'<div class="kicker">Research paper</div>' if r['pdf'] else ''}
+ <h1>{r.get("title_html") or title(r["title"])}</h1>
  <div class="signal">{tag(r)}<span>{esc(r["extent"])}</span></div>
  {credit_text(r)}</div>'''
 
@@ -142,13 +146,13 @@ def evidence(r):
 def related(rows,lookup):
  def sibling(slug):
   s=lookup[slug]
-  return f'<a href="../{slug}/index.html"><span class="num">{number(s)}</span><span>{esc(s["short_title"])}</span></a>'
+  return f'<a href="../{slug}/index.html"><span class="num">{number(s)}</span><span>{title(s["short_title"])}</span></a>'
  return '<nav class="related rows" aria-label="Related research"><h2>Related research</h2>'+''.join(map(sibling,rows))+'</nav>'
 
 def subjects(rows):
  counts=Counter(t for r in rows for t in r['subjects'])
  return '<section class="subjects"><div class="shelf"><h2>Browse by field</h2></div><div class="fields">'+''.join(
-  f'<a href="catalogue/index.html?topic={quote(t)}"><span>{esc(t)}</span><span class="num">{count:02d}</span></a>'
+  f'<a href="catalogue/index.html?topic={quote(t)}"><span>{esc(t)}</span><span class="num">{count}</span></a>'
   for t,count in sorted(counts.items(), key=lambda el:(-el[1],el[0])))+'</div></section>'
 
 def home(rows,tpl):
@@ -159,6 +163,6 @@ def home(rows,tpl):
   r=lookup[slug]
   return f'''<a class="pick" href="{path(r,'')}"><span class="num">{number(r)}</span>
    <span class="tile {pic}">{thumb(pic)}</span><span class="work"><span class="meta">{byline(r)}</span>
-   <strong>{esc(r['short_title'])}</strong></span><span class="pick-tag">{tag(r)}</span></a>'''
+   <strong>{title(r['short_title'])}</strong></span><span class="pick-tag">{tag(r)}</span></a>'''
  return (tpl.replace('{SCULPTURES}',figures).replace('{PICKS}',''.join(pick(*p) for p in picks))
          .replace('{NUM}',str(len(rows)))+subjects(rows))

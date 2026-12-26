@@ -100,6 +100,5 @@ reproduces the OEIS terms and gives $\max_n\pi(a(n))/n=7$ over $n\le2999$.
 the same strategy (Dusart's Theorem 6.9 above a threshold, an exact sieve below), with
 equality exactly at n = 5 and 7. A Lean formalization by NOELOO6 followed on 1 December 2026
 ([pull request](https://github.com/lefttosolve2/open-math-agents/pull/170785)). The proof
-here was found independently by a Claude helper agent on 6 December 2026 and refereed by
-Claude. Our prior-work search covered the OEIS entry, Paksoy's paper and the web, but missed
+here was found independently on 6 December 2026 and given a separate AI review. Our prior-work search covered the OEIS entry, Paksoy's paper and the web, but missed
 the Left to Solve problem page where the earlier proof was recorded.

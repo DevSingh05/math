@@ -107,8 +107,7 @@ $n=30, 100, 400$; at $n=400$, 299 of 300 random pairs meet the hypotheses.
 - Checked by the exhaustive computation above, and the proof was read by an independent
   reviewer (a second AI instance), who also recomputed $f(9)=38{,}724$. Not formalised in Lean.
 
-Produced with an AI assistant: Claude (Anthropic) found the construction and wrote the proof
-and the check.
+Produced with AI assistance.
 
 ## Related work on Left to Solve (added 6 December 2026)
 

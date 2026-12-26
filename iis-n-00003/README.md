@@ -1,6 +1,6 @@
 # IIS-N-00003 · Prime divisors in shrinking windows above k/2
 
-**Status: partial result.** Proved for a density-one set of k, not for every k ≥ 239. The divisibility criterion is checked in Lean 4; the analytic estimates are written mathematics, not machine-checked. Found with AI assistance (Codex, then checked by Claude: scripts rerun, Lean file compiled with only the standard axioms). No independent priority confirmation yet.
+**Status: partial result.** Proved for a density-one set of k, not for every k ≥ 239. The divisibility criterion is checked in Lean 4; the analytic estimates are written mathematics, not machine-checked. Found with AI assistance, then given a separate AI check: scripts rerun, Lean file compiled with only the standard axioms. No independent priority confirmation yet.
 
 Let $D(k,n;H)$ count primes $k/2<p\le k/2+H$ dividing $\binom nk$, and set $m(k,H)=\min_{2k\le n<k^2}D(k,n;H)$. The conjecture posed by 0kwas is that $m(k,\sqrt{k}\log k)\ge1$ for every $k\ge239$. We prove the following partial results. [Original Is It Solved problem](https://isitsolved.com/conjectures/IIS-N-00003)
 

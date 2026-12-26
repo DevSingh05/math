@@ -103,7 +103,7 @@ random arc coverings (Shepp 1972; Huffer–Shepp 1987; Siegel–Holst 1982; Fan�
 and found no earlier answer. If you know of one, please open an issue and it will be
 credited.
 
-The argument was found with OpenAI Codex and checked independently with Claude (Anthropic).
+The argument was found with AI assistance and given a separate AI check.
 
 ## Reference
 

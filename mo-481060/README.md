@@ -108,9 +108,9 @@ cell changes by less than about 0.01 from the centre out to $r=0.99$ (output of
     python simulate_chords.py 4000 400000   # real chords, about a minute on 8 cores
     python local_cell.py --area --samples 20000 --directions 1024   # the limiting model
 
-`simulate_chords.py` (by Claude) draws real chords, picks uniform random points, and counts
+`simulate_chords.py` draws real chords, picks uniform random points, and counts
 the sides of the cell around each. Cells touching the circle are counted separately; they hold
-0.08% of the area at $N=4000$. `local_cell.py` (by Codex) samples the limiting cell directly.
+0.08% of the area at $N=4000$. `local_cell.py` samples the limiting cell directly.
 Both use only the Python standard library.
 
 ## What is open
@@ -121,8 +121,7 @@ Both use only the Python standard library.
   line-by-line proof.
 - Closed forms for the $\alpha_k$.
 
-Produced with AI assistants: Codex (OpenAI) derived the formula, the seven-side bound and the local simulation;
-Claude (Anthropic) checked the derivation and tested it against a direct simulation of chords.
+Produced with AI assistance. A separate AI review checked the derivation and tested it against a direct simulation of chords.
 
 ## Related work on Left to Solve (added 6 December 2026)
 

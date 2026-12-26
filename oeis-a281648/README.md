@@ -39,4 +39,4 @@ history, on GitHub, or by web search. If one exists, please open an issue and I 
 ## Credits
 
 Found on 2026-11-27 by Dev Pratap Singh in a computational screen of open OEIS conjectures. The
-search and the checks were produced with AI assistance (Claude, Anthropic). MIT license.
+search and the checks were produced with AI assistance. MIT license.

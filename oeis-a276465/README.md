@@ -134,7 +134,5 @@ prime factors**, which is stronger than part 2 of the theorem above. 7fff-zip se
 n < 10^11 (Resta, on the OEIS, to 4·10^11).
 
 What this note adds: an independent implementation that reproduces the classification
-through 48 divisors and **extends it to 64**, and the short hand proof of part 3. Found by
-Codex on 5 December 2026; refereed by Claude, who rechecked the hand arguments and reran
-the scripts. An earlier version of this note did not credit minimumnz's results beyond the
+through 48 divisors and **extends it to 64**, and the short hand proof of part 3. Found on 5 December 2026; a separate AI review rechecked the hand arguments and reran the scripts. An earlier version of this note did not credit minimumnz's results beyond the
 R2 reduction; that was our omission.

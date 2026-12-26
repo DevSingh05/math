@@ -49,7 +49,7 @@ An independent subset dynamic program chooses the two labels of each new column 
 
 **How far it has been checked.** A written proof, checked line by line by a second reader who re-derived the kernel, the boundary conditions and the recurrence; two independent programs agree with the formula for $N\le6$ and the series and recurrence agree through $N=9$. Not formalised in Lean.
 
-Produced with AI assistants: Codex (OpenAI) found and wrote the proof; Claude (Anthropic) refereed it.
+Produced with AI assistance. The proof had a separate AI review.
 
 ## Related work on Left to Solve (added 6 December 2026)
 

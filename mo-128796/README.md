@@ -107,4 +107,4 @@ Without the log-log term the difference drifts; with it the difference stays bou
 
 **How far it has been checked.** Written proofs, read line by line by a second reader, with the independent simulations above. The two newer notes are proved modulo routine detail: the weighted-norm bootstrap in the pair-ordering note is sketched, and the constant's derivation relies on it. Two routine points are left implicit in the text: the algebra used in section 3 has no unit (harmless, since constant terms cancel before expansion), and the lower bound $T_\epsilon\ge t_\delta$. Not formalised in Lean.
 
-Produced with AI assistants: Codex (OpenAI) found and wrote the proof; Claude (Anthropic) refereed it.
+Produced with AI assistance. The proof had a separate AI review.

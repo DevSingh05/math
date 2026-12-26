@@ -58,4 +58,4 @@ The question has no answers. The proof is three lines and elementary, so it may 
 been noticed before, but we did not find it written down (thread, OEIS entries A126959 and
 A101459). Not formalised.
 
-Produced with an AI assistant: Claude (Anthropic).
+Produced with AI assistance.

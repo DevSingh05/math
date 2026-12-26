@@ -1,6 +1,9 @@
 """Generate the research collection. Does not publish or access the network."""
 from pathlib import Path
 from art import mark
+import typeset
+from mathspace import space_operators
+import rail
 from series import read_series,series_page
 import editorial as ed
 import datetime, json, hashlib, re, shutil, subprocess, argparse
@@ -48,6 +51,10 @@ def page(path,title,description,body,meta='',kind='paper'):
   body=body.replace('← Result overview',f'← {no} / Result overview')
   if path.endswith('/note/'):
    body=body.replace('<article class="reading">',f'<article class="reading"><div class="note-label">Note {no} · {ed.ref(by_slug[slug])}</div>',1)
+ body=space_operators(body)
+ if path.startswith('results/'):
+  entry=by_slug[path.split('/')[1]]
+  body=rail.build(path,body,entry,ed.number(entry),entry['tensor']['file'] if 'tensor' in entry else 'Prime-Digits.pdf' if entry['slug']=='prime-digits-151413' else None)
  save(path+'index.html',f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · Dev Pratap Singh</title>
@@ -57,7 +64,7 @@ def page(path,title,description,body,meta='',kind='paper'):
 <link rel="icon" href="{back}research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="{back}site.css">{meta}</head>
 <body><a class="skip" href="#content">Skip to content</a><header><a href="{back}index.html">{mark()}Dev Pratap Singh</a><nav aria-label="Primary">{nav}<a href="{math}">GitHub</a></nav></header>
 <main id="content" class="{kind}">{body}</main>
-<footer><span>Dev Pratap Singh</span><div>{btn(back+'about/index.html','About and verification')}{btn(math,'Source')}{btn(math+'/issues','Report an error')}</div></footer></body></html>''')
+<footer><span>Curated by Astra and Dev Pratap Singh.</span><div>{btn(back+'about/index.html','About and verification')}{btn(math,'Source')}{btn(math+'/issues','Report an error')}</div></footer></body></html>''')
 class CheckInline(HTMLParser):
  def handle_starttag(self,tag,attrs):
   assert tag in ('a','strong','b','i','em','sub','sup','span','div','br','code'),(tag,attrs)
@@ -79,16 +86,16 @@ def preprint(r):
  bib='@misc{'+p['bib_key']+',\n  author = {'+p['bib_author']+'},\n  title = {'+r['title']+'},\n  year = {'+d[:4]+'},\n  howpublished = {Preprint},\n  url = {'+project+'}\n}\n'
  save(path+'citation.bib',bib)
  details=(root/'templates'/p['detail']).read_text().replace('{COMMIT}',p['commit'])
- intro='<p class="lede">'+e(p['author'])+' &nbsp;·&nbsp; '+datetime.date.fromisoformat(d).strftime('%d %B %Y')+'</p>'
- intro+=links([dict(label='Read the PDF',url=file.name),r['links'][0],dict(label='BibTeX',url='citation.bib'),dict(label='Review question',url='#review')])
+ intro='<p class="lede">'+e(p['author'])+' &nbsp;·&nbsp; '+'<span class="nb">'+datetime.date.fromisoformat(d).strftime('%d %B %Y')+'</span></p>'
+ intro+=links([dict(label='Read the paper (PDF)',url=file.name),r['links'][0],dict(label='BibTeX',url='citation.bib'),dict(label='Review question',url='#review')])
  body=f'''{intro}<h2>Abstract</h2><div class="body">{p['abstract_html']}</div>{details}
  <h2>What the proof covers</h2><p>{e(p['review'])}</p><h2 id="review">Question for reviewers</h2><p class="fact">{e(p['review_question'])}</p>
- <p class="fine">{e(p['credit'])}</p><h2>Sources and data</h2>{links(r['links'][1:])}
+ {'<p class="fine">'+e(p['credit'])+'</p>' if p['credit'] else ''}<h2>Sources and data</h2>{links(r['links'][1:])}
  <p class="fine">Source revision {btn("https://github.com/DevSingh05/tensor-geometry/commit/"+p["commit"],p["commit"][:10])} · Paper under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
  <details><summary>Cite this paper</summary><pre>{e(bib)}</pre></details>'''
  return body,meta
 def record(r):
- n=r['slug']; meta=''
+ n=r['slug']; meta='';dates=[]
  body=ed.mast(r)
  if 'paper' in r:
   pb,meta=preprint(r);body+=pb+ed.evidence(r)
@@ -99,14 +106,20 @@ def record(r):
   if n=='prime-digits-151413':
    file=source/n/'Prime-Digits.pdf'
    shutil.copyfile(file,site/route(r)/file.name)
-   r['links'].insert(0,dict(label='Paper PDF',url=file.name))
+   r['links'].insert(0,dict(label='Read the paper (PDF)',url=file.name))
   actions=([dict(label='Research note' if r['pdf'] else 'Read the note',url='note/index.html')] if note else [])+r['links']
   if r['pdf'] and note:actions.insert(0,actions.pop(1))
   if r.get('lean_link') and not any('Lean' in a['label'] for a in actions):actions.append(dict(label='Lean source',url=r['lean_link']))
   if n in ('mo-499047','prime-digits-151413'):actions.insert(1,dict(label='Try the experiment',url='#experiment'))
-  body+=f'''<div class="src">{r['source_html']}</div>{links(actions)}
-  <div class="fact"><div class="over">{e(r['label'])}</div><div class="display">{r['value_html']}</div><p class="fine">{r['note_html']}</p></div>
-  <div class="body">{r['summary_html']}</div>
+  src=r['source_html'];summary=f'<div class="body">{r.get("typeset_summary") or r["summary_html"]}</div>'
+  if r['pdf']:
+   # A paper page opens like a paper: author and date, then the abstract from its LaTeX source.
+   src,found=re.subn(r'Dev Pratap Singh, (\d{1,2} \w{3} \d{4}) · ',lambda m:dates.append(m.group(1)) or '',src);assert found==1
+   body+='<p class="lede byline">Dev Pratap Singh &nbsp;·&nbsp; <span class="nb">'+datetime.datetime.strptime(dates.pop(),'%d %b %Y').strftime('%d %B %Y')+'</span></p>'
+   summary=f'<h2>Abstract</h2><div class="body abstract">{r["abstract_typeset"]}</div><h2>Summary</h2>'+summary
+  body+=f'''<div class="src">{src}</div>{links(actions)}
+  <div class="fact"><div class="over">{r.get('typeset_label') or e(r['label'])}</div><div class="display">{r.get('typeset_value') or r['value_html']}</div><p class="fine">{r.get('typeset_note') or r['note_html']}</p></div>
+  {summary}
   {ed.evidence(r)}'''
  if n in ('mo-499047','prime-digits-151413'):
   body+=(root/'templates'/('walk.html' if n=='mo-499047' else 'prime.html')).read_text()
@@ -139,6 +152,7 @@ site.mkdir(exist_ok=True)
 shutil.copyfile(root/'assets/site.css',site/'site.css')
 lock=read_series(root,args.tensor_repo,rows,site)
 ed.prepare(rows)
+typeset.prepare(root,rows)
 by_slug={r['slug']:r for r in rows}
 page('tensor-geometry/','Tensor geometry','Papers on conversion rates, matrix multiplication and ball expansion.',series_page(lock,by_slug))
 save('research-mark.svg',mark().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))

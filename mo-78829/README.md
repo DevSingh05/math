@@ -76,11 +76,10 @@ check after adding two vertices.
 - The quadratic-residue tournaments and the fact that 7 and 19 are the smallest orders of
   tournaments with $S_2$ and $S_3$ are classical (Erdős; Graham and Spencer; Szekeres and
   Szekeres). The new point is the exact arrow count when arrows may be missing.
-- The thread has no answers. A web search and the sources Codex inspected did not turn up
+- The thread has no answers. A web search and the sources inspected did not turn up
   these counts. The proof is short, so this may be folklore. If it is in the literature,
   please open an issue and we will credit it.
 - Checked as a written proof by a second reader, plus the exhaustive computer check of the
   starting graphs. Not formalised in Lean.
 
-Produced with AI assistants: Codex (OpenAI) found and wrote the proof; Claude (Anthropic)
-refereed it.
+Produced with AI assistance. The proof had a separate AI review.

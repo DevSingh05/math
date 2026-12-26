@@ -92,7 +92,7 @@ satisfying just that part of the condition.
 
 ## What was checked, and how
 
-- **Proof.** Written proof above; found by Codex, refereed by Claude. It relies on two
+- **Proof.** Written proof above, with a separate AI review. It relies on two
   standard tools: Montgomery's arithmetic large sieve and the Chebyshev–Mertens estimates.
 - **Step 1 in Lean.** `TerminalPrimes.lean` proves $H+1\le T^2$ from the Left to Solve
   definition. It imports that statement (`OMAStatements.S_oeis_a301776`) and builds inside

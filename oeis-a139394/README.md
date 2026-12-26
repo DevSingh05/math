@@ -80,7 +80,6 @@ change at 608981813029 reported in Granville and Martin, *Prime number races*
 ([PDF](https://dms.umontreal.ca/~andrew/PDF/PrimeRace.pdf)). A Lean disproof by xor2k
 followed on 1 December 2026
 ([pull request](https://github.com/lefttosolve2/open-math-agents/pull/167056)). The
-computation here was done independently by a Claude helper agent on 6 December 2026 and
-refereed by Claude. As far as we know, what it adds is the exact least n, the values of
+computation here was done independently on 6 December 2026 and given a separate AI review. As far as we know, what it adds is the exact least n, the values of
 a(n) around it, and the counts of negative and zero terms. Our prior-work search covered
 OEIS and the web but missed the Left to Solve problem page.

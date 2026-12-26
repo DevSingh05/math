@@ -23,4 +23,4 @@ A root $x$ gives the point $[x:1-x:a]$ on the Fermat curve $X^n+Y^n+Z^n=0$, defi
 
 The question comes from [arXiv:2510.00020](https://arxiv.org/abs/2510.00020) (v4, May 2026), which proves irreducibility for some families of $a$ (for example $v_2(a)=-1$) but no fixed exponent for all $a$. The earlier paper [arXiv:2503.22421](https://arxiv.org/abs/2503.22421) states the conjecture. No citing papers were found (Semantic Scholar, 20 Dec 2026), and nothing on Left to Solve covers Question 1.2: its entry for this paper targets the related Mirimanoff conjecture. Priority confirmation is pending.
 
-Found with AI assistance (Codex, then checked by Claude).
+Found with AI assistance, then given a separate AI check.

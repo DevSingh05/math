@@ -85,7 +85,7 @@ For a fixed suppressed matching on four high vertices the three possible simple 
 
 **Prior work.** The thread credits Brendan McKay's reduction and points to Kim and Wormald. Another AI project lists the positive-constant limit as a statement without proof. Searches by identifier, author and terminology found no earlier resolution of the probability or of the uniqueness question; they were not exhaustive. If there is one, please open an issue and we will credit it. [Source thread](https://mathoverflow.net/questions/427292/hamilton-cycles-in-random-graphs-with-just-enough-connectivity)
 
-Produced with AI assistants: Codex (OpenAI) found and wrote the proof; Claude (Anthropic) refereed it.
+Produced with AI assistance. The proof had a separate AI review.
 
 ## Related work on Left to Solve (added 6 December 2026)
 

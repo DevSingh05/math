@@ -89,7 +89,7 @@ less often as $n$ grows.
   also ran an exhaustive test for $n\le 6$. Not formalised.
 - Supported by the random test above, beyond the range $n\le 11$ checked in the thread.
 
-Produced with an AI assistant: Claude (Anthropic) found the proof and wrote the check.
+Produced with AI assistance.
 
 ## Related work on Left to Solve (added 6 December 2026)
 

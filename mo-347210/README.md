@@ -94,4 +94,4 @@ The predictable variance of $\sqrt d\sum_i\ell_{di}\xi_i$ is $d\sum_i\ell_{di}^2
 
 **Prior work.** Crimaldi and Leisen, *Asymptotic results for a generalized Pólya urn with delay* (2007), prove almost sure convergence and central limit theorems for a Pólya urn updated in delayed batches; that anticipates the convergence statement in spirit but not per-ball i.i.d. delays, the convex bounds or the large-delay limit. [Paper](https://www.eco.uninsubria.it/RePEc/pdf/QF2007_5.pdf). Jamshidi and Torkaman, Stochastic Models 39 (2023), treat parameter estimation for a fixed-delay urn ([doi](https://doi.org/10.1080/15326349.2022.2155194); abstract read only). Urn designs with delayed response in clinical trials (Bai, Hu and Rosenberger, Ann. Statist. 2002) are of Friedman type, a different model. We found no source for the limit variance, the constant $C$ or the Gaussian limit; the searches were not exhaustive. If this is known, please open an issue and we will credit it.
 
-Produced with AI assistants: Codex (OpenAI) found and wrote the proofs; Claude (Anthropic) refereed them.
+Produced with AI assistance. The proofs had a separate AI review.

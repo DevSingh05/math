@@ -23,6 +23,6 @@ The original question folders contain the arguments, programs and supporting not
 
 A checked theorem can answer only part of a question. Entries distinguish the stated result, selected formal lemmas, computational checks and outstanding hypotheses. See [how to read the verification labels](https://devsingh05.github.io/math/about/).
 
-The research used AI assistance, including Fable, Astra and Codex. Treat manuscripts without independent review as preprints. Earlier solutions are credited in the individual notes. See the [priority corrections](corrections-2026-12-06/) and [report an error or earlier work](https://github.com/DevSingh05/math/issues).
+The research used AI assistance. Treat manuscripts without independent review as preprints. Earlier solutions are credited in the individual notes. See the [priority corrections](corrections-2026-12-06/) and [report an error or earlier work](https://github.com/DevSingh05/math/issues).
 
 The original notes and code in this repository use the [MIT licence](LICENSE). Tensor papers and their figures are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by Dev Pratap Singh. See the [site build guide](research-site/) for publication details.

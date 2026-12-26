@@ -86,4 +86,4 @@ The question has no answers or comments, and we found no earlier solution. The p
 short and uses only standard facts; it was read by an independent reviewer (a second
 AI instance), who found no error. Not formalised.
 
-Produced with an AI assistant: Claude (Anthropic) found the proof and wrote the check.
+Produced with AI assistance.

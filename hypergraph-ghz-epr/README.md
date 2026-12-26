@@ -72,4 +72,4 @@ We found no earlier statement for general $H$, for any $\mathrm{STS}(v)$ with $v
 - [W] X. Wang, [*Universal asymptotic SLOCC irreversibility of multipartite hypergraph networks via non-Euclidean CAT(0) spectral geometry*](https://github.com/vexpaer/justsomepaper/blob/d53119695205b902e222890d9a608862ea5d15ac/papers/hypergraph-slocc-irreversibility-cat0/paper.tex), 13 Dec 2026.
 - Amanov, van den Berg, Zuiddam, [arXiv:2610.30054](https://arxiv.org/abs/2610.30054). Lü, [arXiv:2610.18914](https://arxiv.org/abs/2610.18914).
 
-I used AI tools (Claude) to help with the search, the checking and the drafting. An independent AI referee checked the argument against the primary sources.
+I used AI tools to help with the search, the checking and the drafting. An independent AI referee checked the argument against the primary sources.

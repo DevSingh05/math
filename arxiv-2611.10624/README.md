@@ -77,5 +77,4 @@ in the two arXiv papers. If an earlier report exists, please open an issue and I
 
 ## Credits
 
-Found on 2026-11-29 by Dev Pratap Singh. The search and the programs were produced with AI
-assistance (Claude, Anthropic). MIT license.
+Found on 2026-11-29 by Dev Pratap Singh. The search and the programs were produced with AI assistance. MIT license.

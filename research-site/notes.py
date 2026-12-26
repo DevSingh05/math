@@ -69,7 +69,7 @@ def _section_list(doc):
         # Drop the hidden TeX annotation to avoid reading each symbol twice.
         label = ''.join(head.xpath('.//text()[not(ancestor::annotation)]')).strip()
         rows.append(f'<li><a href="#{escape(head.get("id"))}">{escape(label)}</a></li>')
-    outline = '<details class="contents"><summary>Sections in this note</summary><ul>' + ''.join(rows) + '</ul></details>'
+    outline = '<details class="contents sections"><summary>Sections in this note</summary><ul>' + ''.join(rows) + '</ul></details>'
     doc.find('h1').addnext(html.fragment_fromstring(outline))
 
 
@@ -174,7 +174,7 @@ def render_note(r, source, rev, page, route):
         for url,(name,detail) in children.items():
             numbered = detail.replace('<article class="reading">', '<article class="reading"><div class="note-label">Supplement '+identifiers[url]+'</div>',1)
             page(url,name,r['summary_html'],numbered)
-        split = '</details>' if '<details class="contents">' in body else '</h1>'
+        split = '</details>' if '<details class="contents sections">' in body else '</h1>'
         body = body.replace(split, split + _supplement_list(main, supplements, identifiers), 1)
     page(main, heading, r['summary_html'], body)
     return len(done)

@@ -116,7 +116,7 @@ With $R\,P_n(1)=(n-1)!\,R^{-(n-1)}(1+O(\eta^n))$ this is the theorem. $\blacksqu
 
 ## What was checked, and how
 
-- **Proof.** Written proof above; found by Codex, refereed by Claude. Not formalized.
+- **Proof.** Written proof above, with a separate AI review. Not formalized.
 - **Step 1 in Lean.** `DivisorTransform.lean` proves the identity $a_n=\sum_jb_jw_{n,j}$
   starting from the Left to Solve statement of the problem. It imports that statement
   (`OMAStatements.S_oeis_a330445`) and so builds inside the
@@ -129,8 +129,7 @@ With $R\,P_n(1)=(n-1)!\,R^{-(n-1)}(1+O(\eta^n))$ this is the theorem. $\blacksqu
 
 ## Prior work
 
-**First proof: xor2k, 4 December 2026** (Lean, link at the top). The proof here was found
-independently by Codex on 5 December 2026 and refereed by Claude. The OEIS entry lists the
+**First proof: xor2k, 4 December 2026** (Lean, link at the top). The proof here was found independently on 5 December 2026 and given a separate AI review. The OEIS entry lists the
 asymptotic as a conjecture. Our prior-work search covered OEIS, the web and the merged files
 of the Left to Solve repository, but missed the open pull request that contained the
 earlier proof.

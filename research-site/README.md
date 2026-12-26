@@ -22,6 +22,18 @@ The output is research-site/site/. Run builds with no stale output directory. Ve
 
 The checks test public file integrity and navigation. They do not prove the mathematics or establish priority.
 
+## AI credit
+
+The site carries one credit line, in the footer: "Curated by Astra and Dev Pratap Singh." Entries, notes and READMEs do not name a model or list which tool found or checked what. Review lines say what was checked: no independent review, a separate AI review, what Lean covers. Outside contributors are credited by name in their entry.
+
+## Page index
+
+rail.py adds the side index on result and note pages: the entry's pages, its supporting notes and the sections of the page. It shows in the left margin from 1280 pixels. Below that the note keeps its collapsible section list.
+
+## Formulas on result pages
+
+Records keep their plain-text formulas for search and for catalogue.json. typeset.json lists the pieces of each record that are formulas, written in TeX, and the abstracts of the papers taken from their LaTeX sources. The build typesets them with Pandoc and stops if the typeset text differs from the record in any symbol, letter or number. When a record's label, value, note or summary changes, update its entry in typeset.json. mathspace.py adds the thin space around named operators such as log and tr on every page.
+
 ## Index conventions
 
 Assign each new record the next unused positive number. Never renumber a published entry when changing its position or sorting the catalogue. Main notes share the parent number. Supplement suffixes follow their sorted paths within that entry. The primary topic, optional additional subjects, outcome, method, Lean coverage and prior credit are independent fields. Use the exact assertion when setting the scope. A Lean label needs both a description of the checked statement and a link to the evidence. Keep full-paper and supporting-note counts separate.

@@ -113,5 +113,4 @@ it as unanswered. Written proof with a direct computational check of the formula
 independent reviewer (a second AI instance), who re-derived the gap structure, the cluster
 count and the density and found no error. Not formalised in Lean.
 
-Produced with an AI assistant: Claude (Anthropic) found the example and wrote the proof and
-the check.
+Produced with AI assistance.

@@ -72,4 +72,4 @@ The bound $4\lfloor k/2\rfloor+2$ does not depend on $N$, so the construction de
 
 **How far it has been checked.** The theorem is machine-checked in Lean 4 (see above), which settles correctness of the statement as formalised; the formal statement is 50 lines and is meant to be read. In addition: a written proof checked by hand by a second reader, and two independent exhaustive computations for $N=8$, $k=3$. Not yet read by a human specialist.
 
-Produced with AI assistants: Codex (OpenAI) found and wrote the proof; Claude (Anthropic) refereed it.
+Produced with AI assistance. The proof had a separate AI review.

@@ -60,6 +60,7 @@
   tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   get('count').textContent=shown+' of '+entries.length;
   get('empty').hidden=shown!==0;
+  get('clear').hidden=view==='all'&&!old&&!get('detail').checked&&!controls.some(x=>x.value);
   list.classList.toggle('expanded', get('detail').checked);
   const explanation=old?'Filtered by the original classification. Clear to show all entries.':contexts[view];
   get('context').hidden=!explanation;get('context').textContent=explanation||'';

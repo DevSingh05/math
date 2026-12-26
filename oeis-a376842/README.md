@@ -389,8 +389,7 @@ What the proof predicts, by hand:
 ## Credit and prior work
 
 **First proof: NOELOO6, 30 November 2026** (written argument and Lean formalization, links
-at the top). The proof here was found independently by a Claude helper agent on 6 December
-2026 and refereed by Claude with an independent program. The OEIS entry and
+at the top). The proof here was found independently on 6 December 2026 and given a separate AI review with an independent program. The OEIS entry and
 arXiv:2411.00015 (v2, 2025) state the conjecture; Ripà's later papers that we could locate
 do not prove it. Our prior-work search covered OEIS, arXiv and the web but missed the
 Left to Solve problem page, where the earlier proof was recorded.

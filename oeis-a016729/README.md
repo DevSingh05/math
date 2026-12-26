@@ -47,8 +47,8 @@ exists, and a(102) ≤ 35. ∎
     pip install sympy
     python check_direct.py      # independent second computation, a few seconds
 
-`verify.py` (by Codex) finds the first multiple of six where the forced count is negative and
-prints `17 102 36 38 -340151816916450`. `check_direct.py` (by Claude) expands the polynomial
+`verify.py` finds the first multiple of six where the forced count is negative and
+prints `17 102 36 38 -340151816916450`. `check_direct.py` expands the polynomial
 above directly and gets the same A_38.
 
 ## Scope and prior work
@@ -66,5 +66,4 @@ above directly and gets the same A_38.
   weight-enumerator ring, so the same calculation applies. We found no earlier note that this
   contradicts the recurrence in A016729 (OEIS entry and history, web search, 2 Dec 2026).
 
-Produced with AI assistants: Codex (OpenAI) found the argument; Claude (Anthropic) checked it
-against the source and recomputed the certificate independently.
+Produced with AI assistance. A separate AI review checked the argument against the source and recomputed the certificate independently.

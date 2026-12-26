@@ -1,6 +1,6 @@
 # IIS-N-00002 · Sharp extremal counts for primes dividing binomial coefficients
 
-**Status: partial result** (sharp asymptotics for the minimum and maximum counts; the conjecture for every k ≥ 239 stays open). The near-centre identity is checked in Lean 4; the asymptotics are written mathematics. Found with AI assistance (Codex, then checked by Claude: scripts rerun, Lean file compiled with only the standard axioms). No independent priority confirmation yet.
+**Status: partial result** (sharp asymptotics for the minimum and maximum counts; the conjecture for every k ≥ 239 stays open). The near-centre identity is checked in Lean 4; the asymptotics are written mathematics. Found with AI assistance, then given a separate AI check: scripts rerun, Lean file compiled with only the standard axioms. No independent priority confirmation yet.
 
 For $2k\le n<k^2$ put
 $$

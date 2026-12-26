@@ -1,0 +1,40 @@
+<section class="experiment" id="experiment">
+ <svg viewBox="0 0 300 282" aria-label="Three equal disks, each centered at a vertex of an equilateral triangle. The black point is the centroid." role="img">
+  <g stroke="currentColor" stroke-width="1.3" fill="currentColor" fill-opacity=".105">
+   <circle cx="150" cy="80" r="75" color="#007964"/>
+   <circle cx="85" cy="192.58330249" r="75" color="#2563a4"/>
+   <circle cx="215" cy="192.58330249" r="75" color="#b04b2b"/>
+  </g>
+  <path d="M150 80 L85 192.58330249 H215 Z" fill="none" stroke="#45656a" stroke-dasharray="3 4"/>
+  <g fill="#18393d"><circle cx="150" cy="80" r="3"/><circle cx="85" cy="192.58330249" r="3"/><circle cx="215" cy="192.58330249" r="3"/><circle cx="150" cy="155.055535" r="3"/></g>
+ </svg>
+ <div><div class="over">An example in the plane</div><h2>When do three disks meet?</h2>
+ <p>Three unit disks just touch in pairs. The centers form an equilateral triangle of side two. The first shared point is the centroid, at radius 2/√3.</p>
+ <label for="radius">Radius <output id="amount" for="radius">1.1547</output></label>
+ <input type="range" id="radius" value="1.1547" min="1" max="1.25" step="0.0001">
+ <div class="fine" id="state" aria-live="polite">The disks almost meet.</div>
+ </div>
+</section>
+<script>
+const slider=document.querySelector('#radius'), critical=2/Math.sqrt(3);
+function draw(){
+ const r=Number(slider.value);
+ document.querySelectorAll('.experiment svg g:first-child circle').forEach(c=>c.setAttribute('r',65*r));
+ document.querySelector('#amount').value=r.toFixed(4);
+ document.querySelector('#state').textContent=(r<critical?'No common point yet.':'All three contain the centroid.')+' Threshold ≈ 1.154701.';
+}
+slider.addEventListener('input',draw);draw();
+</script>
+<h2>What the computations test</h2>
+<p>The author reports checking 211 saved configurations at 60 decimal digits of working precision and testing 8,500 more with fixed seeds. These tests can expose numerical errors. They cannot prove sharpness or reproduce the original optimizer runs.</p>
+<details><summary>Reproduce the numerical checks</summary>
+<p>With Git and Python 3.12 on Linux or macOS, use a fresh directory.</p>
+<pre>git clone https://github.com/DevSingh05/tensor-geometry.git
+cd tensor-geometry
+git checkout --detach {COMMIT}
+cd papers/04-three-site-inequality
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r compute/requirements.txt
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python -I -B compute/verify.py</pre>
+<p>Compare the output with <code>compute/results.txt</code>. Floating-point tolerances can change borderline cases.</p>
+</details>

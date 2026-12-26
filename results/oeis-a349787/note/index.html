@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A349787: sums of a square, a power and two powers of 2 · Research note · Dev Pratap Singh</title>
+<meta name="description" content="Sun’s first conjecture asks for every integer n ≥ 2 to equal x² + yk + 2a + 2b with nonnegative integer parameters, x ≥ y, a ≥ b and k = 2 or 3. The weaker version allows any two perfect powers, including 0 and 1, plus the two powers of two"><link rel="canonical" href="https://devsingh05.github.io/math/results/oeis-a349787/note/">
+<meta property="og:title" content="A349787: sums of a square, a power and two powers of 2 · Research note"><meta property="og:description" content="Sun’s first conjecture asks for every integer n ≥ 2 to equal x² + yk + 2a + 2b with nonnegative integer parameters, x ≥ y, a ≥ b and k = 2 or 3. The weaker version allows any two perfect powers, including 0 and 1, plus the two powers of two">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/oeis-a349787/note/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../catalogue/index.html">Index</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="https://github.com/DevSingh05/math">GitHub ↗</a></nav></header>
+<main id="content" class="paper"><div class="mast"><a href="../index.html">← Result overview</a></div><article class="reading"><h1 id="a-counterexample-to-two-conjectures-in-oeis-a349787">A
+counterexample to two conjectures in OEIS A349787</h1>
+<p><a href="https://oeis.org/A349787">OEIS A349787</a> (Zhi-Wei Sun,
+2021): a(n) is the number of ways to write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mi>k</mi></msup><mo>+</mo><msup><mn>2</mn><mi>a</mi></msup><mo>+</mo><msup><mn>2</mn><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">n = x^2 + y^k + 2^a + 2^b</annotation></semantics></math>
+with nonnegative integers x ≥ y, a ≥ b and k ∈ {2, 3}. The entry
+conjectures:</p>
+<ol type="1">
+<li>a(n) &gt; 0 for all n ≥ 2.</li>
+<li>(weaker) Every n ≥ 2 is a sum of two perfect powers (0 and 1
+allowed) and two powers of 2.</li>
+</ol>
+<p><strong>Both are false.</strong> The number</p>
+<pre><code>n = 60104967</code></pre>
+<p>has no representation of either kind. It is the smallest
+counterexample to each.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Claim</th>
+<th>How it is established</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>60104967 fails Conjecture 1</td>
+<td>Lean 4 proof, <a href="https://github.com/DevSingh05/oeis-a349787/blob/5cd8ceab506a0fe1e977c7d56165b193cd0b46b4/A349787.lean"><code>A349787.lean</code></a>,
+155 lines. Axioms: <code>propext</code>, <code>Classical.choice</code>,
+<code>Quot.sound</code>. No <code>sorry</code>, no
+<code>native_decide</code>.</td>
+</tr>
+<tr class="even">
+<td>60104967 fails Conjecture 2</td>
+<td>Computation, <code>scripts/verify.py</code>.</td>
+</tr>
+<tr class="odd">
+<td>It is the smallest failure of each</td>
+<td>Computation, <code>scripts/verify.py --least</code>: every other n
+in [2, 60104967] has a representation of the first kind, and therefore
+of the second.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-lean-statement">The Lean statement</h2>
+<pre class="lean"><code>theorem a349787_counterexample :
+    ¬ ∃ x y a b k : ℕ, y ≤ x ∧ b ≤ a ∧ (k = 2 ∨ k = 3) ∧
+      60104967 = x ^ 2 + y ^ k + 2 ^ a + 2 ^ b</code></pre>
+<p>The proof is a finite check, organised so that the Lean kernel can
+run it in under a minute:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>a</mi></msup><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">2^a \le n</annotation></semantics></math>
+forces a ≤ 25, so there are 350 values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mo>−</mo><msup><mn>2</mn><mi>a</mi></msup><mo>−</mo><msup><mn>2</mn><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">m = n - 2^a - 2^b</annotation></semantics></math>
+to consider.</li>
+<li>k = 3: y ≤ 391, and for each m and y the number m − y³ is not a
+square.</li>
+<li>k = 2: a sum of two squares is never 3, 6 or 7 mod 8, which leaves
+27 values of m; for those, m − y² is not a square for any y ≤ 5482.</li>
+<li>"Not a square" is certified by a residue mod 64 or 63, or by an
+integer t with (t − 1)² &lt; r &lt; (t + 1)² and r ≠ t².</li>
+</ul>
+<p>Build with <code>lake exe cache get &amp;&amp; lake build</code>.</p>
+<h2 id="check-it-without-lean">Check it without Lean</h2>
+<pre><code>python scripts/verify.py            # a few seconds
+python scripts/verify.py --least    # needs numpy, about a minute</code></pre>
+<h2 id="further-failures">Further failures</h2>
+<p>A scan of Conjecture 1 up to 4·10⁹ found 63 failures, the first few
+being 60104967, 119012631, 137290927, 258891447, 283562247. Of the first
+ten, 60104967 and 369927687 also fail Conjecture 2. These further values
+are from a single program and are not part of the verified claims
+above.</p>
+<h2 id="prior-work">Prior work</h2>
+<p>On 2026-11-27 I looked for an earlier report and found none in the
+OEIS entry and its revision history, on GitHub, or by web search. If one
+exists, please open an issue and I will credit it.</p>
+<h2 id="credits">Credits</h2>
+<p>Found on 2026-11-27 by Dev Pratap Singh in a computational screen of
+open OEIS conjectures. The search, the checks and the Lean proof were
+produced with AI assistance (Claude, Anthropic). MIT license.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/oeis-a349787/blob/5cd8ceab506a0fe1e977c7d56165b193cd0b46b4/README.md">Original research note at 5cd8ceab5</a></p></main>
+<footer>Dev Pratap Singh &nbsp;·&nbsp; <a href="../../../about/index.html">About and verification</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math">Source</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math/issues">Report an error</a></footer></body></html>

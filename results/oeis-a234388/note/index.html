@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime representations in A234388, part (ii) · Research note · Dev Pratap Singh</title>
+<meta name="description" content="The conjecture: every n &gt; 2 can be written as k + m with 2k(2φ(m) − 1) − 1 prime. No such pair exists for this n, and it is the least one. The repository also formalizes Jason Yuen’s earlier counterexample to part (i), n = 5,962, reported i"><link rel="canonical" href="https://devsingh05.github.io/math/results/oeis-a234388/note/">
+<meta property="og:title" content="Prime representations in A234388, part (ii) · Research note"><meta property="og:description" content="The conjecture: every n &gt; 2 can be written as k + m with 2k(2φ(m) − 1) − 1 prime. No such pair exists for this n, and it is the least one. The repository also formalizes Jason Yuen’s earlier counterexample to part (i), n = 5,962, reported i">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/oeis-a234388/note/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../catalogue/index.html">Index</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="https://github.com/DevSingh05/math">GitHub ↗</a></nav></header>
+<main id="content" class="paper"><div class="mast"><a href="../index.html">← Result overview</a></div><article class="reading"><h1
+id="suns-conjecture-in-oeis-a234388-part-ii-is-false-and-part-i-in-lean">Sun's
+conjecture in OEIS A234388: part (ii) is false, and part (i) in
+Lean</h1>
+<p><a href="https://oeis.org/A234388">OEIS A234388</a> (Zhi-Wei Sun,
+December 2013) conjectures, with φ Euler's totient function:</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Assertion</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(i)</td>
+<td>every integer n &gt; 1 can be written as k + m with k, m &gt; 0 such
+that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>2</mn><mrow><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^k(2^{\varphi(m)}-1)+1</annotation></semantics></math>
+is prime</td>
+<td>False at n = 5962. Found by Jason Yuen in 2024 (<a
+href="https://oeis.org/A234399">OEIS A234399</a>). Formalised here, not
+new.</td>
+</tr>
+<tr class="even">
+<td>(ii)</td>
+<td>every integer n &gt; 2 can be written as k + m with k, m &gt; 0 such
+that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>2</mn><mrow><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^k(2^{\varphi(m)}-1)-1</annotation></semantics></math>
+is prime</td>
+<td><strong>False. It fails at n = 9144, the smallest
+counterexample.</strong> New here.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Claim</th>
+<th>How it is established</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Both assertions are false</td>
+<td>Lean 4 proofs checked by the Lean kernel. <code>#print axioms</code>
+gives <code>propext</code>, <code>Classical.choice</code>,
+<code>Quot.sound</code> and nothing else: no <code>sorry</code>, no
+<code>native_decide</code>.</td>
+</tr>
+<tr class="even">
+<td>9144 (and 5962) are the smallest counterexamples</td>
+<td>Computation: every smaller n has a k whose value is
+<strong>proved</strong> prime (not a probable-prime test). Not a Lean
+proof.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reading-the-proof">Reading the proof</h2>
+<p>Three files are written by hand. Start with them:</p>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Lines</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://github.com/DevSingh05/oeis-a234388/blob/7c48240e1e349bb5a5ec695d6b0bbc726171f03d/OeisA234388/Main.lean"><code>OeisA234388/Main.lean</code></a></td>
+<td>44</td>
+<td>The two theorems</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/DevSingh05/oeis-a234388/blob/7c48240e1e349bb5a5ec695d6b0bbc726171f03d/OeisA234388/Checker.lean"><code>OeisA234388/Checker.lean</code></a></td>
+<td>177</td>
+<td>A compositeness checker that the Lean kernel can run, with its
+soundness proofs</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://github.com/DevSingh05/oeis-a234388/blob/7c48240e1e349bb5a5ec695d6b0bbc726171f03d/OeisA234388/Sanity.lean"><code>OeisA234388/Sanity.lean</code></a></td>
+<td>23</td>
+<td>Checks that the checker refuses primes</td>
+</tr>
+</tbody>
+</table>
+<p>Everything in <a
+href="https://github.com/DevSingh05/oeis-a234388/tree/7c48240e1e349bb5a5ec695d6b0bbc726171f03d/OeisA234388/Generated"><code>OeisA234388/Generated/</code></a> is
+produced by <code>scripts/gen_lean.py</code>: the certificates, and the
+checker applied to them.</p>
+<pre class="lean"><code>theorem conjecture_i_false :
+    ¬ ∀ n : ℕ, 1 &lt; n →
+      ∃ k m : ℕ, 0 &lt; k ∧ 0 &lt; m ∧ k + m = n ∧ Nat.Prime (2 ^ k * (2 ^ m.totient - 1) + 1)
+theorem conjecture_ii_false :
+    ¬ ∀ n : ℕ, 2 &lt; n →
+      ∃ k m : ℕ, 0 &lt; k ∧ 0 &lt; m ∧ k + m = n ∧ Nat.Prime (2 ^ k * (2 ^ m.totient - 1) - 1)</code></pre>
+<pre><code>&#39;OeisA234388.conjecture_i_false&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;OeisA234388.conjecture_ii_false&#39; depends on axioms: [propext, Classical.choice, Quot.sound]</code></pre>
+<h3 id="how-the-proofs-work">How the proofs work</h3>
+<p>For n = 9144 each of the 9143 values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>2</mn><mrow><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^k(2^{\varphi(n-k)}-1)-1</annotation></semantics></math>
+must be composite (5961 values for n = 5962). They have up to about
+9,100 bits. Each k gets a certificate:</p>
+<ul>
+<li><strong>A prime factor</strong> below 10⁸, for 86% of the k. The
+kernel checks one division.</li>
+<li><strong>A failed Fermat test</strong>,
+<code>2 ^ (N − 1) % N ≠ 1</code>, for the other 1307 (838 for n = 5962).
+This is sound by Fermat's little theorem (from Mathlib) and needs a
+modular exponentiation <code>powMod</code>, written so that the kernel
+can evaluate it and proved equal to <code>b ^ e % m</code>.</li>
+</ul>
+<p>Euler's totient is read from a table for m &lt; 9144, which
+<code>Generated/PhiSpec.lean</code> proves equal to
+<code>Nat.totient</code>. Every check is closed by
+<code>decide +kernel</code>.</p>
+<p>The checker is the one from <a
+href="https://github.com/DevSingh05/oeis-a234360">oeis-a234360</a>,
+where the same method settles three assertions of a neighbouring
+conjecture of Sun.</p>
+<h3 id="build">Build</h3>
+<pre><code>lake exe cache get
+lake build</code></pre>
+<p>About 30 minutes on a laptop (2 CPU-hours), a few GB of RAM. To
+regenerate from scratch:</p>
+<pre><code>python scripts/find_certificates.py   # trial division to 10^8, about 3 minutes
+python scripts/gen_lean.py            # writes OeisA234388/Generated</code></pre>
+<h2 id="the-counterexamples-are-the-smallest">The counterexamples are
+the smallest</h2>
+<p>For every n below each counterexample, <a
+href="https://github.com/DevSingh05/oeis-a234388/tree/7c48240e1e349bb5a5ec695d6b0bbc726171f03d/data"><code>data/witnesses_*.txt</code></a> lists a k for which
+the expression is prime, and <a
+href="https://github.com/DevSingh05/oeis-a234388/tree/7c48240e1e349bb5a5ec695d6b0bbc726171f03d/data"><code>data/proofs_*.txt</code></a> records how each prime
+was proved:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>(i), n &lt; 5962</th>
+<th>(ii), n &lt; 9144</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Below 3.3·10²⁴: Miller–Rabin with the first 12 prime bases, a proof
+in that range</td>
+<td>145</td>
+<td>133</td>
+</tr>
+<tr class="even">
+<td>Proth's theorem (N − 1 =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mo>⋅</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">2^k\cdot h</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>&lt;</mo><msup><mn>2</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">h &lt; 2^k</annotation></semantics></math>)</td>
+<td>5435</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>The N + 1 test with a Lucas sequence (N + 1 =
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mo>⋅</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">2^k\cdot h</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>&lt;</mo><msup><mn>2</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">h &lt; 2^k</annotation></semantics></math>)</td>
+<td></td>
+<td>8484</td>
+</tr>
+<tr class="even">
+<td>PARI/GP <code>isprime</code> (APRCL or ECPP, a proof), up to 6365
+bits</td>
+<td>380</td>
+<td>524</td>
+</tr>
+</tbody>
+</table>
+<p><code>scripts/minimality.py</code> finds the witnesses and
+<code>scripts/prove_witnesses.py</code> proves them.</p>
+<h2 id="independent-check">Independent check</h2>
+<p><code>scripts/verify_independent.py</code> is a separate program (own
+totient code, explicit small factor or a Fermat test to base 3 instead
+of base 2) that certifies every k for both n. As a control it finds
+prime witnesses at n = 9143.</p>
+<h2 id="prior-work">Prior work</h2>
+<p>Part (i): Jason Yuen, comment in OEIS A234399, 4 November 2024.</p>
+<p>Part (ii): on 2026-11-26 I looked for an earlier report and found
+none in the OEIS entries A234388 and A234399 and their revision
+histories, in Sun's papers arXiv:1211.1588 and arXiv:1402.6641 (the
+conjecture is not in either), on GitHub, or by web search. If an earlier
+report exists, please open an issue and I will credit it here.</p>
+<h2 id="credits">Credits</h2>
+<p>Part (ii) was found on 2026-11-26 by Dev Pratap Singh, in a search of
+Sun's December 2013 family of conjectures. The search, certificates and
+Lean proofs were produced with AI assistance (Claude, Anthropic). MIT
+license.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/oeis-a234388/blob/7c48240e1e349bb5a5ec695d6b0bbc726171f03d/README.md">Original research note at 7c48240e1</a></p></main>
+<footer>Dev Pratap Singh &nbsp;·&nbsp; <a href="../../../about/index.html">About and verification</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math">Source</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math/issues">Report an error</a></footer></body></html>

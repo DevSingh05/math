@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A346149 and composite values of nᵏ + n + 1 · Research note · Dev Pratap Singh</title>
+<meta name="description" content="For this multiple of three, nk + n + 1 is composite for every k ≥ 2. Eleven primes cover the exponent classes outside k ≡ 2 (mod 3). In the remaining class, n² + n + 1 gives a proper divisor for k &gt; 2, while 43 divides the value at k = 2. T"><link rel="canonical" href="https://devsingh05.github.io/math/results/oeis-a346149/note/">
+<meta property="og:title" content="A346149 and composite values of nᵏ + n + 1 · Research note"><meta property="og:description" content="For this multiple of three, nk + n + 1 is composite for every k ≥ 2. Eleven primes cover the exponent classes outside k ≡ 2 (mod 3). In the remaining class, n² + n + 1 gives a proper divisor for k &gt; 2, while 43 divides the value at k = 2. T">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/oeis-a346149/note/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../catalogue/index.html">Index</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="https://github.com/DevSingh05/math">GitHub ↗</a></nav></header>
+<main id="content" class="paper"><div class="mast"><a href="../index.html">← Result overview</a></div><article class="reading"><h1 id="a-counterexample-to-the-conjecture-in-oeis-a346149">A
+counterexample to the conjecture in OEIS A346149</h1>
+<p><a href="https://oeis.org/A346149">OEIS A346149</a> (J. M. Bergot and
+Robert Israel, 2021): a(n) is the least k &gt; 1 such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>k</mi></msup><mo>+</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n^k + n + 1</annotation></semantics></math>
+is prime, or 0 if there is no such k. For n ≡ 1 (mod 3), n &gt; 1, the
+number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>k</mi></msup><mo>+</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n^k + n + 1</annotation></semantics></math>
+is always divisible by 3, so a(n) = 0. The entry conjectures that a(n)
+&gt; 0 for every other n.</p>
+<p><strong>The conjecture is false.</strong> For</p>
+<pre><code>n = 243779134570275685188        (21 digits, n ≡ 0 mod 3)</code></pre>
+<p>the number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>k</mi></msup><mo>+</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n^k + n + 1</annotation></semantics></math>
+is composite for every k &gt; 1.</p>
+<h2 id="why">Why</h2>
+<p>It is a covering argument: every k &gt; 1 falls in a class where a
+fixed number divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>k</mi></msup><mo>+</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n^k + n + 1</annotation></semantics></math>.</p>
+<ul>
+<li>If k ≡ 2 (mod 3), then n² + n + 1 divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>k</mi></msup><mo>+</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n^k + n + 1</annotation></semantics></math>,
+because n³ ≡ 1 modulo n² + n + 1. For k &gt; 2 this is a proper divisor.
+For k = 2 the number n² + n + 1 is divisible by 43.</li>
+<li>Otherwise k lies in one of the eleven classes below. In each, the
+order of n modulo p divides o and p divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>r</mi></msup><mo>+</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n^r + n + 1</annotation></semantics></math>,
+so p divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>k</mi></msup><mo>+</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n^k + n + 1</annotation></semantics></math>
+whenever k ≡ r (mod o).</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>p</th>
+<th>5</th>
+<th>7</th>
+<th>11</th>
+<th>13</th>
+<th>19</th>
+<th>31</th>
+<th>37</th>
+<th>331</th>
+<th>757</th>
+<th>3511</th>
+<th>9091</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>k ≡ r</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>10</td>
+<td>0</td>
+<td>9</td>
+<td>3</td>
+<td>0</td>
+<td>30</td>
+<td>33</td>
+<td>42</td>
+</tr>
+<tr class="even">
+<td>mod o</td>
+<td>4</td>
+<td>6</td>
+<td>5</td>
+<td>12</td>
+<td>9</td>
+<td>15</td>
+<td>18</td>
+<td>15</td>
+<td>36</td>
+<td>45</td>
+<td>45</td>
+</tr>
+</tbody>
+</table>
+<p>These classes contain every residue modulo 180 that is not ≡ 2 (mod
+3).</p>
+<h2 id="lean-proof">Lean proof</h2>
+<p><a href="https://github.com/DevSingh05/oeis-a346149/blob/6634e5a16a347eabb76d04080e84bf77783ed7e7/A346149.lean"><code>A346149.lean</code></a> is the whole
+proof, 95 lines:</p>
+<pre class="lean"><code>theorem a346149_counterexample : (243779134570275685188 : ℕ) % 3 ≠ 1 ∧
+    ∀ k : ℕ, 1 &lt; k → ¬ Nat.Prime (243779134570275685188 ^ k + 243779134570275685188 + 1)</code></pre>
+<pre><code>&#39;a346149_counterexample&#39; depends on axioms: [propext, Classical.choice, Quot.sound]</code></pre>
+<p>No <code>sorry</code>, no <code>native_decide</code>. Build with
+<code>lake exe cache get &amp;&amp; lake build</code> (about a minute
+after the Mathlib cache is downloaded).</p>
+<p><code>scripts/verify.py</code> checks the same thing with plain
+integer arithmetic.</p>
+<h2 id="remarks">Remarks</h2>
+<ul>
+<li>This is a counterexample, not necessarily the smallest one. The
+smallest cannot be found by direct search: an n for which no small
+exponent k gives a prime simply stays undecided.</li>
+<li>The same method gives other examples, for instance n =
+5010689049134674879809162 with fourteen primes and period 240 (also
+checked by the script). Any n in the same residue class modulo the
+product of the primes used, with n ≢ 1 (mod 3) and n² + n + 1 composite,
+works as well.</li>
+</ul>
+<h2 id="prior-work">Prior work</h2>
+<p>On 2026-11-27 I looked for an earlier report and found none in the
+OEIS entry and its revision history, on GitHub, or by web search. If one
+exists, please open an issue and I will credit it.</p>
+<h2 id="credits">Credits</h2>
+<p>Found on 2026-11-27 by Dev Pratap Singh in a computational screen of
+open OEIS conjectures. The search, the covering system and the Lean
+proof were produced with AI assistance (Claude, Anthropic). MIT
+license.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/oeis-a346149/blob/6634e5a16a347eabb76d04080e84bf77783ed7e7/README.md">Original research note at 6634e5a16</a></p></main>
+<footer>Dev Pratap Singh &nbsp;·&nbsp; <a href="../../../about/index.html">About and verification</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math">Source</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math/issues">Report an error</a></footer></body></html>

@@ -1,0 +1,31 @@
+<section class="feature">
+ <div class="lead">
+  <div class="rubric"><span></span>Research series</div>
+  <h1>Tensor<br>geometry<span>.</span></h1>
+  <p>What can a tensor become? Three papers on matrix multiplication, conversion rates and the geometry of intersecting balls.</p>
+  <a class="solid" href="tensor-geometry/index.html">Explore the papers <span>→</span></a>
+ </div>
+ <div class="illustration">
+   <div id="exhibit">{SCULPTURES}</div>
+   <div class="switcher" aria-label="Choose a tensor" role="group"><button aria-pressed="true">W</button><button aria-pressed="false">GHZ</button><button aria-pressed="false">Product</button></div>
+   <div id="explanation" aria-live="polite">Pink marks the 3 nonzero entries of W.</div>
+ </div>
+</section>
+<script>
+const figures=document.querySelectorAll('#exhibit > div');
+const choices=document.querySelectorAll('.switcher button');
+choices.forEach((button,i)=>button.addEventListener('click',()=>{
+ choices.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ figures.forEach((f,j)=>f.hidden=i!==j);
+ document.querySelector('#explanation').textContent=['Pink marks the 3 nonzero entries of W.','Pink marks the 2 nonzero entries of GHZ.','Pink marks the only nonzero entry of e₀ ⊗ e₀ ⊗ e₀.'][i];
+}));
+</script>
+<div class="shelf"><h2>Selected research</h2><a href="catalogue/index.html">All research →</a></div>
+<section class="selected">{PICKS}</section>
+
+<script>
+const oldLinks={all:'',nt:'?topic=Number%20theory',oeis:'?q=OEIS',prob:'?topic=Probability',alg:'?topic=Algebra',old:'?scope=prior'};
+const oldKey=location.hash.slice(1);
+if(Object.hasOwn(oldLinks,oldKey))location.replace('catalogue/index.html'+oldLinks[oldKey]);
+if(oldKey==='highlights')document.querySelector('.shelf').scrollIntoView();
+</script>

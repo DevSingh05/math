@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many sites does a planar random walk visit before returning home? · Dev Pratap Singh</title>
+<meta name="description" content="The probability of visiting exactly n distinct sites away from the origin before returning is asymptotic to π/(n log² n)."><link rel="canonical" href="https://devsingh05.github.io/math/results/mo-499047/">
+<meta property="og:title" content="How many sites does a planar random walk visit before returning home?"><meta property="og:description" content="The probability of visiting exactly n distinct sites away from the origin before returning is asymptotic to π/(n log² n).">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/mo-499047/"><meta property="og:type" content="article">
+<link rel="icon" href="../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a href="../../tensor-geometry/index.html">Tensor geometry</a><a href="../../catalogue/index.html">Index</a><a href="../../experiments/index.html">Experiments</a><a href="../../history/index.html">Updates</a><a href="https://github.com/DevSingh05/math">GitHub ↗</a></nav></header>
+<main id="content" class="paper"><div class="mast"><div class="over">Probability &amp; combinatorics &nbsp; / &nbsp; Answered</div><h1>How many sites does a planar random walk visit before returning home?</h1></div><div class="src"><a href="https://mathoverflow.net/questions/499047">MathOverflow 499047</a> · written proof, AI-refereed, awaiting a human specialist</div><div class="links"><a href="note/index.html">Read the research note</a><a href="#experiment">Try the experiment</a><a href="https://github.com/DevSingh05/math/tree/main/mo-499047">Repository</a><a href="https://github.com/DevSingh05/math/blob/main/mo-499047/local-limit.md">Proof</a></div>
+  <div class="fact"><div class="over">Probability of exactly n distinct sites</div><div class="display">P(R = n) ~ π / (n log² n)</div><p class="fine">The tail satisfies P(R ≥ n) ∼ π / log n.</p></div>
+  <div class="body">A simple symmetric random walk on the square lattice starts at the origin. Count the distinct sites it visits before its first return, excluding the origin. The note gives a pointwise asymptotic for this count R, strengthening the upper bound requested by Joshua Meisel.</div>
+  <h2>Verification</h2><p>Written proof and exact enumeration · AI review completed · Specialist review pending</p>
+  <p class="fine"><a href="../../about/index.html">What these checks establish</a></p><section class="lab" id="experiment" data-lab="walk" aria-labelledby="rw-title">
+<style>
+[data-lab=walk]{padding:clamp(18px,4vw,34px);background:#e3f7ef;color:#123b30;border-radius:22px;margin:32px 0;font-variant-numeric:tabular-nums}
+[data-lab=walk] .rw-kicker{font-size:13px;font-weight:600;color:#19624e}
+[data-lab=walk] h2{margin:8px 0 12px;font-size:clamp(23px,4vw,31px)}
+[data-lab=walk] p{font-size:15px;line-height:1.55;margin:10px 0 18px}
+[data-lab=walk] svg{display:block;background:#f8fffb;width:100%;height:auto;border-radius:14px}
+[data-lab=walk] .rw-controls{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:16px 0 12px}
+[data-lab=walk] button{border:0;background:#105e4b;color:#fff;border-radius:24px;cursor:pointer;font:550 14px/1.6 system-ui,sans-serif;padding:11px 18px}
+[data-lab=walk] button:hover{background:#094735}
+[data-lab=walk] .rw-count{font-size:13px;color:#245447}
+[data-lab=walk] .rw-count strong{display:block;font-size:23px;line-height:1.15;letter-spacing:-.04em;color:#113e31}
+[data-lab=walk] .rw-caption{font-size:13px;color:#245447;margin:8px 0 0}
+</style>
+<div class="rw-kicker">Probability · Square lattice</div>
+<h2 id="rw-title">How much ground does one walk cover?</h2>
+<p>Each step goes north, south, east or west with equal probability. The walk stops on its first return to the origin or after 2,000 steps. Count each site once and leave out the origin.</p>
+<svg viewBox="0 0 520 264" role="img" aria-label="Square lattice path. The ring marks the origin, and the solid dot marks the endpoint.">
+ <defs><pattern id="rw-grid" patternUnits="userSpaceOnUse" width="12" height="12"><circle id="rw-grid-dot" cx="0" cy="0" r="1.3" fill="#bedfd1"/></pattern></defs>
+ <rect width="520" height="264" fill="url(#rw-grid)"/>
+ <path id="rw-path" d="" fill="none" stroke="#187960" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle id="rw-home" r="7" fill="#fff" stroke="#0b533f" stroke-width="2.4"/>
+ <circle id="rw-end" r="3.9" fill="#e44a61"/>
+</svg>
+<div class="rw-controls">
+ <button type="button" id="rw-next">New walk ↗</button>
+ <div class="rw-count"><strong id="rw-steps">—</strong> Steps</div>
+ <div class="rw-count"><strong id="rw-range">—</strong> Distinct sites</div>
+</div>
+<p class="rw-caption" id="rw-message" role="status"></p>
+<p class="rw-caption">The ring marks the origin. The pink dot is the endpoint. The grid rescales to fit each walk.</p>
+<noscript>Enable JavaScript to generate a walk.</noscript>
+</section>
+<script>
+(()=>{
+ const root=document.querySelector('[data-lab="walk"]'),el=k=>root.querySelector('#rw-'+k);
+ function draw(random){
+   const xs=[0],ys=[0],visited=new Set();
+   let x=0,y=0;
+   for(let n=1;n<=2000;n++){
+     const direction=Math.floor(random()*4);
+     x+=[1,-1,0,0][direction]; y+=[0,0,1,-1][direction];
+     xs.push(x);ys.push(y);
+     if(x===0&&y===0)break;
+     visited.add(x+','+y);
+   }
+   const steps=xs.length-1,returned=x===0&&y===0;
+   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+   const scale=Math.min(54,476/Math.max(1,x1-x0),220/Math.max(1,y1-y0));
+   const ox=260-(x0+x1)*scale/2,oy=132+(y0+y1)*scale/2;
+   const grid=el('grid');
+   grid.setAttribute('width',scale); grid.setAttribute('height',scale);
+   grid.setAttribute('x',ox-scale/2); grid.setAttribute('y',oy-scale/2);
+   for(const a of ['cx','cy'])el('grid-dot').setAttribute(a,scale/2);
+   el('grid-dot').setAttribute('r',Math.min(1.2,scale*.095));
+   const path=el('path');
+   path.setAttribute('d',xs.map((a,i)=>(i?'L':'M')+(ox+a*scale).toFixed(2)+' '+(oy-ys[i]*scale).toFixed(2)).join(''));
+   path.setAttribute('stroke-width',Math.max(.8,Math.min(3.2,scale*.38)));
+   el('home').setAttribute('cx',ox); el('home').setAttribute('cy',oy);
+   el('end').setAttribute('cx',ox+x*scale); el('end').setAttribute('cy',oy-y*scale);
+   el('steps').textContent=steps.toLocaleString('en-US');
+   el('range').textContent=visited.size.toLocaleString('en-US');
+   el('message').textContent=returned?'First return at step '+steps+'. The completed range R is '+visited.size+'.':'No return by step 2,000. The final range R is at least '+visited.size+'.';
+ }
+ el('next').addEventListener('click',()=>draw(Math.random));
+ // Start with a reproducible example. Further samples are independent of the seed.
+ let seed=358;
+ draw(()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;});
+})();
+</script>
+<section class="related"><h2>Related research</h2><a href="../mse-4818235/index.html">A 3D random walk on the prime axis: fluctuations →</a><a href="../mo-485791/index.html">How many random shrinking arcs does it take to cover a circle? →</a><a href="../mo-347210/index.html">An urn where the extra ball arrives late →</a></section><p class="fine"><a href="../../catalogue/index.html?topic=Probability">More in probability</a> &nbsp; · &nbsp; <a href="https://github.com/DevSingh05/math/issues/new?title=Review%20%C2%B7%20mo-499047">Flag an error or earlier work</a></p></main>
+<footer>Dev Pratap Singh &nbsp;·&nbsp; <a href="../../about/index.html">About and verification</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math">Source</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math/issues">Report an error</a></footer></body></html>

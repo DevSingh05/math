@@ -1,0 +1,61 @@
+# Mathematical research by Dev Pratap Singh
+
+Proofs, counterexamples and open questions in combinatorics, number theory and geometry.
+
+- [A sharp three-site inequality for Euclidean ball expansion and tensor capacities](https://devsingh05.github.io/math/results/three-site-inequality/) · Preprint
+- [How fast does the W‑tensor convert into matrix multiplication?](https://devsingh05.github.io/math/results/w-rate/) · Rate bounds · Lean · selected steps
+- [The matrix-multiplication spectrum of small tensors](https://devsingh05.github.io/math/results/small-tensor-spectrum/) · Exact rate and bounds
+- [The 15:14:13 conjecture: prime last digits in three neighbouring bases](https://devsingh05.github.io/math/results/prime-digits-151413/) · Open conjecture
+- [Kawamura's density conjecture for pinwheel scheduling](https://devsingh05.github.io/math/results/arxiv-2611.10624/) · Counterexamples
+- [Can a shuffle look random on 100 points and still keep every component small?](https://devsingh05.github.io/math/results/mo-286057/) · Part (a) answered · Lean · stated claim
+- [A generating function Stanley asked about is not always rational](https://devsingh05.github.io/math/results/mo-431075/) · Counterexample
+- [Letac's unfair dice: fairness criteria, few probability values, and the one-lighter-label case](https://devsingh05.github.io/math/results/arxiv-2209.09843/) · Partial result · Lean · selected steps
+- [Three counterexamples to Sun’s prime representation assertions](https://devsingh05.github.io/math/results/oeis-a234360/) · Disproved ×3 · Lean · stated claim
+- [How many sites does a planar random walk visit before returning home?](https://devsingh05.github.io/math/results/mo-499047/) · Answered
+- [How many random shrinking arcs does it take to cover a circle?](https://devsingh05.github.io/math/results/mo-485791/) · Answered
+- [How likely is a Hamilton cycle at the minimum admissible edge count?](https://devsingh05.github.io/math/results/mo-427292/) · Answered
+- [Even against odd: descents in a two-row table of numbers](https://devsingh05.github.io/math/results/mo-302273/) · Generating function
+- [Descents of a permutation and of its inverse: almost every pair occurs](https://devsingh05.github.io/math/results/mo-486548/) · Sharper asymptotic
+- [Fewest arrows for a common successor of every pair or triple](https://devsingh05.github.io/math/results/mo-78829/) · Pairs and triples
+- [The stained-glass window: which polygons cover the most area?](https://devsingh05.github.io/math/results/mo-481060/) · Partial answer
+- [A 3D random walk on the prime axis: fluctuations](https://devsingh05.github.io/math/results/mse-4818235/) · Fluctuation laws · Lean · selected steps
+- [An urn where the extra ball arrives late](https://devsingh05.github.io/math/results/mo-347210/) · Partial answer
+- [Collecting coupons until the repeats catch up](https://devsingh05.github.io/math/results/mo-456826/) · Partial answer
+- [Frankl's conjecture for infinite lattices without descending chains](https://devsingh05.github.io/math/results/mo-473997/) · Partial answer
+- [GHZ on 3- and 4-uniform hypergraphs to EPR pairs: edge by edge is optimal](https://devsingh05.github.io/math/results/hypergraph-ghz-epr/) · Conditional result
+- [A conjecture on the Lyapunov equation](https://devsingh05.github.io/math/results/mse-2922967/) · Proved
+- [Two permutations that almost commute can be inverted together](https://devsingh05.github.io/math/results/mo-267191/) · Alternative proof
+- [Characteristic subgroups in copies of a finite group: two copies decide it](https://devsingh05.github.io/math/results/mo-35701/) · Finite groups
+- [Polynomials whose roots stay in convex position under differentiation](https://devsingh05.github.io/math/results/mo-26799/) · Partial answer
+- [A noncommutative algebra with path connected spectra](https://devsingh05.github.io/math/results/mo-195900/) · Partial answer
+- [Infinitely many planets on a line: when is the first crash?](https://devsingh05.github.io/math/results/mo-128796/) · Collision time
+- [An identity for collisions in the Sieve of Eratosthenes](https://devsingh05.github.io/math/results/mse-886041/) · Proved
+- [Irreducibility of xⁿ + (1−x)ⁿ + aⁿ](https://devsingh05.github.io/math/results/arxiv-2510.00020/) · Partial result · Lean · selected steps
+- [Partition inequalities with perfect-power frequencies, Question 12](https://devsingh05.github.io/math/results/arxiv-2205.06033/) · Question 12 answered · Lean · selected steps
+- [Primes just above k/2 dividing C(n,k)](https://devsingh05.github.io/math/results/iis-n-00003/) · Partial result · Lean · selected steps
+- [Primes in (k/2, k\] dividing C(n,k): sharp counts](https://devsingh05.github.io/math/results/iis-n-00002/) · Partial result · Lean · selected steps
+- [A349787: sums of a square, a power and two powers of 2](https://devsingh05.github.io/math/results/oeis-a349787/) · Disproved ×2 · Lean · selected steps
+- [Sun’s totient representation test in A234309, part (i)](https://devsingh05.github.io/math/results/oeis-a234309/) · Part (i) disproved · Lean · stated claim
+- [A346149 and composite values of nᵏ + n + 1](https://devsingh05.github.io/math/results/oeis-a346149/) · Disproved · Lean · stated claim
+- [Prime representations in A234388, part (ii)](https://devsingh05.github.io/math/results/oeis-a234388/) · Part (ii) disproved · Lean · stated claim
+- [A counterexample to the positivity conjecture for A234963](https://devsingh05.github.io/math/results/oeis-a234963/) · Disproved · Lean · stated claim
+- [A234359: N(8) = 5](https://devsingh05.github.io/math/results/oeis-a234359/) · Threshold disproved
+- [A recurrence for additive self-dual codes over GF(4)](https://devsingh05.github.io/math/results/oeis-a016729/) · Disproved
+- [A281648: a Bernoulli-numerator conjecture](https://devsingh05.github.io/math/results/oeis-a281648/) · Disproved
+- [Two incomplete lists of unique four-square representations](https://devsingh05.github.io/math/results/oeis-a269400-a272084/) · Disproved ×2
+- [A227569: two complementary Engel series adding to 2](https://devsingh05.github.io/math/results/oeis-a227569/) · Partial result · Lean · selected steps
+- [A228993: Kimberling's continued-fraction transform](https://devsingh05.github.io/math/results/oeis-a228993/) · Partial result · Lean · selected steps
+- [A399325: odd numbers reaching 1 under 7x+1](https://devsingh05.github.io/math/results/oeis-a399325/) · Partial result · Lean · selected steps
+- [Goldbach endpoints are rare](https://devsingh05.github.io/math/results/oeis-a301776/) · Partial answer · Lean · selected steps
+- [The decimal divisor sum of 16450](https://devsingh05.github.io/math/results/oeis-a276465/) · Partial answer · Lean · selected steps
+- [The sedenions are not the final stop](https://devsingh05.github.io/math/results/mo-347002/) · Found earlier by others
+- [Matrices with a symmetric power](https://devsingh05.github.io/math/results/mo-309660/) · Found earlier by others
+- [A Legendre-symbol determinant is minus an odd square](https://devsingh05.github.io/math/results/mo-310301/) · Found earlier by others
+- [A lower bound for the partition polytopes of random Vandermonde matrices](https://devsingh05.github.io/math/results/mo-59634/) · Found earlier by others
+- [Unfragmented sets stay unfragmented](https://devsingh05.github.io/math/results/mo-488756/) · Found earlier by others
+- [Kotěšovec's asymptotic for a logarithmic generating function](https://devsingh05.github.io/math/results/oeis-a330445/) · Found earlier by others · Lean · selected steps
+- [A bound for derived Ramanujan primes](https://devsingh05.github.io/math/results/oeis-a192820/) · Found earlier by others
+- [The 6k + 1 primes do overtake the 6k − 1 primes](https://devsingh05.github.io/math/results/oeis-a139394/) · Found earlier by others
+- [The phase shifts of power towers take only 21 values](https://devsingh05.github.io/math/results/oeis-a376842/) · Found earlier by others
+- [A189409: primorial squared plus one is not always squarefree](https://devsingh05.github.io/math/results/oeis-a189409/) · Found earlier by others · Lean · stated claim
+- [A215174 and unique sums of two prime squares](https://devsingh05.github.io/math/results/oeis-a215174/) · Reported computation

@@ -1,0 +1,31 @@
+<h1 id="all">Research index</h1>
+<p class="fine">{NUM} entries, including {PRIOR} grouped under earlier work. Lean labels describe the scope reported in the source materials. <a href="../about/index.html">How to read the labels</a></p>
+<div class="tools"><input id="q" type="search" placeholder="Search by topic, name or problem ID" aria-label="Search index">
+<select id="topic" aria-label="Filter by subject"><option value="">All subjects</option>{TOPICS}</select><select aria-label="Filter by result" id="scope"><option value="">All entries</option><option value="paper">Tensor geometry papers</option><option value="answer">Results and counterexamples</option><option value="partial">Partial results</option><option value="open">Open conjectures</option><option value="prior">Earlier work credited</option></select>
+<select aria-label="Filter by Lean status" id="lean"><option value="">All verification levels</option><option value="stated">Lean · stated claim</option><option value="part">Lean · selected steps</option><option value="unspecified">Lean · scope to confirm</option><option value="none">No Lean claim listed</option></select>
+<button id="clear" type="button">Clear</button><span class="count" role="status">{NUM} of {NUM}</span></div>
+<div id="entries">{ROWS}</div>
+<p id="empty" hidden>No results match. Try a shorter search or clear the filters.</p><script>
+const topic=document.querySelector('#topic'),q=document.querySelector('#q'), scope=document.querySelector('#scope'), lean=document.querySelector('#lean');
+const params=new URLSearchParams(location.search), controls=[q,scope,lean,topic];
+controls.forEach(el=>el.value=params.get(el.id)||'');
+function filter(change=true){
+ const terms=q.value.toLowerCase().trim().split(/\s+/);
+ let shown=0;
+ document.querySelectorAll('.item').forEach(a=>{
+ const t=(a.textContent+' '+a.dataset.key).toLowerCase();
+ a.hidden=!!(topic.value&&a.dataset.topic!==topic.value)||!terms.every(k=>t.includes(k)) || (!!scope.value&&a.dataset.scope!==scope.value) || (!!lean.value&&a.dataset.lean!==lean.value);
+ if(!a.hidden)shown++;
+ });
+ document.querySelector('.count').textContent=shown+' of {NUM}';
+ if(change && location.protocol!=='file:'){
+  const query=new URLSearchParams();
+  controls.forEach(x=>{if(x.value)query.set(x.id,x.value)});
+  history.replaceState(null,'',location.pathname+(query.toString()?'?'+query:''));
+ }
+ document.querySelector('#empty').hidden=!!shown;
+}
+controls.forEach(x=>x.addEventListener('input',()=>filter()));
+document.querySelector('#clear').addEventListener('click',()=>{controls.forEach(el=>el.value='');filter();q.focus()});
+filter(false);
+</script>

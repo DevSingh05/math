@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A215174 and unique sums of two prime squares · Research note · Dev Pratap Singh</title>
+<meta name="description" content="For each n, find the least integer with n distinct prime factors that can be written as the sum of two prime squares in exactly one way, up to order. The search reports a(10) = 315801084250730, a(11) = 9312124357423810 and a(12) = 822002299"><link rel="canonical" href="https://devsingh05.github.io/math/results/oeis-a215174/note/">
+<meta property="og:title" content="A215174 and unique sums of two prime squares · Research note"><meta property="og:description" content="For each n, find the least integer with n distinct prime factors that can be written as the sum of two prime squares in exactly one way, up to order. The search reports a(10) = 315801084250730, a(11) = 9312124357423810 and a(12) = 822002299">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/oeis-a215174/note/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../catalogue/index.html">Index</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="https://github.com/DevSingh05/math">GitHub ↗</a></nav></header>
+<main id="content" class="paper"><div class="mast"><a href="../index.html">← Result overview</a></div><article class="reading"><h1 id="unique-sums-of-two-prime-squares">Unique sums of two prime
+squares</h1>
+<p><a href="https://oeis.org/A215174">OEIS A215174</a> asks for the
+least positive integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+with exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+distinct prime factors and exactly one representation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m=p^2+q^2</annotation></semantics></math>
+with primes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≤</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p\le q</annotation></semantics></math>.
+The results below report a search for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>10</mn><mo>,</mo><mn>11</mn><mo>,</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">n=10,11,12</annotation></semantics></math>.
+The divisibility conjecture for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n\ge3</annotation></semantics></math>
+remains open.</p>
+<h2 id="what-was-checked">What was checked</h2>
+<p>For each reported candidate, the listed prime pair gives the right
+sum. A separate calculation enumerated every unordered sum of two
+integer squares for these three candidates. There were 256, 512 and
+1,024 representations respectively, each time with exactly one prime
+pair.</p>
+<p>In fact, these integers are all twice a product of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+distinct primes congruent to 1 modulo 4. Each such prime splits into two
+conjugate Gaussian primes. Choosing one from each pair and multiplying
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">1+i</annotation></semantics></math>
+gives all representations up to multiplication by a unit. Taking
+absolute values and ignoring order identifies conjugate choices, leaving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">2^{n-2}</annotation></semantics></math>
+pairs.</p>
+<p>Minimality also requires excluding smaller integers. The author
+reports a complete search, including local runs below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.6</mn><mo>×</mo><msup><mn>10</mn><mn>19</mn></msup></mrow><annotation encoding="application/x-tex">4.6\times10^{19}</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">n=12</annotation></semantics></math>.
+Those exclusions have not been independently reproduced here.</p>
+<h2 id="reported-search-results">Reported search results</h2>
+<table>
+<thead>
+<tr class="header">
+<th>n</th>
+<th>a(n)</th>
+<th>unique prime pair</th>
+<th>how checked</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>315801084250730</td>
+<td>4346029² + 17231167²</td>
+<td>search; brute-force check.c</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>9312124357423810</td>
+<td>3² + 96499349²</td>
+<td>search; brute-force check.c</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>82200229991440194010</td>
+<td>3² + 9066434249²</td>
+<td>Actions run 47747389362 (all 96 slices of (4.6·10¹⁹, 10²¹] complete;
+the first slice has no valid m); check.c finds exactly one prime pair;
+sympy gives 12 distinct prime factors
+2·5·13·17·29·37·41·97·173·193·281·929</td>
+</tr>
+</tbody>
+</table>
+<p>The coverage below 4.6·10¹⁹ comes from earlier local runs (three
+consecutive slices whose candidate counts add up to the full count up to
+4.6·10¹⁹). All three terms are ≡ 0 (mod 10), consistent with the
+conjecture in the entry.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/calc/blob/c5aca1bbeda19fa2b778218f31693eb2f2c39710/a215174/RESULTS.md">Source data at c5aca1bbe</a></p></main>
+<footer>Dev Pratap Singh &nbsp;·&nbsp; <a href="../../../about/index.html">About and verification</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math">Source</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math/issues">Report an error</a></footer></body></html>

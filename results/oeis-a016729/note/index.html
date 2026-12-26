@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The conjectured recurrence in OEIS A016729 is false · Dev Pratap Singh</title>
+<meta name="description" content="a(n) is the best minimum distance of an additive self-dual code of length n over GF(4). The conjecture: a(n) = a(n−1) + a(n−6) − a(n−7). That forces a(102) = 36, but a code that good would need a negative number of codewords of weight 38. F"><link rel="canonical" href="https://devsingh05.github.io/math/results/oeis-a016729/note/">
+<meta property="og:title" content="The conjectured recurrence in OEIS A016729 is false"><meta property="og:description" content="a(n) is the best minimum distance of an additive self-dual code of length n over GF(4). The conjecture: a(n) = a(n−1) + a(n−6) − a(n−7). That forces a(102) = 36, but a code that good would need a negative number of codewords of weight 38. F">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/oeis-a016729/note/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../catalogue/index.html">Index</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="https://github.com/DevSingh05/math">GitHub ↗</a></nav></header>
+<main id="content" class="paper"><div class="mast"><a href="../index.html">← Result overview</a></div><article class="reading"><h1 id="the-conjectured-recurrence-in-oeis-a016729-is-false">The conjectured recurrence in OEIS A016729 is false</h1>
+<details class="contents"><summary>Sections in this note</summary><ul><li><a href="#proof">Proof</a></li><li><a href="#check-it">Check it</a></li><li><a href="#scope-and-prior-work">Scope and prior work</a></li></ul></details><p><a href="https://oeis.org/A016729">OEIS A016729</a>: a(n) is the largest minimum distance of an additive self-dual code of length n over GF(4) (family 4^H+). The known terms are</p>
+<pre><code>1, 2, 2, 2, 3, 4, 3, 4, 4, 4, 5, 6, 5, 6, 6, 6, 7, 8, 7, 8, 8, 8      (n = 1 .. 22)</code></pre>
+<p>and the entry carries a conjecture (Chai Wah Wu, 2024):</p>
+<blockquote>
+<p>a(n) = a(n-1) + a(n-6) - a(n-7) for n &gt; 7.</p>
+</blockquote>
+<p><strong>The conjecture is false.</strong> It predicts a(102) = 36, but a(102) ≤ 35.</p>
+<p>This is a short consequence of known coding theory, not a new bound. What is new is only the observation that it refutes the recurrence.</p>
+<h2 id="proof">Proof</h2>
+<p><strong>What the recurrence predicts.</strong> It says a(n) − a(n−6) = a(n−1) − a(n−7) for n &gt; 7, so a(n) − a(n−6) is the same for all n ≥ 7. Since a(7) − a(1) = 2, the recurrence gives a(n) = a(n−6) + 2, hence a(6m) = 2m + 2 and a(102) = 36.</p>
+<p><strong>Step 1: a code with n = 102, d = 36 would be even.</strong> Rains and Sloane, <em>Self-Dual Codes</em>, Theorem 33: an additive self-dual code of length n has d ≤ 2⌊n/6⌋ + 2 (or + 3 when n ≡ 5 mod 6), and when n is a multiple of 6 any code meeting the bound is even, meaning every codeword has even weight. At n = 102 the bound is 36.</p>
+<p><strong>Step 2: its weight enumerator is forced.</strong> The same survey (Section 7.7, with formula (105)) says the weight enumerator of an even additive self-dual code is a polynomial in x² + 3y² and y²(x² − y²)². At length 102 that is</p>
+<pre><code>W = sum over j = 0..17 of c_j (x² + 3y²)^(51 − 3j) · (y²(x² − y²)²)^j .</code></pre>
+<p>The j-th term starts at y^(2j), so the 18 conditions A_0 = 1 and A_2 = A_4 = … = A_34 = 0 (one zero word, no word of weight below 36) determine c_0, …, c_17 one after another.</p>
+<p><strong>Step 3: a count comes out negative.</strong> With those coefficients,</p>
+<pre><code>A_36 = 724626446340195        A_38 = −340151816916450 .</code></pre>
+<p>A_38 is the number of codewords of weight 38, which cannot be negative. So no such code exists, and a(102) ≤ 35. ∎</p>
+<h2 id="check-it">Check it</h2>
+<pre><code>python verify.py            # standard library only, instant
+pip install sympy
+python check_direct.py      # independent second computation, a few seconds</code></pre>
+<p><code>verify.py</code> (by Codex) finds the first multiple of six where the forced count is negative and prints <code>17 102 36 38 -340151816916450</code>. <code>check_direct.py</code> (by Claude) expands the polynomial above directly and gets the same A_38.</p>
+<h2 id="scope-and-prior-work">Scope and prior work</h2>
+<ul>
+<li>We do not claim 102 is the first n where the recurrence fails. The true values of a(n) are unknown from n = 23 on, and the recurrence may already fail much earlier (for example it needs a(24) = 10, and only 8 ≤ a(24) ≤ 10 is known).</li>
+<li>We do not compute a(102), only show it is at most 35.</li>
+<li>The conjectured generating function in the entry is equivalent to the recurrence, so it is false as well.</li>
+<li>Prior work: Theorem 33 and the weight-enumerator ring are from Rains and Sloane (<a href="https://arxiv.org/abs/math/0208001">arXiv:math/0208001</a>). The same survey already notes that extremal Hermitian <em>linear</em> self-dual codes over GF(4) do not exist at length 102 because of a negative coefficient (remarks on Table XIII). Even additive codes have the same weight-enumerator ring, so the same calculation applies. We found no earlier note that this contradicts the recurrence in A016729 (OEIS entry and history, web search, 2 Dec 2026).</li>
+</ul>
+<p>Produced with AI assistants: Codex (OpenAI) found the argument; Claude (Anthropic) checked it against the source and recomputed the certificate independently.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/b95f1be7fb1a9ae7cfcaefd6d3e6d3ccb9bad7d0/oeis-a016729/README.md">Original Markdown at b95f1be</a></p></main>
+<footer>Dev Pratap Singh &nbsp;·&nbsp; <a href="../../../about/index.html">About and verification</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math">Source</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math/issues">Report an error</a></footer></body></html>

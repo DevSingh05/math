@@ -1,0 +1,66 @@
+<section class="lab" id="experiment" data-lab="prime" aria-labelledby="pd-title">
+<style>
+[data-lab=prime]{padding:clamp(18px,4vw,34px);background:#f1edff;border-radius:22px;margin:32px 0;color:#2c2341;font-variant-numeric:tabular-nums}
+[data-lab=prime] h2{margin:8px 0 12px;font-size:clamp(23px,4vw,31px)}
+[data-lab=prime] .pd-kicker{font-size:13px;font-weight:600;color:#6243a8}
+[data-lab=prime] p{font-size:15px;line-height:1.55;margin:10px 0 18px}
+[data-lab=prime] .pd-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+[data-lab=prime] output{color:#4c2d9b;font-size:20px;font-weight:650}
+[data-lab=prime] input{width:100%;padding:0;accent-color:#7044d6;display:block;margin:8px 0 12px;cursor:pointer}
+[data-lab=prime] .pd-row{display:grid;grid-template-columns:42px 1fr 58px;align-items:center;gap:12px;margin-top:15px;font-size:15px}
+[data-lab=prime] .pd-row strong{text-align:right}
+[data-lab=prime] .pd-bar{height:15px;border-radius:6px;background:#fff;position:relative}
+[data-lab=prime] .pd-bar i{display:block;background:var(--pd-color);height:100%;border-radius:6px}
+[data-lab=prime] .pd-bar::after{content:"";position:absolute;left:var(--pd-goal);top:-3px;bottom:-3px;background:#2a1e3d;width:2px}
+[data-lab=prime] .pd-foot{font-size:13px;color:#564774;margin:16px 0 0}
+</style>
+<div class="pd-kicker">Number theory · Live count</div>
+<h2 id="pd-title">Do the counts approach 15 : 14 : 13?</h2>
+<p>Choose an upper bound. For each prime up to that number, test its last digit in the three bases from the conjecture. A prime can score in more than one base.</p>
+<label class="pd-line" for="pd-x">Upper bound <output id="pd-cutoff" for="pd-x">1,000,000</output></label>
+<input id="pd-x" type="range" min="1000" max="5000000" step="1000" value="1000000">
+<div class="pd-line"><span>1,000</span><span>5,000,000</span></div>
+<div id="pd-series" aria-live="polite" aria-atomic="true">
+<div class="pd-row"><span>b₀</span><div class="pd-bar" style="--pd-color:#7541d7;--pd-goal:35.714286%"><i></i></div><strong>—</strong></div>
+<div class="pd-row"><span>b₁</span><div class="pd-bar" style="--pd-color:#9975e6;--pd-goal:33.333333%"><i></i></div><strong>—</strong></div>
+<div class="pd-row"><span>b₂</span><div class="pd-bar" style="--pd-color:#c783ea;--pd-goal:30.952381%"><i></i></div><strong>—</strong></div>
+<p class="pd-foot" id="pd-stat"></p>
+</div>
+<p class="pd-foot">Shares are scaled to a total of 42. The dark ticks mark the conjectured limits of 15, 14 and 13. The limiting ratio remains open.</p>
+<noscript>Enable JavaScript to count the primes in your browser.</noscript>
+</section>
+<script>
+(()=>{
+ const root=document.querySelector('[data-lab="prime"]');
+ const slider=root.querySelector('#pd-x'),rows=root.querySelectorAll('.pd-row');
+ const limit=Number(slider.max),stride=Number(slider.step);
+ const composite=new Uint8Array(limit+1);
+ composite[0]=composite[1]=1;
+ for(let i=2;i*i<=limit;i++)if(!composite[i]){
+   for(let j=i*i;j<=limit;j+=i)composite[j]=1;
+ }
+ const counts=[0,0,0],snapshots=[];
+ let primes=0;
+ for(let p=2;p<=limit;p++){
+   if(!composite[p]){
+     primes++;
+     const q=Math.sqrt(p),b=Math.floor(q)+3*Math.round(Math.sqrt(q)/3);
+     for(let a=0;a<3;a++)counts[a]+=1-composite[p%(b+a)];
+   }
+   if(p%stride===0)snapshots[p/stride]=[primes,...counts];
+ }
+ function render(){
+   const x=Number(slider.value),[n,...hits]=snapshots[x/stride],total=hits.reduce((a,b)=>a+b,0);
+   const fmt=t=>t.toLocaleString('en-US');
+   root.querySelector('#pd-cutoff').textContent=fmt(x);
+   rows.forEach((row,a)=>{
+     const share=hits[a]/total;
+     row.querySelector('i').style.width=(100*share)+'%';
+     row.querySelector('strong').textContent=(42*share).toFixed(3);
+   });
+   root.querySelector('#pd-stat').textContent=fmt(n)+' primes tested. Prime digits by base — '+hits.map(fmt).join(' · ')+'.';
+ }
+ slider.addEventListener('input',render);
+ render();
+})();
+</script>

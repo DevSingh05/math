@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A189409: primorial squared plus one is not always squarefree · Research note · Dev Pratap Singh</title>
+<meta name="description" content="Let a(n) be the square of the product of the first n primes, plus one. The value at n = 9 is divisible by 29². T. Adamczewski’s OEIS Open project found and formalized this counterexample first in August 2026. This repository supplies an ind"><link rel="canonical" href="https://devsingh05.github.io/math/results/oeis-a189409/note/">
+<meta property="og:title" content="A189409: primorial squared plus one is not always squarefree · Research note"><meta property="og:description" content="Let a(n) be the square of the product of the first n primes, plus one. The value at n = 9 is divisible by 29². T. Adamczewski’s OEIS Open project found and formalized this counterexample first in August 2026. This repository supplies an ind">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/oeis-a189409/note/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../catalogue/index.html">Index</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="https://github.com/DevSingh05/math">GitHub ↗</a></nav></header>
+<main id="content" class="paper"><div class="mast"><a href="../index.html">← Result overview</a></div><article class="reading"><h1 id="oeis-a189409-is-not-always-squarefree">OEIS A189409 is not
+always squarefree</h1>
+<p><a href="https://oeis.org/A189409">A189409</a>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mn>1</mn></msub><msub><mi>p</mi><mn>2</mn></msub><mi>⋯</mi><msub><mi>p</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a(n) = (p_1 p_2 \cdots p_n)^2 + 1</annotation></semantics></math>,
+the square of the n-th primorial plus one.</p>
+<p>The OEIS entry (John M. Campbell, 2011) says: <em>"It is unknown
+whether or not numbers in this sequence are always squarefree."</em> In
+<a
+href="https://github.com/google-deepmind/formal-conjectures">google-deepmind/formal-conjectures</a>
+this is <code>OeisA189409.conjecture_1 : ∀ n, Squarefree (a n)</code>,
+tagged <code>research open, question</code>.</p>
+<p><strong>The answer is no.</strong></p>
+<pre><code>a(9) = 223092870² + 1 = 49770428644836901 = 29² · 53 · 1116604864937</code></pre>
+<p>Check by hand: 223092870 ≡ 800 (mod 841), and 800² + 1 = 640001 = 841
+· 761.</p>
+<h2 id="lean-proof">Lean proof</h2>
+<p><a
+href="https://github.com/DevSingh05/oeis-a189409/blob/790069739c0a983445c0e83ef571428230d27117/OeisA189409/NotSquarefree.lean"><code>OeisA189409/NotSquarefree.lean</code></a>
+proves</p>
+<pre class="lean"><code>theorem OeisA189409.not_forall_squarefree : ¬ ∀ n : ℕ, Squarefree (a n)</code></pre>
+<p>where <code>a</code> is imported unchanged from formal-conjectures
+(commit <code>9097e2f</code>). The proof computes
+<code>Nat.kthPrimorial 9 = 223092870</code>, hence
+<code>a 9 = 49770428644836901</code>, and shows
+<code>29 * 29 ∣ a 9</code>.</p>
+<p><code>#print axioms</code> reports only <code>propext</code>,
+<code>Classical.choice</code>, <code>Quot.sound</code>: it is checked by
+the Lean kernel alone, with no <code>sorry</code> and no
+<code>native_decide</code>.</p>
+<pre><code>lake exe cache get
+lake build</code></pre>
+<p><code>python3 verify.py</code> re-checks the arithmetic with plain
+integers and no libraries.</p>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>a(0), …, a(8) are squarefree (full factorisations), so n = 9 is the
+first failure.</li>
+<li>For n ≤ 1000 and primes q &lt; 2·10⁷, (q, n) = (29, 9) is the only
+case of q² | a(n).</li>
+<li>The second question in the OEIS entry (infinitely many primes in the
+sequence) is untouched.</li>
+</ul>
+<h2 id="prior-work">Prior work</h2>
+<p>This counterexample is not new. It was first found, and proved in
+Lean, by the OEIS Open benchmark: T. Adamczewski, <em>OEIS Open: How
+many conjectures can language models turn into theorems?</em>, <a
+href="https://arxiv.org/abs/2608.11941">arXiv:2608.11941</a> (August
+2026), with results at <a
+href="https://github.com/epoch-research/LeanOpenProblems-results">epoch-research/LeanOpenProblems-results</a>
+(runs <code>*/oeis_a189409_conjectures</code>). Credit for the result
+belongs there.</p>
+<p>I came across it independently on 2026-11-26 in a computational
+screen, before finding that work. This repository proves the statement
+exactly as it is written in formal-conjectures, so that its
+<code>research open</code> tag can be updated.</p>
+<p>The proof here was written with AI assistance (Claude) and is checked
+by the Lean kernel.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/oeis-a189409/blob/790069739c0a983445c0e83ef571428230d27117/README.md">Original research note at 790069739</a></p></main>
+<footer>Dev Pratap Singh &nbsp;·&nbsp; <a href="../../../about/index.html">About and verification</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math">Source</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math/issues">Report an error</a></footer></body></html>

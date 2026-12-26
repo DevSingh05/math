@@ -1,0 +1,175 @@
+"""Build research notes from GitHub Markdown, following only linked supplements."""
+from html import escape
+from pathlib import Path, PurePosixPath
+from urllib.parse import quote, unquote, urlsplit
+import posixpath
+import re
+from collections import defaultdict
+import subprocess
+
+from lxml import html
+
+# Pandoc 3.8 deprecated --no-highlight. Keep real warnings fatal.
+HIGHLIGHT_OFF = ('--syntax-highlighting=none'
+                 if '--syntax-highlighting' in subprocess.check_output(['pandoc','--help'], text=True)
+                 else '--no-highlight')
+
+REPO = 'https://github.com/DevSingh05/math'
+# Three pre-consolidation references in the original Markdown refer to moved notes.
+MOVED = {
+    'arxiv-2205.06033/STATUS.md': 'arxiv-2205.06033/README.md',
+    'oeis-a330445/STATUS.md': 'oeis-a330445/README.md',
+    'arxiv-2209.09843/mahler/FiveExchange.md': 'arxiv-2209.09843/FiveExchange.md',
+}
+
+
+def _convert(f):
+    # Adapt unsupported TeX spacing/typeface controls to Pandoc without changing
+    # the source documents or replacing the mathematical statements.
+    md = f.read_text(encoding='utf-8')
+    md = re.sub(r'\{\\rm ([a-zA-Z]+)\}', r'{\\mathrm{\1}}', md)
+    md = md.replace(r'\Bigm|', r'\mid').replace(r'\Bigl(', r'\left(').replace(r'\Bigr)', r'\right)')
+    def convert(source):
+        return subprocess.run([
+            'pandoc', '--from=gfm+tex_math_dollars-raw_html', '--to=html5',
+            '--mathml', '--wrap=none', '--fail-if-warnings', HIGHLIGHT_OFF,
+        ], text=True, input=source, capture_output=True)
+
+    process = convert(md)
+    if process.returncode and r'unexpected control sequence \tag' in process.stderr:
+        # Some texmath versions reject a trailing tag on a display.
+        # Keep its printed number and leave the original Markdown untouched.
+        source = re.sub(r'\\tag\{(\d+)\}(?=\s*\$\$)', r'\\qquad (\1)', md)
+        process = convert(source)
+    if process.returncode:
+        raise ValueError(f'{f}\n{process.stderr}')
+    doc = html.fragment_fromstring(process.stdout, create_parent='article')
+    if len(doc.xpath('./h1')) != 1:
+        raise ValueError(f'Expected one title in {f}')
+    for el in doc.iter():
+        if el.tag in ('script', 'iframe', 'style', 'object', 'embed', 'form', 'base'):
+            raise ValueError(f'Unsupported element in {f}')
+        if any(key.startswith('on') or key in ('src', 'srcset', 'srcdoc', 'xlink:href')
+               for key in el.attrib):
+            raise ValueError(f'Unsupported attribute in {f}')
+    return doc
+
+
+def _relative(here, target):
+    return posixpath.relpath(target + 'index.html', here)
+
+
+def _section_list(doc):
+    """Give long arguments a compact navigable outline."""
+    heads = doc.xpath('./h2[@id]')
+    if len(heads) < 3:
+        return
+    rows = []
+    for head in heads:
+        # Drop the hidden TeX annotation to avoid reading each symbol twice.
+        label = ''.join(head.xpath('.//text()[not(ancestor::annotation)]')).strip()
+        rows.append(f'<li><a href="#{escape(head.get("id"))}">{escape(label)}</a></li>')
+    outline = '<details class="contents"><summary>Sections in this note</summary><ul>' + ''.join(rows) + '</ul></details>'
+    doc.find('h1').addnext(html.fragment_fromstring(outline))
+
+
+def _supplement_list(main, docs):
+    """Make even deeply nested appendices reachable from their main note."""
+    groups = defaultdict(list)
+    for src, path, title in docs:
+        folder = PurePosixPath(src).parent.parts[1:]
+        group = ' · '.join(part.title() for part in folder) if folder else 'Main arguments'
+        groups[group].append(f'<li><a href="{_relative(main, path)}">{escape(title)}</a></li>')
+    items = []
+    for group in sorted(groups, key=lambda g: (g != 'Main arguments', g)):
+        if len(groups) > 1:
+            items.append(f'<strong>{escape(group)}</strong>')
+        items.append('<ul>' + ''.join(sorted(groups[group])) + '</ul>')
+    title = 'Supporting note' if len(docs) == 1 else f'Supporting notes ({len(docs)})'
+    return f'<details class="contents"><summary>{title}</summary>' + ''.join(items) + '</details>'
+
+
+def render_note(r, source, rev, page, route):
+    """Build the root README and the Markdown supplements reachable from it.
+
+    route(record) returns a directory ending in '/'. page writes its index.html.
+    Non-document files such as scripts and formal statements use immutable URLs.
+    """
+    slug = r['slug']
+    if not re.fullmatch('[a-z0-9][a-z0-9.-]*', slug) or not re.fullmatch('[0-9a-f]{40}', rev):
+        raise ValueError('Invalid research slug or source revision')
+    source = Path(source).resolve()
+    root = f'{slug}/README.md'
+    main = route(r) + 'note/'
+    pending = {root: main}
+    routes = {main: root}
+    done = set()
+    supplements = []
+    while pending:
+        src, here = pending.popitem()
+        if src in done:
+            continue
+        f = (source / src).resolve()
+        if not f.is_relative_to(source / slug) or not f.is_file():
+            raise ValueError(f'Invalid Markdown source {src}')
+        doc = _convert(f)
+        done.add(src)
+        heading = doc.find('h1').text_content().strip()
+
+        for link in doc.xpath('.//a[@href]'):
+            href = link.get('href').strip()
+            url = urlsplit(href)
+            if url.scheme in ('https', 'http') and url.hostname:
+                continue
+            if url.scheme == 'mailto':
+                continue
+            if url.scheme or url.netloc or href.startswith('/') or '\\' in href:
+                raise ValueError(f'Invalid link in {src}: {href}')
+            if not url.path and href.startswith('#'):
+                continue
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(src), unquote(url.path)))
+            if target.startswith(('../', '/')) or target in ('.', '..'):
+                raise ValueError(f'Link outside repository in {src}: {href}')
+            if target in MOVED and not (source / target).exists():
+                target = MOVED[target]
+            path = PurePosixPath(target)
+            extra = ('?' + url.query if url.query else '') + ('#' + url.fragment if url.fragment else '')
+            if target.endswith('.md') and path.parts[0] == slug:
+                if not re.fullmatch('[A-Za-z0-9._/-]+', target):
+                    raise ValueError(f'Unsupported Markdown path in {src}: {target}')
+                dest = main if target == root else main + path.relative_to(slug).with_suffix('').as_posix().lower() + '/'
+                if routes.setdefault(dest, target) != target:
+                    raise ValueError(f'Route collision for {dest}')
+                if target not in done:
+                    pending[target] = dest
+                resolved = _relative(here, dest)
+            elif len(path.parts) == 1 and (source / target / 'README.md').is_file():
+                resolved = _relative(here, route({'slug': target}) + 'note/')
+            else:
+                kind = 'tree' if url.path.endswith('/') or (source / target).is_dir() else 'blob'
+                resolved = f'{REPO}/{kind}/{rev}/{quote(target)}'
+            link.set('href', resolved + extra)
+
+        _section_list(doc)
+        doc.set('class', 'reading')
+        article = html.tostring(doc, encoding='unicode', method='html')
+        # HTML serialization encodes non-ASCII anchors. Keep the literal IDs
+        # in local outline URLs so static link checkers resolve them too.
+        article = re.sub(r'href="#([^"]*%[^"]*)"', lambda m: 'href="#' + escape(unquote(m[1])) + '"', article)
+        original = f'{REPO}/blob/{rev}/{quote(src)}'
+        nav = f'<a href="{_relative(here, route(r))}">← Result overview</a>'
+        if src != root:
+            nav += f' &nbsp; · &nbsp; <a href="{_relative(here, main)}">Main note</a>'
+        body = (f'<div class="mast">{nav}</div>{article}'
+                f'<p class="fine"><a href="{original}">Original Markdown at {rev[:7]}</a></p>')
+        if src == root:
+            primary = (heading, body)
+        else:
+            supplements.append((src, here, heading))
+            page(here, heading, r['summary_html'], body)
+    heading, body = primary
+    if supplements:
+        split = '</details>' if '<details class="contents">' in body else '</h1>'
+        body = body.replace(split, split + _supplement_list(main, supplements), 1)
+    page(main, heading, r['summary_html'], body)
+    return len(done)

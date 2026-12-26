@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two of Sun&#x27;s &quot;a(n) = 1 only for …&quot; lists are incomplete (OEIS A269400, A272084) · Dev Pratap Singh</title>
+<meta name="description" content="Sun conjectured two lists of integers with a unique representation by four squares subject to additional constraints. A269400 omits 231, and A272084 omits 3,013. The separate assertion that each positive integer has at least one representat"><link rel="canonical" href="https://devsingh05.github.io/math/results/oeis-a269400-a272084/note/">
+<meta property="og:title" content="Two of Sun&#x27;s &quot;a(n) = 1 only for …&quot; lists are incomplete (OEIS A269400, A272084)"><meta property="og:description" content="Sun conjectured two lists of integers with a unique representation by four squares subject to additional constraints. A269400 omits 231, and A272084 omits 3,013. The separate assertion that each positive integer has at least one representat">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/oeis-a269400-a272084/note/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../catalogue/index.html">Index</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="https://github.com/DevSingh05/math">GitHub ↗</a></nav></header>
+<main id="content" class="paper"><div class="mast"><a href="../index.html">← Result overview</a></div><article class="reading"><h1 id="two-of-suns-an--1-only-for--lists-are-incomplete-oeis-a269400-a272084">Two of Sun's "a(n) = 1 only for …" lists are incomplete (OEIS A269400, A272084)</h1>
+<details class="contents"><summary>Sections in this note</summary><ul><li><a href="#check-it">Check it</a></li><li><a href="#prior-work">Prior work</a></li><li><a href="#credits">Credits</a></li></ul></details><p>Both entries (Zhi-Wei Sun, 2016) refine Lagrange's four-square theorem and conjecture exactly which n have a unique representation. Each list misses a number.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Entry</th>
+<th>Conjectured: a(n) = 1 only for</th>
+<th>Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://oeis.org/A269400">A269400</a></td>
+<td>n = 3, 15, 31, 39, 71, 79, 195, 311, 319, 403, 559, 591, 683, 719, 1031, 1439, 1643, 2519, 6879, 2^k, 2^(2k+1)·39</td>
+<td><strong>n = 231</strong></td>
+</tr>
+<tr class="even">
+<td><a href="https://oeis.org/A272084">A272084</a></td>
+<td>n = 2^k·q (q = 1, 3, 7) and 4^k·m (m = 21, 30, 38, 62, 70, 77, 142, 217, 237, 302, 382, 406, 453, 670)</td>
+<td><strong>n = 3013</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A269400 counts ordered (w, x, y, z) with w, x, y ≥ 0, z &gt; 0, n = w² + x² + y² + z² and 6w²x² + 12x²y² + 52y²z² + 27z²w² a square. The only one for n = 231 is 231 = 5² + 11² + 2² + 9², where the form equals 95481 = 309².</li>
+<li>A272084 counts ordered (x, y, z, w) ≥ 0 with z &lt; w, n = x² + y² + z² + w² and 4x² + 5y² + 20zw a square. The only one for n = 3013 is 3013 = 22² + 48² + 0² + 15², where the form equals 13456 = 116².</li>
+</ul>
+<p>So the statement "a(n) = 1 only for n in the list" is false in both entries as written. The other half of each conjecture, a(n) &gt; 0 for all n &gt; 0, is not affected: nothing here contradicts it.</p>
+<p>Both numbers lie inside the range of the author's own tables (n ≤ 10000), so these are omissions from the printed lists. For n &lt; 3100 they are the only ones. The pattern of A272084's list suggests that m = 3013 belongs with the 4^k·m family; that is an observation, not a claim.</p>
+<h2 id="check-it">Check it</h2>
+<pre><code>python verify.py          # 20 seconds, no dependencies</code></pre>
+<p>The script reproduces the first 20 terms of each entry and prints every n &lt; 3100 with a(n) = 1 outside the conjectured list: <code>[231]</code> and <code>[3013]</code>.</p>
+<h2 id="prior-work">Prior work</h2>
+<p>On 2026-11-27 I looked for an earlier report and found none in the two OEIS entries and their revision histories, in Sun's paper <em>Refining Lagrange's four-square theorem</em> (arXiv:1604.06723, which does not contain these lists), on GitHub, or by web search. If one exists, please open an issue and I will credit it.</p>
+<h2 id="credits">Credits</h2>
+<p>Found on 2026-11-27 by Dev Pratap Singh in a computational screen of open OEIS conjectures. The search and the checks were produced with AI assistance (Claude, Anthropic). MIT license.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/b95f1be7fb1a9ae7cfcaefd6d3e6d3ccb9bad7d0/oeis-a269400-a272084/README.md">Original Markdown at b95f1be</a></p></main>
+<footer>Dev Pratap Singh &nbsp;·&nbsp; <a href="../../../about/index.html">About and verification</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math">Source</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math/issues">Report an error</a></footer></body></html>

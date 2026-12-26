@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A counterexample to the conjecture in OEIS A281648 · Dev Pratap Singh</title>
+<meta name="description" content="The conjecture: numerator(B2n) ≡ n − 1 (mod n) only for n = 6, 10 and powers of 2. It also holds at this n, the least counterexample."><link rel="canonical" href="https://devsingh05.github.io/math/results/oeis-a281648/note/">
+<meta property="og:title" content="A counterexample to the conjecture in OEIS A281648"><meta property="og:description" content="The conjecture: numerator(B2n) ≡ n − 1 (mod n) only for n = 6, 10 and powers of 2. It also holds at this n, the least counterexample.">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/oeis-a281648/note/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../catalogue/index.html">Index</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="https://github.com/DevSingh05/math">GitHub ↗</a></nav></header>
+<main id="content" class="paper"><div class="mast"><a href="../index.html">← Result overview</a></div><article class="reading"><h1 id="a-counterexample-to-the-conjecture-in-oeis-a281648">A counterexample to the conjecture in OEIS A281648</h1>
+<details class="contents"><summary>Sections in this note</summary><ul><li><a href="#check-it">Check it</a></li><li><a href="#prior-work">Prior work</a></li><li><a href="#credits">Credits</a></li></ul></details><p><a href="https://oeis.org/A281648">OEIS A281648</a> (Seiichi Manyama, 2017): a(n) is the numerator of the Bernoulli number B(2n), reduced mod n. The entry conjectures:</p>
+<blockquote>
+<p>a(n) ≡ n − 1 (mod n) if and only if n = 6, 10 or n = 2^k for k ≥ 0. This is true for n ≤ 1024.</p>
+</blockquote>
+<p><strong>The conjecture is false.</strong> For n = 3330 = 2 · 3² · 5 · 37,</p>
+<pre><code>numerator(B(6660)) ≡ 3329 (mod 3330),</code></pre>
+<p>and 3330 is not 6, 10 or a power of 2. It is the smallest counterexample: for every other n ≤ 3400 the conjecture holds.</p>
+<h2 id="check-it">Check it</h2>
+<pre><code>pip install sympy
+python verify.py          # about 6 minutes; pass a larger limit as an argument to go further</code></pre>
+<p>The script computes each B(2n) exactly as a fraction, reproduces the 31 terms listed in the OEIS entry, and prints every n ≤ 3400 with a(n) = n − 1:</p>
+<pre><code>n &lt;= 3400 with a(n) = n - 1: [2, 4, 6, 8, 10, 16, 32, 64, 128, 256, 512, 1024, 2048, 3330]
+predicted by the conjecture:   [2, 4, 6, 8, 10, 16, 32, 64, 128, 256, 512, 1024, 2048]
+extra: [3330]  missing: []</code></pre>
+<p>The numerator of B(6660) has 17,287 digits. A second program, which builds the Bernoulli numbers from the integer tangent numbers instead of using a library routine, gives the same residue, and finds no other counterexample for n ≤ 31680.</p>
+<p>There is no Lean proof here: the statement is a single exact computation with a 17,000-digit integer, and the script above is the verification.</p>
+<h2 id="prior-work">Prior work</h2>
+<p>On 2026-11-27 I looked for an earlier report and found none in the OEIS entry and its revision history, on GitHub, or by web search. If one exists, please open an issue and I will credit it.</p>
+<h2 id="credits">Credits</h2>
+<p>Found on 2026-11-27 by Dev Pratap Singh in a computational screen of open OEIS conjectures. The search and the checks were produced with AI assistance (Claude, Anthropic). MIT license.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/b95f1be7fb1a9ae7cfcaefd6d3e6d3ccb9bad7d0/oeis-a281648/README.md">Original Markdown at b95f1be</a></p></main>
+<footer>Dev Pratap Singh &nbsp;·&nbsp; <a href="../../../about/index.html">About and verification</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math">Source</a> &nbsp;·&nbsp; <a href="https://github.com/DevSingh05/math/issues">Report an error</a></footer></body></html>

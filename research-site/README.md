@@ -21,3 +21,9 @@ The output is research-site/site/. Run builds with no stale output directory. Ve
 - Announce revisions in each record's history. Rebuild and check the links, keyboard navigation, formulas and mobile layout. Review the generated catalogue, history, paper files and sitemap before deploying.
 
 The checks test public file integrity and navigation. They do not prove the mathematics or establish priority.
+
+## Index conventions
+
+Assign each new record the next unused positive number. Never renumber a published entry when changing its position or sorting the catalogue. Main notes share the parent number. Supplement suffixes follow their sorted paths within that entry. The primary topic, optional additional subjects, outcome, method, Lean coverage and prior credit are independent fields. Use the exact assertion when setting the scope. A Lean label needs both a description of the checked statement and a link to the evidence. Keep full-paper and supporting-note counts separate.
+
+The public catalogue supports q, view, topic, result, lean, method, sort and detail in the URL. Existing scope links are still understood. Run the checker on a clean build and verify entries in the catalogue, individual pages and CONTENTS.md together.

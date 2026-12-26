@@ -2,7 +2,7 @@
 
 [Research website](https://devsingh05.github.io/math/) · [Research index](https://devsingh05.github.io/math/catalogue/) · [Tensor geometry](https://devsingh05.github.io/math/tensor-geometry/) · [Experiments](https://devsingh05.github.io/math/experiments/) · [Updates](https://devsingh05.github.io/math/history/)
 
-Proofs, counterexamples and open questions in number theory, combinatorics, probability and tensor geometry. Each entry gives its source, the scope of the result, and the available checks.
+The [numbered index](CONTENTS.md) covers 57 entries across eight subjects. Filter by [papers](https://devsingh05.github.io/math/catalogue/?view=pdf), [disproofs](https://devsingh05.github.io/math/catalogue/?result=counter), [Lean coverage](https://devsingh05.github.io/math/catalogue/?view=formal) or [earlier work](https://devsingh05.github.io/math/catalogue/?view=prior). A proof of one named case may leave the larger question open.
 
 ## Selected research
 

@@ -51,4 +51,8 @@ def thumb(kind):
    x=min(91,max(13,x+u*5));y=min(68,max(8,y+v*5))
    out+=f'L{x} {y}'
   out+='" stroke="#18685a" fill="none" stroke-width="1.5"/><circle cx="52" cy="32" r="3" fill="#138273"/>'
+ elif kind=='shuffle':
+  for j,p in enumerate((3,0,5,1,4,2)):
+   x,y=17+j*14,17+p*14
+   out+=f'<path d="M{x} 17 C{x} 36 {y} 42 {y} 61" stroke="#90521b" opacity=".86" stroke-width="1.45" fill="none"/><circle cx="{x}" cy="17" r="2.25" fill="#804114"/><circle cx="{y}" cy="61" r="2.25" fill="#804114"/>'
  return out+'</svg>'

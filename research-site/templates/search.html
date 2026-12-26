@@ -1,31 +1,97 @@
-<h1 id="all">Research index</h1>
-<p class="fine">{NUM} entries, including {PRIOR} grouped under earlier work. Lean labels describe the scope reported in the source materials. <a href="../about/index.html">How to read the labels</a></p>
-<div class="tools"><input id="q" type="search" placeholder="Search by topic, name or problem ID" aria-label="Search index">
-<select id="topic" aria-label="Filter by subject"><option value="">All subjects</option>{TOPICS}</select><select aria-label="Filter by result" id="scope"><option value="">All entries</option><option value="paper">Tensor geometry papers</option><option value="answer">Results and counterexamples</option><option value="partial">Partial results</option><option value="open">Open conjectures</option><option value="prior">Earlier work credited</option></select>
-<select aria-label="Filter by Lean status" id="lean"><option value="">All verification levels</option><option value="stated">Lean · stated claim</option><option value="part">Lean · selected steps</option><option value="unspecified">Lean · scope to confirm</option><option value="none">No Lean claim listed</option></select>
-<button id="clear" type="button">Clear</button><span class="count" role="status">{NUM} of {NUM}</span></div>
+<div class="index-title">
+ <h1>Research index</h1>
+ <a href="../about/index.html">Label guide</a>
+</div>
+<div class="index-ui">
+ <div class="views" role="group" aria-label="Collection">{VIEWS}</div>
+ <div class="filters">
+  <label class="query">
+   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+   <input id="q" type="search" aria-keyshortcuts="/" autocomplete="off" aria-label="Search index" placeholder="Title, name or entry number"><kbd>/</kbd>
+  </label>
+  <label>Subject<select id="topic" aria-label="Filter by subject"><option value="">All subjects</option>{TOPICS}</select></label>
+  <label>Result<select id="result" aria-label="Filter by result"><option value="">All results</option>{RESULTS}</select></label>
+  <label>Lean 4<select id="lean" aria-label="Filter by Lean status"><option value="">Any coverage</option>{LEAN}</select></label>
+  <label>Method<select id="method" aria-label="Filter by evidence"><option value="">All methods</option>{METHODS}</select></label>
+ </div>
+ <div class="index-line">
+  <span id="count" role="status">{NUM} of {NUM}</span><button id="clear" type="button">Clear</button>
+  <label class="showing"><input type="checkbox" id="detail"> Summaries</label>
+  <select aria-label="Sort entries" id="sort"><option value="">By number</option><option value="title">By title</option><option value="topic">By subject</option><option value="result">By result</option></select>
+ </div>
+ <p id="context" hidden></p>
+</div>
+<noscript><p>All {NUM} entries appear below in numerical order. Use your browser’s Find command to search.</p></noscript>
+<div class="column-head" aria-hidden="true"><span>No.</span><span>Work</span><span>Result</span><span>Evidence</span></div>
 <div id="entries">{ROWS}</div>
-<p id="empty" hidden>No results match. Try a shorter search or clear the filters.</p><script>
-const topic=document.querySelector('#topic'),q=document.querySelector('#q'), scope=document.querySelector('#scope'), lean=document.querySelector('#lean');
-const params=new URLSearchParams(location.search), controls=[q,scope,lean,topic];
-controls.forEach(el=>el.value=params.get(el.id)||'');
-function filter(change=true){
- const terms=q.value.toLowerCase().trim().split(/\s+/);
- let shown=0;
- document.querySelectorAll('.item').forEach(a=>{
- const t=(a.textContent+' '+a.dataset.key).toLowerCase();
- a.hidden=!!(topic.value&&a.dataset.topic!==topic.value)||!terms.every(k=>t.includes(k)) || (!!scope.value&&a.dataset.scope!==scope.value) || (!!lean.value&&a.dataset.lean!==lean.value);
- if(!a.hidden)shown++;
- });
- document.querySelector('.count').textContent=shown+' of {NUM}';
- if(change && location.protocol!=='file:'){
-  const query=new URLSearchParams();
-  controls.forEach(x=>{if(x.value)query.set(x.id,x.value)});
-  history.replaceState(null,'',location.pathname+(query.toString()?'?'+query:''));
+<div id="empty" hidden><h2>No matching entries</h2><p>Try a shorter search or remove a filter.</p><button type="button">Show all {NUM} entries</button></div>
+<div class="end-index"><a href="#content">Back to top ↑</a><a href="../about/index.html">Credit and verification</a></div>
+<script>
+(()=>{
+ const get=id=>document.getElementById(id), q=get('q'), list=get('entries'), entries=[...list.querySelectorAll('.item')];
+ const selects=['topic','result','lean','method','sort'].map(get), controls=[q,...selects];
+ const tabs=[...document.querySelectorAll('.views button')];
+ const normalize=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const cache=new Map(entries.map(a=>[a,normalize(Array.from(a.querySelectorAll('.heading,.meta,.finding,.prior,.lean,.method')).map(x=>x.textContent).join(' ')+' '+a.dataset.key+' '+a.dataset.slug+' '+a.dataset.slug.replace(/-/g,''))]));
+ const contexts={prior:'The original authors are credited in each entry. These notes revisit or extend earlier results.',
+  formal:'“Stated result” means the specified claim was formalized. “Selected steps” identifies a proof of individual lemmas or cases.',
+  pdf:'These entries include a downloadable paper. A paper can also have a reading note.',
+  note:'Each entry links to its main research note and any supporting arguments.'};
+ const choices={all:()=>true,prior:d=>d.prior==='1',formal:d=>d.lean!=='none',pdf:d=>d.pdf==='1',note:d=>d.note==='1'};
+ let view='all',old='',sortBy='';
+ function filter(write=true) {
+  selects.forEach(x=>{x.classList.toggle('set',!!x.value);x.title=x.selectedOptions[0]?.textContent||''});
+  const terms=normalize(q.value).split(' ').filter(Boolean);
+  const exact=/^#?(\d{1,2})$/.exec(q.value.trim());
+  const key=get('sort').value;
+  if(key!==sortBy){
+   sortBy=key;
+   entries.sort((a,b)=>(key?(a.dataset[key]||'').localeCompare(b.dataset[key]||'','en',{numeric:true}):0)||a.dataset.num-b.dataset.num);
+   list.append(...entries);
+  }
+  let shown=0;
+  for(const a of entries){
+   const d=a.dataset;
+   a.hidden=!choices[view](d)||!!(old&&old!==d.scope)||
+      (exact?Number(exact[1])!==Number(d.num):!terms.every(t=>cache.get(a).includes(t)))||
+      selects.slice(0,4).some(x=>x.value&&!d[x.id].split('|').includes(x.value));
+   if(!a.hidden)shown++;
+  }
+  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+  get('count').textContent=shown+' of '+entries.length;
+  get('empty').hidden=shown!==0;
+  list.classList.toggle('expanded', get('detail').checked);
+  const explanation=old?'Filtered by the original classification. Clear to show all entries.':contexts[view];
+  get('context').hidden=!explanation;get('context').textContent=explanation||'';
+  if(write&&location.protocol!=='file:'){
+   const params=new URLSearchParams();
+   if(view!=='all')params.set('view',view);
+   for(const x of controls)if(x.value)params.set(x.id,x.value);
+   if(old)params.set('scope',old);
+   if(get('detail').checked)params.set('detail','1');
+   const query=params.toString();
+   history.replaceState(null,'',location.pathname+(query?'?'+query:''));
+  }
  }
- document.querySelector('#empty').hidden=!!shown;
-}
-controls.forEach(x=>x.addEventListener('input',()=>filter()));
-document.querySelector('#clear').addEventListener('click',()=>{controls.forEach(el=>el.value='');filter();q.focus()});
-filter(false);
+ function restore(){
+  const p=new URLSearchParams(location.search),legacy=p.get('scope');
+  view=Object.hasOwn(choices,p.get('view'))?p.get('view'):'all';
+  old='';
+  for(const x of controls)x.value=p.get(x.id)||'';
+  if(legacy==='prior')view='prior';
+  else if(['answer','paper','partial','open'].includes(legacy))old=legacy;
+  get('detail').checked=p.get('detail')==='1';
+  filter(false);
+ }
+ function clear(){controls.forEach(x=>x.value='');old='';view='all';get('detail').checked=false;filter();q.focus()}
+ tabs.forEach(b=>b.addEventListener('click',()=>{old='';view=b.dataset.view;if(view==='formal'&&get('lean').value==='none')get('lean').value='';filter()}));
+ [...controls,get('detail')].forEach(x=>x.addEventListener('input',()=>{if(x===get('lean')&&x.value==='none'&&view==='formal')view='all';filter()}));
+ get('clear').addEventListener('click',clear);
+ get('empty').querySelector('button').addEventListener('click',clear);
+ document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,select,textarea,[contenteditable]')){e.preventDefault();q.focus()}
+ });
+ window.addEventListener('pageshow',restore);
+ restore();
+})();
 </script>

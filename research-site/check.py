@@ -48,3 +48,57 @@ for slug,row in lookup.items():
  if not row.get('series'):assert (s/'results'/slug/'note/index.html').exists()
 assert len(urls)==len(set(urls))
 print('Related links',sum(len(r['related']) for r in rows),'· all entries mutually reachable.')
+
+# Verify the displayed subject, outcome, credits and scope against the source records.
+import subprocess
+from collections import Counter
+records={p.stem: json.loads(p.read_text()) for p in (s.parent/'records').glob('*.json')}
+cards={a.get('data-slug'):a for a in index.xpath('//a[@class="item"]')}
+assert set(cards)==set(records)==set(lookup)
+assert len({r['number'] for r in rows})==len(rows)
+assert [r['number'] for r in rows]==sorted(r['number'] for r in rows)
+ids=set()
+for slug, row in lookup.items():
+    item=cards[slug]
+    record=records[slug]
+    num=f"{row['number']:02d}"
+    assert item.get('id')=='r'+num and item.get('data-num')==str(row['number'])
+    assert item.get('data-topic').split('|')==row['subjects']
+    for key in ('lean','result','method'):
+        assert record[key]==row[key]==item.get('data-'+key)
+    assert item.get('data-pdf')==str(int(row['pdf']))
+    assert item.get('data-note')==str(int(row['has_note']))
+    folder=s/'results'/slug
+    page=html.fromstring((folder/'index.html').read_text())
+    assert page.xpath('//a[@href=$url]',url='../../catalogue/index.html#r'+num)
+    assert bool(row['pdf'])==bool(list(folder.glob('*.pdf')))==(folder/'citation.bib').is_file()
+    assert row['has_note']==(folder/'note/index.html').exists()
+    for node in (item,page):
+        result=node.xpath('.//span[starts-with(@class,"finding ")]')[0]
+        assert result.text_content().strip().startswith(row['outcome']) and len(result)==0
+    assert bool(row['credit'])==(row['scope']=='prior')
+    if row['credit']:
+        assert row['credit'] in item.text_content() and row['credit'] in page.text_content()
+    if row['lean']!='none':
+        assert row['lean_scope'] in page.text_content()
+        assert page.xpath('//a[@href=$link]',link=row['lean_link']),slug
+    children=sorted((folder/'note').glob('*/**/index.html'))
+    assert len(children)==row['supplements']
+    for i,f in enumerate(children,1):
+        suffix=f'{num}.{i:02d}'
+        assert suffix not in ids
+        ids.add(suffix)
+        assert 'Supplement '+suffix in f.read_text()
+        assert '>'+suffix+'<' in (folder/'note/index.html').read_text()
+scripts=set()
+for f in s.rglob('*.html'):
+    src=f.read_text()
+    assert '↗' not in src and '✗' not in src and '❌' not in src, f
+    doc=html.fromstring(src)
+    assert len(doc.xpath('//h1'))==1
+    assert not doc.xpath('//script[@src]')
+    scripts.update(doc.xpath('//script/text()'))
+for script in scripts:
+    subprocess.run(['node','--check'],input=script,text=True,check=True)
+print('Numbered supplements:',len(ids),'· outcomes:',dict(Counter(r['result'] for r in rows)))
+print('Lean coverage:',dict(Counter(r['lean'] for r in rows)), '· scripts checked:',len(scripts))

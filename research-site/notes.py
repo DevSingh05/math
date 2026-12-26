@@ -73,13 +73,13 @@ def _section_list(doc):
     doc.find('h1').addnext(html.fragment_fromstring(outline))
 
 
-def _supplement_list(main, docs):
+def _supplement_list(main, docs, identifiers):
     """Make even deeply nested appendices reachable from their main note."""
     groups = defaultdict(list)
     for src, path, title in docs:
         folder = PurePosixPath(src).parent.parts[1:]
         group = ' · '.join(part.title() for part in folder) if folder else 'Main arguments'
-        groups[group].append(f'<li><a href="{_relative(main, path)}">{escape(title)}</a></li>')
+        groups[group].append(f'<li><a href="{_relative(main, path)}"><span class="num">{identifiers[path]}</span> {escape(title)}</a></li>')
     items = []
     for group in sorted(groups, key=lambda g: (g != 'Main arguments', g)):
         if len(groups) > 1:
@@ -105,6 +105,7 @@ def render_note(r, source, rev, page, route):
     routes = {main: root}
     done = set()
     supplements = []
+    children = {}
     while pending:
         src, here = pending.popitem()
         if src in done:
@@ -166,10 +167,14 @@ def render_note(r, source, rev, page, route):
             primary = (heading, body)
         else:
             supplements.append((src, here, heading))
-            page(here, heading, r['summary_html'], body)
+            children[here] = (heading, body)
     heading, body = primary
     if supplements:
+        identifiers = {url: f"{r['number']:02d}.{i:02d}" for i, url in enumerate(sorted(children),1)}
+        for url,(name,detail) in children.items():
+            numbered = detail.replace('<article class="reading">', '<article class="reading"><div class="note-label">Supplement '+identifiers[url]+'</div>',1)
+            page(url,name,r['summary_html'],numbered)
         split = '</details>' if '<details class="contents">' in body else '</h1>'
-        body = body.replace(split, split + _supplement_list(main, supplements), 1)
+        body = body.replace(split, split + _supplement_list(main, supplements, identifiers), 1)
     page(main, heading, r['summary_html'], body)
     return len(done)

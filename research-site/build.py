@@ -1,7 +1,8 @@
 """Generate the research collection. Does not publish or access the network."""
 from pathlib import Path
 from art import mark
-from series import cover,read_series,series_page
+from series import read_series,series_page
+import editorial as ed
 import datetime, json, hashlib, re, shutil, subprocess, argparse
 from urllib.parse import urljoin
 from html import escape as e, unescape
@@ -21,7 +22,6 @@ math='https://github.com/DevSingh05/math'
 rev=args.revision
 assert re.fullmatch('[0-9a-f]{40}',rev)
 source=args.math_repo if args.math_repo else root/'sources'
-profiles={'stated':'Lean · stated claim','part':'Lean · selected steps','none':'','unspecified':'Lean · scope to confirm'}
 def save(p,data):
  if p in outputs: raise ValueError('Duplicate route '+p)
  outputs.add(p)
@@ -39,9 +39,15 @@ def page(path,title,description,body,meta='',kind='paper'):
  back='../'*path.count('/')
  url=base+path
  desc=plain(description)[:240]
- navs=[('tensor-geometry/','Tensor geometry'),('catalogue/','Index'),('experiments/','Experiments'),('history/','Updates')]
- nav=''.join('<a '+('aria-current="page" ' if path==u else '')+'href="'+back+u+'index.html">'+name+'</a>' for u,name in navs)
+ navs=[('catalogue/','Index'),('tensor-geometry/','Tensor geometry'),('experiments/','Experiments'),('history/','Updates'),('about/','About')]
+ nav=''.join('<a '+('aria-current="page" ' if path==u or (u=='catalogue/' and path.startswith('results/')) else '')+'href="'+back+u+'index.html">'+name+'</a>' for u,name in navs)
 
+ if path.startswith('results/') and '/note/' in path:
+  slug=path.split('/')[1]; no=ed.number(by_slug[slug])
+
+  body=body.replace('← Result overview',f'← {no} / Result overview')
+  if path.endswith('/note/'):
+   body=body.replace('<article class="reading">',f'<article class="reading"><div class="note-label">Note {no} · {ed.ref(by_slug[slug])}</div>',1)
  save(path+'index.html',f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · Dev Pratap Singh</title>
@@ -49,9 +55,9 @@ def page(path,title,description,body,meta='',kind='paper'):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{e(url)}"><meta property="og:type" content="{'article' if path.startswith('results/') else 'website'}">
 <link rel="icon" href="{back}research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="{back}site.css">{meta}</head>
-<body><a class="skip" href="#content">Skip to content</a><header><a href="{back}index.html">{mark()}Dev Pratap Singh</a><nav aria-label="Primary">{nav}<a href="{math}">GitHub ↗</a></nav></header>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="{back}index.html">{mark()}Dev Pratap Singh</a><nav aria-label="Primary">{nav}<a href="{math}">GitHub</a></nav></header>
 <main id="content" class="{kind}">{body}</main>
-<footer>Dev Pratap Singh &nbsp;·&nbsp; {btn(back+'about/index.html','About and verification')} &nbsp;·&nbsp; {btn(math,'Source')} &nbsp;·&nbsp; {btn(math+'/issues','Report an error')}</footer></body></html>''')
+<footer><span>Dev Pratap Singh</span><div>{btn(back+'about/index.html','About and verification')}{btn(math,'Source')}{btn(math+'/issues','Report an error')}</div></footer></body></html>''')
 class CheckInline(HTMLParser):
  def handle_starttag(self,tag,attrs):
   assert tag in ('a','strong','b','i','em','sub','sup','span','div','br','code'),(tag,attrs)
@@ -59,7 +65,6 @@ class CheckInline(HTMLParser):
    assert (k=='href' and v.startswith('https://')) or k=='class',(tag,k,v)
 from notes import render_note
 from external import EXTERNAL,render_external
-from collections import Counter
 from urllib.parse import quote
 def log(rows,location=False):
  return ''.join(f'<div class="timeline"><time>{date}</time>'+(f'<br>{btn("../"+route(r)+"index.html",r["title"])}' if location else '')+f'<p>{e(info)}</p></div>' for date,info,r in sorted(rows,key=lambda t:t[0],reverse=True))
@@ -83,38 +88,34 @@ def preprint(r):
  <details><summary>Cite this paper</summary><pre>{e(bib)}</pre></details>'''
  return body,meta
 def record(r):
- n=r['slug']; meta=''; lean=profiles[r['lean']]
- body=f'''<div class="mast"><div class="over">{e(r['area'])} &nbsp; / &nbsp; {e(r['verdict'])}</div><h1>{r.get('title_html') or e(r['title'])}</h1></div>'''
- if 'tensor' in r:body='<a class="back" href="../../tensor-geometry/index.html">← Tensor geometry series</a>'+body
+ n=r['slug']; meta=''
+ body=ed.mast(r)
  if 'paper' in r:
-  pb,meta=preprint(r);body+=pb
+  pb,meta=preprint(r);body+=pb+ed.evidence(r)
  else:
   note='tensor' not in r
   if n in EXTERNAL:render_external(r,page,route)
-  elif note:render_note(r,source,rev,page,route)
+  elif note:r['supplements']=render_note(r,source,rev,page,route)-1
   if n=='prime-digits-151413':
    file=source/n/'Prime-Digits.pdf'
    shutil.copyfile(file,site/route(r)/file.name)
    r['links'].insert(0,dict(label='Paper PDF',url=file.name))
-  actions=([dict(label='Read the research note',url='note/index.html')] if note else [])+r['links']
+  actions=([dict(label='Research note' if r['pdf'] else 'Read the note',url='note/index.html')] if note else [])+r['links']
+  if r['pdf'] and note:actions.insert(0,actions.pop(1))
+  if r.get('lean_link') and not any('Lean' in a['label'] for a in actions):actions.append(dict(label='Lean source',url=r['lean_link']))
   if n in ('mo-499047','prime-digits-151413'):actions.insert(1,dict(label='Try the experiment',url='#experiment'))
   body+=f'''<div class="src">{r['source_html']}</div>{links(actions)}
   <div class="fact"><div class="over">{e(r['label'])}</div><div class="display">{r['value_html']}</div><p class="fine">{r['note_html']}</p></div>
   <div class="body">{r['summary_html']}</div>
-  <h2>Verification</h2><p>{e(" · ".join(r['evidence']))}</p>
-  <p class="fine">{(e(lean)+". ") if lean else ""}<a href="../../about/index.html">What these checks establish</a></p>'''
+  {ed.evidence(r)}'''
  if n in ('mo-499047','prime-digits-151413'):
   body+=(root/'templates'/('walk.html' if n=='mo-499047' else 'prime.html')).read_text()
  if n in ('w-rate','small-tensor-spectrum','prime-digits-151413'):
   body+=cite_paper(r)
  if r['history']:body+='<h2>History</h2>'+log([(d,t,r) for d,t in r['history']])
- body+='<section class="related"><h2>Related research</h2>'+''.join(btn('../'+k+'/index.html',by_slug[k]['title']+' →') for k in r['related'])+'</section>'
+ body+=ed.related(r['related'],by_slug)
  body+='<p class="fine">'+btn('../../catalogue/index.html?topic='+quote(r['topic']), 'More in '+r['topic'].lower())+' &nbsp; · &nbsp; '+btn(math+'/issues/new?title='+quote('Review · '+n),'Flag an error or earlier work')+'</p>'
  page(route(r),r['title'],r['teaser'],body,meta)
-def listing(r):
- n=r['slug'];lean=profiles[r['lean']]
- return f'''<a class="item" href="../{route(r)}index.html" data-topic="{e(r["topic"])}" data-slug="{n}" data-tensor="{int('tensor' in r)}" data-scope="{'paper' if 'tensor' in r else r['scope']}" data-lean="{r['lean']}" data-key="{e(n+' '+plain(r['source_html'])+' '+plain(r['summary_html']))}">
- <span class="status {r['scope']}">{e(r['verdict'])}</span><span><span class="heading">{r.get('title_html') or e(r['title'])}</span><span class="tease">{e(r['teaser'])}</span><span class="meta">{e(r['topic'])} · {e(n)}</span></span><span class="fine right">{e(lean or ' · '.join(r['evidence']))}</span></a>'''
 def cite_paper(r):
  n=r['slug']
  title={'w-rate':'The rate of conversion of W-tensors into matrix multiplication','small-tensor-spectrum':'The matrix-multiplication spectrum of small tensors after $\\omega = 9/4$: matched ranks, square-zero radicals and certified conversion rates','prime-digits-151413':'The 15:14:13 Conjecture. Prime Last Digits in Three Neighboring Bases'}[n]
@@ -126,7 +127,7 @@ rows=[]
 for f in sorted((root/'records').glob('*.json')):
  r=json.loads(f.read_text());n=r['slug']
  assert re.fullmatch('[a-z0-9][a-z0-9.-]*',n) and f.stem==n and n not in [s['slug'] for s in rows]
- assert r['scope'] in ('paper','prior','answer','open','partial') and r['lean'] in profiles and r['title'] and r['evidence']
+ assert r['scope'] in ('paper','prior','answer','open','partial') and r['lean'] in ed.LEAN and r['title'] and r['evidence']
  assert all(a['url'].startswith('https://') for a in r['links'])
  if r.get('title_html'): assert plain(r['title_html'])==r['title']
  for data in [r,r.get('paper',{})]:
@@ -137,28 +138,32 @@ rows.sort(key=lambda r:(r['order'],r['slug']))
 site.mkdir(exist_ok=True)
 shutil.copyfile(root/'assets/site.css',site/'site.css')
 lock=read_series(root,args.tensor_repo,rows,site)
-page('tensor-geometry/','Tensor geometry','Papers on conversion rates, matrix multiplication and ball expansion.',series_page(lock))
+ed.prepare(rows)
 by_slug={r['slug']:r for r in rows}
+page('tensor-geometry/','Tensor geometry','Papers on conversion rates, matrix multiplication and ball expansion.',series_page(lock,by_slug))
 save('research-mark.svg',mark().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(max_workers=4) as pool:
  list(pool.map(record,rows))
 history=[(d,t,r) for r in rows for d,t in r['history']]
 page('history/','Updates and corrections','Dated changes from the research catalogue.','<div class="mast"><div class="over">Research log</div><h1>Updates and corrections</h1><p>Selected changes and corrections. <a href="https://github.com/DevSingh05/math/blob/main/corrections-2026-12-06/README.md">Earlier priority corrections · 6 December 2026</a></p></div>'+log(history,True))
-description='Proofs, counterexamples and open questions in combinatorics, number theory and geometry.'
-topics=Counter(r['topic'] for r in rows)
-chips='<div class="more">'+''.join(btn('catalogue/index.html?topic='+quote(t),f'{t} · {topics[t]}') for t in sorted(topics))+'</div>'
-home=cover((root/'templates/cover.html').read_text())+'<h2>Browse by field</h2>'+chips
-home+='<p class="fine">Explore '+str(len(rows))+' entries, from open questions to checked counterexamples. '+btn('about/index.html','About this collection')+'</p>'
+description='Papers, proofs, counterexamples and open problems in tensor geometry, number theory, probability and combinatorics.'
+home=ed.home(rows,(root/'templates/cover.html').read_text())
 page('','Mathematical research',description,home,kind='home')
 page('experiments/','Experiments','Interactive figures and numerical experiments from the papers.',(root/'templates/experiments.html').read_text())
 page('about/','About the research','Mathematical scope, authorship and verification.',(root/'templates/about.html').read_text())
-filters=(root/'templates/search.html').read_text().replace('{TOPICS}',''.join('<option>'+e(t)+'</option>' for t in sorted(set(r['topic'] for r in rows)))).replace('{NUM}',str(len(rows))).replace('{PRIOR}',str(sum(r['scope']=='prior' for r in rows)))
-page('catalogue/','Research catalogue',description,filters.replace('{ROWS}',''.join(map(listing,rows))),kind='home')
-save('CONTENTS.md','# Mathematical research by Dev Pratap Singh\n\n'+description+'\n\n'+''.join('- ['+r["title"].replace('[','\\[').replace(']','\\]')+']('+base+route(r)+') · '+r['verdict']+(' · '+profiles[r['lean']] if profiles[r['lean']] else '')+'\n' for r in rows))
+index=ed.catalogue(rows,(root/'templates/search.html').read_text())
+page('catalogue/','Research index',description,index,kind='index')
+def row_md(r):
+ title=r['short_title'].replace('[','\\[').replace(']','\\]')
+ link='['+title+']('+base+route(r)+')'
+ result=r['outcome']+(' · '+r['case'] if r.get('case') else '')
+ fields=[ed.number(r),link,' / '.join(r['subjects']),result,ed.lean_text(r) or r['verification'],ed.credit(r)]
+ return '| '+' | '.join(f.replace('|','\\|') for f in fields)+' |'
+save('CONTENTS.md','# Mathematical research by Dev Pratap Singh\n\n[Search the index]('+base+'catalogue/) · [Verification and credit]('+base+'about/)\n\n| No. | Work | Subject | Result | Evidence | Credit |\n|---|---|---|---|---|---|\n'+'\n'.join(row_md(r) for r in rows)+'\n')
 paths=sorted(Path(p).parent.as_posix() for p in outputs if p.endswith('index.html'))
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+e(base+(p+'/' if p!='.' else ''))+'</loc></url>\n' for p in paths)+'</urlset>')
-save('catalogue.json',json.dumps([{**{k:r[k] for k in ('slug','title','scope','lean','verdict','area','topic','teaser','related')},'series':'tensor-geometry' if 'tensor' in r else None} for r in rows],indent=2,ensure_ascii=False))
+save('catalogue.json',json.dumps([{**{k:r[k] for k in ('number','slug','title','short_title','scope','result','outcome','extent','lean','method','verification','verdict','area','topic','subjects','origin','teaser','related','pdf','has_note','supplements','credit','evidence')},'case':r.get('case'),'lean_link':r.get('lean_link'),'lean_scope':r.get('lean_scope'),'overlap':r.get('overlap'),'series':'tensor-geometry' if 'tensor' in r else None} for r in rows],indent=2,ensure_ascii=False))
 print(f'{len(rows)} results, {len(paths)} HTML pages, {len(history)} updates')
 
 save('revisions.json',json.dumps({'DevSingh05/math':rev,'DevSingh05/tensor-geometry':lock['revision'],**{ext['repo']:ext['commit'] for ext in EXTERNAL.values()}},indent=2))

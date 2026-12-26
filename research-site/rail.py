@@ -39,7 +39,8 @@ def build(path, body, r, number, pdf):
 
     rows = [f'<p>Entry {number}</p>', link(base, 'Overview')]
     if pdf:
-        rows.append(link(base, 'Paper (PDF)', pdf))
+        rows.append(link(base, 'Read online', 'read/index.html'))
+        rows.append(link(base, 'Paper (PDF)', 'read/index.html#pdf'))
     if r['has_note']:
         rows.append(link(note, 'Research note' if pdf else 'Note'))
     if path.startswith(note) and path != note:

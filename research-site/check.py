@@ -1,7 +1,7 @@
 from pathlib import Path
 from lxml import html
 from urllib.parse import urlsplit,unquote
-import os
+import os,base64
 s=Path(__file__).resolve().parent/'site'
 urls=[];broken=[];count=0
 for p in s.rglob('*.html'):
@@ -72,6 +72,7 @@ for slug, row in lookup.items():
     page=html.fromstring((folder/'index.html').read_text())
     assert page.xpath('//a[@href=$url]',url='../../catalogue/index.html#r'+num)
     assert bool(row['pdf'])==bool(list(folder.glob('*.pdf')))==(folder/'citation.bib').is_file()
+    assert row['pdf']==(folder/'read/index.html').is_file()
     assert row['has_note']==(folder/'note/index.html').exists()
     for node in (item,page):
         result=node.xpath('.//span[starts-with(@class,"finding ")]')[0]
@@ -96,8 +97,25 @@ for f in s.rglob('*.html'):
     assert '↗' not in src and '✗' not in src and '❌' not in src, f
     doc=html.fromstring(src)
     assert len(doc.xpath('//h1'))==1
-    assert not doc.xpath('//script[@src]')
+    if f.parent.name == 'read' and f.parent.parent.name in lookup:
+        assert doc.xpath('//script/@src') == ['../../../reader/paper.js']
+        assert doc.xpath('//nav[@id="contents"]/a') and doc.xpath('//math')
+        assert doc.xpath('//a[@class="download"]/@href') == doc.xpath('//a[@id="view"]/@href')
+        assert not doc.xpath('//merror')
+        pdf = f.parent/doc.xpath('//a[@id="view"]/@href')[0]
+        raw = (f.parent/'local-pdf.js').read_text().strip()
+        assert raw.startswith('window.paperBytes="') and raw.endswith('";')
+        assert base64.b64decode(raw.split('"')[1],validate=True) == pdf.read_bytes()
+        assert len(doc.xpath('//math[@display="block"]')) == len(doc.xpath('//span[@class="formula"]'))
+        for asset in doc.xpath('//img/@src|//script/@src'):
+            assert (f.parent/asset).is_file(), asset
+        assert len(doc.xpath('//*[@id]')) == len(set(doc.xpath('//*[@id]/@id')))
+        assert len(doc.xpath('//nav[@id="contents"]/a')) == len(doc.xpath('//*[@data-page]'))
+    else:
+        assert not doc.xpath('//script[@src]')
     scripts.update(doc.xpath('//script/text()'))
+for asset in (s/'reader').glob('*.js'):
+    subprocess.run(['node','--check', str(asset)], check=True)
 for script in scripts:
     subprocess.run(['node','--check'],input=script,text=True,check=True)
 print('Numbered supplements:',len(ids),'· outcomes:',dict(Counter(r['result'] for r in rows)))

@@ -1,6 +1,7 @@
 """Generate the research collection. Does not publish or access the network."""
 from pathlib import Path
 from art import mark
+import papers
 import typeset
 from mathspace import space_operators
 import rail
@@ -35,9 +36,15 @@ def plain(v):
  return ' '.join(unescape(re.sub('<[^>]*>','',v)).split())
 def route(r):return 'results/'+r['slug']+'/'
 def btn(u,k):
- download=' download' if u=='citation.bib' else ''
+ download=' download' if u=='citation.bib' or k=='Download PDF' else ''
  return f'<a href="{e(u)}"{download}>{e(k)}</a>'
-def links(rows):return '<div class="links">'+''.join(btn(a['url'],a['label']) for a in rows)+'</div>'
+def links(rows):
+ if rows and rows[0]['url'].endswith('.pdf') and '/' not in rows[0]['url']:
+  first=rows[0]
+  rows=[dict(url='read/index.html',label='Read online'),
+        dict(url='read/index.html#pdf',label=first['label']),
+        dict(url=first['url'],label='Download PDF')]+rows[1:]
+ return '<div class="links">'+''.join(btn(a['url'],a['label']) for a in rows)+'</div>'
 def page(path,title,description,body,meta='',kind='paper'):
  back='../'*path.count('/')
  url=base+path
@@ -128,6 +135,11 @@ def record(r):
  if r['history']:body+='<h2>History</h2>'+log([(d,t,r) for d,t in r['history']])
  body+=ed.related(r['related'],by_slug)
  body+='<p class="fine">'+btn('../../catalogue/index.html?topic='+quote(r['topic']), 'More in '+r['topic'].lower())+' &nbsp; · &nbsp; '+btn(math+'/issues/new?title='+quote('Review · '+n),'Flag an error or earlier work')+'</p>'
+ if r['pdf']:
+  papers.make_page(n,source,args.tensor_repo,site)
+  outputs.add(route(r)+'read/index.html')
+  if n=='prime-digits-151413':
+   body=body.replace('https://github.com/DevSingh05/math/blob/main/prime-digits-151413/Prime-Digits.pdf','read/index.html#pdf')
  page(route(r),r['title'],r['teaser'],body,meta)
 def cite_paper(r):
  n=r['slug']
@@ -151,6 +163,8 @@ rows.sort(key=lambda r:(r['order'],r['slug']))
 site.mkdir(exist_ok=True)
 shutil.copyfile(root/'assets/site.css',site/'site.css')
 lock=read_series(root,args.tensor_repo,rows,site)
+papers.check_sources(source,args.tensor_repo)
+papers.assets(site)
 ed.prepare(rows)
 typeset.prepare(root,rows)
 by_slug={r['slug']:r for r in rows}

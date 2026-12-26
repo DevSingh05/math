@@ -1,0 +1,347 @@
+"""Build a web edition of the four papers from the exact sources used by the collection."""
+from collections import Counter
+from pathlib import Path
+from html import escape
+import argparse, base64, hashlib, json, re, shutil, subprocess
+from lxml import html
+from mathspace import space_operators
+
+ROOT = Path(__file__).resolve().parent
+BASE = 'https://devsingh05.github.io/math/'
+PRIME = 'prime-digits-151413'
+BALLS = 'three-site-inequality'
+PAPERS = {
+    BALLS: ('01', 'A sharp three-site inequality for Euclidean ball expansion and tensor capacities', '25 December 2026', 'Euclidean geometry'),
+    'w-rate': ('02', 'The rate of conversion of W-tensors into matrix multiplication', '22 December 2026', 'Tensor geometry'),
+    'small-tensor-spectrum': ('03', 'The matrix-multiplication spectrum of small tensors after ω = 9/4: matched ranks, square-zero radicals and certified conversion rates', '22 December 2026', 'Tensor geometry'),
+    PRIME: ('04', 'The 15:14:13 Conjecture. Prime Last Digits in Three Neighboring Bases', '25 December 2026', 'Number theory'),
+}
+# Coordinates in the reviewed PDFs, measured on a 970px-high page. The original
+# drawing commands are left to TeX, including the error bars and the axis labels.
+ILLUSTRATIONS = {
+    BALLS: [(2, 169, 552, 414, 183, 'Bounds for four centers. The two lines meet at the regular tetrahedron.'),
+            (8, 155, 543, 432, 137, 'Opposite long edges of a tetrahedron and the altitude of a face.')],
+    PRIME: [(28, 106, 486, 543, 199, 'Estimates and sampling intervals for each weight at 20 through 100 digits.')]
+}
+THEOREMS = dict(theorem='Theorem', proposition='Proposition', lemma='Lemma', corollary='Corollary',
+                remark='Remark', definition='Definition', prop='Proposition', cor='Corollary',
+                conj='Conjecture', hyp='Hypothesis')
+LABEL = r'\\label\{([^}]+)\}'
+BRACED = r'\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}'
+
+
+def run(cmd, data=None, cwd=None):
+    r = subprocess.run(cmd, input=data, capture_output=True, text=True, cwd=cwd)
+    if r.returncode or r.stderr.strip():
+        raise RuntimeError(f'{cmd[0]}: {r.stderr[:3600]}')
+    return r.stdout
+
+
+def pandoc(source):
+    # Check Pandoc's intermediate form so a new unsupported environment
+    # never silently disappears as raw TeX during the HTML export.
+    doc = run(['pandoc', '-f', 'latex+raw_tex', '-t', 'json', '--fail-if-warnings'], source)
+    def audit(node):
+        if isinstance(node, dict):
+            if node.get('t') in ('RawInline', 'RawBlock', 'Cite'):
+                raise ValueError('Unhandled LaTeX: ' + str(node)[:380])
+            audit(node.get('c'))
+        if isinstance(node, list):
+            for child in node:
+                audit(child)
+    audit(json.loads(doc)['blocks'])
+    result = run(['pandoc','-f','json','-t','html5','--mathml','--wrap=none','--fail-if-warnings'], doc)
+    return space_operators(result)
+
+
+def anchors(pdf):
+    return {key: int(page) for page, key in re.findall(r'^\s*(\d+)\s+\[.+?\]\s+"([^"]+)"',
+            run(['pdfinfo','-dests',str(pdf)]), re.M)}
+
+
+class Edition:
+    def __init__(self, slug, source, pdf, folder):
+        self.slug, self.source, self.pdf, self.folder = slug, source, pdf, folder
+        self.labels, self.markers, self.count = {}, {}, Counter()
+        self.pages = anchors(pdf)
+        self.total = int(re.search(r'Pages:\s*(\d+)', run(['pdfinfo',str(pdf)]))[1])
+        self.contents = []
+        self.head = ''
+        self.appendix = False
+
+    def block(self, markup):
+        key = f'READERBLOCK{len(self.markers)}X'
+        self.markers[key] = markup
+        return '\n\n' + key + '\n\n'
+
+    def tag(self, key, number, default):
+        if not key:
+            return default
+        if key in self.labels:
+            raise ValueError('Duplicate label ' + key)
+        self.labels[key] = (str(number),default)
+        return default
+
+    def heading(self, ident, name, number='', level=2, page=None):
+        self.contents.append((ident, name, str(number), level, page))
+        label = f'<span class="secno">{number}</span> ' if number else ''
+        return self.block(f'<h{level} id="{ident}" data-page="{page or 1}">{label}{escape(name)}</h{level}>')
+
+    def structural(self,m):
+        if m[0] == r'\appendix':
+            self.appendix = True
+            self.count['section'] = 0
+            return ''
+        if m['kind']:
+            kind, title = m['kind'], m['name']
+            if '\\' in title or '$' in title:
+                raise ValueError(f'Typeset this new heading: {title}')
+            if kind=='subsection':
+                self.count[kind] += 1
+                number = self.head+'.'+str(self.count[kind])
+                level, pdf_key = 3, 'subsection.'+number
+            else:
+                self.count['section'] += 1
+                self.head = chr(64+self.count['section']) if self.appendix else str(self.count['section'])
+                number = self.head
+                self.count['subsection'] = 0
+                if self.slug != BALLS:
+                    self.count['theorem'] = 0
+                if self.slug == PRIME:
+                    self.count['equation'] = 0
+                level, pdf_key = 2, ('appendix.' if self.appendix else 'section.')+number
+            ident = self.tag(m['hkey'],number,'sec-'+number.replace('.','-'))
+            return self.heading(ident, title, number, level, self.pages[pdf_key])
+        if m['thm']:
+            self.count['theorem'] += 1
+            number = ('' if self.slug==BALLS else self.head+'.')+str(self.count['theorem'])
+            ident = self.tag(m['tkey'],number,'statement-'+number.replace('.','-'))
+            title = THEOREMS[m['thm']]+' '+number
+            if m['thmtitle']:
+                title += ' ('+m['thmtitle']+')'
+            return self.block(f'<section class="statement" id="{ident}">')+r'\textbf{'+title+r'.} '
+        if m['endthm']:
+            return self.block('</section>')
+        if m['equation']:
+            env, eq = m['equation'],m['content']
+            parts = [eq] if env=='equation' else re.split(r'\\\\(?=\s*\n)',eq)
+            numbers = []
+            for line in parts:
+                if r'\notag' in line:
+                    numbers.append('<span></span>')
+                    continue
+                self.count['equation'] += 1
+                number = (self.head+'.' if self.slug==PRIME else '')+str(self.count['equation'])
+                keys = re.findall(LABEL,line)
+                assert len(keys)==1, line
+                ident = self.tag(keys[0],number,'eq-'+number.replace('.','-'))
+                numbers.append(f'<a id="{ident}" href="#{ident}">({number})</a>')
+            eq = re.sub(LABEL,'',eq).replace(r'\notag','')
+            value = r'\['+eq+r'\]' if env=='equation' else r'\begin{align*}'+eq+r'\end{align*}'
+            return (self.block('<div class="numbered">')+value+
+                    self.block('<div class="numbers">'+''.join(numbers)+'</div></div>'))
+        raise ValueError(m[0])
+
+    def picture(self,m):
+        n = self.count['picture']
+        page, x, y, w, h, alt = ILLUSTRATIONS[self.slug][n]
+        self.count['picture'] += 1
+        file = 'figure-'+str(n+1)
+        run(['pdftoppm','-singlefile','-png','-scale-to','3880','-f',str(page),'-l',str(page),
+             '-x',str(x*4),'-y',str(y*4),'-W',str(w*4),'-H',str(h*4),str(self.pdf),str(self.folder/file)])
+        return self.block(f'<a class="diagram" href="{file}.png"><img loading="lazy" src="{file}.png" width="{w*4}" height="{h*4}" alt="{escape(alt)}"></a>')
+
+    def caption(self,m):
+        kind = 'figure' if m[2].startswith('fig:') else 'table'
+        self.count[kind] += 1
+        number = self.count[kind]
+        ident = self.tag(m[2],number,f'{kind}-{number}')
+        return self.block(f'<div class="caption" id="{ident}">')+r'\textbf{'+kind.title()+' '+str(number)+'.} '+m[1]+self.block('</div>')
+
+    def reference(self,m):
+        number, anchor = self.labels[m[2]]
+        label = '('+number+')' if m[1]=='eqref' else number
+        return r'\hyperlink{'+anchor+'}{'+label+'}'
+
+    def cite(self,m):
+        numbers = [self.bib[k.strip()] for k in m[2].split(',')]
+        refs = ', '.join(r'\hyperlink{bib-'+str(n)+'}{'+str(n)+'}' for n in numbers)
+        return '['+refs+(', '+m[1] if m[1] else '')+']'
+
+    def convert(self):
+        tex = self.source.read_text()
+        macros = '\n'.join(line for line in tex.splitlines() if line.startswith(r'\newcommand')
+                           and not line.startswith((r'\newcommand{\sect}',r'\newcommand{\lead}',r'\newcommand{\whisker}')))
+        tex = tex.split(r'\begin{abstract}',1)[1]
+        tex, refs = re.split(r'\\begin\{thebibliography\}\{\d+\}',tex)
+        refs = refs.split(r'\end{thebibliography}')[0]
+        refs = re.split(r'\\bibitem\{([^}]+)\}',refs)[1:]
+        self.bib = {key:i for i,key in enumerate(refs[::2],1)}
+        # The existing author disclosure stays verbatim in the original PDF.
+        if self.slug!=PRIME:
+            page = {'w-rate':10,'small-tensor-spectrum':21,BALLS:11}[self.slug]
+            tex, done = re.subn(r'\\(?:lead|paragraph)\{Acknowledg[^}]+\}.*?(?=\n\s*\n)',
+                lambda m:self.block(f'<p class="ack"><a href="@@PDF@@" data-pdf-page="{page}">Acknowledgments · original PDF, page {page}</a></p>'),
+                tex, flags=re.S)
+            assert done==1
+        tex = re.sub(r'\{\\small\\raggedright\s*$|\\begingroup\s*\\small\s*$','',tex)
+        tex = self.heading('abstract','Abstract',page=1) + tex.replace(r'\end{abstract}', '\n\n')
+        # Preserve inter-column spacing in non-math table rows.
+        tex = re.sub(r'\\quad(?=\d+\.\d+\()', '\u2003',tex)
+        tex = re.sub(r'\\rowinput\{(compute/[a-z-]+\.tex)\}', lambda m:(self.source.parent/m[1]).read_text(),tex)
+        tex = re.sub(r'\\begin\{picture\}.*?\\end\{picture\}',self.picture,tex,flags=re.S)
+        tex = re.sub(r'\\caption'+BRACED+LABEL,self.caption,tex,flags=re.S)
+        tex = re.sub(r'\\begin\{(?:table|figure|center)\}(?:\[[^]]+\])?|\\end\{(?:table|figure|center|minipage)\}|\\begin\{minipage\}\{[^}]+\}', '\n\n',tex)
+        tex = re.sub(r'\\setlength\{[^}]+\}\{[^}]+\}|\\(?:centering|small|footnotesize|clearpage|newpage|medskip|noindent)\b','',tex)
+        tex = re.sub(r'\\cmidrule\(lr\)\{[^}]*\}','',tex)
+        tex = re.sub(r'\\(lead|paragraph)'+BRACED, lambda m:'\n\n'+r'\textbf{'+m[2]+('.' if m[1]=='lead' else '')+'} ',tex)
+        thms = '|'.join(THEOREMS)
+        tex = re.sub(
+            r'\\appendix|\\(?P<kind>section|sect|subsection)\{(?P<name>[^{}]+)\}(?:\\label\{(?P<hkey>[^}]+)\})?|'
+            r'\\begin\{(?P<thm>'+thms+r')\}(?:\[(?P<thmtitle>.*)\])?(?:\\label\{(?P<tkey>[^}]+)\})?|'
+            r'\\end\{(?P<endthm>'+thms+r')\}|'
+            r'\\begin\{(?P<equation>equation|align)\}(?P<content>[\s\S]*?)\\end\{(?P=equation)\}', self.structural,tex)
+        if self.slug==PRIME:
+            tex = tex.replace(r'\section*{AI assistance}',self.heading('assistance','AI assistance',page=31))
+        assert r'\label{' not in tex
+        tex += self.heading('references','References',page=self.pages.get('cite.'+refs[0],self.total))
+        tex += self.block('<ol class="references">')
+        for n, entry in enumerate(refs[1::2],1):
+            tex += self.block(f'<li id="bib-{n}">')+entry.strip()+self.block('</li>')
+        tex += self.block('</ol>')
+        tex = re.sub(r'\\(ref|eqref)\{([^}]+)\}',self.reference,tex)
+        tex = re.sub(r'\\cite(?:\[([^\]]*)\])?\{([^}]+)\}',self.cite,tex)
+        tex = re.sub(r'\{\\rm\s+([^{}]+)\}',r'{\\mathrm{\1}}',tex)
+        result = pandoc(macros+'\n\n'+tex)
+        for key, value in self.markers.items():
+            tag = '<p>'+key+'</p>'
+            assert result.count(tag)==1, (key,value,result[result.find(key)-130:result.find(key)+155])
+            result = result.replace(tag,value)
+        doc = html.fragment_fromstring(result,create_parent='article')
+        ids = doc.xpath('//*[@id]/@id')
+        assert len(ids)==len(set(ids))
+        for url in doc.xpath('.//a[starts-with(@href,"#")]/@href'):
+            assert url.startswith('#pdf-') or url[1:] in ids, url
+        assert self.count['picture'] == len(ILLUSTRATIONS.get(self.slug,[]))
+        assert len(doc.xpath('.//table')) == tex.count(r'\begin{tabular}')
+        assert len(doc.xpath('.//div[@class="proof"]')) == tex.count(r'\begin{proof}')
+        return result
+
+
+def assets(site):
+    from art import mark
+    dest = site/'reader'
+    shutil.copytree(ROOT/'reader', dest, dirs_exist_ok=True)
+    (dest/'mark.svg').write_text(mark().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))
+
+
+def paper_source(slug, math, tensors):
+    lock = json.loads((ROOT/'tensor-lock.json').read_text())
+    if slug == PRIME:
+        src = math/slug/'Prime-Digits.tex'
+        source_url = f'https://github.com/DevSingh05/math/blob/main/{slug}/Prime-Digits.tex'
+    else:
+        entry = next(t for t in lock['papers'] if t['slug']==slug)
+        rel = Path(entry['path']).parent/'main.tex'
+        src = tensors/rel
+        source_url = f'https://github.com/DevSingh05/tensor-geometry/blob/{lock["revision"]}/{rel}'
+    return src,source_url
+
+
+def check_sources(math, tensors):
+    manifest=json.loads((ROOT/'paper-sources.json').read_text())
+    for name, digest in manifest.items():
+        f=(math if name.startswith(PRIME+'/') else tensors/'papers')/name
+        if hashlib.sha256(f.read_bytes()).hexdigest()!=digest:
+            raise ValueError(f'Review the paper revision, figures and PDF before updating the source manifest: {name}')
+
+
+def make_page(slug, math, tensors, site, portfolio=False):
+    from art import mark
+    source, source_url=paper_source(slug,math,tensors)
+    parent=site/('' if portfolio else 'results')/slug
+    folder=parent if portfolio else parent/'read'
+    folder.mkdir(exist_ok=True, parents=True)
+    pdf, = parent.glob('*.pdf')
+    reader=Edition(slug,source,pdf,folder)
+    body=reader.convert()
+    body=re.sub('(<math [^>]*display="block"[^>]*>.*?</math>)',r'<span class="formula">\1</span>',body,flags=re.S)
+    assert body.count('class="formula"') == body.count('display="block"')
+    body=body.replace('<table>', '<div class="table-wrap" tabindex="0"><table>').replace('</table>','</table></div>')
+    nav=[]
+    for ident, title, number, level, page in reader.contents:
+        if number: number=f'<span>{number}</span>'
+        nav.append(f'<a class="{"indent" if level==3 else "section"}" href="#{ident}">{number}{escape(title)}</a>')
+    number,title,date,topic=PAPERS[slug]
+    heading=escape(title)
+    if slug==PRIME:
+        heading=heading.replace('. Prime Last','<small>Prime Last')+'</small>'
+    if slug=='small-tensor-spectrum':
+        heading=heading.replace(': matched','<small>Matched')+'</small>'
+    url=BASE+'results/'+slug+'/'
+    back='../../index.html#'+('conjectures' if slug==PRIME else 'research')+'/'+slug if portfolio else '../index.html'
+    local='' if portfolio else '../'
+    fields=dict(TITLE=escape(title),HEADING=heading,TOPIC=topic,DATE=date,NO=number,
+        PUBLISHED='2026/12/'+date[:2],SLUG=slug,MARK=mark(),PAGES=str(reader.total),
+        CANONICAL=url+'read/',PDFURL=url+pdf.name,ASSETS='../reader/' if portfolio else '../../../reader/',
+        BACK=back, BACKLABEL='Portfolio' if portfolio else 'Overview',
+        BIB=local+'citation.bib', FILE=pdf.name,OVERVIEW=url if portfolio else '../index.html',
+        SOURCE=source_url,NAV='\n        '.join(nav),BODY=body.replace('@@PDF@@',local+pdf.name), PDF=local+pdf.name)
+    result=re.sub('@@([A-Z]+)@@',lambda m:fields[m[1]],(ROOT/'paper-template.html').read_text())
+    assert '@@' not in result
+    (folder/'index.html').write_text(result)
+    # This copy is requested only for file: URLs. Hosted readers fetch the PDF directly.
+    data=base64.b64encode(pdf.read_bytes()).decode('ascii')
+    (folder/'local-pdf.js').write_text('window.paperBytes="'+data+'";\n')
+    return reader
+
+
+def export_portfolio(math,tensors,site,output):
+    check_sources(math,tensors)
+    output.mkdir(exist_ok=True,parents=True)
+    assets(output)
+    for slug in PAPERS:
+        src=site/'results'/slug
+        dest=output/slug
+        dest.mkdir(exist_ok=True)
+        pdf, = src.glob('*.pdf')
+        for f in [pdf,src/'citation.bib']:
+            shutil.copyfile(f,dest/f.name)
+        make_page(slug,math,tensors,output,True)
+
+
+def compile_check(math,tensors,output,compiler):
+    """Rebuild PDFs in a fresh directory. Never replace a released file during a build."""
+    output.mkdir(parents=True,exist_ok=False)
+    for slug in PAPERS:
+        src,_=paper_source(slug,math,tensors)
+        dest=output/slug
+        dest.mkdir()
+        shutil.copyfile(src,dest/src.name)
+        for f in (src.parent/'compute').glob('*-rows.tex'):
+            (dest/'compute').mkdir(exist_ok=True)
+            shutil.copyfile(f,dest/'compute'/f.name)
+        subprocess.run([compiler,'--untrusted','--keep-intermediates',src.name],cwd=dest,check=True)
+        aux=(dest/src.with_suffix('.aux').name).read_text()
+        labels=dict(re.findall(r'\\newlabel\{([^}]+)\}\{\{([^}]+)\}',aux))
+        bib=dict(re.findall(r'\\bibcite\{([^}]+)\}\{([^}]+)\}',aux))
+        reader=Edition(slug,src,dest/src.with_suffix('.pdf').name,dest)
+        reader.convert()
+        assert labels=={k:v[0] for k,v in reader.labels.items()},slug
+        assert bib=={k:str(v) for k,v in reader.bib.items()},slug
+        print(slug,reader.total,'pages,',len(labels),'labels and',len(bib),'references checked')
+
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--math-repo',type=Path,default=ROOT.parent)
+    ap.add_argument('--tensor-repo',type=Path,required=True)
+    ap.add_argument('--site',type=Path,default=ROOT/'site')
+    ap.add_argument('--compile-check',type=Path)
+    ap.add_argument('--tectonic',default='tectonic')
+    ap.add_argument('--portfolio',type=Path)
+    args=ap.parse_args()
+    if args.compile_check:
+        compile_check(args.math_repo,args.tensor_repo,args.compile_check,args.tectonic)
+    if args.portfolio:
+        export_portfolio(args.math_repo,args.tensor_repo,args.site,args.portfolio)

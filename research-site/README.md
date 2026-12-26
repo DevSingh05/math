@@ -39,3 +39,19 @@ Records keep their plain-text formulas for search and for catalogue.json. typese
 Assign each new record the next unused positive number. Never renumber a published entry when changing its position or sorting the catalogue. Main notes share the parent number. Supplement suffixes follow their sorted paths within that entry. The primary topic, optional additional subjects, outcome, method, Lean coverage and prior credit are independent fields. Use the exact assertion when setting the scope. A Lean label needs both a description of the checked statement and a link to the evidence. Keep full-paper and supporting-note counts separate.
 
 The public catalogue supports q, view, topic, result, lean, method, sort and detail in the URL. Existing scope links are still understood. Run the checker on a clean build and verify entries in the catalogue, individual pages and CONTENTS.md together.
+
+## Paper readers
+
+Each of the four publication pages offers a web edition, the original PDF in a viewer, and a direct download. The other entries keep their existing notes. Pandoc renders the article as HTML and MathML. Poppler's `pdfinfo` maps sections to the published page numbers and `pdftoppm` supplies the three diagrams. Install Poppler alongside the existing build tools.
+
+`papers.py` reads the LaTeX, including the small-tensor table rows. The website build retains the reviewed PDF files. The source manifest guards against an unintended divergence between the two formats. For a revision, build new PDFs in a fresh review folder, check the references, update the publication files and hashes together, and inspect the extracted figures. Verify the page links for the original acknowledgments as well. The W-tensor reader uses the revised publication file in `research-site/assets`.
+
+From the math repository, with Tectonic on PATH, this command generates fresh PDF candidates and checks the HTML labels against LaTeX. Choose an unused output directory.
+
+    python3 research-site/papers.py --tensor-repo ../tensor-geometry --compile-check /tmp/paper-review-01
+
+Run the regular build and checker described above to generate the readers. To refresh the standalone portfolio copy from that build, export to a fresh folder and compare it with the portfolio's `papers` directory.
+
+    python3 research-site/papers.py --tensor-repo ../tensor-geometry --portfolio /tmp/portfolio-papers-01
+
+The reader uses Mozilla PDF.js 5.4.624 under Apache 2.0. The license is in `reader/pdfjs-LICENSE.txt`. The two local browser bundles are classic-script builds of the npm package's `build/pdf.mjs` and `build/pdf.worker.mjs`, respectively. They load only when requested. HTTP pages use a worker and load the actual PDF. A file opened from disk uses a local script containing the identical bytes and a same-thread worker, so no server is required for a preview.

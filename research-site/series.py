@@ -40,5 +40,5 @@ def series_page(lock,lookup):
   intro+=f'''<article class="pub"><div class="pub-info"><a href="../catalogue/index.html#r{number(r)}" class="num">No. {number(r)}</a>{tag(r)}{verification(r)}</div>
   <h2><a href="{ref}index.html">{title(p['title'])}</a></h2>
   <p>{escape(p['detail'])}</p>
-  <div class="links"><a href="{ref}index.html">Read result</a><a href="{ref+p["file"]}">{'Revised PDF' if p['slug']=='w-rate' else 'PDF'}</a><a href="{ref}citation.bib" download="{p['slug']}.bib">BibTeX</a><a href="{p["url"]}">Source</a></div></article>'''
+  <div class="links"><a href="{ref}index.html">Read result</a><a href="{ref}read/index.html">Read online</a><a href="{ref}read/index.html#pdf">{'Revised PDF' if p['slug']=='w-rate' else 'PDF'}</a><a href="{ref+p['file']}" download>Download PDF</a><a href="{ref}citation.bib" download="{p['slug']}.bib">BibTeX</a><a href="{p["url"]}">Source</a></div></article>'''
  return intro+'<p class="fine">Dev Pratap Singh · CC BY 4.0 · <a href="https://github.com/DevSingh05/tensor-geometry/tree/'+lock['revision']+'">Source revision '+lock['revision'][:9]+'</a></p>'

@@ -63,3 +63,9 @@ Run the regular build and checker described above to generate the readers. To re
     python3 research-site/papers.py --tensor-repo ../tensor-geometry --portfolio /tmp/portfolio-papers-01
 
 The reader uses Mozilla PDF.js 5.4.624 under Apache 2.0. The license is in `reader/pdfjs-LICENSE.txt`. The two local browser bundles are classic-script builds of the npm package's `build/pdf.mjs` and `build/pdf.worker.mjs`, respectively. They load only when requested. HTTP pages use a worker and load the actual PDF. A file opened from disk uses a local script containing the identical bytes and a same-thread worker, so no server is required for a preview.
+
+## Testing the filter counts
+
+Each tab shows how many rows would appear if you chose that collection with the other filters intact. Each dropdown uses all filters except its own. The summary compares the visible rows with the full active collection. The “Show all” link above the results removes search and filter restrictions while keeping that collection.
+
+After a build, run `python3 research-site/check_filters.py` with Playwright for Python and Chromium installed. Set `CHROMIUM_PATH` to use a local Chromium binary. This optional check exercises every subject and collection on a narrow display.

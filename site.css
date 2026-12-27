@@ -108,7 +108,10 @@ kbd{font-size:13px;border:1px solid var(--line);border-radius:4px;padding:0 5px}
 .showing{margin-left:auto;display:flex;gap:5px;align-items:center;cursor:pointer}
 .showing input{width:15px;height:15px;accent-color:var(--accent)}
 #sort{font-size:14px;background:transparent;border:0;padding:4px}
-#context{font-size:14px;color:var(--fog);margin:0 0 16px}
+#context{font-size:14px;color:var(--fog);margin:0}
+.index-context:has(>:not([hidden])){margin:0 0 16px}
+#clear-filters{font-size:14px;color:var(--accent);text-decoration:underline;text-underline-offset:4px;padding:6px 0;margin-bottom:4px}
+.index-line{flex-wrap:wrap}
 .column-head,.item{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(175px,19%) minmax(166px,18%);column-gap:18px;align-items:baseline}
 .column-head{border-top:1px solid var(--ink);padding:10px 0 8px}
 .item,.pick{color:var(--ink);transition:background-color .12s}
@@ -321,16 +324,24 @@ kbd{font-size:13px;border:1px solid var(--line);border-radius:4px;padding:0 5px}
  .expanded .item:not(:has(.prior)){grid-template-columns:23px 1fr}
  .item:hover,.pick:hover,.item:target{box-shadow:none}
 }
+@media(max-width:430px){
+ .views{gap:0 8px;justify-content:space-between}
+ .views button{flex-direction:column;justify-content:center;gap:1px;padding:6px 0}
+ .views button span{font-size:12px}
+ .index-line{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+ .index-line #clear{justify-self:end}
+ .index-line .showing{grid-area:2 / 1;margin-left:0}
+ .index-line #sort{grid-area:2 / 2;justify-self:end;padding-right:0}
+}
 @media(max-width:385px){
  header nav{font-size:12px}
  .feature{padding:18px}
  .index-line{gap:6px;font-size:12px}
  .views{gap:1px 5px}
- .views button:nth-child(n+2) span{display:none}
  .views button{font-size:13px}
  .shelf h2{font-size:20px}.shelf a{font-size:13px}
  .fields{grid-template-columns:1fr}
- .filters select{font-size:14px}
+ .filters select{font-size:13px;padding:0 3px}
  .index-line #sort{max-width:92px;font-size:12px}
 }
 @media(max-width:344px){header nav{flex-wrap:wrap;gap:5px 11px}.query input{font-size:14px}.views{gap:0 4px}.lead h1{font-size:42px}.index-line{flex-wrap:wrap}}

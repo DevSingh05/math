@@ -1,0 +1,553 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.7in,centering,headsep=18pt]{geometry}
+\definecolor{ink}{HTML}{184F56}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Dev Pratap Singh},pdftitle={Monochromatic progressions in automatic words}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{A_w}
+\newcommand{\D}{\mathcal D}
+\newcommand{\val}[1]{[#1]_q}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lbl}[1]{\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\linespread{1.08}
+\setlength{\parskip}{2.8pt plus 0.4pt}
+\title[Monochromatic progressions in automatic words]{Monochromatic progressions in automatic words}
+\author{Dev Pratap Singh}
+\date{27 December 2026\quad$\cdot$\quad Working paper}
+\begin{document}
+
+\begin{abstract}
+For an automatic word $w$, let $A_w(d)$ be the supremum of the lengths
+of its monochromatic arithmetic progressions of step $d$.
+We prove that $A_w(d)\ge c d^\alpha$ for infinitely many $d$, for
+some $c,\alpha>0$. If each $A_w(d)$ is finite, we give a polynomial
+upper bound. In a prime-power base its exponent is the maximum output
+multiplicity on minimum images of the automaton. In particular, uncoded
+fixed points of prime-power length then satisfy a linear upper bound.
+For the six-letter substitution in the outlook of Aedo, Grimm, Ma\~nibo,
+Nagai and Staynova we determine the exact maximum at difference $2^n+2$.
+It is $2^{n-2}+3$ for every $n\ge7$.
+\end{abstract}
+\maketitle\enlargethispage{1\baselineskip}
+
+\sect{The question}
+For an infinite word $w\colon\N\to\mathcal A$ over a finite alphabet, put
+\[
+ \A(d)=\sup\{k\ge1:\ \exists a\ge0,\ w(a)=w(a+d)=\cdots=w(a+(k-1)d)\}.
+\]
+The starting point is unrestricted. An infinite supremum allows different
+starts for different lengths. Erd\H{o}s problem~187 asks how fast these
+lengths must grow along some sequence of steps for an arbitrary
+two-coloring. The construction in Davis's collection \cite{Davis} exhibits a coloring with
+$O(\log d/\log\log d)$ growth. We show that every automatic coloring
+exceeds every subpolynomial bound along a subsequence. This leaves the
+unrestricted rate problem open.
+
+Aedo et al.\ \cite{Aedo} obtain polynomial subsequences for bijective
+and spin substitutions under their respective hypotheses. In the
+bijective case they give the group-exponent construction
+\cite[Proposition~8 and Remark~9]{Aedo} and, for Abelian column groups,
+upper bounds that are linear at prime-power length
+\cite[Propositions~25 and~27]{Aedo}. Their Section~5 discusses the
+obstacle when columns can merge letters. In their example the transition maps on six letters are singular,
+and Figure~8 suggests large values at $d=2^n+2$. We recover permutations
+by returning to the image of a word of minimum rank. Those same
+permutations control how quickly reachable states spread across residue
+classes. For the precise value in Figure~8 we use a separate argument
+about binary carries.
+
+Group extensions also occur in the structure theory of automatic
+sequences \cite[Section~5]{BKM}. Exact lengths for other digital words,
+including the Rudin--Shapiro word, are studied in \cite{Sob}. Our arguments
+use elementary finite-state methods. The bounds refer to a chosen
+presentation, so changing the automaton can change the exponents.
+
+\newpage
+\sect{Returning to a minimum image}
+Fix a base $q\ge2$ and put $\D=\{0,\ldots,q-1\}$. A deterministic finite
+automaton with output has states $Q$, initial state $p$, transitions
+$s\mapsto sV$ on digit words $V$ read most significant digit first, and
+output $\tau\colon Q\to\mathcal A$. For $n>0$, $w(n)$ is the output
+after reading the canonical expansion of $n$. We can assign $w(0)$
+separately. In what follows $Q$ denotes only the states reachable after a
+prefix with nonzero first digit, a set closed under transitions. Write $\val{V}$ for the
+value of a digit word, allowing zero padding inside a longer expansion.
+
+Choose a word $U$, possibly empty, minimizing $|QU|$, and set
+\[
+       S=QU,\qquad r=|S|,\qquad u=|U|.
+\]
+For every digit word $V$, the set $S VU=Q U V U$ is contained in $S$ and
+has at least $r$ elements by minimality. Hence $s\mapsto sVU$ permutes
+$S$. Let $e$ be the least common multiple of the orders of these
+permutations. In particular $e$ divides $\operatorname{lcm}(1,\ldots,r)$.
+
+\begin{theorem}\label{thm:lower}
+For each $m\ge1$ define
+\[
+ d_m=q^u\sum_{j=0}^{e-1} q^{j(m+u)} .
+\]
+Then $\A(d_m)\ge q^m$. If $e>1$, these steps strictly increase and
+$\A(d_m)\gg_w d_m^{1/(e-1)}$. If $e=1$, then $\A(q^u)=\infty$.
+\end{theorem}
+
+\begin{proof}
+Choose the prefix $1U$. For $0\le v<q^m$, let $V$ be its $m$-digit
+representation, padded on the left. Every word
+\[
+                          1U(VU)^e
+\]
+ends at the state after $1U$, since the part in parentheses acts as a
+permutation whose order divides $e$. Replacing all copies of $V$ by zeros
+subtracts exactly $v d_m$ from its numerical value. Thus these $q^m$
+integers form one monochromatic progression. For $e>1$, the largest
+summand in $d_m$ is within a constant factor of the sum, which gives the
+bound. For $e=1$ the same step works for arbitrarily large $m$.
+\end{proof}
+
+If $\A(d)=\infty$, taking every $j$th term shows that $\A(jd)=\infty$
+for all positive $j$. Thus even the exceptional case in
+Theorem~\ref{thm:lower} gives unbounded differences.
+
+\lbl{Output multiplicity}For the upper bound define
+\[
+ \mu=\max_{\substack{R=QV,\ |R|=r\\c\in\mathcal A}}
+                       |R\cap\tau^{-1}(c)|.
+\]
+If $\mu=r$, the corresponding suffix $V$ forces a constant output
+after every positive prefix, giving $\A(q^{|V|})=\infty$. Consequently
+$\mu\le r-1$ whenever all fixed-step maxima are finite. If distinct
+states have distinct outputs, then $\mu=1$.
+
+\newpage
+\sect{Spreading across residues}
+Fix $s\in S$ and let $B_i(x)=\{sV\in S:|V|=i,\ \val{V}\equiv x\pmod m\}$.
+A sufficiently long stretch of digits either gives many states at each
+residue or gives one common state on a subgroup.
+
+\begin{lemma}\label{lem:spread}
+Suppose $(m,q)=1$. There is a length
+\[
+ L\le (\mu+1)\lceil\log_q m\rceil+(2\mu+1)u+\mu
+\]
+at which one of the following holds.
+\begin{enumerate}
+\item Every $B_L(x)$ contains at least $\mu+1$ states.
+\item There are $t\in S$ and $g\mid m$, with $g\le r$, such that
+$t\in B_L(x)$ for all multiples $x$ of $g$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $m=1$ use the second alternative with $L=0$. Otherwise put
+$f_i=\max_x|B_i(x)|$, $M=u+\lceil\log_q m\rceil$ and $b=u+1$.
+Start at $i=0$, with $f_i=1$. From a maximizing residue append a length-$M$
+word $VU$. We can reach every target residue because $\val{V}$ ranges over
+representatives of all residues and $q^u$ is invertible. The states stay
+distinct under this permutation of $S$. Thus
+\[
+                     |B_{i+M}(x)|\ge f_i\qquad\text{for every }x.
+\]
+If $f_i>\mu$, take $L=i+M$ and use the first alternative. Otherwise, if
+$f_{i+M+b}>f_i$, replace $i$ by $i+M+b$ and repeat. At most $\mu$ such
+replacements are possible. In the remaining case set $L=i+M$, so
+$f_{L+b}\le f_i$. In each case $L\le\mu(M+b)+M$.
+
+For $a=0,1$, write $\pi_a$ for the permutation of $S$ induced by $aU$.
+Appending $aU$ sends residue $x$ to
+$F_a(x)=q^b x+a q^u+\val{U}$. We have
+\[
+ \pi_a B_L(x)\subseteq B_{L+b}(F_a(x)).
+\]
+The left side has size at least $f_i$ and the right side has size at
+most $f_i$. Equality for both choices of $a$ and
+$F_0(x+q^{-1})=F_1(x)$ give
+\[
+               B_L(x+q^{-1})=\pi_0^{-1}\pi_1 B_L(x).
+\]
+Here the inverse is modulo $m$. Take $t\in B_L(0)$ and let $\ell\le r$ be
+its cycle length under $\pi_0^{-1}\pi_1$. Then $t\in B_L(j\ell q^{-1})$
+for every $j\ge0$. These residues form precisely the multiples of
+$g=\gcd(\ell,m)$.
+\end{proof}
+
+The second part of each round uses only $0U$ and $1U$. This keeps the
+cost per increase of $f_i$ to $\lceil\log_q m\rceil+O(1)$ digits.
+
+\newpage
+\sect{A uniform upper bound}
+Write $d=bm$ where every prime factor of $b$ divides $q$ and $(m,q)=1$.
+Put $h=\min\{j\ge0:b\mid q^j\}$.
+
+\begin{theorem}\label{thm:up}
+If $\A(d)<\infty$ for every $d\ge1$, then
+\[
+                    \A(d)\ll_w (q^h/b)\,m^\mu .
+\]
+The implied constant may depend on the chosen automaton.
+\end{theorem}
+\begin{proof}
+For each suffix $W$ let $\tau_W(t)=\tau(tW)$. Only finitely many maps
+occur. Choose one representative $W'$ for each map. There is a constant
+$H$ with the following property. For any $t\in Q$, any such map,
+$1\le g\le r$, any residue $y$ modulo $g$, and any $k\ge H$, the outputs
+\[
+               \tau_W(tZ),\quad |Z|=k,\quad \val{Z}\equiv y\pmod g
+\]
+include at least two colors. Indeed take any positive prefix reaching $t$
+and append $Z W'$ to it. These indices form a progression of step
+$gq^{|W'|}$ and length at least $\lfloor q^k/g\rfloor$. The assertion
+follows by finiteness of the maxima for these finitely many steps.
+
+Let $J$ be the length bound in Lemma~\ref{lem:spread}, and set
+$N=u+J+H+h$. Consider any aligned block $[Pq^N,(P+1)q^N)$ with $P\ge1$,
+and target any residue modulo $d$. Use the expansion of $P$ followed
+by $U$, reaching some $s\in S$. Fix a final $h$-digit word $W$ matching
+the target modulo $b$. This is possible since $b\mid q^h$. To hit the
+target modulo $m$, the intervening $J+H$ digits need only have some
+prescribed value $x$ modulo $m$, since $q^h$ is a unit there.
+
+Apply the lemma at $s$. Write these digits as $VZ$ with $|V|=L$,
+$|Z|=k=J+H-L\ge H$. In the first alternative fix $Z$ arbitrarily.
+Choose $V$ at residue $q^{-k}(x-\val{Z})$ modulo $m$. The $\mu+1$
+available states remain distinct after $ZW$ since $SZW$ has size $r$.
+Their outputs cannot all agree by the definition of $\mu$.
+
+In the second alternative choose two $Z$ of residue $x$ modulo $g$
+giving different $\tau_W(tZ)$. For each one the required residue
+$q^{-k}(x-\val{Z})$ is a multiple of $g$, so a corresponding $V$ reaches
+$t$. For $m=1$ the residue condition is vacuous. Thus every target class
+has two colors in every such block.
+
+A monochromatic progression cannot span a complete positive-prefix block.
+An interval of $2q^N$ consecutive nonnegative integers contains such a
+block. Hence $\A(d)\le 1+2q^N/d\ll_w(q^h/b)m^\mu$.
+\end{proof}
+
+\newpage
+\sect{Consequences and a finite test}
+For a general base, $h\le\lceil\log_2 b\rceil$, and consequently
+$q^h/b\le q b^{\log_2 q-1}$. Theorem~\ref{thm:up} is therefore polynomial
+in $d$. If $q$ is a prime power, then $q^h/b\le q$. For a fixed point
+of a constant-length substitution, take letters as states and the
+successive columns as digit transitions. The output map is the identity.
+
+\begin{corollary}
+For an uncoded fixed point of a substitution of prime-power length, either
+some fixed step admits arbitrarily long monochromatic progressions, or
+$\A(d)=O_w(d)$ for every $d$. In the latter case, if $r=2$, then
+$\limsup_{d\to\infty}\A(d)/d$ is positive and finite.
+\end{corollary}
+\begin{proof}
+Here $\mu=1$. When $r=2$, the only possible exponents $e$ are $1$ and $2$.
+Theorem~\ref{thm:lower} rules out $1$ under the finiteness hypothesis and
+gives the matching subsequence for $2$.
+\end{proof}
+
+\lbl{Deciding the hypothesis}The first paragraph of the upper-bound
+proof used only steps in the finite set
+\[
+          \mathcal T=\{gq^{|W'|}:1\le g\le r,\ W'
+                          \text{ a representative of a suffix map}\}.
+\]
+Thus every $\A(d)$ is finite if and only if each $\A(D)$ for
+$D\in\mathcal T$ is finite. The minimum rank and the suffix maps can be
+found by enumerating the finite semigroup of digit transformations,
+including the identity.
+
+For completeness we describe the fixed-$D$ test. For $t\in Q$ and
+$x\in\Z/D\Z$ let $C_i(t,x)$ be the set of outputs obtained after $i$
+digits from $t$ with digit value $x$ modulo $D$. Initialize
+$C_0(t,0)=\{\tau(t)\}$ and the other entries to the empty set. Splitting
+off the first digit gives
+\[
+                C_{i+1}(t,x)=
+          \bigcup_{a\in\D} C_i(ta,x-aq^i).
+\]
+The table together with $q^i\bmod D$ evolves deterministically on a
+finite space, so its eventual cycle can be computed. A singleton entry
+in that cycle gives $\A(D)=\infty$ by taking positive prefixes reaching
+the indicated state and letting $i$ grow along the cycle. Conversely,
+arbitrarily long step-$D$ progressions span aligned blocks of arbitrarily
+large order. The occupied residue in each block gives a singleton for
+that order, forcing a singleton on the cycle. This test concerns
+arbitrarily long finite progressions. It does not require a common start.
+
+\newpage
+\sect{The six-letter example}\label{sec:six}
+Let $w$ be either fixed point of the substitution in \cite[Section~5,
+Eq.~(5)]{Aedo},
+\[
+ a\mapsto ad,\quad b\mapsto bc,\quad c\mapsto ea,\quad
+ d\mapsto ab,\quad e\mapsto bf,\quad f\mapsto ba .
+\]
+Every letter is reachable from $a$ and can reach $a$, and $a$ has a
+self-loop. The substitution is primitive. In particular the two fixed
+points have the same factors, since every prefix of one occurs inside
+an iterate of its seed, and that seed occurs in the other fixed point.
+It suffices to work with the seed $a$.
+The four pairs $\{a,b\},\{c,d\},\{a,e\},\{d,f\}$ are mapped among
+themselves by both columns, with their two letters staying distinct.
+The word $00$ has image $\{a,b\}$, hence $r=2$.
+
+\begin{theorem}\label{thm:exact}
+For either seed and every $n\ge7$,
+\[
+                       \boxed{\ \A(2^n+2)=2^{n-2}+3\ }.
+\]
+\end{theorem}
+
+\lbl{Two signs}Define $X(t)$ to be $+1$ on letters $a,d$ and $-1$
+elsewhere, and $Y(t)$ to be $+1$ on $a,c,f$ and $-1$ elsewhere, evaluated
+at position $t$. Reading the two columns gives
+\begin{equation}\label{eq:sign}
+\begin{aligned}
+ X(2t)&=X(t),& X(2t+1)&=Y(t),\\
+ Y(2t)&=X(t),& Y(2t+1)&=-X(t).
+\end{aligned}
+\end{equation}
+In particular $w(2t)=a$ exactly when $X(t)=+1$. Appending a zero to
+the binary input maps $(X,Y)$ to $(X,X)$, and appending two ones negates
+both signs. Starting at $(1,1)$, this gives
+\[
+                 X(t)=(-1)^{\sum_R\lfloor |R|/2\rfloor},
+\]
+where $R$ ranges over maximal runs of ones in the binary expansion of $t$.
+
+Put $m=n-1$, $P=2^m$, $H=P/2$ and $E=P+1$, so the step is $2E$.
+An odd-start progression of eight terms meets both $1$ and $3$ modulo
+$8$. The possible letters there are respectively $\{c,d\}$ and
+$\{a,b\}$. An even-start progression of eight terms meets $0$ modulo $4$
+and $2$ modulo $16$, where the letters lie in $\{a,b\}$ and $\{a,e\}$.
+These facts follow by reading the corresponding suffixes $001,011,00$
+and $0010$ in the two columns. Thus every monochromatic run of at least
+eight terms must consist of $a$'s at even indices. After halving the
+indices we seek a run of $X=+1$ at step $E$.
+
+\newpage
+\sect{How a run can cross a binary boundary}
+Two local restrictions follow from~\eqref{eq:sign}. Writing $A=X(v)$
+and $B=Y(v)$ gives
+\[
+             (X(4v+i))_{i=0}^3=(A,A,B,-A).
+\]
+In particular the four entries starting at $8v$ have the form
+$(C,C,C,-C)$.
+
+\begin{lemma}\label{lem:matches}
+Two identical length-$11$ factors of $X$ start at positions congruent
+modulo $4$. No length-$9$ factor of $X$ is a factor of $Y$.
+\end{lemma}
+\begin{proof}
+Every interval of length $11$ contains a four-term block beginning at
+a multiple of $8$. A matching block cannot begin at $1$ modulo $4$,
+where the first and third signs are opposite, or at $2$ modulo $4$,
+where the third and fourth signs agree. Interchanging the two factors
+excludes a displacement of $3$ modulo $4$.
+
+In any nine consecutive entries of $X$ there are equal adjacent pairs
+starting at both parities. Indeed among the eight possible starts there
+is one each at $0$ and $1$ modulo $8$. In $Y$ every even-start pair is
+opposite.
+\end{proof}
+
+\lbl{Block decomposition}Write a halved index uniquely as
+$Pz+tE=P(z+t)+t$, with $0\le t<P$. As the run advances, $t$ increases
+by one, wrapping to zero and increasing $z$ by $E$ on each wrap. At
+nonnegative indices the leading bits represent $z+t\ge0$. The low
+$m$ bits represent $t$. The run formula for $X$ gives
+\begin{equation}\label{eq:halves}
+ X(Pz+tE)=
+ \begin{cases}
+ X(z+t)X(t),&0\le t<H,\\
+ Y(z+t)X(t-H),&H\le t<3P/4.
+ \end{cases}
+\end{equation}
+In the first range the low word begins with $0$. In the second it begins
+with $10$, which sends $(X,Y)$ to $(Y,Y)$.
+
+Suppose a run of $H+4$ positive signs exists. By the lemma it can use
+at most eight consecutive positions in the second range. This range
+has length $H/2\ge16$, so it separates successive first halves. The run
+must meet exactly one first half. Indeed the entire gap between first
+halves has length $H$, and crossing it is impossible. If the run extends
+on both sides of the chosen first half it contains all of it. Otherwise
+at most $H/2+8$ terms lie outside. Thus there are at least $H/2-4\ge12$
+consecutive matches $X(z+t)=X(t)$ in that half. By
+Lemma~\ref{lem:matches}, $z\equiv0\pmod4$.
+
+\newpage
+\sect{The three extra terms}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:exact}]
+Keep the first half located in the preceding section, and now let $j$
+run over all integers for which $Pz+jE$ is nonnegative.
+
+\emph{Right endpoint.} At $j=H,H+1$ the factors $X(j-H)$ in
+\eqref{eq:halves} are both positive. The factors $Y(z+H)$ and
+$Y(z+H+1)$ are opposite since $z+H$ is even. At most one more term
+can be included on the right.
+
+\emph{Left endpoint.} To include three terms on the left requires
+$z\ge4$. Write $z=4v+4$. The decompositions at $j=-2,-3$ have the
+following high and low parts, where $1^a$ denotes $a$ successive ones.
+\[
+\begin{array}{ccll}
+\toprule
+ j & \lfloor(Pz+jE)/P\rfloor & \text{low }m\text{ digits}
+                         & X(Pz+jE)\\
+\midrule
+ -2 &4v+1& 1^{m-1}0  & X(v)(-1)^{\lfloor m/2\rfloor}\\
+ -3 &4v  & 1^{m-2}01 & X(v)(-1)^{\lfloor(m-2)/2\rfloor}\\
+\bottomrule
+\end{array}
+\]
+In the first line the last high bit joins the low run. In the second
+line the trailing one is isolated. The signs are opposite. Hence at
+most two terms can be added on the left. This contradicts the proposed
+length $H+4$.
+
+\emph{Attainment.} Put $b=2\lfloor m/2\rfloor+2$ and $z=2^b$.
+For $0\le j<H$ the binary digits of $z$ and $j$ in $z+j$ are
+separated by a zero, so $X(z+j)=X(j)$. For $j=H$,
+$Y(z+H)=X((z+H)/2)=+1$, since the two set bits are separated.
+For $j=-1$ the high part is $z-2$ and the low word is $1^m$.
+For $j=-2$ the high part is $z-3$ and the low word is $1^{m-1}0$.
+The exponents of $-1$ are respectively
+\[
+ \lfloor(b-1)/2\rfloor+\lfloor m/2\rfloor,\qquad
+ \lfloor(b-2)/2\rfloor+\lfloor m/2\rfloor .
+\]
+Both are even. Thus $j=-2,-1,\ldots,H$ gives exactly $H+3$ letters
+$a$ at indices $2(Pz+jE)$, as required.
+\end{proof}
+
+\lbl{Example}For $n=7$ one has $P=64$, $z=256$ and $E=65$. The
+$35$ terms starting at $32508$ with difference $130$ are all $a$.
+The endpoint argument rules out $36$ terms at any start.
+
+\newpage
+\sect{A bound for every difference in the example}
+Here we verify the finiteness hypothesis in Theorem~\ref{thm:up}
+directly, with an explicit constant. Write $W(t)=(X(t),Y(t))$ and
+$\Delta(C)=(C,C)$ for a sign $C$. Opposite pairs stay opposite on
+appending the same binary suffix, by~\eqref{eq:sign}.
+
+\begin{lemma}\label{lem:opp}
+For every positive odd $h$, each interval of $33$ consecutive
+nonnegative integers contains $t$ such that $W(t+h)=-W(t)$.
+\end{lemma}
+\begin{proof}
+We may exchange the two intervals being compared and use a signed
+shift, so the shift is $1$ or $5$ modulo $8$. For $i=0,2,3,4,6$,
+respectively, $W(8s+i)$ is $\Delta$ applied to
+\[
+                  X(s),\quad X(s),\quad -X(s),\quad Y(s),\quad -X(s).
+\]
+These identities follow by applying~\eqref{eq:sign} three times.
+
+For a shift $8v+5$, use two positions $8s+3$ and $8s+6$ inside the
+interval. Their source values agree and their targets are at offsets
+$0$ and $3$ of block $s+v+1$, with opposite values.
+
+For a shift $8v+1$, take $8s+2$ and $8s+3$ with $s+v\equiv1\pmod4$.
+The required start is one residue modulo $32$, so both positions fit
+in the interval. Their source values are opposite. The targets have
+offsets $3,4$ of block $s+v$ and agree because
+$Y(4j+1)=-X(4j+1)$. In each case at least one comparison gives
+opposite pairs.
+\end{proof}
+
+\begin{corollary}
+For $d=2^\nu h$ with $h$ odd, put $Q=2^{\lceil\log_2 h\rceil}$. Then
+$\A(d)\le Q+64$ for the six-letter word.
+\end{corollary}
+\begin{proof}
+Suppose $Q+65$ terms are monochromatic. Their low $\nu$ bits are fixed.
+After deleting those bits write the indices as $x_i=x_0+ih$. The
+$65$ block indices $\lfloor x_i/Q\rfloor$, $0\le i\le64$, visit at
+least $33$ consecutive values, since $Q/2<h\le Q$. By the lemma one
+such value $t$ has $W(t+h)=-W(t)$. Take its index $i$. The integers
+$x_i$ and $x_{i+Q}$ have identical residues modulo $Q$ and block
+indices $t,t+h$. Appending their common low bits and then the original
+$\nu$ bits preserves opposition. The two original letters therefore
+have opposite $X$ signs, a contradiction.
+\end{proof}
+
+\newpage
+\sect{Independent finite checks}
+The first verification program evaluates the exact
+maximum for one step at a time. It uses the substitution itself,
+without the signs or the endpoint argument. Starting from each seed, it
+closes the set of legal letter pairs under substitution. Both seeds give
+the same fourteen pairs.
+
+For a block of length $B=2^j$ generated from one letter, sample each
+residue modulo $d$. Store the sample length, first and last letters,
+constant prefix and suffix lengths, and the longest constant run.
+When concatenating two blocks, residue $i$ in the first continues at
+residue $i-B$ in the second. A run crossing the boundary is precisely
+the join of a suffix and a prefix with matching letters. This computes
+the summaries recursively.
+
+Let $M$ be the largest run in the two-block words from all legal pairs
+at level $j$. Every such pair occurs, so $\A(d)\ge M$. Once $Md\le B$,
+a progression of $M+1$ terms would have span at most $B$ and hence fit
+in two consecutive aligned blocks. This certifies $\A(d)=M$ globally.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$n$&0&1&2&3&4&5&6&7\\
+$\A(2^n+2)$&2&5&4&8&7&11&19&35\\
+\midrule
+$n$&8&9&10&11&12&13&14&\\
+$\A(2^n+2)$&67&131&259&515&1027&2051&4099&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular the formula also holds for $4\le n\le6$ by these finite
+checks. It fails at $n=3$. The proof for $n\ge7$ uses no computation.
+
+The second program directly materializes blocks for
+$d=1,\ldots,66$, checks the local sign restrictions on all legal
+windows, and tests Lemma~\ref{lem:spread} on $18{,}954$ parameter
+choices across $1{,}065$ small transition tables. These finite tests
+do not establish the lemma for general automata.
+
+\medskip
+{\small\noindent\textbf{Acknowledgment.} AI tools, including Astra, were used for computation and drafting of the paper.\par}
+
+\begin{thebibliography}{9}
+\bibitem{Aedo}
+I. Aedo, U. Grimm, N. Ma\~nibo, Y. Nagai and P. Staynova,
+\emph{Monochromatic arithmetic progressions in automatic sequences with
+group structure}, J. Combin. Theory Ser. A \textbf{203} (2024), 105831.
+\href{https://arxiv.org/abs/2302.12908}{arXiv:2302.12908}.
+\bibitem{BKM}
+J. Byszewski, J. Konieczny and C. M\"ullner,
+\emph{Gowers norms for automatic sequences},
+Discrete Analysis (2023), Paper No.~4.
+\href{https://arxiv.org/abs/2002.09509}{arXiv:2002.09509}.
+\bibitem{Davis}
+C. Davis (collection), prepared by OpenAI Codex,
+\emph{Cohen's logarithmic question on monochromatic progressions},
+\href{https://itsdavis.com/solved-conjectures/results/erdos-187-cohen/}
+{online proof and verification record}, 2026.
+See also \href{https://www.erdosproblems.com/187}{Erd\H{o}s problem~187}.
+\bibitem{Sob}
+B. Sobolewski, \emph{On monochromatic arithmetic progressions in binary
+words associated with pattern sequences}, Theoret. Comput. Sci.
+\textbf{1018} (2024), 114815.
+\href{https://arxiv.org/abs/2204.05287}{arXiv:2204.05287}.
+\end{thebibliography}
+\end{document}
+

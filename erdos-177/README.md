@@ -1,6 +1,6 @@
 # Sign sequences with square-root progression discrepancy: counts, local laws and a vector solution
 
-**Dev Pratap Singh** · Preprint v1 · 27 December 2026 · 65 pages
+**Dev Pratap Singh** · Preprint v1 · 27 December 2026 · 65 pages · [Hexagon 2612.09297v1](https://hexagonmath.org/2612.09297v1)
 
 [Paper (PDF)](Endpoint-Counting.pdf) · [LaTeX source](source/) · [Source archive (ZIP)](Endpoint-Counting-Hexagon.zip) · [Verification files](https://github.com/DevSingh05/math/tree/0ac8f8106dccb42c01ca2364d17ea5b4011518e4/erdos-177)
 

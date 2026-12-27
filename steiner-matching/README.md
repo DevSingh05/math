@@ -1,6 +1,6 @@
 # A sharp matching bound for the Steiner lengths of tetrahedral faces
 
-Dev Pratap Singh · Manuscript dated 25 December 2026 · Preprint
+Dev Pratap Singh · Manuscript dated 25 December 2026 · Preprint · Submitted to Hexagon as 2612.09457
 
 [Paper (PDF)](Steiner-Matching.pdf) · [LaTeX](Steiner-Matching.tex) · [Source ZIP](Steiner-Matching-Hexagon.zip) · [Checksums](SHA256SUMS)
 

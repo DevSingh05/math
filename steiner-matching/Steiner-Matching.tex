@@ -1,0 +1,524 @@
+% Compile twice with pdfLaTeX. Both figures and all bibliography entries are inline.
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[total={6.28in,8.96in},centering,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={A sharp matching bound for the Steiner lengths of tetrahedral faces},
+ pdfauthor={Dev Pratap Singh},pdfsubject={Convex geometry and geometric inequalities},
+ pdfkeywords={Steiner length, tetrahedron, matching, first intrinsic volume}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\gap}{\Delta}
+\newcommand{\kap}{\kappa}
+\newcommand{\cyc}{\mathrm{cyc}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\per}{per}
+\definecolor{accent}{gray}{0.18}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\title[Steiner lengths of tetrahedral faces]{A sharp matching bound for the\\ Steiner lengths of tetrahedral faces}
+\author{Dev Pratap Singh}
+\date{December 25, 2026}
+\subjclass[2020]{Primary 52A40. Secondary 51M16, 52A38}
+\keywords{Steiner length, first intrinsic volume, perfect matching, tetrahedron}
+\begin{abstract}
+For four Euclidean points we compare the sum of the Steiner lengths of the four triples with four times the first intrinsic volume of the convex hull. We prove that the difference is at least $4-2\sqrt{2+\sqrt3}$ times the length of a minimum perfect matching. Equality holds precisely for a square or two coincident pairs. The coefficient remains optimal for nondegenerate tetrahedra, although none attains it. In the plane we fix the edge directions and reduce the problem to quadrilaterals circumscribed about a circle. A local estimate at each vertex then yields the sharp bound by cancellation. In three dimensions we exclude a nonplanar extremum by shortening the three edges incident to one vertex.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+The four face semiperimeters of a tetrahedron sum to the total length of its six edges. What happens if we replace each semiperimeter by the length of a shortest network joining the three vertices of that face? We show that the four lengths together satisfy a sharp bound in terms of the convex hull and a minimum pairing.
+
+Let $P=(P_1,P_2,P_3,P_4)$ be a list of Euclidean points, with repetitions allowed. Its affine span has dimension at most three. For a triple define its Steiner length by
+\[
+ S(A,B,C)=\min_z\bigl(\|A-z\|+\|B-z\|+\|C-z\|\bigr).
+\]
+The junction may be chosen in the triangle by projection. The formula follows by straightening the three paths from the common junction of a tree joining the terminals.
+
+Write $d_{ij}=\|P_i-P_j\|$ and let $P\setminus i$ denote the triple obtained by deleting label $i$. Put
+\begin{align*}
+ B(P)&=\sum_{i=1}^4 S(P\setminus i),&
+ V(P)&=V_1(\conv P),\\
+ M(P)&=\min\{d_{12}+d_{34},\,d_{13}+d_{24},\,d_{14}+d_{23}\},&
+ \gap(P)&=4V(P)-B(P).
+\end{align*}
+The first intrinsic volume $V_1$ gives a segment its length and a planar polygon half its perimeter. Thus $M(P)$ is the least total length of a pairing of the four labels.
+
+\begin{theorem}\label{main}
+For every list of four Euclidean points,
+\begin{equation}\label{mainineq}
+ B(P)+\kap M(P)\le 4V(P),\qquad \kap=4-2\sqrt{2+\sqrt3}.
+\end{equation}
+Equality holds precisely when the points form a square or, after relabeling,
+$P_1=P_2$ and $P_3=P_4$. The coefficient $\kap$ is best possible even on restricting to affinely independent lists.
+\end{theorem}
+
+In particular, if $4V(P)-B(P)\le\varepsilon$, the labels admit a pairing of total length at most $\varepsilon/\kap$. Equality in the weaker bound $B\le4V$ requires two coincident pairs. For two pairs at distance $d$, we have $B=4d$, $V=d$ and $M=0$, including the case $d=0$.
+
+\subsection{The square and sharpness}
+For a unit square, each triple is a right isosceles triangle of Steiner length $\sqrt{2+\sqrt3}$ by Lemma~\ref{triangle}. Since $V=M=2$, the ratio $\gap/M$ equals $\kap$. Lift one corner a distance $h>0$ perpendicular to the plane, as in Figure~\ref{fig:square}. The resulting lists are affinely independent and their ratios tend to $\kap$ as $h\downarrow0$, by continuity of $S$, $M$ and $V_1$ \cite[Chapter~4]{Sch}. It remains to prove the lower bound for $\gap$ and to determine its equality cases.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05,line join=round,font=\small]
+\foreach \off/\lift in {0/0,5.4/1.0}{
+\begin{scope}[xshift=\off cm]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2.6,0);
+\coordinate (C) at (3.65,1.35);
+\coordinate (D) at (1.05,1.35);
+\coordinate (H) at (1.05,1.35+\lift);
+\ifdim\lift pt>0pt
+\draw[gray,densely dashed] (A)--(D)--(C);
+\draw[gray,densely dashed] (D)--(H) node[midway,right,black] {$h$};
+\draw[thin] (A)--(C) (B)--(H);
+\node[above left,inner sep=2pt] at (D) {$D$};
+\node[above] at (H) {$D_h$};
+\else
+\draw[thin] (A)--(C);
+\node[above] at (D) {$D$};
+\fi
+\draw (B)--(C) (A)--(H);
+\draw[line width=1.35pt] (A)--(B) (H)--(C);
+\foreach \V in {A,B,C,H} \fill (\V) circle(1.35pt);
+\node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$};
+\end{scope}}
+\end{tikzpicture}
+\caption{A square and a nondegenerate tetrahedron approaching it, drawn in oblique projection. The thick edges form a minimum matching of length $2$ on the left and $1+\sqrt{1+h^2}$ on the right.}\label{fig:square}
+\end{figure}
+
+\subsection{Comparison with edge-length bounds}
+Let $L(P)=\sum_{i<j}d_{ij}$. For convex quadrilaterals, the bound $L\le4V$ follows from Larcher and Pillichshammer \cite[Theorem~1]{LP} with $n=4$ and $f(t)=t$. Their two-cluster limit is the same configuration of two coincident pairs. For the related planar quantity $L-3V$, see Notik \cite[Lemma~1 and Theorems~3 and~5]{Notik}.
+
+The edge bound extends to all four-point lists by projection. On a line, each cut between successive projected points separates at most four pairs. Integration over the cut positions gives a sum of distances at most four times the projected range. Averaging over directions with the normalization that preserves segment lengths gives $L\le4V$ by the mean-width formula \cite[Chapter~4]{Sch}. Related cut and spectral formulations appear in \cite[Section~9.1]{Cut} and \cite[Lemma~3.2]{Zhou}.
+
+For a triangle of semiperimeter $\sigma$ one has
+$(\sqrt3/2)S\le\sigma\le S$ by the three-point Steiner subratio \cite[Section~13 of the preprint]{IT} and the triangle inequality. Summing over the four triples gives
+\[
+ L\le B\le\frac{2}{\sqrt3}L\le\frac{8}{\sqrt3}V .
+\]
+Thus the individual triangle comparison loses a factor $2/\sqrt3$ in the leading constant. The proof of \eqref{mainineq} uses all four triples together.
+
+\subsection{Outline}
+Section~\ref{sec:reduction} reduces the planar problem to a quadrilateral tangent to a circle. Section~\ref{sec:corner} proves a bound at each corner whose additional terms cancel on summation. In Section~\ref{sec:spatial} a spherical estimate controls a deformation that excludes all nonplanar maximizers. Section~\ref{sec:application} gives an application to Euclidean spectral points. The proof of Theorem~\ref{main} uses only Euclidean and spherical geometry and elementary analysis.
+
+\section{Reduction of the planar problem}\label{sec:reduction}
+
+We first record the properties of Steiner length used in both the planar and the spatial arguments. Throughout the proof, $AB$ denotes the distance from $A$ to $B$.
+
+\begin{lemma}\label{triangle}
+The function $S$ is jointly convex in the three terminals and is $1$-Lipschitz in each terminal separately. In a nondegenerate triangle with side lengths $a,b,c$ and area $K$, if an angle is at least $120^\circ$, then $S$ is the sum of the adjacent side lengths. Otherwise
+\begin{equation}\label{tri}
+ S^2=(a^2+b^2+c^2+4\sqrt3 K)/2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For convexity, interpolate two minimizing junctions along with the two triples of terminals and use the triangle inequality. Moving a single terminal by distance $h$ changes the objective at any fixed junction by at most $h$, which proves the Lipschitz assertion.
+
+A vertex minimizes the objective if and only if all directional derivatives there are nonnegative. This is equivalent to the sum of the two unit vectors to the other vertices having norm at most one, or to the angle being at least $120^\circ$. At a nonterminal minimizer the three unit vectors sum to zero and hence meet at $120^\circ$. If their corresponding lengths are $u,v,w$, the cosine law and the area formula give
+\[
+ a^2+b^2+c^2=2(u^2+v^2+w^2)+uv+vw+wu,\quad
+ K=\tfrac{\sqrt3}{4}(uv+vw+wu).
+\]
+Substitution gives \eqref{tri}.
+\end{proof}
+
+\begin{lemma}\label{small}
+If $\conv P$ has at most three vertices, then \eqref{mainineq} holds. Equality is possible only for two coincident pairs.
+\end{lemma}
+\begin{proof}
+For collinear points in order $A,B,C,D$, each triple costs its span. Thus $\gap=AB+CD=M$, giving equality precisely when $M=0$.
+
+Now suppose $X$ lies in a closed nondegenerate triangle $ABC$. Relabel and rescale so $BC=1\le b=CA\le d=AB$. Write $F=S(A,B,C)$ and $\gap_X=\gap(A,B,C,X)$. Direct summation gives
+\[
+ \gap_A=2+b+d-2F,\qquad \gap_B=\gap_A+b-1,\qquad \gap_C=\gap_A+d-1.
+\]
+We claim that
+\begin{equation}\label{duplicate}
+ \gap_A\ge2-\sqrt3+\frac1{4b+2}.
+\end{equation}
+If the largest angle $C$ is at least $120^\circ$, then $d^2\ge b^2+b+1$ and $\gap_A=d-b\ge1/2$, which suffices. Otherwise put $t=(b+d)/2$ and $u=d-b$. By \eqref{tri} and Heron's formula,
+\[
+ F^2=t^2+\tfrac12+\tfrac14u^2+\tfrac{\sqrt3}{2}\sqrt{(4t^2-1)(1-u^2)}.
+\]
+Using $\sqrt{1-u^2}\le1-u^2/2$ gives a negative coefficient of $u^2$ since $t\ge1$. The value at $u=0$ therefore gives $F\le\sqrt{t^2-1/4}+\sqrt3/2$. Consequently
+\[
+ \gap_A\ge2-\sqrt3+2(t-\sqrt{t^2-1/4})\ge2-\sqrt3+\frac1{4t}.
+\]
+Since $d\le b+1$, this proves \eqref{duplicate}. In both cases
+\[
+ 2-\sqrt3+\frac1{4b+2}>\kap(2+b)-b+1\ge\kap(1+d)-b+1 .
+\]
+The strict comparison holds at $b=1$ since $2-\sqrt3+1/6>3\kap$, and the difference has derivative at least $1-\kap-1/9>0$.
+
+It follows that $\gap_X>\kap(1+AX)$ at $X=A,B,C$, using $d\ge b$ and $\gap_A\ge2-\sqrt3>\kap$. With the hull fixed, the function $\gap_X-\kap(1+AX)$ is concave in $X$ by Lemma~\ref{triangle}. It stays positive throughout the triangle. Pairing $X$ with $A$ gives $M\le1+AX$, as required.
+\end{proof}
+
+\begin{proposition}\label{reduce}
+To prove \eqref{mainineq} in the plane, it suffices to prove it for convex quadrilaterals circumscribed about a circle. If the square is the only equality case among such quadrilaterals, it is the only equality case among all strictly convex quadrilaterals.
+\end{proposition}
+\begin{proof}
+Take a strictly convex quadrilateral in cyclic order. Fix its directed unit edge
+vectors $v_1,\ldots,v_4$ and normalize its perimeter to one. Vary the lengths
+$\ell_i$ subject to
+\[
+ \ell_i\ge0,\qquad \sum_i\ell_i=1,\qquad \sum_i\ell_i v_i=0.
+\]
+These constraints give a segment. The three scalar equalities have rank
+three since the four distinct directions on the unit circle affinely span the
+plane. There is a strictly positive solution. For any positive solution, each directed side has both remaining vertices strictly on the same side of its line, since the directions turn cyclically through angles in $(0,\pi)$. Thus the quadrilateral is convex. At either endpoint some
+edge vanishes. Lemma~\ref{small} applies to these lists.
+
+The diagonals intersect, so their total length dominates either opposite-side
+sum by the triangle inequality. Hence $M=\min(\ell_1+\ell_3,\ell_2+\ell_4)$,
+also at the endpoints by continuity. The functional
+$\ell_1-\ell_2+\ell_3-\ell_4$ is nonconstant on the segment. Otherwise
+its coefficient vector would lie in the row span of the equalities, giving
+an affine function on the $v_i$ taking values $1,-1,1,-1$ in cyclic
+order. This is impossible since $[v_1,v_3]$ and $[v_2,v_4]$ intersect.
+
+Take supporting lines of a circle with the prescribed outward normals.
+Consecutive intersections give a circumscribed quadrilateral since every
+normal gap is below $\pi$. Its opposite-side sums agree by equal tangents
+from each vertex. After normalization this is the unique interior point where
+$M$ changes linear formula. On either resulting subsegment, $B+\kap M$ is
+convex in the lengths, because vertex positions are linear after fixing the
+first vertex. Meanwhile $4V$ is constant. The bound for the circumscribed quadrilateral and the two endpoints therefore implies the bound on the entire segment.
+
+
+Every positive length vector gives positive weight to the circumscribed point in this interpolation. Hence equality requires equality there. If that point represents a square, the original quadrilateral has four right angles.
+
+For a rectangle of sides $u,v>0$, each corner contributes to $\gap$ the amount
+\[
+ u+v-\sqrt{u^2+v^2+\sqrt3\,uv}
+\]
+by \eqref{tri}. At fixed $u+v$ this is strictly concave in $u$, since the square root is a Euclidean norm after an invertible linear change of variables, and distinct points on $u+v=\mathrm{const}>0$ cannot be positive multiples. Since $M=2\min(u,v)$ is linear on each side of the square, strict concavity excludes equality at any other positive rectangle.
+\end{proof}
+
+\section{A sharp bound at the four corners}\label{sec:corner}
+
+Consider a circumscribed quadrilateral with inradius one. Index its vertices cyclically and write $2t_i$ for the exterior turn at vertex $i$. Thus $0<t_i<\pi/2$ and $\sum_i t_i=\pi$. The tangent length from vertex $i$ is $x_i=\tan t_i$ (Figure~\ref{fig:corner}). Each side has length $x_i+x_{i+1}$, so that $M=\sum_i x_i$.
+
+Let $E_i$ be the sum of the two side lengths incident to $P_i$ minus $S(P_{i-1},P_i,P_{i+1})$. Choosing $P_i$ as junction shows $E_i\ge0$. Every side occurs twice, and each triple occurs once, whence
+\begin{equation}\label{eq:savings}
+ \sum_{i=1}^4 E_i=2\per(\conv P)-B(P)=\gap(P).
+\end{equation}
+At a square each $E_i$ equals $\kap x_i$. At an angle of at least $120^\circ$, however, $E_i$ vanishes. To account for the variation from one vertex to the next, we add two terms that vanish upon summation. Set
+\[
+ p=1-\cos(\pi/12),\qquad a=\sin(\pi/12),\qquad
+ b=\tfrac14,\qquad k=p(1+b)^2,\qquad U(x)=\frac{k}{x+b}.
+\]
+In particular, $4p=\kap$. The estimate we need is
+\begin{equation}\label{local}
+ E_i\ge 4p x_i+4a(t_i-\pi/4)+2U(x_i)-U(x_{i-1})-U(x_{i+1}).
+\end{equation}
+The linear term in the angles sums to zero by the total turn. Each $U(x_i)$ occurs with coefficient $2$ at its own vertex and $-1$ at each neighbor. The choice of $U$ allows the neighboring lengths to be eliminated by the arithmetic-geometric mean inequality.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.30,font=\small,line join=round]
+\coordinate (O) at (0,0);
+\coordinate (P) at ({1/cos(46)},0);
+
+
+\coordinate (T) at (46:1);
+\coordinate (D) at (-46:1);
+\path (T) ++(136:1.10) coordinate (A);
+\path (D) ++(-136:1.47) coordinate (C);
+\draw[gray] (O) circle (1);
+\draw[thin,densely dashed] (O)--(P) (O)--(T) (O)--(D);
+\draw[thin] (A)--(T) (C)--(D);
+\draw[line width=1.3pt] (T)--(P)--(D);
+\draw (0.41,0) arc (0:46:.41);
+\node at (23:.61) {$t_i$};
+\foreach \pt in {P,A,C,T,D,O} \fill (\pt) circle (1pt);
+\node[left] at (O) {$O$};
+\node[right] at (P) {$P_i$};
+\node[above] at (A) {$P_{i-1}$};
+\node[below] at (C) {$P_{i+1}$};
+\path (T)--(P) node[midway,above right] {$x_i$};
+\path (D)--(P) node[midway,below right] {$x_i$};
+\path (A)--(T) node[midway,above right] {$x_{i-1}$};
+\path (C)--(D) node[midway,below right] {$x_{i+1}$};
+\path (O)--(T) node[pos=.68,above left] {$1$};
+\end{tikzpicture}
+\caption{The two tangent segments from $P_i$ have length $\tan t_i$. The included angle at $P_i$ is $\pi-2t_i$.}\label{fig:corner}
+\end{figure}
+
+\subsection{The scalar inequality}
+We first prove the one-variable inequality needed when the minimizing junction is interior. For $\pi/6\le t<\pi/2$ write $s=t-\pi/6$, $x=\tan t$, $h(u)=1-\cos u$ and set
+\begin{equation}\label{eq:H}
+\begin{split}
+ H(t)={}&(x-b)h(s)+2\sqrt{2k}\sin(s/2)\\
+        &-2px-2a(t-\pi/4)-U(x).
+\end{split}
+\end{equation}
+At $t=\pi/4$ we have $x=1$, $x'=2$, $h(s)=p$, $\sin s=a$ and $\sqrt{2k}=2(1+b)\sin(\pi/24)$. Hence
+\[
+ H(\pi/4)=0,\qquad H'(\pi/4)=2p+(1-b)a+(1+b)a-4p-2a+2p=0.
+\]
+The choice $k=p(1+b)^2$ enforces both identities. We use $b=1/4$ to keep the curvature positive at $t=\pi/6$. We will use the identity
+\begin{equation}\label{shift}
+ \frac1{x+b}=\frac{\cot(t+\arctan b)+b}{1+b^2}.
+\end{equation}
+\begin{lemma}\label{scalar}
+The function $H$ defined in \eqref{eq:H} is strictly convex throughout $[\pi/6,\pi/2)$.
+\end{lemma}
+\begin{proof}
+With $x_0=1/\sqrt3$ we get
+\[
+ H''(\pi/6)=x_0-b-4p x_0(1+x_0^2)
+ -\frac{2k(1+x_0^2)(1-bx_0)}{(x_0+b)^3}>0.007.
+\]
+For the last comparison use $0.57735<x_0<0.57736$, $1+x_0^2=4/3$
+and $p<0.0341$. Differentiating the expression for $H$ three times gives
+\begin{align*}
+ H'''(t)={}&(h(s)-2p)x'''+(3x''-x+b)\sin s+3x'\cos s\\
+           &-\frac{\sqrt{2k}}{4}\cos(s/2)
+             -k\left(\frac1{x+b}\right)''' .
+\end{align*}
+The last term is positive by \eqref{shift}, since the third derivative of
+$\cot w$ is $-2\csc^2 w(1+3\cot^2 w)$.
+Moreover $x'=1+x^2$, $x''=2xx'$ and $x'''=(2+6x^2)x'$, so
+$3x''-x+b>0$.
+
+If $h(s)<2p$, then $s<\pi/6$ since $h(\pi/6)>2p$. Thus $t<\pi/3$,
+$x<\sqrt3$ and $x'''<20x'$. In either case
+$(h(s)-2p)x'''\ge-40p x'$. Since $\cos s\ge1/2$ we conclude that
+\[
+ H'''(t)\ge(1.5-40p)x'-\sqrt{2k}/4>0
+\]
+using $x'\ge1$, $40p<1.364$ and $\sqrt{2k}<0.327$.
+This proves $H''(t)>0$ as claimed.
+\end{proof}
+
+
+It follows that $H(t)\ge0$, with equality only at $\pi/4$.
+Here and below all terminating decimals in estimates are rational bounds. For example, the half-angle formulas give $0.2588<a<0.2589$ and $0.0340<p<0.0341$. We use $3.1415<\pi<3.1416$.
+
+\subsection{The local estimate}
+\begin{lemma}\label{corner}
+Fix $0<t<\pi/2$, write $x=\tan t$, and let $y,z\ge0$. For a triangle with adjacent sides $L=x+y$, $R=x+z$ and included angle $\pi-2t$, put $E=L+R-S$. Then
+\begin{equation}\label{goal}
+ E+U(y)+U(z)\ge G(t),\qquad G(t)=4px+4a(t-\pi/4)+2U(x).
+\end{equation}
+Equality requires $t=\pi/4$.
+\end{lemma}
+\begin{proof}
+If $0<t\le\pi/6$, the included angle is at least $120^\circ$ and $E=0$. On $[0,\pi/6]$ the function $G$ is convex by \eqref{shift}, since $\tan t$ and $\cot(t+\arctan b)$ are convex there. Both endpoint values are negative, with $G(0)<-0.38$ and $G(\pi/6)<-0.06$.
+
+If another angle is at least $120^\circ$, then $t>\pi/3$. Write $m=\min(L,R)$, $n=\max(L,R)$ and let $w$ be the third side. The cosine law gives $n^2\ge m^2+w^2+mw$, hence $E=n-w\ge m/2\ge x/2$. At $x=\sqrt3$ we have $G(\arctan x)<0.57<x/2$. For $x\ge\sqrt3$, the derivative of $G(\arctan x)$ is at most $4p+a<0.40$, so \eqref{goal} is strict.
+
+Suppose now that the junction is interior. With $s=t-\pi/6\in(0,\pi/3)$, formula \eqref{tri} gives $S^2=L^2+R^2+2LR\cos(2s)$. This is the squared length of the sum of two vectors of lengths $L,R$ separated by $2s$. The resultant lies between the vectors. If $u,v$ denote their respective angles with it, then $u+v=2s$, and projection onto the resultant yields
+\[
+ E=Lh(u)+Rh(v).
+\]
+The arithmetic-geometric mean inequality gives
+$(y+b)h(u)+U(y)\ge2\sqrt{k h(u)}$. Applying the same estimate to $z,v$ gives
+\[
+ E+U(y)+U(z)\ge f(u)+f(v),\qquad
+ f(w)=(x-b)h(w)+2\sqrt{2k}\sin(w/2).
+\]
+Put $r=(u-v)/2$. Then $|r|\le s$, and the addition formulas give
+\begin{align*}
+ &f(s+r)+f(s-r)-2f(s)\\
+ &\quad=4(1-\cos(r/2))
+ \bigl[(x-b)\cos s\,(1+\cos(r/2))-\sqrt{2k}\sin(s/2)\bigr].
+\end{align*}
+The first term in brackets is at least
+$(1/\sqrt3-b)(1+\sqrt3/2)/2>0.30$, while the subtracted term is below $0.164$. Thus $f(u)+f(v)\ge2f(s)$. Finally $2f(s)-G(t)=2H(t)$ by \eqref{eq:H}. Lemma~\ref{scalar} and the tangency at $\pi/4$ prove the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for planar lists]
+The collinear and triangular cases follow from Lemma~\ref{small}. In the circumscribed case take $(x,y,z)=(x_i,x_{i-1},x_{i+1})$ in Lemma~\ref{corner}. This proves \eqref{local}. Summing and using \eqref{eq:savings} gives $\gap\ge4p\sum_i x_i=\kap M$. Equality requires $t_i=\pi/4$ at every vertex, so the tangent lengths are all one and the quadrilateral is a square. Proposition~\ref{reduce} finishes the planar case.
+\end{proof}
+
+\section{The spatial case}\label{sec:spatial}
+\subsection{A bound on the spherical link}
+At one vertex the sum of the three incident face angles is at most $\pi$. We bound their contribution together with that of the solid angle at the same vertex.
+\begin{lemma}\label{sphere}
+For a nondegenerate convex spherical triangle on the unit sphere with side lengths $A,B,C$,
+perimeter at most $\pi$ and area $\Omega$,
+\[
+ \sec(A/2)+\sec(B/2)+\sec(C/2)+2\Omega/\pi<3.845<4-\kap .
+\]
+\end{lemma}
+\begin{proof}
+Let $s=(A+B+C)/2$, $(x,y,z)=(s-A,s-B,s-C)/s$,
+$q=xy+yz+zx$ and $r=xyz$. Then $x+y+z=1$, $q\le1/3$ and
+$r\le q^2/3$ by summing squared differences of $xy,yz,zx$.
+Write $c=\sqrt2-1$ and $d=4/\pi-1$.
+
+For $0\le u\le1$ we use the bounds
+\begin{align}
+ \sec(\pi u/4)&\le 1+cu^2-\tfrac1{10}u^2(1-u^2),\label{sec}\\
+ \tan(\pi u/4)&\le (\pi/4)u(1+du^2).\label{tan}
+\end{align}
+Indeed the Maclaurin coefficients are nonnegative by the equations
+$(\tan u)'=1+\tan^2u$ and $(\sec u)'=\sec u\tan u$, and both series converge on this
+interval after rescaling. Bound powers of degree at least four by $u^4$ in
+the first series and those of degree at least three by $u^3$ in the second.
+For \eqref{sec} use $c-\pi^2/32>1/10$.
+
+Since $A/2\le(\pi/4)(1-x)$, apply \eqref{sec} with $u=1-x$ and sum.
+Here $\sum u^2=2-2q$ and $\sum(u^2-u^4)=2q-2q^2+8r$.
+Therefore
+\[
+ \sum_{\cyc}\sec(A/2)
+ \le 3+2c-2cq-\tfrac1{10}(2q-2q^2+8r).
+\]
+L'Huilier's formula \cite[Theorem 9.1]{Joh} gives
+$\tan^2(\Omega/4)=\tan(s/2)\prod_{\cyc}\tan(sx/2)$.
+Since $\tan(s/2)\le1$ and $\Omega/4\le\tan(\Omega/4)$, apply \eqref{tan} to the three factors. The arithmetic-geometric mean inequality and $\sum x^2=1-2q$ give
+\[
+ \frac{2\Omega}{\pi}\le\sqrt{\pi r}
+ \left(1+\frac{d(1-2q)}3\right)^{3/2}
+ \le\sqrt{\pi r}\,[1+0.15(1-2q)].
+\]
+For the last bound use the chord on $0\le v=1-2q\le1$, since
+$(1+d/3)^{3/2}<1.15$.
+For fixed $q$ the combined bound increases in $\sqrt r$ because
+its derivative is at least $\sqrt\pi-1.6\sqrt r>0$.
+At $r=q^2/3$ the area term is at most
+$1.024q(1.15-0.30q)$ using $\sqrt{\pi/3}<1.024$. Since $2c>0.828$, the resulting sum is bounded above by
+\[
+ 3+2c+0.15q-0.37q^2
+ \le 1+2\sqrt2+\frac{0.15^2}{4(0.37)}<3.845 .
+\]
+This proves the lemma.
+\end{proof}
+
+
+\subsection{Shortening three edges}
+For a nondegenerate tetrahedron let $\ell_e$ be the length of edge $e$ and $\theta_e$ the angle between the outward unit normals of its adjacent faces. Then
+\begin{equation}\label{volume}
+ V(P)=\frac{1}{2\pi}\sum_e\ell_e\theta_e.
+\end{equation}
+Indeed, in the outer parallel body at distance $\rho$, the coefficient of $\rho^2$ in the volume polynomial is $\pi V(P)$ \cite[Chapter~4]{Sch}. The sector along $e$ has cross-sectional area $\theta_e\rho^2/2$. Faces and vertices contribute no quadratic term.
+
+\begin{lemma}\label{deform}
+Let $v$ be a vertex of a nondegenerate tetrahedron. Denote by $A,B,C$ the three face angles at $v$ and by $\Omega$ its solid angle. For all sufficiently small $t\ge0$ there is a smooth deformation $P_t$, with $P_0=P$, satisfying
+\begin{align}
+ M(P_t)&=M(P)-t,\label{match}\\
+ 4V(P_t)&=4V(P)-t(4-2\Omega/\pi)+o(t),\label{width}\\
+ B(P_t)&\ge B(P)-t\bigl(\sec(A/2)+\sec(B/2)+\sec(C/2)\bigr)+o(t).
+ \label{lip}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Shorten each edge incident to $v$ at unit speed and keep the opposite face fixed. The Gram matrix of the three edge vectors at $v$ has entries $(d_{vi}^2+d_{vj}^2-d_{ij}^2)/2$ for $i,j\ne v$. It remains positive definite for small changes of the lengths. Cholesky factorization realizes these lengths smoothly up to a rigid motion. Every perfect matching contains exactly one edge at $v$, proving \eqref{match} even in the presence of ties.
+
+For the first variation of \eqref{volume}, we recall the Euclidean Schl\"afli identity $\sum_e\ell_e\theta'_e=0$. For adjacent faces $f,g$ with outward normals $n_f,n_g$, the outward unit conormal in $f$ along their common edge $e$ is
+\[
+ u_{fe}=(n_g-\cos\theta_e\,n_f)/\sin\theta_e .
+\]
+Differentiating $n_f\cdot n_g=\cos\theta_e$ gives
+$\theta'_e=-n'_f\cdot u_{fe}-n'_g\cdot u_{ge}$. In any face $f$, rotating the oriented boundary edge vectors through a right angle gives $\sum_{e\subset f}\ell_e u_{fe}=0$. Multiplication by $\ell_e$ and summation over all edges give the identity.
+
+The three edge directions at $v$ cut out a spherical triangle of area $\Omega$ and side lengths $A,B,C$. Its angles are the interior dihedral angles, the supplements of the $\theta_e$ at $v$. By the spherical excess formula \cite[Section~8]{Joh},
+\[
+ \sum_{e\ni v}\theta_e=3\pi-(\pi+\Omega)=2\pi-\Omega .
+\]
+Only the three incident lengths vary. Hence $(4V)'=-(2/\pi)\sum_{e\ni v}\theta_e$, which gives \eqref{width}.
+
+Finally, realize each affected face separately in a plane with its base fixed. Let $w$ denote the velocity of the moving terminal in the face of angle $A$ and $e_1,e_2$ the unit directions from it to the two base endpoints. Differentiating the two incident lengths gives
+\[
+ w\cdot e_1=w\cdot e_2=1,\qquad
+ w=\frac{e_1+e_2}{1+\cos A},\qquad \|w\|=\sec(A/2).
+\]
+These planar velocities need not agree as vectors in space. The Steiner length depends only on the three sides, so the Lipschitz estimate of Lemma~\ref{triangle} applies to each realization. The opposite face stays fixed. Summing the three estimates gives \eqref{lip} without requiring differentiability of $S$ at a $120^\circ$ angle.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Consider the scale-invariant ratio
+\[
+ Q(P)=\frac{B(P)+\kap M(P)}{4V(P)} .
+\]
+By translation and scaling we may take $P_1=0$ and the diameter of the list to be one. This gives a compact set in $(\R^3)^4$, and $V$ is positive there. Continuity gives a maximum $q$, with $q\ge1$ by the square. It bounds $Q$ on all nonconstant lists, even when the deformation changes the diameter.
+
+Suppose a maximizer $P$ is nonplanar. The face angles summed over all vertices total $4\pi$, so some vertex has $A+B+C\le\pi$. Apply Lemma~\ref{deform} there. By maximality and \eqref{match}--\eqref{lip},
+\begin{align*}
+ 0&\ge B(P_t)+\kap M(P_t)-4qV(P_t)\\
+  &\ge t\left[q(4-2\Omega/\pi)-\sum_{\cyc}\sec(A/2)-\kap\right]+o(t).
+\end{align*}
+Since $4-2\Omega/\pi>0$ and $q\ge1$, the bracket is at least
+\[
+ 4-\kap-\left(\sum_{\cyc}\sec(A/2)+\frac{2\Omega}{\pi}\right)
+ >4-\kap-3.845>0
+\]
+by Lemma~\ref{sphere}. This is impossible for small positive $t$. All maximizers are therefore planar. The planar result gives $q=1$ and the asserted equality cases. The constant list is immediate.
+\end{proof}
+
+
+\section{An application to four overlapping tensor formats}\label{sec:application}
+
+We record the consequence for Euclidean spectral points that motivated the four simultaneous Steiner problems. This section uses Zhou's preprint \cite{Zhou}, with theorem numbers referring to version~3.
+
+Let $V(P)>0$ and place four labeled sites at $P_i/V(P)$. By \cite[Theorem~3.15 and the discussion following it]{Zhou} this configuration defines a normalized Euclidean spectral point $\phi_P$ over any field. The common binary diagonal has value $2$. For $i=1,\ldots,4$, let $C_i$ be the supremum of $N^{-1}\log_2\phi_P(T)$ over integers $N\ge1$ and nonzero four-way tensors $T$ having dimension one at $i$ and dimensions at most $2^N$ elsewhere. The trivial leg at $i$ lets us treat a tensor on a triple as a tensor on the full list.
+
+\begin{corollary}\label{tensor}
+With the preceding normalization,
+\[
+ \sum_{i=1}^4 C_i\le 4-\kap\,\frac{M(P)}{V(P)}.
+\]
+If $T_i$ has a trivial leg at $i$ and all other dimensions at most $D\ge2$, then
+\[
+ \phi_P(T_1\boxtimes T_2\boxtimes T_3\boxtimes T_4)
+ \le D^{\,4-\kap M(P)/V(P)} ,
+\]
+where $\boxtimes$ denotes the tensor product with legs at the same site grouped together.
+\end{corollary}
+\begin{proof}
+By \cite[Definitions~3.17 and~3.22 and Theorem~3.23]{Zhou}, $C_i$ is the minimum sum of distances from a point of the spectral hull to the three active sites. In the Euclidean realization a minimizing junction lies in the triangle of those sites. Thus $C_i=S(P\setminus i)/V(P)$, and the first claim follows from Theorem~\ref{main}.
+
+For a nonzero factor $T_i$, its $q$th power is feasible at $N=\lceil q\log_2 D\rceil$. Multiplicativity gives $q\log_2\phi_P(T_i)\le N C_i$. Divide by $q$ and let $q\to\infty$. Summing over $i$ at the same spectral point proves the second claim. If a factor vanishes the bound is immediate.
+\end{proof}
+
+The restriction to Euclidean spectral points is essential to the argument. A bound on asymptotic rank via spectral duality would require an estimate over all spectral points \cite[Theorem~2.15]{Zhou}.
+
+\section*{Acknowledgment}
+Astra was used in the computation and drafting of the paper.
+
+\begin{thebibliography}{9}
+\bibitem{IT}
+A.~O. Ivanov and A.~A. Tuzhilin,
+\href{https://doi.org/10.1070/SM2012v203n05ABEH004239}{One-dimensional Gromov minimal filling problem},
+\emph{Sb. Math.} \textbf{203} (2012), no.~5, 677--726.
+Preprint \href{https://arxiv.org/abs/1101.0106}{arXiv:1101.0106}.
+
+\bibitem{Joh}
+R. Johnson, \href{https://math.ucla.edu/~robjohn/math/spheretrig.pdf}{\emph{Spherical Trigonometry}},
+West Hills Institute of Mathematics, Sections~8--9.
+
+\bibitem{LP}
+G. Larcher and F. Pillichshammer,
+\href{https://austriaca.at/0xc1aa5572\%200x00239065.pdf}{An extremum problem for convex polygons},
+\emph{Sitzungsber. \"Osterr. Akad. Wiss., Math.-Natur. Kl., Abt. II} \textbf{215} (2006), 173--176.
+
+\bibitem{Cut}
+E. Notik, Berger masses, Cayley--Menger determinants and cross-ratios in the geometry of tensor prices, preprint,
+\href{https://hexagonmath.org/pdf/2612.03160v1}{Hexagon 2612.03160v1} (2026).
+
+\bibitem{Notik}
+E. Notik, Geometric frustration in two-dimensional tensor price geometry, preprint,
+\href{https://hexagonmath.org/pdf/2612.03544v1}{Hexagon 2612.03544v1} (2026).
+
+\bibitem{Sch}
+R. Schneider, \href{https://doi.org/10.1017/CBO9781139003858}{\emph{Convex Bodies: The Brunn--Minkowski Theory}},
+second expanded ed., Encyclopedia of Mathematics and its Applications, vol.~151, Cambridge University Press, Cambridge, 2014.
+
+\bibitem{Zhou}
+H. Zhou, Asymptotic spectral geometry and the complexity of tensors, preprint,
+\href{https://arxiv.org/abs/2611.38525v3}{arXiv:2611.38525v3} (2026).
+\end{thebibliography}
+\end{document}

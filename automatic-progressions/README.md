@@ -1,6 +1,6 @@
 # Monochromatic progressions in automatic words
 
-Dev Pratap Singh · 27 December 2026 · Preprint · Submitted to Hexagon as 2612.09249
+Dev Pratap Singh · 27 December 2026 · Preprint · [Hexagon 2612.09249v1](https://hexagonmath.org/2612.09249v1)
 
 [Paper (PDF)](Automatic-Progressions.pdf) · [LaTeX](Automatic-Progressions.tex) · [Source ZIP](Automatic-Progressions-Hexagon.zip)
 

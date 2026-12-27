@@ -1,6 +1,6 @@
 # Monochromatic progressions in automatic words
 
-Dev Pratap Singh · 27 December 2026 · Preprint
+Dev Pratap Singh · 27 December 2026 · Preprint · Submitted to Hexagon as 2612.09249
 
 [Paper (PDF)](Automatic-Progressions.pdf) · [LaTeX](Automatic-Progressions.tex) · [Source ZIP](Automatic-Progressions-Hexagon.zip)
 
@@ -34,4 +34,4 @@ These computations check finite cases. The general results depend on the written
 
 Run `pdflatex Automatic-Progressions.tex` twice. The bibliography is included in the source. The ZIP contains the same TeX file. The verification scripts are independent of the PDF build.
 
-© 2026 Dev Pratap Singh. The verification scripts use the repository’s MIT licence.
+© 2026 Dev Pratap Singh. The [paper and its LaTeX source](https://creativecommons.org/licenses/by/4.0/) are licensed under CC BY 4.0. The verification scripts use the repository’s MIT licence.

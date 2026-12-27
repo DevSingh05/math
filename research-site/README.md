@@ -50,7 +50,7 @@ The public catalogue supports q, view, topic, result, lean, method, sort and det
 
 ## Paper readers
 
-Each of the four publication pages offers a web edition, the original PDF in a viewer, and a direct download. The other entries keep their existing notes. Pandoc renders the article as HTML and MathML. Poppler's `pdfinfo` maps sections to the published page numbers and `pdftoppm` supplies the three diagrams. Install Poppler alongside the existing build tools.
+Each publication page offers a web edition, the original PDF in a viewer, and a direct download. The other entries keep their existing notes. Pandoc renders the article as HTML and MathML. Poppler's `pdfinfo` maps sections to the published page numbers and `pdftoppm` supplies the three diagrams. Install Poppler alongside the existing build tools.
 
 `papers.py` reads the LaTeX, including the small-tensor table rows. The website build retains the reviewed PDF files. The source manifest guards against an unintended divergence between the two formats. For a revision, build new PDFs in a fresh review folder, check the references, update the publication files and hashes together, and inspect the extracted figures. Verify the page links for the original acknowledgments as well. The W-tensor reader uses the revised publication file in `research-site/assets`.
 
@@ -69,3 +69,7 @@ The reader uses Mozilla PDF.js 5.4.624 under Apache 2.0. The license is in `read
 Each tab shows how many rows would appear if you chose that collection with the other filters intact. Each dropdown uses all filters except its own. The summary compares the visible rows with the full active collection. The “Show all” link above the results removes search and filter restrictions while keeping that collection.
 
 After a build, run `python3 research-site/check_filters.py` with Playwright for Python and Chromium installed. Set `CHROMIUM_PATH` to use a local Chromium binary. This optional check exercises every subject and collection on a narrow display.
+
+## Square-root progression discrepancy
+
+The erdos-177 reader builds from the released source/main.tex, the section files and main.bbl. Its original PDF, TeX files and source ZIP are pinned in paper-sources.json. Update the source commit in the record and append to edition-history.json for a revision. Use a clean full build when revising the paper. The reader checks the section and statement counts, numbered equations, internal links, bibliography and MathML against the paper.

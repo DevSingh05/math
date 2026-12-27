@@ -2,12 +2,13 @@
 
 [Research website](https://devsingh05.github.io/math/) · [Research index](https://devsingh05.github.io/math/catalogue/) · [Tensor geometry](https://devsingh05.github.io/math/tensor-geometry/) · [Experiments](https://devsingh05.github.io/math/experiments/) · [Updates](https://devsingh05.github.io/math/history/)
 
-The [numbered index](CONTENTS.md) covers 58 entries across eight subjects. Filter by [papers](https://devsingh05.github.io/math/catalogue/?view=pdf), [disproofs](https://devsingh05.github.io/math/catalogue/?result=counter), [Lean coverage](https://devsingh05.github.io/math/catalogue/?view=formal) or [earlier work](https://devsingh05.github.io/math/catalogue/?view=prior). A proof of one named case may leave the larger question open.
+The [numbered index](CONTENTS.md) covers 59 entries across eight subjects. Filter by [papers](https://devsingh05.github.io/math/catalogue/?view=pdf), [disproofs](https://devsingh05.github.io/math/catalogue/?result=counter), [Lean coverage](https://devsingh05.github.io/math/catalogue/?view=formal) or [earlier work](https://devsingh05.github.io/math/catalogue/?view=prior). A proof of one named case may leave the larger question open.
 
 ## Selected research
 
 | Question | Where to start |
 | --- | --- |
+| How many sign sequences can meet the square-root bound? | [Erdős problem 177](https://devsingh05.github.io/math/results/erdos-177/) · [Paper and checks](erdos-177/) |
 | How long can a run of identical letters be if we read every 130th letter? | [Monochromatic progressions in automatic words](https://devsingh05.github.io/math/results/automatic-progressions/) · [Paper and verification scripts](automatic-progressions/) |
 | How far must pairwise intersecting balls expand before all of them meet? | [The three-site inequality](https://devsingh05.github.io/math/results/three-site-inequality/) · [Paper and computations](https://github.com/DevSingh05/tensor-geometry/tree/main/papers/04-three-site-inequality) |
 | Do prime last digits occur in the proportions 15 ∶ 14 ∶ 13 in three nearby bases? | [Open conjecture and partial results](https://devsingh05.github.io/math/results/prime-digits-151413/) · [Source](prime-digits-151413/) |

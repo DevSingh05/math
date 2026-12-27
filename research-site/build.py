@@ -109,7 +109,7 @@ def record(r):
   note='tensor' not in r
   if n in EXTERNAL:render_external(r,page,route)
   elif note:r['supplements']=render_note(r,source,r.get('source_commit',rev),page,route)-1
-  if n in papers.LOCAL_TEX:
+  if r.get('local_pdf'):
    file=source/n/r['local_pdf']
    shutil.copyfile(file,site/route(r)/file.name)
    r['links'].insert(0,dict(label='Read the paper (PDF)',url=file.name))
@@ -153,6 +153,7 @@ def record(r):
 rows=[]
 for f in sorted((root/'records').glob('*.json')):
  r=json.loads(f.read_text());n=r['slug']
+ if n==papers.ENDPOINT:r['local_pdf']='Endpoint-Counting.pdf'
  assert re.fullmatch('[a-z0-9][a-z0-9.-]*',n) and f.stem==n and n not in [s['slug'] for s in rows]
  assert r['scope'] in ('paper','prior','answer','open','partial') and r['lean'] in ed.LEAN and r['title'] and r['evidence']
  assert all(a['url'].startswith('https://') for a in r['links'])

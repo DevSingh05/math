@@ -13,7 +13,9 @@ BALLS = 'three-site-inequality'
 AUTO = 'automatic-progressions'
 LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex'}
 GLOBAL_NUMBERING = {BALLS, AUTO}
+ENDPOINT = 'erdos-177'
 PAPERS = {
+    ENDPOINT: ('59', 'Sign sequences with square-root progression discrepancy: counts, local laws and a vector solution', '27 December 2026', 'Combinatorics'),
     BALLS: ('01', 'A sharp three-site inequality for Euclidean ball expansion and tensor capacities', '25 December 2026', 'Euclidean geometry'),
     'w-rate': ('02', 'The rate of conversion of W-tensors into matrix multiplication', '22 December 2026', 'Tensor geometry'),
     'small-tensor-spectrum': ('03', 'The matrix-multiplication spectrum of small tensors after ω = 9/4: matched ranks, square-zero radicals and certified conversion rates', '22 December 2026', 'Tensor geometry'),
@@ -249,6 +251,9 @@ def assets(site):
 
 def paper_source(slug, math, tensors):
     lock = json.loads((ROOT/'tensor-lock.json').read_text())
+    if slug == ENDPOINT:
+        revision = json.loads((ROOT/'records'/f'{slug}.json').read_text())['source_commit']
+        return math/slug/'source'/'main.tex', f'https://github.com/DevSingh05/math/tree/{revision}/{slug}/source'
     if slug in LOCAL_TEX:
         src = math/slug/LOCAL_TEX[slug]
         source_url = f'https://github.com/DevSingh05/math/blob/main/{slug}/{src.name}'
@@ -263,9 +268,16 @@ def paper_source(slug, math, tensors):
 def check_sources(math, tensors):
     manifest=json.loads((ROOT/'paper-sources.json').read_text())
     for name, digest in manifest.items():
-        f=(math if Path(name).parts[0] in LOCAL_TEX else tensors/'papers')/name
+        f=(math if Path(name).parts[0]==ENDPOINT or Path(name).parts[0] in LOCAL_TEX else tensors/'papers')/name
         if hashlib.sha256(f.read_bytes()).hexdigest()!=digest:
             raise ValueError(f'Review the paper revision, figures and PDF before updating the source manifest: {name}')
+
+
+def edition(slug, source, pdf, folder):
+    if slug == ENDPOINT:
+        from endpoint_reader import EndpointEdition
+        return EndpointEdition(slug, source, pdf, folder)
+    return Edition(slug, source, pdf, folder)
 
 
 def make_page(slug, math, tensors, site, portfolio=False):
@@ -275,7 +287,7 @@ def make_page(slug, math, tensors, site, portfolio=False):
     folder=parent if portfolio else parent/'read'
     folder.mkdir(exist_ok=True, parents=True)
     pdf, = parent.glob('*.pdf')
-    reader=Edition(slug,source,pdf,folder)
+    reader=edition(slug,source,pdf,folder)
     body=reader.convert()
     body=re.sub('(<math [^>]*display="block"[^>]*>.*?</math>)',r'<span class="formula">\1</span>',body,flags=re.S)
     assert body.count('class="formula"') == body.count('display="block"')
@@ -288,6 +300,8 @@ def make_page(slug, math, tensors, site, portfolio=False):
     heading=escape(title)
     if slug==PRIME:
         heading=heading.replace('. Prime Last','<small>Prime Last')+'</small>'
+    if slug == ENDPOINT:
+        heading=heading.replace(': counts', '<small>Counts')+'</small>'
     if slug=='small-tensor-spectrum':
         heading=heading.replace(': matched','<small>Matched')+'</small>'
     url=BASE+'results/'+slug+'/'
@@ -329,7 +343,10 @@ def compile_check(math,tensors,output,compiler):
         src,_=paper_source(slug,math,tensors)
         dest=output/slug
         dest.mkdir()
-        shutil.copyfile(src,dest/src.name)
+        if slug == ENDPOINT:
+            shutil.copytree(src.parent, dest, dirs_exist_ok=True)
+        else:
+            shutil.copyfile(src,dest/src.name)
         for f in (src.parent/'compute').glob('*-rows.tex'):
             (dest/'compute').mkdir(exist_ok=True)
             shutil.copyfile(f,dest/'compute'/f.name)
@@ -337,7 +354,9 @@ def compile_check(math,tensors,output,compiler):
         aux=(dest/src.with_suffix('.aux').name).read_text()
         labels=dict(re.findall(r'\\newlabel\{([^}]+)\}\{\{([^}]+)\}',aux))
         bib=dict(re.findall(r'\\bibcite\{([^}]+)\}\{([^}]+)\}',aux))
-        reader=Edition(slug,src,dest/src.with_suffix('.pdf').name,dest)
+        if slug == ENDPOINT:
+            labels={k:v for k,v in labels.items() if not k.endswith('@cref') and not k.startswith('tocindent')}
+        reader=edition(slug,src,dest/src.with_suffix('.pdf').name,dest)
         reader.convert()
         # amsart adds internal tocindent labels when measuring the contents.
         assert {k:v for k,v in labels.items() if not re.fullmatch(r'tocindent-?\d+', k)}=={k:v[0] for k,v in reader.labels.items()},slug

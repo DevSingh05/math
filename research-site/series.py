@@ -41,4 +41,6 @@ def series_page(lock,lookup):
   <h2><a href="{ref}index.html">{title(p['title'])}</a></h2>
   <p>{escape(p['detail'])}</p>
   <div class="links"><a href="{ref}index.html">Read result</a><a href="{ref}read/index.html">Read online</a><a href="{ref}read/index.html#pdf">{'Revised PDF' if p['slug']=='w-rate' else 'PDF'}</a><a href="{ref+p['file']}" download>Download PDF</a><a href="{ref}citation.bib" download="{p['slug']}.bib">BibTeX</a><a href="{p["url"]}">Source</a></div></article>'''
+ if 'steiner-matching' in lookup:
+  intro+='<h2>Related geometry</h2><p><a href="../results/steiner-matching/index.html">A sharp matching bound for the Steiner lengths of tetrahedral faces</a> gives an inequality for four points and an application to Euclidean spectral points.</p>'
  return intro+'<p class="fine">Dev Pratap Singh · CC BY 4.0 · <a href="https://github.com/DevSingh05/tensor-geometry/tree/'+lock['revision']+'">Source revision '+lock['revision'][:9]+'</a></p>'

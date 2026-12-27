@@ -11,10 +11,14 @@ BASE = 'https://devsingh05.github.io/math/'
 PRIME = 'prime-digits-151413'
 BALLS = 'three-site-inequality'
 AUTO = 'automatic-progressions'
-LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex'}
+STEINER = 'steiner-matching'
+LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
+             STEINER: 'Steiner-Matching.tex'}
 GLOBAL_NUMBERING = {BALLS, AUTO}
+SECTION_EQUATIONS = {PRIME, STEINER}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    STEINER: ('60', 'A sharp matching bound for the Steiner lengths of tetrahedral faces', '25 December 2026', 'Geometry'),
     ENDPOINT: ('59', 'Sign sequences with square-root progression discrepancy: counts, local laws and a vector solution', '27 December 2026', 'Combinatorics'),
     BALLS: ('01', 'A sharp three-site inequality for Euclidean ball expansion and tensor capacities', '25 December 2026', 'Euclidean geometry'),
     'w-rate': ('02', 'The rate of conversion of W-tensors into matrix multiplication', '22 December 2026', 'Tensor geometry'),
@@ -25,6 +29,8 @@ PAPERS = {
 # Coordinates in the reviewed PDFs, measured on a 970px-high page. The original
 # drawing commands are left to TeX, including the error bars and the axis labels.
 ILLUSTRATIONS = {
+    STEINER: [(2, 178, 179, 394, 134, 'A square beside the tetrahedron obtained by raising D by height h. Thick lines mark the matching AB and CD, with the lifted endpoint on the right.'),
+              (5, 229, 85, 288, 197, 'Two tangents from a vertex to the unit circle. Each has length xᵢ from the vertex to the point of contact. The angle between the radius to a contact and the ray from the center to the vertex is tᵢ.')],
     BALLS: [(2, 169, 552, 414, 183, 'Bounds for four centers. The two lines meet at the regular tetrahedron.'),
             (8, 155, 543, 432, 137, 'Opposite long edges of a tetrahedron and the altitude of a face.')],
     PRIME: [(28, 106, 486, 543, 199, 'Estimates and sampling intervals for each weight at 20 through 100 digits.')]
@@ -113,7 +119,7 @@ class Edition:
                 self.count['subsection'] = 0
                 if self.slug not in GLOBAL_NUMBERING:
                     self.count['theorem'] = 0
-                if self.slug == PRIME:
+                if self.slug in SECTION_EQUATIONS:
                     self.count['equation'] = 0
                 level, pdf_key = 2, ('appendix.' if self.appendix else 'section.')+number
             ident = self.tag(m['hkey'],number,'sec-'+number.replace('.','-'))
@@ -137,7 +143,7 @@ class Edition:
                     numbers.append('<span></span>')
                     continue
                 self.count['equation'] += 1
-                number = (self.head+'.' if self.slug==PRIME else '')+str(self.count['equation'])
+                number = (self.head+'.' if self.slug in SECTION_EQUATIONS else '')+str(self.count['equation'])
                 keys = re.findall(LABEL,line)
                 assert len(keys)==1, line
                 ident = self.tag(keys[0],number,'eq-'+number.replace('.','-'))
@@ -191,6 +197,10 @@ class Edition:
             # Pandoc accepts booktabs rules in tabular but not in math arrays.
             tex = re.sub(r'\\begin\{array\}.*?\\end\{array\}',
                          lambda m:re.sub(r'\\(?:top|mid|bottom)rule', '', m[0]), tex, flags=re.S)
+        elif self.slug == STEINER:
+            tex = tex.replace(r'\maketitle', '')
+            tex = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}',self.picture,tex,flags=re.S)
+            tex = re.sub(r'\\(conv|per)\b', r'\\operatorname{\1}', tex)
         # The existing tensor papers link to the disclosures in their PDFs.
         elif self.slug!=PRIME:
             page = {'w-rate':10,'small-tensor-spectrum':21,BALLS:11}[self.slug]
@@ -217,6 +227,9 @@ class Edition:
             r'\\begin\{(?P<equation>equation|align)\}(?P<content>[\s\S]*?)\\end\{(?P=equation)\}', self.structural,tex)
         if self.slug==PRIME:
             tex = tex.replace(r'\section*{AI assistance}',self.heading('assistance','AI assistance',page=31))
+        elif self.slug == STEINER:
+            tex = tex.replace(r'\section*{Acknowledgment}',
+                              self.heading('acknowledgment','Acknowledgment',page=self.pages['section*.1']))
         assert r'\label{' not in tex
         tex += self.heading('references','References',page=self.pages.get('cite.'+refs[0],self.total))
         tex += self.block('<ol class="references">')
@@ -256,7 +269,9 @@ def paper_source(slug, math, tensors):
         return math/slug/'source'/'main.tex', f'https://github.com/DevSingh05/math/tree/{revision}/{slug}/source'
     if slug in LOCAL_TEX:
         src = math/slug/LOCAL_TEX[slug]
-        source_url = f'https://github.com/DevSingh05/math/blob/main/{slug}/{src.name}'
+        record = json.loads((ROOT/'records'/f'{slug}.json').read_text())
+        revision = record.get('source_commit','main')
+        source_url = f'https://github.com/DevSingh05/math/blob/{revision}/{slug}/{src.name}'
     else:
         entry = next(t for t in lock['papers'] if t['slug']==slug)
         rel = Path(entry['path']).parent/'main.tex'
@@ -313,9 +328,13 @@ def make_page(slug, math, tensors, site, portfolio=False):
         BACK=back, BACKLABEL='Portfolio' if portfolio else 'Overview',
         BIB=local+'citation.bib', FILE=pdf.name,OVERVIEW=url if portfolio else '../index.html',
         SOURCE=source_url,NAV='\n        '.join(nav),BODY=body.replace('@@PDF@@',local+pdf.name), PDF=local+pdf.name)
+    if slug == STEINER:
+        # The manuscript predates its first public release.
+        first = json.loads((ROOT/'edition-history.json').read_text())[slug][0]
+        fields['PUBLISHED'] = first['date'].replace('-', '/')
     result=re.sub('@@([A-Z]+)@@',lambda m:fields[m[1]],(ROOT/'paper-template.html').read_text())
     assert '@@' not in result
-    (folder/'index.html').write_text(result)
+    (folder/'index.html').write_text(re.sub(r'(?m)^[ \t]+$', '', result))
     # This copy is requested only for file: URLs. Hosted readers fetch the PDF directly.
     data=base64.b64encode(pdf.read_bytes()).decode('ascii')
     (folder/'local-pdf.js').write_text('window.paperBytes="'+data+'";\n')

@@ -2,6 +2,12 @@ from pathlib import Path
 from lxml import html
 from urllib.parse import urlsplit,unquote
 import os,base64
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def anchors(path):
+    return set(html.fromstring(path.read_text()).xpath('//*[@id]/@id'))
+
 s=Path(__file__).resolve().parent/'site'
 urls=[];broken=[];count=0
 for p in s.rglob('*.html'):
@@ -13,7 +19,7 @@ for p in s.rglob('*.html'):
   rel,frag=unquote(u.path),unquote(u.fragment)
   f=(p.parent/rel).resolve() if rel else p
   count+=1
-  if not f.is_file() or frag and not html.fromstring(f.read_text()).xpath('//*[@id=$id]',id=frag):broken.append((p.name,v))
+  if not f.is_file() or frag and frag not in anchors(f):broken.append((p.name,v))
 print('local links',count,'broken',broken[:10],len(urls),len(set(urls)))
 assert not broken and len(set(urls)) == len(urls)
 import json,xml.etree.ElementTree as ET
@@ -57,6 +63,7 @@ cards={a.get('data-slug'):a for a in index.xpath('//a[@class="item"]')}
 assert set(cards)==set(records)==set(lookup)
 assert len({r['number'] for r in rows})==len(rows)
 assert [r['number'] for r in rows]==sorted(r['number'] for r in rows)
+editions=json.loads((s.parent/'edition-history.json').read_text())
 ids=set()
 for slug, row in lookup.items():
     item=cards[slug]
@@ -71,7 +78,25 @@ for slug, row in lookup.items():
     folder=s/'results'/slug
     page=html.fromstring((folder/'index.html').read_text())
     assert page.xpath('//a[@href=$url]',url='../../catalogue/index.html#r'+num)
-    assert bool(row['pdf'])==bool(list(folder.glob('*.pdf')))==(folder/'citation.bib').is_file()
+    assert bool(row['pdf'])==bool(list(folder.glob('*.pdf')))
+    bib=(folder/'citation.bib').read_text()
+    assert page.get_element_by_id('bibtex').text_content()==bib
+    assert page.xpath('//link[@rel="canonical"]/@href')[0] in bib
+    assert page.xpath('//a[@download and @href="citation.bib"]')
+    assert page.xpath('//*[@data-copy]/@data-copy')==['plain-citation','bibtex']
+    assert page.xpath('//div[@class="review-line"]/a/@href')==['#verification']
+    events=editions[slug]
+    source_dates=[v['date'] for v in events if v['kind']!='catalogue']
+    assert page.xpath('//div[@class="dates"]/span/time/@datetime')==[source_dates[0],source_dates[-1]]
+    assert page.xpath('//ol[@class="revisions"]//a/@href')==[v['url'] for v in reversed(events)]
+    assert len(page.xpath('//*[@id]'))==len(set(page.xpath('//*[@id]/@id'))),slug
+    if row['pdf']:
+        assert page.xpath('//details[@id="statements"]//a')
+        assert page.xpath('//meta[@name="citation_pdf_url"]/@content')[0].endswith('/'+next(folder.glob('*.pdf')).name)
+    else:
+        assert page.xpath('//h2[@id="statement"]')
+    if row['credit']:
+        assert row['credit'] in page.get_element_by_id('plain-citation').text_content()
     assert row['pdf']==(folder/'read/index.html').is_file()
     assert row['has_note']==(folder/'note/index.html').exists()
     for node in (item,page):
@@ -111,10 +136,12 @@ for f in s.rglob('*.html'):
             assert (f.parent/asset).is_file(), asset
         assert len(doc.xpath('//*[@id]')) == len(set(doc.xpath('//*[@id]/@id')))
         assert len(doc.xpath('//nav[@id="contents"]/a')) == len(doc.xpath('//*[@data-page]'))
+    elif f.parent.parent==s/'results':
+        assert doc.xpath('//script/@src')==['../../citation.js']
     else:
         assert not doc.xpath('//script[@src]')
     scripts.update(doc.xpath('//script/text()'))
-for asset in (s/'reader').glob('*.js'):
+for asset in [s/'citation.js', *(s/'reader').glob('*.js')]:
     subprocess.run(['node','--check', str(asset)], check=True)
 for script in scripts:
     subprocess.run(['node','--check'],input=script,text=True,check=True)

@@ -2,6 +2,7 @@
 from pathlib import Path
 from art import mark
 import papers
+import publication
 import typeset
 from mathspace import space_operators
 import rail
@@ -17,6 +18,7 @@ ap.add_argument('--base',default='https://devsingh05.github.io/math/')
 ap.add_argument('--math-repo',type=Path,help='Read research Markdown from a local math checkout at the given revision')
 ap.add_argument('--revision',default='b95f1be7fb1a9ae7cfcaefd6d3e6d3ccb9bad7d0')
 ap.add_argument('--tensor-repo',type=Path,default=root/'tensor-source')
+ap.add_argument('--reuse-readers',action='store_true',help='Reuse checked-in paper readers for catalogue-only changes')
 args=ap.parse_args()
 base=args.base.rstrip('/')+'/'
 assert base.startswith(('https://','http://localhost','http://127.0.0.1'))
@@ -81,31 +83,28 @@ from notes import render_note
 from external import EXTERNAL,render_external
 from urllib.parse import quote
 def log(rows,location=False):
- return ''.join(f'<div class="timeline"><time>{date}</time>'+(f'<br>{btn("../"+route(r)+"index.html",r["title"])}' if location else '')+f'<p>{e(info)}</p></div>' for date,info,r in sorted(rows,key=lambda t:t[0],reverse=True))
+ return ''.join(f'<div class="timeline"><time>{date}</time>'+(f'<br>{btn("../"+route(r)+"index.html#history",r["title"])}' if location else '')+f'<p>{e(info)}</p></div>' for date,info,r in sorted(rows,key=lambda t:t[0],reverse=True))
 def preprint(r):
  p=r['paper'];path=route(r);file=r['pdf_path'];d=p['date']
  assert hashlib.sha256(file.read_bytes()).hexdigest()==p['sha256']
  dest=site/path;dest.mkdir(parents=True,exist_ok=True)
  shutil.copyfile(file,dest/file.name)
- tags={'citation_title':r['title'],'citation_author':p['author'],'citation_publication_date':d.replace('-','/'),'citation_pdf_url':base+path+file.name}
- meta=''.join(f'<meta name="{k}" content="{e(v)}">' for k,v in tags.items())
- project=r['links'][-1]['url']
- bib='@misc{'+p['bib_key']+',\n  author = {'+p['bib_author']+'},\n  title = {'+r['title']+'},\n  year = {'+d[:4]+'},\n  howpublished = {Preprint},\n  url = {'+project+'}\n}\n'
- save(path+'citation.bib',bib)
  details=(root/'templates'/p['detail']).read_text().replace('{COMMIT}',p['commit'])
  intro='<p class="lede">'+e(p['author'])+' &nbsp;·&nbsp; '+'<span class="nb">'+datetime.date.fromisoformat(d).strftime('%d %B %Y')+'</span></p>'
- intro+=links([dict(label='Read the paper (PDF)',url=file.name),r['links'][0],dict(label='BibTeX',url='citation.bib'),dict(label='Review question',url='#review')])
+ intro+=links([dict(label='Read the paper (PDF)',url=file.name),r['links'][0],dict(label='Review question',url='#review')])
  body=f'''{intro}<h2>Abstract</h2><div class="body">{p['abstract_html']}</div>{details}
  <h2>What the proof covers</h2><p>{e(p['review'])}</p><h2 id="review">Question for reviewers</h2><p class="fact">{e(p['review_question'])}</p>
  {'<p class="fine">'+e(p['credit'])+'</p>' if p['credit'] else ''}<h2>Sources and data</h2>{links(r['links'][1:])}
- <p class="fine">Source revision {btn("https://github.com/DevSingh05/tensor-geometry/commit/"+p["commit"],p["commit"][:10])} · Paper under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
- <details><summary>Cite this paper</summary><pre>{e(bib)}</pre></details>'''
- return body,meta
+ <p class="fine">Source revision {btn("https://github.com/DevSingh05/tensor-geometry/commit/"+p["commit"],p["commit"][:10])} · Paper under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>'''
+ return body
 def record(r):
- n=r['slug']; meta='';dates=[]
- body=ed.mast(r)
+ n=r['slug'];dates=[]
+ title=papers.PAPERS[n][1] if r['pdf'] else r['title']
+ panel,meta,bib=publication.citation(r,base+route(r),title)
+ save(route(r)+'citation.bib',bib)
+ body=ed.mast(r)+panel
  if 'paper' in r:
-  pb,meta=preprint(r);body+=pb+ed.evidence(r)
+  body+=preprint(r)+ed.evidence(r)
  else:
   note='tensor' not in r
   if n in EXTERNAL:render_external(r,page,route)
@@ -124,30 +123,33 @@ def record(r):
    src,found=re.subn(r'Dev Pratap Singh, (\d{1,2} \w{3} \d{4}) · ',lambda m:dates.append(m.group(1)) or '',src);assert found==1
    body+='<p class="lede byline">Dev Pratap Singh &nbsp;·&nbsp; <span class="nb">'+datetime.datetime.strptime(dates.pop(),'%d %b %Y').strftime('%d %B %Y')+'</span></p>'
    summary=f'<h2>Abstract</h2><div class="body abstract">{r["abstract_typeset"]}</div><h2>Summary</h2>'+summary
-  body+=f'''<div class="src">{src}</div>{links(actions)}
+  heading = '' if r['pdf'] else '<h2 id="statement">Statement and scope</h2>'
+  body+=f'''<div class="src">{src}</div>{links(actions)}{heading}
   <div class="fact"><div class="over">{r.get('typeset_label') or e(r['label'])}</div><div class="display">{r.get('typeset_value') or r['value_html']}</div><p class="fine">{r.get('typeset_note') or r['note_html']}</p></div>
   {summary}
   {ed.evidence(r)}'''
  if n in ('mo-499047','prime-digits-151413'):
   body+=(root/'templates'/('walk.html' if n=='mo-499047' else 'prime.html')).read_text()
- if n in ('w-rate','small-tensor-spectrum','prime-digits-151413'):
-  body+=cite_paper(r)
- if r['history']:body+='<h2>History</h2>'+log([(d,t,r) for d,t in r['history']])
+ body+=publication.history(r)
  body+=ed.related(r['related'],by_slug)
  body+='<p class="fine">'+btn('../../catalogue/index.html?topic='+quote(r['topic']), 'More in '+r['topic'].lower())+' &nbsp; · &nbsp; '+btn(math+'/issues/new?title='+quote('Review · '+n),'Flag an error or earlier work')+'</p>'
  if r['pdf']:
-  papers.make_page(n,source,args.tensor_repo,site)
+  if args.reuse_readers:
+   # Source manifest checked above the build loop. Also require identical PDFs.
+   folder=site/route(r)
+   pdf,=folder.glob('*.pdf')
+   published=root.parent/route(r)
+   if pdf.read_bytes()!=(published/pdf.name).read_bytes():
+    raise ValueError('A changed PDF requires a fresh reader build')
+   shutil.copytree(published/'read',folder/'read')
+  else:
+   papers.make_page(n,source,args.tensor_repo,site)
   outputs.add(route(r)+'read/index.html')
+  first_heading=body.index('<h2')
+  body=body[:first_heading]+publication.statements(site/route(r)/'read/index.html')+body[first_heading:]
   if n=='prime-digits-151413':
    body=body.replace('https://github.com/DevSingh05/math/blob/main/prime-digits-151413/Prime-Digits.pdf','read/index.html#pdf')
  page(route(r),r['title'],r['teaser'],body,meta)
-def cite_paper(r):
- n=r['slug']
- title={'w-rate':'The rate of conversion of W-tensors into matrix multiplication','small-tensor-spectrum':'The matrix-multiplication spectrum of small tensors after $\\omega = 9/4$: matched ranks, square-zero radicals and certified conversion rates','prime-digits-151413':'The 15:14:13 Conjecture. Prime Last Digits in Three Neighboring Bases'}[n]
- key='Singh2026'+''.join(x.title() for x in n.split('-'))
- bib='@misc{'+key+',\n  author = {Singh, Dev Pratap},\n  title = {'+title+'},\n  year = {2026},\n  howpublished = {Preprint},\n  url = {'+base+route(r)+'}\n}\n'
- save(route(r)+'citation.bib',bib)
- return '<details><summary>Cite the paper</summary><pre>'+e(bib)+f'</pre><a href="citation.bib" download="{n}.bib">Download BibTeX</a></details>'
 rows=[]
 for f in sorted((root/'records').glob('*.json')):
  r=json.loads(f.read_text());n=r['slug']
@@ -162,6 +164,8 @@ for f in sorted((root/'records').glob('*.json')):
 rows.sort(key=lambda r:(r['order'],r['slug']))
 site.mkdir(exist_ok=True)
 shutil.copyfile(root/'assets/site.css',site/'site.css')
+save('citation.js',(root/'assets/citation.js').read_text())
+assert set(publication.HISTORY)=={r['slug'] for r in rows}
 lock=read_series(root,args.tensor_repo,rows,site)
 papers.check_sources(source,args.tensor_repo)
 papers.assets(site)
@@ -173,8 +177,8 @@ save('research-mark.svg',mark().replace('<svg ','<svg xmlns="http://www.w3.org/2
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(max_workers=4) as pool:
  list(pool.map(record,rows))
-history=[(d,t,r) for r in rows for d,t in r['history']]
-page('history/','Updates and corrections','Dated changes from the research catalogue.','<div class="mast"><div class="over">Research log</div><h1>Updates and corrections</h1><p>Selected changes and corrections. <a href="https://github.com/DevSingh05/math/blob/main/corrections-2026-12-06/README.md">Earlier priority corrections · 6 December 2026</a></p></div>'+log(history,True))
+history=[(v['date'],v['detail'],r) for r in rows for v in reversed(publication.HISTORY[r['slug']]) if v['kind']!='catalogue']
+page('history/','Updates and corrections','Dated changes from the research catalogue.','<div class="mast"><div class="over">Research log</div><h1>Updates and corrections</h1><p>First records, selected revisions and corrections. Each title links to the dated sources. <a href="https://github.com/DevSingh05/math/blob/main/corrections-2026-12-06/README.md">Earlier priority corrections · 6 December 2026</a></p></div>'+log(history,True))
 description='Papers, proofs, counterexamples and open problems in tensor geometry, number theory, probability and combinatorics.'
 home=ed.home(rows,(root/'templates/cover.html').read_text())
 page('','Mathematical research',description,home,kind='home')

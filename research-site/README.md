@@ -18,9 +18,17 @@ The output is research-site/site/. Run builds with no stale output directory. Ve
 - For a local note, add its source folder and a matching JSON record. Use a stable slug, a plain-language teaser, the precise conclusion, assumptions, priority, verification evidence and related links. The renderer follows linked Markdown supplements. Update incoming related links for new records.
 - The other repositories are represented by exact snapshots in external-notes/ with commit and Git blob IDs. Update both when refreshing a note.
 - For a new tensor release, review the LaTeX, PDF, computations and verification scope. Update the revision, file list and SHA-256 checksums in tensor-lock.json, along with the corresponding record and the release text. The W-rate paper at the original source revision has a stale binary. Its local replacement is verified against the revised LaTeX and embedded as assets/w-rate-revised.pdf. Keep the original release tag intact.
-- Announce revisions in each record's history. Rebuild and check the links, keyboard navigation, formulas and mobile layout. Review the generated catalogue, history, paper files and sitemap before deploying.
+- Add the reviewed snapshot to edition-history.json as described below. Rebuild and check the links, keyboard navigation, formulas and mobile layout. Review the generated catalogue, history, paper files and sitemap before deploying.
 
 The checks test public file integrity and navigation. They do not prove the mathematics or establish priority.
+
+## Version history and citation
+
+Append dated snapshots under the stable slug in `edition-history.json`. Each item has a `date` (the commit’s calendar date, YYYY-MM-DD), a `url` pinned to the full Git SHA, a `kind` and a short `detail`. Use `paper` for a PDF, `source` for a note, correction, proof or supplementary check, and `catalogue` for an update limited to the site. Keep earlier items in chronological order, including ties. A correction should name the affected statement and say what changed. Never put unreleased work here. The separate root `revisions.json` pins build inputs.
+
+The overview updates its dates, version links and citation from these snapshots. “First recorded” is the earliest listed source date. Catalogue edits leave the cited revision unchanged. The current reference points to the stable overview. Historical links lead to specific files or trees. Earlier results and overlaps retain credit. Only set the optional `review_status` in the entry with evidence for that version. Paper statement links come from the reader.
+
+For catalogue-only changes, append `--reuse-readers` to the build command to keep the checked-in readers byte for byte. The build checks source hashes and identical PDFs. Use the regular full build for changes to readers or paper content. Deploy `citation.js` and each `citation.bib` alongside the generated HTML and CSS.
 
 ## AI credit
 

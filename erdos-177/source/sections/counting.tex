@@ -1,0 +1,999 @@
+% Part I: counting endpoint sign words.
+% All labels local to this part carry the prefix c:.
+
+\section{Word counts: setup and the continued-fraction input}\label{sec:counting-setup}
+
+\subsection{Words and envelopes}
+Throughout this part $N\ge2$ is an integer, positions are indexed by $[0,N)=\{0,1,\dots,N-1\}$, and all logarithms are natural. For a function $H\colon\N\to(0,\infty)$ let
+\[
+ \Ac_N(H)=\Bigl\{x\in\{-1,1\}^{N}:\ \Bigl|\sum_{j=0}^{m-1}x_{a+jd}\Bigr|\le H(d)\ \text{ whenever } a\ge0,\ d,m\ge1,\ a+(m-1)d<N\Bigr\},
+\]
+and $\Ac_N(C)=\Ac_N(C\sqrt{\cdot})$ for a constant $C\ge1$. Every contiguous subword of a word in $\Ac_N(H)$ of length $n$ lies in $\Ac_n(H)$, because its internal progressions are internal progressions of the whole word. If $x,x'\in\Ac_N(H)$ we call
+\[
+ y=\tfrac12(x-x')\in\{-1,0,1\}^N
+\]
+a \emph{difference}. Its support is the set where $x$ and $x'$ disagree, so $\abs{\supp y}=\|y\|_2^2$ is the Hamming distance, and every progression sum of $y$ of step $d$ is at most $H(d)$ in absolute value.
+
+On the circle $\T=\R/\Z$ we use Haar probability measure, write $e(t)=\exp(2\pi it)$, $\dist{t}$ for the distance from $t$ to the nearest integer, and $\widehat f(n)=\int_\T f(t)e(-nt)\,dt$. For a real vector $y$ indexed by $[0,N)$ put $P_y(t)=\sum_{i}y_ie(it)$, so $\int_\T\abs{P_y}^2=\|y\|_2^2$. We write $\tau(n)$ for the number of divisors of $n\ge1$ (and $\tau(-n)=\tau(n)$), $\varphi$ for Euler's function, $\mu_{\mathrm M}$ for the M\"obius function, $\omega(n)$ for the number of distinct prime factors, and
+\[
+ c_q(h)=\sum_{\substack{r\bmod q\\(r,q)=1}}e(hr/q),\qquad \abs{c_q(h)}\le\sum_{t\mid (q,h)}t ,
+\]
+for the Ramanujan sum; the bound follows from $c_q(h)=\sum_{t\mid(q,h)}t\,\mu_{\mathrm M}(q/t)$. We use $\tau(n)\ll_\eta n^\eta$ for every $\eta>0$. The \emph{Fej\'er kernel} of order $J\ge1$ is
+\[
+ K_J(t)=\frac1J\Bigl|\sum_{j=0}^{J-1}e(jt)\Bigr|^2=\sum_{\abs h<J}\Bigl(1-\frac{\abs h}{J}\Bigr)e(ht)\ \ge0,
+\qquad K_J(t)\ge \frac{4J}{\pi^2}\ \text{ if } \dist t\le\frac1{2J},
+\]
+the last inequality because $\abs{\sin(\pi Jt)/\sin(\pi t)}\ge 2J/\pi$ for $\dist t\le 1/(2J)$.
+
+The \emph{cost} of a partition into nonempty \emph{cells} is the logarithm of the number of cells. We assign cost zero to the empty partition. In proving an upper bound for a count we may always assume that the family is nonempty. If every cell has at most $Z$ elements then the set has at most $\exp(\text{cost})\cdot Z$ elements. We shall repeatedly encode words by short records; the following form of the binomial estimate covers all such records. For integers $0\le s\le n$,
+\begin{equation}\label{eq:c-binomial}
+ \log\sum_{j\le s}\binom nj 3^j\le s\log\frac{3en}{s}\qquad(s\ge1),
+\end{equation}
+which follows from $\sum_{j\le s}\binom nj 3^j\le (3en/s)^s$.
+
+\subsection{Elementary analytic inputs}
+
+\begin{lemma}\label{lem:c-fejer}
+There is an absolute $C_*$ such that for every integer $L\ge1$ and every $u\in\T$,
+\[
+ \min\bigl(L^2,\dist u^{-2}\bigr)\le \frac{C_*}{L}\sum_{m=1}^{L}\Bigl|\sum_{j=0}^{m-1}e(ju)\Bigr|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $S_m(u)=\sum_{j<m}e(ju)$. If $L\le 8$ the right side is at least $C_*/8$ (from $m=1$) and the left side at most $64$. Let $L>8$. If $\dist u\le 1/L$, then for $L/4\le m\le L/2$ we have $m\dist u\le1/2$, so $\abs{S_m(u)}=\abs{\sin(\pi m u)/\sin(\pi u)}\ge 2m/\pi\ge L/(2\pi)$; there are at least $L/4-1\ge L/8$ such $m$, so the average is $\ge L^2/(32\pi^2)$. If $\dist u>1/L$, then $\abs{S_m(u)}^2\ge \sin^2(\pi m u)/(\pi\dist u)^2$ and
+\[
+ \sum_{m=1}^L\sin^2(\pi mu)=\frac L2-\frac12\sum_{m=1}^L\cos(2\pi mu)\ge\frac L2-\frac1{2\abs{\sin\pi u}}\ge \frac L2-\frac1{4\dist u}\ge\frac L4,
+\]
+so the average is at least $1/(4\pi^2\dist u^2)$.
+\end{proof}
+
+\begin{lemma}[Parseval at one step]\label{lem:c-parseval}
+Let $y$ be a real vector on $[0,N)$ all of whose progression sums of step $d$ are bounded in absolute value by $H(d)$, and put $L_d=\lfloor N/d\rfloor$. Then for $1\le d\le N$,
+\[
+ \int_\T \abs{P_y(t)}^2\min\bigl(L_d^2,\dist{dt}^{-2}\bigr)\,dt\le 2C_*\,N\,H(d)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:c-fejer} it suffices to show $\int\abs{P_y(t)S_m(dt)}^2\,dt\le 2NH(d)^2$ for $1\le m\le L_d$. The trigonometric polynomial $P_y(t)S_m(dt)$ has coefficient $\sum_{j<m,\ 0\le n-jd<N}y_{n-jd}$ at $e(nt)$. This is a sum of $y$ along consecutive terms of an internal progression of step $d$, hence bounded by $H(d)$, and it vanishes unless $0\le n<N+(m-1)d\le 2N$. Parseval gives the claim.
+\end{proof}
+
+\begin{lemma}[Two grids of reduced fractions]\label{lem:c-grid}
+Let $d\ne b$ be positive integers, $g=(d,b)$, $\theta\in\T$ and $\Delta>0$. The number of pairs of reduced fractions $a/d$, $a'/b$ modulo one with $\dist{a'/b-a/d-\theta}\le\Delta$ is at most $2db\Delta+g\,\ind_{\mathcal E}$, where $\mathcal E$ is the event that at least one such pair exists. If $\theta=0$ the bound is $2db\Delta$.
+\end{lemma}
+
+\begin{proof}
+As $(a,a')$ runs over all residues modulo $d$ and $b$, the difference $a'/b-a/d=(a'd-ab)/(db)$ runs over the grid $(g/db)\Z/\Z$, each point exactly $g$ times. Restricting to reduced numerators only lowers multiplicities. An interval of length $2\Delta$ meets at most $2\Delta db/g+1$ grid points. If $\mathcal E$ fails, there are no reduced pairs to count. If $\theta=0$, the point $0$ is excluded because distinct reduced fractions with distinct denominators never coincide, and the interval minus its centre meets at most $2\Delta db/g$ grid points.
+\end{proof}
+
+\begin{lemma}[Bernstein's inequality]\label{lem:c-bernstein}
+Let $X_1,\dots,X_n$ be independent real random variables with $\E X_j=0$, $\abs{X_j}\le M$ and $\sum_j\E X_j^2\le\sigma^2$. Then for $s>0$,
+$\Pr(\sum_jX_j\ge s)\le\exp\bigl(-s^2/(2\sigma^2+2Ms/3)\bigr)$.
+\end{lemma}
+
+This is classical. We shall use it in the following form: there is an absolute $C_B$ such that for every $F\ge1$, outside an event of probability at most $2e^{-F}$,
+\begin{equation}\label{eq:c-bern-form}
+ \Bigl|\sum_j X_j\Bigr|\le C_B\bigl(\sigma\sqrt F+MF\bigr).
+\end{equation}
+Indeed with $s=C_B(\sigma\sqrt F+MF)$ one has $s^2\ge C_B^2\sigma^2F$ and $s\ge C_BMF$, so $s^2/(2\sigma^2+2Ms/3)\ge\min(s^2/(4\sigma^2),3s/(4M))\ge F$ once $C_B\ge2$.
+
+\begin{lemma}[Counting along a tree]\label{lem:c-tree}
+Suppose a finite set $\mathcal F$ is split recursively: each node $v$ of a rooted tree is a subset of $\mathcal F$ (the root being $\mathcal F$), the children of a node partition it, an internal node $v$ has at most $b(v)$ children, and every leaf has at most $Z$ elements. Then $\abs{\mathcal F}\le Z\max_\pi\prod_{v\in\pi}b(v)$, the maximum over root-to-leaf paths $\pi$ (internal nodes only).
+\end{lemma}
+
+\begin{proof}
+By induction from the leaves, $\abs v\le b(v)\max_{w\text{ child of }v}\abs w$.
+\end{proof}
+
+\subsection{The continued-fraction input}
+
+The next lemma is the probabilistic input behind all of our counting results. It is the same estimate as the no-hit lemma in the finite counting theorem of \cite{DavisCollection}; we include a complete proof because the constants matter below.
+
+\begin{lemma}[No-hit lemma]\label{lem:nohit}
+Let $(v_d)_{d\ge1}$ be positive, nonincreasing, with $dv_d\le1$. For $Q\ge1$ put $B_Q=\sum_{d\le Q}v_d$. If $B_Q\ge 8$ and $M\ge8$, then
+\[
+ \Bigl|\bigl\{t\in\T:\ \dist{dt}>v_d/M\ \text{ for all }1\le d\le Q\bigr\}\Bigr|\le 2\exp\Bigl(-\frac{B_Q}{384\,M}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $t\in(0,1)$ be uniformly distributed; rational $t$ form a null set. Write $t=[0;a_1,a_2,\dots]$, let $p_n/q_n$ be the convergents ($q_{-1}=0$, $q_0=1$) and $\mathcal F_n=\sigma(a_1,\dots,a_n)$. Given $a_1,\dots,a_n$ write $t=(p_n+zp_{n-1})/(q_n+zq_{n-1})$ with $z=[0;a_{n+1},a_{n+2},\dots]\in[0,1)$. The Jacobian of $z\mapsto t$ is $(q_n+zq_{n-1})^{-2}$, so conditionally on $\mathcal F_n$ the variable $z$ has density proportional to $(1+rz)^{-2}$, $r=q_{n-1}/q_n\in[0,1]$. Since $\int_0^x(1+rz)^{-2}dz=x/(1+rx)$,
+\begin{equation}\label{eq:c-cf-tail}
+ \Pr(a_{n+1}\ge h\mid\mathcal F_n)=\Pr(z\le 1/h\mid \mathcal F_n)=\frac{1+r}{h+r}\ \ge\frac1h\qquad(h\in\Z,\ h\ge1).
+\end{equation}
+
+\emph{Occupation of scales.} For $j\ge1$ put $L_j=4^j$ and let $n_j$ be the last index with $q_{n_j}<L_j$. Let $\mathcal G_j$ be the $\sigma$-algebra generated by the events $\{n_j=n,\ (a_1,\dots,a_n)=\mathbf a\}$; each such atom equals $\{(a_1,\dots,a_n)=\mathbf a,\ a_{n+1}\ge h_1\}$ with $h_1=\lceil (L_j-q_{n-1})/q_n\rceil$. Let $I_j$ be the indicator that some $q_k$ lies in $[L_j,4L_j)$, i.e.\ that $q_{n_j+1}<4L_j$. On an atom of $\mathcal G_j$, with $u=L_j/q_n>1$, the conditional probability that $I_j=0$ is, by \eqref{eq:c-cf-tail},
+\[
+ \frac{h_1+r}{h_2+r}\le\frac{u+1}{4u}\le\frac12,\qquad h_2=\lceil 4u-r\rceil,\ h_1=\lceil u-r\rceil\le u-r+1 .
+\]
+The $\sigma$-algebras increase with $j$ and $I_j$ is $\mathcal G_{j+1}$-measurable: an atom of $\mathcal G_{j+1}$ reveals $a_1,\dots,a_{n_{j+1}}$ and the bound $q_{n_{j+1}+1}\ge 4L_j$, and $n_j\le n_{j+1}$. Put $w_j=L_jv_{4L_j}\in[0,1]$ and let $J$ be the largest $j$ with $4L_j\le Q$. Using $\tfrac12(1+e^{-w})\le e^{-w/4}$ for $0\le w\le1$ and conditioning successively,
+\[
+ \E\exp\Bigl(-\sum_{j\le J}w_jI_j\Bigr)\le e^{-A_0/4},\qquad A_0=\sum_{j\le J}w_j,
+\]
+hence $\Pr(\sum_jw_jI_j<A_0/8)\le e^{-A_0/8}$. By monotonicity, $\sum_{4L_j\le d<16L_j,\ d\le Q}v_d\le 12L_jv_{4L_j}=12w_j$, and $\sum_{d<16}v_d\le\sum_{d<16}1/d<4$, so $B_Q\le4+12A_0$ and $A_0\ge B_Q/24$. If $I_j=1$ and $q_k\in[L_j,4L_j)$ then $q_kv_{q_k}\ge L_jv_{4L_j}=w_j$, and distinct $j$ give distinct $k$. Hence on the event $\{\sum w_jI_j\ge A_0/8\}$,
+\begin{equation}\label{eq:c-occupied}
+ \sum_{k\ge1:\ q_k\le Q}q_kv_{q_k}\ge A_0/8 .
+\end{equation}
+
+\emph{Successes.} Call stage $k\ge1$ a success if $q_k\le Q$ and $a_{k+1}\ge h_k:=\lceil M/(q_kv_{q_k})\rceil$. A success produces a hit at $d=q_k$, because $\dist{q_kt}<1/q_{k+1}\le1/(a_{k+1}q_k)\le v_{q_k}/M$. Let $\pi_k=\Pr(\text{success at }k\mid\mathcal F_k)$; it is $\mathcal F_k$-measurable, and by \eqref{eq:c-cf-tail} and the bound $h_k\le \tfrac98 M/(q_kv_{q_k})$, valid as $M/(q_kv_{q_k})\ge M\ge8$, we have $\pi_k\ge q_kv_{q_k}/(2M)$ when $q_k\le Q$. The process
+\[
+ Z_k=\ind\{\text{no success at stages }1,\dots,k\}\exp\Bigl(\sum_{i\le k}\pi_i\Bigr)
+\]
+is a supermartingale for $(\mathcal F_{k+1})$, since $(1-\pi_k)e^{\pi_k}\le1$; hence $\E Z_{\lfloor Q\rfloor}\le1$. Since $q_k\ge k$, any stage with $q_k\le Q$ has $k\le\lfloor Q\rfloor$. On the event \eqref{eq:c-occupied}, $\sum_{k\le Q}\pi_k\ge A_0/(16M)$. Therefore the probability of no hit is at most
+\[
+ e^{-A_0/8}+e^{-A_0/(16M)}\le 2e^{-A_0/(16M)}\le 2\exp\bigl(-B_Q/(384M)\bigr).
+\]
+\end{proof}
+
+\section{A bound for general envelopes}\label{sec:c-general}
+
+\begin{theorem}\label{thm:general-H}
+Let $H\colon\N\to(0,\infty)$ be nondecreasing and put
+\[
+ v_d=\frac1{d+H(d)^2},\qquad B=\sum_{d\le\sqrt N}v_d .
+\]
+Then, with an absolute implied constant,
+\[
+ \log\max\bigl(1,\abs{\Ac_N(H)}\bigr)\ll\frac{N}{1+B}.
+\]
+In particular $\log\max(1,\abs{\Ac_N(C)})\ll (1+C^2)N/\log(2N)$.
+\end{theorem}
+
+For $H(d)=C\sqrt d$ we have $v_d=1/((1+C^2)d)$ and $B\ge\log N/(2(1+C^2))$, which gives the second statement. For fixed $H$ with $B\to\infty$, the finite counting theorem of \cite{DavisCollection} gives $\exp(O(N(\log B)^2/B))$ for the same family, and \cite[\S7.2]{Ivaj1} gives $\exp(O(N\log B/B))$; \cref{thm:general-H} removes the remaining factor $\log B$. The argument uses two Fourier estimates at different scales. The first, through a projection, produces a centre that differs from the unknown word in relatively few places. The second uses a Fourier matrix with small off-diagonal entries to locate the discrepancies recursively without listing them.
+
+Since $v_d$ is nonincreasing and $dv_d\le1$, \cref{lem:nohit} applies to $(v_d)$. If $B$ is bounded by an absolute constant $B_0$, the theorem is trivial, so we assume that $B$ is larger than a suitable absolute constant. Put $k=N/B$ and
+\[
+ L_d=\lfloor N/d\rfloor,\qquad W(t)=1+\sum_{d\le\sqrt N}v_d^2\min\bigl(L_d^2,\dist{dt}^{-2}\bigr).
+\]
+
+\subsection{A small exceptional set}
+\begin{lemma}\label{lem:c-W}
+For every difference $y$ of two words of $\Ac_N(H)$ we have $\int W\abs{P_y}^2\le C_WNB$ with $C_W$ absolute.
+\end{lemma}
+\begin{proof}
+Apply \cref{lem:c-parseval} for each $d\le\sqrt N$ and use $v_d^2H(d)^2\le v_d$.
+\end{proof}
+
+For $0<\eps<1$ let $Q(\eps)$ be the largest $d\le\sqrt N$ with $2d/v_d\le N\eps$, or $0$ if there is none. Since $d/v_d=d^2+dH(d)^2$ increases with $d$, the condition holds exactly for $d\le Q(\eps)$.
+
+\begin{lemma}\label{lem:c-Qeps}
+If $N\eps\ge4$, then $\sum_{d\le Q(\eps)}v_d\ge B-2-\log(2/\eps)$.
+\end{lemma}
+\begin{proof}
+For $Q(\eps)<d\le\sqrt N$ we have $v_d<2d/(N\eps)$; the sum of these bounds over $d\le X=\sqrt{N\eps/2}$ is at most $(X^2+X)/(N\eps)\le1$. For $X<d\le\sqrt N$ we use $v_d\le1/d$, whose sum is at most $1+\tfrac12\log(2/\eps)$.
+\end{proof}
+
+\begin{lemma}\label{lem:c-smallT}
+There is an absolute $c_T>0$ with the following property. For $8\le M\le B$ let $T_M=\{t\in\T: W(t)<M^2\}$. Then $T_M$ is symmetric,
+\[
+ \abs{T_M}\le 2\exp(-c_TB/M),\qquad \int_{\T\setminus T_M}\abs{P_y}^2\le C_WNB/M^2
+\]
+for every difference $y$.
+\end{lemma}
+
+\begin{proof}
+Symmetry holds because $W$ is even, and the second bound is \cref{lem:c-W} together with $W\ge M^2$ off $T_M$. Let $Q=Q(1/M)$; as $N/M\ge4$ for large $B$, \cref{lem:c-Qeps} gives $B_Q\ge B-2-\log(2M)\ge B/2$. For $d\le Q$ we have $L_d\ge N/(2d)\ge M/v_d$, so if $\dist{dt}\le v_d/M$ then $v_d^2\min(L_d^2,\dist{dt}^{-2})\ge M^2$ and $t\notin T_M$. Hence $T_M$ is contained in the no-hit set of \cref{lem:nohit}, of measure at most $2\exp(-B/(768M))$.
+\end{proof}
+
+\subsection{A Fourier matrix with small off-diagonal entries}
+Fix a parameter $z$ with $z_0\le z\le B$, where $z_0$ is a large absolute constant fixed in \cref{sec:c-iter}, and put
+\[
+ \ell=\log z,\qquad \rho=\ell^{-4},\qquad \eps=\rho/B,\qquad D_0=\lceil\exp(c_0B)\rceil ,
+\]
+with a small absolute constant $c_0>0$. Note that $\ell\le\log B$. For $D_0\le d\le Q(\eps)$ let $A_d$ be the indicator of the union of the arcs $\dist{t-a/d}\le r_d$, $(a,d)=1$, with $r_d=\eps v_d/d$, and let
+\[
+ A=\sum_{D_0\le d\le Q(\eps)}A_d,\qquad \mu=\int_\T A,\qquad G_{ij}=\widehat A(i-j)/\mu\quad(0\le i,j<N).
+\]
+Since $r_d<1/(2d)$ the arcs with a fixed denominator are disjoint, so $\int A_d=2r_d\varphi(d)$.
+
+\begin{lemma}\label{lem:c-G1}
+For $B$ larger than an absolute constant, $G$ is a real positive semidefinite matrix and
+\begin{align}
+ &G_{ii}=1,\qquad \max_{i\ne j}\abs{G_{ij}}\le\gamma:=e^{-c_1B},\qquad \sum_{i}G_{ij}^2\le C_G/\rho, \label{eq:c-G1a}\\
+ &y^{\mathsf T}Gy\le C_Gk\rho\quad\text{for every difference } y,\label{eq:c-G1b}
+\end{align}
+with absolute constants $c_1,C_G>0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Mass.} Clearly $\mu=2\eps\sum_d\varphi(d)v_d/d\le2\eps B=2\rho$. For the lower bound let $\Phi(X)=\sum_{d\le X}\varphi(d)/d$. From $1-\varphi(d)/d\le\sum_{p\mid d}1/p$ and $\sum_p p^{-2}<\pi^2/6-1$ we get $\Phi(X)\ge c'\lfloor X\rfloor$ with $c'=2-\pi^2/6$, while $\Phi(X)\le X$. Partial summation with the nonincreasing $v_d$ gives, for $Q=Q(\eps)$,
+\[
+ \sum_{D_0\le d\le Q}\frac{\varphi(d)}dv_d\ge c'\Bigl(D_0v_{D_0}+\sum_{D_0<d\le Q}v_d\Bigr)-(D_0-1)v_{D_0}\ge c'\sum_{D_0<d\le Q}v_d-1 .
+\]
+By \cref{lem:c-Qeps}, $\log(1/\eps)=O(\log B)$ and $\sum_{d\le D_0}v_d\le1+c_0B$, the last sum is at least $B/3$ when $c_0\le1/2$ and $B$ is large. Thus $\mu\ge c'\eps B/2=c'\rho/2$.
+
+\emph{Square integral.} By \cref{lem:c-grid} with $\theta=0$, for $d\ne b$ we have $\int A_dA_b\le 2db(r_d+r_b)\cdot2\min(r_d,r_b)\le 8(dr_d)(br_b)$. Hence $\int A^2\le\mu+8(\sum_d dr_d)^2\le\mu+8\rho^2\ll\rho$.
+
+\emph{Positivity and the column bound.} $A$ is real and even, so $G$ is real symmetric, $G_{ii}=1$ and $\sum_{i,j}c_ic_jG_{ij}=\mu^{-1}\int A\,\abs{\sum_jc_je(jt)}^2\ge0$. By Parseval $\sum_iG_{ij}^2\le\mu^{-2}\int A^2\ll1/\rho$.
+
+\emph{Quadratic form.} On an arc of $A_d$ we have $\dist{dt}\le dr_d=\eps v_d$, and $d\le Q(\eps)$ gives $L_d\ge N/(2d)\ge1/(\eps v_d)$; so $v_d^2\min(L_d^2,\dist{dt}^{-2})\ge\eps^{-2}$ there. Hence $A\le\eps^2W$ pointwise, overlaps included, and by \cref{lem:c-W}
+\[
+ y^{\mathsf T}Gy=\mu^{-1}\int A\abs{P_y}^2\le\eps^2\mu^{-1}C_WNB\ll k\rho .
+\]
+
+\emph{Off-diagonal entries.} For an integer $h\ne0$,
+\[
+ \widehat A(h)=\sum_d c_d(h)\frac{\sin(2\pi hr_d)}{\pi h},\qquad \Bigl|\frac{\sin(2\pi hr_d)}{\pi h}\Bigr|\le\min\Bigl(2r_d,\frac1{\pi\abs h}\Bigr).
+\]
+Let $R=\max(D_0,\abs h^{1/3})$. Denominators $d<R$ occur only if $\abs h^{1/3}>D_0$; they carry at most $\sum_{d<R}d\le\abs h^{2/3}$ arcs, contributing at most $\abs h^{-1/3}\le D_0^{-1}$. For $d\ge R$, using $r_d\le\eps/d^2$ and $\abs{c_d(h)}\le\sum_{t\mid(d,h)}t$,
+\[
+ \sum_{d\ge R}\frac{2\eps}{d^2}\sum_{t\mid (d,h)}t\le 2\eps\sum_{t\mid h}\frac1t\sum_{n\ge R/t}\frac1{n^2}\le\frac{4\eps\tau(h)}R\ll\eps R^{-1/2},
+\]
+by $\sum_{n\ge x}n^{-2}\le 2/x$ for $x\ge1$, $\sum_{n\ge1}n^{-2}<2$, and $\tau(h)\ll\abs h^{1/6}\le R^{1/2}$. Thus $\abs{\widehat A(h)}\ll D_0^{-1/2}$, and dividing by $\mu\gg(\log B)^{-4}$ gives the off-diagonal bound with $c_1=c_0/3$.
+\end{proof}
+
+\subsection{One splitting step}
+A \emph{node} is a nonempty subfamily $\mathcal F\subset\Ac_N(H)$ together with a set $U\subset[0,N)$ such that all words of $\mathcal F$ agree outside $U$; we write $\abs U=zk$. All differences of words of $\mathcal F$ are supported on $U$.
+
+\begin{proposition}\label{prop:c-split}
+There are absolute constants $z_0,C_3,C_4$ such that, if $B$ is large, every node with $z_0\le z\le B$ can be partitioned into at most $\exp(C_3k/(\log z)^2)$ nodes $(\mathcal F',U')$ with $\abs{U'}\le C_4k(\log z)^{13}$.
+\end{proposition}
+
+The proof occupies the rest of this subsection. Fix the node and let $\ell=\log z$, $n=\abs U=zk$.
+
+\emph{Step 1: a centre.} Apply \cref{lem:c-smallT} with $M=B/(K\ell)$, $K$ an absolute constant; $8\le M\le B$ for large $B$ since $\ell\le\log B$. Then $T=T_M$ satisfies $\abs T\le2z^{-c_TK}\le z^{-10}$ for $K\ge 11/c_T$, and $\int_{\T\setminus T}\abs{P_y}^2\le C_WK^2k\ell^2$. Let $R$ be the real symmetric matrix $R_{ij}=\int_Te((i-j)t)\,dt$ on $U$. Then $0\le R\le I$ and $\operatorname{tr}R=n\abs T$. Let $E_+$ be the span of eigenvectors with eigenvalue $>1/2$ and $E_-$ its orthogonal complement in $\R^U$; $\dim E_+\le2\operatorname{tr}R\le2nz^{-10}$. Let $y$ be a difference of two words in this node and let $y_-$ be its component in $E_-$. Since $y$ is supported on $U$,
+\[
+ \|y_-\|^2\le 2\langle (I-R)y_-,y_-\rangle\le2\langle (I-R)y,y\rangle=2\int_{\T\setminus T}\abs{P_y}^2\le 2C_WK^2k\ell^2 .
+\]
+The vectors $\pi_+(x|_U)$, $x\in\mathcal F$, lie in the ball of radius $\sqrt n$ of $E_+$, which is covered by at most $(1+2\sqrt z)^{\dim E_+}$ balls of radius $\sqrt k$. Assign each word to one such ball and pick a representative $x'$ in each nonempty class. The logarithm of the number of classes is at most $2kz^{-9}\log(1+2\sqrt z)\le k/\ell^2$ for $z\ge z_0$, and for $x$ in the class of $x'$ the difference $y=(x-x')/2$ satisfies $\|\pi_+y\|\le\sqrt k$, hence
+\begin{equation}\label{eq:c-supp}
+ \abs{\supp y}=\|y\|^2\le k+2C_WK^2k\ell^2\le C_1k\ell^2 .
+\end{equation}
+
+\emph{Step 2: an approximation of $Gy$.} Fix a class and its centre $x'$, and let $G$ be the matrix of \cref{lem:c-G1} for the present $z$. Write $G_{ij}=\langle u_i,u_j\rangle$ with vectors $u_i$ in a real Hilbert space, and put $f=\sum_{j\in U}y_ju_j$, so $\|f\|^2=y^{\mathsf T}Gy\le C_Gk\rho$ by \eqref{eq:c-G1b}. Starting from $g_0=0$, while some $i\in U$ has $\abs{\langle f-g_s,u_i\rangle}>1/8$, put $g_{s+1}=g_s\pm u_i/8$ with the sign of that inner product. Then $\|f-g_{s+1}\|^2\le\|f-g_s\|^2-1/64$, so the procedure stops after at most $64C_Gk\rho$ steps, and $b_i=\langle g,u_i\rangle$ for the final $g$ satisfies
+\begin{equation}\label{eq:c-b}
+ \abs{b_i-(Gy)_i}\le 1/8\qquad(i\in U).
+\end{equation}
+The vector $b$ is determined by the multiset of signed indices used. The number of multisets of size at most $m=\lfloor64C_Gk\rho\rfloor$ drawn from $2n$ symbols is at most $\binom{2n+m}m$, whose logarithm is $O(k\rho\log(z/\rho))=O(k/\ell^3)$.
+
+\emph{Step 3: sampling.} Let $p=\ell^{-6}$, $\vartheta=c_2p/\ell$ with a small absolute $c_2$, and let $(\xi_j)_{j\in U}$ be independent Bernoulli variables of mean $p$. For $i\in U$ put
+\[
+ a_i=\sum_{j\in U\setminus\{i\}}G_{ij}y_j,\quad V_i=\sum_{j\in U\setminus\{i\}}G_{ij}^2y_j^2,\quad \widehat a_i=\frac1p\sum_{j\in U\setminus\{i\}}\xi_jG_{ij}y_j,\quad \widehat V_i=\frac1p\sum_{j\in U\setminus\{i\}}\xi_jG_{ij}^2y_j^2 .
+\]
+Call $i$ \emph{bad} if either $V_i\le2\vartheta$ and $\abs{\widehat a_i-a_i}>1/8$, or $V_i>2\vartheta$ and $\widehat V_i\le\vartheta$. In the first case $p(\widehat a_i-a_i)$ is a sum of independent centred terms bounded by $\gamma$ with variance at most $pV_i$, so by \cref{lem:c-bernstein} the probability is at most $2\exp(-p/(128(V_i+\gamma/24)))\le2\exp(-\ell/(384c_2))$, using $\gamma\le c_2p/\ell$ (true for large $B$, as $\ell\le\log B$). In the second case $p\widehat V_i$ has mean $pV_i$, its centred summands are bounded by $\gamma^2$ and its variance is at most $p\gamma^2V_i$, so the probability is at most $\exp(-3pV_i/(28\gamma^2))\le\exp(-p\vartheta/(5\gamma^2))$. For $c_2$ small both are at most $z^{-4}$. The expected number of sampled nonzero coordinates is $p\abs{\supp y}$ and the expected number of bad coordinates is at most $nz^{-4}$; by Markov's inequality some realisation has at most $4pC_1k\ell^2$ sampled nonzeros and a set $F$ of at most $4kz^{-3}$ bad coordinates. Record the signed sampled nonzeros $(j,y_j)$ and the set $F$. By \eqref{eq:c-binomial} the logarithm of the number of records is $O(k\ell^{-4}\log z+kz^{-3}\log z)=O(k/\ell^2)$. The record determines every $\widehat a_i$ and $\widehat V_i$.
+
+\emph{Step 4: the new support.} Put
+\[
+ U'=F\cup\{i\in U:\widehat V_i>\vartheta\}\cup\{i\in U:\abs{b_i-\widehat a_i}>1/2\},
+\]
+which is determined by the class, $b$ and the record. It contains $\supp y$: if $i\notin F$ and $y_i\ne0$, then either $V_i>2\vartheta$ and $\widehat V_i>\vartheta$, or $V_i\le2\vartheta$, in which case $(Gy)_i=y_i+a_i$, \eqref{eq:c-b} and $\abs{\widehat a_i-a_i}\le1/8$ give $\abs{b_i-\widehat a_i-y_i}\le1/4$ and so $\abs{b_i-\widehat a_i}\ge3/4$. By the same computation, an index $i\notin F$ with $V_i\le2\vartheta$ and $y_i=0$ is not in the third set. Hence
+\[
+ \abs{U'}\le\abs F+\abs{\supp y}+\#\{i:V_i>2\vartheta\}+\#\{i:\widehat V_i>\vartheta\}.
+\]
+By \eqref{eq:c-G1a} and \eqref{eq:c-supp}, $\sum_iV_i\le\sum_jy_j^2\sum_iG_{ij}^2\ll k\ell^2/\rho$, and likewise $\sum_i\widehat V_i\le p^{-1}\sum_j\xi_jy_j^2\sum_iG_{ij}^2\ll k\ell^2/\rho$. So the last two counts are $O(k\ell^2/(\rho\vartheta))=O(k\ell^{13})$, which proves the bound on $\abs{U'}$.
+
+The new nodes are the sets of words with the same class, the same $b$ and the same record; all of them equal $x'$ outside $U'$. The total cost of the three choices is at most $C_3k/\ell^2$. This proves \cref{prop:c-split}.
+
+\subsection{Iteration}\label{sec:c-iter}
+Choose $z_0$ so large that $C_4(\log z)^{13}\le\sqrt z$ for $z\ge z_0$ and \cref{prop:c-split} applies. Start from the node $(\Ac_N(H),[0,N))$, for which $z=B$. Apply \cref{prop:c-split} to every node with $z\ge z_0$; a node with $z<z_0$ is a leaf and has at most $2^{z_0k}$ elements. Along a root-to-leaf path the parameters of the internal nodes satisfy $\log z_{s+1}\le\frac12\log z_s$ and $z_s\ge z_0$, so, summing from the last one, $\sum_s(\log z_s)^{-2}\le\frac43(\log z_0)^{-2}$. By \cref{lem:c-tree},
+\[
+ \log\abs{\Ac_N(H)}\le z_0k\log2+\tfrac43C_3k(\log z_0)^{-2}\ll N/B ,
+\]
+which proves \cref{thm:general-H}.
+
+\section{Fourier matrices at the square-root envelope}\label{sec:c-matrix}
+
+From now on $H(d)=C\sqrt d$ with a fixed $C\ge1$, $L=\log N$, and $N$ is larger than a constant depending on $C$ and on the other fixed parameters in play. Let $\mathcal D$ be the set of powers of two $D$ with $N^{1/8}\le D$ and $2D\le N^{1/4}$; thus $\abs{\mathcal D}\asymp L$. Let $m=\lfloor N^{1/32}\rfloor$.
+
+\subsection{The arcs}
+For $N^{-1/3}\le\eps\le1/L$ and an integer $d\ge1$ let $A_d=A_d^{(\eps)}$ be the indicator of $\bigcup_{(a,d)=1}\{t:\dist{t-a/d}\le\eps/d^2\}$, and put
+\begin{equation}\label{eq:c-A}
+ F_{D,\eps}=\sum_{D\le d<2D}A_d,\qquad A=\sum_{D\in\mathcal D}F_{D,\eps},\qquad \mu=\int_\T A,\qquad G_{ij}=\widehat A(i-j)/\mu .
+\end{equation}
+
+\begin{lemma}\label{lem:c-G2}
+The matrix $G$ is real, symmetric and positive semidefinite, and
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $0\le F_{D,\eps}\le1$ for $D\in\mathcal D$, and $\mu\asymp\eps L$;
+\item $\int A^2\ll\mu$;
+\item $\abs{\widehat A(h)}\le C_\eta\,\eps\,N^{-1/8+\eta}$ for $0<\abs h<N$ and every $\eta>0$; in particular $G_{ii}=1$ and $\max_{i\ne j}\abs{G_{ij}}\le N^{-1/9}$;
+\item $y^{\mathsf T}Gy\le C_QC^2N\eps$ for every difference $y$ of two words of $\Ac_N(C)$, with $C_Q$ absolute.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Distinct reduced fractions with denominators in $[D,2D)$ are at distance at least $1/(4D^2)$, while the radii are at most $\eps/D^2<1/(8D^2)$; so $F_{D,\eps}\le1$. Next $\int A_d=2\eps\varphi(d)/d^2$, and $\sum_{D\le d<2D}\varphi(d)/d\ge D-\sum_{p\le 2D}\frac1p(\frac Dp+1)\ge D/2$ for large $D$, as $\sum_pp^{-2}<1/2$ and $\sum_{p\le x}1/p\ll\log\log x$. Hence $\int F_{D,\eps}\asymp\eps$, and $\mu\asymp\eps L$.
+
+(b) By \cref{lem:c-grid} with $\theta=0$, $\int A_dA_b\le8\eps^2/(db)$ for $d\ne b$; so
+\[
+ \int A^2\le\mu+8\eps^2\Bigl(\sum_{D\in\mathcal D}\sum_{D\le d<2D}\frac1d\Bigr)^2\le\mu+O(\eps^2L^2)\ll\mu,
+\]
+because $\eps L\le1$ and $\mu\gg\eps L$.
+
+(c) As in \cref{lem:c-G1}, $\abs{\widehat A(h)}\le\sum_d\abs{c_d(h)}2\eps/d^2\le 2\eps\sum_{d\ge N^{1/8}}d^{-2}\sum_{t\mid(d,h)}t\le 4\eps\tau(h)N^{-1/8}$. Divide by $\mu\gg\eps L$.
+
+(d) On an arc of $A_d$, $\dist{dt}\le\eps/d$, while $L_d=\lfloor N/d\rfloor\ge d/\eps$ because $2d^2\le2N^{1/2}\le N\eps$. So $A_d\le(\eps/d)^2\min(L_d^2,\dist{dt}^{-2})$, and \cref{lem:c-parseval} gives $\int A_d\abs{P_y}^2\le2C_*C^2\eps^2N/d$. Summing over $d$ gives $O(C^2\eps^2NL)$; divide by $\mu$.
+\end{proof}
+
+\subsection{The autocorrelation}
+Let $R(\theta)=\int_\T A(t)A(t+\theta)\,dt$. For $U\ge1$ put
+\[
+ Z_U(\theta)=\sum_{q\le U^{100}}\frac1q\sum_{\substack{r\bmod q\\(r,q)=1}}\ind\bigl\{\dist{\theta-r/q}\le N^{-1/16}\bigr\}.
+\]
+
+\begin{proposition}\label{prop:c-autocorr}
+Let $b\ge1$ and $\eta>0$ be fixed and $U=L^b$. Uniformly for $N^{-1/3}\le\eps\le1/L$ and $\theta\in\T$,
+\[
+ R(\theta)\le\mu^2+C_{b,\eta}\bigl(\eps^2L^{1+\eta}+\eps L^{3}U^{-4}+\eps L^{1+\eta}Z_U(\theta)\bigr).
+\]
+\end{proposition}
+
+Write $R=\sum_{d,b'}R_{d,b'}$ with $R_{d,b'}(\theta)=\int A_d(t)A_{b'}(t+\theta)dt$. If $r_d=\eps/d^2$ and $\kappa(x)$ denotes the length of $[-r_d,r_d]\cap[x-r_{b'},x+r_{b'}]$ (for real $x$, extended periodically from $\abs x\le1/2$), then
+\begin{equation}\label{eq:c-Rdb}
+ R_{d,b'}(\theta)=\sum_{\substack{a\bmod d\\(a,d)=1}}\ \sum_{\substack{a'\bmod b'\\(a',b')=1}}\kappa\Bigl(\frac{a'}{b'}-\frac ad-\theta\Bigr),
+\end{equation}
+where $\kappa$ is a trapezoid of integral $4r_dr_{b'}$, height at most $2\min(r_d,r_{b'})$ and support $\abs x\le r_d+r_{b'}$. Note $R_{d,b'}(\theta)=R_{b',d}(-\theta)$ and $Z_U(-\theta)=Z_U(\theta)$. Pairs $(D,E)\in\mathcal D^2$ are \emph{separated} if $\max(D,E)/\min(D,E)>U^{10}$ and \emph{comparable} otherwise.
+
+\begin{lemma}[Separated scales]\label{lem:c-sep}
+For $d\ne b'$ and every $\theta$,
+\[
+ R_{d,b'}(\theta)=\Bigl(\int A_d\Bigr)\Bigl(\int A_{b'}\Bigr)+O\bigl(\eps\max(d,b')^{-2}\tau(d)\tau(b')(d,b')\bigr).
+\]
+Consequently $\sum R_{d,b'}(\theta)$ over $d\sim D$, $b'\sim E$ and all separated pairs $(D,E)$ is at most $\sum(\int A_d)(\int A_{b'})+O(\eps L^7U^{-10})$.
+\end{lemma}
+
+\begin{proof}
+First replace the reduced sums in \eqref{eq:c-Rdb} by full sums over residues modulo $u$ and $v$. The differences $a'/v-a/u$ run over the grid of spacing $s=(u,v)/(uv)$, each point $(u,v)$ times, and for a function of total variation $V$ one has $\abs{s\sum_k\kappa(ks-\theta)-\int\kappa}\le sV$; here $V\le4\min(r_d,r_{b'})$. So the full sum equals $4uvr_dr_{b'}+O((u,v)\min(r_d,r_{b'}))$. M\"obius inversion, $\sum^*_{a\bmod d}=\sum_{e\mid d}\mu_{\mathrm M}(e)\sum_{a\bmod d/e}$, then gives the main term $4r_dr_{b'}\varphi(d)\varphi(b')=(\int A_d)(\int A_{b'})$ and an error at most $\sum_{e\mid d,\,f\mid b'}(d/e,b'/f)\min(r_d,r_{b'})\le\tau(d)\tau(b')(d,b')\,\eps\max(d,b')^{-2}$.
+
+For the sum, assume $D\le E$. Using $(d,b')\le\sum_{s\mid d,\,s\mid b'}s$, $\tau(sn)\le\tau(s)\tau(n)$ and $\sum_{n\le x}\tau(n)\le x(1+\log x)$,
+\[
+ \sum_{d\sim D,\ b'\sim E}\tau(d)\tau(b')(d,b')\le\sum_{s\le2D}s\,\tau(s)^2\frac{2D}{s}\frac{2E}{s}(1+\log2E)^2\ll DEL^2\sum_{s\le 2D}\frac{\tau(s)^2}s\ll DEL^6 .
+\]
+So each pair $(D,E)$ contributes $O(\eps(D/E)L^6)$, and summing over $E>U^{10}D$ and $D\in\mathcal D$ gives $O(\eps L^7U^{-10})$.
+\end{proof}
+
+For comparable pairs we may assume $D\le E\le U^{10}D$ by the symmetry just noted. If $(d,b')=g$, write $d=ga$, $b'=gf$ with $(a,f)=1$. For a power of two $G'\le2D$ let
+\[
+ \mathfrak B=\mathfrak B(D,E,G')=\{(g,a,f)\in\Z^3:\ G'\le g<2G',\ D\le ga<2D,\ E\le gf<2E\},
+\]
+and $H=DE/G'$.
+Put $Y_1=G'$, $Y_2=D/G'$, $Y_3=E/G'$; all $Y_i\ge1/2$ and $Y_1Y_2Y_3=H$. Let $I_1=[G',2G')$, $I_2=(D/(2G'),2D/G')$ and $I_3=(E/(2G'),2E/G')$. Then $\mathfrak B\subseteq\Pi=(I_1\times I_2\times I_3)\cap\Z^3$. Each $I_i\subset[Y_i/2,2Y_i]$ contains at most $4Y_i$ integers, so $\abs\Pi\le64H$. Let $X=\max_iY_i\ge H^{1/3}$ and $P=H/X$. Note $H\ge E/2$, so $X\gg N^{1/24}$, and $gaf=db'/g<4H$ for $(g,a,f)\in\mathfrak B$.
+
+\begin{lemma}[Triple counts]\label{lem:c-triple}
+Let $b\ge1$, $U=L^b$, $\theta\in\T$, $(D,E)$ comparable with $D\le E$, $G'$ as above and $\delta>0$. Let $\mathfrak N$ be the number of $(g,a,f)\in\Pi$ with $\dist{gaf\theta}\le\delta$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $\eta>0$, $\mathfrak N\le C_{b,\eta}H\bigl(\delta+U^{-5}+U^{\eta}Z_U(\theta)\bigr)$.
+\item Suppose $\delta\le U^{-300}$ and $E/G'>4U^{100}$, and let $\mathfrak N^*$ be the number of $(g,a,f)\in\mathfrak B$ with $(a,f)=1$ for which there are reduced fractions $u/(ga)$ and $v/(gf)$ with $\dist{v/(gf)-u/(ga)-\theta}\le\delta/(4H)$. Then $\mathfrak N^*\le C_bHU^{-4}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $\delta>1/2$, (i) is trivial, so let $\delta\le1/2$. By Dirichlet's theorem choose coprime $r,q$ with $1\le q\le HU^{-100}$ and $\abs{\theta-r/q}\le U^{100}/(qH)$ (for a real lift of $\theta$), and put $\lambda=H(\theta-r/q)$, so $\abs\lambda\le U^{100}/q$ and $\abs{\theta-r/q}\le1/q^2$. In each case below we fix the two coordinates of $\Pi$ other than the longest one; their product $w$ satisfies $P/4\le w\le4P$, and the longest coordinate $x$ runs through one of the intervals $I_i$, of length at most $4X$. There are at most $16P$ such pairs.
+
+\emph{Case $q>U^{100}$: exponential sums.} We show that for $1\le h\le U^5$,
+\begin{equation}\label{eq:c-expsum}
+ \Bigl|\sum_{(g,a,f)\in\Pi}e(h\theta gaf)\Bigr|\ll HU^{-6}.
+\end{equation}
+If $P<U^{30}$, then $hw\le4U^{35}<q$, so $\dist{hwr/q}\ge1/q$, and $\abs{hw(\theta-r/q)}\le 4U^{135}/(qH)\le1/(2q)$; hence $\dist{hw\theta}\ge1/(2q)$ and the geometric sum over $x$ is at most $q$. Summing over $O(P)$ values of $w$ gives $O(Pq)=O(HU^{-70})$, as $q/X\le PU^{-100}$. If $P\ge U^{30}$, group the pairs by $w$ with multiplicities $c_w\le\tau(w)$, so $\sum_wc_w^2\ll PL^3$. By Cauchy--Schwarz over $x$ and expansion,
+\[
+ \begin{aligned}
+ \Bigl|\sum_x\sum_wc_we(h\theta wx)\Bigr|^2&\le 4X\sum_{w,w'}c_wc_{w'}\min\Bigl(4X,\frac1{2\dist{h\theta(w-w')}}\Bigr)\\
+ &\ll XPL^3\sum_{0\le t\le 4P}\min\bigl(X,\dist{ht\theta}^{-1}\bigr),
+\end{aligned}
+\]
+using $\sum_wc_wc_{w-t}\le\sum_wc_w^2$. Split $0\le t\le4P$ into $O(1+hP/q)$ intervals of length at most $q/(4h)$. On one of them distinct $t,t'$ satisfy $0<\abs{h(t-t')}<q$, so $\dist{h(t-t')r/q}\ge1/q$ while $\abs{h(t-t')(\theta-r/q)}\le1/(4q)$; the points $ht\theta$ are therefore $\frac1{2q}$-separated and contribute $O(X+q\log2q)$. Altogether
+\[
+ \begin{aligned}
+ \frac{\abs{\sum e(h\theta gaf)}^2}{H^2}&\ll\frac{L^3}{XP}\Bigl(1+\frac{hP}q\Bigr)(X+q\log2q)\ll L^3\Bigl(\frac1P+\frac hq\Bigr)\Bigl(1+\frac{q\log2q}X\Bigr)\\
+ &\ll L^3U^{-30}+L^4U^{-100}+L^4U^5X^{-1},
+ \end{aligned}
+\]
+where we used $q\le HU^{-100}=XPU^{-100}$. As $U\ge L$ this proves \eqref{eq:c-expsum}. Now let $J=\lfloor\min(U^5,1/(2\delta))\rfloor\ge1$. Since $K_J\ge4J/\pi^2$ on $\dist t\le\delta$,
+\[
+ \mathfrak N\le\frac{\pi^2}{4J}\sum_{\Pi}K_J(\theta gaf)\le\frac{\pi^2}{4J}\Bigl(64H+\sum_{0<\abs h<J}\Bigl|\sum_{\Pi}e(h\theta gaf)\Bigr|\Bigr)\ll H(\delta+U^{-5}).
+\]
+The first inequality uses $K_J\ge0$ throughout $\T$. Counting on $\Pi$ makes the range of the long variable independent of the other two. Every triple counted by $\mathfrak N^*$ lies in $\mathfrak B\subseteq\Pi$ and satisfies $\dist{gaf\theta}\le gaf\,\delta/(4H)\le\delta$, since $gaf$ clears both denominators. Thus $\mathfrak N^*\le\mathfrak N$, proving (i) and (ii) for $q>U^{100}$ since $\delta\le U^{-300}$ in (ii).
+
+\emph{Case $q\le U^{100}$.} Then $\dist{\theta-r/q}\le U^{100}/(qH)\le N^{-1/16}$, so $Z_U(\theta)\ge1/q$. Fix $w$. Divide the interval of $x$ into complete blocks of $q$ consecutive integers and at most $q$ leftover integers. On a block the drift $wx\lambda/H$ varies by at most $\eta_0=16q\abs\lambda/X$, and $wxr/q$ runs through the grid of spacing $(w,q)/q$, each point $(w,q)$ times. So a block contains at most $2(\delta+\eta_0)q+(w,q)$ admissible $x$, and the number of admissible $x$ is $O(X(\delta+\eta_0+(w,q)/q)+q)$. Next, for an interval $I\subset[Y/2,2Y]$ with $Y\ge1/2$, multiples of $t$ occur in $I$ only if $t\le 2Y$, so $\sum_{y\in I\cap\Z}(y,q)\le\sum_{t\mid q,\ t\le2Y}t(\abs I/t+1)\le\tau(q)(\abs I+2Y)\ll\tau(q)Y$. Since $(yz,q)\le(y,q)(z,q)$, the sum of $(w,q)$ over the $O(P)$ pairs is $O(\tau(q)^2P)$. Hence
+\[
+ \mathfrak N\ll H\Bigl(\delta+\frac{(1+\abs\lambda)q}X+\frac{\tau(q)^2}q\Bigr)\ll H\bigl(\delta+N^{-1/25}+C_\eta U^{100\eta}Z_U(\theta)\bigr),
+\]
+which gives (i) after renaming $\eta$.
+
+For (ii) suppose also $\delta\le U^{-300}$ and $E/G'>4U^{100}$. If $\abs\lambda\ge1/(32q)$, split $x$ into residue classes modulo $q$; on each class $wxr/q$ is constant modulo one and $x\mapsto wx\lambda/H$ is linear with slope of size $\asymp\abs\lambda/X$, so it meets $O(1+\abs\lambda)$ intervals $[k-\delta,k+\delta]$, each for an $x$-interval of length $O(\delta X/\abs\lambda)$. Hence the class contains $O((1+\abs\lambda)(1+\delta X/(\abs\lambda q)))$ admissible $x$, and summing over the $q$ classes,
+\[
+ \mathfrak N\ll H\Bigl(\frac{(1+\abs\lambda)q}{X}+\delta\Bigl(1+\frac1{\abs\lambda}\Bigr)\Bigr)\ll H\bigl(U^{100}X^{-1}+U^{-200}\bigr)\ll HU^{-4}.
+\]
+If $\abs\lambda<1/(32q)$, we show $\mathfrak N^*=0$. Let $(g,a,f)\in\mathfrak B$ be counted and $\zeta=v/(gf)-u/(ga)$ the corresponding difference. Then $\dist{\zeta-r/q}\le\delta/(4H)+\abs\lambda/H$, and $\zeta-r/q$ lies in the grid $\frac1{gafq}\Z$. As $gaf<4H$, $gaf\dist{\zeta-r/q}<\delta+4\abs\lambda<1/q$, which forces $\zeta\equiv r/q$. But $\zeta=(va-uf)/(gaf)$, and $(va-uf,f)=(va,f)=1$ because $(v,gf)=1$ and $(a,f)=1$. Hence $f$ divides the reduced denominator $q$ of $\zeta$, whereas $f>E/(2G')>2U^{100}\ge q$. This contradiction completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:c-autocorr}]
+Separated pairs are handled by \cref{lem:c-sep}; their main terms are a subsum of $\sum_{d,b'}(\int A_d)(\int A_{b'})=\mu^2$, and the diagonal $d=b'$ only occurs for comparable pairs. Fix a comparable pair, $D\le E$, and put $\Delta=2\eps/D^2\ge r_d+r_{b'}$. By \eqref{eq:c-Rdb} and \cref{lem:c-grid} (whose proof also covers $d=b'$ with $g=d$), using $\kappa\le2\eps/E^2$,
+\[
+ R_{d,b'}(\theta)\le\frac{2\eps}{E^2}\bigl(2\Delta db'+(d,b')\ind\{\text{some reduced difference lies within }\Delta\text{ of }\theta\}\bigr).
+\]
+The first term sums to at most $32\eps^2$ over $d\sim D$, $b'\sim E$. In the second, group by $g=(d,b')\in[G',2G')$; a counted pair gives a triple counted by $\mathfrak N^*$ of \cref{lem:c-triple}(ii) with $\delta=4H\Delta=8\eps E/(DG')$, and also by $\mathfrak N$ with the same $\delta$. So the second term is at most $\sum_{G'}(4\eps G'/E^2)\,\mathfrak N^*(D,E,G')$, and $(4\eps G'/E^2)H=4\eps D/E$. There are $O(b\log L)$ values $G'$ with $G'\le U^{320}$ or $E/G'\le4U^{100}$; for them \cref{lem:c-triple}(i) and $(D/E)\delta=8\eps/G'$ give a total $O(\eps^2+\eps\log L\,(U^{-5}+U^\eta Z_U(\theta)))$. For the $O(L)$ remaining values $\delta\le8\eps U^{10-320}\le U^{-300}$, and \cref{lem:c-triple}(ii) gives $O(\eps LU^{-4})$. Summing over the $O(bL\log L)$ comparable pairs,
+\[
+ R(\theta)\le\mu^2+O\bigl(\eps L^7U^{-10}+\eps^2L(\log L)^2+\eps L(\log L)^2(U^{-5}+U^\eta Z_U(\theta))+\eps L^2\log L\,U^{-4}\bigr),
+\]
+which implies the proposition since $U^\eta=L^{b\eta}$ and $\eta$ is arbitrary.
+\end{proof}
+
+\subsection{Sparse pairs}
+\begin{proposition}\label{prop:c-sparse}
+Let $\alpha\ge0$, $\beta>0$ with $\beta-\alpha\le1$, let $\eps=L^{-1-\alpha}$, and let $\Lambda\ge1$. Suppose $S\subset[0,N)$ has at most $\Lambda mL^{-\beta}$ points in every interval of $m$ consecutive integers. Then for every $\eta>0$,
+\[
+ \sum_{\substack{i,j\in S\\ i\ne j}}G_{ij}^2\le C_{\alpha,\beta,\eta}\,\Lambda\,\abs S\,L^{-\beta+\alpha+\eta}.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $\widehat R(n)=\abs{\widehat A(n)}^2$ for the real function $A$, and $\int\abs{P_S}^2=\abs S$ for $P_S=\sum_{i\in S}e(i\theta)$,
+\begin{equation}\label{eq:c-pairs-identity}
+ \sum_{\substack{i,j\in S\\i\ne j}}G_{ij}^2=\int_\T\abs{P_S(\theta)}^2\Bigl(\frac{R(\theta)}{\mu^2}-1\Bigr)d\theta .
+\end{equation}
+Take $b=1+\beta$ and $U=L^b$ in \cref{prop:c-autocorr}. As $\mu\asymp\eps L=L^{-\alpha}$, the bracket is at most $C(L^{-1+\eta}+L^{2+\alpha}U^{-4}+L^{\alpha+\eta}Z_U(\theta))$, and $L^{-1+\eta}+L^{2+\alpha-4b}\le 2L^{-\beta+\alpha+\eta}$ because $\beta-\alpha\le1$. It remains to show $\int\abs{P_S}^2Z_U\le C\Lambda\abs SL^{-\beta+\eta}$.
+
+Let $Q=\lfloor U^{100}\rfloor$. Since $N^{-1/16}\le1/(2m)$, each arc of $Z_U$ is majorised by $\frac{\pi^2}{4m}K_m(\theta-r/q)$, and $\int\abs{P_S}^2K_m(\theta-\xi)\,d\theta=\sum_{i,j\in S,\ \abs{i-j}<m}(1-\abs{i-j}/m)e((i-j)\xi)$ up to the sign of the phase. Summing over reduced $r$ first, and then taking absolute values,
+\[
+ \int\abs{P_S}^2Z_U\le\frac{\pi^2}{4m}\sum_{i\in S}\sum_{\substack{j\in S\\\abs{i-j}<m}}\sum_{q\le Q}\frac{\abs{c_q(i-j)}}q .
+\]
+For $i=j$ the inner sum is at most $Q$, contributing $O(\abs SQ/m)$, which is negligible. For $h\ne0$, $\sum_{q\le Q}\abs{c_q(h)}/q\le\sum_{t\mid h,\ t\le Q}\sum_{s\le Q/t}1/s\le(1+\log Q)\tau_{\le Q}(\abs h)$, where $\tau_{\le Q}(n)$ counts the divisors of $n$ not exceeding $Q$. For a fixed integer $u\ge1$,
+\[
+ \frac1m\sum_{1\le h\le m}\tau_{\le Q}(h)^u\le\sum_{t_1,\dots,t_u\le Q}\frac1{\lcm(t_1,\dots,t_u)}\le\prod_{p\le Q}\Bigl(1+\sum_{e\ge1}\frac{(e+1)^u-e^u}{p^e}\Bigr)\ll_u(1+\log Q)^{2^u},
+\]
+by counting common multiples and grouping each prime by its largest exponent. For fixed $i\in S$ there are at most $2\Lambda mL^{-\beta}$ indices $j\ne i$ with $\abs{i-j}<m$, so by H\"older's inequality
+\[
+ \sum_{\substack{j\in S\\0<\abs{i-j}<m}}\tau_{\le Q}(\abs{i-j})\le(2\Lambda mL^{-\beta})^{1-1/u}\bigl(2mC_u(1+\log Q)^{2^u}\bigr)^{1/u}\ll_u\Lambda mL^{-\beta+\beta/u}(\log L)^{2^u/u}.
+\]
+Since $\log Q\ll_b\log L$, choosing $u>2\beta/\eta$ completes the proof.
+\end{proof}
+
+\subsection{Local initial cells}
+
+\begin{lemma}\label{lem:c-initial}
+For every $a\ge10$ there is $K_{C,a}$ such that, for $N$ large, $\Ac_N(C)$ has a partition of cost at most $K_{C,a}(NL^{-a}\log L+m)$ into cells with the following property: for $x,x'$ in one cell, $\supp(x-x')$ has at most $K_{C,a}m(\log L)^2/L$ points in every interval of $m$ consecutive integers, and at most $K_{C,a}N(\log L)^2/L$ points in all.
+\end{lemma}
+
+\begin{proof}
+Split $[0,N)$ into $\lfloor N/m\rfloor$ complete blocks of length $m$ and a remainder of length less than $m$. Apply Step 1 of the proof of \cref{prop:c-split} to the node $(\Ac_m(C),[0,m))$, with the envelope $C\sqrt d$ at length $m$, $z=B_m=\sum_{d\le\sqrt m}1/((1+C^2)d)\asymp_CL$, $k_m=m/B_m$, and $K\ge(a+1)/c_T$, so that $\abs T\le z^{-a}$. This partitions $\Ac_m(C)$ at cost $O(mz^{-a}\log z)=O_{C,a}(mL^{-a}\log L)$ into classes whose words differ from the class representative in at most $C_1k_m\ell^2=O_{C,a}(m(\log L)^2/L)$ places. A word of $\Ac_N(C)$ is assigned the tuple of classes of its complete blocks (each block word lies in $\Ac_m(C)$) together with its remainder. Two words with the same tuple differ in at most twice that many places in each block, and an interval of $m$ consecutive integers meets at most two complete blocks and the common remainder.
+\end{proof}
+
+\section{Two logarithms}\label{sec:c-twologs}
+
+\begin{theorem}\label{thm:two-logs}
+For every fixed $C\ge1$ and $\nu>0$,
+\[
+ \log\max\bigl(1,\abs{\Ac_N(C)}\bigr)\ll_{C,\nu}\frac N{(\log N)^{2-\nu}} .
+\]
+\end{theorem}
+
+The proof refines the cells of \cref{lem:c-initial} repeatedly. The point is to bound the diameter of the set of words that share a short random record; no approximation of the vector $Gy$ itself has to be transmitted.
+
+\begin{proof}
+Fix $1<\gamma<2$; we show $\log\abs{\Ac_N(C)}\le NL^{-\gamma+o(1)}$, where here and below $o(1)$ denotes a quantity tending to zero as $N\to\infty$ with $C,\gamma$ fixed. Start from the partition of \cref{lem:c-initial} with $a=10$ and let $\Lambda=K_{C,10}(\log L)^2$. Every cell $\mathcal C$ we construct is contained in one initial cell, so for $x,x'\in\mathcal C$ the support of $x-x'$ has at most $\Lambda mL^{-1}$ points in every interval of length $m$. Suppose that the current partition has cost at most $NL^{-\gamma+o(1)}$ and that all its cells have Hamming diameter at most $NL^{-\beta+o(1)}$, where $1\le\beta<\gamma$; initially $\beta=1$.
+
+Put $\alpha=\beta-\gamma/2$, $r=\gamma-\beta$, $p=L^{-r}$; then $0<\alpha<1$. Let $G$ be the matrix of \cref{lem:c-G2} with $\eps=L^{-1-\alpha}$. In each cell choose a representative $x_0$. For $x$ in the cell let $y=(x-x_0)/2$, sample each $j\in\supp y$ independently with probability $p$ (indicators $\xi_j$), and put
+\[
+ a_i(y)=\sum_{j\ne i}G_{ij}y_j,\qquad\widehat a_i=\frac1p\sum_{j\ne i}\xi_jG_{ij}y_j,\qquad V_i(y)=\sum_{j\ne i}G_{ij}^2y_j^2 .
+\]
+The centred summands of $\widehat a_i-a_i$ are bounded by $N^{-1/9}/p$ and its variance is at most $V_i/p$, so by \eqref{eq:c-bern-form} with $F=7\log L$,
+\begin{equation}\label{eq:c-bern-two}
+ \abs{\widehat a_i-a_i}\le C_0\Bigl(\sqrt{V_i(y)\log L/p}+N^{-1/9}\log L/p\Bigr)
+\end{equation}
+outside an event of probability at most $L^{-6}$. By Markov's inequality choose a realisation with at most $4p\abs{\supp y}$ sampled indices and a set $E_x$ of at most $4NL^{-6}$ indices where \eqref{eq:c-bern-two} fails. The record of $x$ consists of the signed sampled indices, the set $E_x$ and the values $y_i$ for $i\in E_x$. It determines $\widehat a_i$ for every $i$. As $p\abs{\supp y}\le NL^{-\gamma+o(1)}$, \eqref{eq:c-binomial} shows that the number of records per cell has logarithm at most $NL^{-\gamma+o(1)}$. The new cells are the sets of words of an old cell with the same record.
+
+Let $x,x'$ lie in one new cell, with $y,y'$ their differences from $x_0$, $z=y-y'=(x-x')/2$, $T=\supp z$, $t=\abs T$ and $S=\supp y\cup\supp y'$. The exceptional sets coincide and $z$ vanishes on them, so \eqref{eq:c-bern-two} holds for $y$ and $y'$ at every $i\in T$. The estimates $\widehat a_i$ agree, and $a_i(y)-a_i(y')=((G-I)z)_i$; hence for $i\in T$
+\[
+ \abs{((G-I)z)_i}\le C_0\sqrt{\frac{\log L}{p}}\Bigl(\sqrt{V_i(y)}+\sqrt{V_i(y')}\Bigr)+o(1),\qquad V_i(y),V_i(y')\le W_i:=\sum_{j\in S\setminus\{i\}}G_{ij}^2 .
+\]
+The set $S$ has at most $2\Lambda mL^{-1}$ points in each interval of length $m$, so \cref{prop:c-sparse} with $\beta_0=1$ in place of $\beta$ gives $\sum_{i\in T}W_i\le\abs SL^{-1+\alpha+o(1)}$. Using $t=z^{\mathsf T}z=z^{\mathsf T}Gz-z^{\mathsf T}(G-I)z$, \cref{lem:c-G2}(d) and Cauchy--Schwarz,
+\[
+ t\le C_QC^2NL^{-1-\alpha}+2C_0\sqrt{\frac{\log L}p}\sqrt{t\sum_{i\in T}W_i}+o(t)\le C_QC^2NL^{-1-\alpha}+\sqrt{t\,NL^{-\beta-1+\alpha+r+o(1)}}+o(t),
+\]
+since $\abs S\le2NL^{-\beta+o(1)}$. Absorbing, $t\le NL^{-\min(1+\alpha,\ \beta+1-\alpha-r)+o(1)}$. Both exponents equal $\beta+1-\gamma/2$. So the new cells have diameter at most $NL^{-\beta'+o(1)}$ with $\beta'=\beta+(1-\gamma/2)$, and the cost has grown by $NL^{-\gamma+o(1)}$.
+
+After a number of rounds depending only on $\gamma$ we reach $\beta\ge\gamma$. Every cell then lies in a Hamming ball of radius $NL^{-\gamma+o(1)}$ about its representative, which has at most $\exp(NL^{-\gamma+o(1)})$ elements by \eqref{eq:c-binomial}. The initial partition costs $O_C(NL^{-10}\log L+m)$. Hence $\log\abs{\Ac_N(C)}\le NL^{-\gamma+o(1)}$, and $\gamma$ was arbitrary in $(1,2)$.
+\end{proof}
+
+\begin{remark}\label{rem:c-earlier}
+The same matrices give weaker exponents with simpler bookkeeping. Using only the autocorrelation bound off the major arcs and a single round of sampling and decoding gives the exponent $10/9-\nu$; keeping the weighted major arcs $Z_U$ and resampling the undecoded coordinates gives $3/2-\nu$. The exponent $2-\nu$ comes from the refinement argument above, in which only the diameter of cells, not an approximation of $Gy$, is controlled. We do not use the weaker statements.
+\end{remark}
+
+\section{Twisted correlations and every power of the logarithm}\label{sec:c-twisted}
+
+To go beyond two logarithms we sample whole blocks of consecutive positions rather than single positions. The cross terms inside a sampled block are controlled by a twisted autocorrelation of $A$, uniformly in the shift, and this is where effective equidistribution of unipotent flows enters.
+
+\subsection{The dynamical input}\label{sec:c-LMW}
+Let $\mathbf G=\SL_2(\R)\times\SL_2(\R)$, $\Gamma=\SL_2(\Z)\times\SL_2(\Z)$, $X=\mathbf G/\Gamma$ with Haar probability $m_X$, and let $H_\Delta=\{(g,g):g\in\SL_2(\R)\}$. Put
+\[
+ a_s=\begin{pmatrix}e^{s/2}&0\\0&e^{-s/2}\end{pmatrix},\qquad n_v=\begin{pmatrix}1&v\\0&1\end{pmatrix},
+\]
+acting on $X$ diagonally unless stated otherwise. Fix a right-invariant Riemannian metric on $\mathbf G$; it induces the metric $d_X(g\Gamma,g'\Gamma)=\min_{\gamma\in\Gamma}d(g,g'\gamma)$ on $X$, and $\inj(x)$ denotes the injectivity radius at $x$.
+
+\begin{theorem}[{Lindenstrauss--Mohammadi--Wang \cite[Theorem~1.1 and (14.2)]{LMW}}]\label{thm:c-LMW}
+There are constants $A_0\ge1$, $\eta_0>0$, $R_*\ge1$ and a Sobolev norm $\Sob$ on $C_c^\infty(X)$, depending only on $X$, such that the following holds. Let $x_0\in X$, $R\ge R_*(1+\inj(x_0)^{-2})$ and $T\ge R^{A_0}$. Then at least one of the following holds.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For every $\Phi\in C_c^\infty(X)$, $\bigl|\int_0^1\Phi(a_{\log T}n_vx_0)\,dv-\int_X\Phi\,dm_X\bigr|\le\Sob(\Phi)R^{-\eta_0}$.
+\item There is $x\in X$ such that $H_\Delta x$ is periodic, $\vol(H_\Delta x)\le R$, and
+\[
+ d_X(x,x_0)\le R^{A_0}(\log T)^{A_0}T^{-1}.
+\]
+\end{enumerate}
+\end{theorem}
+
+Theorem~1.1 of \cite{LMW} is stated for arithmetic lattices in $\SL_2(\CC)$ or $\SL_2(\R)\times\SL_2(\R)$; reducible lattices such as $\Gamma=\SL_2(\Z)\times\SL_2(\Z)$ are included (Theorem~1.1 assumes only that $\Gamma$ is arithmetic; the reducible case $\Gamma=\Gamma_1\times\Gamma_2$ is treated explicitly in the proof of \cite[Proposition~4.8]{LMW}, Appendix~B, which is where arithmeticity enters the proof of Theorem~1.1). The meaning of ``$R$ large enough'' is made explicit in \cite[(14.2)]{LMW} (arXiv version~2): $R\ge\max\{(10C_4)^3\inj(x_0)^{-2},e^{C_4},e^{s_0},C_1\}$ with constants depending on $X$, which has the form stated above. In \cite[(3.4)]{LMW} the injectivity radius is capped and defined using coordinate boxes. At small scales these boxes contain and are contained in metric balls of comparable radii. Thus the two definitions agree up to constants after truncation at a fixed radius.
+
+For the Sobolev norm, \cite[\S5]{LMW} states that $\Sob$ dominates the supremum and Lipschitz norms and that
+\begin{equation}\label{eq:c-sob-translate}
+ \Sob(g.\Phi)\ll\|g\|^{\star}\,\Sob(\Phi)\qquad(g\in\mathbf G),\qquad (g.\Phi)(x)=\Phi(g^{-1}x),
+\end{equation}
+for a fixed exponent $\star$. We explain how to get the required derivative bound directly from this inequality and alternative (1).
+
+For each triple $(x_0,R,T)$ for which (1) holds, let $E_{x_0,R,T}$ denote the signed difference of the two averages in (1). Fix a compact set $\Omega\subset X$. On the Fr\'echet space of smooth functions supported in $\Omega$, the linear functionals
+\[
+ f\longmapsto R^{\eta_0}\|g\|^{-\star}E_{x_0,R,T}(g.f)
+ \qquad(g\in\mathbf G)
+\]
+are individually continuous in the uniform norm, since the two averages are against probability measures. They are pointwise bounded as a family by a constant times $\Sob(f)$, by (1) and \eqref{eq:c-sob-translate}. The uniform boundedness principle on this Fr\'echet space therefore gives equicontinuity. Its topology is defined by the increasing seminorms of uniform derivatives through order $k$. Thus for some $k_0=k_0(\Omega)$,
+\begin{equation}\label{eq:c-sob-compact}
+ \abs{E_{x_0,R,T}(g.f)}\ll_\Omega
+ R^{-\eta_0}\|g\|^\star\max_{\abs\alpha\le k_0}\|\partial^\alpha f\|_\infty
+ \qquad(\supp f\subset\Omega),
+\end{equation}
+where the derivatives are taken in a fixed basis of the Lie algebra. This argument requires only pointwise finiteness of the given Sobolev norm and its translation estimate.
+
+\subsection{The dilation lemma}
+Extend the notation of \eqref{eq:c-A} to real $D>0$ and $0<\lambda\le1/L$ by setting
+\[
+ F_{D,\lambda}(x)=\sum_{D\le d<2D}\ \sum_{\substack{a\bmod d\\(a,d)=1}}\ind\{\dist{x-a/d}\le\lambda/d^2\},
+\]
+the sum being over integers $d$. For large $N$ and $D\ge N^{1/10}$ the arcs are disjoint (as in \cref{lem:c-G2}(a)), so $0\le F_{D,\lambda}\le1$ and $\int F_{D,\lambda}\le 2\lambda\sum_{D\le d<2D}1/d\le4\lambda$. Let
+\[
+ M_0=M_0(N)=\exp\bigl((\log\log N)^5\bigr),
+\]
+so that $M_0=N^{o(1)}$. Throughout this section $o(1)$ in an exponent of $N$ tends to $0$ as $N\to\infty$, uniformly in all other parameters.
+
+\begin{lemma}[Dilation lemma]\label{lem:c-dilation}
+There is an absolute $c_1>0$ such that for all large $N$, all real $D,E\in[N^{1/10},N^{1/4}]$, integers $1\le t,u\le M_0$, $\lambda,\lambda'\in(0,1/L]$, $\theta\in\T$ and integers $0<\abs h\le N^{c_1}$,
+\[
+ I:=\Bigl|\int_\T F_{D,\lambda}(tx)\,F_{E,\lambda'}(u(x+\theta))\,e(hx)\,dx\Bigr|\le N^{-c_1}.
+\]
+\end{lemma}
+
+The substitution $x\mapsto x-\theta$ exchanges the roles of $(D,t,\lambda)$ and $(E,u,\lambda')$, replaces $\theta$ by $-\theta$ and multiplies the integral by a unimodular constant. So we may assume $D\le E$. Let $s,r,j$ be small positive constants fixed in \cref{sec:c-params}, with $s<r$ and $j=r/8$.
+
+\subsubsection{Separated scales}
+For $k\ne0$, the arc integrals give
+\[
+ \abs{\widehat F_{D,\lambda}(k)}\le\min\Bigl(\frac{2\lambda}{D^2},\frac1{\pi\abs k}\Bigr)\sum_{D\le d<2D}\abs{c_d(k)},\qquad \sum_{D\le d<2D}\ \sum_{v\mid(d,k)}v\le\sum_{\substack{v\mid k\\v\le2D}}v\Bigl(\frac Dv+1\Bigr)\le3D\tau(k);
+\]
+hence
+\begin{equation}\label{eq:c-Fhat}
+ \abs{\widehat F_{D,\lambda}(k)}\le 6\tau(k)\min(\lambda/D,D/\abs k)\quad(k\ne0),\qquad \widehat F_{D,\lambda}(0)\le4\lambda.
+\end{equation}
+Suppose $E/D>N^s$. Put $f(x)=F_{D,\lambda}(tx)$, $g(x)=F_{E,\lambda'}(ux)$; then $\widehat f(n)=\widehat F_{D,\lambda}(n/t)$ if $t\mid n$ and $0$ otherwise, and similarly for $g$. We have
+\[
+ \int f(x)g(x+\theta)e(hx)\,dx=\sum_{n\in\Z}\widehat f(n)\,\widehat g(-n-h)\,e(-(n+h)\theta),
+\]
+the series converging absolutely. Split it into $\abs n>DE$, $\abs n\le DE$ with $n\ne-h$, and $n=-h$. Since $\|f\|_2,\|g\|_2\le1$, Cauchy--Schwarz bounds the first two parts by
+\[
+ \Bigl(\sum_{\abs k>DE/t}\abs{\widehat F_{D,\lambda}(k)}^2\Bigr)^{1/2}+\Bigl(\sum_{0<\abs{m}\le 2DE}\abs{\widehat g(m)}^2\Bigr)^{1/2}\ll\Bigl(\frac{tD}{E}\Bigr)^{1/2}N^{o(1)}+\Bigl(\frac DE\Bigr)^{1/2}N^{o(1)},
+\]
+by \eqref{eq:c-Fhat}, $\sum_{k>Y}\tau(k)^2/k^2\ll(1+\log Y)^3/Y$, and $\tau(m)=N^{o(1)}$ for $\abs m\le N$. The term $n=-h$ is $O(\tau(h)D^{-1})=O(N^{-1/10+o(1)})$. Hence $I\le N^{-s/2+o(1)}$ in this case.
+
+\subsubsection{Comparable scales: the equidistribution alternative}
+Assume now $D\le E\le N^sD$. Identify $Y_0=\SL_2(\R)/\SL_2(\Z)$ with the space of unimodular lattices in $\R^2$ via $g\SL_2(\Z)\mapsto g\Z^2$. For $v\in\R$ the primitive vectors of $a_{\log D^2}n_v\Z^2$ are $(D(m_1+m_2v),m_2/D)$ with $(m_1,m_2)$ primitive. Let $\chi_\lambda$ be the indicator of $\{(z,y)\in\R^2:1\le y<2,\ \abs z\le\lambda/y\}$. Writing $m_2=d$, $m_1=-a$, the condition reads $D\le d<2D$ and $\abs{v-a/d}\le\lambda/d^2$, so
+\begin{equation}\label{eq:c-lattice-count}
+ \sum_{w\in a_{\log D^2}n_v\Z^2\ \mathrm{primitive}}\chi_\lambda(w)=F_{D,\lambda}(v).
+\end{equation}
+Let $\beta\ge0$ be a fixed smooth function supported in the unit disc with $\int\beta=1$, $\beta_\sigma(w)=\sigma^{-2}\beta(w/\sigma)$ with $\sigma=N^{-s}$, and
+\[
+ \psi_\lambda(\Lambda')=\sum_{w\in\Lambda'\ \mathrm{primitive}}(\chi_\lambda*\beta_\sigma)(w)\qquad(\Lambda'\in Y_0).
+\]
+If $\psi_\lambda(\Lambda')\ne0$, then $\Lambda'$ has a primitive vector $w$ with $1/2\le\abs w\le3$. Every nonzero vector of $\Lambda'$ not parallel to $w$ has length at least $1/\abs w\ge1/3$ (the absolute determinant of the two lattice vectors is a positive integer), and parallel ones are integer multiples of $w$; so the shortest nonzero vector of $\Lambda'$ has length at least $1/3$. A Gauss-reduced basis $(w_1,w_2)$ then satisfies $1/3\le\abs{w_1}\le\abs{w_2}\le2/(\sqrt3\abs{w_1})\le4$, so $\psi_\lambda$ is supported in a fixed compact set $\Omega_0\subset Y_0$, independent of $\lambda$ and $N$. On $\Omega_0$ only boundedly many lattice vectors lie in the disc of radius $3$, so $0\le\psi_\lambda\le C$ and $\|\partial^\alpha\psi_\lambda\|_\infty\ll_\alpha N^{\abs\alpha s}$.
+
+The function $\chi_\lambda*\beta_\sigma-\chi_\lambda$ is bounded by $1$ and vanishes outside the $\sigma$-neighbourhood of the boundary of the region. Vectors $(D(m_1+m_2v),m_2/D)$ near the segments $y=1,2$ have $m_2$ in a set of $O(\sigma D+1)$ integers, and for each such $m_2$ the set of $v\in[0,1)$ for which some $m_1$ gives a vector within $\sigma$ of the region has measure $O(1/D)$. Vectors within $\sigma$ of the curves $z=\pm\lambda/y$ satisfy $\abs{D(m_1+m_2v)\mp\lambda D/m_2}\le2\sigma$, and for each $m_2\in[D/2,3D]$ the measure of such $v\in[0,1)$, summed over $m_1$, is $4\sigma/D$. Hence
+\begin{equation}\label{eq:c-smooth-error}
+ \int_0^1\bigl|\psi_\lambda(a_{\log D^2}n_v\Z^2)-F_{D,\lambda}(v)\bigr|\,dv\ll N^{-s}+D^{-1},
+\end{equation}
+uniformly in $\lambda$. Both functions of $v$ have period one, and the bound is invariant under $v\mapsto tv$ and under translations.
+
+Since $n_{tx}=a_{\log t}n_xa_{-\log t}$ and diagonal matrices commute,
+\begin{align*}
+ \psi_\lambda(a_{\log D^2}n_{tx}\Z^2)&=\psi_\lambda\bigl(a_{\log t}\,a_{\log D^2}n_xa_{-\log t}\Z^2\bigr),\\
+ \psi_{\lambda'}(a_{\log E^2}n_{u(x+\theta)}\Z^2)&=\psi_{\lambda'}\bigl(a_{2\log(E/D)+\log u}\,a_{\log D^2}n_{x+\theta}a_{-\log u}\Z^2\bigr).
+\end{align*}
+On $X=Y_0\times Y_0$ let
+\[
+ \Phi(y_1,y_2)=\psi_\lambda(a_{\log t}y_1)\,\psi_{\lambda'}(a_{2\log(E/D)+\log u}y_2).
+\] By \eqref{eq:c-smooth-error}, $0\le F\le1$ and $0\le\psi\le C$, the integral in \cref{lem:c-dilation} differs by $O(N^{-s})$ (as $s<1/10$) from
+\begin{equation}\label{eq:c-smoothed}
+ I_\Phi=\int_0^1\Phi\bigl(a_{\log D^2}n_x\,\mathbf y_0\bigr)e(hx)\,dx,\qquad \mathbf y_0=(a_{-\log t}\Z^2,\,n_\theta a_{-\log u}\Z^2),
+\end{equation}
+where $n_x$ and $a_{\log D^2}$ act diagonally. Moreover $\Phi=g_0^{-1}.(\psi_\lambda\otimes\psi_{\lambda'})$, where $g_0$ is the pair $(a_{\log t},\,a_{2\log(E/D)+\log u})$ and satisfies $\|g_0^{\pm1}\|\le N^{s+o(1)}$. Apply \eqref{eq:c-sob-compact} to $f=\psi_\lambda\otimes\psi_{\lambda'}$ on the fixed compact set $\Omega_0^2$ and $g=g_0^{-1}$. For every triple satisfying alternative (1) we obtain
+\begin{equation}\label{eq:c-sob-Phi}
+ \abs{E_{x_0,R,T}(\Phi)}\ll R^{-\eta_0}N^{B_0s+o(1)}
+ \qquad\text{with } B_0=k_0+\star .
+\end{equation}
+
+Let $R=N^r$ and $J=\lceil N^j\rceil$. Divide $[0,1)$ into the intervals $[v_i,v_i+1/J)$, $v_i=i/J$. For $w\in[0,1]$ we have $a_{\log D^2}n_{v_i+w/J}=a_{\log T}\,n_w\,a_{\log J}n_{v_i}$ with $T=D^2/J$, because $n_wa_{\log J}=a_{\log J}n_{w/J}$. Hence
+\begin{equation}\label{eq:c-basepoint}
+ J\int_{v_i}^{v_i+1/J}\Phi(a_{\log D^2}n_x\mathbf y_0)\,dx=\int_0^1\Phi(a_{\log T}n_wx_i)\,dw,
+\end{equation}
+where
+\[
+ x_i=\bigl(a_{\log J}n_{v_i}a_{-\log t}\Z^2,\ a_{\log J}n_{v_i+\theta}a_{-\log u}\Z^2\bigr).
+\]
+The base point $x_i=g^{(i)}\Gamma$ has representatives $g^{(i)}=(g_1,g_2)$ with $\|g_k^{\pm1}\|\ll\sqrt JN^{o(1)}$. If $\gamma\in\Gamma\setminus\{e\}$ and $h'=g^{(i)}\gamma (g^{(i)})^{-1}$ is within distance $\varrho$ of the identity, then $1\le\|\gamma-I\|\le\|(g^{(i)})^{-1}\|\,\|h'-I\|\,\|g^{(i)}\|\ll J N^{o(1)}\varrho$; hence $\inj(x_i)\gg J^{-1}N^{-o(1)}$ and $R\ge R_*(1+\inj(x_i)^{-2})$ for large $N$, because $2j<r$. Also $T\ge\tfrac12 N^{1/5-j}\ge R^{A_0}$ for large $N$ provided $(A_0+1)r<1/5$. So \cref{thm:c-LMW} applies to every $x_i$.
+
+If alternative (1) holds for every $i$, then replacing $e(hx)$ by $e(hv_i)$ on the $i$-th interval costs $O(\abs h/J)$, and
+\[
+ I_\Phi=\frac1J\sum_{i<J}e(hv_i)\int_X\Phi\,dm_X
+  +O\bigl(N^{B_0s-r\eta_0+o(1)}+\abs hN^{-j}\bigr)
+  =O\bigl(N^{B_0s-r\eta_0+o(1)}+\abs hN^{-j}\bigr),
+\]
+because $\sum_{i<J}e(hi/J)=0$ for $0<\abs h<J$. Hence
+\begin{equation}\label{eq:c-equi-case}
+ I\ll N^{-s}+N^{B_0s-r\eta_0+o(1)}+\abs hN^{-j}.
+\end{equation}
+
+\subsubsection{The exceptional alternative: a rational approximation}
+Suppose alternative (2) holds for some $i$: there is $x'$ with $H_\Delta x'$ periodic, $\vol(H_\Delta x')\le R$ and $d_X(x',x_i)\le\varkappa:=R^{A_0}(\log T)^{A_0}T^{-1}$. By the definition of $d_X$ and right invariance, $x'$ has a representative $(g_1',g_2')$ with $g_k'=(I+\mathcal E_k)g_k$, $\|\mathcal E_k\|\ll\varkappa$. Put $M=g_1'^{-1}g_2'$. As $g_1^{-1}g_2=a_{\log t}n_\theta a_{-\log u}$,
+\begin{equation}\label{eq:c-M}
+ M=a_{\log t}n_\theta a_{-\log u}+O(\xi),\qquad \xi=\|g_1^{-1}\|\varkappa\|g_2\|\ll J^2R^{A_0}D^{-2}N^{o(1)} .
+\end{equation}
+The first row of $a_{\log t}n_\theta a_{-\log u}$ is $(\sqrt{t/u},\ \theta\sqrt{tu})$, and the product of its two entries is $t\theta$.
+
+The stabiliser of $x'$ in $H_\Delta$ consists of the $(h,h)$ with $g_1'^{-1}hg_1'\in\SL_2(\Z)$ and $g_2'^{-1}hg_2'\in\SL_2(\Z)$; conjugating by $g_1'$ identifies it with $\Gamma_0'=\SL_2(\Z)\cap M\SL_2(\Z)M^{-1}$. Since the orbit is periodic, $\Gamma_0'$ is a lattice in $\SL_2(\R)$ contained in $\SL_2(\Z)$, so it has finite index, equal to the ratio of covolumes; since $\vol(H_\Delta x')$ is the Riemannian volume for the fixed metric, it is a constant multiple of this index, so we deduce that the index is $O(R)$ (this deduction is ours; \cite{LMW} do not state it). Among the cosets $\ell_1^k\Gamma_0'$, $0\le k\le[\SL_2(\Z):\Gamma_0']$, where $\ell_1=\bigl(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\bigr)$, two coincide, so $\ell_{b_0}=\bigl(\begin{smallmatrix}1&0\\b_0&1\end{smallmatrix}\bigr)\in M\SL_2(\Z)M^{-1}$ for some integer $1\le b_0\ll R$. If $(z_1,z_2)$ is the first row of $M$, a direct computation gives
+\[
+ M^{-1}\ell_{b_0}M=I+b_0\begin{pmatrix}-z_1z_2&-z_2^2\\ z_1^2&z_1z_2\end{pmatrix}\in\SL_2(\Z),
+\]
+so $n_0=b_0z_1z_2$ is an integer. By \eqref{eq:c-M}, $z_1z_2=t\theta+O(\xi N^{o(1)})$, so $\abs{\theta-n_0/(b_0t)}\ll\xi N^{o(1)}$. Writing $n_0/(b_0t)=a_*/q$ in lowest terms and $\beta_*=\theta-a_*/q$ (for the appropriate lift of $\theta$), and setting $B_1=A_0+10$ and $K=N^{B_1r}$, we obtain for large $N$
+\begin{equation}\label{eq:c-rational}
+ 1\le q\le K,\qquad D^2\abs{\beta_*}\le K,\qquad E/D\le K,
+\end{equation}
+using $J^2=N^{r/4+o(1)}$ and $s<r$.
+
+\subsubsection{The rational estimate}
+Assume \eqref{eq:c-rational}. We bound $I$ directly, without smoothing.
+
+\emph{Undoing the dilations.} The pull-back $F_{D,\lambda}(tx)$ is the sum, over $d\in[D,2D)$, of indicators of the arcs of radius $\lambda/(td^2)$ about the points $a'/(td)$ with $a'\bmod td$ and $(a',d)=1$. For such $a'$ put $l_1=(a',t)$; then $(l_1,d)=1$, $(a',td)=l_1$, and $a'/(td)=w_1/d_1$ in lowest terms with $d_1=(t/l_1)d$. Conversely, for fixed $l_1\mid t$ with $(l_1,d)=1$ the reduced fractions of denominator $d_1$ arise exactly once. The radius is $\lambda/(td^2)=\lambda_1/d_1^2$ with $\lambda_1=\lambda t/l_1^2$. So, with $t_1=t/l_1$,
+\[
+ F_{D,\lambda}(tx)=\sum_{l_1\mid t}\ \sum_{\substack{t_1D\le d_1<2t_1D\\ t_1\mid d_1,\ (d_1/t_1,l_1)=1}}\ \sum_{\substack{w_1\bmod d_1\\(w_1,d_1)=1}}\ind\{\dist{x-w_1/d_1}\le\lambda_1/d_1^2\},
+\]
+and similarly for $F_{E,\lambda'}(u(x+\theta))$ with $l_2\mid u$, $t_2=u/l_2$, $\lambda_2=\lambda'u/l_2^2$ and denominators $b\in[t_2E,2t_2E)$ with $t_2\mid b$, $(b/t_2,l_2)=1$. There are $\tau(t)\tau(u)=N^{o(1)}$ pairs $(l_1,l_2)$; fix one, and write $D_1=t_1D$, $E_1=t_2E$. All radii are at most $D^{-2}$.
+
+\emph{Translating the first grid.} Translate each first centre by $a_*/q$: $w_1/d_1+a_*/q\equiv w/m$ in lowest terms, $0\le w<m$. Then $D_1/q\le m\le2D_1q$ and
+\[
+ d_1=\frac{qm}{(qw-a_*m,\,qm)} .
+\]
+Since $(qw-a_*m,m)=(q,m)=:q_0$, the gcd divides $qq_0$ and equals $(qw-a_*m,qq_0)$, which depends only on $w\bmod q_0$. So for fixed $m$ the first centres split into classes $w\equiv c\pmod{q_0}$, and we keep exactly those classes for which $d_1=d_1(m,c)$ satisfies the range and divisibility conditions. Within a kept class every reduced $w\bmod m$ gives exactly one first centre.
+
+\emph{The second grid.} For a second centre $y/b$ meeting the arc about $w_1/d_1$ after the shift, take its integer lift $y$ with $y/b$ closest to $w/m+\beta_*$, and put $v=ym-wb$. Overlap forces $\abs{v/(bm)-\beta_*}\le\lambda_1/d_1^2+\lambda_2/b^2$, hence
+\[
+ \abs v\le bm\bigl(\abs{\beta_*}+2D^{-2}\bigr)\le V_0:=K^3N^{o(1)} .
+\]
+With $x=w/m-a_*/q+z$, the pair contributes $e(h(w/m-a_*/q))\,W(b)$, where
+\[
+ W(b)=W_{m,c,v}(b)=\int_{\abs z\le\lambda_1/d_1^2,\ \abs{z+\beta_*-v/(bm)}\le\lambda_2/b^2}e(hz)\,dz ,
+\]
+which vanishes if the arcs are disjoint and does not depend on $w$. The endpoints of the moving interval are $u_\pm(b)=v/(bm)-\beta_*\pm\lambda_2/b^2$. Since
+$\abs{u_\pm'(b)}\le\abs v/(mb^2)+2\lambda_2/b^3$, each has total variation at most $\abs v/(mE_1)+\lambda_2/E_1^2$ on $[E_1,2E_1]$. The change in $W$ is bounded by the measure of the symmetric difference of the moving intervals, hence by the sum of the absolute changes in their endpoints. Since $m\ge D/K$, $E_1\ge E\ge D$ and $\lambda_2\le u$,
+\begin{equation}\label{eq:c-W-var}
+ \sup_b\abs{W(b)}+\operatorname{Var}_{[E_1,2E_1]}W\ll K^4D^{-2}N^{o(1)} .
+\end{equation}
+
+\emph{The case $v\ne0$.} Given $w,m,v,b$, the lift $y=(v+wb)/m$ is an integer iff $b\equiv-v\overline w\pmod m$. Impose $(y,b)=1$ by M\"obius inversion over $k\mid(y,b)$; such $k$ divide $v$. Writing $b=kb'$, the conditions become $b'\equiv-(v/k)\overline w\pmod m$, and the conditions on the second denominator become
+\[
+ \ind\{t_2\mid b,\ (b/t_2,l_2)=1\}=\sum_{f\mid l_2}\mu_{\mathrm M}(f)\ind\{t_2f\mid kb'\}=\sum_{f\mid l_2}\mu_{\mathrm M}(f)\ind\{a_0\mid b'\},
+\]
+where $a_0=t_2f/(k,t_2f)\le M_0$.
+For an interval $I'$ and a residue $z\bmod m$ let $C_{I'}(z)=\#\{b'\in I'\cap\Z:\ a_0\mid b',\ b'\equiv z\bmod m\}$. Its finite Fourier coefficients are $\widehat C(i)=m^{-1}\sum_{n\in I'/a_0}e(-ia_0n/m)$. With $g=(a_0,m)$, the phases $ia_0/m$ run over the grid of denominator $m/g$, each $g$ times; the $g$ zero phases contribute at most $g(\abs{I'}/a_0+1)/m\le\abs{I'}/m+1$, and the others at most $\frac gm\sum_{0<k<m/g}\frac1{2\dist{kg/m}}\le1+\log m$. For $I'\subset[E_1/k,2E_1/k]$ this gives
+\begin{equation}\label{eq:c-C-fourier}
+ \sum_{i\bmod m}\abs{\widehat C(i)}\ll1+E_1/m+\log m\ll K^2N^{o(1)} .
+\end{equation}
+The indicator of the class $w\equiv c\pmod{q_0}$ is $q_0^{-1}\sum_{j\bmod q_0}e(j(w-c)/q_0)$. Inserting both expansions, the sum over reduced $w\bmod m$ in the class of $e(hw/m)C_{I'}(-(v/k)\overline w)$ becomes a combination, with total coefficient mass $\ll K^2N^{o(1)}$, of Kloosterman sums
+\[
+ S(h+jm/q_0,\,i';\,m)=\sum_{\substack{w\bmod m\\(w,m)=1}}e\Bigl(\frac{(h+jm/q_0)w+i'\overline w}m\Bigr).
+\]
+By the Weil--Estermann bound $\abs{S(n_1,n_2;c)}\le\tau(c)(n_1,n_2,c)^{1/2}c^{1/2}$ (Weil \cite{Weil1948} for prime moduli, Estermann \cite{Estermann1961} in general; see \cite[Corollary~11.12]{IwaniecKowalski}), and since $(h+jm/q_0,m)$ divides $hq_0$ and $h\ne0$,
+\[
+ \abs{S(h+jm/q_0,i';m)}\le\tau(m)\sqrt{m\abs h q_0}\ll N^{o(1)}\sqrt D\,K\abs h^{1/2},
+\]
+using $m\le2D_1q$ and $q_0\le q\le K$. By Abel summation in $b'$ and \eqref{eq:c-W-var}, which costs the factor $\sup\abs W+\operatorname{Var}W$ while \eqref{eq:c-C-fourier} is uniform over subintervals, the contribution of fixed $(m,c,v,k,f)$ is $\ll K^4D^{-2}\cdot K^2\cdot\sqrt DK\abs h^{1/2}N^{o(1)}$.
+
+\emph{The case $v=0$.} Then $ym=wb$ with $(y,b)=(w,m)=1$ forces $b=m$ and $y=w$; the conditions on $b$ are fixed by $m$, $W$ is constant, and the sum over $w$ is a Ramanujan-type sum bounded by $\max_j\abs{c_m(h+jm/q_0)}\le\abs hq_0$, which is smaller than the bound above.
+
+\emph{Summation.} There are $O(DKN^{o(1)})$ values of $m$, at most $K$ classes $c$, $O(V_0)=O(K^3N^{o(1)})$ values of $v$, and $N^{o(1)}$ values of $k,f,l_1,l_2$. Altogether
+\begin{equation}\label{eq:c-rational-bound}
+ I\ll DK^5\cdot K^7D^{-3/2}\abs h^{1/2}N^{o(1)}=K^{12}D^{-1/2}\abs h^{1/2}N^{o(1)} .
+\end{equation}
+
+\subsubsection{Choice of parameters}\label{sec:c-params}
+Choose $r>0$ with $12B_1r<1/80$ and $(A_0+1)r<1/5$, then $j=r/8$, then $0<s<r$ with $B_0s<r\eta_0/2$. Let $c_1=\min(s/4,\ r\eta_0/4,\ j/4,\ 1/200)$. For $0<\abs h\le N^{c_1}$, the separated case gives $I\le N^{-s/2+o(1)}$, \eqref{eq:c-equi-case} gives $I\ll N^{-s}+N^{-r\eta_0/2+o(1)}+N^{-3j/4}$, and \eqref{eq:c-rational-bound} gives $I\le N^{12B_1r-1/20+c_1/2+o(1)}\le N^{-1/40}$, since $D\ge N^{1/10}$. This proves \cref{lem:c-dilation}.
+
+\subsection{The twisted autocorrelation of the arcs}
+
+\begin{proposition}\label{prop:twisted}
+There is an absolute $c>0$ such that for large $N$, all $N^{-1/3}\le\eps\le1/L$, and $A$ as in \eqref{eq:c-A},
+\[
+ \sup_{\theta\in\T}\Bigl|\int_\T A(t)A(t+\theta)e(ht)\,dt\Bigr|\le N^{-c}\qquad(0<\abs h\le N^{c}).
+\]
+\end{proposition}
+
+\begin{proof}
+$A=\sum_{D\in\mathcal D}F_{D,\eps}$, so the integral is a sum of $O(L^2)$ integrals covered by \cref{lem:c-dilation} with $t=u=1$. Take $c=c_1/2$.
+\end{proof}
+
+\subsection{Block variance}
+\begin{lemma}\label{lem:c-multiplier}
+Let $A\colon\T\to[0,\infty)$ be bounded and even with $\mu=\int A>0$, and suppose that for some $c>0$ and all integers $0<\abs h\le N^c$ we have $\abs{\widehat A(h)}\le N^{-c}$ and $\sup_\theta\abs{\int A(t)A(t+\theta)e(ht)\,dt}\le N^{-c}$. Put $k(n)=\widehat A(n)/\mu-\ind\{n=0\}$. Then for $0<\abs h\le N^c$,
+\[
+ \sup_{\theta}\Bigl|\sum_{n\in\Z}k(n)k(n-h)e(n\theta)\Bigr|\le(\mu^{-2}+2\mu^{-1})N^{-c}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\phi=A/\mu-1$, which is real and even with $\widehat\phi=k$. Expanding both factors in Fourier series and using $\widehat\phi(-n)=\widehat\phi(n)$,
+\[
+ \sum_nk(n)k(n-h)e(n\theta)=e(h\theta)\int_\T\phi(t)\phi(t+\theta)e(ht)\,dt ,
+\]
+the series converging absolutely by Cauchy--Schwarz. Expanding $\phi(t)\phi(t+\theta)$, the constant term integrates to $0$ against $e(ht)$, the two linear terms have modulus $\abs{\widehat A(\pm h)}/\mu$, and the quadratic term is $\mu^{-2}\int A(t)A(t+\theta)e(ht)\,dt$.
+\end{proof}
+
+\begin{lemma}[Block variance]\label{lem:c-blockvar}
+Let $A$ be as in \cref{lem:c-multiplier}, let $c'>0$ be such that the bound there is at most $N^{-c'}$ for $0<\abs h\le N^{c'}$, and let $G_{ij}=\widehat A(i-j)/\mu$. Let $0<\kappa\le c'/2$, $n=\lfloor N^\kappa\rfloor$, and partition $[0,N)$ into consecutive blocks $J$ of length $n$ (the last one possibly shorter). For a real vector $y$ with $\abs{y_i}\le1$ supported in $S$, put $a_{i,J}(y)=\sum_{j\in J\setminus\{i\}}G_{ij}y_j$ and $V_i(y)=\sum_J a_{i,J}(y)^2$. Then for every $T\subset S$,
+\[
+ \sum_{i\in T}V_i(y)\le\sum_{i\in S}\sum_{j\in S\setminus\{i\}}G_{ij}^2+2\abs SN^{-c'/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Note $G_{ij}=k(i-j)$ for $i\ne j$ and $k(0)=0$. Expanding the squares, the terms with $j=j'$ give $\sum_{j\ne i}G_{ij}^2y_j^2\le\sum_{j\in S\setminus\{i\}}G_{ij}^2$. The terms with $j'=j+h$, $0<\abs h<n$, $j,j+h$ in one block, equal $(b_h*\kappa_h)(i)$, where $b_h(j)=y_jy_{j+h}\ind\{j,j+h\text{ in one block}\}$, $\kappa_h(u')=k(u')k(u'-h)$ and $*$ is convolution on $\Z$ (the vanishing of $k(0)$ removes $j=i$ and $j+h=i$). Since $\|b_h\|_2\le\abs S^{1/2}$ and convolution with $\kappa_h$ has $\ell^2$ operator norm $\sup_\theta\abs{\sum_{u'}\kappa_h(u')e(u'\theta)}\le N^{-c'}$,
+\[
+ \Bigl|\sum_{i\in T}(b_h*\kappa_h)(i)\Bigr|\le\abs T^{1/2}\|b_h*\kappa_h\|_2\le\abs SN^{-c'}.
+\]
+Summing over the fewer than $2N^\kappa$ values of $h$ gives the claim.
+\end{proof}
+
+For the arcs \eqref{eq:c-A} with $L^{-K}\le\eps\le 1/L$ for a fixed $K$, \cref{lem:c-G2}(a),(c), \cref{prop:twisted} and $\mu^{-1}=N^{o(1)}$ show that \cref{lem:c-blockvar} applies with an absolute $c'>0$; we fix such $c'$ and an absolute $\kappa\in(0,\min(c',1/9)/2]$.
+
+\subsection{Every power of the logarithm}
+
+\begin{theorem}\label{thm:all-logs}
+For every fixed $C\ge1$ and $A>0$,
+\[
+ \log\max\bigl(1,\abs{\Ac_N(C)}\bigr)\ll_{C,A}\frac N{(\log N)^{A}} .
+\]
+\end{theorem}
+
+\begin{proof}
+We show that if the bound holds with exponent $\gamma\ge1$, it holds with exponent $\gamma+1/3$; the case $\gamma=1$ is \cref{thm:general-H}. Fix $\gamma$ and a constant $K_\gamma$ with $\log\max(1,\abs{\Ac_X(C)})\le K_\gamma X(\log X)^{-\gamma}$ for all $X\ge2$. In this proof $o(1)$ denotes quantities tending to $0$ as $X\to\infty$, with $C,\gamma$ and the finitely many exponents involved fixed, and $L_X=\log X$.
+
+For $\beta\ge1$ consider the statement
+\begin{quote}
+$\mathbf P(\beta)$: for all large $X$, $\Ac_X(C)$ has a partition of cost at most $XL_X^{-\gamma-1/2+o(1)}$ into cells of Hamming diameter at most $XL_X^{-\beta+o(1)}$.
+\end{quote}
+$\mathbf P(1)$ follows from \cref{lem:c-initial} with $a=\max(10,\gamma+1)$. We show $\mathbf P(\beta)\Rightarrow\mathbf P(\beta+1/4)$. Fix a large $X$, and write $L=L_X$, $m=\lfloor X^{1/32}\rfloor$, $n=\lfloor X^\kappa\rfloor$.
+
+\emph{Step 1: localisation.} Split $[0,X)$ into complete blocks of length $m$ and a remainder, apply the partition of $\mathbf P(\beta)$ at length $m$ to each complete block, and record the remainder verbatim. As $\log m\asymp L$, this costs at most $XL^{-\gamma-1/2+o(1)}+O(m)$. Two words with the same data differ in at most $mL^{-\beta+o(1)}$ places in every interval of $m$ consecutive integers (which meets at most two complete blocks and the common remainder), and in at most $XL^{-\beta+o(1)}$ places in all.
+
+\emph{Step 2: sampling whole blocks.} In each cell of Step 1 fix a representative $x_0$. Let $\alpha=\beta-3/4\ge1/4$ and let $G$ be the matrix of \cref{lem:c-G2} at length $X$ with $\eps=L^{-1-\alpha}$. Partition $[0,X)$ into blocks of length $n$ as in \cref{lem:c-blockvar}. For $x$ in the cell let $y=(x-x_0)/2$, sample each block independently with probability $p=L^{-1/2}$ (indicators $\xi_J$), and set
+\[
+ a_i(y)=\sum_Ja_{i,J}(y),\qquad\widehat a_i=\frac1p\sum_J\xi_Ja_{i,J}(y).
+\]
+The centred summands of $\widehat a_i-a_i$ are bounded by $nX^{-1/9}/p$ and the variance is at most $V_i(y)/p$. Let $F_0=\gamma+3$. By \eqref{eq:c-bern-form}, outside an event of probability at most $2L^{-F_0}$,
+\begin{equation}\label{eq:c-bern-block}
+ \abs{\widehat a_i-a_i}\le C_0\Bigl(\sqrt{V_i(y)F_0\log L/p}+nX^{-1/9}F_0\log L/p\Bigr).
+\end{equation}
+Choose a realisation with at most $4p\lceil X/n\rceil$ sampled blocks and a set of at most $8XL^{-F_0}$ coordinates where \eqref{eq:c-bern-block} fails. The record of $x$ consists of the indices of the sampled blocks, the restriction of $x$ to each sampled complete block, the restriction of $x$ to the last incomplete block, the exceptional coordinates and the values of $y$ there. The record determines every $\widehat a_i$. Each sampled complete block carries a word of $\Ac_n(C)$, so by the inductive hypothesis the cost of the record is at most
+\[
+ O(X/n)+4p\Bigl(\frac Xn+1\Bigr)K_\gamma n(\log n)^{-\gamma}+n+O(XL^{-F_0}\log X)\le XL^{-\gamma-1/2+o(1)} .
+\]
+Here $\log n=\kappa L+o(1)$. The new cells consist of words in a cell of Step 1 with the same record.
+
+\emph{Step 3: comparison.} Let $x,x'$ be in one new cell, $y,y'$ their differences from $x_0$, $z=y-y'$, $T=\supp z$, $t=\abs T$, $S=\supp y\cup\supp y'$. By Step 1, $S$ has at most $mL^{-\beta+o(1)}$ points in every interval of length $m$ and $\abs S\le XL^{-\beta+o(1)}$. The exceptional sets coincide and $z$ vanishes on them; the estimates $\widehat a_i$ coincide. Hence for $i\in T$, by \eqref{eq:c-bern-block} for $y$ and $y'$,
+\[
+ \abs{((G-I)z)_i}\ll\sqrt{\frac{\log L}p}\Bigl(\sqrt{V_i(y)}+\sqrt{V_i(y')}\Bigr)+o(1).
+\]
+By \cref{lem:c-blockvar} and \cref{prop:c-sparse} (with $\beta-\alpha=3/4\le1$), $\sum_{i\in T}V_i(y)\le\abs SL^{-\beta+\alpha+o(1)}$, and likewise for $y'$. As in the proof of \cref{thm:two-logs},
+\[
+ t\le C_QC^2XL^{-1-\alpha}+\sqrt{t\,\abs S\,L^{-\beta+\alpha+1/2+o(1)}}+o(t),
+\]
+so that $t\le XL^{-1-\alpha+o(1)}+XL^{-2\beta+\alpha+1/2+o(1)}$.
+Since $1+\alpha=2\beta-\alpha-1/2=\beta+1/4$, the new cells have diameter at most $XL^{-\beta-1/4+o(1)}$. The total cost is still $XL^{-\gamma-1/2+o(1)}$, since Step 1 used $\mathbf P(\beta)$ only at length $m$. This proves $\mathbf P(\beta+1/4)$.
+
+After finitely many steps $\mathbf P(\beta)$ holds with $\beta>\gamma+1/2$. Each cell then lies in a Hamming ball of radius $XL^{-\beta+o(1)}$, of logarithmic size $XL^{-\gamma-1/2}$ at most, by \eqref{eq:c-binomial}. Hence $\log\abs{\Ac_X(C)}\le XL^{-\gamma-1/2+o(1)}\ll X L^{-\gamma-1/3}$.
+\end{proof}
+
+\begin{remark}\label{rem:c-rate}
+Running the same argument with exponents that grow slowly with $N$ (all estimates above can be made uniform in exponents up to a small multiple of $\log\log\log N$) gives $\log\abs{\Ac_N(C)}\le N\exp(-c\log\log N\log\log\log N)$ for large $N$. We do not give the details, since \cref{thm:main-count} below is stronger.
+\end{remark}
+
+\Needspace{9\baselineskip}
+\section{Sieved arcs and the bound \texorpdfstring{$\exp(-a(\log\log N)^2)$}{exp(-a(log log N)\^{}2)}}\label{sec:c-sieved}
+
+\begin{theorem}\label{thm:main-count}
+There is an absolute constant $a>0$, and for each $C\ge1$ a constant $K_C$, such that
+\[
+ \log\max\bigl(1,\abs{\Ac_N(C)}\bigr)\le K_C\,N\exp\bigl(-a(\log\log N)^2\bigr)\qquad(N\ge3).
+\]
+\end{theorem}
+
+The right side is smaller than $N(\log N)^{-A}$ for every fixed $A$ once $N$ is large, but it is still $N^{1-o(1)}$. The bound alone does not decide whether $\Ac_N(C)$ is nonempty for every $N$. Compared with \cref{thm:all-logs} there are two changes. First, small prime factors are sieved out of the denominators of the arcs; this removes the rational spikes of small nontrivial denominator from the autocorrelation, so that only the arc at zero remains. Second, blocks on which a word has many discrepancies are transmitted separately, which allows a recursion whose children have lengths that are fixed powers of $N$, however many rounds are used. The thresholds in this section are large (for instance we need $(\log Q)^{4e^{1000}}\le U^{500}$ below); they are nevertheless finite and depend only on $C$.
+
+\subsection{A positive sieve}
+For large $N$ put
+\[
+ L=\log N,\quad l=\log L,\quad U=e^{l^2},\quad Q=\lfloor U^{100}\rfloor,\quad \mathcal P=\prod_{p\le Q}p,
+\]
+let $R_0$ be the least even integer $\ge l^2$, and
+\[
+ w_d=\sum_{\substack{q\mid(d,\mathcal P)\\\omega(q)\le R_0}}\mu_{\mathrm M}(q),\qquad w_d^*=\ind\{(d,\mathcal P)=1\}.
+\]
+Every $q$ occurring here satisfies $q\le Q^{R_0}\le M_0$, with $M_0$ as in \cref{lem:c-dilation}. If $\omega((d,\mathcal P))=j$, then $w_d=\sum_{i\le R_0}(-1)^i\binom ji$, which equals $1$ if $j=0$ and $\binom{j-1}{R_0}$ if $j\ge1$ ($R_0$ is even). Hence
+\begin{equation}\label{eq:c-sieve-pos}
+ w_d\ge w_d^*\ge0,\qquad w_d=w_d^*\ \text{unless}\ \omega((d,\mathcal P))>R_0,\qquad 0\le w_d\le 2^{\omega(d)}\le\tau(d).
+\end{equation}
+
+\begin{lemma}\label{lem:c-sieve}
+Uniformly for real $D\ge N^{1/8}$,
+\[
+ \frac1D\sum_{D\le d<2D}(w_d-w_d^*)^2\ll U^{-500},\qquad \frac1D\sum_{D\le d<2D}w_d\asymp\frac1D\sum_{D\le d<2D}w_d^*\asymp\frac1{\log Q}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $j=\omega((d,\mathcal P))>R_0$ we have $(w_d-w_d^*)^2\le4^j\le e^{-1000R_0}F^j$ with $F=4e^{1000}$. Since $F^{\omega(n)}=\sum_{q\mid n\ \text{squarefree}}(F-1)^{\omega(q)}$ and $\#\{D\le d<2D:q\mid d\}\le2D/q$ for $q\le 2D$,
+\[
+ \frac1D\sum_{D\le d<2D}F^{\omega((d,\mathcal P))}\le2\sum_{q\mid\mathcal P}\frac{(F-1)^{\omega(q)}}q=2\prod_{p\le Q}\Bigl(1+\frac{F-1}p\Bigr),
+\]
+which is $O_F((\log Q)^{F-1})$, and $e^{-1000R_0}(\log Q)^{F-1}\le U^{-1000}(\log Q)^{F-1}\le U^{-500}$ for large $N$. Next, $\frac1D\sum_dw_d=\sum_q\mu_{\mathrm M}(q)/q+O(Q^{R_0}/D)$, with $q$ restricted as in the definition of $w_d$. Removing the restriction $\omega(q)\le R_0$ changes the sum by at most $e^{-1000R_0}\sum_{q\mid\mathcal P}e^{1000\omega(q)}/q\ll U^{-500}$ by the same argument, and $\sum_{q\mid\mathcal P}\mu_{\mathrm M}(q)/q=\prod_{p\le Q}(1-1/p)\asymp1/\log Q$ by Mertens' theorem. Finally the mean of $w_d-w^*_d\ge0$ is at most the square root of the mean of its square, $O(U^{-250})$.
+\end{proof}
+
+For $N^{-1/3}\le\eps\le1/L$ let $A_d$ be as in \eqref{eq:c-A}, and in this section let
+\[
+ A=\sum_{D\in\mathcal D}\sum_{D\le d<2D}w_dA_d,\qquad A^*=\sum_{D\in\mathcal D}\sum_{D\le d<2D}w_d^*A_d,
+\]
+$\mu=\int A$, $\mu_*=\int A^*$ and $G_{ij}=\widehat A(i-j)/\mu$.
+
+\begin{lemma}\label{lem:c-G3}
+Suppose in addition $\eps\ge U^{-1}$. Then $G$ is real, symmetric and positive semidefinite, and
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\|A-A^*\|_2\ll L\sqrt\eps\,U^{-250}$ and $\mu\asymp\mu_*\asymp\eps L/\log Q$;
+\item $\int A^2\ll\mu$, and $\int(A^*)^2\ll\mu_*$;
+\item $G_{ii}=1$ and $\max_{0<\abs h<N}\abs{\widehat A(h)}/\mu\le N^{-1/9}$;
+\item $y^{\mathsf T}Gy\le C_Q'C^2N\eps$ for every difference $y$ of two words of $\Ac_N(C)$, with $C_Q'$ absolute.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For fixed $D$ the arcs with denominators in $[D,2D)$ are disjoint, so $\|\sum_{d\sim D}(w_d-w_d^*)A_d\|_2^2\le(2\eps/D)\sum_{d\sim D}(w_d-w_d^*)^2\ll\eps U^{-500}$ by \cref{lem:c-sieve}; sum over the $O(L)$ values of $D$. For a denominator $d$ with $w_d^*=1$ all prime factors exceed $Q$, so $\varphi(d)/d\ge1-\omega(d)/Q\ge1/2$; hence $\sum_{d\sim D}w_d^*\int A_d\asymp(\eps/D)\sum_{d\sim D}w_d^*\asymp\eps/\log Q$ and $\mu_*\asymp\eps L/\log Q$. Finally $0\le\mu-\mu_*\le\|A-A^*\|_2\ll L\sqrt\eps U^{-250}$, which is $o(\mu_*)$ because $\eps\ge U^{-1}$.
+
+(b) By \cref{lem:c-grid}, $\int(A^*)^2\le\mu_*+8(\sum_dw_d^*\eps/d)^2\ll\mu_*+\mu_*^2\ll\mu_*$, and $\int A^2\le2\int(A^*)^2+2\|A-A^*\|_2^2\ll\mu$.
+
+(c) By \eqref{eq:c-sieve-pos}, $\abs{\widehat A(h)}\le\sum_d\tau(d)\abs{c_d(h)}2\eps/d^2\le\eps N^{-1/8+o(1)}$ as in \cref{lem:c-G2}(c); divide by $\mu\gg\eps L/l^2$. Positivity and $G_{ii}=1$ are as before, since $A\ge0$.
+
+(d) As in \cref{lem:c-G2}(d), $\int A_d\abs{P_y}^2\le2C_*C^2\eps^2N/d$, so by \cref{lem:c-sieve}
+\[
+ \int A\abs{P_y}^2\ll C^2\eps^2N\sum_{D\in\mathcal D}\frac1D\sum_{D\le d<2D}w_d\ll\frac{C^2\eps^2NL}{\log Q}.
+\]
+Divide by $\mu$.
+\end{proof}
+
+\subsection{The twisted autocorrelation of the sieved arcs}
+
+\begin{proposition}\label{prop:dilated}
+There is an absolute $c>0$ with the following property. Let $(b_q)_{q\le M_0}$ be any complex numbers with $\abs{b_q}\le1$, $w_d=\sum_{q\mid d,\ q\le M_0}b_q$, and $A=\sum_{D\in\mathcal D}\sum_{D\le d<2D}w_dA_d$ with $N^{-1/3}\le\eps\le1/L$. Then for large $N$,
+\[
+ \sup_{\theta\in\T}\Bigl|\int_\T A(x)A(x+\theta)e(hx)\,dx\Bigr|\le N^{-c}\qquad(0<\abs h\le N^{c}).
+\]
+In particular this holds for the sieve weights above.
+\end{proposition}
+
+\begin{proof}
+Write $A=\sum_{D\in\mathcal D}\sum_{q\le M_0}b_qB_{D,q}$, where $B_{D,q}$ is the sum defining $F_{D,\eps}$ restricted to $q\mid d$. We claim the exact identity
+\begin{equation}\label{eq:c-dilation-identity}
+ B_{D,q}(x)=\sum_{k,v\ge1}\mu_{\mathrm M}(k)\,F_{D/(k t_kv),\ \eps/(k^2t_kv^2)}(t_kx),\qquad t_k=\frac q{(q,k)},
+\end{equation}
+in which only finitely many terms are nonzero. Indeed, remove the condition $(a,d)=1$ by $\sum_{k\mid(a,d)}\mu_{\mathrm M}(k)$. For fixed $k$ write $d=kd_2$, $a=ka_1$; the condition $q\mid d$ becomes $t_k\mid d_2$, say $d_2=t_ke_0$, and $a_1$ runs over all residues modulo $t_ke_0$, with radius $\eps/d^2$. The full grid of denominator $t_ke_0$ is the preimage under $x\mapsto t_kx$ of the full grid of denominator $e_0$, and an arc of radius $\varrho<1/(2t_ke_0)$ about a point of the former corresponds to an arc of radius $t_k\varrho$ about its image. So the $k$-term equals $\sum_{e_0}\sum_{a_2\bmod e_0}\ind\{\dist{t_kx-a_2/e_0}\le\eps/(k^2t_ke_0^2)\}$. Grouping $a_2$ by $v=(a_2,e_0)$ and writing $e_0=vd'$ gives the reduced grid of denominator $d'$, radius $\eps/(k^2t_kv^2d'^2)$, with $d'\in[D/(kt_kv),2D/(kt_kv))$. This is \eqref{eq:c-dilation-identity}.
+
+Let $B^{[Y]}_{D,q}$ be the part of \eqref{eq:c-dilation-identity} with $kv\le Y$. Since $\|F_{D',\lambda}\|_1\le4\lambda$ and $\|F_{D',\lambda}\|_\infty\le1$ (for every $D'>0$ and $\lambda\le1/L$, by the spacing of reduced fractions), and dilations preserve Haar measure,
+\[
+ \|B_{D,q}-B_{D,q}^{[Y]}\|_1\le4\eps\sum_{n>Y}\frac{\tau(n)}{n^2}\ll\frac{\eps(1+\log Y)}Y,\qquad\|B_{D,q}^{[Y]}\|_\infty\le Y(1+\log Y),\qquad 0\le B_{D,q}\le1 .
+\]
+In $\int B_{D,q}(x)B_{E,q'}(x+\theta)e(hx)dx$ first replace $B_{D,q}$ by $B^{[Y]}_{D,q}$ against the bounded second factor, then $B_{E,q'}$ by $B^{[Y^3]}_{E,q'}$ against the truncated first factor; with $Y=N^\sigma$ this costs $N^{-\sigma+o(1)}$, uniformly in $\theta$ and $h$. The remaining double sum has at most $N^{4\sigma+o(1)}$ terms. Each is an integral of the form in \cref{lem:c-dilation}, with dilations $t_k,t_{k'}\le M_0$, radii parameters at most $\eps\le1/L$, and scales at least $N^{1/8}/(M_0Y^3)\ge N^{1/10}$ and at most $N^{1/4}$, provided $\sigma<1/200$. Taking $\sigma=c_1/10$ and $\abs h\le N^{c_1}$, each pair $(D,q),(E,q')$ contributes at most $N^{4\sigma-c_1+o(1)}+N^{-\sigma+o(1)}\le N^{-\sigma/2}$. There are $O((LM_0)^2)=N^{o(1)}$ pairs, so the proposition holds with $c=\min(c_1,\sigma/3)$.
+\end{proof}
+
+By \cref{lem:c-G3}(c), \cref{prop:dilated} and $\mu^{-1}=N^{o(1)}$ for $\eps\ge U^{-1}$, \cref{lem:c-multiplier} and \cref{lem:c-blockvar} apply to the sieved arcs with an absolute $c'>0$; we may and do take the same absolute $\kappa$ and $c'$ as in \cref{sec:c-twisted}, decreasing them if necessary.
+
+\subsection{Only the arc at zero}
+
+\begin{lemma}\label{lem:c-autocorr-sieved}
+For $U^{-1}\le\eps\le1/L$ and $\dist\theta>N^{-1/16}$,
+\[
+ \int_\T A(t)A(t+\theta)\,dt\le\mu^2+O\bigl(\eps^2L\log U+\eps L^3U^{-4}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By Cauchy--Schwarz and \cref{lem:c-G3}(a),(b), replacing $A$ by $A^*$ changes the integral by $O(\|A-A^*\|_2\mu^{1/2})=O(\eps L^{3/2}U^{-250})$, and $\mu_*\le\mu$. So it suffices to treat $A^*$, whose denominators are free of prime factors $\le Q$. We follow the proof of \cref{prop:c-autocorr} with this $U$ (now $U=e^{l^2}$ rather than a power of $L$; the arguments there used only $U\ge L$ and $U=N^{o(1)}$). Separated pairs ($E/D>U^{10}$) contribute at most $\mu_*^2+O(\eps L^7U^{-10})$ by \cref{lem:c-sep}. For a comparable pair $D\le E\le U^{10}D$, the first term of the bound for $R_{d,b'}$ contributes $O(\eps^2)$, and the second is at most $\sum_{G'}(4\eps D/E)\,\mathfrak N_*/H$, where now $\mathfrak N_*$ counts triples $(g,a,f)\in\Pi$ with all three coordinates free of prime factors $\le Q$ and $\dist{gaf\theta}\le\delta$, $\delta=8\eps E/(DG')$. We claim
+\[
+ \mathfrak N_*\ll H(\delta+U^{-5})\qquad\text{for every bin.}
+\]
+This gives the lemma: the bins contribute $O(\eps^2/G'+\eps U^{-5})$ each, hence $O(\eps^2+\eps LU^{-5})$ per comparable pair, and there are $O(L\log U)$ comparable pairs.
+
+To prove the claim let $r/q$, $\lambda$, $w$, $x$, $X$, $P$ be as in the proof of \cref{lem:c-triple}. If $\delta>1/2$ the claim is trivial, and if $q>U^{100}$ it follows, since $\mathfrak N_*\le\mathfrak N$, from the case $q>U^{100}$ of the proof of \cref{lem:c-triple}(i), which gives $\mathfrak N\ll H(\delta+U^{-5})$ and uses only $U\ge L$, $H\ge8U^{135}$ and $U^{100}/H\le N^{-1/16}$. Let $q\le U^{100}$, so $q\le Q$. Then $q\ne1$: otherwise $\dist\theta\le U^{100}/H\le N^{-1/16}$. Every prime factor of $q$ is at most $Q$, so the rough coordinates $w$ and $x$ are coprime to $q$, and $\dist{wxr/q}\ge1/q$. Recall $1/16\le wx/H\le16$ and that $wx\lambda/H$ has slope $\asymp\abs\lambda/X$ in $x$.
+\begin{itemize}
+\item If $\delta\ge1/(8q)$, the complete-block argument of \cref{lem:c-triple} (now with $(w,q)=1$) gives $O(X(\delta+1/q+(1+\abs\lambda)q/X))=O(X(\delta+U^{-5}))$ values of $x$.
+\item If $\delta<1/(8q)$ and $\abs\lambda<1/(32q)$, then $\dist{wx\theta}\ge\dist{wxr/q}-\abs{wx\lambda/H}\ge1/q-16\abs\lambda>1/(2q)>\delta$, so no $x$ is counted.
+\item If $\delta<1/(8q)$ and $1/(32q)\le\abs\lambda\le1$, a counted $x$ has $\dist{wxr/q}\le\delta+16\abs\lambda$, which confines $wxr\bmod q$, hence $x\bmod q$, to $O(q\abs\lambda)$ classes. In each class the drift meets $O(1)$ intervals $[k-\delta,k+\delta]$, each for an $x$-interval of length $O(\delta X/\abs\lambda)$, so the class contains $O(1+\delta X/(q\abs\lambda))$ counted $x$. In total $O(q\abs\lambda+\delta X)=O(X(\delta+U^{-5}))$.
+\item If $\abs\lambda>1$, all $q$ classes may occur, each meeting $O(\abs\lambda)$ intervals, which gives $O(q\abs\lambda+\delta X)=O(X(\delta+U^{-5}))$ again.
+\end{itemize}
+Here $q\abs\lambda\le U^{100}$ and $X\gg N^{1/24}$. Summing over the $O(P)$ values of $w$ proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:c-sparse-sieved}
+Let $U^{-1/2}\le\delta_0\le L^{-7/8}$ and $\eps=\delta_0L^{-1/4}$. If $S\subset[0,N)$ has at most $8m\delta_0L^{1/8}$ points in every interval of $m$ consecutive integers, then
+\[
+ \sum_{\substack{i,j\in S\\i\ne j}}G_{ij}^2\ll\abs SL^{-5/8}l^2 ,
+\]
+and the same bound holds for $\sum_{i\in T}V_i(y)$, for every real $y$ with $\abs{y_i}\le1$ supported in $S$ and every $T\subset S$, with $V_i$ as in \cref{lem:c-blockvar}.
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:c-pairs-identity}. Off the arc $\dist\theta\le N^{-1/16}$, \cref{lem:c-autocorr-sieved} bounds the bracket by $O((\eps^2L\log U+\eps L^3U^{-4})/\mu^2)=O(l^6/L)$, as $\mu\asymp\eps L/l^2$ and $\eps\ge U^{-1}$. On that arc, $R(\theta)\le\int A^2\ll\mu$ by Cauchy--Schwarz, so the bracket is $O(1/\mu)$, and majorising the arc by $\frac{\pi^2}{4m}K_m(\theta)$ gives $\int_{\dist\theta\le N^{-1/16}}\abs{P_S}^2\ll\abs S\delta_0L^{1/8}$. Since $\mu\asymp\delta_0L^{3/4}/l^2$, the total is $O(\abs S(l^6/L+L^{-5/8}l^2))$. The second statement follows from \cref{lem:c-blockvar}.
+\end{proof}
+
+\subsection{One refinement step}
+
+Let $f(X)=X^{-1}\log\max(1,\abs{\Ac_X(C)})$, so $0\le f\le\log2$. Recall $m=\lfloor N^{1/32}\rfloor$ and let $n=\lfloor N^\kappa\rfloor$.
+
+\begin{lemma}\label{lem:c-initial-sieved}
+For $N\ge N_0(C)$, $\Ac_N(C)$ has a partition of cost at most $NU^{-4}$ into cells of Hamming diameter at most $NL^{-7/8}$.
+\end{lemma}
+
+\begin{proof}
+Apply Step 1 of the proof of \cref{prop:c-split} to the node $(\Ac_N(C),[0,N))$ with $z=B=B_N\asymp_CL$, $k=N/B$, but with $M=B/(K_1l^2)$ in \cref{lem:c-smallT}, $K_1$ a large absolute constant. Then $\abs T\le2\exp(-c_TK_1l^2)\le U^{-6}$, and $\int_{\T\setminus T}\abs{P_y}^2\le C_WK_1^2kl^4$. The high eigenspace has dimension at most $2NU^{-6}$; covering at radius $\sqrt k$ costs $O(NU^{-6}\log L)\le NU^{-4}$, and two words in one class differ in at most $4(k+2C_WK_1^2kl^4)\ll_CNl^4/L\le NL^{-7/8}$ places.
+\end{proof}
+
+\begin{lemma}\label{lem:c-refine}
+Let $N\ge N_0(C)$, $U^{-1/3}\le\delta_0\le L^{-7/8}$, and let $\mathcal C\subset\Ac_N(C)$ have Hamming diameter at most $N\delta_0$. Then $\mathcal C$ has a partition of cost at most
+\[
+ N\bigl(L^{-1/8}f(m)+5L^{-1/8}f(n)+U^{-4}\bigr)
+\]
+into cells of Hamming diameter at most $N\delta_0L^{-1/5}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Marking expensive blocks.} Fix $x_1\in\mathcal C$. For $x\in\mathcal C$ mark the complete blocks of length $m$ on which $x$ differs from $x_1$ in more than $m\delta_0L^{1/8}$ places; there are at most $N/(mL^{1/8})$ of them. Subdivide $\mathcal C$ according to the set of marked blocks, the restriction of $x$ to the marked blocks (each a word of $\Ac_m(C)$) and to the final remainder. The cost is at most $N/m+(N/(mL^{1/8}))\,mf(m)+m\le N(L^{-1/8}f(m)+U^{-5})$. In each subcell choose a representative $x_0$. For $x,x'$ in one subcell, $y=(x-x_0)/2$ and $y'=(x'-x_0)/2$ vanish on the marked blocks and the remainder, and on every unmarked complete block each of them has at most $2m\delta_0L^{1/8}$ nonzero entries. Hence $S=\supp y\cup\supp y'$ has at most $8m\delta_0L^{1/8}$ points in every interval of length $m$, and $\abs S\le2N\delta_0$.
+
+\emph{Sampling.} Let $\eps=\delta_0L^{-1/4}$, let $G$ be the sieved matrix, $p=L^{-1/8}$, and sample the blocks of length $n$ independently with probability $p$ as in the proof of \cref{thm:all-logs}. By \eqref{eq:c-bern-form} with $F=7l^2$, outside an event of probability at most $2U^{-7}$,
+\[
+ \abs{\widehat a_i-a_i}\le C_B\Bigl(\sqrt{7l^2V_i(y)/p}+7l^2nN^{-1/9}/p\Bigr).
+\]
+Choose a realisation with at most $4p\lceil N/n\rceil$ sampled blocks and at most $8NU^{-7}$ exceptional coordinates, and record the sampled indices, the restriction of $x$ to the sampled complete blocks and to the last incomplete block, and the exceptional coordinates with the values of $y$. The cost is at most $N(5L^{-1/8}f(n)+U^{-5})$.
+
+\emph{Comparison.} For $x,x'$ with the same record, let $z=y-y'$, $T=\supp z$, $t=\abs T$. Exactly as before, using \cref{lem:c-G3}(d), \cref{lem:c-sparse-sieved} and $nN^{-1/9}l^2/p=o(1)$ (as $\kappa<1/9$), we obtain for an absolute constant $C_5$
+\[
+ t\le C_Q'C^2N\delta_0L^{-1/4}+C_5\sqrt{\frac{l^2}p}\sqrt{t\cdot N\delta_0L^{-5/8}l^2}+\frac t4\le C_Q'C^2N\delta_0L^{-1/4}+C_5\sqrt{t\,N\delta_0L^{-1/2}l^4}+\frac t4 ,
+\]
+whence $t\le N\delta_0L^{-1/5}$ for $N\ge N_0(C)$. The two subdivisions together cost at most the stated amount, as $2U^{-5}\le U^{-4}$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:main-count}}{the main counting theorem}}
+Let $N\ge N_0(C)$. Start from \cref{lem:c-initial-sieved} and apply \cref{lem:c-refine} to every cell, with $\delta_0=L^{-7/8}L^{-s/5}$ in round $s=0,1,\dots$, as long as $\delta_0\ge U^{-1/3}$; this takes at most $\frac53l+1\le2l$ rounds. The final cells have diameter at most $NU^{-1/3}$, so each has at most $\exp(O(Nl^2U^{-1/3}))$ elements by \eqref{eq:c-binomial}. Hence
+\begin{equation}\label{eq:c-recursion}
+ f(N)\le C_2\Bigl[lL^{-1/8}\bigl(f(m)+f(n)\bigr)+U^{-1/4}\Bigr]
+\end{equation}
+with an absolute $C_2$, for $N\ge N_0(C)$.
+
+Choose an absolute $a\in(0,1/8)$ with $2a\max(\log32,\abs{\log\kappa})<1/16$. For $X\in\{m,n\}$ we have $\log\log X=l-\xi+o(1/l)$ with $\xi\in\{\log32,\ \abs{\log\kappa}\}$, so
+\[
+ \exp\bigl(-a(\log\log X)^2\bigr)\le\exp\bigl(-al^2+2a\xi l+o(1)\bigr)\le2U^{-a}L^{1/16}.
+\]
+Let $N_1\ge N_0(C)$ be such that for $N\ge N_1$: $8C_2lL^{-1/16}\le1/2$, $C_2U^{-1/4}\le\frac12U^{-a}$, and $m,n\ge3$. Put
+\[
+ K_C=\max\Bigl(1,\ \max_{3\le X<N_1}f(X)\,e^{a(\log\log X)^2}\Bigr).
+\]
+We prove $f(N)\le K_Ce^{-a(\log\log N)^2}$ for all $N\ge3$ by strong induction. For $N<N_1$ this is the choice of $K_C$. For $N\ge N_1$, the induction hypothesis for $m,n<N$ and \eqref{eq:c-recursion} give
+\[
+ f(N)\le C_2lL^{-1/8}\cdot4K_CU^{-a}L^{1/16}+C_2U^{-1/4}\le\tfrac12K_CU^{-a}+\tfrac12U^{-a}\le K_CU^{-a}=K_Ce^{-a(\log\log N)^2}.
+\]
+This proves \cref{thm:main-count}. \qed
+
+\begin{remark}\label{rem:c-larger-envelopes}
+The same scheme should give a bound of the same shape, with $a$ depending on $s$, for the larger envelopes $H(d)=C\sqrt d(\log 2d)^s$ with fixed $0\le s<1/2$. One takes $V=L^{1-2s}$ in place of $L$ in the sampling thresholds, $\eps=\delta_0L^{-2s}V^{-1/4}$ (which is at most $L^{-1-(1-2s)/8}$, so all arc estimates remain valid), and $U^{-1/2}\le\delta_0\le V^{-7/8}$; each round then gains $V^{-1/5}$. We have only checked the parameter bookkeeping of this extension, not written it out, and we do not claim it as a theorem. The computation breaks down at $s=1/2$.
+\end{remark}

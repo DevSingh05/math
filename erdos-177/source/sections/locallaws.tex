@@ -1,0 +1,379 @@
+% ======================================================================
+% PART II, continued.  Locally consistent sign laws
+% ======================================================================
+
+\section{Locally consistent sign laws}\label{sec:local}
+
+Fix $k\ge2$. Suppose we ask for signs only on sets of at most $k$ sites.
+Each set should have a probability law, and two such laws should induce
+the same law on the intersection. We also ask for one stationary kernel
+$G$ that gives all the pair correlations. We can meet these requirements
+at the cost of a factor $\log k$ in the progression second moments.
+Near square-wave rotations this loss is necessary.
+
+\begin{theorem}\label{thm:local-laws}
+There is an absolute constant $C$ with the following property. For every
+integer $k\ge2$ there is a real even function $G$ on $\Z$ with $G(0)=1$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $(G(i-j))_{i,j\in S}$ is positive semidefinite for every finite
+  $S\subset\Z$;
+\item for every finite arithmetic progression $P\subset\Z$ of step $d\ge1$,
+  \[
+    \sum_{i,j\in P}G(i-j)\le C\,d\log(2k);
+  \]
+\item for every $S\subset\Z$ with $\abs S\le k$ there is a probability law
+  $\Pr_S$ on $\{-1,1\}^S$ with $\E_Sx_i=0$ and $\E_Sx_ix_j=G(i-j)$ for
+  $i,j\in S$. The family is consistent ($\Pr_S$ restricted to $S'\subset S$ is
+  $\Pr_{S'}$), stationary ($\Pr_{S+c}$ is the translate of $\Pr_S$), invariant
+  under $x\mapsto-x$, and gives positive mass to every pattern.
+\end{enumerate}
+\end{theorem}
+
+On progressions with at most $k$ sites, (ii) and (iii) say that the root mean
+square of the signed progression sum is $O(\sqrt{d\log(2k)})$. For longer
+progressions (ii) is a statement about the matrix $G$ only; no global law on
+$\{-1,1\}^{\Z}$ with these marginals is constructed, and no pointwise bound on
+outcomes follows. Indeed every pattern, including the all-plus pattern, has
+positive probability.
+
+For the lower bound let $f(u)=\operatorname{sgn}\cos(2\pi u)$ and, for a
+probability law of a random $T\in\T$ and $U$ uniform on $\T$ independent of $T$,
+\[
+  H_T(h)=\E\bigl[f(U)f(U+hT)\bigr]\qquad(h\in\Z).
+\]
+We call $H_T$ a \emph{square-wave rotation covariance}.
+
+\begin{theorem}\label{thm:lower-bound-local}
+For every $C'>0$ there are $k_0$ and $c>0$ such that the following holds for
+$k\ge k_0$. Let $T$ have any law on $\T$ and let $G_*$ be a real even function
+with $\abs{G_*(h)-H_T(h)}\le C'/k$ for $\abs h<k$. Then
+\[
+  \max_{\substack{1\le m,d\le\lfloor\sqrt k\rfloor\\ d\ \text{a power of }2}}
+  \frac1d\sum_{i,j=0}^{m-1}G_*\bigl((i-j)d\bigr)\ge c\log k .
+\]
+\end{theorem}
+
+The kernels of \cref{thm:local-laws} are within $13/(100k)$ of a square-wave
+rotation covariance (\cref{v:rem:sharp}), so for them the factor $\log(2k)$ in
+(ii) is attained, already on progressions inside an interval of length $k$.
+For general consistent families the necessity of the logarithm is open.
+Any lower bound tending to infinity with $k$, valid even without the
+full-support condition, would rule out an endpoint signing. Indeed, averaging
+the translates of such a signing and taking a weak limit gives a stationary
+law. Multiplying all signs by one independent fair sign makes the marginals unbiased without
+changing any second moment. Conversely, a bound uniform in $k$ would give,
+by compactness, a stationary sign law satisfying all the second-moment
+inequalities. These inequalities alone give no pointwise discrepancy bound.
+
+The closest estimates we know in \cite{Ivaj1} concern matrices with unit
+diagonal and rounding uniformly over a cube of biases. Here the matrix is
+a Gram matrix of unit vectors and the local laws have zero bias.
+
+We also record two simpler constructions with small correlations
+(\cref{v:prop:quadratic,v:prop:gaussian}), and a reason why thresholding a
+rotation process directly fails (\cref{v:rem:threshold}). Throughout, $\sigma$
+is the measure of \cref{thm:vector-measure}, and $T$ denotes a random point of
+$\T$ with law $\sigma$, independent of $U$ uniform on $\T$.
+
+% ----------------------------------------------------------------------
+\section{Kernels with small correlations}\label{sec:v:smallcorr}
+
+\subsection{Useful divisors}
+For an integer $q\ge1$ let $w(q)=\sum_pv_p(q)(\log p)^{-1/8}$, where $v_p$ is
+the $p$-adic valuation. For an integer $M\ge2$ and a constant $C_4$ put
+$\mathcal Q=\{q\in[M,2M]:w(q)\le C_4\}$.
+
+\begin{lemma}\label{v:lem:divisors}
+If $C_4$ is a large absolute constant then $\abs{\mathcal Q}\ge M/2$. Moreover,
+for $x=\abs n/M\ge1$ (the count vanishes for $0<x<1$),
+\[
+  \#\{q\in\mathcal Q:q\mid n\}\le\exp\bigl(O((\log 2x)^{1/4})\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Counting multiples of prime powers,
+$\sum_{q\le2M}w(q)\le2M\sum_p(\log p)^{-1/8}(p-1)^{-1}\ll M$, the series
+converging by partial summation and $\pi(t)\ll t/\log t$. By Markov's
+inequality at most $M/2$ integers $q\le2M$ have $w(q)>C_4$ once $C_4$ is large.
+
+For the second claim we may assume some $q_0\in\mathcal Q$ divides $n$; put
+$m_0=\abs n/q_0\le x$. For another $q\in\mathcal Q$ dividing $n$ write
+$q/q_0=r/s$ in lowest terms. Then $r\mid m_0$, $s\mid q_0$, $r\le x$, and
+$s\mid\abs n/q$, so $s\le x$. Every prime factor of $r$ or $s$ is at most $x$,
+and $\sum_{p\le x}v_p(q)\le C_4(\log2x)^{1/8}$ for $q\in\mathcal Q$, and
+likewise for $q_0$. So $r$ is a product of at most $C_4(\log2x)^{1/8}$ primes
+dividing $m_0$, and $m_0$ has $O(\log 2x)$ prime factors; this leaves
+$\exp(O((\log2x)^{1/8}\log\log4x))$ choices of $r$. And $s$ divides the part of
+$q_0$ supported on primes $\le x$, which has at most $2^{C_4(\log2x)^{1/8}}$
+divisors. The pair $(r,s)$ determines $q$.
+\end{proof}
+
+\subsection{Averages of lifts}
+For $q\ge1$ let $\eta_q$ be the law of $(T+J)/q\in\T$, with $J$ uniform on
+$\{0,\dots,q-1\}$ and independent of $T$. Then $\widehat{\eta_q}(n)=0$ unless
+$q\mid n$, in which case $\widehat{\eta_q}(n)=\widehat\sigma(n/q)$.
+
+\begin{lemma}\label{v:lem:lifts}
+For $d\ge1$ and $g=\gcd(d,q)$,
+\[
+  \int_{\T}\frac{d\eta_q(x)}{\abs{1-e(dx)}^2}
+  =\frac qg\int_{\T}\frac{d\sigma(t)}{\abs{1-e(dt/g)}^2}\ll\frac{qd}{g^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $d=gd'$, $q=gq'$. As $J$ runs over $\{0,\dots,q-1\}$, $e(d(T+J)/q)$ runs
+$g$ times through the $q'$ roots $w$ of $w^{q'}=e(d'T)$. For $\abs z=1$ with $z\ne1$, the
+average of $\abs{1-w}^{-2}$ over the $b$ roots of $w^b=z$ is $b/\abs{1-z}^2$:
+indeed $\abs{1-z}^2/\abs{1-w}^2=\abs{1+w+\dots+w^{b-1}}^2=\sum_{j,j'<b}w^{j-j'}$
+averages to $b$. Here $z=e(d'T)\neq1$ almost surely since $\sigma$ has no atoms.
+The bound follows from $\abs{1-e(y)}\ge4\dist y$ and \eqref{v:eq:main-moment}
+at step $d'$.
+\end{proof}
+
+\begin{proposition}\label{v:prop:kernel}
+There are absolute constants $C_5,C_6$ such that for every integer $M\ge2$
+there is a real even positive semidefinite kernel $K$ on $\Z$ with
+\[
+  K(0)=1,\qquad\sup_{h\ne0}\abs{K(h)}\le C_5/M,\qquad
+  \sum_{i,j\in P}K(i-j)\le C_6Md
+\]
+for every finite progression $P$ of step $d$.
+\end{proposition}
+
+\begin{proof}
+Let $\eta$ be the average of $\eta_q$ over $q\in\mathcal Q$, and
+$K(h)=\widehat\eta(h)$. Then $\eta$ is symmetric (as $\sigma$ is), so $K$ is real,
+even and positive semidefinite, and $K(0)=1$. By \cref{v:lem:lifts},
+$\int\abs{1-e(dx)}^{-2}d\eta\ll\abs{\mathcal Q}^{-1}\sum_{q\le2M}qd\ll Md$,
+and $\sum_{i,j\in P}K(i-j)=\int\abs{D_m(dx)}^2d\eta$ is at most four times this integral, since $\abs{1-e(mdx)}\le 2$. For
+$n\ne0$, either no $q\in\mathcal Q$ divides $n$ and $\widehat\eta(n)=0$, or
+$\abs n/q\ge x/2$ for each such $q$, with $x=\abs n/M\ge1$. Then
+\cref{v:prop:fourier} and \cref{v:lem:divisors} give
+$\abs{\widehat\eta(n)}\ll\abs{\mathcal Q}^{-1}
+\exp\bigl(O((\log2x)^{1/4})-c(\log(2+x/2))^{1/3}\bigr)\ll1/M$.
+\end{proof}
+
+\subsection{Two roundings}
+
+\begin{proposition}\label{v:prop:quadratic}
+Let $k\ge2$ and let $K$ be a real even positive semidefinite kernel with
+$K(0)=1$ and $\abs{K(h)}\le k^{-2}$ for $h\ne0$. For $\abs S\le k$ the formula
+\[
+  \Pr_S(x)=2^{-\abs S}\Bigl(1+\sum_{\{i,j\}\subset S}K(i-j)x_ix_j\Bigr),
+  \qquad x\in\{-1,1\}^S,
+\]
+the sum over unordered pairs of distinct sites, defines consistent, stationary,
+unbiased, flip-invariant laws with $\E_Sx_ix_j=K(i-j)$. By
+\cref{v:prop:kernel} with $M=\lceil C_5k^2\rceil$ such $K$ exist with
+$\sum_{i,j\in P}K(i-j)\ll k^2d$.
+\end{proposition}
+
+\begin{proof}
+Positivity: $\binom k2k^{-2}<1/2$. Summing over $x_s$ for $s\in S$ kills the
+pair terms containing $x_s$ and gives $\Pr_{S\setminus\{s\}}$. The moments follow
+from the cases $\abs S=1,2$ of this consistency.
+\end{proof}
+
+\begin{proposition}\label{v:prop:gaussian}
+For every $k\ge2$ there is a real even positive semidefinite $K$ with $K(0)=1$,
+$\abs{K(h)}\le1/(4k)$ for $h\ne0$, and $\sum_{i,j\in P}K(i-j)\ll kd$ for every
+progression $P$ of step $d$, whose correlations are realized by consistent,
+stationary, unbiased sign laws on all sets of at most $k$ sites. Conversely,
+every kernel with $K(0)=1$ and $\abs{K(h)}\le1/(4k)$ for $h\ne0$ has
+$\sum_{i,j=0}^{k-1}K(i-j)\ge3k/4$.
+\end{proposition}
+
+\begin{proof}
+Take $K$ from \cref{v:prop:kernel} with $M=\lceil4C_5k\rceil$. For $\abs S\le k$
+the matrix $R_{ij}=\sin(\pi K(i-j)/2)$ has unit diagonal and off-diagonal row
+sums at most $\pi(k-1)/(8k)<1$, so it is positive definite. Let $\Pr_S$ be the
+law of the signs of a centered Gaussian vector with covariance $R$. Two standard
+Gaussians with correlation $r$ have $\E[\operatorname{sgn}\cdot\operatorname{sgn}]
+=(2/\pi)\arcsin r$, which recovers $K(i-j)$. Gaussian marginals are determined
+by covariance submatrices, which gives consistency and stationarity. The
+converse is $k-k(k-1)/(4k)\ge3k/4$.
+\end{proof}
+
+Thus small correlations cost a factor $k$; \cref{thm:local-laws} avoids this by
+using a kernel with large correlations.
+
+% ----------------------------------------------------------------------
+\section{Proof of \texorpdfstring{\cref*{thm:local-laws}}{Theorem \getrefnumber{thm:local-laws}}}\label{sec:v:local-proof}
+
+\subsection{A rotation process}
+For $0<p<1/2$ let $f_p=f*\bigl(\tfrac2p\ind_{[-p/4,p/4]}\bigr)$. Then
+$\abs{f_p}\le1$, $f_p=f$ outside the $p/4$-neighbourhoods of $\pm1/4$ (total
+measure $p$), $f_p(u+1/2)=-f_p(u)$, and, since $\abs{\widehat f(h)}=2/(\pi\abs h)$
+for odd $h$ and $0$ for even $h$,
+\begin{equation}\label{v:eq:fp}
+  \abs{\widehat{f_p}(h)}\ll\min\bigl(\abs h^{-1},p^{-1}h^{-2}\bigr)\qquad(h\ne0),
+  \qquad\widehat{f_p}(0)=0 .
+\end{equation}
+Put $X_i=f_p(U+iT)$ for $i\in\Z$. Since $(U+T,T)$ has the law of $(U,T)$, the
+process is stationary; $\E X_i=0$, $\Pr(\abs{X_i}<1)\le p$, and
+$R(h)=\E X_0X_h$ satisfies $1-p\le R(0)\le1$.
+
+\begin{lemma}\label{v:lem:rotation}
+For every finite progression $P$ of step $d$,
+$\E\bigl|\sum_{i\in P}X_i\bigr|^2\ll d\log(2/p)$. Moreover
+$\abs{R(h)}\le\vartheta$ for $h\ne0$, where
+$\vartheta=\sup_{n\ne0}\abs{\widehat\sigma(n)}<1$.
+\end{lemma}
+
+\begin{proof}
+By Parseval in $U$ and \eqref{v:eq:dirichlet}, for $P=\{a+jd:j<m\}$,
+\[
+  \E\Bigl|\sum_{i\in P}X_i\Bigr|^2=\sum_{h\ne0}\abs{\widehat{f_p}(h)}^2
+  \E\abs{D_m(hdT)}^2
+  \le\sum_{h\ne0}\abs{\widehat{f_p}(h)}^2\frac{C_0\abs hd}4 ,
+\]
+by \eqref{v:eq:main-moment} at step $\abs hd$, while \eqref{v:eq:fp} gives
+\[\sum_h\abs h\abs{\widehat{f_p}(h)}^2\ll\log(2/p).\] Next,
+$R(h)=\sum_{n\ne0}\abs{\widehat{f_p}(n)}^2\widehat\sigma(nh)$, so
+$\abs{R(h)}\le\vartheta R(0)\le\vartheta$. Finally $\vartheta<1$: by
+\cref{v:prop:fourier} the supremum is attained, and
+$\abs{\widehat\sigma(n)}=1$ would force $\sigma$ onto a finite coset
+of $\frac1n\Z/\Z$, which is impossible as $\sigma$ has no atoms.
+\end{proof}
+
+\begin{remark}\label{v:rem:threshold}
+With $p=0$, $X_i=f(U+iT)$ is an exact stationary sign process, and the same
+computation gives $\E\abs{\sum_{j<m}X_{a+jd}}^2\ll d\log(2+m^2/d)$. The growth in
+$m$ cannot be removed for any rotation by a law of $T$ on irrationals. If
+$\sup_m\E\abs{\sum_{j<m}X_j}^2<\infty$, Parseval, Ces\`aro averaging in $m$ and
+Fatou give $\sum_{h\ne0}\abs{\widehat f(h)}^2\abs{1-e(hT)}^{-2}<\infty$ for almost
+every $T$. For such $T$ the coefficients $\widehat f(h)/(1-e(hT))$ define a real
+$g\in L^2(\T)$ with $g(u)-g(u+T)=f(u)$; as $f=\pm1$, $E=\exp(i\pi g)$ satisfies
+$E(u+T)=-E(u)$, so $-1$ is an eigenvalue of the irrational rotation by $T$, which
+is false.
+\end{remark}
+
+\subsection{Flips}
+Fix $k\ge2$, let $p=1/(100k)$, let $K$ be the kernel of \cref{v:prop:kernel}
+with $M=\lceil A_1k\rceil$ for an absolute $A_1$ chosen below, and put
+\begin{equation}\label{v:eq:Gdef}
+  G(h)=(1-2p)^2R(h)+rK(h),\qquad r=1-(1-2p)^2R(0)\in(0,5p] .
+\end{equation}
+Then $G$ is real, even, positive semidefinite on all finite sets and $G(0)=1$.
+By \cref{v:lem:rotation} and \cref{v:prop:kernel}, for every progression $P$ of
+step $d$,
+$\sum_{i,j\in P}G(i-j)\ll d\log(200k)+pMd\ll d\log(2k)$. This proves (i) and
+(ii) of \cref{thm:local-laws}. It remains to realize $G$ on sets of at most $k$
+sites.
+
+Conditionally on $X=(X_i)$, let $S_i\in\{-1,1\}$ be independent with
+$\Pr(S_i=1\mid X)=(1+X_i)/2$. The process $(S_i)$ is stationary, unbiased,
+invariant in law under $S\mapsto-S$ (use $U\mapsto U+1/2$), and
+$\E S_iS_j=R(i-j)$ for $i\ne j$.
+
+For $h\ne0$ let $s_h=1$ if $K(h)\ge0$ and $s_h=-1$ otherwise, and
+\[
+  \pi_h=\Pr(S_0S_h=s_h)=\frac{1+s_hR(h)}2\ge\frac{1-\vartheta}2,\qquad
+  u_h=\frac{r\abs{K(h)}}{4\pi_h}\le\frac{C_2p}M,
+\]
+with $C_2=10C_5/(1-\vartheta)$. Choose $A_1\ge\max(2,8C_2)$.
+
+Fix $E\subset\Z$ with $\abs E\le k$ and condition on $S|_E$. We define a random
+set $B\subset E$ of sites to flip. First, an \emph{auxiliary law}, supported on
+subsets of size at most two: for distinct $i,j\in E$ let
+\[
+  b_{ij}=p^2+2u_{i-j}\ind\{S_iS_j=s_{i-j}\},
+\]
+give each pair $\{i,j\}$ mass $b_{ij}$, each singleton $\{i\}$ mass
+$p-\sum_{j\in E\setminus\{i\}}b_{ij}$, and $\emptyset$ the remaining mass
+$1-\abs Ep+\sum_{\{i,j\}\subset E}b_{ij}$. Since
+$\sum_{j\ne i}b_{ij}\le kp^2+2C_2kp/M\le p/100+p/4$ and $kp=1/100$, all masses are
+nonnegative. Under this law $\Pr(i\in B)=p$ and $\Pr(i,j\in B)=b_{ij}$, and these
+numbers determine a law on subsets of size at most two. Consequently, for
+$F\subset E$, the law of $B\cap F$ is the auxiliary law built from $S|_F$: the
+masses of pairs in $F$ are unchanged, and a singleton $\{i\}\subset F$ receives
+$p-\sum_{j\in E\setminus\{i\}}b_{ij}+\sum_{j\in E\setminus F}b_{ij}
+=p-\sum_{j\in F\setminus\{i\}}b_{ij}$.
+
+Now let $B$ follow the auxiliary law with probability $1/2$, and with
+probability $1/2$ contain each site independently with probability $p$. This
+mixture is still consistent under restriction, gives every subset of $E$
+positive conditional probability, and has
+\begin{equation}\label{v:eq:pairs}
+  \Pr(i\in B\mid S|_E)=p,\qquad
+  \Pr(i,j\in B\mid S|_E)=p^2+u_{i-j}\ind\{S_iS_j=s_{i-j}\}\quad(i\ne j).
+\end{equation}
+
+\subsection{Verification}
+Let $Y_i=S_i(1-2\ind\{i\in B\})$ for $i\in E$, and let $\Pr_E$ be the law of
+$(Y_i)_{i\in E}$, obtained by integrating over $S$. Then
+$\E[Y_i\mid S|_E]=(1-2p)S_i$, so the $Y_i$ are unbiased, and by
+\eqref{v:eq:pairs}, with $h=i-j\ne0$,
+\[
+  \E[Y_iY_j\mid S|_E]=(1-2p)^2S_iS_j+4u_hS_iS_j\ind\{S_iS_j=s_h\}.
+\]
+Taking expectations gives $(1-2p)^2R(h)+4u_hs_h\pi_h=(1-2p)^2R(h)+rK(h)=G(h)$.
+
+The conditional law of $B\cap F$ depends only on $S|_F$ and agrees with the
+construction for $F$, so the laws $\Pr_E$ are consistent. The construction
+depends on the sites only through their differences and $S$ is stationary, so
+the family is stationary. The flip rule uses $S$ only through pair products, so
+$S\mapsto-S$ maps $Y$ to $-Y$ and the laws are flip-invariant. Given $S|_E$,
+$B\mapsto Y$ is a bijection onto $\{-1,1\}^E$, and every $B$ has positive
+conditional probability, so every pattern has positive probability. This proves
+\cref{thm:local-laws}. \qed
+
+\begin{remark}\label{v:rem:sharp}
+For the kernel \eqref{v:eq:Gdef}, $\abs{G(h)-H_\sigma(h)}\le13p=13/(100k)$ for
+all $h$, where $H_\sigma$ is the square-wave rotation covariance for the law
+$\sigma$. Indeed $f_p\ne f$ on a set of measure $p$, so $\abs{R(h)-H_\sigma(h)}\le4p$;
+also $\abs{(1-2p)^2-1}\le4p$ and $r\abs{K(h)}\le5p$. So
+\cref{thm:lower-bound-local} applies, and the bound in \cref{thm:local-laws}\,(ii)
+is attained up to the constant.
+\end{remark}
+
+% ----------------------------------------------------------------------
+\section{Proof of \texorpdfstring{\cref*{thm:lower-bound-local}}{Theorem \getrefnumber{thm:lower-bound-local}}}\label{sec:v:lower}
+
+Let $L=\lfloor\sqrt k\rfloor\ge2$.
+
+\begin{lemma}\label{v:lem:fejer-avg}
+For all $t\in\R$, $\frac1L\sum_{m=1}^L\abs{D_m(t)}^2\gg\min(L^2,\dist t^{-2})$.
+\end{lemma}
+
+\begin{proof}
+We repeat the proof of \cref{lem:c-fejer}, which we use below to average over
+progression lengths after applying Parseval.
+If $\dist t\le1/L$, then for $m\le L/2$,
+$\abs{D_m(t)}=\abs{\sin\pi mt}/\abs{\sin\pi t}\ge2m/\pi$ (using
+$\sin y\ge2y/\pi$ on $[0,\pi/2]$, and continuity at $t\in\Z$), and the average
+is $\gg L^2$. Otherwise $\abs{\sum_{m\le L}e(mt)}\le1/(2\dist t)\le L/2$, so the
+average of $\sin^2(\pi mt)=(1-\cos2\pi mt)/2$ over $m\le L$ is at least $1/4$,
+and $\abs{D_m(t)}^2\ge\sin^2(\pi mt)/(\pi\dist t)^2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:lower-bound-local}]
+All the differences $(i-j)d$ in the maximum have absolute value less than
+$L^2\le k$, so replacing $G_*$ by $H_T$ changes each normalized sum by at most
+$m^2C'/(kd)\le C'$. It therefore suffices to show that the maximum $\mathbf B$
+of the same expression for $H_T$ is $\gg\log k$.
+
+By Parseval in $U$,
+$\sum_{i,j<m}H_T((i-j)d)=\E\sum_{n\text{ odd}}\frac4{\pi^2n^2}\abs{D_m(ndT)}^2$.
+Averaging over $m\le L$ and using \cref{v:lem:fejer-avg}, for every power of two
+$d\le L$,
+\[
+  \mathbf Bd\gg\E\sum_{\substack{1\le n\le L/d\\ n\ \text{odd}}}
+  \frac{\min(L^2,\dist{ndT}^{-2})}{n^2}.
+\]
+Divide by $d^2$ and sum over $d=2^a\le L$. Since $\sum_a2^{-a}\le2$ and every
+$h\le L$ is uniquely $2^an$ with $n$ odd,
+\begin{equation}\label{v:eq:lb-sum}
+  \mathbf B\gg\E\sum_{h=1}^{L}\frac{\min(L^2,\dist{hT}^{-2})}{h^2}.
+\end{equation}
+Fix $T$ and a power of two $Q\le L$. Two of the $Q+1$ points
+$0,T,\dots,QT$ lie in one of $Q$ arcs of length $1/Q$, so some $1\le h\le Q$
+has $\dist{hT}\le1/Q$, and $Q^{-2}\sum_{h\le Q}\min(L^2,\dist{hT}^{-2})\ge1$.
+Summing over the $\gg\log L$ powers of two $Q\le L$, and noting that the total
+weight at $h$ is $\sum_{Q\ge h}Q^{-2}\le\frac43h^{-2}$, the right side of
+\eqref{v:eq:lb-sum} is $\gg\log L\gg\log k$, uniformly in $T$. Since
+$\mathbf B\ge c\log k$ and the replacement costs at most $C'$, the theorem holds
+for $k\ge k_0(C')$.
+\end{proof}

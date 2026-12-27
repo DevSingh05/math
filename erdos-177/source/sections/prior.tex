@@ -1,0 +1,86 @@
+% Prior work
+\section{Prior work}\label{sec:prior}
+
+\subsection{The problem and the exponent}
+In 1966 Erd\H{o}s \cite[p.~137]{Erdos1966} reported independent constructions
+by Cantor, Schreiber, Straus and himself giving $h(d)\le c^d d!$. Erd\H{o}s returned to the question in \cite{Erdos1973} and
+with Graham in \cite{ErdosGraham1979,ErdosGraham1980}. The problem is listed
+as Problem~177 in Bloom's database \cite{Bloom177}. Beck and Spencer
+\cite{BeckSpencer1984} obtained, for each cutoff $D\ge2$, discrepancy $O(\sqrt d(\log D)^{7/2})$ for
+all steps $d\le D$, and Beck \cite{Beck2017} obtained $h(d)\ll_\eps d^{8+\eps}$
+for all $d$. For positive $g$ with $V^2=\sum_dg(d)^{-2}<\infty$, Korsky
+\cite[Theorem~1.1]{Korsky2026} gives a single coloring with $D_x(d)\le CVg(d)$.
+
+For the lower bound, Roth \cite{Roth1964} finds in every two-coloring of
+$\{1,\dots,N\}$ a progression with step $d\le\sqrt N$ and discrepancy
+$\gg N^{1/4}$. Since $\sqrt d\le N^{1/4}$, this gives the square-root
+obstruction. If each $D_x(d)$ is finite, these steps must be unbounded as
+$N\to\infty$. If $D_x(d)=\infty$ for some $d$, then $D_x(rd)=\infty$
+for every $r\ge1$, since a progression of step $d$ splits into at most
+$r$ progressions of step $rd$ \cite[p.~1]{Korsky2026}.
+
+\subsection{Recent work on the endpoint}
+The following comparisons concern public notes and working drafts available
+in December 2026.
+
+\emph{Entropy and counting.}
+Davis \cite{DavisCollection} showed that for positive nondecreasing $g$ the
+constraint $D_x(d)\le Cg(d)$ permits positive entropy for some $C$ exactly when
+$\sum_d g(d)^{-2}<\infty$. A key step is the spectral test
+$\int\dist{dt}^{-2}d\mu\le2\pi^2C^2g(d)^2$ for the coordinate spectral measure
+of a stationary law obeying this constraint. The finite estimate in the same
+collection gives $\log\max(1,\abs{\Ac_N(H)})=O(N(\log B)^2/B)$ for large $B$.
+We use its continued-fraction estimate in \cref{lem:nohit}.
+For fixed nondecreasing $H$ with $B\to\infty$, the triangular predictor
+in \cite[\S7.2]{Ivaj1} gives $O(N\log B/B)$. At $H(d)=C\sqrt d$ these
+estimates are $O_C(N(\log\log N)^2/\log N)$ and $O_C(N\log\log N/\log N)$,
+respectively. The same repository \cite{Ivaj1} proves that every block of
+$211$ signs contains a progression of step $d\le11$ with absolute sum
+at least $3\sqrt d$.
+
+\emph{Vectors and signs.}
+Davis's draft \cite{DavisVectorDraft} of 12~December proposes a measure on
+numbers with bounded continued-fraction digits, with dimension arbitrarily
+close to one and inverse-square moments $O(d)$. Its argument estimates
+whole shells of denominators and removes cylinders at overloaded denominators.
+It also treats the converse and the optimal exponent.
+\Crefrange{sec:vector}{sec:v:construction} give the full argument used here.
+A later note in the same collection \cite{DavisArcMass} bounds the product of
+arc masses from below for finite sign words. We examine this condition in \cref{sec:arc-tests}.
+
+\emph{Rigidity.}
+The draft \texttt{BLOCKS.md} \cite{DavisRational} uses
+\cite[Theorem~1.1]{Lindenstrauss2006} to bound the dimension spanned by
+aligned blocks of length $M$ from below by $c\sqrt M$ when the prime factors
+of $M$ lie in a fixed finite set. The companion draft \texttt{RATIONAL.md}
+states the dimension bound for all $M$ and gives an approximation
+estimate for stationary laws. Its argument requires an extension of
+\cite[Theorem~7.1]{Lindenstrauss2006} that we have been unable to justify
+(\cref{r:rem-missing}). Davis \cite{DavisCollection} also proves uniform
+orthogonality to each fixed automatic sequence and a fixed-step theorem
+for automatic sequences.
+
+\subsection{Tools}
+The vector construction rests on the theory of continued-fraction Cantor sets and congruence counting:
+Bourgain--Kontorovich \cite{BourgainKontorovich} (minor arcs for Zaremba's problem, and the dimension
+$\delta_A\to1$), Magee--Oh--Winter \cite{MageeOhWinter} (renewal and congruence counting for Schottky
+semigroups, based on Bourgain--Gamburd--Sarnak \cite{BGS}), Selberg's theorem in the form of property
+$(\tau)$ \cite[Theorem~2.12, Definition~2.14]{Lubotzky}, and the Weil--Estermann bound for Kloosterman
+sums \cite{Weil1948,Estermann1961}, \cite[Corollary~11.12]{IwaniecKowalski}. Fourier decay of
+measures on badly approximable numbers goes back to Kaufman \cite{Kaufman1980} and Queff\'elec--Ramar\'e
+\cite{QueffelecRamare}; we use Jordan--Sahlsten \cite[Corollary~1.4]{JordanSahlsten}. For the inverse-square moment we also need upper bounds on the mass of $qx$
+near zero, down to scale $1/q$, uniformly in $q$. The consequence for stationary
+processes uses Borichev--Sodin--Weiss \cite[Theorem~3]{BSW}.
+
+Tao \cite{TaoEDP} proved that for every sequence of unit vectors the norms of
+the sums over $d,2d,\dots,md$ are unbounded as $d$ and $m$ vary.
+This is consistent with Theorem~B, whose bound grows with $d$.
+
+The rigidity results follow the method of Einsiedler--Fishman--Shapira \cite{EFS}, who push measures
+along the geodesic flow and apply Lindenstrauss's theorem; here invariance is replaced by the moment
+bound. The passage from disjointness of dilations to orthogonality with multiplicative functions is the
+K\'atai--Bourgain--Sarnak--Ziegler criterion \cite{Katai1986,BSZ}, used in a spectral form by el
+Abdalaoui, Lema\'nczyk and de la Rue \cite{ALR}. El Abdalaoui and Nerurkar \cite{AbdalaouiNerurkar}
+study M\"obius disjointness for systems in which every invariant measure has singular spectrum.
+The singularity result of \cite{DavisCollection} concerns the spectral measure of the coordinate
+function. It does not by itself establish the hypothesis on the full dynamical spectrum.

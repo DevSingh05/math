@@ -1,0 +1,116 @@
+\section{Arc masses of the constructed measures}\label{sec:arc-tests}
+
+A stationary endpoint signing with constant $C$ has a coordinate spectral
+measure $\xi$ satisfying the arc-product inequality of \cite{DavisArcMass}
+\[
+  \prod_{j=1}^k\xi(I_j)\ge (2Ck)^{-900k}
+\]
+for every partition of $\T$ into $k\ge2$ consecutive arcs of length $1/k$.
+Does this test distinguish the measures constructed above from the spectra
+of sign sequences? We study the least mass of an arc of a given length,
+\[
+ m_\xi(u)=\inf_{\abs I=u}\xi(I),\qquad 0<u\le1,
+\]
+where the infimum is over half-open arcs. We begin with the rational mixture
+of \cref{v:rem:translates}, then determine which dyadic lower bounds are
+compatible with the inverse-square moment condition. Finally we return to
+the local laws of \cref{thm:local-laws}.
+
+\subsection{The rational mixture}
+Write $Z=\sum_{q\ge1}\varphi(q)q^{-6}$, with $\varphi(1)=1$. The measure in \cref{v:rem:translates} is
+\[
+ \lambda(I)=Z^{-1}\int\sum_{q\ge1}q^{-6}
+       \sum_{a\bmod q}^{*}\ind_I(t+a/q)\,d\sigma(t).
+\]
+For any integer $k\ge2$, each translated grid $t+\{j/k:0\le j<k\}$ meets every arc of length $1/k$. Reducing the fraction of a point that hits gives a term of weight at least $k^{-6}$. Since $Z\le\sum_{q\ge1}q^{-5}<2$, we have
+\begin{equation}\label{eq:arc-test}
+ m_\lambda(1/k)\ge \frac{1}{2k^6},\qquad
+ \prod_{j=1}^k\lambda(I_j)\ge (2k^6)^{-k}\ge (2Ck)^{-900k}\quad(C\ge1).
+\end{equation}
+Thus the product condition alone cannot exclude this full-support example. The same estimate holds for any probability convolution of $\lambda$, by averaging the arc inequality over translations.
+
+For this particular mixture one can determine the order of the least arc mass. Constants in the next proposition may depend on the alphabet and the measure constructed in \cref{thm:vector-measure}.
+
+\begin{proposition}\label{prop:least-mass}
+Uniformly for $0<u\le1$,
+\[
+ m_\lambda(u)\asymp \lambda([-u/2,u/2))\asymp u^3.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $b=1/(A+2)$, so that $\dist{nt}\ge b/n$ on $\supp\sigma$ for all $n\ge1$, by \cref{v:lem:cylinders}\,(c), since $\supp\sigma\subset K\cup(-K)$ and $\dist{-nt}=\dist{nt}$. A hit of the centered arc by $t+a/q$ forces $b/q\le qu/2$, hence $q\ge(2b/u)^{1/2}$. For $R\le q<2R$ the distinct reduced fractions are separated by at least $1/(4R^2)$ on the circle. For fixed $t$ at most $1+4R^2u$ can hit. Consequently the centered arc has mass at most
+\[
+ Z^{-1}\sum_{\substack{R\ \mathrm{dyadic},\ R\ge1\\ 2R\ge(2b/u)^{1/2}}}
+ R^{-6}(1+4R^2u)\ll_b u^3.
+\]
+
+For the lower bound fix the center $x$ of an arbitrary arc of length $u$. Put $Q=\lceil D/\sqrt u\rceil$ for a large constant $D$. Dirichlet approximation gives for each $t$ a reduced $a/q$, $1\le q\le Q$, with
+$\dist{x-t-a/q}\le 1/(qQ)$. If $q\ge4/(Qu)$, this is a hit in the interior. We bound the mass of the set where a smaller denominator is possible.
+
+For dyadic $R<4/(Qu)$ and $R\le q<2R$, such points $t$ lie within $1/(RQ)$ of a center $x-a/q$. By \cref{v:lem:measure}\,(b) and the cylinder lengths, $\supp\sigma\subset K\cup(-K)$ can be covered by $O(R^{2\delta})$ intervals of length $O(R^{-2})$. Since $R\le Q$ for $D\ge 2$, enlarging each interval by $1/(RQ)$ on both sides has the same length order and captures only $O(1)$ centers by the separation bound. The interval mass estimate $\sigma(I)\ll\abs I^\delta$, from \cref{v:lem:measure}\,(d) and $\sigma\le\nu+\nu(-\,\cdot)$, bounds the cost at this scale by
+\[
+ O\bigl(R^{2\delta}(RQ)^{-\delta}\bigr)=O((R/Q)^\delta).
+\]
+Summing the dyadic series gives $O((Q^2u)^{-\delta})\ll D^{-2\delta}$. Choose $D$ so this is at most $1/2$. For at least half the mass a term of weight at least $Q^{-6}$ hits, giving $\lambda(I)\ge Q^{-6}/(2Z)\gg u^3$.
+\end{proof}
+
+\subsection{Which uniform lower bounds are possible?}
+
+\begin{proposition}\label{prop:dyadic-profile}
+Let $b_j\ge0$ for $j\ge1$. There exists a probability $\xi$ with
+\[
+ \int_{\T}\dist{dt}^{-2}\,d\xi(t)\ll d\quad(d\ge1),\qquad
+ m_\xi(2^{-j})\ge c b_j\quad(j\ge1)
+\]
+for some $c>0$ depending on the sequence if and only if $\sum_{j\ge1}4^j b_j<\infty$.
+In the existence assertion one may require $\xi$ to be symmetric, nonatomic, singular and of full support, with $\widehat\xi(n)\to0$ as $\abs n\to\infty$.
+\end{proposition}
+
+\begin{proof}
+For necessity take $I_j=[-2^{-j-1},2^{-j-1})$. Summation of a geometric progression gives
+\[
+ \sum_{j\ge1}4^j\ind_{I_j}(t)\ll\dist t^{-2}\qquad(t\ne 0).
+\]
+The moment hypothesis excludes an atom at zero. Integrate this inequality and use the hypothesis at $d=1$.
+
+Conversely write $B_* = 1+\sum_{j\ge1}4^jb_j$. Take the lifts $\eta_q$ in \cref{v:lem:lifts} and normalize the finite measure
+\[
+ \sum_{j\ge1}\bigl(2^j b_j/B_*+2^{-2j}\bigr)\eta_{2^j}.
+\]
+Its inverse-square moment at step $d$ is $O(d\sum_j(4^jb_j/B_*+2^{-j}))=O(d)$ by that lemma and $\abs{1-e(y)}\le2\pi\dist y$. Each $\eta_{2^j}$ gives every arc of length $2^{-j}$ exactly $2^{-j}$, conditionally on the angle $T$. The normalizing mass is between $1/3$ and $4/3$. This gives the lower bounds after normalization. Since every weight is positive, every arc of length $2^{-j}$ has positive mass for every $j$, so $\xi$ has full support. Each lift is symmetric and nonatomic. Its support is a finite union of scaled translates of the null set $\supp\sigma$, so the countable mixture is singular. For Fourier decay, $\widehat{\eta_q}(n)$ is $\widehat\sigma(n/q)$ or $0$ by the formula before \cref{v:lem:lifts}. Given $\epsilon>0$, choose $J_0$ so that the normalized weights with $j>J_0$ sum to less than $\epsilon$; the finitely many terms with $j\le J_0$ tend to $0$ as $\abs n\to\infty$ because $\widehat\sigma(m)\to0$ as $\abs m\to\infty$ by \cref{v:prop:fourier}.
+\end{proof}
+
+For example $b_j=4^{-j}/(j+1)^2$ gives $m_\xi(u)\gg u^2/\log^2(2/u)$ by monotonicity. A bound $m_\xi(u)\gg u^2$ at all small scales is impossible even at step one. These are statements about measures and the vector relaxation. They do not give a sign realization.
+
+\subsection{The spectral measure of the local laws}
+
+The kernel actually used in \cref{v:eq:Gdef} also has a uniform lower bound on arc mass. Here $\sigma$ is the measure of \cref{thm:vector-measure}, with its alphabet fixed.
+
+\begin{proposition}\label{prop:local-arcs}
+For each integer $k\ge2$ let $\xi_k$ be the probability whose Fourier coefficients are the kernel $G$ of \eqref{v:eq:Gdef}. Then $m_{\xi_k}(u)\gg u^4$ uniformly in $k$ and $0<u\le1$. For each fixed $k$,
+$\xi_k([-u/2,u/2))\ll_k u^4$ as $u\downarrow0$.
+\end{proposition}
+
+\begin{proof}
+Let $p=1/(100k)$. The spectral measure of $R$ is
+$\rho_p=\sum_{n\ne0}\abs{\widehat{f_p}(n)}^2(n\cdot)_*\sigma$, where $(n\cdot)_*$ means pushforward under multiplication by $n$ on the circle. This follows by the Parseval computation in \cref{v:lem:rotation}. Therefore
+$\xi_k=(1-2p)^2\rho_p+r\eta$, where $\eta$ is the finite average of lifts in \cref{v:prop:kernel}. For every odd $n\ge1$,
+\[
+ \abs{\widehat{f_p}(n)}
+ =\frac{4\abs{\sin(\pi np/2)}}{\pi^2 p n^2}
+ \ge \frac{4}{\pi^2 n^2}.
+\]
+Indeed $n$ is at distance at least one from every multiple of $200k$, so $\dist{np/2}\ge p/2$.
+
+Take $0<b\le1/2$ with $\dist{nt}\ge b/n$ for all $t\in\supp\sigma$ and $n\ge1$. For fixed $t$ put $Q=\lceil 8/(bu)\rceil$. A reduced Dirichlet approximation $a/q$ to $2t$ with $q\le Q$ and $\dist{2t-a/q}\le1/(qQ)$ satisfies $q\ge bQ/2$. The points $t+2jt$ for $0\le j<q$ lie within $1/Q$ of the corresponding points of the rotated grid $t+ja/q$. Any prescribed arc center is within $1/(2q)+1/Q<u/2$ of one of the odd multiples. This gives a hit with $1\le n\le2Q$. Its squared Fourier weight is $\gg_b u^4$. Integrating over $t$ proves the first assertion.
+
+For fixed $k$ the finitely many lifts in $\eta$ are supported away from zero. If $\dist{nt}\le u/2$ for $n\ge1$, then $n\ge2b/u$, and distinct positive hits differ by at least $b/u$. Summing $\abs{\widehat{f_p}(n)}^2\ll p^{-2}n^{-4}$ on this separated set and including negative indices gives $O_b(p^{-2}u^4)$. Each lift $\eta_q$ with $q\in\mathcal Q\subset[M,2M]$ is carried by points at distance at least $b/q\ge b/(2M)$ from $0$ (as $b\le1/2$), so $\eta([-u/2,u/2))=0$ for $u<b/M$. Hence $\xi_k([-u/2,u/2))\ll_b k^2u^4$ for $u<b/M$, which proves the upper bound.
+\end{proof}
+
+Consequently, one constant $C$ suffices for the arc-product inequality
+for all the measures $\xi_k$, independently of the number of arcs. Indeed,
+on a partition into $s$ equal arcs the product is at least $(c s^{-4})^s$
+with $c>0$ absolute. The progression second moments still carry the factor
+$\log(2k)$, and the laws specify at most $k$ signs at a time. Passing the
+arc test therefore leaves the existence of an infinite signing open.

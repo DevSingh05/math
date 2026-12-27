@@ -1,0 +1,58 @@
+\section{Computations and formal verification}\label{sec:verification}
+
+\noindent The proofs of Theorems~A--D and the arc estimates in
+\cref{sec:arc-tests} are independent of the computations. The
+\href{https://github.com/DevSingh05/math/tree/0ac8f8106dccb42c01ca2364d17ea5b4011518e4/erdos-177}{supplement}~\cite{SinghVerification}
+contains the Lean proofs of selected finite lemmas, a Python script
+and instructions for reproducing the checks.
+
+\subsection{Finite lemmas in Lean}
+The formalizations use only the standard library of Lean~4.28.0.
+They work over $\N$ and $\Z$, clearing denominators for rational data.
+\begin{itemize}[leftmargin=1.5em]
+\item \href{https://github.com/DevSingh05/math/blob/0ac8f8106dccb42c01ca2364d17ea5b4011518e4/erdos-177/Lean/Refine.lean}{\texttt{Refine}} proves
+ $(\sum_{i=1}^n x_i)^2\le n\sum_{i=1}^n x_i^2$ for $x_i\in\N$
+ and the implication $t\le A+u,\ u^2\le tB\Rightarrow t\le2A+4B$.
+ These are the algebraic steps in the diameter bound in Part~I.
+\item \href{https://github.com/DevSingh05/math/blob/0ac8f8106dccb42c01ca2364d17ea5b4011518e4/erdos-177/Lean/Pruning.lean}{\texttt{Pruning}} proves the
+ overloaded-bin estimate used in \cref{thm:vector-measure}.
+ From $2r\le T+2e$ it deduces $T\,r\,\ind[r>T]\le4e^2$ and sums
+ the bound over bins and thresholds.
+\item \href{https://github.com/DevSingh05/math/blob/0ac8f8106dccb42c01ca2364d17ea5b4011518e4/erdos-177/Lean/Local.lean}{\texttt{Local}} treats the quadratic law in
+ \cref{v:prop:quadratic} for rational coefficients. It proves nonnegativity,
+ invariance under permutation, consistency under deletion of a site and
+ the pair-correlation identity.
+\item \href{https://github.com/DevSingh05/math/blob/0ac8f8106dccb42c01ca2364d17ea5b4011518e4/erdos-177/Lean/Defects.lean}{\texttt{Defects}} checks the
+ auxiliary law on sets of at most two flips in the proof of
+ \cref{thm:local-laws}. It verifies nonnegativity, total mass, the
+ deletion identities and the two-site expectation. The subsequent
+ mixture and integration over the base process are outside the formalization.
+\item \href{https://github.com/DevSingh05/math/blob/0ac8f8106dccb42c01ca2364d17ea5b4011518e4/erdos-177/Lean/Dyadic.lean}{\texttt{Dyadic}} proves the weighted
+ summation inequality used after the pigeonhole argument in the proof of
+ \cref{thm:lower-bound-local}.
+\end{itemize}
+The five files contain $29$ theorem declarations.
+For the $20$ results listed in the supplement's axiom check,
+Lean reports only axioms from the set
+$\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$.
+The independent kernel implementation \texttt{nanoda} rechecked all
+$1{,}769$ declarations in the exported environment.
+
+\subsection{Finite checks in Python}
+The script \href{https://github.com/DevSingh05/math/blob/0ac8f8106dccb42c01ca2364d17ea5b4011518e4/erdos-177/Checks/validate.py}{\texttt{validate.py}}
+requires Python~3.10 or later and uses only the standard library.
+For small denominators it compares the centres and radii of the arcs
+on the two sides of \eqref{eq:c-dilation-identity} and in the dilation
+step of \cref{lem:c-dilation}, using exact rational arithmetic.
+For $1\le m\le79$ and each reduced $a_*/q\in[0,1)$ with $q\le34$,
+it checks that the reduced denominator of $w/m-a_*/q$ depends only
+on $w\bmod\gcd(m,q)$ when $\gcd(w,m)=1$.
+For the auxiliary law in \cref{sec:v:local-proof}, the script takes
+$p=1/100$ and $b_{ij}=p^2+\ind[3\mid i+j]/1000$ and checks consistency
+under restriction to every subset of $\Z\cap[0,n)$ for $0\le n\le8$.
+
+For the root average in the proof of \cref{v:lem:lifts}, the script fixes
+$T=\sqrt{2}/3$ and tests all $1\le d,q\le59$ in floating-point arithmetic.
+The \href{https://github.com/DevSingh05/math/blob/0ac8f8106dccb42c01ca2364d17ea5b4011518e4/erdos-177/Checks/Results.txt}{reference run}
+gave a maximum relative error of $3.7\times10^{-11}$ over these $3{,}481$ cases.
+

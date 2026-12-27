@@ -1,0 +1,894 @@
+% ===================================================================
+% PART III. Rigidity of inverse-square spectral measures
+% ===================================================================
+
+\section{Rigidity of inverse-square spectral measures}\label{sec:rigidity}
+
+Every endpoint sign sequence produces a probability $\mu$ on $\T$ with
+\begin{equation}\label{r:eq-moment}
+  \int_{\T}\dist{d\theta}^{-2}\,d\mu(\theta)\le K_0\,d\qquad(d=1,2,\dots)
+\end{equation}
+(\cref{r:lem-spectral} below). In this section we show that such a measure
+is carried by countably many sets on which no two points differ by a
+rational number whose denominator has all its prime factors in a fixed
+finite set $S$ (\cref{thm:rigidity-finite}). The proof pushes $\mu$ along
+the geodesic flow on the modular surface and applies Lindenstrauss's
+measure classification \cite[Theorem~1.1]{Lindenstrauss2006}. As a
+consequence, the aligned blocks of an endpoint sequence at any length $q$
+supported on $S$ have at least $c\sqrt q$ essentially different types
+(\cref{cor:aligned-blocks}). In \cref{r:sec-cond} we formulate the
+extension to all primes and to rational affine relations. This extension
+would give orthogonality uniformly over endpoint words and multiplicative
+functions $f$ with $\abs{f(n)}\le1$ for all $n$. We identify the additional
+hypothesis needed for this argument.
+
+\subsection*{Relation to earlier work}
+The method of pushing a measure on $\T$ along the geodesic flow, controlling
+escape of mass and invoking Lindenstrauss's theorem goes back to
+Einsiedler, Fishman and Shapira \cite{EFS}, who used it for $\times n$-invariant
+measures; here invariance is replaced by the moment bound
+\eqref{r:eq-moment}. In the public collection of C.~Davis
+\cite{DavisRational}, an unreviewed note (BLOCKS, 12 December 2026) proves, for a fixed finite
+set of primes, a lower bound $c\sqrt M$ for the dimension of the span of the
+aligned blocks of length $M$, by the same route (cusp estimate, positive
+entropy, recurrence at the finite places, \cite[Theorem~1.1]{Lindenstrauss2006}).
+\Cref{thm:rigidity-finite} and \cref{cor:aligned-blocks}, whose block
+statement is a Hamming-ball covering version, therefore overlap that note in
+statement and method; our contribution is a complete written proof. A second
+unreviewed note there (RATIONAL, 12 December 2026) states as a partial theorem
+the same dimension bound for \emph{every} $M$, arguing via the proof of
+\cite[Theorem~7.1]{Lindenstrauss2006} and \cite[Theorem~7.6]{Lindenstrauss2006}
+on a non-$S$-algebraic product. We have been unable to justify the extension
+of Theorem~7.1 used there for the determinant-one relation.
+\Cref{hyp:hecke} below concerns the larger projective relation. The same collection
+\cite{DavisCollection} proves uniform orthogonality of endpoint words to
+every fixed automatic sequence, the model for \cref{conj:uniform-orth}.
+The passage from disjointness of prime dilations to orthogonality with
+multiplicative functions is the K\'atai--Bourgain--Sarnak--Ziegler mechanism
+\cite{Katai1986,BSZ}; el Abdalaoui, Lema\'nczyk and de la Rue \cite{ALR}
+use spectral disjointness of powers in exactly this way. The distinction between
+the coordinate spectral measure in \cite{DavisCollection} and the full dynamical
+spectrum in \cite{AbdalaouiNerurkar} is relevant here. We do not infer M\"obius
+orthogonality from singularity of the coordinate spectral measure.
+
+\subsection{Setting and statements}\label{r:sec-statements}
+
+Throughout, $\T=\R/\Z$, $e(t)=\exp(2\pi i t)$ and $\dist{t}$ is the distance
+from $t$ to $\Z$. Real representatives of points of $\T$ are taken in
+$[0,1)$. For a nonempty finite set $S$ of primes put
+\[
+  P=\prod_{p\in S}p,\qquad D_S=\Z[1/P]/\Z\subset\T .
+\]
+A \emph{$D_S$-transversal} is a Borel set $E\subset\T$ meeting every coset
+$\theta+D_S$ in at most one point. Every Borel subset of a transversal is a transversal.
+
+\begin{theorem}\label{thm:rigidity-finite}
+Let $S$ be a nonempty finite set of primes and let $\mu$ be a Borel
+probability on $\T$ satisfying \eqref{r:eq-moment} for some $K_0$. Then
+there are countably many compact $D_S$-transversals whose union has full
+$\mu$-measure. In particular some compact $D_S$-transversal has positive
+$\mu$-measure.
+\end{theorem}
+
+For a sign sequence $x=(x_n)_{n\ge0}$ write
+\[
+  D_x(d)=\sup_{a\ge0,\ m\ge1}\Bigl|\sum_{j=0}^{m-1}x_{a+jd}\Bigr| .
+\]
+
+\begin{corollary}\label{cor:aligned-blocks}
+Let $x\in\{-1,1\}^{\N_0}$ satisfy $D_x(d)\le C\sqrt d$ for all $d\ge1$, and
+let $S$ be a nonempty finite set of primes. There are $c,\rho>0$, depending
+on $x$, $C$ and $S$, with the following property. For every integer $q\ge1$
+all of whose prime factors lie in $S$ and every $b\ge0$, the blocks
+\[
+  w_j=(x_{b+qj},x_{b+qj+1},\dots,x_{b+qj+q-1})\in\{-1,1\}^q\qquad(j\ge0)
+\]
+cannot be covered by fewer than $c\sqrt q$ Hamming balls of radius $\rho q$.
+\end{corollary}
+
+The constants are explicit in terms of one number $a=\mu(F)>0$ attached to
+$x$: one may take $c=a/(4(1+4\pi)^2C^2)$ and $\rho=a/32$. The corollary
+excludes, for instance, endpoint sequences built at arbitrarily large
+$S$-smooth scales from a bounded number of block types, even allowing a
+small fixed proportion of errors in each block.
+
+\begin{lemma}\label{r:lem-spectral}
+Let $x_0,x_1,\dots$ be complex numbers with $\abs{x_n}\le1$ such that every
+sum of $x$ over a finite progression of step $d$ has absolute value at most
+$C\sqrt d$. Let $P_N(\theta)=\sum_{n<N}x_ne(n\theta)$ and let $\mu$ be a
+weak limit, along some sequence $N\to\infty$, of the measures
+$\abs{P_N(\theta)}^2d\theta/N$. Then $\mu$ satisfies \eqref{r:eq-moment}
+with $K_0=2\pi^2C^2$. The same holds for weak limits of
+$\abs{\widehat{y^{(N)}}(\theta)}^2d\theta/N$ when $y^{(N)}$ is any word of
+length $N$ with the same progression bounds.
+\end{lemma}
+
+\begin{proof}
+Fix $d,m\ge1$ and put $\Delta_m(s)=\sum_{j<m}e(js)$. The coefficient of
+$e(n\theta)$ in $P_N(\theta)\Delta_m(d\theta)$ is $\sum_j x_{n-jd}$ over those
+$j<m$ with $0\le n-jd<N$, a sum over a progression of step $d$; it is
+therefore at most $C\sqrt d$ in absolute value, and it vanishes unless
+$0\le n<N+(m-1)d$. By Parseval,
+\[
+  \frac1N\int_{\T}\abs{\Delta_m(d\theta)}^2\abs{P_N(\theta)}^2\,d\theta
+  \le C^2d\,\frac{N+(m-1)d}{N}.
+\]
+The integrand is a continuous function times $\abs{P_N}^2$, so letting $N\to\infty$
+gives $\int\abs{\Delta_m(d\theta)}^2d\mu\le C^2d$. Average over $1\le m\le M$.
+If $s\in\Z$ the average of $\abs{\Delta_m(s)}^2=m^2$ is at least $M^2/3$, so
+$\mu\{d\theta\in\Z\}\le 3C^2d/M^2$ for every $M$, that is,
+$\mu\{d\theta\in\Z\}=0$. If $s\notin\Z$,
+$\abs{\Delta_m(s)}^2=(2-2\cos 2\pi ms)/\abs{1-e(s)}^2$, whose Ces\`aro means
+converge to $2/\abs{1-e(s)}^2\ge 1/(2\pi^2\dist{s}^2)$, because
+$\abs{1-e(s)}=2\abs{\sin\pi s}\le2\pi\dist{s}$. Fatou's lemma gives
+$\int\dist{d\theta}^{-2}d\mu\le2\pi^2C^2d$. The second statement has the
+same proof.
+\end{proof}
+
+\subsection{Two consequences of the moment bound}\label{r:sec-two}
+
+\begin{lemma}\label{r:lem-arc}
+If $\mu$ satisfies \eqref{r:eq-moment}, then every arc $I\subset\T$ of
+length $r\le1/4$ has $\mu(I)\le4K_0\sqrt r$. In particular $\mu$ has no atoms.
+\end{lemma}
+
+\begin{proof}
+Let $\theta_0$ be the centre of $I$ and $Q=\lfloor r^{-1/2}\rfloor\ge2$. By
+Dirichlet's theorem some $1\le d\le Q$ has $\dist{d\theta_0}\le1/(Q+1)\le\sqrt r$.
+For $\theta\in I$ we get $\dist{d\theta}\le\sqrt r+dr/2\le2\sqrt r$. Hence
+$\mu(I)\le4r\int\dist{d\theta}^{-2}d\mu\le4rK_0d\le4K_0\sqrt r$.
+\end{proof}
+
+Let $H=\SL_2(\R)$, $\Gamma_0=\SL_2(\Z)$ and $X=H/\Gamma_0$, which we identify
+with the space of unimodular lattices in $\R^2$ via $h\Gamma_0\mapsto h\Z^2$.
+Throughout this section $H$ acts on $X$ \emph{on the left}. Put
+\[
+  u_\theta=\begin{pmatrix}1&\theta\\0&1\end{pmatrix},\qquad
+  a_t=\begin{pmatrix}e^{t}&0\\0&e^{-t}\end{pmatrix},\qquad
+  x_t(\theta)=a_tu_\theta\Gamma_0\in X,\qquad
+  \lambda_t=(x_t)_*\mu .
+\]
+(In this part $a_t$ and $H$ have the meaning just given; they differ from the
+$a_s=\mathrm{diag}(e^{s/2},e^{-s/2})$ of Part~I and from the envelope $H$.)
+Since $u_{\theta+1}\Gamma_0=u_\theta\Gamma_0$, $x_t$ is defined on $\T$; for
+real $\theta$ we use the same formula. Note $a_tu_\theta a_{-t}=u_{e^{2t}\theta}$.
+Let $\ell(x)$ be the length of a shortest nonzero vector of the lattice $x$.
+By Hermite's bound $\ell(x)^2\le2/\sqrt3$, and $\ell(hx)\ge\ell(x)/\abs{h^{-1}}$,
+where $\abs{\cdot}$ is the Euclidean operator norm; in particular
+$\ell(a_{\pm1}x)\ge e^{-1}\ell(x)$.
+
+\begin{lemma}\label{r:lem-cusp}
+If $\mu$ satisfies \eqref{r:eq-moment}, then $\lambda_t\{\ell<\eps\}\le K_0\eps^4$
+for all $t\ge0$ and $0<\eps<1$.
+\end{lemma}
+
+\begin{proof}
+The lattice $x_t(\theta)$ consists of the vectors
+$(e^t(m+n\theta),e^{-t}n)$ with $(m,n)\in\Z^2$. If such a vector is nonzero
+and shorter than $\eps$, then $n\ne0$ (otherwise its length is
+$e^t\abs m\ge1$), $\abs n<\eps e^t$ and $\dist{\abs n\theta}<\eps e^{-t}$.
+Writing $d=\abs n$ and using Chebyshev's inequality with \eqref{r:eq-moment},
+\[
+  \lambda_t\{\ell<\eps\}\le\sum_{1\le d<\eps e^t}\mu\{\dist{d\theta}<\eps e^{-t}\}
+  \le\sum_{1\le d<\eps e^t}\eps^2e^{-2t}K_0d\le K_0\eps^4 .\qedhere
+\]
+\end{proof}
+
+For comparison, let $m_X$ be the $H$-invariant probability on $X$. By
+Siegel's mean value theorem \cite{Siegel1945}, the expected number of
+primitive vectors of a random lattice in the disc of radius $\eps$ is
+$\pi\eps^2/\zeta(2)=6\eps^2/\pi$. For $\eps\le1$ a unimodular lattice has at
+most one pair $\pm v$ of primitive vectors of length $<\eps$ (two
+non-parallel such vectors would span a sublattice of covolume $<1$), so
+\begin{equation}\label{r:eq-haar-cusp}
+  m_X\{\ell<\eps\}=3\eps^2/\pi\qquad(0<\eps\le1).
+\end{equation}
+
+\subsection{The geodesic limit}\label{r:sec-limit}
+
+Fix $\mu$ satisfying \eqref{r:eq-moment}. By \cref{r:lem-cusp} and Mahler's
+compactness criterion \cite{Mahler1946} (the sets $\{\ell\ge\eps\}$ are
+compact), the probabilities
+\[
+  \eta_T=\frac1T\int_0^T\lambda_t\,dt\qquad(T>0)
+\]
+are tight. Fix integers $N_j\to\infty$ such that $\eta_{N_j}$ converges
+weakly to a probability $\eta$ on $X$. Since $(a_s)_*\eta_T$ and $\eta_T$
+differ in total variation by at most $2\abs s/T$, $\eta$ is invariant under
+the diagonal group $A=\{a_t\}$. Because $\{\ell<\eps\}$ is open,
+\begin{equation}\label{r:eq-eta-cusp}
+  \eta\{\ell<\eps\}\le\liminf_j\eta_{N_j}\{\ell<\eps\}\le K_0\eps^4 .
+\end{equation}
+Comparing with \eqref{r:eq-haar-cusp} as $\eps\to0$ we see that $\eta$ has
+no Haar component: there is no $c>0$ with $\eta\ge c\,m_X$.
+
+\subsection{Entropy of the geodesic limit}\label{r:sec-entropy}
+
+Put $T=a_1$ and $\xi=\int_0^1\lambda_s\,ds$, so that
+$\eta_N=N^{-1}\sum_{i<N}T_*^i\xi$ for integers $N$, and each $T_*^i\xi$ is
+again an average of the $\lambda_t$.
+
+\begin{lemma}\label{r:lem-unique}
+Let $c_0=1/30$. If $x\in X$, $h_1,h_2\in H$, $\abs{h_i-I}\le c_0\ell(x)^2$
+and $h_1x=h_2x$, then $h_1=h_2$.
+\end{lemma}
+
+\begin{proof}
+Let $v_1$ be a shortest vector of $x$ and complete it to an oriented basis
+$v_1,v_2$ with the component of $v_2$ along $v_1$ of length at most
+$\ell/2$, where $\ell=\ell(x)$. The perpendicular component has length
+$1/\ell$, so $\abs{v_2}\le1.6/\ell$ and the basis matrix $B$ satisfies
+$\abs B=\abs{B^{-1}}\le2/\ell$, using $\ell^2\le1.2$. Since
+$\abs{h_2^{-1}}\le4/3$, the matrix $g=h_2^{-1}h_1$ has
+$\abs{g-I}\le\frac43\cdot2c_0\ell^2$. As $gB\Z^2=B\Z^2$, the matrix
+$B^{-1}gB$ is integral, and $\abs{B^{-1}gB-I}\le\frac4{\ell^2}\cdot\frac83c_0\ell^2<1$.
+An integral matrix of norm less than one is zero, so $g=I$.
+\end{proof}
+
+Put $c_1=e^{-4}c_0/2$ and fix $b\in(1,2)$ such that
+$\eta\{\ell=b2^{-j}\}=0$ for all $j\ge0$ (all but countably many $b$
+qualify). Define shells $X_0=\{\ell\ge b/2\}$ and
+$X_j=\{b2^{-j-1}\le\ell<b2^{-j}\}$ for $j\ge1$.
+
+\begin{lemma}\label{r:lem-partition}
+There is a countable Borel partition $\mathcal P$ of $X$, refining the
+shells, with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $y,z$ lie in one atom then $z=hy$ for some $h\in H$ with
+$\abs{h-I}\le c_1\ell(y)^2$.
+\item The shell $X_j$ contains at most $C_*2^{6j}$ atoms, for an absolute $C_*$.
+\item Every atom has $\eta$-null boundary.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $x\in X$ and $r>0$ put $W(x,r)=\{hx:\abs{h-I}<r\}$. By
+\cref{r:lem-unique} the map $h\mapsto hx$ is injective on
+$\{\abs{h-I}<c_0\ell(x)^2\}$; being continuous and open, it is a
+homeomorphism onto an open subset of $X$, and on that subset
+$f_x(hx)=\abs{h-I}$ is continuous. For $r\le c_0\ell(x)^2/2$ the boundary
+of $W(x,r)$ lies in $\{f_x=r\}$; these level sets are disjoint for distinct
+$r$, so for all but countably many $r$ the boundary is $\eta$-null.
+
+Fix $j$ and put $\rho_j=c_1b^24^{-j-1}/4$, so that $\rho_j\le c_1\ell(y)^2/4$
+for $y\in X_j$. Choose a maximal family $\{x_k\}\subset X_j$ for which the
+sets $W(x_k,\rho_j/8)$ are pairwise disjoint. Each of them is the injective
+image of a matrix ball, so its $m_X$-measure is at least an absolute
+multiple of $\rho_j^3$; hence the family has at most $C_*2^{6j}$ members.
+If $y\in X_j$, maximality gives $h_1y=h_2x_k$ with
+$\abs{h_i-I}<\rho_j/8$, whence $y=h_1^{-1}h_2x_k$ with
+$\abs{h_1^{-1}h_2-I}\le\frac43\cdot\frac{\rho_j}4<\frac{\rho_j}2$.
+Choose $r_k\in(\rho_j/2,\rho_j)$ with $\eta(\partial W(x_k,r_k))=0$; the sets
+$W(x_k,r_k)$ cover $X_j$. The atoms in $X_j$ are
+$X_j\cap W(x_k,r_k)\setminus\bigcup_{i<k}W(x_i,r_i)$. Their boundaries lie in
+the union of the shell boundaries and the $\partial W(x_k,r_k)$, giving (c).
+If $y=h_1x_k$ and $z=h_2x_k$ with $\abs{h_i-I}<\rho_j$, then $z=h_2h_1^{-1}y$
+and $\abs{h_2h_1^{-1}-I}\le\frac43\cdot2\rho_j<c_1\ell(y)^2$, giving (a).
+\end{proof}
+
+\begin{proposition}\label{r:prop-entropy}
+The limit $\eta$ satisfies $h_\eta(T)\ge1$ \textup{(}natural logarithms\textup{)}.
+\end{proposition}
+
+\begin{proof}
+\emph{Uniform entropy tails.} Let $\nu$ be $\eta$ or any average of the
+$\lambda_t$, $t\ge0$. By \cref{r:lem-cusp} and \eqref{r:eq-eta-cusp},
+$\beta_j:=\nu(X_j)\le16K_02^{-4j}$ for $j\ge1$. Since $\beta\mapsto\beta\log(m/\beta)$
+increases for $\beta\le m/e$, the contribution of shell $j$ to
+$H_\nu(\mathcal P)$ is at most
+$\beta_j\log(C_*2^{6j}/\beta_j)\le16K_02^{-4j}\log(C_*2^{10j}/16K_0)$ once
+$j$ exceeds a threshold $J_0$ depending on $K_0$. For $J\ge J_0$ let
+$\tau_J$ be the sum of these upper bounds over $j>J$. Then $\tau_J\to0$.
+Let $\mathcal P_J$ be the finite partition obtained
+by merging all atoms in $\bigcup_{j>J}X_j$. Then
+$H_\nu(\mathcal P\mid\mathcal P_J)\le\tau_J$, and for every $r\ge1$,
+\[
+  H_\nu(\mathcal P^r\mid\mathcal P_J^r)\le\sum_{i<r}H_{T^i_*\nu}(\mathcal P\mid\mathcal P_J)\le r\tau_J,
+  \qquad \mathcal Q^r=\bigvee_{i<r}T^{-i}\mathcal Q,
+\]
+because $T^i_*\nu$ belongs to the same class of measures. The atoms of
+$\mathcal P_J^r$ have $\eta$-null boundaries, by (c) and invariance of
+$\eta$, so $H_{\eta_{N_j}}(\mathcal P_J^r)\to H_\eta(\mathcal P_J^r)$. Consequently
+\begin{equation}\label{r:eq-entropy-conv}
+  \limsup_{j\to\infty}\bigl|H_{\eta_{N_j}}(\mathcal P^r)-H_\eta(\mathcal P^r)\bigr|\le2r\tau_J
+  \qquad (J\ge J_0).
+\end{equation}
+Letting $J\to\infty$ gives $H_{\eta_{N_j}}(\mathcal P^r)\to H_\eta(\mathcal P^r)$.
+
+\emph{Small atoms for $\xi$.} The set $\{a_su_\theta\Gamma_0:0\le s,\theta\le1\}$
+is compact; let $\ell_*>0$ be the minimum of $\ell$ on it and
+$\delta_*=e^{-2}c_0\ell_*^2/2$. Fix $s\in[0,1]$, $n\ge1$ and an atom
+$\bigcap_{i<n}T^{-i}A_i$ of $\mathcal P^n$. Let $\theta<\theta'$ lie in an
+interval of length $\delta_*$ and suppose $y_i=T^ix_s(\theta)$ and
+$y_i'=T^ix_s(\theta')$ lie in $A_i$ for all $i<n$. Put
+$g_i=u_{e^{2(s+i)}(\theta'-\theta)}$, so $y_i'=g_iy_i$. We show by induction
+that $\abs{g_i-I}\le c_1\ell(y_i)^2$. By (a) there is $h$ with $y_i'=hy_i$
+and $\abs{h-I}\le c_1\ell(y_i)^2$. For $i=0$, $\abs{g_0-I}\le e^2\delta_*\le c_0\ell(y_0)^2$;
+for $i\ge1$, $\abs{g_i-I}=e^2\abs{g_{i-1}-I}\le e^2c_1\ell(y_{i-1})^2\le e^4c_1\ell(y_i)^2\le c_0\ell(y_i)^2$.
+In either case \cref{r:lem-unique} gives $g_i=h$, completing the induction.
+At $i=n-1$ we get $e^{2(n-1)}(\theta'-\theta)\le1.2c_1$. Hence, within each
+of the $\lceil1/\delta_*\rceil$ intervals, the parameters $\theta$ with
+$x_s(\theta)$ in a given atom of $\mathcal P^n$ lie in an arc of length
+$O(e^{-2n})$, and by \cref{r:lem-arc} each atom has $\lambda_s$-measure
+$O_{K_0}(e^{-n})$, uniformly in $s$. Integrating over $s$, every atom of
+$\mathcal P^n$ has $\xi$-measure $O_{K_0}(e^{-n})$, so
+$H_\xi(\mathcal P^n)\ge n-O_{K_0}(1)$.
+
+\emph{Averaging.} Fix $r$. For each offset $0\le k<r$, the partition
+$\mathcal P^N$ is refined by the join of the blocks $T^{-(k+ir)}\mathcal P^r$
+with $k+ir+r\le N$ and at most $2r$ single partitions $T^{-l}\mathcal P$.
+Subadditivity, summation over $k$ and concavity of entropy give
+\[
+  rH_\xi(\mathcal P^N)\le\sum_{i<N}H_{T^i_*\xi}(\mathcal P^r)+2r^2\sup_{l\ge0}H_{T^l_*\xi}(\mathcal P)
+  \le N\,H_{\eta_N}(\mathcal P^r)+O_{K_0,r}(1),
+\]
+the last supremum being finite by the tail bound. Divide by $N=N_j$, let
+$j\to\infty$ using \eqref{r:eq-entropy-conv}, and obtain
+$r\le H_\eta(\mathcal P^r)$. Hence $h_\eta(T)\ge h_\eta(T,\mathcal P)=\lim_r H_\eta(\mathcal P^r)/r\ge1$.
+\end{proof}
+
+For comparison, $h_{m_X}(T)=2$.
+
+\subsection{Transversals and Hecke recurrence}\label{r:sec-recurrence}
+
+For $q\ge1$ let
+\[
+  M_q(\mu)=\sup\{\mu(E):E\subset\T\ \text{Borel},\ \theta\mapsto q\theta\ \text{injective on }E\}.
+\]
+Injectivity of multiplication by $P^{k+1}$ implies injectivity of
+multiplication by $P^k$, so $M_{P^k}(\mu)$ decreases in $k$.
+
+\begin{lemma}\label{r:lem-weakstar}
+If every $D_S$-transversal is $\mu$-null, then $M_{P^k}(\mu)\to0$.
+\end{lemma}
+
+\begin{proof}
+Suppose $M_{P^k}(\mu)\ge a>0$ for all $k$ and choose $P^k$-injective Borel
+sets $E_k$ with $\mu(E_k)\ge a/2$. Let $\tilde\mu=\sum_{r\in D_S}w_r(\tau_r)_*\mu$,
+where $\tau_r(\theta)=\theta+r$ and the weights $w_r>0$ have finite sum.
+Translations by $D_S$ preserve the measure class of $\tilde\mu$, so
+$g\mapsto g\circ\tau_r$ is weak-star continuous on $L^\infty(\tilde\mu)$, and
+$d\mu/d\tilde\mu\in L^1(\tilde\mu)$. By separability of $L^1(\tilde\mu)$, a
+subsequence of $\ind_{E_k}$ converges weak-star to some $f$ with $0\le f\le1$
+and $\int f\,d\mu\ge a/2$. If $F\subset D_S$ is finite, then
+$F\subset P^{-k}\Z/\Z$ for large $k$, and then $\sum_{r\in F}\ind_{E_k}(\theta+r)\le1$:
+two distinct points $\theta+r,\theta+r'$ of $E_k$ would have the same image
+under multiplication by $P^k$. Passing to the limit,
+$\sum_{r\in F}f(\theta+r)\le1$ for $\tilde\mu$-a.e.\ $\theta$. Let $Z$ be the
+intersection of the $D_S$-translates of the set where these countably many
+inequalities hold; $Z$ is $D_S$-invariant and $\tilde\mu$-conull. The set
+$E=Z\cap\{f>a/4\}$ has $\mu(E)\ge a/4$ and meets each coset of $D_S$ in fewer
+than $4/a$ points. For $\theta\in E$ let $\operatorname{rk}(\theta)$ be the
+number of $r\in D_S$ with $\theta+r\in E$ and $\theta+r<\theta$ (in $[0,1)$);
+this is a Borel function, and each set $\{\operatorname{rk}=i\}$ is a
+$D_S$-transversal. One of them has positive $\mu$-measure, a contradiction.
+\end{proof}
+
+Now put
+\[
+  L=\prod_{p\in S}\SL_2(\Q_p),\qquad K=\prod_{p\in S}\SL_2(\Z_p),\qquad
+  \Gamma=\SL_2(\Z[1/P]),
+\]
+with $\Gamma$ embedded diagonally in $G=H\times L$. For $\gamma\in\Gamma$ and
+$l\in L$ define the sizes
+\[
+  \abs{\gamma}_S=\max_{p\in S}\max_{i,j}\abs{\gamma_{ij}}_p\ge1,\qquad
+  \abs{l}_S=\max_{p\in S}\max_{i,j}\abs{(l_p)_{ij}}_p .
+\]
+Both are invariant under multiplication on either side by
+$\Gamma_0$ (respectively by $K$) and under inversion, since inversion in
+$\SL_2$ is the adjugate. The following facts are standard.
+\begin{enumerate}[label=(\roman*)]
+\item $\Gamma$ is discrete in $G$: an element of $\Gamma$ lying in $U\times K$
+with $U\subset H$ bounded has entries in $\Z[1/P]\cap\bigcap_{p\in S}\Z_p=\Z$
+and bounded, so there are finitely many. Moreover $\Gamma\cap(\{1\}\times L)=\{1\}$.
+\item The projection of $\Gamma$ to $L$ is dense, since $\Z[1/P]$ is dense
+in $\prod_{p\in S}\Q_p$ and elementary matrices generate each $\SL_2(\Q_p)$.
+Since $K$ is open, every $l\in L$ satisfies $\gamma l\in K$ for some
+$\gamma\in\Gamma$, and $\Gamma\cap(H\times K)=\Gamma_0$. Hence
+$\Gamma\backslash G/K\cong\Gamma_0\backslash H$, by
+$\Gamma(h,l)K\mapsto\Gamma_0\gamma h$ for any $\gamma\in\Gamma$ with $\gamma l\in K$.
+Composing with inversion $\Gamma_0 h\mapsto h^{-1}\Gamma_0$ identifies
+$\Gamma\backslash G/K$ with $X$, the right action of $a_t$ on the former with the
+left action of $a_{-t}$ on $X$.
+\item For each $R$ the set $\{\gamma\in\Gamma:\abs\gamma_S\le R\}$ is a finite union
+of cosets $\gamma\Gamma_0$: its elements have entries in $P^{-u}\Z$ for some
+$u=u(R)$, the lattice $P^u\gamma\Z^2$ is one of the finitely many sublattices of
+index $P^{2u}$ in $\Z^2$, and $\gamma\Z^2$ determines $\gamma\Gamma_0$.
+\end{enumerate}
+Under the identification in (ii), the $L/K$-leaf through the point $h\Gamma_0\in X$
+is its Hecke orbit $\{h\gamma\Gamma_0:\gamma\in\Gamma\}$: the parameter $lK$
+corresponds to $h\gamma\Gamma_0$ when $l\in\gamma K$. Indeed,
+multiplication by $\gamma^{-1}$ on the left takes $(h^{-1},l)$ to
+$(\gamma^{-1}h^{-1},\gamma^{-1}l)$ with $\gamma^{-1}l\in K$.
+Thus $\abs{l}_S=\abs{\gamma}_S$,
+and leaving every compact subset of $L/K$ means $\abs\gamma_S\to\infty$.
+Thus Lindenstrauss's recurrence condition \cite[Definition~2.3]{Lindenstrauss2006}
+for an $A$-invariant probability $\nu$ on $X$ reads as follows.
+
+\begin{definition}\label{r:def-recurrent}
+$\nu$ is \emph{$S$-Hecke recurrent} if for every Borel $B\subset X$ with
+$\nu(B)>0$, for $\nu$-a.e.\ $h\Gamma_0\in B$ and every $R$, there is
+$\gamma\in\Gamma$ with $\abs\gamma_S>R$ and $h\gamma\Gamma_0\in B$.
+\end{definition}
+
+Write $\mathcal E_{(R,R']}$ for the set of pairs $(h\Gamma_0,h\gamma\Gamma_0)$
+with $h\in H$, $\gamma\in\Gamma$ and $R<\abs\gamma_S\le R'$. By (iii) and
+two-sided $\Gamma_0$-invariance of the size, $\mathcal E_{(R,R']}$ is a finite
+union of Hecke correspondences, and it is closed in $X\times X$: if
+$(h_n\Gamma_0,h_n\gamma_n\Gamma_0)\to(x,y)$, replace $h_n$ by $h_n\delta_n\to h$
+with $\delta_n\in\Gamma_0$ and $x=h\Gamma_0$, note that
+$\delta_n^{-1}\gamma_n$ still has size in $(R,R']$, pass to a subsequence on
+which it lies in one coset $\gamma\Gamma_0$, and conclude
+$y=h\gamma\Gamma_0$. For the same reason the set of points of a Borel set $B$
+admitting a Hecke neighbour in $B$ of size in a given range is Borel.
+
+\begin{proposition}\label{r:prop-recurrent}
+If every $D_S$-transversal is $\mu$-null, then $\eta$ is $S$-Hecke recurrent.
+\end{proposition}
+
+\begin{proof}
+If not, there are a Borel set $B$, an integer $R$ and a Borel set
+$B'\subset B$ with $\eta(B')>0$ such that no point of $B'$ has a Hecke
+neighbour in $B$ of size $>R$. Take a compact $F\subset B'$ with $\eta(F)>0$.
+For $k$ with $P^k>R$, the compact set $F\times F$ is disjoint from the closed
+set $\mathcal E_{(R,P^k]}$, so $F$ has an open neighbourhood $V_k$ with
+$(V_k\times V_k)\cap\mathcal E_{(R,P^k]}=\emptyset$.
+
+Fix $t\ge0$ and let $E=x_t^{-1}(V_k)\subset\T$. If $\theta,\theta'\in E$ and
+$P^k\theta=P^k\theta'$, then $\theta'=\theta+r$ with $r\in P^{-k}\Z/\Z$, and
+$x_t(\theta')=hu_r\Gamma_0$ with $h=a_tu_\theta$. The size
+$\abs{u_r}_S=\max(1,\max_p\abs r_p)$ does not depend on the representative of
+$r$ and is at most $P^k$. As both points lie in $V_k$, it is at most $R$. So
+$r$ lies in the group $\Lambda_R$ of elements of $D_S$ of order dividing
+$J_R=\prod_{p\in S}p^{\lfloor\log_pR\rfloor}$, and every fibre of
+$\theta\mapsto P^k\theta$ on $E$ lies in one coset of $\Lambda_R$. Ranking the
+points of each fibre, $E$ is a union of at most $J_R$ Borel sets on which
+multiplication by $P^k$ is injective. Therefore
+$\lambda_t(V_k)=\mu(E)\le J_RM_{P^k}(\mu)$ for all $t$, and the same bound holds
+for every $\eta_N$. Since $V_k$ is open,
+$\eta(F)\le\eta(V_k)\le\liminf_j\eta_{N_j}(V_k)\le J_RM_{P^k}(\mu)$. By
+\cref{r:lem-weakstar} the right side tends to zero as $k\to\infty$,
+contradicting $\eta(F)>0$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:rigidity-finite}}{the finite-prime theorem}}\label{r:sec-proof}
+
+We use Lindenstrauss's theorem in the following form.
+
+\begin{theorem}[{\cite[Theorem~1.1]{Lindenstrauss2006}}]\label{r:thm-lindenstrauss}
+Let $G=\SL_2(\R)\times L$ with $L$ an $S$-algebraic group, $K<L$ compact and
+$\Gamma<G$ discrete with $\Gamma\cap L$ finite. Let $\nu$ be a probability on
+$\Gamma\backslash G/K$ invariant under the diagonal subgroup $A<\SL_2(\R)$
+such that \textup{(1)} almost every $A$-ergodic component of $\nu$ has
+positive entropy with respect to some \textup{(}equivalently every\textup{)}
+nontrivial element of $A$, and \textup{(2)} $\nu$ is $L/K$-recurrent in the
+sense of \cite[Definition~2.3]{Lindenstrauss2006}. Then $\nu$ is a convex
+combination of algebraic measures invariant under $\SL_2(\R)$.
+\end{theorem}
+
+Here $L=\prod_{p\in S}\SL_2(\Q_p)$ is a finite product of algebraic groups
+over local fields, hence $S$-algebraic; $K$ is compact; and $\Gamma$ is
+discrete with $\Gamma\cap L$ trivial, by (i) above.
+
+\begin{proof}[Proof of \cref{thm:rigidity-finite}]
+Suppose every $D_S$-transversal is $\mu$-null. By
+\cref{r:prop-recurrent}, $\eta$ is $S$-Hecke recurrent. Let
+$\eta=\int\eta_x^A\,d\eta(x)$ be the $A$-ergodic decomposition. By Jacobs'
+theorem \cite{Jacobs1963}, applied to the $T$-ergodic decompositions of
+$\eta$ and of the $\eta^A_x$, $h_\eta(T)=\int h_{\eta^A_x}(T)\,d\eta(x)$,
+which is at least $1$ by \cref{r:prop-entropy}. Hence the $A$-invariant
+Borel set $Y=\{x:h_{\eta^A_x}(T)>0\}$ has $\eta(Y)>0$. Let
+$\eta_+=\eta(\cdot\cap Y)/\eta(Y)$. Its $A$-ergodic components all have
+positive entropy, and it is $S$-Hecke recurrent: if $\eta_+(B)>0$, apply the
+recurrence of $\eta$ to $B\cap Y$. Transport $\eta_+$ to $\Gamma\backslash G/K$
+by the identification in (ii). Recurrence becomes
+\cite[Definition~2.3]{Lindenstrauss2006} by the discussion preceding
+\cref{r:def-recurrent}, and invariance and entropy are unchanged, since the
+identification conjugates $a_t$ to $a_{-t}$. By \cref{r:thm-lindenstrauss}
+$\eta_+$ is $\SL_2(\R)$-invariant, hence $\eta_+=m_X$ because $H$ acts
+transitively on $X$. Then $\eta\ge\eta(Y)\,m_X$, contradicting the absence of a Haar
+component (\cref{r:sec-limit}). So some $D_S$-transversal $E$ has
+$\mu(E)>0$, and by inner regularity some compact $F\subset E$ has
+$\mu(F)>0$.
+
+For the countable cover, let $s$ be the supremum of $\mu(U)$ over countable
+unions $U$ of compact $D_S$-transversals, and take such unions $U_n$ with
+$\mu(U_n)\to s$; then $U=\bigcup U_n$ attains $s$. If $\mu(\T\setminus U)>0$,
+the normalized restriction $\mu'$ of $\mu$ to $\T\setminus U$ satisfies
+\eqref{r:eq-moment} with $K_0/\mu(\T\setminus U)$ in place of $K_0$, so by
+what we proved it gives positive mass to a compact transversal
+$F'\subset\T\setminus U$ (intersect with a compact subset of $\T\setminus U$).
+Then $U\cup F'$ contradicts the maximality of $s$. Hence $\mu(U)=1$.
+\end{proof}
+
+\begin{remark}\label{r:rem-projective-finite}
+For finite $S$ the same rigidity input is available for the larger
+\emph{projective} Hecke relation, in which $\Gamma$ is replaced by the image
+of $\GL_2(\Z[1/P])$ with positive determinant in $\PGL_2$: one takes
+$L=\prod_{p\in S}\PGL_2(\Q_p)$, again $S$-algebraic, and
+$K=\prod_{p\in S}\PGL_2(\Z_p)$, and \cite[Theorem~1.1]{Lindenstrauss2006}
+can be applied in the same way after the routine passage from $\SL_2(\R)$ to
+$\mathrm{PSL}_2(\R)$. We do not use this remark. This relation also links $x_t(\theta)$ with
+$x_{t-\lambda}(a\theta+r)$ for $S$-units $a>0$, $r\in\Z[1/P]$ and
+$\lambda=\frac12\log a$; see \eqref{r:eq-B} below.
+\end{remark}
+
+\subsection{Aligned blocks}\label{r:sec-blocks}
+
+\begin{lemma}\label{r:lem-block-sup}
+If $D_x(d)\le C\sqrt d$ for all $d$, then every block
+$w=(x_c,\dots,x_{c+q-1})$ satisfies
+$\sup_\theta\bigl|\sum_{i<q}w_ie(i\theta)\bigr|\le(1+4\pi)Cq^{3/4}$.
+\end{lemma}
+
+\begin{proof}
+Let $Q=\lfloor\sqrt q\rfloor$ and, by Dirichlet, pick $1\le d\le Q$ with
+$\beta:=\dist{d\theta}\le1/(Q+1)<q^{-1/2}$. Split the sum by residue
+classes $i\equiv c'\pmod d$. On a class, $\sum_jw_{c'+jd}e((c'+jd)\theta)$
+is $e(c'\theta)$ times $\sum_{j<J}w_{c'+jd}e(\pm j\beta)$ with $J\le q/d+1$.
+Partial sums of $w$ along the class are progression sums of $x$, bounded by
+$C\sqrt d$, so summation by parts bounds the class sum by
+$C\sqrt d(1+2\pi J\beta)$. Summing over the $d$ classes,
+\[
+  \Bigl|\sum_{i<q}w_ie(i\theta)\Bigr|\le C\sqrt d\,(d+2\pi(q+d)\beta)
+  \le Cq^{1/4}(\sqrt q+4\pi\sqrt q). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:aligned-blocks}]
+Let $P_N(\theta)=\sum_{n<N}x_ne(n\theta)$ and fix a sequence $N_i\to\infty$
+along which $\abs{P_{N_i}}^2d\theta/N_i$ converges weakly to a probability
+$\mu$. By \cref{r:lem-spectral} $\mu$ satisfies \eqref{r:eq-moment}, and by
+\cref{thm:rigidity-finite} there is a compact $D_S$-transversal $F$ with
+$a=\mu(F)>0$. Put $A_0=1+4\pi$, $c=a/(4A_0^2C^2)$ and $\rho=a/32$. These
+depend only on $x$, $C$ and $S$ (through the fixed choices of $\mu$ and $F$).
+
+For $q=1$ the assertion holds because at least one ball is needed and $c\le1$.
+Fix $q\ge2$ with prime factors in $S$ and $b\ge0$. The compact sets
+$F+j/q$, $0\le j<q$, are pairwise disjoint because $j/q\in D_S$; let
+$2\delta>0$ be the least distance between two of them and let $U_q$ be the
+open $\delta/2$-neighbourhood of $F$. If $\theta,\theta'\in U_q$ and
+$q\theta=q\theta'$, then $\theta'=\theta+j/q$ and $F+j/q$ comes within
+$\delta$ of $F$, so $j=0$. Thus multiplication by $q$ is injective on $U_q$,
+and for every nonnegative $g$ on $\T$,
+\begin{equation}\label{r:eq-injective}
+  \int_{U_q}g(q\theta)\,d\theta\le\frac1q\int_{\T}g(t)\,dt .
+\end{equation}
+
+Suppose the blocks $w_j$ lie in the union of $M$ Hamming balls of radius
+$\rho q$. In each ball containing a block choose one block in it as
+representative; every block is within Hamming distance $2\rho q$ of the
+representative of a ball containing it. For each $i$ let
+$\Lambda_i=\lfloor(N_i-b)/q\rfloor$, $N_i'=\Lambda_iq$ and
+$\tilde P_i(\theta)=\sum_{n<N_i'}x_{b+n}e(n\theta)$. Then
+$\|\,\abs{P_{N_i}}-\abs{\tilde P_i}\,\|_2^2\le b+q$, so
+$\abs{\tilde P_i}^2d\theta/N_i'$ also converges weakly to $\mu$. Let $Q_i$ be
+the polynomial obtained by replacing each block $w_j$, $j<\Lambda_i$, by its
+representative. At most $2\rho N_i'$ coefficients change, each by at most
+$2$, so $\|\tilde P_i-Q_i\|_2\le\sqrt{8\rho N_i'}$.
+
+Group the blocks by representative: with $\mathcal W$ the set of
+representatives ($\abs{\mathcal W}\le M$),
+\[
+  Q_i(\theta)=\sum_{w\in\mathcal W}P_w(\theta)R_w(q\theta),\qquad
+  P_w(\theta)=\sum_{k<q}w_ke(k\theta),\quad R_w(t)=\sum_{j<\Lambda_i:\ w_j\mapsto w}e(jt).
+\]
+By Cauchy--Schwarz, \cref{r:lem-block-sup}, \eqref{r:eq-injective} and
+$\sum_w\|R_w\|_2^2=\Lambda_i$,
+\[
+  \frac1{N_i'}\int_{U_q}\abs{Q_i}^2d\theta
+  \le\frac{MA_0^2C^2q^{3/2}}{\Lambda_iq}\sum_w\int_{U_q}\abs{R_w(q\theta)}^2d\theta
+  \le\frac{MA_0^2C^2}{\sqrt q}.
+\]
+By the triangle inequality in $L^2(U_q)$ and the weak convergence on the open
+set $U_q\supset F$,
+\[
+  \sqrt a\le\sqrt{\mu(U_q)}\le\liminf_i\Bigl(\frac1{N_i'}\int_{U_q}\abs{\tilde P_i}^2\Bigr)^{1/2}
+  \le A_0C\sqrt M\,q^{-1/4}+\sqrt{8\rho}.
+\]
+As $\sqrt{8\rho}=\sqrt a/2$, this gives $M\ge a\sqrt q/(4A_0^2C^2)=c\sqrt q$.
+\end{proof}
+
+The proof uses no stationarity or unique ergodicity of the orbit closure
+of $x$; one weak limit $\mu$ and one transversal $F$ serve all $q$ and $b$.
+
+% -------------------------------------------------------------------
+\subsection{A conjecture and conditional results}\label{r:sec-cond}
+
+\Cref{thm:rigidity-finite} is too weak for applications to multiplicative
+functions in two ways: it concerns translations only, and the prime set
+is fixed. Here we formulate the needed extension, prove what follows from
+it, and state exactly what is missing.
+
+From now on let $H=\mathrm{PSL}_2(\R)$, $\Gamma_0=\mathrm{PSL}_2(\Z)$ and
+$X=H/\Gamma_0$ (the same space as before, with the same flow), and let
+$\Gamma=\PGL_2^+(\Q)$, embedded in $H$ by scaling to determinant one. For
+$g\in\Gamma$ let $D(g)$ be the determinant of a primitive integral
+representative; $D$ is a positive integer, $D(g^{-1})=D(g)$, $D$ is invariant
+under multiplication by $\Gamma_0$ on either side, and only finitely many
+cosets $g\Gamma_0$ have $D(g)\le R$. As in \cref{r:sec-recurrence}, the set of
+pairs $(h\Gamma_0,hg\Gamma_0)$ with $D(g)$ in a fixed bounded set is closed.
+For $\gamma\in\SL_2(\Q)$ with least denominator $b$ one has $D(\gamma)=b^2$,
+so this relation contains the determinant-one rational Hecke relation for all
+primes, together with the correspondences $T_n$ of non-square degree $n$.
+
+\begin{definition}\label{r:def-proj-recurrent}
+An $A$-invariant probability $\nu$ on $X$ is \emph{projectively Hecke
+recurrent} if for every Borel $B$ with $\nu(B)>0$, for $\nu$-a.e.\
+$h\Gamma_0\in B$ and every $R$, there is $g\in\Gamma$ with $D(g)>R$ and
+$hg\Gamma_0\in B$.
+\end{definition}
+
+\begin{hypothesis}[Projective Hecke rigidity]\label{hyp:hecke}
+Let $\nu$ be an $A$-invariant probability on $X$ almost all of whose
+$A$-ergodic components have positive entropy. If $\nu$ is projectively Hecke
+recurrent, then $\nu=m_X$.
+\end{hypothesis}
+
+\begin{remark}[What is missing]\label{r:rem-missing}
+For a finite set of primes the analogue of \cref{hyp:hecke} is
+\cref{r:thm-lindenstrauss} (see \cref{r:rem-projective-finite}). The
+relation in \cref{hyp:hecke} involves all primes at once; the corresponding
+group, the restricted product $\PGL_2(\mathbb A_f)$, is not $S$-algebraic, so
+\cite[Theorem~1.1]{Lindenstrauss2006} and \cite[Theorem~7.1]{Lindenstrauss2006}
+do not apply as stated. Lindenstrauss remarks \cite[p.~200]{Lindenstrauss2006}
+that \cite[Theorem~7.6]{Lindenstrauss2006} is the only place in the proof of
+\cite[Theorem~7.1]{Lindenstrauss2006} where $S$-algebraicity is used, and in our
+reading of the argument that theorem would be needed in the present situation
+only on $\Gamma_0\backslash\mathrm{PSL}_2(\R)$, with trivial auxiliary group,
+where it holds (this is our inference, not a statement of
+\cite{Lindenstrauss2006}). Sections~2--6 of \cite{Lindenstrauss2006} are formulated for general
+locally compact leaf spaces, and the countable leaf space
+$\Gamma_0\backslash\Gamma$ with metric $\log D(gg'^{-1})$ has the required
+properties (finite balls, transitive isometries, product charts, and
+embedded leaves almost everywhere). \textbf{The unproved step is the
+extension of \cite[Theorem~7.1]{Lindenstrauss2006}, through the shearing
+argument of its Section~7, to this non-$S$-algebraic full projective rational
+Hecke relation.} We have written such an argument but have not verified it
+to the standard of the rest of this paper, and we use \cref{hyp:hecke} only
+in this subsection, always explicitly.
+\end{remark}
+
+Let $\mathcal G$ be the group of maps $\theta\mapsto a\theta+r$ of $\R$ with
+$a\in\Q_{>0}$, $r\in\Q$. A set $F\subset[0,1)$ of irrationals is
+\emph{$\mathcal G$-separated} if it meets each $\mathcal G$-orbit in at most
+one point; equivalently, for $\theta,\phi\in F$ and positive integers $d,e$,
+\begin{equation}\label{r:eq-sep}
+  d\theta\equiv e\phi\pmod1\ \Longrightarrow\ d=e\ \text{and}\ \theta=\phi .
+\end{equation}
+(If $\theta\ne\phi$ lie in one orbit, write $\phi=(d\theta+k)/e$ with
+integers $d,e\ge1$ and $k$; then $e\phi\equiv d\theta$ with $\theta\ne\phi$,
+violating \eqref{r:eq-sep}. Conversely, if $d\theta\equiv e\phi$ then
+$\phi$ lies in the orbit of $\theta$, so $\phi=\theta$ by separation, and
+$(d-e)\theta\in\Z$ forces $d=e$ since $\theta$ is irrational.)
+
+\begin{conjecture}[Rational affine transversals]\label{conj:transversal}
+Let $\mu$ be a probability on $\T$ satisfying \eqref{r:eq-moment}. Then
+$\mu$-almost all of $\T$ is covered by countably many compact
+$\mathcal G$-separated sets.
+\end{conjecture}
+
+For the next statement let $\mathcal A_N(C)$ be the set of
+$x\in\{-1,1\}^N$, indexed by $1\le n\le N$, all of whose internal progression
+sums of step $d$ are at most $C\sqrt d$ in absolute value, and let
+$\mathcal W_N(C)\supset\mathcal A_N(C)$ be the analogous set of complex words
+with $\abs{x_n}\le1$. Let $\mathcal M$ be the set of $f:\N\to\CC$ with
+$\abs f\le1$ and $f(mn)=f(m)f(n)$ whenever $\gcd(m,n)=1$.
+
+\begin{conjecture}[Uniform multiplicative orthogonality]\label{conj:uniform-orth}
+For every fixed $C$,
+\[
+  \lim_{N\to\infty}\ \sup_{x\in\mathcal A_N(C),\ f\in\mathcal M}\
+  \frac1N\Bigl|\sum_{n=1}^Nx_nf(n)\Bigr|=0,
+\]
+with the supremum over an empty set read as $0$.
+\end{conjecture}
+
+For a multiplicative sign function $f$, such as the Liouville function, this
+would say that every endpoint word agrees with $f$ in $N/2+o(N)$ places.
+
+\begin{proposition}\label{prop:conditional}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \Cref{hyp:hecke} implies \cref{conj:transversal}.
+\item \Cref{conj:transversal} implies \cref{conj:uniform-orth}, and in fact
+the stronger statement with $\mathcal W_N(C)$ in place of $\mathcal A_N(C)$.
+\end{enumerate}
+\end{proposition}
+
+Part (ii) is conditional on \cref{conj:transversal}. The only estimate
+for multiplicative functions used in its proof is the Tur\'an--Kubilius inequality.
+
+\begin{proof}[Proof of \textup{(i)}]
+Rational points are $\mu$-null by \cref{r:lem-arc}, and normalized
+restrictions of $\mu$ to Borel sets of positive measure satisfy
+\eqref{r:eq-moment} with a larger constant. By the exhaustion argument at the
+end of \cref{r:sec-proof} and inner regularity it therefore suffices to find
+one $\mathcal G$-separated Borel set of positive $\mu$-measure.
+
+Let $\eta$ be the geodesic limit of \cref{r:sec-limit}, a weak limit of
+$\eta_{T_j}$; it is $A$-invariant, has no Haar component, and $h_\eta(T)\ge1$.
+As in the proof of \cref{thm:rigidity-finite}, if $\eta$ were projectively
+Hecke recurrent then so would be its normalized restriction $\eta_+$ to the
+positive-entropy components, and \cref{hyp:hecke} would give $\eta_+=m_X$,
+which is impossible. Negating recurrence and using countability, there are an
+integer $R$ and a Borel set $B$ with $\eta(B)>0$ containing no pair
+$(h\Gamma_0,hg\Gamma_0)$ with $D(g)>R$. Fix a compact $B_0\subset B$ with
+$\eta(B_0)>0$.
+
+\emph{Shifted averages.} For each integer $m>R$ choose an open
+$V_m\supset B_0$ such that $V_m\times V_m$ contains no pair of height in
+$(R,m]$ (compactness and closedness). \emph{Then}, using the open-set
+inequality for the weak limit, choose $T_m\ge m$ from the sequence $T_j$
+with
+\[
+  w_m(\theta)=\frac1{T_m}\int_0^{T_m}\ind_{V_m}(x_t(\theta))\,dt,\qquad
+  \int w_m\,d\mu\ge\eta(B_0)/2 .
+\]
+For $A(\theta)=a\theta+r$ in $\mathcal G$ put $\lambda_A=\frac12\log a$ and
+$g_A=a_{-\lambda_A}u_r$, which represents
+$\bigl(\begin{smallmatrix}1&r\\0&a\end{smallmatrix}\bigr)\in\Gamma$. Using
+$a_\lambda u_\theta a_{-\lambda}=u_{e^{2\lambda}\theta}$ and multiplying matrices,
+\begin{equation}\label{r:eq-B}
+  x_{t-\lambda_A}(A\theta)=a_tu_\theta g_A\Gamma_0,\qquad
+  g_{A_i}^{-1}g_{A_j}=g_{A_j\circ A_i^{-1}} .
+\end{equation}
+Let $\mathcal B_R$ be the finite set of nonidentity $B\in\mathcal G$ with
+$D(g_B)\le R$ and $B([0,1))\cap[0,1)\ne\emptyset$ (a primitive representative
+$\bigl(\begin{smallmatrix}u&v\\0&w\end{smallmatrix}\bigr)$ has $uw\le R$ and
+$\abs v\le u+w$). Nonidentity elements of $\mathcal G$ have no irrational
+fixed points, so the graph on the irrationals of $[0,1)$ joining $\phi$ to
+$B\phi$ ($B\in\mathcal B_R\cup\mathcal B_R^{-1}$, $B\phi\in[0,1)$) has no loops
+and degree at most $\Delta=2\abs{\mathcal B_R}$. It has a Borel proper colouring
+with $\Delta+1$ colours (\cite[Proposition~4.6]{KST1999}; directly: let
+$Y_n$ be the set of $\phi$ for which the $n$-th rational interval is the first
+one containing $\phi$ and none of its neighbours, and colour
+$Y_1,Y_2,\dots$ in turn greedily). Choose a colour class $C_m$ maximizing
+$\int_{C_m}w_m\,d\mu$, and let $f_m=\ind_{C_m}w_m$, extended by $0$ to $\R$.
+Then $0\le f_m\le1$ and $\int f_m\,d\mu\ge c:=\eta(B_0)/(2\Delta+2)$.
+
+Let $A_1,\dots,A_k\in\mathcal G$ be distinct, and let $m$ exceed all heights
+$D(g_{A_j\circ A_i^{-1}})$. For irrational $\theta$ and every $t$,
+\begin{equation}\label{r:eq-C}
+  \sum_{i=1}^k\ind_{C_m}(A_i\theta)\,\ind_{V_m}\bigl(x_{t-\lambda_{A_i}}(A_i\theta)\bigr)\le1 .
+\end{equation}
+Indeed the points $A_i\theta$ are distinct. If the terms $i\ne j$ both equal
+$1$, then by \eqref{r:eq-B} the two points of $V_m$ are related by
+$g_{A_j\circ A_i^{-1}}$; its height is not in $(R,m]$, so it is at most $R$,
+and then $A_j\circ A_i^{-1}\in\mathcal B_R$ joins the two points $A_i\theta$,
+$A_j\theta$ of $C_m\subset[0,1)$, contradicting the colouring. Integrating
+\eqref{r:eq-C} over $0\le t\le T_m$ and comparing $[-\lambda,T_m-\lambda]$
+with $[0,T_m]$,
+\begin{equation}\label{r:eq-D}
+  \sum_{i=1}^kf_m(A_i\theta)\le1+\frac2{T_m}\sum_{i=1}^k\abs{\lambda_{A_i}} .
+\end{equation}
+
+\emph{Extraction.} Regard $\mu$ as a measure on $[0,1)\subset\R$ and let
+$\tilde\mu=\sum_{A\in\mathcal G}c_AA_*\mu$ with $c_A>0$ summable. Every
+$A\in\mathcal G$ preserves the measure class of $\tilde\mu$, so
+$v\mapsto v\circ A$ is weak-star continuous on $L^\infty(\tilde\mu)$. A
+subsequence of $f_m$ converges weak-star to $f$ with $0\le f\le1$,
+$\int f\,d\mu\ge c$ and $f=0$ a.e.\ off $[0,1)$. Letting $m\to\infty$ in
+\eqref{r:eq-D}, for every finite tuple of distinct $A_i$,
+$\sum_if(A_i\theta)\le1$ for $\tilde\mu$-a.e.\ $\theta$. Let $Z$ be a
+$\mathcal G$-invariant $\tilde\mu$-conull set of irrationals on which all these
+countably many inequalities hold. The set $E=Z\cap\{f>c/2\}$ has
+$\mu(E)\ge c/2$ and meets each $\mathcal G$-orbit in fewer than $2/c$ points.
+Ranking the points of each orbit in $E$ by their order in $[0,1)$ (a Borel
+function, since $\mathcal G$ is countable and acts freely on irrationals),
+some rank class is a $\mathcal G$-separated Borel set of positive measure.
+\end{proof}
+
+For the proof of (ii) we need a dilation identity. For $y\in\ell^2(\Z)$ write
+$\hat y(t)=\sum_ny_ne(nt)$ and $(D_dy)_n=y_{dn}$.
+
+\begin{lemma}\label{r:lem-dilation}
+Let $F$ be a compact $\mathcal G$-separated set and $\mathcal D$ a finite set
+of positive integers. There is an open $U\supset F$ such that each
+$d\in\mathcal D$ is injective on $U$ and the sets $dU$, $d\in\mathcal D$, are
+pairwise disjoint. For such $U$, every $y\in\ell^2(\Z)$ with $\hat y$
+supported in $U$ and all complex $c_d$ satisfy
+\begin{equation}\label{r:eq-E}
+  \Bigl\|\sum_{d\in\mathcal D}c_dD_dy\Bigr\|_2^2=\Bigl(\sum_{d\in\mathcal D}\frac{\abs{c_d}^2}d\Bigr)\|y\|_2^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{r:eq-sep} the compact sets $dF$, $d\in\mathcal D$, are pairwise
+disjoint, and $F\cap(F+j/d)=\emptyset$ for $0<j<d$. By compactness both
+properties persist on a small neighbourhood, as in the proof of
+\cref{cor:aligned-blocks}. For finitely supported $y$ one checks directly that
+$\widehat{D_dy}(t)=d^{-1}\sum_{j<d}\hat y((t+j)/d)$; both sides are bounded
+operators on $L^2$, so the identity holds for all $y\in\ell^2$. If $\hat y$
+vanishes off $U$, at most one term is nonzero for each $t$, so
+$\|D_dy\|_2^2=d^{-2}\int_{dU}\abs{\hat y(\theta_t)}^2dt=\|y\|_2^2/d$ by the
+change of variables $t=d\theta$, and the $D_dy$ are orthogonal because their
+Fourier transforms have disjoint supports $dU$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(ii)}]
+Suppose the strengthened statement fails. Then there are $\delta_0>0$,
+lengths $N\to\infty$ along a sequence, words $x=x^{(N)}\in\mathcal W_N(C)$ and
+$f=f_N\in\mathcal M$ with $\abs{\sum_{n\le N}x_nf(n)}\ge\delta_0N$. Extend $x$
+by zero to $\Z$. Passing to a subsequence, $\abs{\hat x}^2dt/N$ converges
+weakly to a measure $\mu$ of mass at most $1$. By \cref{r:lem-spectral} it
+satisfies \eqref{r:eq-moment} with $K_0=2\pi^2C^2$; we may assume
+$\mu\ne0$, for otherwise $\|x\|_2=o(\sqrt N)$ and Cauchy--Schwarz contradicts
+the choice of $x$.
+
+Fix $\eps>0$. By \cref{conj:transversal} applied to $\mu/\mu(\T)$ (and
+rational points being null) there are pairwise disjoint compact
+$\mathcal G$-separated sets $F_1,\dots,F_J$ with
+$\mu(\T\setminus\bigcup F_j)\le\eps^2$. \emph{With $J$ fixed}, choose a
+finite set of primes $\mathcal P$ with $\Lambda=\sum_{p\in\mathcal P}1/p$ so
+large that $J(2\sqrt\Lambda+2)/\Lambda<\eps$. Then choose pairwise disjoint
+open $U_j\supset F_j$ as in \cref{r:lem-dilation} with $\mathcal D=\mathcal P$,
+and smooth $\psi_j:\T\to[0,1]$ supported in $U_j$ with $\psi_j=1$ on $F_j$.
+Define $y_j$ by $\hat y_j=\psi_j\hat x$, so $y_j=x*\kappa_j$ with $\kappa_j$ the
+rapidly decreasing Fourier coefficients of $\psi_j$, and $\|y_j\|_2\le\sqrt N$.
+Since $0\le1-\sum_j\psi_j\le\ind_{\T\setminus\bigcup F_j}$,
+\[
+  \limsup\frac1N\Bigl\|x-\sum_jy_j\Bigr\|_2^2
+  =\int\Bigl(1-\sum_j\psi_j\Bigr)^2d\mu\le\eps^2 .
+\]
+For $n\notin[1,N]$ at distance $s$ from $[1,N]$,
+$\abs{y_{j,n}}\le\sum_{\abs k\ge s}\abs{\kappa_j(k)}$; these tails are square
+summable, so $\|\ind_{\Z\setminus[1,N]}y_j\|_2=O_{\psi_j}(1)$.
+
+Fix $j$, write $y=y_j$, $z=\ind_{[1,N]}y$ and $\omega(n)=\#\{p\in\mathcal P:p\mid n\}$.
+Counting multiples,
+\[
+  \sum_{n\le N}(\omega(n)-\Lambda)^2\le N\Lambda+2\Lambda\abs{\mathcal P},\qquad
+  \sum_{n\le N}\#\{p\in\mathcal P:p^2\mid n\}^2\le N\Bigl(s+s^2\Bigr)\le N,
+\]
+where $s=\sum_p p^{-2}<1/2$; the first is the Tur\'an--Kubilius computation.
+Now
+\[
+  \Lambda\sum_nz_nf(n)=\sum_nz_nf(n)\omega(n)+\sum_nz_nf(n)(\Lambda-\omega(n)),
+\]
+and by Cauchy--Schwarz the second sum is at most
+\[
+  \|z\|_2\sqrt{N\Lambda+O_{\mathcal P}(1)}\le N\sqrt{\Lambda+o(1)} .
+\]
+The first equals $\sum_{p\in\mathcal P}\sum_mz_{pm}f(pm)$. Replacing $f(pm)$
+by $f(p)f(m)$ is exact unless $p\mid m$, in which case $p^2\mid pm$; by
+Cauchy--Schwarz and the second count the total change is at most
+$2\|z\|_2\sqrt N\le2N$. What remains is
+\[
+  \sum_{m\le N}f(m)\sum_{p\in\mathcal P}f(p)z_{pm},
+\]
+which is at most $\sqrt N\,\|\sum_pf(p)D_pz\|_2$. By \eqref{r:eq-E} and the
+tail bound,
+$\|\sum_pf(p)D_pz\|_2\le\|\sum_pf(p)D_py\|_2+\sum_p\|D_p(y-z)\|_2\le\sqrt{\Lambda N}+O_{\mathcal P,\psi_j}(1)$.
+Collecting terms, uniformly in $f\in\mathcal M$,
+\[
+  \limsup_N\frac1N\Bigl|\sum_{n\le N}y_{j,n}f(n)\Bigr|\le\frac{2\sqrt\Lambda+2}\Lambda .
+\]
+Finally
+$\frac1N\abs{\sum_{n\le N}x_nf(n)}\le\frac1{\sqrt N}\|x-\sum_jy_j\|_2+\sum_j\frac1N\abs{\sum_{n\le N}y_{j,n}f(n)}$,
+whose $\limsup$ is at most $\eps+J(2\sqrt\Lambda+2)/\Lambda<2\eps$. Taking
+$\eps<\delta_0/2$ gives a contradiction.
+\end{proof}
+
+\begin{remark}[Why finite prime sets do not suffice]\label{r:rem-finite-insufficient}
+In the proof of (ii) the number $J$ of pieces is fixed by $\mu$ and $\eps$
+\emph{before} the prime set $\mathcal P$ is chosen, and the saving
+$J/\sqrt\Lambda$ requires $\Lambda=\sum_{p\in\mathcal P}1/p\to\infty$. A finite-prime
+input, whether \cref{thm:rigidity-finite} or its projective form in
+\cref{r:rem-projective-finite}, only produces pieces adapted to a fixed $S$,
+with no control on their number as $S$ grows; and translations alone never
+give the disjointness of the images $pU$, $qU$ in \cref{r:lem-dilation},
+which is a statement about the affine relation $p\theta\equiv q\phi$. This is why the proof uses \cref{hyp:hecke} for all primes at once.
+\end{remark}
+
+\begin{remark}\label{r:rem-cond-variants}
+Under \cref{conj:transversal} the proof of (ii) also shows that every weak
+limit of $\abs{\hat v_N}^2dt/N$, where $v_N$ is the restriction to $[1,N]$ of
+an arbitrary $f_N\in\mathcal M$, gives zero mass to every compact
+$\mathcal G$-separated set, and so is mutually singular with every measure
+satisfying \eqref{r:eq-moment}. For a single point the conclusion of (ii) is
+consistent with the theorem of Daboussi and Delange \cite{DaboussiDelange}.
+Replacing $f(n)$ by $f(an+b)$ for fixed $a\ge1$ and $0\le b\le BN$ reduces to
+the stated case by placing $x_n$ at position $an+b$, which does not change
+$C$.
+\end{remark}

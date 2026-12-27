@@ -21,10 +21,10 @@ The original question folders contain the arguments, programs and supporting not
 
 ## Verification and credit
 
-The [companion files for Erdős problem 177](erdos-177/) include the Lean lemmas and Python checks for the paper on square-root progression discrepancy. The two-color endpoint remains open.
+The [preprint on Erdős problem 177](erdos-177/) includes the [paper](erdos-177/Endpoint-Counting.pdf), its LaTeX source, Lean lemmas and Python checks. The two-color square-root endpoint remains open.
 
 A checked theorem can answer only part of a question. Entries distinguish the stated result, selected formal lemmas, computational checks and outstanding hypotheses. See [how to read the verification labels](https://devsingh05.github.io/math/about/).
 
 The research used AI assistance. Treat manuscripts without independent review as preprints. Earlier solutions are credited in the individual notes. See the [priority corrections](corrections-2026-12-06/) and [report an error or earlier work](https://github.com/DevSingh05/math/issues).
 
-The original notes and code in this repository use the [MIT licence](LICENSE). Tensor papers and their figures are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by Dev Pratap Singh. See the [site build guide](research-site/) for publication details.
+The original notes and code in this repository use the [MIT licence](LICENSE). The Erdős 177 preprint and its TeX source, tensor papers and their figures are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by Dev Pratap Singh. See the [site build guide](research-site/) for publication details.

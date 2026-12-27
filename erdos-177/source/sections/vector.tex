@@ -1,0 +1,1095 @@
+% ======================================================================
+% PART II.  The vector endpoint
+% ======================================================================
+\providecommand{\norm}[1]{\lVert #1\rVert}
+
+\section{The vector endpoint}\label{sec:vector}
+
+Throughout this part $\dist{t}$ is the distance from $t\in\R$ to the nearest
+integer, $e(t)=\exp(2\pi i t)$, and $\T=\R/\Z$ carries Haar probability.
+For $m\ge1$ put $D_m(t)=\sum_{j=0}^{m-1}e(jt)$, so that
+\begin{equation}\label{v:eq:dirichlet}
+  \abs{D_m(t)}\le \frac{1}{2\dist{t}}\qquad(t\notin\Z),
+\end{equation}
+since $\abs{D_m(t)}=\abs{\sin(\pi mt)}/\abs{\sin(\pi t)}$ and
+$\abs{\sin\pi t}\ge2\dist{t}$.
+
+What remains of the endpoint problem if the signs can point in different
+directions? A probability measure on the circle gives unit vectors by taking
+the real and imaginary parts of $e(nt)$ in $L^2$. By \eqref{v:eq:dirichlet},
+it suffices to bound a single integral for each step $d$. The same measure
+must work for every step.
+
+\begin{theorem}\label{thm:vector-measure}
+For every $\eta>0$ there are a probability measure $\sigma$ on $\T$ and constants
+$C_0,c>0$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\supp\sigma$ is a compact set of badly approximable numbers: there is
+  $A$ such that every point of $\supp\sigma$, or its negative modulo one, has
+  all continued-fraction digits in $\{1,\dots,A\}$.
+\item $\sigma$ is symmetric \textup{(}$\sigma(-E)=\sigma(E)$\textup{)},
+  $\sigma(I)\le C_0\abs I^{\delta}$ for every arc $I$, where $\delta>1-\eta$,
+  and $\supp\sigma$ has Hausdorff dimension $\delta$. In particular $\sigma$ is
+  nonatomic.
+\item For every integer $d\ge1$,
+  \begin{equation}\label{v:eq:main-moment}
+    \int_{\T}\frac{d\sigma(t)}{\dist{dt}^2}\le C_0\,d .
+  \end{equation}
+\item $\abs{\widehat\sigma(n)}\le C_0\exp\bigl(-c(\log(2+\abs n))^{1/3}\bigr)$
+  for all $n\in\Z$.
+\end{enumerate}
+\end{theorem}
+
+The unreviewed working draft of Davis dated 12 December 2026
+\cite{DavisVectorDraft} contains an argument for the vector endpoint and its
+inverse-square estimate. It uses full shells of continued fractions over a
+large alphabet, bilinear minor-arc estimates, a lattice count using the Weil
+bound, scalar renewal with congruence mixing, and deletion of overloaded
+cylinders. The converse in \cref{prop:vector-optimal}\,(a) and optimality
+also appear there. The entropy argument of \cite{DavisCollection} gives the
+necessary spectral condition \eqref{v:eq:spectral-test}.
+We develop this approach in detail, keeping the quantitative Fourier decay
+in part~(iv) for the local sign construction. In particular we give the
+full-shell estimate in \cref{prop:minor-arcs}, the all-modulus contraction in
+\cref{v:lem:contraction} and the simultaneous deletions in \cref{sec:v:construction}.
+
+\begin{corollary}\label{cor:vector-sums}
+Let $\sigma$ be as in \cref{thm:vector-measure} and put
+$v_n(t)=(\cos2\pi nt,\sin2\pi nt)\in L^2(\sigma;\R^2)$ for $n\ge0$. These are unit
+vectors, and for all $a\ge0$ and $m,d\ge1$,
+\[
+  \Bigl\|\sum_{j=0}^{m-1}v_{a+jd}\Bigr\|\le\tfrac12\sqrt{C_0\,d}.
+\]
+Equivalently, the real stationary kernel $G(h)=\widehat\sigma(h)$ is positive
+semidefinite on every finite set of integers, has $G(0)=1$, and satisfies
+$\sum_{i,j\in P}G(i-j)\le C_0d/4$ for every finite progression $P$ of step $d$.
+\end{corollary}
+
+\begin{proof}
+Identify $\R^2$ with $\CC$. Then $\norm{\sum_{j<m}v_{a+jd}}^2
+=\int\abs{D_m(dt)}^2\,d\sigma(t)\le\frac14\int\dist{dt}^{-2}d\sigma$ by
+\eqref{v:eq:dirichlet}; $\sigma$ has no atoms, so $dt\notin\Z$ for
+$\sigma$-almost every $t$. Apply \eqref{v:eq:main-moment}. The inner products
+are $\langle v_i,v_j\rangle=\int\cos(2\pi(i-j)t)\,d\sigma=\widehat\sigma(i-j)$,
+the last equality by symmetry.
+\end{proof}
+
+\begin{proposition}\label{prop:vector-optimal}
+Let $(u_n)_{n\ge0}$ be unit vectors in a real Hilbert space and
+$H\colon\N\to[0,\infty)$ a function with
+$\norm{\sum_{j<m}u_{a+jd}}\le H(d)$ for all $a\ge0$ and $m,d\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is a probability measure $\lambda$ on $\T$ such that for every $d\ge1$
+  \begin{equation}\label{v:eq:spectral-test}
+    \lambda\{t: dt\in\Z\}=0\qquad\text{and}\qquad
+    \int_{\T}\frac{d\lambda(t)}{\dist{dt}^2}\le 2\pi^2H(d)^2 .
+  \end{equation}
+\item $\sum_{d\le Q}H(d)^2\ge Q^2/(2\pi^2)$ for every $Q\ge1$. In particular
+  $\limsup_{d\to\infty}H(d)/\sqrt d\ge1/\pi$, so a bound $H(d)=o(\sqrt d)$ is
+  impossible.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Work in the complexification and put $F_M(t)=\sum_{n<M}u_ne(nt)$. Since
+$\int_{\T}\norm{F_M(t)}^2dt=M$ by Parseval, the measure
+$\lambda_M=M^{-1}\norm{F_M(t)}^2dt$ is a probability. Let $\lambda$ be a weak-$*$ limit of a subsequence.
+
+Fix $m,d\ge1$. Then
+$F_M(t)\overline{D_m(dt)}=\sum_k e(kt)\,w_k$ with
+$w_k=\sum_{j<m,\ 0\le k+jd<M}u_{k+jd}$. Each $w_k$ is a sum over a
+progression of step $d$ starting at a nonnegative index, so
+$\norm{w_k}\le H(d)$, and $w_k\neq0$ for at most $M+md$ values of $k$. Parseval
+gives $\int\abs{D_m(dt)}^2d\lambda_M\le(1+md/M)H(d)^2$, and in the limit
+$\int\abs{D_m(dt)}^2d\lambda\le H(d)^2$. On $\{dt\in\Z\}$ the integrand is
+$m^2$, so this set is $\lambda$-null. For $dt\notin\Z$,
+$\abs{D_m(dt)}^2=\abs{1-e(mdt)}^2/\abs{1-e(dt)}^2$, whose Ces\`aro mean over
+$m\le M'$ tends to $2/\abs{1-e(dt)}^2$ as $M'\to\infty$. Fatou's lemma and
+$\abs{1-e(x)}\le2\pi\dist x$ give \eqref{v:eq:spectral-test}.
+
+For (b), Dirichlet's theorem gives for every $t$ some $1\le d\le Q$ with
+$\dist{dt}<1/Q$, hence $\sum_{d\le Q}\dist{dt}^{-2}\ge Q^2$ wherever the terms
+are finite. Integrating against $\lambda$ and using (a),
+$2\pi^2\sum_{d\le Q}H(d)^2\ge Q^2$. If $H(d)^2\le\kappa d$ for $d\ge d_0$, the
+left side is at most $O_{d_0}(1)+\pi^2\kappa Q(Q+1)$, which forces
+$\kappa\ge1/\pi^2$.
+\end{proof}
+
+Thus \cref{cor:vector-sums} is optimal up to the constant even among all
+Hilbert-space relaxations. It also limits lower-bound methods for signs: an
+argument that uses only stationarity, positive semidefiniteness, unit diagonal
+and the progression second moments $\sum_{i,j\in P}G(i-j)\ll d$ cannot rule out
+endpoint signings, because the kernel of \cref{cor:vector-sums} satisfies all
+of these.
+
+The measure itself is not the spectrum of a sign process.
+
+\begin{corollary}\label{cor:bsw}
+No finite-valued wide-sense stationary process $(X_n)_{n\in\Z}$ has spectral
+measure $c\,\sigma$ with $c>0$, for $\sigma$ as in \cref{thm:vector-measure}.
+\end{corollary}
+
+\begin{proof}
+Every point of $\supp\sigma$ lies at distance at least $1/(A+2)$ from $0$ by
+\cref{v:lem:cylinders}\,(a) below, so $\supp\sigma\neq\T$. By
+\cite[Theorem~3]{BSW}, a finite-valued wide-sense stationary process whose
+spectral measure has support different from $\T$ is periodic. The spectral
+measure of a periodic process is supported on finitely many roots of unity,
+whereas $\sigma$ has no atoms.
+\end{proof}
+
+We prove \cref{thm:vector-measure} in \crefrange{sec:v:cf}{sec:v:construction}.
+\Cref{sec:v:cf} collects facts about continued fractions with bounded digits.
+\Cref{sec:v:minor,sec:v:major} estimate the exponential sum over a full shell of
+continued-fraction denominators on the minor and major arcs.
+\Cref{sec:v:construction} deletes overloaded cylinders and proves the theorem.
+
+% ----------------------------------------------------------------------
+\section{Continued fractions with bounded digits}\label{sec:v:cf}
+
+Fix an integer $A\ge2$. For $a\in\{1,\dots,A\}$ let
+$g_a=\begin{pmatrix}0&1\\1&a\end{pmatrix}$, acting on $[0,1]$ by
+$g_a\cdot t=1/(a+t)$. Let $\mathcal P=\{g_ag_b\}$ be the set of \emph{digit pairs}
+and $\Gamma$ the monoid generated by $\mathcal P$, that is, all products of an even
+number of the $g_a$, including the identity. A product of two words is read as
+a concatenation, and $g$ is a \emph{prefix} of $g'$ if $g'=gh$ with $h\in\Gamma$.
+Note $g_ag_b=L_aT_b$ with
+$L_a=\begin{pmatrix}1&0\\a&1\end{pmatrix}$, $T_b=\begin{pmatrix}1&b\\0&1\end{pmatrix}$.
+
+For $g=\begin{pmatrix}g_{11}&g_{12}\\g_{21}&g_{22}\end{pmatrix}\in\Gamma$ write
+$\abs g=g_{22}$, $g\cdot t=(g_{11}t+g_{12})/(g_{21}t+g_{22})$ and
+$J_g(t)=g_{21}t+g_{22}$. Then $\det g=1$ and $\abs{(g\cdot t)'}=J_g(t)^{-2}$.
+Let $K$ be the set of irrationals $[0;a_1,a_2,\dots]$ with all $a_i\le A$, let
+$\delta=\delta_A=\dim_HK$, and for $g\in\Gamma$ put $I_g=g\cdot[0,1]$ and
+$K_g=g\cdot K$. If $g=g_{a_1}\cdots g_{a_{2n}}$ then $K_g$ is the set of points
+of $K$ whose expansion begins with $a_1,\dots,a_{2n}$, and $K_g=K\cap I_g$.
+
+By \cite{Hensley1992}, $1-\delta_A=6/(\pi^2A)+O(\log A/A^2)$; see also
+\cite[Remark~1.11]{BourgainKontorovich}. In particular $\delta_A\to1$, and we
+fix $A$ so large that
+\begin{equation}\label{v:eq:delta}
+  \delta>1-10^{-7}.
+\end{equation}
+This requires an alphabet of size of order $10^7$; nothing depends on its
+precise value. All implied constants in this part may depend on $A$ and on the
+cutoffs $\psi,\chi$ fixed below, and on nothing else unless indicated.
+
+\begin{lemma}\label{v:lem:matrices}
+Let $g,h\in\Gamma$ and $t\in[0,1]$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The entries of $g$ are nonnegative and $\abs g$ is a largest entry.
+  If $g\ne1$, then $g_{11}\le g_{21}$, $g_{12}\le g_{22}$ and every entry
+  is at least $\abs g/(A+1)^2$.
+\item $\abs g\abs h\le\abs{gh}\le2\abs g\abs h$; if $h\in\mathcal P$ then
+  $2\abs g\le\abs{gh}\le2(1+A^2)\abs g$.
+\item $J_{gh}(t)=J_g(h\cdot t)J_h(t)$ and $\abs g\le J_g(t)\le2\abs g$.
+\item If $g$ is a product of $n$ digit pairs then
+  $\abs{(g\cdot t)'}\le4^{-n}$, and $\abs{J_g'(t)/J_g(t)}\le1$.
+\item Let $z=(u,Z)^t$ be a primitive integer vector with $0\le u\le Z$,
+  $Z\ge1$. Then $gz$ is primitive, $0\le(gz)_1\le(gz)_2$ and
+  $Z\abs g\le(gz)_2=ZJ_g(u/Z)\le2Z\abs g$. The maps $g\mapsto gz$ and
+  $g\mapsto(g_{21},g_{22})$ are injective on $\Gamma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $g=1$ parts (a)--(d) follow directly from the definitions. For $g=g_{a_1}\cdots g_{a_k}$ with $k\ge2$ one has
+$g=\begin{pmatrix}p_{k-1}&p_k\\q_{k-1}&q_k\end{pmatrix}$, where $p_j/q_j$ are the
+convergents of $[0;a_1,\dots,a_k]$. Since $q_{j-1}\le q_j\le(A+1)q_{j-1}$,
+$p_j\le q_j$ and $p_j/q_j\ge1/(a_1+1)$ for $j\ge1$, (a) follows. Part (b) follows
+from $(gh)_{22}=g_{21}h_{12}+g_{22}h_{22}$ and (a), with
+$\abs{g_ag_b}=1+ab\in[2,1+A^2]$. Part (c) is the chain rule for the
+second coordinate of $g\begin{pmatrix}t\\1\end{pmatrix}$, together with (a).
+For (d), a digit pair $g_ag_b=\begin{pmatrix}1&b\\a&1+ab\end{pmatrix}$ has
+$J\ge2$ on $[0,1]$, so its derivative is at most $1/4$; also
+$J_g'/J_g=g_{21}/(g_{21}t+g_{22})\le1$.
+In (e), primitivity follows from $\det g=1$. The inequalities hold directly for $g=1$ and follow from (a) and (c) otherwise.
+For injectivity: $g_{21}/g_{22}=q_{2n-1}/q_{2n}=[0;a_{2n},\dots,a_1]$, and a
+rational number has at most one continued-fraction expansion of each length
+parity, so $g\mapsto(g_{21},g_{22})$ is injective. Similarly fix an expansion
+$u/Z=[0;b_1,\dots,b_l]$ (empty if $u=0$, and $[0;1]$ if $u=Z=1$). The ratio
+$(gz)_1/(gz)_2=g\cdot(u/Z)=[0;a_1,\dots,a_{2n},b_1,\dots,b_l]$ has length of the
+parity of $l$, so it determines $a_1,\dots,a_{2n}$; as $gz$ is primitive with
+positive second coordinate, it determines $g$.
+\end{proof}
+
+\begin{lemma}\label{v:lem:cylinders}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $K\subset[1/(A+1),\,1-1/(A+2)]$, and for $g\in\Gamma$ and $t\in K_g$ the
+  distance from $t$ to the endpoints of $I_g$ is at least
+  $1/(4(A+2)\abs g^2)$. The interval $I_g$ has length between
+  $1/(2\abs g^2)$ and $1/\abs g^2$.
+\item If neither of $g,h\in\Gamma$ is a prefix of the other then $K_g\cap
+  K_h=\emptyset$ and $I_g,I_h$ have disjoint interiors.
+\item For every $t\in K$ and integer $d\ge1$, $\dist{dt}\ge1/((A+2)d)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A point $[0;a_1,\dots]$ lies between $1/(a_1+1)$ and
+$1/(a_1+1/(A+1))$. If $t=g\cdot s$ with $s\in K$ then $s,1-s\ge1/(A+2)$ and
+$\abs{(g\cdot\,)'}\ge(2\abs g)^{-2}$ on $[0,1]$ by
+\cref{v:lem:matrices}\,(c); the length of $I_g$ is
+$1/(g_{22}(g_{21}+g_{22}))$. (b) is the usual nesting of cylinder intervals.
+(c) Let $p$ be the integer nearest to $dt$. If $\abs{t-p/d}\ge1/(2d^2)$ we are
+done. Otherwise, by Legendre's theorem \cite[Theorem~19]{Khinchin}, $p/d$ in
+lowest terms is a convergent $p_k/q_k$ of $t$, and $d=lq_k$ for some $l\ge1$.
+By the standard identity
+$\abs{q_kt-p_k}=1/(q_kt_{k+1}+q_{k-1})$ with $t_{k+1}=[a_{k+1};a_{k+2},\dots]
+<A+1$, we get $\abs{q_kt-p_k}\ge1/((A+2)q_k)$ and hence
+$\dist{dt}=l\abs{q_kt-p_k}\ge l^2/((A+2)d)$.
+\end{proof}
+
+\subsection*{The conformal measure}
+The digit-pair maps $g_ag_b$, $a,b\le A$, are uniform contractions of $[0,1]$
+(their derivatives are at most $1/4$ in modulus), so they form a finite conformal
+iterated function system with limit set $K$ (up to the countable set of rationals,
+which is $\mathcal H^\delta$-null), and $0<\mathcal H^\delta(K)<\infty$ by \cite[Lemma~3.14]{MauldinUrbanski1996}
+(conformality of the resulting measure is \cite[Theorem~6]{Hofbauer1992}, as explained
+in \cite[\S6.7]{JordanSahlsten}), and the normalized restriction
+\[
+  \nu=\mathcal H^\delta(K)^{-1}\,\mathcal H^\delta|_K
+\]
+is a $\delta$-conformal probability for the Gauss map: $\int\mathcal L_1f\,d\nu
+=\int f\,d\nu$ for bounded Borel $f$, where $\mathcal L_1f(t)=\sum_{a\le
+A}(a+t)^{-2\delta}f(g_a\cdot t)$. Applying this to $f=\ind_{g_a\cdot E}$ and
+iterating with the chain rule gives
+\begin{equation}\label{v:eq:conformal}
+  \nu(g\cdot E)=\int_EJ_g^{-2\delta}\,d\nu\qquad(g\in\Gamma,\ E\subset K\ \text{Borel}).
+\end{equation}
+
+For $T\ge1$ let $\Gamma^*_T$ be the set of \emph{first crossings} of $T$: the
+$g\in\Gamma$ with $\abs g\ge T$ all of whose proper prefixes in $\Gamma$ have
+norm less than $T$.
+
+\begin{lemma}\label{v:lem:measure}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $(2\abs g)^{-2\delta}\le\nu(K_g)\le\abs g^{-2\delta}$ for $g\in\Gamma$.
+\item $\Gamma^*_T$ is prefix-free, $T\le\abs g\le2(1+A^2)T$ on it,
+  $\{K_g:g\in\Gamma^*_T\}$ partitions $K$, and
+  $\#\Gamma^*_T\le(4(1+A^2)T)^{2\delta}$.
+\item $\#\{g\in\Gamma:H\le\abs g<2H\}\le(4H)^{2\delta}$, and hence
+  $\#\{g\in\Gamma:\abs g\le H\}\ll H^{2\delta}$, for $H\ge1$.
+\item $\nu(I)\ll\abs I^{\delta}$ for every interval $I$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is \eqref{v:eq:conformal} with $E=K$ and \cref{v:lem:matrices}\,(c).
+(b) Every point of $K$ has even prefixes of unbounded norm, the first of norm
+$\ge T$ is unique, and one more digit pair multiplies the norm by at most
+$2(1+A^2)$. The count follows from (a) and disjointness. (c) If $g$ is a proper
+prefix of $g'$ then $\abs{g'}\ge2\abs g$ by \cref{v:lem:matrices}\,(b), so the
+words in the range are prefix-free; use (a). (d) Let $\abs I=\ell\le1$ and
+$T=\ell^{-1/2}$. The intervals $I_g$, $g\in\Gamma^*_T$, have disjoint interiors
+and length at least $\ell/(8(1+A^2)^2)$, so $O(1)$ of them meet $I$, each of
+$\nu$-mass at most $T^{-2\delta}=\ell^\delta$.
+\end{proof}
+
+\subsection*{The transfer operator}
+Let $\mathcal L_0f(t)=\sum_{h\in\mathcal P}J_h(t)^{-2\delta}f(h\cdot t)$ act on
+$C^1([0,1])$. We need a strictly positive function $\phi_0$ on the whole
+interval satisfying $\mathcal L_0\phi_0=\phi_0$. Here is a direct construction.
+By \eqref{v:eq:conformal} and the partition of $K$ into $K_h$ for $h\in\mathcal P$,
+we have $\int\mathcal L_0 f\,d\nu=\int f\,d\nu$. In particular
+$F_n=\mathcal L_0^n1$ has integral one. It is the sum of $J_w^{-2\delta}$
+over words of $n$ digit pairs. By \cref{v:lem:matrices}\,(c), each summand
+varies by a factor at most $2^{2\delta}$ on $[0,1]$, so
+$2^{-2\delta}\le F_n\le2^{2\delta}$. Since $J_w$ is affine and
+$\abs{J'_w/J_w}\le1$, the absolute values of the first two derivatives of each
+summand are bounded by a constant times that summand. Thus $(F_n)$ is bounded
+in $C^2$. By Arzel\`a--Ascoli a subsequence of
+$N^{-1}\sum_{n<N}F_n$ converges in $C^1$ to a strictly positive $\phi_0$.
+Applying $\mathcal L_0-I$ to these averages gives $(F_N-1)/N\to0$ in $C^1$,
+as required.
+
+\subsection*{The renewal input}
+We use one external counting theorem, in the following form.
+
+\begin{theorem}[Magee--Oh--Winter]\label{v:thm:mow}
+There are $\eps_0>0$ and a set $I_*\subset[0,1]$ with $h\cdot[0,1]\subset I_*$
+for every product $h$ of two digit pairs, such that the following holds. For
+$t\in I_*$ and $g\in\Gamma$ put
+\[
+  \tau_g(t)=2\log J_g(t)+\log\bigl(1+(g\cdot t)^2\bigr)-\log(1+t^2).
+\]
+For every nonnegative $p\in C^1([0,1])$ and $t\in I_*$ there is $C(t,p)\ge0$,
+linear in $p$, with $\sup_{t\in I_*}C(t,1)<\infty$, such that uniformly in
+$t\in I_*$ and $s\ge0$
+\begin{equation}\label{v:eq:renewal}
+  \sum_{g\in\Gamma:\ \tau_g(t)\le s}p(g\cdot t)
+  =C(t,p)\,e^{\delta s}+O\bigl(e^{(\delta-\eps_0)s}\norm{p}_{C^1}\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{remark}\label{v:rem:mow}
+In the notation of \cite{MageeOhWinter}, $\Gamma$ is the semigroup of
+\S2.1 (case II, continued fractions), $I_*$ is the corresponding domain,
+$\tau_g$ is the Cayley distortion of \cite[Definition~7]{MageeOhWinter}, and the
+left side of \eqref{v:eq:renewal} is the counting function of
+\cite[\S3.2]{MageeOhWinter} at modulus $q=1$. The asymptotic is
+\cite[Lemma~16]{MageeOhWinter} at $q=1$ followed by the positivity argument in
+the proof of \cite[Proposition~17]{MageeOhWinter}, which requires nonnegative
+weights. We note that \cite[Lemma~16]{MageeOhWinter} is stated there without
+proof, as a straightforward adaptation of \cite[Proposition~10.2]{BGS}
+(Proposition~3 in arXiv:0912.5021). We use it only at modulus one; all congruence information below comes
+from \cref{v:lem:contraction} instead.
+\end{remark}
+
+% ----------------------------------------------------------------------
+\section{Minor arcs for a full shell}\label{sec:v:minor}
+
+Fix once and for all $\psi\in C_c^\infty((0,\infty))$ with $0\le\psi\le1$,
+$\psi=1$ on $[1,2]$ and $\supp\psi\subset[1/2,4]$. This single cutoff is used in
+this section and in \cref{sec:v:major,sec:v:construction}. Let $N\ge2$ be real
+and let $z=(u,Z)^t$ be primitive with $0\le u\le Z$ and
+$1\le Z\le N^{1/10000}$. Put
+\begin{equation}\label{v:eq:shell}
+  m_g=e_2^tgz,\qquad
+  \mathcal S(\theta)=\sum_{g\in\Gamma}\psi(m_g/N)\,e(\theta m_g),\qquad
+  W=(N/Z)^{2\delta}.
+\end{equation}
+By \cref{v:lem:matrices}\,(e) only $g$ with $N/(4Z)\le\abs g\le4N/Z$
+contribute, so by \cref{v:lem:measure}\,(c) there are $O(W)$ terms. For
+$B\ge1$ let $\mathfrak M_B\subset\T$ be the union of the arcs
+$\abs{\theta-a/q}\le B/N$ over reduced fractions with $q\le B$.
+
+\begin{proposition}\label{prop:minor-arcs}
+Uniformly for $2\le B\le N^{0.03}$ and $z$ as above,
+\[
+  \int_{\T\setminus\mathfrak M_B}\abs{\mathcal S(\theta)}^2\,d\theta
+  \ll W^2N^{-1}B^{-1/4}.
+\]
+\end{proposition}
+
+The point is that $\mathcal S$ runs over the \emph{full} shell. A bound for a
+large selected subfamily of words would not suffice for the deletions in
+\cref{sec:v:construction}, where a fixed probability measure must be trimmed.
+
+\subsection{Exact factorizations}
+Let $1<X\le c_1N/Z$, for a small constant $c_1$ depending on $A$.
+Every $g$ with $\psi(m_g/N)\ne0$ has $\abs g\ge N/(4Z)\ge X$, so it has a unique
+prefix $g_1\in\Gamma^*_X$, and $g=g_1g_2$ with
+$N/(16(1+A^2)XZ)\le\abs g/(2\abs{g_1})\le\abs{g_2}\le\abs g/\abs{g_1}\le4N/(XZ)$
+by \cref{v:lem:matrices}\,(b). Conversely $(g_1,g_2)\mapsto
+g_1g_2$ is injective on $\Gamma^*_X\times\Gamma$, since $g_1$ is recovered as
+the first crossing of $X$ inside $g_1g_2$. Hence, with
+$\Gamma_2=\{h\in\Gamma:N/(16(1+A^2)XZ)\le\abs h\le4N/(XZ)\}$,
+\begin{equation}\label{v:eq:two-factor}
+  \mathcal S(\theta)=\sum_{g_1\in\Gamma^*_X}\sum_{g_2\in\Gamma_2}
+  \psi\bigl(\langle x,y\rangle/N\bigr)\,e\bigl(\theta\langle x,y\rangle\bigr),
+  \qquad x=g_1^te_2,\ y=g_2z,
+\end{equation}
+where products not in the support simply have weight zero. Here
+$x=(g_{1,21},g_{1,22})^t$ has entries in $[X/(A+1)^2,\,2(1+A^2)X]$, and
+$N/(16(1+A^2)X)\le y_2\le8N/X$, $0\le y_1\le y_2$. Both maps are injective by \cref{v:lem:matrices}\,(e).
+Similarly, if $Y>1$ and $XY\le c_1N/Z$ we may cut a second first crossing of $Y$ from
+$g_1^{-1}g$ and obtain three factors $g=g_1g_2g_3$ with $g_1\in\Gamma^*_X$,
+$g_2\in\Gamma^*_Y$ and $\abs{g_3}\ll N/(XYZ)$, again exactly once each.
+
+The amplitude in \eqref{v:eq:two-factor} is $\psi(\langle x/X,\,yX/N\rangle)$.
+The vectors $x/X$ and $yX/N$ lie in fixed boxes. Multiply
+$\Psi(\xi,\zeta)=\psi(\langle\xi,\zeta\rangle)$ by smooth cutoffs equal to one on
+these boxes and expand in a Fourier series on a larger periodic box. Since the
+result is smooth, its Fourier coefficients have absolutely convergent sum,
+bounded in terms of $A$ and $\psi$. Each term is a product
+$\lambda_x\nu_y$ of unimodular weights depending on $x$, $y$, $X$, $N$ but not
+on $\theta$. Hence every estimate below for sums of $\abs{\mathcal S}$ follows
+from the same estimate, uniform in the weights, for
+\begin{equation}\label{v:eq:bilinear}
+  \mathcal B(\theta)=\sum_{x,y}\lambda_x\nu_y\,e(\theta\langle x,y\rangle),
+  \qquad\abs{\lambda_x},\abs{\nu_y}\le1 .
+\end{equation}
+In the three-factor case we fix $g_3$, put $\eta=g_3z$ and $y=g_2\eta$, apply
+the same expansion, and sum over $g_3$ by the triangle inequality.
+
+\begin{lemma}\label{v:lem:cs}
+Let the $x$ range over a set of at most $U$ integer vectors with
+$\abs x_\infty\le C'X$, and let $y$ range over a finite family of vectors in
+$\Z^2$. There is $c_2>0$ depending only on $C'$ such that for every finite set
+$\Theta\subset\T$,
+\[
+  \sum_{\theta\in\Theta}\abs{\mathcal B(\theta)}
+  \ll U^{1/2}X\,\Bigl(\#\bigl\{(\theta,\theta',y,y'):
+  \dist{\theta y-\theta'y'}_{\T^2}<c_2/X\bigr\}\Bigr)^{1/2},
+\]
+where $\dist\cdot_{\T^2}$ is the sup-distance to $\Z^2$. The same holds if
+$y$ is restricted to any subset, and in particular to each of a bounded number
+of patches of diameter $\eps N/X$, for any fixed $\eps>0$.
+\end{lemma}
+
+\begin{proof}
+Choose unimodular $c_\theta$ with $c_\theta\mathcal B(\theta)=\abs{\mathcal
+B(\theta)}$. By Cauchy--Schwarz in $x$,
+\[
+  \Bigl(\sum_\theta\abs{\mathcal B(\theta)}\Bigr)^2\le U\sum_{x}
+  \Bigl|\sum_{\theta,y}c_\theta\nu_ye(\langle x,\theta y\rangle)\Bigr|^2 .
+\]
+Let $\varphi$ be a Schwartz function on $\R^2$ with $\varphi(0)\ne0$ and
+$\widehat\varphi$ supported in $\abs\xi_\infty\le c_2/2$. Then
+$\abs\varphi^2$ has Fourier transform supported in $\abs\xi_\infty\le c_2$, and
+after rescaling the argument and the height we obtain $\Phi\ge0$ with
+$\Phi\ge1$ on $[-C',C']^2$ and $\widehat\Phi$ supported in
+$\abs\xi_\infty\le c_2$. Majorize the sum over $x$ by
+$\sum_{x\in\Z^2}\Phi(x/X)$ and expand the square. By Poisson summation,
+$\sum_{x\in\Z^2}\Phi(x/X)e(\langle x,v\rangle)=X^2\sum_{k\in\Z^2}
+\widehat\Phi(X(k-v))$, which vanishes unless $\dist v_{\T^2}<c_2/X$ and is
+$O(X^2)$ in any case. Taking $v=\theta y-\theta'y'$ proves the bound. The
+restriction to subsets is the same argument with $\nu_y$ replaced by
+$\nu_y\ind_{\text{patch}}(y)$, and $\abs{\mathcal B}$ is at most the sum over
+patches.
+\end{proof}
+
+\subsection{A lattice count}
+The following elementary estimate, proved with Kloosterman sums, replaces
+\cite[Lemma~6.1]{BourgainKontorovich} at the scale needed here.
+
+\begin{lemma}\label{v:lem:lattice}
+Let $R$ be large, $Y=R^{12}$, and $q,K\ge1$ integers with $qK\le4R$. Let
+$\eta=(\eta_1,\eta_2)^t$ be primitive with $0\le\eta_1\le\eta_2$, let $\nu$ be a
+primitive vector modulo $q$, $w\in\R^2$, and $C'\ge1$. The number of
+$\gamma\in\SL_2(\Z)$ with all entries in $[Y/C',C'Y]$ and
+\[
+  \gamma\eta\equiv\nu\pmod q,\qquad\abs{\gamma\eta-w}_\infty\le C'Y\eta_2/K
+\]
+is $O_{C'}\bigl(Y^2/(qK)^2\bigr)$. For $K=1$ the bound also holds with just the congruence
+condition. Take $w=0$ and enlarge $C'$ to $2C'$ in the estimate.
+\end{lemma}
+
+\begin{proof}
+Write $\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. The residues
+$\bar\gamma\in\SL_2(\Z/q)$ with $\bar\gamma\eta\equiv\nu$ form, if nonempty, a coset
+of the stabilizer of $\eta\bmod q$, which has $q$ elements (it is conjugate to
+the stabilizer $\{T_x\}$ of $e_1$). Fix one residue class
+$(a_0,b_0,c_0,d_0)$ and $a\equiv a_0$ in $[Y/C',C'Y]$; there are $O(Y/q)$
+such $a$.
+
+Put $r=\eta_1/\eta_2\in[0,1]$. The first coordinate of $\gamma\eta$ is
+$\eta_2(ar+b)$, so $b$ lies in an interval of length $O(Y/K)$. Since $ad-bc=1$,
+\[
+  \frac{cr+d}{ar+b}=\frac ca+\frac1{a(ar+b)} .
+\]
+Numerator and denominator on the left are of size $\asymp Y$ and, among
+solutions, each varies by $O(Y/K)$; so the left side varies by $O(1/K)$, and
+$c$ lies in an interval of length $O(Y/K)$. Given $a,b,c$, $d=(1+bc)/a$ is
+determined, and the conditions $a\mid 1+bc$, $d\equiv d_0\pmod q$ are
+together equivalent to
+\[
+  bc\equiv A_0\pmod{aq},\qquad A_0:=ad_0-1 .
+\]
+Write $b=b_0+qm$, $c=c_0+qn$, with $m,n$ in intervals of length
+$\ell\ll Y/(qK)\ll a/(qK)$; splitting into $O(1)$ pieces we may assume
+$\ell\le a$. The congruence depends only on $(m,n)\bmod a$. For fixed $m$ it
+forces $b$ to be a unit modulo $a$ (as $bc\equiv-1\bmod a$), and then, since
+$b_0c_0\equiv A_0\pmod q$, it determines $n\bmod a$ uniquely. So the solution
+set $\mathcal X\subset(\Z/a)^2$ has at most $a$ elements.
+
+\emph{Complete sums.} For $s,t\in\Z/a$ we claim
+\begin{equation}\label{v:eq:kloosterman}
+  \Bigl|\sum_{(m,n)\in\mathcal X}e\Bigl(\frac{sm+tn}a\Bigr)\Bigr|
+  \ll_\eps(aq)^\eps\sqrt a\,q\,\sqrt{\gcd(s,t,a)} .
+\end{equation}
+In terms of $b,c\bmod aq$ the sum is, up to a unimodular factor, a sum over
+$b\equiv b_0$, $c\equiv c_0\pmod q$ with $bc\equiv A_0\pmod{aq}$ of
+$e((sb+tc)/(aq))$. Detect the two congruences modulo $q$ with additive
+characters: this produces an average over $i,j\bmod q$ of complete sums with
+frequencies $S=s+ia$, $T=t+ja$ modulo $M_0=aq$ over all $b,c$ with
+$bc\equiv A_0$. Split by $h=\gcd(b,M_0)$. Since $\gcd(A_0,a)=1$ we have
+$h\mid q$ and $\gcd(h,a)=1$. Put $M=M_0/h$ and $b=hx$ with $x\in(\Z/M)^\times$;
+then $c\equiv(A_0/h)\bar x\pmod M$, and summing over the $h$ lifts of $c$ to
+$\Z/M_0$ gives $0$ unless $h\mid T$, and otherwise $h$ times the Kloosterman
+sum $S(S,(T/h)(A_0/h);M)$. Reducing modulo $a$ (where $h$ and $A_0/h$ are units)
+shows that $\gcd(S,(T/h)(A_0/h),M)\le(q/h)\gcd(s,t,a)$. The Weil--Estermann
+bound $\abs{S(m',n';M)}\le\tau(M)\gcd(m',n',M)^{1/2}M^{1/2}$
+\cite{Weil1948,Estermann1961} (see \cite[Corollary~11.12]{IwaniecKowalski}) bounds
+the contribution of $h$ by
+$h\tau(M)\sqrt{aq/h}\sqrt{(q/h)\gcd(s,t,a)}=\tau(M)\sqrt a\,q\sqrt{\gcd(s,t,a)}$.
+Summing over the $\tau(q)$ divisors $h$ proves \eqref{v:eq:kloosterman}.
+
+\emph{Completion.} Expanding the indicator of $\mathcal X$ in additive
+characters modulo $a$, the number of $(m,n)$ in the two intervals equals
+\[
+  \frac{\abs{\mathcal X}}{a^2}(\ell+O(1))^2
+  +O\Bigl(\frac1{a^2}\sum_{(s,t)\ne0}
+  \Bigl|\sum_{\mathcal X}e\Bigl(\frac{sm+tn}a\Bigr)\Bigr|\frac{a}{1+\abs s}
+  \frac{a}{1+\abs t}\Bigr),
+\]
+with representatives $\abs s,\abs t\le a/2$, by the geometric-series bound for
+incomplete sums. Bound $\sqrt{\gcd(s,t,a)}\le\sum_{h\mid\gcd(s,t,a)}\sqrt h$.
+For fixed $h\mid a$, the sum of $(1+\abs s)^{-1}(1+\abs t)^{-1}$ over nonzero
+pairs of multiples of $h$ is $O((\log a)^2/h)$. With \eqref{v:eq:kloosterman}
+the error is $O_\eps((aq)^{2\eps}\sqrt a\,q)$, and the main term is
+$O(a/(qK)^2)$. Since $a\asymp R^{12}$ and $q^3K^2\le(qK)^2q\le64R^3$, the error
+is smaller than the main term. Multiplying by $O(Y/q)$ choices of $a$ and $q$
+residue classes gives $O(Y^2/(qK)^2)$.
+\end{proof}
+
+\subsection{Dissection}
+By Dirichlet's theorem every $\theta$ has the form $\theta=a/q+\beta$ with
+$1\le q\le\sqrt N$, $(a,q)=1$ and $\abs\beta\le1/(q\sqrt N)$. For dyadic
+$Q\ge1$ and $K\ge1$ let $\Omega(Q,K)$ be the set of $\theta$ having such a
+representation with $Q\le q<2Q$ and $\abs\beta\le1/N$ if $K=1$, or
+$K/(2N)<\abs\beta\le K/N$ if $K\ge2$. Put $R=QK$; then $R\le2\sqrt N$. In each
+region let
+\[
+  P=\sup_{\theta\in\Omega(Q,K)}\abs{\mathcal S(\theta)},\qquad
+  L=\sup_\beta\sum_{a/q}\abs{\mathcal S(a/q+\beta)},
+\]
+where the sum is over reduced $a/q\in\T$ with $Q\le q<2Q$ and $\beta$ is in the
+range of the region. Since $\abs{\mathcal S}^2\le P\abs{\mathcal S}$,
+\begin{equation}\label{v:eq:region}
+  \int_{\Omega(Q,K)}\abs{\mathcal S}^2\ll\frac KN\min\bigl(Q^2P^2,\ PL\bigr).
+\end{equation}
+If $R\le B/2$ then $\Omega(Q,K)\subset\mathfrak M_B$. Hence
+$\T\setminus\mathfrak M_B$ is covered by the regions with $R>B/2$. For bounded $R$
+the trivial bound $P\ll W$ in \eqref{v:eq:region} gives $O(W^2/N)$, so we may
+assume $R\ge R_0$ for a large constant $R_0$.
+
+\subsection{Small complexity: $R_0\le R\le N^{1/20}$}
+Use three factors at $X=R^3$ and $Y=R^{12}$; then $XY=R^{15}\le N^{3/4}\le
+c_1N/Z$. Fix $g_3$ and $\eta=g_3z$; by \cref{v:lem:matrices}\,(e), $\eta$ is
+primitive with $0\le\eta_1\le\eta_2\asymp N/(XY)$. The vectors $x=g_1^te_2$
+number $U\ll X^{2\delta}$, and the middle factors $\gamma=g_2\in\Gamma^*_Y$ number
+$V\ll Y^{2\delta}$, have all entries $\asymp Y$ by \cref{v:lem:matrices}\,(a),
+and give distinct $y=\gamma\eta$.
+
+\emph{Bound for $P$.} Take $\Theta=\{\theta\}$, $\theta=a/q+\beta\in\Omega(Q,K)$
+in \cref{v:lem:cs}. For a collision put $v=(\gamma-\gamma')\eta$, so
+$\abs v_\infty\ll N/X$ and $\abs{\beta v}_\infty\ll K/X$. Then
+$\dist{(a/q)v}_{\T^2}\ll(c_2+K)/X<1/(2Q)\le1/q$ for $R\ge R_0$, because
+$X=R^3$ and $K,Q\le R$. Hence $q\mid v$, so
+$\gamma\eta\equiv\gamma'\eta\pmod q$, and then
+$\abs{\beta}\abs v_\infty<c_2/X$, which for $K\ge2$ gives
+$\abs v_\infty\ll N/(XK)\asymp Y\eta_2/K$; for $K=1$ this holds by size. By
+\cref{v:lem:lattice} each $\gamma$ has $O(Y^2/R^2)$ partners $\gamma'$. Thus
+$\abs{\mathcal B(\theta)}\ll X^{1+\delta}Y^{1+\delta}/R$, and summing over the
+$O((N/(XYZ))^{2\delta})$ choices of $g_3$,
+\[
+  P\ll W(XY)^{1-\delta}/R .
+\]
+
+\emph{Bound for $L$.} Take $\Theta$ the set of $a/q+\beta$, $Q\le q<2Q$. A
+collision gives $\dist{(a/q)\gamma\eta-(a'/q')\gamma'\eta}_{\T^2}\ll(c_2+K)/X$.
+The vector on the left has denominators dividing $qq'<4Q^2$, and
+$(c_2+K)/X<1/(4Q^2)$ for $R\ge R_0$ since $X=(QK)^3$. So
+$(a/q)\gamma\eta\equiv(a'/q')\gamma'\eta\pmod{\Z^2}$. Both $\gamma\eta$ and
+$\gamma'\eta$ are primitive, so the two points have exact orders $q$ and $q'$
+in $\T^2$, whence $q=q'$ and $\gamma'\eta\equiv\bar a'a\gamma\eta\pmod q$. For
+fixed $\gamma,q,a,a'$, \cref{v:lem:lattice} with $K=1$ gives $O(Y^2/Q^2)$
+choices of $\gamma'$, and there are $O(Q^3)$ triples $(q,a,a')$. Hence
+\[
+  L\ll W(XY)^{1-\delta}Q^{1/2}.
+\]
+
+By \eqref{v:eq:region}, with $XY=R^{15}$,
+\[
+  \int_{\Omega(Q,K)}\abs{\mathcal S}^2\ll\frac{W^2}NR^{30(1-\delta)}
+  \min\bigl(K^{-1},Q^{-1/2}\bigr)\le\frac{W^2}NR^{-1/3+30(1-\delta)},
+\]
+because $\max(K,Q^{1/2})\ge R^{1/3}$.
+
+\subsection{Large complexity: $R>N^{1/20}$}
+\emph{Bound for $P$.} Use two factors at $X=\sqrt N$, so $U\ll N^{\delta}$,
+the $y=g_2z$ have $\abs y_\infty\ll\sqrt N$ and number $V\ll(\sqrt
+N/Z)^{2\delta}$, and $UV\ll W$. Split the $y$ into patches of diameter
+$\eps\sqrt N$. For a collision $v=y-y'$ in one patch and $\theta=a/q+\beta$,
+$\dist{(a/q)v}\le c_2/\sqrt N+\eps\sqrt N\abs\beta\le(c_2+\eps)/q<1/q$ for small
+$c_2,\eps$, so $q\mid v$; then $\abs\beta\abs v_\infty<c_2/\sqrt N$, and so
+$\abs v_\infty\ll\sqrt N/K$ (for $K=1$ use $\abs v_\infty\le\eps\sqrt N$).
+The number of such $v\in q\Z^2$ is $\ll(\sqrt N/(qK)+1)^2\ll N/R^2$, since
+$R\le2\sqrt N$. By injectivity of $g_2\mapsto g_2z$ and \cref{v:lem:cs},
+\begin{equation}\label{v:eq:large-P}
+  P\ll(UV)^{1/2}N/R\ll W^{1/2}N/R=WN^{1-\delta}Z^\delta/R .
+\end{equation}
+
+\emph{Bound for $L$.} Use two factors at $X=N^{3/4}$; the $y=g_2z$ are
+primitive with $(y)_2\asymp Y:=N^{1/4}$ (the empty $g_2$ cannot occur since
+$Z\le N^{1/10000}$) and $\abs y_\infty\ll Y$. Here $U\ll X^{2\delta}$ and
+$V\ll(Y/Z)^{2\delta}$. Split into patches of diameter $\eps Y$. Consider a
+collision $\dist{\theta y-\theta'y'}<c_2/X$ with $\theta=a/q+\beta$,
+$\theta'=a'/q'+\beta$, $y,y'$ in one patch, and put $\Delta=\det(y,y')$, so
+$\abs\Delta\le2\abs y\abs{y-y'}\ll\eps Y^2$. Taking determinants of
+$\theta y-\theta'y'-k$ ($k\in\Z^2$) against $y'$ and against $y$ gives
+\[
+  \dist{a\Delta/q},\ \dist{a'\Delta/q'}\ll c_2Y/X+\eps Y^2\abs\beta
+  \le(c_2+\eps)/Q,
+\]
+using $Y/X=N^{-1/2}\le1/Q$ and $Y^2\abs\beta\le1/Q$. For small constants this
+is $<1/(2Q)$, so $\lcm(q,q')\mid\Delta$.
+
+If $\Delta\neq0$, then $\lcm(q,q')\le\min(4Q^2,C\eps Y^2)\le\sqrt{4C\eps}\,QY$.
+On the other hand
+$\dist{(a/q)y-(a'/q')y'}\le c_2/X+\eps Y\abs\beta\le(c_2+\eps)/(QY)$, which
+is less than $1/\lcm(q,q')$ for small $c_2,\eps$; hence the two points agree in
+$\T^2$, and as before $q=q'$ and $a'$ is determined by $(a,q,y,y')$. For each
+pair $(y,y')$ there are at most $\tau(\abs\Delta)\ll_\xi N^\xi$ possible $q$
+(any fixed $\xi>0$), then $O(Q)$ values of $a$. If $\Delta=0$ then $y=y'$,
+both being primitive with positive second coordinate. With
+$\lambda=a/q-a'/q'$ there is $k\in\Z^2$ with $\abs{\lambda y-k}_\infty<c_2/X$;
+then $\abs{\det(y,k)}\ll c_2Y/X<1$, so $k$ is an integer multiple $jy$ and
+$\abs{\lambda-j}\ll c_2/(XY)=c_2/N$. Since $\lambda$ has denominator at most
+$qq'\le4N$, it is an integer for small $c_2$, and $\theta=\theta'$. Altogether
+there are $\ll_\xi N^\xi QV^2+VQ^2$ collisions, and \cref{v:lem:cs} gives
+\begin{equation}\label{v:eq:large-L}
+  L\ll_\xi X^{1+\delta}N^\xi\bigl((Y/Z)^{2\delta}Q^{1/2}+(Y/Z)^\delta Q\bigr)
+  =WX^{1-\delta}N^\xi\bigl(Q^{1/2}+Q(Z/Y)^\delta\bigr).
+\end{equation}
+
+If $K\ge N^{1/40}$, \eqref{v:eq:region} and \eqref{v:eq:large-P} give
+$\int_{\Omega}\abs{\mathcal S}^2\ll(W^2/N)N^{2(1-\delta)}Z^{2\delta}/K$.
+Otherwise $Q=R/K>N^{1/40}$, and \eqref{v:eq:region}, \eqref{v:eq:large-P} and
+\eqref{v:eq:large-L} give the bound
+$(W^2/N)N^{\frac74(1-\delta)+\xi}Z^\delta(Q^{-1/2}+(Z/Y)^\delta)$. Using
+\eqref{v:eq:delta}, $Z\le N^{1/10000}$ and $\xi=10^{-4}$, both are
+$O((W^2/N)N^{-0.011})$.
+
+\subsection{Proof of \cref{prop:minor-arcs}}
+There are $O((\log N)^2)$ regions. Those with $R>N^{1/20}$ contribute
+$O((W^2/N)N^{-0.01})$, and $N^{-0.01}\le B^{-1/4}$ because $B\le N^{0.03}$.
+For $B/2<R\le N^{1/20}$ there are $O(\log R)$ regions with a given dyadic $R$,
+and they contribute
+\[
+  \ll\frac{W^2}N\sum_{R>B/2}R^{-1/3+30(1-\delta)}\log R\ll\frac{W^2}NB^{-1/4},
+\]
+since $30(1-\delta)<1/12$ by \eqref{v:eq:delta}.
+\qed
+
+% ----------------------------------------------------------------------
+\section{Major arcs}\label{sec:v:major}
+
+Keep the notation \eqref{v:eq:shell}, put $R=N/Z$ (so $W=R^{2\delta}$ and
+$R\ge N^{0.9999}$), $t_0=u/Z$, and note $m_g=ZJ_g(t_0)$. Fix a smooth
+$\chi\colon\R\to[0,1]$ supported in $[-2,2]$ and equal to one on $[-1,1]$, and set
+\[
+  \mathcal J_B(\theta)=\sum_{q\le B}\ \sideset{}{^*}\sum_{a\bmod q}\ \sum_{k\in\Z}
+  \chi\Bigl(\frac NB(\theta-a/q-k)\Bigr),
+\]
+the star denoting reduced residues ($a=0$ for $q=1$). For $B^3<N/4$ the arcs
+are disjoint, so $0\le\mathcal J_B\le1$ and $\mathcal J_B=1$ on $\mathfrak M_B$.
+
+\begin{proposition}\label{prop:major-arcs}
+For $N$ large, uniformly in $2\le B\le\exp((\log N)^{1/3})$, in $z$ as in
+\cref{sec:v:minor} and in $n\in\Z$,
+\[
+  \Bigl|\int_0^1\mathcal J_B(\theta)\,\mathcal S(\theta)\,e(-n\theta)\,d\theta\Bigr|
+  \ll W/N .
+\]
+\end{proposition}
+
+Bounding each arc separately would lose a factor depending on $n$ and $B$; the
+proof exhibits the cancellation in the sum over $q$.
+
+\subsection{Real intervals}
+
+\begin{lemma}\label{v:lem:intervals}
+Uniformly for $t\in[0,1]$, $2\le B\le R^{\eps_0/2}$ and intervals
+$I_0\subset[1/4,8]$ of length at most $2/B$,
+\[
+  \#\{g\in\Gamma:J_g(t)/R\in I_0\}\ll W/B .
+\]
+\end{lemma}
+
+\begin{proof}
+First let $t\in I_*$. Take a smooth partition of unity $\sum_kp_k=1$ on
+$[0,1]$ with $O(B)$ functions $p_k\ge0$, each supported on an interval of length
+$O(1/B)$ and with $\norm{p_k}_{C^1}\ll B$. If $p_k(g\cdot t)\ne0$ and
+$J_g(t)\in RI_0$, then $\tau_g(t)$ lies in an interval $[s_k,s_k+O(1/B)]$
+with $s_k=2\log R+O(1)$. Bounding the count by
+$\sum_k\sum_gp_k(g\cdot t)\ind[\tau_g(t)\in[s_k,s_k+O(1/B)]]$ and applying
+\eqref{v:eq:renewal} at both endpoints, the main terms contribute
+$\sum_kC(t,p_k)e^{\delta s_k}(e^{O(\delta/B)}-1)\ll C(t,1)W/B$, and the errors
+$O(B\cdot B\cdot WR^{-2\eps_0})$, which is $O(W/B)$ by the range of $B$.
+For general $t\in[0,1]$, write $g=g'h$ with $h$ the product of the last two
+digit pairs of $g$ (words with fewer pairs have $J_g\le C$ and do not
+contribute for large $R$). Then $J_g(t)=J_{g'}(h\cdot t)J_h(t)$ with
+$h\cdot t\in I_*$ and $J_h(t)\asymp1$; apply the previous case to each of the
+$O(1)$ words $h$.
+\end{proof}
+
+\subsection{An all-modulus contraction}
+For $q\ge2$ let $V_q=\{v\in(\Z/q)^2:\gcd(v_1,v_2,q)=1\}$, with
+$\abs{V_q}=J_2(q)=q^2\prod_{p\mid q}(1-p^{-2})$, give $\ell^2(V_q)$ the norm
+$\norm f^2=\abs{V_q}^{-1}\sum_v\abs{f(v)}^2$, and let $\mathcal H_q$ be the
+subspace of mean-zero functions. For $\gamma\in\SL_2(\Z)$ put
+$U_\gamma f(v)=f(\gamma v)$; this is unitary, $U_\gamma U_{\gamma'}=U_{\gamma'\gamma}$,
+and $\mathcal H_q$ is invariant. $\SL_2(\Z)$ acts transitively on $V_q$, since
+$\SL_2(\Z)\to\SL_2(\Z/q)$ is onto and $\SL_2(\Z/q)$ is transitive on primitive
+vectors.
+
+\begin{lemma}\label{v:lem:contraction}
+For each $p_*>0$ there is $\lambda<1$, independent of $q$, such that for all
+$q\ge2$, all probability vectors $(p_g)_{g\in\mathcal P}$ with $p_g\ge p_*$, all
+unimodular $(\xi_g)$ and all $v\in\mathcal H_q$,
+\begin{equation}\label{v:eq:contraction}
+  \Bigl\|\sum_{g\in\mathcal P}p_g\xi_gU_gv\Bigr\|\le\lambda\norm v .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Generation.} The set $\mathcal D=\{gh^{-1}:g,h\in\mathcal P\}$ is symmetric.
+It contains $L_2L_1^{-1}=L_1$ (from $g_2g_1,g_1g_1$) and
+$L_1T_2T_1^{-1}L_1^{-1}=L_1T_1L_1^{-1}$; these generate
+$L_1\langle L_1,T_1\rangle L_1^{-1}=\SL_2(\Z)$.
+
+\emph{Spectral gap.} By Selberg's theorem $\lambda_1(\Gamma(q)\backslash\mathbb
+H)\ge3/16$ for every $q$ \cite[Theorem~2.12]{Lubotzky}, $\SL_2(\Z)$ has property
+$(\tau)$ with respect to the family of principal congruence subgroups
+\cite[Definition~2.14]{Lubotzky}: there is $\kappa>0$ such that for every $q$,
+every unit vector $w\in\ell^2_0(\SL_2(\Z/q))$ satisfies
+$\max_{s\in\mathcal D}\norm{sw-w}\ge\kappa$. Every unitary representation
+$\rho$ of $\SL_2(\Z)$ that factors through $\SL_2(\Z/q)$ is a direct sum of
+irreducible representations of this finite group, each nontrivial one occurring
+in $\ell^2_0(\SL_2(\Z/q))$; averaging $\norm{\rho(s)w-w}^2$ over $s\in\mathcal D$
+componentwise shows that every unit $w$ orthogonal to the $\rho$-invariant
+vectors has $\max_{s\in\mathcal D}\norm{\rho(s)w-w}\ge\kappa/\sqrt{\abs{\mathcal D}}$.
+We apply this to the conjugation representation
+$\rho(\gamma)M=U_{\gamma^{-1}}MU_{\gamma^{-1}}^*$ on Hilbert--Schmidt operators on
+$\ell^2(V_q)$; its invariant vectors are the operators in the commutant of
+$\{U_\gamma\}$.
+
+\emph{No one-dimensional pieces.} Suppose $0\ne f\in\mathcal H_q$ and
+$U_\gamma f=\omega(\gamma)f$ for all $\gamma$, with $\omega$ a character. Then
+$\abs f$ is invariant, hence constant and nonzero by transitivity. As $T_1e_1=e_1$,
+$\omega(T_1)=1$. The normal closure of $T_1$ is $\SL_2(\Z)$ (it contains
+$ST_1^{-1}S^{-1}=L_1$, $S=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$), so $\omega=1$
+and $f$ is invariant, hence constant, hence $0$. Thus every nonzero invariant
+subspace of $\mathcal H_q$ has dimension at least two.
+
+\emph{Conclusion.} Let $v\in\mathcal H_q$ be a unit vector and $P_v$ the
+orthogonal projection onto $\CC v$, so $\norm{P_v}_{HS}=1$. Its orthogonal
+projection $\bar P$ onto the commutant is the average of
+$U_\gamma P_vU_\gamma^*$ over $\SL_2(\Z/q)$: a positive operator of trace one,
+supported on $\mathcal H_q$, whose eigenspaces for positive eigenvalues are
+invariant subspaces of $\mathcal H_q$. Each positive eigenvalue $\mu_i$ has
+multiplicity $m_i\ge2$ and $\sum m_i\mu_i=1$, so
+$\norm{\bar P}_{HS}^2=\sum m_i\mu_i^2\le\max\mu_i\le1/2$. Hence
+$\norm{P_v-\bar P}_{HS}^2\ge1/2$, and some $s=gh^{-1}\in\mathcal D$ moves $P_v$ by
+at least $\kappa':=\kappa/\sqrt{2\abs{\mathcal D}}$. Now
+$\norm{P_{U_gv}-P_{U_hv}}_{HS}=\norm{P_{U_{gh^{-1}}v}-P_v}_{HS}$, the projections
+are unchanged by phases, and $\norm{P_x-P_y}_{HS}\le2\norm{x-y}$ for unit
+vectors. So $\norm{\xi_gU_gv-\xi_hU_hv}\ge\kappa'/2$ for this pair. The identity
+$\norm{\sum p_gw_g}^2=1-\frac12\sum_{g,h}p_gp_h\norm{w_g-w_h}^2$ for unit vectors
+$w_g$ gives \eqref{v:eq:contraction} with $\lambda^2=1-p_*^2\kappa'^2/4$.
+\end{proof}
+
+For real $\ell$ and $F\in C^1([0,1];\mathcal H_q)$ define
+\[
+  \mathcal L_\ell F(t)=\sum_{g\in\mathcal P}J_g(t)^{-2\delta+i\ell}\,U_gF(g\cdot t).
+\]
+By \cref{v:lem:matrices}\,(c) and $U_gU_h=U_{hg}$, the $n$-th iterate is the sum
+of $J_w(t)^{-2\delta+i\ell}U_wF(w\cdot t)$ over all products $w$ of $n$ digit
+pairs.
+
+\begin{lemma}\label{v:lem:decay}
+There is $c>0$, independent of $q$, such that for every $f\in\mathcal H_q$,
+regarded as a constant function,
+\begin{equation}\label{v:eq:decay}
+  \sup_{t\in[0,1]}\norm{\mathcal L_\ell^nf(t)}\ll
+  \exp\Bigl(-\frac{cn}{\log(2+\abs\ell)}\Bigr)\norm f .
+\end{equation}
+Moreover $\sup_t\norm{\mathcal L_\ell^nF(t)}\ll\sup_t\norm{F(t)}$ for all $n$
+and all $F$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal P_\ell F=\phi_0^{-1}\mathcal L_\ell(\phi_0F)$. Then $\mathcal
+P_\ell^nF(t)=\sum_wp_w(t)J_w(t)^{i\ell}U_wF(w\cdot t)$ with
+$p_w(t)=J_w(t)^{-2\delta}\phi_0(w\cdot t)/\phi_0(t)$ and $\sum_wp_w(t)=1$. By
+\cref{v:lem:matrices}\,(d) and $\phi_0\in C^1$, $\abs{(\log p_w)'}\le C_3$
+uniformly. Differentiating termwise,
+\begin{equation}\label{v:eq:LY}
+  \norm{\mathcal P_\ell^nF}_\infty\le\norm F_\infty,\qquad
+  \norm{(\mathcal P_\ell^nF)'}_\infty\le(C_3+\abs\ell)\norm F_\infty+4^{-n}\norm{F'}_\infty .
+\end{equation}
+Use the norm $\norm F_\ell=\max(\norm F_\infty,\norm{F'}_\infty/(D_0(1+\abs\ell)))$
+with $D_0=4\max(C_3,1)$, and suppose $\norm F_\ell\le1$. Write a word of $m+1$
+pairs as $ag$, where $g\in\mathcal P$ acts first, so that
+$p_{ag}(t)=p_g(t)p_a(g\cdot t)$ and $U_{ag}=U_gU_a$. Replacing $F(ag\cdot t)$ by
+$F(ag_0\cdot t)$ for a fixed $g_0\in\mathcal P$ costs at most
+$D_0(1+\abs\ell)4^{-m}$. For fixed $a$, put $\Pi_a=\sum_{g\in\mathcal P}p_g(t)p_a(g\cdot t)$.
+The logarithmic derivative bound for $p_a$ and $\sum_g p_g(t)=1$ give
+\[
+ \frac{p_g(t)p_a(g\cdot t)}{\Pi_a}
+ \ge e^{-C_3}\min_{h\in\mathcal P,\,s\in[0,1]}p_h(s)=:p_*>0 .
+\]
+Since $U_aF(ag_0\cdot t)\in\mathcal H_q$,
+\Cref{v:lem:contraction} bounds the sum over $g$ by
+$\lambda\Pi_a$, and $\sum_a\Pi_a=1$. Choosing $m\ll\log(2+\abs\ell)$ with
+$D_0(1+\abs\ell)4^{-m}\le(1-\lambda)/2$ gives
+$\norm{\mathcal P_\ell^{m+1}F}_\infty\le(1+\lambda)/2$, and \eqref{v:eq:LY}
+gives $\norm{(\mathcal P_\ell^{m+1}F)'}_\infty\le D_0(1+\abs\ell)/2$. So
+$\norm{\mathcal P_\ell^{m+1}F}_\ell\le(1+\lambda)/2$. Iterating, and using
+\eqref{v:eq:LY} for the remaining fewer than $m+1$ steps (which at most double
+$\norm\cdot_\ell$), we get
+$\norm{\mathcal P_\ell^nF}_\infty\ll((1+\lambda)/2)^{n/(m+1)}\norm F_\ell$.
+Apply this to $F=f/\phi_0$, for which $\norm F_\ell\ll\norm f$, and multiply by
+$\phi_0$. The last assertion is the first inequality in \eqref{v:eq:LY}.
+\end{proof}
+
+\subsection{Expansion at a rational point}
+For $q\ge2$ and $(a,q)=1$ let $f_{a/q}(v)=e(av_2/q)$ on $V_q$. Inclusion and
+exclusion over common divisors of $v$ give
+$\sum_{v\in V_q}e(av_2/q)=\mu(q)$, so the mean of $f_{a/q}$ is
+$\lambda_q:=\mu(q)/J_2(q)$, where $\mu$ is the M\"obius function; put
+$\lambda_1=1$.
+
+\begin{lemma}\label{v:lem:rational}
+For $q\le B$, $(a,q)=1$ and $\abs\beta\le2B/N$, with $B$ as in
+\cref{prop:major-arcs},
+\[
+  \mathcal S(a/q+\beta)=\lambda_q\mathcal S(\beta)+O(WB^{-3}).
+\]
+\end{lemma}
+
+\begin{proof}
+For $q=1$ this is an identity. Let $q\ge2$ and $f_0=f_{a/q}-\lambda_q\in
+\mathcal H_q$, $\norm{f_0}\le2$. Since $e(am_g/q)=f_{a/q}(gz)=(U_gf_{a/q})(z)$,
+\[
+  \mathcal S(a/q+\beta)-\lambda_q\mathcal S(\beta)
+  =\sum_g\psi(m_g/N)e(\beta m_g)\,(U_gf_0)(z).
+\]
+With $s_g=\log(J_g(t_0)/R)$ we have
+\[
+  \psi(m_g/N)e(\beta m_g)=WJ_g(t_0)^{-2\delta}\Phi(s_g),
+\]
+where
+$\Phi(s)=e^{2\delta s}\psi(e^s)e(\beta Ne^s)$ is supported in $[-\log2,\log4]$.
+Since $\abs{\beta N}\le2B$, integration by parts gives
+$\abs{\widehat\Phi(\ell)}\ll_j(1+B)^j(1+\abs\ell)^{-j}$ for
+$\widehat\Phi(\ell)=\int\Phi(s)e^{-i\ell s}ds$. Only words of $n$ pairs with
+$n_1\le n\le n_2$ contribute, where $n_1\gg\log N$ and $n_2-n_1\ll\log N$
+(\cref{v:lem:matrices}\,(b),(c)). Restricting to these lengths and inverting the
+Fourier transform,
+\[
+  \mathcal S(a/q+\beta)-\lambda_q\mathcal S(\beta)
+  =\frac W{2\pi}\int_{\R}\widehat\Phi(\ell)R^{-i\ell}
+  \sum_{n=n_1}^{n_2}\bigl(\mathcal L_\ell^nf_0\bigr)(t_0)(z)\,d\ell .
+\]
+Evaluation at $z$ costs at most $\abs{V_q}^{1/2}\le q\le B$. Put
+$\ell_0=B^8(\log N)^2$, so $\log(2+\ell_0)\ll(\log N)^{1/3}$. For
+$\abs\ell\le\ell_0$, \eqref{v:eq:decay} and $\abs{\widehat\Phi}\ll1$ bound the
+contribution by $WB^9(\log N)^3\exp(-c'(\log N)^{2/3})\ll WB^{-3}$, since
+$B^{12}\le\exp(12(\log N)^{1/3})$. For $\abs\ell>\ell_0$ use the last assertion of
+\cref{v:lem:decay} and the bound for $\widehat\Phi$ with $j=2$: the contribution
+is $\ll WB\log N\cdot B^2\ell_0^{-1}\ll WB^{-5}$.
+\end{proof}
+
+\subsection{Summing the major arcs}
+Let $c_q(n)=\sum^*_{a\bmod q}e(-an/q)$ be the Ramanujan sum.
+
+\begin{lemma}\label{v:lem:ramanujan}
+$\sup_{B\ge1,\ n\in\Z}\bigl|\sum_{q\le B}\lambda_qc_q(n)\bigr|<\infty$.
+\end{lemma}
+
+\begin{proof}
+The function $a_n(q)=\lambda_qc_q(n)$ is multiplicative in $q$, vanishes unless
+$q$ is squarefree, and $a_n(p)=-1/(p+1)$ if $p\mid n$, $a_n(p)=1/(p^2-1)$ if
+$p\nmid n$. Let $u_n(d)=\ind_{d\mid n}\mu(d)/d$ (every $d$ divides $0$). Then
+$\abs{\sum_{d\le X}u_n(d)}\le2$: indeed
+$\sum_{d\le X,\,d\mid n}\mu(d)\lfloor X/d\rfloor$ counts the $m\le X$ coprime to
+$n$, and replacing $\lfloor X/d\rfloor$ by $X/d$ changes the sum by at most $X$.
+Write $a_n=u_n*v_n$. The local factor of $v_n$ at $p\mid n$ is
+$(1-t/(p+1))/(1-t/p)$, whose nonconstant coefficients have absolute sum
+$1/(p^2-1)$; at $p\nmid n$ it is $1+t/(p^2-1)$. Hence
+$\sum_e\abs{v_n(e)}\le\prod_p(1+(p^2-1)^{-1})<\infty$, and
+$\sum_{q\le B}a_n(q)=\sum_ev_n(e)\sum_{d\le B/e}u_n(d)$ is bounded.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:major-arcs}]
+Unfolding the periodization,
+\[
+  \int_0^1\mathcal J_B\mathcal S\,e(-n\theta)\,d\theta
+  =\sum_{q\le B}\sideset{}{^*}\sum_a e(-an/q)\int_{\R}\chi(N\beta/B)\,
+  \mathcal S(a/q+\beta)e(-n\beta)\,d\beta .
+\]
+By \cref{v:lem:rational} the errors contribute
+$O(B^2\cdot B/N\cdot WB^{-3})=O(W/N)$, and the main term is
+$\sum_{q\le B}\lambda_qc_q(n)$ times
+$I_n=\int_{\R}\chi(N\beta/B)\mathcal S(\beta)e(-n\beta)\,d\beta
+=\frac BN\sum_g\psi(m_g/N)\widehat\chi\bigl(B(n-m_g)/N\bigr)$. Group the $g$
+according to the interval $[kN/B,(k+1)N/B)$ containing $m_g$. By
+\cref{v:lem:intervals} each group has $O(W/B)$ elements (note $B\le
+R^{\eps_0/2}$ for large $N$), and $\abs{\widehat\chi(\xi)}\ll(1+\abs\xi)^{-2}$,
+so $\abs{I_n}\ll(B/N)(W/B)\sum_k(1+\abs{Bn/N-k})^{-2}\ll W/N$. Conclude with
+\cref{v:lem:ramanujan}.
+\end{proof}
+
+% ----------------------------------------------------------------------
+\section{Construction of the measure}\label{sec:v:construction}
+
+\subsection{Overloaded denominators}
+For $z$ and $N$ as in \cref{sec:v:minor} let
+$R_z(n)=\#\{g\in\Gamma:m_g=n\}$. Since $\psi=1$ on $[1,2]$, the Fourier
+coefficient of $\mathcal S$ at $n\in[N,2N)$ is $R_z(n)$. Let
+$C_{\rm maj}$ be the constant of \cref{prop:major-arcs} and $C_1=2C_{\rm maj}+2$.
+
+\begin{lemma}\label{v:lem:overload}
+Let $N$ be large, $1\le H\le N^{1/1000}$, and $B$ with $2\le B\le N^{0.03}$.
+Assume that $\abs{\int\mathcal J_B\mathcal Se(-n\theta)d\theta}\le
+C_{\rm maj}H^{0.98}W/N$ for all $n$. Then
+\[
+  \sum_{\substack{N\le n<2N\\ R_z(n)>C_1H^{0.98}W/N}}R_z(n)\ll WB^{-1/4}H^{-0.98}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $E_n$ be the Fourier coefficient of $(1-\mathcal J_B)\mathcal S$ at $n$. Since
+$0\le1-\mathcal J_B\le\ind_{\T\setminus\mathfrak M_B}$, Parseval and
+\cref{prop:minor-arcs} give $\sum_n\abs{E_n}^2\ll W^2N^{-1}B^{-1/4}$. If
+$R_z(n)>C_1H^{0.98}W/N$ then $\abs{E_n}\ge R_z(n)-C_{\rm maj}H^{0.98}W/N\ge
+R_z(n)/2$, so $R_z(n)\le4\abs{E_n}^2/R_z(n)\le4\abs{E_n}^2N/(C_1H^{0.98}W)$. Sum
+over $n$.
+\end{proof}
+
+The hypothesis holds in two cases. If $B=\exp((\log N)^{1/3})$ it holds by
+\cref{prop:major-arcs}. For any $B$ it holds with $H^{0.98}$ replaced by
+$4B^3$, because $\abs{\int\mathcal J_B\mathcal Se(-n\theta)}\le
+\norm{\mathcal S}_\infty\int\mathcal J_B\ll W\cdot B^3/N$; so it holds for
+$B=H^{1/4}$ after enlarging $C_{\rm maj}$.
+
+\subsection{Simultaneous deletion}
+Let $c_3>0$ be small (depending on $A$) and $D_0$ a large dyadic number. For
+dyadic $D\ge D_0$ and dyadic $H$ with $1\le H\le D^{1/10000}$ let
+$\mathcal R(D,H)$ be the set of pairs $(r,z)$ with $r\ge1$, $z=(u,Z)^t$
+primitive, $0\le u\le Z$, and
+\[
+  \frac{\sqrt H}{4(1+A^2)c_3}\le rZ\le\frac{2\sqrt H}{c_3}.
+\]
+For fixed $r$ there are $O(H/r^2)$ such $z$, so $\#\mathcal R(D,H)\ll H$. For
+$(r,z)\in\mathcal R(D,H)$ put $N=D/r$; for $D\ge D_0$ we have $N\ge D^{0.999}$,
+$Z\le N^{1/10000}$ and $H\le N^{1/1000}$. Let
+$H_0(D)=\exp((\log D)^{1/3})$, and take $B=\exp((\log N)^{1/3})$ if $H\le H_0(D)$
+and $B=H^{1/4}$ otherwise; in both cases $2\le B\le N^{0.03}$ for large $D$.
+
+\emph{Deletion rule.} For every such $(D,H,r,z)$ and every $n\in[N,2N)$ with
+$R_z(n)>C_1H^{0.98}W/N$, delete $K_g$ for \emph{all} $g\in\Gamma$ with $m_g=n$.
+Let $K'\subset K$ be what remains.
+
+\begin{lemma}\label{v:lem:deletion}
+$\nu(K\setminus K')\ll\sum_{D\ge D_0}\exp(-0.04(\log D)^{1/3})$, the sum over
+dyadic $D$. In particular $\nu(K')\ge1/2$ if $D_0$ is large, and $K'$ is
+compact.
+\end{lemma}
+
+\begin{proof}
+A deleted $g$ has $\abs g\ge m_g/(2Z)\ge N/(2Z)$, so
+$\nu(K_g)\le4W^{-1}$ by \cref{v:lem:measure}\,(a). By \cref{v:lem:overload} the
+mass deleted for one $(D,H,r,z)$ is $O(B^{-1/4}H^{-0.98})$, and for one
+$(D,H)$ it is $O(H^{0.02}B^{-1/4})$. For $H\le H_0(D)$ this is
+$\ll H_0^{0.02}\exp(-\frac14(0.999\log D)^{1/3})$, and summing over dyadic
+$H\le H_0$ gives $\ll\exp(-0.2(\log D)^{1/3})$. For $H>H_0(D)$ it is
+$H^{0.02-1/16}$, summing to $\ll H_0^{-0.04}$. Each $K_g$ is relatively open
+in $K$ by \cref{v:lem:cylinders}, so $K'$ is closed.
+\end{proof}
+
+Let $\sigma_0=\nu(K')^{-1}\nu|_{K'}$, so $\sigma_0\le2\nu$.
+
+\begin{lemma}\label{v:lem:small-dt}
+Let $D\ge D_0$ be dyadic, $D\le d<2D$, and $H$ dyadic with
+$1\le H\le D^{1/10000}$. Then
+\[
+  \sigma_0\{t:\dist{dt}\le H/D\}\ll\frac{H^{1.98}\log(2H)}{D}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $t\in K'$ with $\dist{dt}\le H/D$, and let $p$ be the nearest integer to
+$dt$, so $\abs{t-p/d}\le H/D^2$. Let $g\in\Gamma^*_T$ be the prefix of $t$ with
+$T=c_3D/\sqrt H$; then $T\le\abs g\le2(1+A^2)T$. By
+\cref{v:lem:cylinders}\,(a) the distance from $t$ to the ends of $I_g$ is at
+least $1/(4(A+2)\abs g^2)>H/D^2$ if $c_3$ is small, so $p/d$ is interior to
+$I_g$. Let $w=g^{-1}(p,d)^t\in\Z^2$. Its slope $g^{-1}\cdot(p/d)$ lies in
+$(0,1)$ and $d=w_2J_g(w_1/w_2)$, so $w_1,w_2>0$. Write $w=rz$ with
+$z=(u,Z)^t$ primitive, $0<u<Z$. Then $d=rm_g(z)$ and, by
+\cref{v:lem:matrices}\,(e), $rZ\in[d/(2\abs g),d/\abs g]$, so
+$(r,z)\in\mathcal R(D,H)$, $r\mid d$, and $m_g(z)=d/r\in[N,2N)$ with $N=D/r$.
+Since $t\in K'$ survived the deletion, $R_z(d/r)\le C_1H^{0.98}W/N$. Thus $t$
+lies in the union, over $(r,z)\in\mathcal R(D,H)$ with $r\mid d$, of at most
+$C_1H^{0.98}W/N$ cylinders $K_g$, each of $\nu$-mass at most $4/W$ and $\sigma_0$-mass at most $8/W$. Their total
+$\sigma_0$-mass is
+$\ll\sum_{r\ll\sqrt H}(H/r^2)H^{0.98}r/D\ll H^{1.98}\log(2H)/D$.
+\end{proof}
+
+\subsection{Proof of \cref{thm:vector-measure}}
+Let $d\ge D_0$, with $D\le d<2D$ dyadic. On $K$ we have $\dist{dt}\ge1/((A+2)d)$
+by \cref{v:lem:cylinders}\,(c). On $\{\dist{dt}\le1/D\}$ the integrand
+$\dist{dt}^{-2}$ is $O(D^2)$, and the set has $\sigma_0$-mass $O(1/D)$ by
+\cref{v:lem:small-dt} with $H=1$. On the shells
+$H/(2D)<\dist{dt}\le H/D$ with dyadic $2\le H\le D^{1/10000}$ the integrand is at
+most $4D^2/H^2$, so these contribute
+$\ll D\sum_{j\ge1}j2^{-0.02j}\ll D$. For dyadic $D^{1/10000}<H\le2D$ the set
+$\{\dist{dt}\le H/D\}$ is a union of $d$ intervals of length $2H/(dD)$, so by
+\cref{v:lem:measure}\,(d) its $\sigma_0$-mass is $\ll D(H/D^2)^\delta$; these
+shells contribute $\ll\sum_HD^{3-2\delta}H^{\delta-2}\ll
+D^{3-2\delta-(2-\delta)/10000}\le D$ by \eqref{v:eq:delta}. For $d<D_0$ use
+$\dist{dt}^{-2}\le(A+2)^2d^2\le(A+2)^2D_0d$. Hence
+$\int\dist{dt}^{-2}d\sigma_0\le C_0d$ for all $d\ge1$.
+
+Let $\sigma$ be the average of $\sigma_0$ and its image under $t\mapsto-t$. Then
+\eqref{v:eq:main-moment} holds, $\sigma$ is symmetric, and its support is contained in the
+compact set $K'\cup(-K')$, which consists of badly approximable numbers. Since
+$\sigma\le\nu+\nu(-\,\cdot)$, \cref{v:lem:measure}\,(d) gives $\sigma(I)\ll\abs
+I^\delta$, so by the mass distribution principle every set of positive
+$\sigma$-measure has Hausdorff dimension at least $\delta$, while
+$\dim_H(K\cup(-K))=\delta$. Choosing $A$ larger makes $\delta$ as close to one
+as we wish. Part (iv) is \cref{v:prop:fourier} below.
+\qed
+
+\subsection{Fourier decay}
+
+\begin{proposition}\label{v:prop:fourier}
+There are $c,C>0$ with
+$\abs{\widehat\sigma(n)}\le C\exp(-c(\log(2+\abs n))^{1/3})$ for all $n\in\Z$.
+\end{proposition}
+
+\begin{proof}
+Since $\delta>1/2$, \cite[Corollary~1.4]{JordanSahlsten} applied to
+$\nu=\mathcal H^\delta(K)^{-1}\mathcal H^\delta|_K$ gives $\beta_0>0$ with
+$\abs{\widehat\nu(n)}\ll\abs n^{-\beta_0}$. Let $0<\beta<\min(\delta,\beta_0)$.
+
+\emph{Arcs.} For an arc $I$ and $\abs n\ge4$ we claim
+$\abs{\int_Ie(nt)\,d\nu}\ll\abs n^{-\beta}\log(2+\abs n)$. For
+$M=\lfloor\abs n/2\rfloor$ let $F_M=K_{M+1}$ be the Fej\'er kernel of degree $M$
+in the notation of \cref{sec:counting-setup}. Then $F_M\ge0$, $\int F_M=1$
+and $F_M(y)\ll\min(M,M^{-1}\dist y^{-2})$. Since $I\triangle(I+y)$ is
+covered by two arcs of length $\dist y$, \cref{v:lem:measure}\,(d) gives
+$\int\abs{\ind_I-\ind_I*F_M}\,d\nu\ll\int F_M(y)\dist y^\delta dy\ll M^{-\delta}$,
+using $\delta<1$. The function $\ind_I*F_M$ has Fourier coefficients
+$\widehat{\ind_I}(k)(1-\abs k/(M+1))$ for $\abs k\le M$, of absolute sum
+$O(\log(2+M))$, and $\abs{n+k}\ge\abs n/2$ for these $k$. So
+$\abs{\int(\ind_I*F_M)e(nt)\,d\nu}\ll\log(2+\abs n)\abs n^{-\beta_0}$.
+
+\emph{Deletions.} Fix $n$ with $\abs n$ large and let $Y=\abs n^{\beta/8}$.
+Every cylinder deleted at a dyadic scale $D\le Y$ has $\abs g\le m_g\le2D\le2Y$,
+and by \cref{v:lem:matrices}\,(e) and \cref{v:lem:measure}\,(c) there are
+$O(Y^2)$ such words. Since $K_g=K\cap I_g$, the set of points of $K$ surviving
+these early deletions is $K\cap\bigcup_iJ_i$ for $O(Y^2)$ disjoint arcs $J_i$,
+so by the arc estimate its contribution to $\int_{K'}e(nt)d\nu$ is
+$\ll Y^2\abs n^{-\beta}\log(2+\abs n)\le\abs n^{-\beta/2}$. The cylinders
+deleted at scales $D>Y$ have total mass
+$\ll\sum_{D>Y}\exp(-0.04(\log D)^{1/3})\ll\exp(-0.03(\log Y)^{1/3})$ by
+\cref{v:lem:deletion}. Hence
+$\abs{\int_{K'}e(nt)\,d\nu}\ll\exp(-c(\log\abs n)^{1/3})$. Normalizing and
+symmetrizing preserves this.
+\end{proof}
+
+\begin{remark}\label{v:rem:translates}
+The obstruction of \cref{cor:bsw} uses only the spectral gap of $\sigma$. A
+measure with full support and the same moment bound is obtained by averaging
+rational translates: let $\lambda$ be the normalization of
+$\sum_{q\ge1}\sum^*_{a\bmod q}q^{-6}\,\sigma(\cdot-a/q)$. Since
+$\dist{qx}\le q\dist x$ gives
+$\dist{d(t+a/q)}^{-2}\le q^2\dist{qdt}^{-2}$,
+\[
+  \int\frac{d\lambda(t)}{\dist{dt}^2}\ll\sum_q\varphi(q)q^{-6}q^2\cdot C_0qd\ll d .
+\]
+The measure $\lambda$ is symmetric, nonatomic and singular, has full support,
+and $\abs{\widehat\lambda(n)}\le\abs{\widehat\sigma(n)}$.
+In a note of 27 December 2026, Davis \cite{DavisArcMass} gives a quantitative
+form of the obstruction: if a word of length $N$ has all progression sums of
+step $d$ at most $C\sqrt d$, then its normalized spectral measure $\nu$ satisfies
+$\prod_{j=1}^k\nu(I_j)\ge(2Ck)^{-900k}$ for every partition of $\T$ into $k$
+equal arcs, once $N\gg C^4k^4\log^2(2Ck)$, and the same holds for spectral
+measures of stationary endpoint laws. In \cref{sec:arc-tests} we show that
+$\lambda$ passes the product test, and quantify the least mass of an arc.
+\end{remark}

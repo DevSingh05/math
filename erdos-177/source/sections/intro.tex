@@ -1,0 +1,162 @@
+% Introduction
+\section{Introduction}\label{sec:intro}
+
+\subsection{The endpoint question}
+Fix a common difference $d$. Along each residue class modulo $d$, we want
+the number of plus signs and the number of minus signs in any finite interval
+to differ by at most $C\sqrt d$. The difficulty is to do this for every $d$
+with the same sequence of signs.
+
+For $x=(x_n)_{n\ge0}$ with $x_n\in\{-1,1\}$, write
+\begin{equation}\label{eq:Dx}
+  D_x(d)=\sup_{a\ge0,\ m\ge1}\Bigl|\sum_{j=0}^{m-1}x_{a+jd}\Bigr| .
+\end{equation}
+Erd\H{o}s asked how slowly a bound for $D_x(d)$ can grow
+\cite{Erdos1973,ErdosGraham1979,ErdosGraham1980,Bloom177}.
+Roth's theorem \cite{Roth1964} gives $D_x(d)\ge c\sqrt d$ for infinitely many
+$d$ for each $x$. In the other direction, Korsky \cite{Korsky2026} showed that
+$\sum_{d\ge1}g(d)^{-2}<\infty$ suffices for a coloring with $D_x(d)=O(g(d))$.
+Thus every exponent greater than $1/2$ is attainable. At $g(d)=\sqrt d$
+the series becomes the harmonic series.
+
+\emph{Endpoint question.} Is there a finite $C$ and a sequence $x$ with
+$D_x(d)\le C\sqrt d$ for all $d\ge1$?
+
+For $H\colon\N\to(0,\infty)$, let $\Ac_N(H)$ be the set of sign words
+$x=(x_0,\ldots,x_{N-1})$ such that
+\begin{equation}\label{eq:AN}
+ \Bigl|\sum_{j=0}^{m-1}x_{a+jd}\Bigr|\le H(d)
+ \qquad(a\ge0,\ d,m\ge1,\ a+(m-1)d<N).
+\end{equation}
+Write $\Ac_N(C)=\Ac_N(C\sqrt{\cdot})$. For fixed $C$, the existence question
+is equivalent to asking whether $\Ac_N(C)$ is nonempty for every $N$.
+Indeed, every prefix of an admissible word is admissible, so compactness
+gives an infinite sequence as soon as arbitrarily long words exist.
+
+How many admissible words can there be? Theorem~A gives an upper bound,
+but it leaves open whether any words survive at arbitrarily large lengths.
+We also ask what happens when signs are replaced by unit vectors (Theorem~B),
+which correlations can be realized by consistent laws on small sets of sites
+(Theorem~C), and how varied the blocks of an infinite signing would have to
+be (Theorem~D).
+
+\subsection{Results}
+Throughout, $\T=\R/\Z$, $e(t)=\exp(2\pi i t)$ and $\dist{t}$ is the distance from $t$ to $\Z$.
+
+\begin{theoremA}[Counting endpoint words]
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For every positive nondecreasing $H$, with $B=\sum_{d\le\sqrt N}(d+H(d)^2)^{-1}$,
+ \[\log\max(1,\abs{\Ac_N(H)})\ll \frac{N}{1+B},\]
+ with an absolute implied constant \textup{(\cref{thm:general-H})}. At $H(d)=C\sqrt d$ this is
+ $O((1+C^2)N/\log(2N))$.
+\item For every $C\ge1$ and $\nu>0$, $\log\max(1,\abs{\Ac_N(C)})\ll_{C,\nu}N(\log N)^{-2+\nu}$
+ \textup{(\cref{thm:two-logs})}.
+\item For every $C\ge1$ and $A>0$, $\log\max(1,\abs{\Ac_N(C)})\ll_{C,A}N(\log N)^{-A}$
+ \textup{(\cref{thm:all-logs})}.
+\item There is an absolute $a>0$ and, for each $C\ge1$, a constant $K_C$ with
+ \[\log\max(1,\abs{\Ac_N(C)})\le K_C\,N\exp\bigl(-a(\log\log N)^2\bigr)\qquad(N\ge3)\]
+ \textup{(\cref{thm:main-count})}.
+\end{enumerate}
+\end{theoremA}
+
+At the square root, the previous estimate in \cite[\S7.2]{Ivaj1} was
+$O_C(N\log\log N/\log N)$ for the logarithm of the count. Part~(i) removes
+the factor $\log\log N$. Part~(iv) saves more than any fixed power of
+$\log N$, although its right side is still $N^{1-o(1)}$.
+
+Suppose we know a word up to a small number of errors. How much information
+do we need to recover it? Listing all the error positions costs too much. We partition the words
+into classes of small Hamming diameter and refine the classes by sampling
+short blocks. In the last refinement, we record separately the few blocks
+on which a word differs substantially from a representative. Each such block
+is itself admissible, so the same counting problem reappears at a shorter length.
+
+Parts~(i) and~(ii) use Fourier analysis, continued fractions and elementary
+probability. For parts~(iii) and~(iv) we need a twisted correlation estimate
+uniform in the shift (\cref{prop:twisted,prop:dilated}). The effective
+equidistribution theorem of Lindenstrauss, Mohammadi and Wang
+\cite[Theorem~1.1]{LMW} gives the estimate away from an exceptional rational
+case, which we treat using the Weil bound. Sieving the denominators in
+part~(iv) removes the contributions from small nonzero rational shifts.
+The resulting thresholds are too large for numerical use.
+
+\begin{theoremB}[A vector solution, \cref{thm:vector-measure,cor:vector-sums}]
+There is a symmetric nonatomic Borel probability $\sigma$ on $\T$, supported on a compact set of
+badly approximable numbers, such that
+\[\int_{\T}\dist{dt}^{-2}\,d\sigma(t)\le C_0\,d\qquad(d\ge1).\]
+The support can be chosen with Hausdorff dimension arbitrarily close to $1$. Consequently the unit
+vectors $v_n(t)=(\cos2\pi nt,\sin2\pi nt)$ in $L^2(\sigma;\R^2)$ satisfy
+$\bigl\|\sum_{j<m}v_{a+jd}\bigr\|\ll\sqrt d$ for all $a\ge0$ and $d,m\ge1$.
+\end{theoremB}
+
+Davis proposed Theorem~B and its proof strategy in a working draft of
+12~December 2026 \cite{DavisVectorDraft}. We give the details, including the
+Fourier decay needed for the local sign laws. The exponent is optimal in
+any Hilbert space (\cref{prop:vector-optimal}). No stationary finite-valued
+process has spectral measure $\sigma$ (\cref{cor:bsw}).
+
+The Gram matrix of these vectors is stationary, positive semidefinite and
+has unit diagonal. Its progression sums have the required second-moment
+bound. To distinguish signs from vectors, we can ask whether the entries of
+this matrix, or of another kernel with a comparable bound, are correlations of signs on small sets.
+
+\begin{theoremC}[Local sign laws, \cref{thm:local-laws,thm:lower-bound-local}]
+For each integer $k\ge2$ there is a real even positive semidefinite kernel $G$ on $\Z$ with $G(0)=1$ such
+that every set of at most $k$ sites carries a law of unbiased signs with pair correlations
+$G(i-j)$, these laws are stationary and agree on overlaps, and every finite progression $P$ of step
+$d$ has $\sum_{i,j\in P}G(i-j)\ll d\log(2k)$ with an absolute constant. The factor $\log k$ cannot be
+removed for kernels within $O(1/k)$ of a square-wave rotation covariance on $\abs h<k$.
+\end{theoremC}
+
+These laws give every pattern positive probability. They control the second
+moment of a progression sum on at most $k$ sites, whereas the endpoint
+question asks for a bound on every sum in one infinite sequence.
+
+\Cref{sec:arc-tests} tests the resulting spectral measures against the
+arc-product inequality in \cite{DavisArcMass}. For instance, among probabilities
+$\xi$ satisfying the inverse-square bound of Theorem~B, the requirement
+that every arc of length $2^{-j}$ have mass at least $cb_j$ for all $j\ge1$
+is feasible for some $c>0$ exactly when $\sum_{j\ge1}4^jb_j<\infty$
+(\cref{prop:dyadic-profile}, with $b_j\ge0$). This separates what the
+moment condition permits from the question of realizing a measure by signs.
+
+\begin{theoremD}[Rigidity for a finite set of primes, \cref{thm:rigidity-finite,cor:aligned-blocks}]
+Let $\mu$ be a probability on $\T$ with $\int\dist{d\theta}^{-2}d\mu(\theta)\le K_0d$ for all $d\ge1$, and
+let $S$ be a nonempty finite set of primes, $P=\prod_{p\in S}p$. Then $\mu$ is carried by countably many compact
+sets, each meeting every coset of $\Z[1/P]/\Z$ in at most one point. For an endpoint sequence $x$ and
+each fixed $S$ there are $c,\rho>0$ such that, for every $q$ composed of primes in $S$ and every
+$b\ge0$, the aligned blocks $(x_{b+qj},\dots,x_{b+qj+q-1})$, $j\ge0$, cannot be covered by fewer than
+$c\sqrt q$ Hamming balls of radius $\rho q$.
+\end{theoremD}
+
+In particular, at lengths $q$ with prime factors in $S$, one cannot build
+an endpoint sequence from a bounded list of blocks even if a small proportion
+of the signs in each block may be changed. The fixed set of primes matters.
+We conjecture uniform orthogonality to multiplicative functions
+$f$ satisfying $\abs{f(n)}\le1$ for all $n$
+(\cref{conj:uniform-orth}) and prove it under a hypothesis on the full
+projective rational Hecke relation (\cref{hyp:hecke,prop:conditional}).
+The missing step is described in \cref{r:rem-missing}.
+
+\subsection{Relation to prior work}
+The principal contributions are the counting bounds in Theorem~A and the
+local laws and matching lower bound near square-wave rotations in Theorem~C.
+For fixed nondecreasing $H$ with $B\to\infty$, Theorem~A(i) improves the
+$O(N\log B/B)$ estimate of \cite[\S7.2]{Ivaj1} to $O(N/B)$. The closest
+results we found to Theorem~C concern unit-diagonal matrices and rounding
+over a cube of biases \cite{Ivaj1}. Here a single kernel must supply consistent
+joint laws on all sets of at most $k$ sites.
+
+We claim no priority for the vector endpoint or the finite-prime rigidity
+argument. Theorem~B follows the approach in \cite{DavisVectorDraft}.
+For Theorem~D, Davis's draft \cite{DavisRational} gives a dimension bound
+for the span of aligned blocks. Our formulation gives a covering bound in
+Hamming distance. \Cref{sec:prior} describes the overlap and the distinction
+between a fixed finite set of primes and all primes.
+
+\subsection{Reading guide}
+Part~I proves Theorem~A and can be read independently. Part~II constructs
+the measure of Theorem~B, uses it to prove Theorem~C and examines arc
+masses. Part~III derives Theorem~D directly from the spectral moment
+condition. \Cref{sec:verification} lists the finite checks and the precise
+scope of the Lean proofs.

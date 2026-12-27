@@ -1,0 +1,91 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\usepackage{microtype}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+
+% cleveref: give shared-counter environments their own names
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/claim/begin}{\crefalias{theorem}{claim}}
+\AddToHook{env/conjecture/begin}{\crefalias{theorem}{conjecture}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+\AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{claim}{Claim}{Claims}
+\crefname{hypothesis}{Hypothesis}{Hypotheses}
+\AddToHook{env/hypothesis/begin}{\crefalias{theorem}{hypothesis}}
+
+% ---------- shared notation (all parts use these) ----------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}           % circle R/Z with Haar probability
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}[1]{\lVert #1\rVert} % distance to nearest integer, ||t||
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Ac}{\mathcal{A}}          % word families A_N(H), A_N(C)
+\newcommand{\Sob}{\mathcal{S}}         % Sobolev norm
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\inj}{\operatorname{inj}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\ee}{e}                    % e(t)=exp(2 pi i t), written e(t)
+
+% A two-line title and a compact contents page.
+\makeatletter
+\renewcommand{\@settitle}{%
+  \begin{center}\fontsize{14}{17}\selectfont\bfseries\@title\par\end{center}}
+\renewcommand{\l@part}{\@tocline{-1}{6pt plus1pt}{0pt}{}{\bfseries}}
+\makeatother
+\hypersetup{bookmarksnumbered=true,bookmarksopen=false,pdflinkmargin=0.35pt}
+
+% Keep the hyperlink target on the same page as its statement.
+\newcommand{\statementspace}{\Needspace{4\baselineskip}}
+\AddToHook{env/theorem/before}{\statementspace}
+\AddToHook{env/proposition/before}{\statementspace}
+\AddToHook{env/lemma/before}{\statementspace}
+\AddToHook{env/corollary/before}{\statementspace}
+\AddToHook{env/claim/before}{\statementspace}
+\AddToHook{env/definition/before}{\statementspace}
+\AddToHook{env/remark/before}{\statementspace}
+\AddToHook{env/example/before}{\statementspace}
+\AddToHook{env/conjecture/before}{\statementspace}
+\AddToHook{env/hypothesis/before}{\statementspace}

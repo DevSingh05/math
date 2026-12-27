@@ -1,10 +1,33 @@
-# Square-root progression discrepancy · verification files
+# Sign sequences with square-root progression discrepancy: counts, local laws and a vector solution
 
-**Dev Pratap Singh** · 27 December 2026
+**Dev Pratap Singh** · Preprint v1 · 27 December 2026 · 65 pages
 
-These files accompany Section 20 of *Sign sequences with square-root progression discrepancy: counts, local laws and a vector solution*. The paper studies [Erdős problem 177](https://www.erdosproblems.com/177). Whether a single infinite sign sequence attains the square-root bound for every common difference remains open.
+[Paper (PDF)](Endpoint-Counting.pdf) · [LaTeX source](source/) · [Source archive (ZIP)](Endpoint-Counting-Hexagon.zip) · [Verification files](https://github.com/DevSingh05/math/tree/0ac8f8106dccb42c01ca2364d17ea5b4011518e4/erdos-177)
 
-The Lean files prove selected finite lemmas. The main counting, vector, local-law and rigidity theorems rely on written arguments. The computations below cannot establish those asymptotic results.
+Can you choose an infinite sequence of signs so that every finite arithmetic progression of step $d$ has sum at most $C\sqrt d$ in absolute value? This case of [Erdős problem 177](https://www.erdosproblems.com/177) remains open.
+
+We bound how many finite sign sequences could be initial segments of such a sequence. For fixed $C\ge 1$, let $A_N(C)$ denote the words of length $N$ that satisfy the bound on their internal progressions. Theorem A gives
+
+$$
+\log\max\{1,|A_N(C)|\} \le K_C N \exp\bigl(-a(\log\log N)^2\bigr)
+\quad (N\ge 3)
+$$
+
+for an absolute $a>0$. The estimate leaves open whether any words survive for every length.
+
+## Reading the paper
+
+- Theorem A and Sections 3–8 give the counting bound. The sharpest estimate in the paper is Theorem 8.1 on page 26.
+- Theorems B and C treat the vector problem and consistent laws on small sets of sites. The vector construction follows an approach proposed by [C. Davis](https://github.com/1337isnot1337/solved-conjectures/tree/2e8c41a7e1565e0fb4b33a188638fb5485cfe781/research/erdos-177-discrepancy/endpoint). Section 18 studies how much mass the spectral measures assign to short arcs.
+- Theorem D concerns rigidity for a fixed finite set of primes. The stronger all-primes hypothesis in Section 19 remains conjectural.
+
+## Build the paper
+
+From the source directory, run pdfLaTeX on `main.tex`, BibTeX on `main`, then pdfLaTeX three more times. The archive also includes the compiled bibliography. The paper and its TeX source are © 2026 Dev Pratap Singh, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The verification code remains under the repository’s [MIT license](../LICENSE).
+
+## Verification
+
+Section 20 specifies which finite statements are checked. The Lean files prove selected finite lemmas. The main counting, vector, local-law and rigidity theorems rely on written arguments. The computations below cannot establish those asymptotic results.
 
 ## Reproduce the checks
 

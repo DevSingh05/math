@@ -2,12 +2,13 @@
 
 [Research website](https://devsingh05.github.io/math/) · [Research index](https://devsingh05.github.io/math/catalogue/) · [Tensor geometry](https://devsingh05.github.io/math/tensor-geometry/) · [Experiments](https://devsingh05.github.io/math/experiments/) · [Updates](https://devsingh05.github.io/math/history/)
 
-The [numbered index](CONTENTS.md) covers 57 entries across eight subjects. Filter by [papers](https://devsingh05.github.io/math/catalogue/?view=pdf), [disproofs](https://devsingh05.github.io/math/catalogue/?result=counter), [Lean coverage](https://devsingh05.github.io/math/catalogue/?view=formal) or [earlier work](https://devsingh05.github.io/math/catalogue/?view=prior). A proof of one named case may leave the larger question open.
+The [numbered index](CONTENTS.md) covers 58 entries across eight subjects. Filter by [papers](https://devsingh05.github.io/math/catalogue/?view=pdf), [disproofs](https://devsingh05.github.io/math/catalogue/?result=counter), [Lean coverage](https://devsingh05.github.io/math/catalogue/?view=formal) or [earlier work](https://devsingh05.github.io/math/catalogue/?view=prior). A proof of one named case may leave the larger question open.
 
 ## Selected research
 
 | Question | Where to start |
 | --- | --- |
+| How long can a run of identical letters be if we read every 130th letter? | [Monochromatic progressions in automatic words](https://devsingh05.github.io/math/results/automatic-progressions/) · [Paper and verification scripts](automatic-progressions/) |
 | How far must pairwise intersecting balls expand before all of them meet? | [The three-site inequality](https://devsingh05.github.io/math/results/three-site-inequality/) · [Paper and computations](https://github.com/DevSingh05/tensor-geometry/tree/main/papers/04-three-site-inequality) |
 | Do prime last digits occur in the proportions 15 ∶ 14 ∶ 13 in three nearby bases? | [Open conjecture and partial results](https://devsingh05.github.io/math/results/prime-digits-151413/) · [Source](prime-digits-151413/) |
 | How many sites does a planar random walk visit before it first returns? | [Written proof for review](https://devsingh05.github.io/math/results/mo-499047/) · [Source](mo-499047/) |
@@ -27,4 +28,4 @@ A checked theorem can answer only part of a question. Entries distinguish the st
 
 The research used AI assistance. Treat manuscripts without independent review as preprints. Earlier solutions are credited in the individual notes. See the [priority corrections](corrections-2026-12-06/) and [report an error or earlier work](https://github.com/DevSingh05/math/issues).
 
-The original notes and code in this repository use the [MIT licence](LICENSE). The Erdős 177 preprint and its TeX source, tensor papers and their figures are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by Dev Pratap Singh. See the [site build guide](research-site/) for publication details.
+The original notes and code in this repository use the [MIT licence](LICENSE). The Erdős 177 and automatic words preprints and their TeX sources, tensor papers and their figures are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by Dev Pratap Singh. See the [site build guide](research-site/) for publication details.

@@ -61,3 +61,4 @@
 | 55 | [The phase shifts of power towers take only 21 values](https://devsingh05.github.io/math/results/oeis-a376842/) | Number theory | Proof | Finite checks | Earlier work · NOELOO6 |
 | 56 | [Primorial squared plus one need not be squarefree](https://devsingh05.github.io/math/results/oeis-a189409/) | Number theory | Disproof | Lean 4 · stated result | Earlier work · T. Adamczewski |
 | 57 | [Unique representations as sums of two prime squares](https://devsingh05.github.io/math/results/oeis-a215174/) | Number theory | Reported computation | Numerical search |  |
+| 58 | [Monochromatic progressions in automatic words](https://devsingh05.github.io/math/results/automatic-progressions/) | Combinatorics | Proof | Argument and checks |  |

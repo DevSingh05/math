@@ -63,7 +63,7 @@ def page(path,title,description,body,meta='',kind='paper'):
  body=space_operators(body)
  if path.startswith('results/'):
   entry=by_slug[path.split('/')[1]]
-  body=rail.build(path,body,entry,ed.number(entry),entry['tensor']['file'] if 'tensor' in entry else 'Prime-Digits.pdf' if entry['slug']=='prime-digits-151413' else None)
+  body=rail.build(path,body,entry,ed.number(entry),entry['tensor']['file'] if 'tensor' in entry else entry.get('local_pdf'))
  save(path+'index.html',f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · Dev Pratap Singh</title>
@@ -108,9 +108,9 @@ def record(r):
  else:
   note='tensor' not in r
   if n in EXTERNAL:render_external(r,page,route)
-  elif note:r['supplements']=render_note(r,source,rev,page,route)-1
-  if n=='prime-digits-151413':
-   file=source/n/'Prime-Digits.pdf'
+  elif note:r['supplements']=render_note(r,source,r.get('source_commit',rev),page,route)-1
+  if n in papers.LOCAL_TEX:
+   file=source/n/r['local_pdf']
    shutil.copyfile(file,site/route(r)/file.name)
    r['links'].insert(0,dict(label='Read the paper (PDF)',url=file.name))
   actions=([dict(label='Research note' if r['pdf'] else 'Read the note',url='note/index.html')] if note else [])+r['links']
@@ -134,7 +134,7 @@ def record(r):
  body+=ed.related(r['related'],by_slug)
  body+='<p class="fine">'+btn('../../catalogue/index.html?topic='+quote(r['topic']), 'More in '+r['topic'].lower())+' &nbsp; · &nbsp; '+btn(math+'/issues/new?title='+quote('Review · '+n),'Flag an error or earlier work')+'</p>'
  if r['pdf']:
-  if args.reuse_readers:
+  if args.reuse_readers and (root.parent/route(r)/'read/index.html').is_file():
    # Source manifest checked above the build loop. Also require identical PDFs.
    folder=site/route(r)
    pdf,=folder.glob('*.pdf')
@@ -169,6 +169,9 @@ assert set(publication.HISTORY)=={r['slug'] for r in rows}
 lock=read_series(root,args.tensor_repo,rows,site)
 papers.check_sources(source,args.tensor_repo)
 papers.assets(site)
+for r in rows:
+ if r['slug'] in papers.LOCAL_TEX:
+  r['local_pdf']=Path(papers.LOCAL_TEX[r['slug']]).with_suffix('.pdf').name
 ed.prepare(rows)
 typeset.prepare(root,rows)
 by_slug={r['slug']:r for r in rows}
@@ -198,4 +201,4 @@ save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
 save('catalogue.json',json.dumps([{**{k:r[k] for k in ('number','slug','title','short_title','scope','result','outcome','extent','lean','method','verification','verdict','area','topic','subjects','origin','teaser','related','pdf','has_note','supplements','credit','evidence')},'case':r.get('case'),'lean_link':r.get('lean_link'),'lean_scope':r.get('lean_scope'),'overlap':r.get('overlap'),'series':'tensor-geometry' if 'tensor' in r else None} for r in rows],indent=2,ensure_ascii=False))
 print(f'{len(rows)} results, {len(paths)} HTML pages, {len(history)} updates')
 
-save('revisions.json',json.dumps({'DevSingh05/math':rev,'DevSingh05/tensor-geometry':lock['revision'],**{ext['repo']:ext['commit'] for ext in EXTERNAL.values()}},indent=2))
+save('revisions.json',json.dumps({'DevSingh05/math':rev,**{'DevSingh05/math/'+r['slug']:r['source_commit'] for r in rows if 'source_commit' in r},'DevSingh05/tensor-geometry':lock['revision'],**{ext['repo']:ext['commit'] for ext in EXTERNAL.values()}},indent=2))

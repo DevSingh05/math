@@ -91,7 +91,16 @@
     const local = location.protocol === 'file:';
     const files=[script(assets+'pdf.js')];
     // File URLs cannot fetch a sibling PDF or start a cross-file module worker.
-    if (local) files.push(script(assets+'pdf.worker.js'),script('./local-pdf.js'));
+    // PDF.js uses Uint8Array.toHex to read document fingerprints.
+    // On older browsers, use the existing in-page worker with this fallback.
+    const legacy = !Uint8Array.prototype.toHex;
+    if (legacy) Object.defineProperty(Uint8Array.prototype, 'toHex', {
+      configurable:true, writable:true, value() {
+        return Array.from(this, byte=>byte.toString(16).padStart(2,'0')).join('');
+      }
+    });
+    if (local || legacy) files.push(script(assets+'pdf.worker.js'));
+    if (local) files.push(script('./local-pdf.js'));
     await Promise.all(files);
     const lib = window.pdfjsLib;
     lib.GlobalWorkerOptions.workerSrc=new URL(assets+'pdf.worker.js',location.href).href;

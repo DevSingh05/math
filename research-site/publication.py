@@ -58,7 +58,7 @@ def citation(r, url, title):
                 citation_abstract_html_url=url)
     if r['pdf']:
         tags['citation_author'] = 'Dev Pratap Singh'
-        tags['citation_pdf_url'] = url + (r['tensor']['file'] if 'tensor' in r else 'Prime-Digits.pdf')
+        tags['citation_pdf_url'] = url + (r['tensor']['file'] if 'tensor' in r else r['local_pdf'])
     meta = ''.join(f'<meta name="{k}" content="{escape(v)}">' for k, v in tags.items())
     meta += '<script defer src="../../citation.js"></script>'
     plain = f'Dev Pratap Singh{role}. “{title}” {kind}, {day}. {credit} {url} (revision {pin[:12]})'.replace('  ', ' ')

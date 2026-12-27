@@ -1,4 +1,4 @@
-"""Build a web edition of the four papers from the exact sources used by the collection."""
+"""Build web editions from the exact sources used by the collection."""
 from collections import Counter
 from pathlib import Path
 from html import escape
@@ -10,11 +10,15 @@ ROOT = Path(__file__).resolve().parent
 BASE = 'https://devsingh05.github.io/math/'
 PRIME = 'prime-digits-151413'
 BALLS = 'three-site-inequality'
+AUTO = 'automatic-progressions'
+LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex'}
+GLOBAL_NUMBERING = {BALLS, AUTO}
 PAPERS = {
     BALLS: ('01', 'A sharp three-site inequality for Euclidean ball expansion and tensor capacities', '25 December 2026', 'Euclidean geometry'),
     'w-rate': ('02', 'The rate of conversion of W-tensors into matrix multiplication', '22 December 2026', 'Tensor geometry'),
     'small-tensor-spectrum': ('03', 'The matrix-multiplication spectrum of small tensors after ω = 9/4: matched ranks, square-zero radicals and certified conversion rates', '22 December 2026', 'Tensor geometry'),
     PRIME: ('04', 'The 15:14:13 Conjecture. Prime Last Digits in Three Neighboring Bases', '25 December 2026', 'Number theory'),
+    AUTO: ('58', 'Monochromatic progressions in automatic words', '27 December 2026', 'Combinatorics'),
 }
 # Coordinates in the reviewed PDFs, measured on a 970px-high page. The original
 # drawing commands are left to TeX, including the error bars and the axis labels.
@@ -105,7 +109,7 @@ class Edition:
                 self.head = chr(64+self.count['section']) if self.appendix else str(self.count['section'])
                 number = self.head
                 self.count['subsection'] = 0
-                if self.slug != BALLS:
+                if self.slug not in GLOBAL_NUMBERING:
                     self.count['theorem'] = 0
                 if self.slug == PRIME:
                     self.count['equation'] = 0
@@ -114,7 +118,7 @@ class Edition:
             return self.heading(ident, title, number, level, self.pages[pdf_key])
         if m['thm']:
             self.count['theorem'] += 1
-            number = ('' if self.slug==BALLS else self.head+'.')+str(self.count['theorem'])
+            number = ('' if self.slug in GLOBAL_NUMBERING else self.head+'.')+str(self.count['theorem'])
             ident = self.tag(m['tkey'],number,'statement-'+number.replace('.','-'))
             title = THEOREMS[m['thm']]+' '+number
             if m['thmtitle']:
@@ -177,8 +181,16 @@ class Edition:
         refs = refs.split(r'\end{thebibliography}')[0]
         refs = re.split(r'\\bibitem\{([^}]+)\}',refs)[1:]
         self.bib = {key:i for i,key in enumerate(refs[::2],1)}
-        # The existing author disclosure stays verbatim in the original PDF.
-        if self.slug!=PRIME:
+        if self.slug == AUTO:
+            # amsart layout commands have no counterpart in the web edition.
+            tex = tex.replace(r'\maketitle\enlargethispage{1\baselineskip}', '')
+            tex = re.sub(r'\\lbl'+BRACED, lambda m:r'\textbf{'+m[1]+'.} ', tex)
+            tex = tex.replace(r'\par}', '}')
+            # Pandoc accepts booktabs rules in tabular but not in math arrays.
+            tex = re.sub(r'\\begin\{array\}.*?\\end\{array\}',
+                         lambda m:re.sub(r'\\(?:top|mid|bottom)rule', '', m[0]), tex, flags=re.S)
+        # The existing tensor papers link to the disclosures in their PDFs.
+        elif self.slug!=PRIME:
             page = {'w-rate':10,'small-tensor-spectrum':21,BALLS:11}[self.slug]
             tex, done = re.subn(r'\\(?:lead|paragraph)\{Acknowledg[^}]+\}.*?(?=\n\s*\n)',
                 lambda m:self.block(f'<p class="ack"><a href="@@PDF@@" data-pdf-page="{page}">Acknowledgments · original PDF, page {page}</a></p>'),
@@ -237,9 +249,9 @@ def assets(site):
 
 def paper_source(slug, math, tensors):
     lock = json.loads((ROOT/'tensor-lock.json').read_text())
-    if slug == PRIME:
-        src = math/slug/'Prime-Digits.tex'
-        source_url = f'https://github.com/DevSingh05/math/blob/main/{slug}/Prime-Digits.tex'
+    if slug in LOCAL_TEX:
+        src = math/slug/LOCAL_TEX[slug]
+        source_url = f'https://github.com/DevSingh05/math/blob/main/{slug}/{src.name}'
     else:
         entry = next(t for t in lock['papers'] if t['slug']==slug)
         rel = Path(entry['path']).parent/'main.tex'
@@ -251,7 +263,7 @@ def paper_source(slug, math, tensors):
 def check_sources(math, tensors):
     manifest=json.loads((ROOT/'paper-sources.json').read_text())
     for name, digest in manifest.items():
-        f=(math if name.startswith(PRIME+'/') else tensors/'papers')/name
+        f=(math if Path(name).parts[0] in LOCAL_TEX else tensors/'papers')/name
         if hashlib.sha256(f.read_bytes()).hexdigest()!=digest:
             raise ValueError(f'Review the paper revision, figures and PDF before updating the source manifest: {name}')
 
@@ -327,7 +339,8 @@ def compile_check(math,tensors,output,compiler):
         bib=dict(re.findall(r'\\bibcite\{([^}]+)\}\{([^}]+)\}',aux))
         reader=Edition(slug,src,dest/src.with_suffix('.pdf').name,dest)
         reader.convert()
-        assert labels=={k:v[0] for k,v in reader.labels.items()},slug
+        # amsart adds internal tocindent labels when measuring the contents.
+        assert {k:v for k,v in labels.items() if not re.fullmatch(r'tocindent-?\d+', k)}=={k:v[0] for k,v in reader.labels.items()},slug
         assert bib=={k:str(v) for k,v in reader.bib.items()},slug
         print(slug,reader.total,'pages,',len(labels),'labels and',len(bib),'references checked')
 

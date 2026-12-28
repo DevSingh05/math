@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sharp aspect ratio for square partitions with bounded boundary complexity · Dev Pratap Singh</title>
+<meta name="description" content="Divide the square into convex polygons. Each side can meet up to six pieces along intervals of positive length, including the corner pieces. Each boundary piece can have up to six edges. Bounds on the two disk centers constrain the angles f"><link rel="canonical" href="https://devsingh05.github.io/math/results/square-boundary-partitions/note/">
+<meta property="og:title" content="A sharp aspect ratio for square partitions with bounded boundary complexity"><meta property="og:description" content="Divide the square into convex polygons. Each side can meet up to six pieces along intervals of positive length, including the corner pieces. Each boundary piece can have up to six edges. Bounds on the two disk centers constrain the angles f">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/square-boundary-partitions/note/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a aria-current="page" href="../../../catalogue/index.html">Index</a><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="../../../about/index.html">About</a><a href="https://github.com/DevSingh05/math">GitHub</a></nav></header>
+<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 69</p><a href="../../../results/square-boundary-partitions/index.html">Overview</a><a href="../../../results/square-boundary-partitions/read/index.html">Read online</a><a href="../../../results/square-boundary-partitions/read/index.html#pdf">Paper (PDF)</a><a aria-current="page" href="../../../results/square-boundary-partitions/note/index.html">Research note</a><p>On this page</p><a href="#the-exact-value">The exact value</a><a href="#reproduction">Reproduction</a></div></nav><div class="mast"><a href="../index.html">← 69 / Result overview</a></div><article class="reading"><div class="note-label">Note 69 · Paper</div><h1 id="a-sharp-aspect-ratio-for-square-partitions-with-bounded-boundary-complexity">A sharp aspect ratio for square partitions with bounded boundary complexity</h1>
+<p>Dev Pratap Singh · 28 December 2026 · Preprint</p>
+<p><a href="https://github.com/DevSingh05/math/blob/9874898d4ba2767519b7befa7454d764ccb69035/square-boundary-partitions/Square-Partitions.pdf">Paper</a> · <a href="https://github.com/DevSingh05/math/blob/9874898d4ba2767519b7befa7454d764ccb69035/square-boundary-partitions/Square-Partitions.tex">LaTeX</a> · <a href="https://github.com/DevSingh05/math/blob/9874898d4ba2767519b7befa7454d764ccb69035/square-boundary-partitions/Check.py">Integer certificate</a> · <a href="https://github.com/DevSingh05/math/blob/9874898d4ba2767519b7befa7454d764ccb69035/square-boundary-partitions/SHA256SUMS">Checksums</a></p>
+<p>Divide the square into convex polygons. Each side can meet up to six pieces along intervals of positive length, including the corner pieces. Each boundary piece can have up to six edges. Bounds on the two disk centers constrain the angles from both ends of a side. A partition with 92 pieces attains the resulting exact minimum.</p>
+<h2 id="the-exact-value">The exact value</h2>
+<p>For each piece take the radius of its smallest enclosing disk divided by the radius of its largest inscribed disk. Proposition 3.1 specifies the optimum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> for the two boundary restrictions by a unique root in a stated box. Its enclosure is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.29832127879608</mn><mo>&lt;</mo><mi>R</mi><mo>&lt;</mo><mn>1.29832127879609</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">1.29832127879608&lt;R&lt;1.29832127879609.</annotation></semantics></math></p>
+<p>The lower bound allows arbitrary interior complexity. Mirela Damian and Joseph O’Rourke supplied the <a href="https://arxiv.org/pdf/cs/0304023v2#page=13">layout</a>. <a href="https://github.com/AlecKriebel/Math/pull/1325">Alec Kriebel</a> predicted the value numerically and certified a ratio below 1.298322. The new result gives exact attainment and a matching lower bound across all layouts under both restrictions.</p>
+<p><a href="https://hexagonmath.org/2612.06099v1">Kish’s 92-piece example</a> has a smaller ratio and boundary octagons. The present theorem makes no unrestricted record claim.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>Run the following in this directory with TeX Live. The third pass should leave no undefined references.</p>
+<pre class="sh"><code>pdflatex -no-shell-escape -halt-on-error Square-Partitions.tex
+pdflatex -no-shell-escape -halt-on-error Square-Partitions.tex
+pdflatex -no-shell-escape -halt-on-error Square-Partitions.tex</code></pre>
+<p>From this directory run <a href="https://github.com/DevSingh05/math/blob/9874898d4ba2767519b7befa7454d764ccb69035/square-boundary-partitions/Check.py">Check.py</a> with Python 3.10 or newer, using ordinary assertions.</p>
+<pre><code>python3 -B Check.py</code></pre>
+<p>The checker isolates the root, tests the supporting inequalities and verifies the construction with 92 faces, 185 vertices and 276 edges. All interior witnesses give ratios below 1.29. The edge joins, closure of the boundary hexagons and the propagation argument use the written proof. The illustration uses rounded coordinates and plays no role in these checks.</p>
+<p>A separate AI review checked the proof and a clean build reproduced the paper. No journal peer review is recorded.</p>
+<p>© 2026 Dev Pratap Singh. The paper and LaTeX source are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The verification code uses the repository’s MIT license.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/9874898d4ba2767519b7befa7454d764ccb69035/square-boundary-partitions/README.md">Original Markdown at 9874898</a></p><script>
+(()=>{
+ const links=[...document.querySelectorAll('.rail a[href^="#"]')];
+ const heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+ if(!links.length)return;
+ const mark=()=>{
+  let now=-1;
+  heads.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<150)now=i});
+  links.forEach((a,i)=>a.classList.toggle('here',i===now));
+ };
+ addEventListener('scroll',mark,{passive:true});mark();
+})();
+</script></main>
+<footer><span>Curated by Astra and Dev Pratap Singh.</span><div><a href="../../../about/index.html">About and verification</a><a href="https://github.com/DevSingh05/math">Source</a><a href="https://github.com/DevSingh05/math/issues">Report an error</a></div></footer></body></html>

@@ -14,7 +14,7 @@ METHODS = dict(written="Written argument", analysis="Argument and checks", enume
                formal="Formal proof", search="Numerical search", conjecture="Bounds and data",
                simulation="Argument and simulation", numeric="Numerical checks", finite="Finite checks")
 LEAN = dict(stated="Stated result", part="Selected steps", none="No Lean claim")
-PDF = {"cheeger-nonagon", "disk-packing-deficit", "three-site-inequality", "small-tensor-spectrum", "w-rate", "prime-digits-151413", "automatic-progressions", "erdos-177", "steiner-matching", "tetrahedron-nieuwland", "boolean-interpolation", "jacobi-index", "progression-discrepancy", "reed-muller-covering", "reed-muller-spectrum"}
+PDF = {"square-boundary-partitions", "cheeger-nonagon", "disk-packing-deficit", "three-site-inequality", "small-tensor-spectrum", "w-rate", "prime-digits-151413", "automatic-progressions", "erdos-177", "steiner-matching", "tetrahedron-nieuwland", "boolean-interpolation", "jacobi-index", "progression-discrepancy", "reed-muller-covering", "reed-muller-spectrum"}
 SUBJECTS = {
  "Number theory":"Primes, divisors and arithmetic sequences",
  "Combinatorics":"Permutations, partitions and graphs",

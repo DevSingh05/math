@@ -22,12 +22,13 @@ JACOBI = 'jacobi-index'
 LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
              INTERPOLATION: 'Thresholds.tex', COVERING: 'Covering.tex', SPECTRUM: 'Spectrum.tex', JACOBI: 'Jacobi-Index.tex', PROGRESSION: 'Chords.tex'}
-GEOMETRY_NOTES = {'cheeger-nonagon': 'Nonagon.tex', 'disk-packing-deficit': 'Disk-Packing.tex'}
+GEOMETRY_NOTES = {'square-boundary-partitions': 'Square-Partitions.tex', 'cheeger-nonagon': 'Nonagon.tex', 'disk-packing-deficit': 'Disk-Packing.tex'}
 LOCAL_TEX.update(GEOMETRY_NOTES)
 GLOBAL_NUMBERING = {BALLS, AUTO, JACOBI, PROGRESSION} | REED_MULLER_PAPERS
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    'square-boundary-partitions': ('69', 'A sharp aspect ratio for square partitions with bounded boundary complexity', '28 December 2026', 'Geometry'),
     'disk-packing-deficit': ('68', 'The sum of disk radii in a square at every large packing size', '28 December 2026', 'Geometry'),
     'cheeger-nonagon': ('67', 'The constant-width nonagon is a saddle for the Cheeger constant', '28 December 2026', 'Geometry'),
     SPECTRUM: ('66', 'The first binary Reed–Muller weight congruent to two modulo four above five halves of the minimum', '28 December 2026', 'Combinatorics'),
@@ -47,6 +48,7 @@ PAPERS = {
 # Coordinates in the reviewed PDFs, measured on a 970px-high page. The original
 # drawing commands are left to TeX, including the error bars and the axis labels.
 ILLUSTRATIONS = {
+    'square-boundary-partitions': [(2, 200, 85, 287, 287, 'The square split into 92 convex polygons. Each side has two corner pentagons and four intervening hexagons. The 72 interior pieces are unshaded.')],
     NIEUWLAND: [(4, 104, 77, 541, 190, 'The triangular host shadow, the trapezoidal plug shadow and the two superposed at the limiting scale. All four trapezoid vertices touch the triangle.')],
     STEINER: [(2, 178, 179, 394, 134, 'A square beside the tetrahedron obtained by raising D by height h. Thick lines mark the matching AB and CD, with the lifted endpoint on the right.'),
               (5, 229, 85, 288, 197, 'Two tangents from a vertex to the unit circle. Each has length xᵢ from the vertex to the point of contact. The angle between the radius to a contact and the ray from the center to the vertex is tᵢ.')],

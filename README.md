@@ -8,6 +8,7 @@ The [numbered index](CONTENTS.md) covers 71 entries across eight subjects. Filte
 
 | Question | Where to start |
 | --- | --- |
+| Can changing the pairing hide a discrepancy? | [Signs on arithmetic progressions](https://devsingh05.github.io/math/results/progression-structures/) · [Collected notes and checks](progression-structures/) |
 | Which full primary Tate–Shafarevich groups occur in cyclic extensions of fixed degree? | [Realization and ramification](https://devsingh05.github.io/math/results/paired-sha/) · [Source](paired-sha/) |
 | How often does each signed Jacobi index occur at an odd prime power? | [Distribution and limiting law](https://devsingh05.github.io/math/results/jacobi-towers/) · [Source](jacobi-towers/) |
 | What makes the square extremal for a matching bound on four points? | [Sharp Steiner matching bound](https://devsingh05.github.io/math/results/steiner-matching/) · [Paper and checks](steiner-matching/) |

@@ -1,0 +1,112 @@
+<section id="experiment" class="pairing-lab">
+<style>
+.pairing-lab{margin:36px 0 26px;padding:clamp(14px,4vw,31px);background:#fff7f8;color:#271a22;border:1px solid #f2d5df;border-radius:18px;font-variant-numeric:tabular-nums}
+.pairing-lab h2{margin:6px 0 12px;line-height:1.17;font-size:clamp(25px,4vw,33px)}
+.pairing-lab p{font:16px/1.52 var(--sans);margin:12px 0}
+.pairing-lab button{border:1px solid #cb9eaf;border-radius:24px;padding:10px 15px;font:600 14px var(--sans);color:#77103b;background:white;min-height:44px}
+.pairing-lab button:hover{color:var(--accent);background:#ffe7ee}
+.pairing-lab button:focus-visible{outline:3px solid #006458;outline-offset:3px}
+.pairing-lab button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.pairing-lab .controls{display:flex;gap:8px;flex-wrap:wrap}
+.pairing-lab .controls .restart{margin-left:auto}
+.pairing-lab .numbers{display:flex;gap:16px;justify-content:space-between;padding:16px 0;border-block:1px solid #e9cad7;margin:20px 0;color:#664155;font:14px/1.3 var(--sans)}
+.pairing-lab .numbers b{display:block;margin-top:4px;font:600 clamp(20px,4vw,26px)/1.25 var(--sans);color:#20151c}
+.pairing-lab .r{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;align-items:center;margin:12px 0}
+.pairing-lab .strip{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));font:600 clamp(16px,3vw,21px)/1 var(--mono);gap:3px}
+.pairing-lab .strip span{display:flex;align-items:center;justify-content:space-around;padding:9px 0;color:#6d5e65}
+.pairing-lab .strip .pair{grid-column:span 2;border:1px solid #cdbcc4;border-radius:8px;background:white;color:#20151c}
+.pairing-lab .strip .equal{background:#f9d6e2;border:2px solid #b92759;color:#8c1040;padding:8px 0}
+.pairing-lab .strip i{font-style:normal}
+.pairing-lab .msg{color:#7c1c41;font-weight:600}
+.pairing-lab .legend{font:14px/1.45 var(--sans);color:#664155}
+.pairing-lab .rowlabel{display:none}
+.pairing-links .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;border-top:1px solid var(--line);padding:15px 0;align-items:baseline}
+.pairing-links .row a{font-weight:500;text-decoration-thickness:1px}
+.pairing-links .row span{font:13px var(--mono);color:var(--fog)}
+@media(max-width:610px){
+.pairing-lab .r{grid-template-columns:1fr 1fr;gap:5px;margin:16px 0}
+.pairing-lab .r .strip{grid-column:1/-1;grid-row:2}
+.pairing-lab .r button{justify-self:end}
+.pairing-lab .rowlabel{display:block;font:14px var(--sans)}
+.pairing-lab .controls .restart{margin-left:0}
+.pairing-lab .numbers{gap:10px;font-size:12px}
+}
+</style>
+<div class="over">Interactive example · Step three</div>
+<h2>Can you make more pairs cancel?</h2>
+<p>Write 33 signs in three rows. Reading across a row means advancing three places in the original word. Pair the signs starting at the first or second position in each row. Each choice leaves one sign at an end.</p>
+<div id="pair-ui" hidden>
+<div class="legend">Opposite signs cancel. Equal pairs have a heavier outline and leave a sum of +2 or −2.</div>
+<div id="pair-rows"></div>
+<div class="numbers" aria-live="polite">
+<div>Equal pairs<b id="pair-equal"></b></div><div>Cancelled pairs<b id="pair-zero"></b></div><div>Mean square<b id="pair-ms"></b></div>
+</div>
+<div class="controls">
+<button type="button" class="primary" id="pair-solve">Best offsets</button>
+<button type="button" id="pair-next">Another word</button>
+<button type="button" class="restart" id="pair-start">Reset</button>
+</div>
+<p id="pair-status" class="msg" aria-live="polite"></p>
+</div>
+<noscript><p>For example, the five signs + + − + − give one equal pair when you start at the first sign and none when you start at the second. Turn on JavaScript to change the offsets.</p></noscript>
+<p class="legend">Each equal pair contributes four to the sum of squares. Divide by the 15 pairs. This short example illustrates the choice of offsets. The theorem concerns long prefixes and arbitrarily large steps.</p>
+<script>
+(()=>{
+ const byId=id=>document.getElementById("pair-"+id);
+ const words=[["++-+-++-+--","+--+--++--+","+-++---+--+"],["+-+--++--++","-++----+-+-","++--++-+--+"],["++--+---+++","--++-+---+-","-+--++-++-+"]];
+ let which=0, offsets=[0,0,0];
+ const score=(s,k)=>[0,2,4,6,8].filter(i=>s[k+i]===s[k+i+1]).length;
+ const rows=offsets.map((_,r)=>{
+    const host=document.createElement('div'), label=document.createElement('div'), strip=document.createElement('div'), button=document.createElement('button');
+    host.className='r'; label.className='rowlabel';strip.className='strip';strip.setAttribute('role','img');
+    button.type='button';
+    button.addEventListener('click',()=>{offsets[r]=1-offsets[r];draw()});
+    host.append(label,strip,button); byId('rows').append(host);
+    return {label,strip,button};
+ });
+ function draw(){
+  let equal=0,best=0;
+  words[which].forEach((s,r)=>{
+   const {label,strip,button}=rows[r],k=offsets[r];
+   const count=score(s,k), start=k?'second':'first';
+   equal+=count;best+=Math.min(score(s,0),score(s,1));
+   label.textContent='Row '+(r+1)+' · '+start;
+   button.textContent='Shift row '+(r+1);
+   button.setAttribute('aria-label','Shift row '+(r+1)+', currently starting at the '+start+' sign');
+   button.setAttribute('aria-pressed',String(!!k));strip.replaceChildren();
+   const sign=i=>s[i]==='+'?'+':'−';
+   const desc=[];
+   for(let i=0;i<11;){
+     const el=document.createElement('span');
+     if((k===1&&i===0)||i===10){el.textContent=sign(i);desc.push('unpaired '+sign(i));i++}
+     else{el.className='pair'+(s[i]===s[i+1]?' equal':'');for(const j of [i,i+1]){const t=document.createElement('i');t.textContent=sign(j);el.append(t)}desc.push(sign(i)+' '+sign(i+1));i+=2}
+     strip.append(el);
+   }
+   strip.setAttribute('aria-label','Row '+(r+1)+', '+count+' equal pairs. '+desc.join(', '));
+  });
+  byId('equal').textContent=equal+' / 15';
+  byId('zero').textContent=String(15-equal);
+  byId('ms').textContent=(4*equal/15).toFixed(2);
+  byId('status').textContent=equal===best?'Minimum reached. Each row now has as few equal pairs as possible.':'You can cancel '+(equal-best)+' more '+(equal-best===1?'pair.':'pairs.');
+ }
+ byId('solve').onclick=()=>{offsets=words[which].map(s=>Number(score(s,1)<score(s,0)));draw()};
+ byId('next').onclick=()=>{which=(which+1)%words.length;offsets.fill(0);draw()};
+ byId('start').onclick=()=>{which=0;offsets.fill(0);draw()};
+ draw();byId('ui').hidden=false;
+})();
+</script>
+</section>
+<section class="pairing-links">
+<h2>What happens in an infinite word?</h2>
+<p>Suppose the lead of either colour never exceeds a fixed constant times the square root of the step. Even with the best offsets, there are arbitrarily large steps where at least half the pairs agree, up to any fixed small loss, in the limit inferior along a common sequence of long prefixes. You can choose the offsets again on each prefix.</p>
+<p>The same step works for a fixed list of block sizes. To turn this into an unbounded multiplier we would need to control much longer blocks. The proof gives no such comparison.</p>
+<h2>Reading the collection</h2>
+<div class="row"><a href="https://devsingh05.github.io/math/progression-structures/Offsets.pdf">Choosing the offsets</a><span>PDF · 4 pp.</span></div>
+<div class="row"><a href="https://devsingh05.github.io/math/progression-structures/Fibre.pdf">What if the starting position is known modulo every power of two?</a><span>PDF · 6 pp.</span></div>
+<div class="row"><a href="https://devsingh05.github.io/math/progression-structures/Seven.pdf">The seven-letter argument</a><span>PDF · 5 pp.</span></div>
+<div class="row"><a href="https://devsingh05.github.io/math/progression-structures/ShortPeriod.pdf">Counting exceptional starting lengths on any finite alphabet</a><span>PDF · 6 pp.</span></div>
+<div class="row"><a href="https://devsingh05.github.io/math/progression-structures/Price.pdf">What does rounding vectors to signs cost?</a><span>PDF · 9 pp.</span></div>
+<div class="row"><a href="note/index.html">All 19 notes and the two reading guides</a><span>Index</span></div>
+<div class="row"><a href="note/verification/index.html">Reproduce the computations and Lean checks</a><span>Checks</span></div>
+<div class="row"><a href="https://devsingh05.github.io/math/progression-structures/Earlier-Notes.zip">Earlier working notes and intermediate bounds</a><span>ZIP · 9.5 MB</span></div>
+</section>

@@ -1,0 +1,3062 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=26mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+\hypersetup{pdftitle={The perimeter, diameter and inradius diagram for planar convex bodies}}
+\title[The perimeter, diameter and inradius diagram]{The perimeter, diameter and inradius diagram for planar convex bodies}
+\subjclass[2020]{Primary 52A40, Secondary 52A10, 49Q10}
+\keywords{Blaschke--Santal\'o diagram, perimeter, diameter, inradius, Reuleaux triangle}
+\begin{document}
+\begin{abstract}
+How long can the boundary of a planar convex body be if its
+diameter and inradius are prescribed? We determine the upper
+boundary of the Blaschke--Santal\'o diagram for these three
+quantities. At diameter one a circular slice maximizes perimeter
+until the inradius reaches a transition between $0.263555$ and
+$0.263556$. Next an isosceles triangle wins, followed by a Reuleaux
+triangle with three equal caps removed. Finally constant width is
+possible. We characterize equality throughout. The proof uses
+projections of a triangle tangent to an inscribed disk, a weighted
+variance bound and two finite checks with integer arithmetic. We
+also obtain a limit for inner perimeters under a circumradius
+constraint.
+In this limit the first correction selects an asymmetric maximizer.
+We prove that a unique change of contact type occurs near the
+transition from slices to triangles and find its leading displacement.
+For sufficiently small positive scale we determine the exact maximum
+inner perimeter from this moving transition through constant width.
+The intervening maximizers have boundaries of three or six arcs.
+Below the transition a different six-arc shape is optimal, uniformly
+when the normalized inradius bound stays away from zero. We find
+the next term of its perimeter and prove that the transition is
+analytic in the square root of the scale.
+When the normalized radius also tends to zero we find a second
+moving tie. The limiting inner segment changes from a segment
+centered at the circumcenter to one with an endpoint there.
+A uniform estimate with sharp error order connects the two regimes.
+\end{abstract}
+\maketitle
+
+The first edition \cite{First} gives the diagram and the limiting
+comparison in Sections~1--6. Sections~7 and 8 of the second
+edition \cite{Second} determine
+which limiting slice maximizer occurs under the circumradius
+constraint, quantify convergence and show how the first transition
+moves. In particular, for a range of parameters approaching depth
+one half, perimeter requires a scalene triple of circumcontacts,
+whereas area requires two equal sides.
+
+The third edition \cite{Third} adds Sections~9 and 10. We solve the inner
+problem exactly from the first tie towards smaller circumradii for
+all depths sufficiently close to one half. In one range a comparison
+between arc lengths and losses from trimming corners gives a sharp
+stability exponent. In the next range the proof uses dispersion of
+support points in intervals of normal directions.
+
+Section~11 of the fourth edition \cite{Fourth} completes the small-scale solution away
+from zero normalized inradius. More precisely, prescribe diameter
+one, depth $1/2-q$ and outer circumradius $1/2+q(1-2r)$. Given any
+$0<\rho<1/2$, for all sufficiently small $q>0$ depending on $\rho$,
+we determine the maximum inner perimeter and all equality cases
+for every $\rho\le r<1/2$. The proof uses a nonnegative measure
+on normal directions to certify optimality in a relaxed problem.
+
+In Section~12 we allow $r$ to tend to zero with $q$. Put
+$e=\sqrt q$ and $k=r/e$. We determine a second tie near $k=2$,
+give exact maximizers from arbitrarily small positive $k$ through
+a neighborhood of this tie, and compute the maximum through order
+$q$ uniformly for $k$ in any bounded positive range. This calculation
+requires new estimates even for fixed $k$. Substitution in the
+fixed-$r$ expansion can give a wrong coefficient. Section~13 gives
+a single comparison valid all the way down to zero without a
+prescribed relation between the two parameters.
+
+\section{The diagram}
+Write $P(K),D(K),r(K)$ for perimeter, diameter and inradius of a
+planar convex body. We normalize $D(K)=1$ and abbreviate $P=P(K)$,
+$r=r(K)$. For arbitrary positive diameter the coordinates are
+$r(K)/D(K)$ and $P(K)/D(K)$.
+
+Delyon \cite{Delyon} poses the problem of completing this diagram
+on p.~96 of his thesis. Delyon, Henrot and Privat \cite{DHP}
+settle the corresponding area problem and point to earlier perimeter
+inequalities of Hern\'andez Cifre and Salinas \cite{HS}.
+The lower boundary is credited to \cite{HS} in Table~4.1, D27,
+of \cite{Santos}. See also Gonz\'alez Merino \cite{GM},
+Theorem~4.1, for a proof and Figure~2 for the remaining gap.
+We address the upper boundary below the range of constant width.
+
+Put
+\[
+ b=1/\sqrt3,\quad r_e=b/2,\quad r_w=1-b,\quad
+ F(s)=\arccos s-\sqrt{1-s^2}\quad(0\le s\le1).
+\]
+Write $S(r)=\pi-2F(2r)$. For $0<r\le r_e$ define $I$ by
+\begin{equation}\label{eq:base}
+ I(r)=2+2a,\qquad r=a\sqrt{\frac{1-a}{1+a}},\qquad 0<a\le1/2.
+\end{equation}
+Let $r_c$ be the positive solution of $S(r)=I(r)$. We verify
+uniqueness and $.263555<r_c<.263556$ in Section~\ref{sec:small}.
+
+\begin{theorem}\label{thm:main}
+For $0<r\le1/2$ the possible perimeters form the closed interval
+\[
+ \left[2\sqrt{1-4r^2}+4r\arcsin(2r),\ M(r)\right],
+ \qquad
+ M(r)=
+ \begin{cases}
+ S(r)&0<r\le r_c,\\
+ I(r)&r_c\le r\le r_e,\\
+ \pi-6F(r+b)&r_e\le r\le r_w,\\
+ \pi&r_w\le r\le1/2.
+ \end{cases}
+\]
+Up to rigid motions the maximizers on the four successive closed
+ranges are as follows. At a shared endpoint take the union of the
+two lists.
+\begin{enumerate}
+\item All admissible bodies whose central symmetral $(K-K)/2$ is the
+slice of a disk of radius $1/2$ by the central strip $|y|\le r$.
+\item The isosceles triangle of sides $1,1,2a$.
+\item The Reuleaux triangle of width one cut by the three lines
+parallel to the sides of its vertex triangle and at distance $r$
+from the center, each on the side of the center away from the
+opposite vertex. Retain the central part.
+\item All bodies of constant width one with inradius $r$.
+\end{enumerate}
+The minimum occurs only for the convex hull of a disk of radius $r$
+and a unit segment centered at its center.
+\end{theorem}
+
+The third formula alone under threefold rotational symmetry also
+follows from inequality (26.1) of Hern\'andez Cifre, Salinas and
+Segura Gomis \cite{HSS}. In that class the central symmetral has
+sixfold symmetry. A minimum width direction gives three pairs of
+cuts in its circumscribed disk of radius $1/2$, and the minimum
+width is at most $r+b$ by Jung's theorem and an inball contact
+towards the circumcenter. More precisely, for any circumcenter $o$
+one can choose a contact normal $n$ with $n\cdot o\ge0$ when the
+incenter is zero. Then $h_K(-n)\le b-n\cdot o$.
+The issue for general bodies is that nearby cuts can overlap.
+We choose slopes for the three width estimates in proportion to the
+side lengths of a tangent triangle. A variance estimate controls the effect of
+their unequal spacing when the shortest angular interval is long
+enough. Below $r_e$ the triangle itself becomes a candidate, and
+directions along two sides give a different comparison.
+
+\section{Contacts, constructions and the lower boundary}\label{sec:setup}
+Let $\mathbb B$ be the closed unit disk. Translate an incenter to zero.
+Write $h=h_K$ for the support function, evaluated at a unit vector or
+at its direction angle, and $w(\theta)=h(\theta)+h(\theta+\pi)$
+for the width. By Cauchy's perimeter formula \cite{Schneider},
+\[
+ P=\int_0^{2\pi}h(\theta)\,d\theta=\int_0^\pi w(\theta)\,d\theta.
+\]
+In particular perimeter is strictly increasing under proper inclusion
+by continuity of support functions. For any support function $f$,
+including $w=h_{K-K}$, sublinearity gives, for $0<l<\pi$,
+\begin{equation}\label{eq:sine}
+ f(\theta+s)\le
+ \frac{f(\theta)\sin(l-s)+f(\theta+l)\sin s}{\sin l},\quad
+ \int_\theta^{\theta+l} f\le(f(\theta)+f(\theta+l))\tan(l/2),
+\end{equation}
+where $0\le s\le l$.
+
+The directions $n$ with $h(n)=r$ balance, meaning their convex hull
+contains zero. Otherwise a small translation of the disk strictly
+away from all these supports gives room to increase its radius, by
+compactness. Conversely balance certifies the inradius. Thus there
+are two opposite contacts or three contacts whose outward normals
+surround zero strictly, by Carath\'eodory's theorem. In the latter
+case the supporting lines bound a triangle $T$ with angles
+$x\le y\le z$, which we use also to name its vertices.
+
+\subsection{Extremal examples}
+The difference body $K-K$ lies in $\mathbb B$. A single width at
+most $a$ puts it in a central strip of half-width $a$. Replacing two
+arcs by chords and dividing the perimeter by two gives
+$P\le\pi-2F(a)$, with equality precisely when the difference body
+is the entire intersection. This proves the claimed estimate for
+opposite contacts, with $a=2r$. The slice itself realizes equality.
+There are also asymmetric examples. Perturb the support function of
+the slice by a small smooth function supported strictly within one
+of its circular arcs of normals and extend the perturbation by the
+opposite sign on the antipodal arc. Widths stay fixed, and the
+support stays above $r$ on the perturbed intervals. It remains a
+support function since $h+h''$ remains a nonnegative measure
+\cite{Schneider}, with initial density $1/2$ on those intervals.
+A nonzero such perturbation cannot be a translation.
+
+The triangle of sides $1,1,2a$ gives \eqref{eq:base} by dividing
+area by semiperimeter. To construct the third example choose three
+equally spaced unit vectors $n_i$. Intersect the three unit disks
+centered at $-bn_i$ with the three half-planes $n_i\cdot X\le r$.
+The disk intersection is the Reuleaux triangle. Each cut replaces
+an arc of central angle $2\arccos(r+b)\le\pi/3$ by its chord.
+All three vertices remain, so the diameter stays one. The contacts
+balance and $r\mathbb B$ is contained. At $r_e$ the result is an
+equilateral triangle and at $r_w$ it is the full Reuleaux triangle.
+
+Since $w\le1$, we have $P\le\pi$ with equality precisely for
+constant width one. For constant width the maximum and minimum
+of the support function about any origin add to one. Hence
+circumradius and inradius add to one, with a common center.
+Jung's theorem forces $r\ge r_w$. At $r_w$ its equality case gives
+an equilateral triangle of side one in $K$, forcing the Reuleaux
+triangle by containment and equality of perimeters. Minkowski
+interpolation with the concentric disk of radius $1/2$ realizes
+every $r$ from $r_w$ to $1/2$, since widths remain one and the extrema
+of support about the center interpolate linearly.
+
+\subsection{The other endpoint and the intermediate values}
+For a diameter with endpoints $m\pm v$, the central symmetral
+contains the hull of $r\mathbb B$ and $\pm v$. Its perimeter equals
+$P$, so integrating the support $\max(r,|v\cdot n|)$ of the hull
+proves the stated lower bound. In equality the symmetral is that
+hull. For $0<r<1/2$, the two independent directions $n$ with
+$v\cdot n=r$ have width $2r$, forcing $h(n)=h(-n)=r$ and
+$m\cdot n=0$. Thus $m=0$ and equality forces $K$ itself to be the
+hull. At $r=1/2$ only the disk is possible.
+
+For completeness, use the interpolation of \cite{DHP}, Section~1.2.
+In each of the symmetric or isosceles maximizing examples just given
+choose a diameter meeting the inscribed disk. Use a horizontal diameter
+of the slice, a unit side of the triangle, a pair of vertices of the
+clipped triangle, or a diameter through the center in the constant
+width interpolation. Interpolate by Minkowski combinations down to
+the hull of the diameter and the disk. Inclusion in the original
+example and retention of the disk and diameter preserve both
+constraints. Next move the disk center along a segment to the
+diameter midpoint, taking the hull at each step. The perpendicular
+width remains $2r$ and the distances from the center to the endpoints
+remain at most $1-r$ by convexity. Perimeter varies continuously,
+so all intermediate values occur.
+
+
+\section{From the equilateral triangle to constant width}
+Assume $r_e\le r<r_w$ and put
+\[
+ c=\arccos(r+b),\qquad t=\tan(c/2),\qquad
+ 0<t\le2-\sqrt3.
+\]
+Here $F(2r)>3F(r+b)$, since $F$ is convex, $F(1)=0$ and
+$1-2r>3(1-r-b)$. This disposes of a pair of opposite contacts.
+Consider a triple as in Section~\ref{sec:setup}. Write $n_i$ for
+the outward normals and $w_i$ for the positive weights of sum one
+with $\sum_i w_i n_i=0$. They are proportional to the opposite side
+lengths, hence to the sines of the corresponding angles. In particular
+$w_i<1/2$. Set $a_i=w(n_i)=r+h(-n_i)$. We have
+\begin{equation}\label{eq:alt}
+ 2r\le a_i\le1,\qquad w_i a_i\le r.
+\end{equation}
+Indeed, the altitude to side $i$ is $r/w_i$, by the area formula.
+
+\subsection{A bound on each angular interval}
+On the circle of directions modulo $\pi$ the gaps between the three
+normals have lengths $x,y,z$. Put the normal opposite $z$ at zero.
+The other two may be placed at $\pi-x,\pi+y$.
+
+\begin{lemma}\label{lem:interval}
+On a gap of length $l<\pi$ with endpoint widths $a_i,a_j$, choose
+$d_i,d_j\in[0,\pi/2]$ with $\max(d_i,d_j)\le l$. Then
+\[
+ \int_{\mathrm{gap}}w\le l+
+ \sum_{k\in\{i,j\}}\left[-d_k+(1+a_k)\tan(d_k/2)\right].
+\]
+If $l>\max(d_i,d_j)$, equality requires $a_k=\cos d_k$ at both ends.
+\end{lemma}
+
+\begin{proof}
+Set $c_k=\arccos a_k$. If $c_i+c_j\le l$, apply
+\eqref{eq:sine} to lengths $c_i,c_j$ at the two ends, using width
+at most one at the inner endpoints and in between. The bound is
+$l-F(a_i)-F(a_j)$. Since $-F'(a)=\tan(\tfrac12\arccos a)$,
+strict concavity of $-F$ gives the stated tangents and the equality
+condition.
+
+If $c_i+c_j>l$, use $(a_i+a_j)\tan(l/2)$ on the whole gap.
+Increase one or both widths by decreasing the corresponding $c_k$
+until their sum is $l$. The difference between this last linear bound
+and the asserted bound can only increase, strictly if $l$ exceeds
+both $d_k$. At sum $l$ the linear bound is
+$\sin c_i+\sin c_j$ and the first argument applies.
+\end{proof}
+
+\subsection{Balancing the three slopes}
+Suppose first that $x\ge2\arctan(3t/2)$. We can use the lemma at
+every gap with $d_i=2\arctan(3tw_i)$, with strict room in the length
+condition. Thus
+\begin{equation}\label{eq:three}
+ P\le\pi-4\sum_i\arctan(3tw_i)+6t\left(1+\sum_i w_i a_i\right).
+\end{equation}
+The factor $w_i$ in the slope allows us to use all three pairwise
+distances at once. Choose $X_i\in K$ supporting $-n_i$, and write
+$m=\sum_i w_i X_i$, $V=\sum_i(w_i-1/3)^2$. Then
+\begin{align*}
+ \sum_i w_i(a_i-r)
+ &=\sum_i w_i(-n_i)\cdot(X_i-m)
+ \le\left(\sum_i w_i|X_i-m|^2\right)^{1/2}\\
+ &=\left(\sum_{i<j} w_iw_j|X_i-X_j|^2\right)^{1/2}
+ \le\sqrt{1/3-V/2}\le b-\frac{\sqrt3}4 V.
+\end{align*}
+
+For the cost of varying the slopes set $\delta_i=3t(w_i-1/3)$.
+On $[0,3t/2]$ the third derivative of the arctangent is between
+$-2$ and zero. The $\delta_i$ sum to zero and are less than $t/2$.
+Their positive terms account for at most two thirds of the sum of
+squares, by Cauchy's inequality on the negative terms. Consequently
+$\sum_i(\delta_i)_+^3\le(t/3)\sum_i\delta_i^2$. Taylor's formula at
+$t$ gives
+\[
+ \sum_i\arctan(3tw_i)\ge3\arctan t-
+ 9t^2 V\left(\frac{t}{(1+t^2)^2}+\frac{t}{9}\right).
+\]
+The variance gain dominates this cost in \eqref{eq:three}, since
+\[
+ \frac{9t^2}{(1+t^2)^2}+t^2
+ \le\frac9{16}+(2-\sqrt3)^2<\frac{3\sqrt3}{8}.
+\]
+It follows that
+\[
+ P\le\pi-12\arctan t+6t(1+r+b)=\pi-6F(r+b),
+\]
+strictly unless the three weights are equal. In equality the normals
+are equally spaced, and Lemma~\ref{lem:interval} gives $a_i=r+b$.
+Equality in Cauchy's inequality gives $X_i=m-bn_i$. Taking scalar
+products with $n_i$ gives $m=0$. Diameter one now puts $K$ in the
+three unit disks about $-bn_i$. The three supporting lines give the
+remaining cuts. Strict monotonicity of perimeter forces the claimed
+body.
+
+\subsection{When two directions are close}
+It remains to exclude $x<2\arctan(3t/2)$. Write
+\[
+ g=\tan(x/2),\qquad p=g\tan((z-y)/2),\qquad
+ H=\sqrt{\frac{g^2+p^2}{1+g^2}}.
+\]
+Then $0\le p\le1/3$ since $z-y\le\pi-3x$ and
+$\tan(3x/2)\ge3\tan(x/2)$. Dividing the three sines by
+$\sin y+\sin z$ gives $H,(1-p)/2,(1+p)/2$. Hence by \eqref{eq:alt}
+the endpoint widths on the short gap satisfy
+\[
+ a_y\le U=\min\left(1,\frac{2r(1+H)}{1-p}\right),\qquad
+ a_z\le V_1=\min\left(1,\frac{2r(1+H)}{1+p}\right).
+\]
+Both bounds increase weakly with $g$. With respect to $p$ the first
+increases and the second decreases weakly, since $H\ge p$ and
+$\partial H/\partial p\le1$ away from the origin.
+
+The single width $a_z$ costs at least $2F(V_1)$ in perimeter.
+Alternatively integrate over the short gap by \eqref{eq:sine} and
+use the two outside intervals of lengths $\arccos U,\arccos V_1$.
+They fit since $2\arccos(2r)\le2\arccos(1/\sqrt3)<\pi-x$, using
+$x<\pi/4$. It follows that
+\[
+ \pi-P\ge\max\{2F(V_1),\ x-g(U+V_1)+F(U)+F(V_1)\}.
+\]
+Put $L(s)=s\sqrt{2s}/3$. Integration of $-F'$ gives
+$F(a)\ge L(1-a)$. With $X=1-U$, $Y=1-V_1$, the following strict
+inequality finishes the proof, since $x\ge2g-2g^3/3$ and
+$6(c-\sin c)\le c^3\le8t^3$.
+\begin{equation}\label{eq:short}
+ \max\{2L(Y),\ g(X+Y)-2g^3/3+L(X)+L(Y)\}>8t^3.
+\end{equation}
+
+Here and in Section~\ref{sec:small} we give reproducible finite
+checks. The entire check of \eqref{eq:short} is in
+\texttt{Short.py}. Start with $[0,.268]\times[0,.402]\times[0,.333333334]$
+in $(t,g,p)$, restricting the upper endpoint of $g$ to at most
+$3/2$ times the upper endpoint of $t$, rounded up. On each box bound
+$r=(1-t^2)/(1+t^2)-b$ above at the left endpoint. Bound $U,V_1$
+above by the monotonicities just proved. Use the resulting lower
+bounds for $X,Y$, minimizing the concave cubic in $g$ at the two
+endpoints. Compare with the right side at the upper endpoint of $t$.
+All roundings are outwards on the grid of step $10^{-9}$, using
+integer square roots and clearing the common denominator in the
+final test. Bisect a failing box along the longest side after weighting
+lengths by $3,2,1$. The two closed children share the grid midpoint
+rounded down. This gives $1284$ terminal boxes, including exclusions,
+with maximum depth $18$.
+
+
+\section{Two projections below the equilateral radius}
+Suppose $0<r\le r_e$. We must show $P\le\max(S(r),I(r))$
+in the case of three contacts. In the notation of Section~\ref{sec:setup}
+put
+\[
+ u=\tan(x/2),\quad v=\tan(y/2),\quad
+ A=1/u,\quad B=1/v,\quad C=(u+v)/(1-uv).
+\]
+The tangent lengths from the three vertices of $T$ to the incircle
+are $rA,rB,rC$ in decreasing order. In particular $C=\cot(z/2)$ and
+$P_T=2r(A+B+C)$.
+
+A useful refinement of $P\le P_T$ comes from inserting directions
+between normals to the sides. In each resulting subinterval
+\eqref{eq:sine} is exact for $h_T$, since a single vertex supports
+the whole interval. Thus at each inserted direction a loss $h_T-h$
+can be subtracted from $P_T$ with coefficient
+$\tan(l_1/2)+\tan(l_2/2)$, where $l_1,l_2$ are the adjacent lengths.
+
+First take the two opposite directions along the longest side.
+The losses sum to at least $r(A+B)-1$ since $w\le1$. The smaller
+coefficient is $1+\tan(\pi/4-y/2)$, whence
+\begin{equation}\label{eq:one}
+ P\le P_T-k\big(r(A+B)-1\big),\qquad k=\frac{2B}{B+1}.
+\end{equation}
+For $z\le\pi/2$ use also the directions along the side of length
+$r(A+C)$, simultaneously. In the normal interval of the $x$ vertex
+the three subintervals have lengths $\pi/2-x,x,\pi/2-x$. Thus both
+coefficients there are
+$k_0=\tan(\pi/4-x/2)+\tan(x/2)=(1+u^2)/(1+u)\le1$.
+At the other vertices the coefficients are at least one. A direction
+at a contact has zero loss. Consequently
+\begin{equation}\label{eq:two}
+ P\le P_T-k_0\big(r(2A+B+C)-2\big).
+\end{equation}
+
+\subsection{The comparison near isosceles triangles}
+We prove $P\le I(r)$ for $u\ge2/5$ and determine equality. Set
+\[
+ d=\sqrt{1+u^2},\quad D=d+u,\quad
+ \delta=B-D,\quad e=\frac{\delta^2}{d+\delta},\quad
+ \xi=A+D-1/r.
+\]
+Here $D$ is the value of $B$ when $y=z$. We have $\delta\ge0$,
+$C=D-d\delta/(d+\delta)$ and $B+C=2D+e$. At $p=u/d$ the isosceles
+triangle with legs one and base $2p$ has inradius $r_*=1/(A+D)$.
+The tangent to $I$ there gives
+\begin{equation}\label{eq:tangent}
+ I(r)\ge 2r(A+2D)-rg\xi,\qquad
+ g=I(r_*)-r_* I'(r_*)=\frac{2(1+p)(1-2p)}{1-p-p^2},
+\end{equation}
+with equality only at $r=r_*$ by strict convexity. The formula follows
+by differentiating \eqref{eq:base}. By \eqref{eq:one} and
+\eqref{eq:two} it suffices to prove
+\begin{equation}\label{eq:target}
+ 2e+g\xi\le\max\{0,\ k(\xi+\delta),\ k_0(2\xi+e)\},
+\end{equation}
+omitting the last term if $z>\pi/2$.
+
+We give details of the constants, with decimals denoting rationals.
+We have $0\le g<1.44$ since $g=2-2p^2/(1-p-p^2)$ and $p>.371$.
+Also $k>1.19$ by $B\ge D>1.477$, and $k_0\ge2\sqrt2-2>.828$.
+When $\delta>0$, write $\lambda=e/\delta$. Since $\delta\le A-D$,
+\[
+ \lambda\le\frac{(1+p)(1-2p)}{1-2p^2}<g/2,\qquad
+ \lambda<.49.
+\]
+The latter follows from $\delta<2.5-1.477$ and $d>1.077$.
+
+If $\delta=0$, then $y=z<\pi/2$ and \eqref{eq:target} follows
+from $2k_0>g\ge0$. Suppose $\delta>0$. For $\xi\le-\delta$ the
+left side is negative. On $[-\delta,0]$ the second term on the right
+beats it strictly by linearity and $2\lambda<k$. For $\xi>0$ and
+$z\ge\pi/2$, we have $u\le\sqrt2-1$, $v\le(1-u)/(1+u)\le3/7$,
+so $k\ge1.4$, $\delta\ge7/3-1.5>.83$ and
+$\xi\le2.5+1.5-\sqrt{12}<.54$. Thus
+\[
+ k(\xi+\delta)-g\xi-2e>.42\delta-.04\xi>0.
+\]
+
+It remains to consider $\xi>0$ and $z<\pi/2$. If $k\ge g$ the
+same comparison is immediate. Otherwise the last term on the right
+in \eqref{eq:target} wins for $\xi>(2-k_0)e/(2k_0-g)$.
+For the second term to win strictly up to this point we need
+\[
+ (g-k)(2-k_0)\lambda<(k-2\lambda)(2k_0-g).
+\]
+For $\lambda\le.35$ use $.25\cdot1.172\cdot.35<.49\cdot.216$.
+For $\lambda>.35$ we have $B=u+d/(1-\lambda)>2.056$ and
+$k>1.34$. Use $.10\cdot1.172\cdot.49<.36\cdot.216$.
+This proves \eqref{eq:target}. Equality in the perimeter comparison
+requires $\delta=0$ and, by \eqref{eq:tangent}, $\xi=0$. In that
+case $T$ itself is the stated isosceles triangle and $P=P_T$ forces
+$K=T$.
+
+
+\section{The small-angle case below the equilateral radius}\label{sec:small}
+
+Continue to assume $0<r\le r_e$. Write $\beta=\arccos(2r)$, so $S(r)=\pi-2\beta+2\sin\beta$. On this interval $M=\max(S,I)$. Put $r_0=.263556$.
+The function $S$ is strictly concave with $S'=4\tan(\beta/2)$, while $I$
+is strictly convex since the derivative of $a\sqrt{(1-a)/(1+a)}$
+is
+\[
+ \sqrt{\frac{1-a}{1+a}}\left(1-\frac{a}{1-a^2}\right),
+\]
+positive and strictly decreasing on the indicated interval.
+The curves meet just once at positive radius, between $.263555$ and
+$r_0$. Indeed, both start at $2$, the initial slopes are $4$ and $2$,
+and the signs at these two radii are opposite. In particular
+\[
+ I(r_0)>S(r_0)>2.809988,\quad I'(r_0)>5.9,
+ \qquad .556<T_0=\tan(\tfrac12\arccos(2r_0))<.557.
+\]
+For the signs one may insert $a=.404993$ at the left test and
+$a=.404995$ at the right, bounding the true values from above and
+below respectively. All these rational tests are included in
+\texttt{Lower.py}.
+
+With the notation of the preceding section we prove
+\[
+                  u\le 2/5\quad\Longrightarrow\quad P<M(r).
+\]
+In addition to the perimeter of $T$ and the two bounds by projections
+along its sides we use the following estimates.
+
+\subsection{A tilted projection}
+Pick a direction and its antipode, with the first
+pointing from the $y$ vertex towards the $x$ vertex and tilted by
+$\delta$ towards the outer normal of the intervening side, where
+$0\le\delta\le\pi/2-y$. The two directions lie in the vertex normal
+intervals at $x,y$ respectively. They split those intervals into
+parts of lengths
+\[
+ \pi/2-\delta,\ \pi/2-x+\delta\qquad\text{and}\qquad
+ \pi/2+\delta,\ \pi/2-y-\delta .
+\]
+Call the sums of the tangents of the respective half-lengths $k_x,k_y$.
+The sum of the two support losses at the chosen directions is at
+least $r(A+B)\cos\delta-1$ by the diameter condition. Integrating the
+sine interpolations of the losses $h_T-h$ as before gives, for any
+$0\le k\le\min(k_x,k_y)$,
+\begin{equation}\label{eq:E}
+ P\le k+r\big[2C+(2-k\cos\delta)(A+B)\big].
+\end{equation}
+This remains true for a direction at a normal interval endpoint
+by continuity. Since $k_x\le2/\cos\delta$ by comparison at $x=0$, the slope uses a nonnegative coefficient of $A+B$. At zero tilt this includes the single-side bound
+with $k=2/(1+v)$.
+
+\subsection{Projections around contacts}
+Orient the contact normal opposite the vertex at $z$ at angle zero.
+The other contact normals can be taken at $\pi-x,\pi+y$. For
+$v\le p\le1$ set $d=2\arctan p$. Integrate $h$ over $[-d,d]$,
+splitting at $0$, and over its antipode, splitting at the contacts
+$\pi-x,\pi+y$. At each antipodal pair of outer endpoints the larger
+coefficient is $p$ on the first interval. Use the width bound there
+and use $h\ge r$ on the antipode for the excess coefficient.
+On the remaining interval modulo $\pi$ use width at most one. This
+gives
+\begin{equation}\label{eq:J}
+ P\le\pi-4\arctan p+2p+
+ 2r\left(C+\frac{p-u}{1+pu}+\frac{p-v}{1+pv}\right).
+\end{equation}
+If $C\le T_0$ and $r\le r_0$, take $d=\beta$. The three terms inside
+the parentheses are the tangents of
+$(x+y)/2,(\beta-x)/2,(\beta-y)/2$. These angles sum to $\beta$, are positive
+and each is at most $\beta/2$. By strict convexity their tangent sum is
+less than $2\tan(\beta/2)$. Thus $P<S(r)$ by $(1+2r)\tan(\beta/2)=\sin \beta$.
+For $C\le T_0$ and $r\ge r_0$ keep $p=T_0$ fixed. The slope of the bound is at
+most $4T_0<5.9$, so $P<I(r)$.
+
+A second bound uses just the two contact widths $x$ apart. At the
+normals opposite the vertices $y,z$ respectively these widths are
+bounded by the corresponding altitudes of $T$, namely $rY,rZ$ with
+\[
+ Y=\frac{2(1+u/v)}{1+u^2},\qquad Z=\frac{2}{1-uv}.
+\]
+Interpolate $w$ between these directions, and on each outer side
+to a width of at most one at distance $2\arctan p$ and
+$2\arctan q$, respectively. For $p,q\ge0$ with
+$pq+u(p+q)\le1$ the intervals do not overlap, since this is the
+condition on the sum of the three half-angles. Using $w\le1$
+elsewhere gives
+\begin{equation}\label{eq:R}
+ P\le\pi-2(\arctan u+\arctan p+\arctan q)+p+q+
+             r\big[(u+p)Y+(u+q)Z\big].
+\end{equation}
+
+\subsection{Angles tending to zero}
+Suppose now $C>T_0$ and $u\le1/20$. Then
+$v>(.556-.05)/(1+.556\cdot .05)>.492$, and $v\le1$.
+For $u/(2\sqrt{1+u^2})\le r\le r_0$ take $p=q=\tan(\beta/2)$
+in \eqref{eq:R}, admissible since $x+2\beta\le\pi$. Write $w_0=2r$. Subtracting
+$S$ from the bound and dividing by $u$ gives
+\[
+ -2\frac{\arctan u}{u}+2w_0+
+ w_0(p+u)\left(\frac{1/v-u}{1+u^2}+\frac{v}{1-uv}\right)<0.
+\]
+Indeed $\arctan u/u\ge1-u^2/3$ and
+$w_0p=w_0\sqrt{(1-w_0)/(1+w_0)}$ increases up to $2r_0$.
+The parentheses are bounded by $1/v+v/.95<2.56$ by convexity
+on $[.492,1]$. For smaller $r$ keep the parameters from the left
+endpoint. The bound is affine with intercept $2p<2$, so the claim
+follows from concavity of $S$. For $r\ge r_0$ keep $p=q=T_0$,
+giving slope at most
+$2(.557+.05)(1+.05/.492+1/.95)<5.9$.
+
+\subsection{Remaining angles}
+A short integer certificate covers the compact rectangle
+$1/20\le u\le2/5$, $1/5\le v\le1$. Indeed, $v<1/5$ with $u\le v$
+would imply $C<T_0$. Retain only $u\le v$, $v^2+2uv\le1$ and
+$C\ge.556$. The middle condition expresses $y\le z$.
+The file \texttt{Lower.py} bisects the longer side until one bound
+proves strict inequality throughout the rectangle or one condition
+excludes it. Each candidate is affine in $r$ and is checked at both
+ends of the radius intervals below.
+\[
+\begin{array}{c|r}
+\text{interval}&\text{leaves}\\\hline
+ {}[0,.12]&74\\
+ {}[.12,.20]&247\\
+ {}[.20,.24]&634\\
+ {}[.24,.263556]&2814\\
+ {}[.263556,.289]&2814
+\end{array}
+\]
+On the first four intervals use the chord of $S$, rounding endpoint
+values down, with $2.809988$ at $r_0$. On the last interval use
+$2.809988+5.9(r-r_0)$, needed only through $1/\sqrt{12}$.
+The candidate bounds are $P_T$, the two side bounds, \eqref{eq:E} with
+$\tan(\delta/2)=.08,.04,.12$, \eqref{eq:J} with $p=.56,.60,\ldots,.76$,
+and \eqref{eq:R}. For \eqref{eq:R}, at a test radius $t$ use
+$\sqrt{(1-Zt)_+/(1+Zt)}$ and its $Y$ counterpart as guides to choose
+the parameters, using the $Y$ value for $p$. Their only required
+property beyond nonnegativity is the explicitly verified inequality
+$pq+u(p+q)\le1$. If needed, both are set to a lower bound for
+$\sqrt{1+u^2}-u$.
+
+All arithmetic is rational, with directed rounding on the grid
+$10^{-12}$ for the box tests. In the simultaneous side bound
+$k_0=(1+u^2)/(1+u)$ decreases through $u=.4$ and
+$2-k_0\le4-2\sqrt2<1.171573$. In \eqref{eq:E} both coefficients decrease as
+their corresponding angles increase, so the smaller lower bound
+can be used for $k$. The arctangent bounds use the alternating power
+series through powers $31,33$ after reduction to arguments at most
+$.43$ by $\arctan x=\pi/4-\arctan((1-x)/(1+x))$ for $x>.4$.
+The chord values use $\pi-2\beta=4\arctan(2r/(1+\sqrt{1-4r^2}))$. The initial bounds on $\pi$ use Machin's identity. This completes
+the proof of strictness for the indicated angles. Together with the
+two-projection comparison, the opposite-contact case and the results
+above $r_e$, this proves Theorem~\ref{thm:main}.
+
+\section{A limit for inner perimeters}\label{sec:limit}
+Here is one way the diagram arises from a different extremal problem.
+For $t\ge0$ let $K_t=\{z:z+t\mathbb B\subseteq K\}$, where
+$\mathbb B$ is the closed unit disk. Write $R(K)$ for the
+circumradius. For comparison with the inner area problem
+\cite{Inner}, define
+\[
+ N(R,t)=\sup\{P(K_t):D(K)=1,\ R(K)=R\}.
+\]
+Take perimeter zero for an empty set or point and twice the length
+for a segment.
+
+\begin{corollary}\label{cor:limit}
+Fix $0<r<1/2$. Put $t=1/2-q$ and $R=1/2+q(1-2r)$. Then as
+$q\downarrow0$,
+\[
+ 0\le M(r)-\frac{N(R,t)}{2q}=
+ \begin{cases}
+ O_r(\sqrt q)&0<r<r_c,\\
+ O_r(q)&r_c\le r<r_w,\\
+ 0&r_w\le r<1/2 .
+ \end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+An inscribed disk of radius $\rho$ in $K_t$ gives one of radius
+$t+\rho$ in $K$. Its center is at distance at most $1-t-\rho$
+from every point of $K$. Thus $\rho\le1-t-R=2qr$ and
+$D(K_t)\le2q$. The upper estimates of Theorem~\ref{thm:main}
+used only the upper constraint on diameter, and $M$ is nondecreasing.
+This proves the upper estimate for $N$, also for degenerate sets
+by $M(r)\ge2$.
+
+Let $L$ attain $M(r)$ with incenter zero. For $r\ge r_w$ choose
+a constant width example from Section~\ref{sec:setup}. Its
+circumradius is $1-r$, so $K=2qL+t\mathbb B$ gives equality.
+Otherwise choose the triangle or the clipped Reuleaux triangle
+when $r\ge r_c$, and the circular slice for $r<r_c$.
+In the first case take three balancing contact normals $n_i$.
+In the slice case keep one contact normal and replace its opposite
+by two directions tilted either way through $4\sqrt q$.
+The new triple still balances. Take $V_i=-Rn_i$ with these choices.
+All mutual distances are at most one for sufficiently small $q$.
+For the fixed triple this follows from strict non-antipodality.
+For the tilted triple the longest chord is
+$2R\cos(2\sqrt q)=1-4rq+O(q^2)$.
+
+Write $\eta=q$ for the fixed triple and $\eta=\sqrt q$ for the
+tilted triple. Set $J=2q(1-C\eta)L$ with $C>0$ sufficiently large
+depending only on $r$. Since $L\subseteq(1-r)\mathbb B$ by diameter,
+$J+t\mathbb B\subseteq R\mathbb B$. Moreover for $X\in L$ we have
+$n_i\cdot X\le r+4\eta$ and
+\[
+ |2q(1-C\eta)X+Rn_i|^2
+ \le R^2+4Rq(1-C\eta)(r+4\eta)+4q^2
+ \le (R+2qr)^2=(1-t)^2
+\]
+for small $q$, for instance if $Cr>6$. Thus the hull of $J+t\mathbb B$,
+$(1-R)\mathbb B$ and the $V_i$ has diameter at most one by pairwise
+comparison. Each $V_i$ and the opposite point of the smaller disk are
+one apart. The balancing triple forces circumradius $R$. The inner
+body contains $J$, proving the result.
+\end{proof}
+
+
+\section{The first correction for the slice range}
+Retain the notation of Corollary~\ref{cor:limit}. Here $r$ bounds the
+inradius of the normalized inner body. The outer body is constrained
+by its diameter and circumradius. The contacts of the circumcircle
+give three disk constraints as in the inner area problem \cite{Inner}.
+The first correction to the perimeter selects a particular
+asymmetric member of the family in Theorem~\ref{thm:main}.
+
+The supremum defining $N$ is attained for the small positive $q$
+considered here. Take a maximizing sequence with circumcenters at
+zero and pass to a Hausdorff limit of the outer bodies and of their
+nonempty inner bodies. The constraints on diameter and circumradius
+pass to the limit. The limit of the inner bodies lies in the inner
+body of the limit, so continuity and monotonicity of perimeter suffice.
+A balancing triple means three circumcontacts whose convex hull
+contains the circumcenter. Such a triple exists by minimality of
+the circumcircle and $R>1/2$.
+
+\begin{theorem}\label{thm:slice}
+Fix $0<r<r_c$. Let $q\downarrow0$ with $R=1/2+q(1-2r)$
+and $t=1/2-q$. Use the local notation
+\[
+ \beta=\arccos(2r),\quad s=\sin\beta,\quad
+ p=\tan(\beta/2),\quad a=\sqrt{1-2r},\quad
+ \lambda=2\arccos(1/(2R)).
+\]
+Then
+\[
+ \frac{N(R,t)}{2q}
+ = S(r)-p(2a-1)\lambda+O_r(q)
+ = S(r)-4pa(2a-1)\sqrt q+O_r(q).
+\]
+The estimate is uniform on compact subintervals of $(0,r_c)$.
+For bodies within $o(q^{3/2})$ of the unscaled optimum, place their
+circumcenter at the origin. Up to orthogonal transformations,
+$K_t/(2q)$ converges in Hausdorff distance to
+\[
+ L_0=(T_-+\mathbb B)\cap(T_++\mathbb B)\cap\{(X,Y):|Y|\le r\},
+ \quad T_-=(-a,r),\quad T_+=(1-a,r).
+\]
+For any balancing triple of circumcontacts, order the supplements
+of the three successive central gaps as $x\le y\le\pi-x-y$.
+Then $x/\lambda\to1$ and $y\to\arccos(r/(1-r))$.
+\end{theorem}
+
+\begin{proof}
+Select three points $-Rn_i$ supporting the circumcircle, with the
+$n_i$ balancing. Antipodal contacts are impossible since $2R>1$.
+After an orthogonal transformation write
+\[
+ n_1=(0,1),\quad n_2=(-\sin x,-\cos x),\quad
+ n_3=(\sin y,-\cos y),\qquad \lambda\le x\le y\le\pi-x-y.
+\]
+Indeed the angles of the triangle of supporting lines with these
+normals are the supplements of the cyclic normal gaps, and no two
+circumcontacts are farther apart than one. We have
+$\lambda=4a\sqrt q+O_r(q^{3/2})$.
+
+Put $J=K_t/(2q)$. Its diameter is at most one, and the circumdisk
+and three unit disks centered at the contacts give
+\[
+ J\subseteq (1-r)\mathbb B,\qquad
+ |2qX+Rn_i|\le1-t=R+2qr\quad(X\in J).
+\]
+Hence $n_i\cdot X\le r$ for $X\in J$. Replace $J$ by
+$H=\operatorname{conv}(J\cup r\mathbb B)$. This preserves the upper
+bound on diameter and all three half-plane constraints. Thus $H$
+has inradius $r$, incenter zero, contacts $n_i$ and $P(H)\le S(r)$.
+
+\subsection{A model attaining the expansion}
+Take $x=\lambda$, $y=\arccos(r/(1-r))$. The contacts balance and
+meet the chord constraint for small $q$. Replace the lower horizontal
+cut of $L_0$ by $n_2\cdot X\le r$ and denote the result by $L_x$.
+It contains $r\mathbb B$ since $|T_-|=1-r$, $|T_+|<1-r$. The
+disk at $T_-$ supplies $n_3\cdot X\le r$. Further, the intersection
+of the two disks below their horizontal line of centers lies in
+the Reuleaux triangle built on $T_-,T_+$ with the third vertex below
+the line. Indeed its horizontal coordinate lies between those of
+$T_-$ and $T_+$ and its vertical depth is at most $\sqrt3/2$.
+Thus $D(L_x)=1$.
+
+Write $T_\pm=(u_\pm,r)$ and
+$d_\pm=r(1+\cos x)+u_\pm\sin x$. These are the two distances to
+the tilted cutting line. The two arcs from the top to the cut have
+lengths $\arcsin d_-+x$ and $\arcsin d_+-x$. The lower edge has
+length $\sqrt{1-d_-^2}+\sqrt{1-d_+^2}-\cos x$ by projection. For example the radius from $T_-$ to the right
+endpoint has projection $d_-$ on the downward cut normal, tilted
+left by $x$. Thus its angle below the horizontal is $\arcsin d_-+x$.
+The two centers project a distance $\cos x$ apart along the cut.
+These formulas hold for sufficiently small $x$, since at zero
+the lower cut meets both arcs transversely above the third vertex.
+Consequently
+\[
+ P(L_x)=1-\cos x+\sum_{\pm}
+  \left(\arcsin d_\pm+\sqrt{1-d_\pm^2}\right)
+ =S(r)+p(1-2a)x+O_r(x^2).
+\]
+As in Corollary~\ref{cor:limit}, use the hull of the three
+circumcontacts, $(1-R)\mathbb B$, and
+$2q(1-Cq)L_x+t\mathbb B$, with $Cr>6$. The same disk estimates
+apply with $n_i\cdot X\le r$ and $|X|\le1-r$ on $L_x$. Thus this
+hull is admissible and proves the lower estimate.
+
+\subsection{Selection by the first variation}
+Consider any sequence of near maximizers as in the theorem. Pass to a
+subsequence on which $J,H$ and the angles converge. The limits of
+$J,H$ coincide, by strict monotonicity, continuity of perimeter and
+the lower construction. Call this limit $L$. We have $P(L)=S(r)$.
+Thus $x\to0$, for otherwise there would be a strict balancing
+triple of contact directions for $L$, excluded by the strict
+triangle comparisons below $r_c$. The limiting directions $n_1,n_2$
+are opposite, so the difference body of $L$ is the unit disk cut by
+$|Y|\le2r$. Its upper and lower horizontal faces imply that the
+corresponding faces of $L$ have horizontal intervals
+$[m-A,m+A]$ and $[m-B,m+B]$ with
+\[
+ A+B=s,\qquad A,B\le1/2,\qquad |m|\le\min(A,B).
+\]
+Here $A,B$ denote half-lengths. The last inequality follows from
+$r\mathbb B\subseteq L$. On each angular interval from a vertical
+normal to one at distance $\beta$ the support function of the
+difference body is a single linear functional. Both summands therefore
+attain equality in the sine interpolation bound. Equivalently, the
+appropriate upper or lower endpoint supports all directions on that
+interval, by the face addition rule and the vertices $(\pm s,\pm2r)$
+of the difference body.
+
+Define
+\[
+ U(v)=h_H((\sin v,\cos v)),\qquad
+ V(v)=h_H((-\sin v,-\cos v)),\qquad W=U+V.
+\]
+Use the subscript $\infty$ for the limiting functions. In particular
+\[
+ V_\infty(\pm\beta)=2r^2+s(B\mp m).
+\]
+The width outside $[-\beta,\beta]$ modulo $\pi$ is bounded by one.
+Within this interval interpolate $U$ with a split at zero and $V$
+with a split at $x$, using $U(0)=V(x)=r$. Write
+$D_\pm=1-W(\pm\beta)$ and
+$E=\int_{\beta}^{\pi-\beta}(1-W(v))\,dv$.
+With $d=(1+p^2)/2=1/(1+2r)$, we obtain
+\begin{equation}\label{eq:split}
+ P(H)-S(r)\le -p(D_-+D_+)-E+
+ d x\left(V(-\beta)-V(\beta)\right)+O_r(x^2).
+\end{equation}
+Indeed the two coefficients for $V$ are
+$\tan((\beta\pm x)/2)=p\pm dx+O_r(x^2)$.
+
+If $y\to0$, split $V$ also at $-y$, where $V(-y)=r$. Its integral
+over the three pieces is then at most
+\[
+ (r+V(-\beta))\tan((\beta-y)/2)+2r\tan((x+y)/2)
+ +(r+V(\beta))\tan((\beta-x)/2).
+\]
+Dropping the nonpositive deficits and expanding gives
+\[
+ P(H)-S(r)\le -p[(B-m)x+(B+m)y]+o(x+y).
+\]
+Both $B-m$ and $B+m$ are bounded below by $rp>0$, since
+$V_\infty(\pm\beta)\ge r$. Thus $x+y=O_r(\lambda)$ by the lower
+construction. The loss is at least $2pB\lambda+o(\lambda)$.
+But $B\ge s-1/2>a-1/2$. This contradicts near optimality.
+
+Suppose therefore that $y\to\alpha>0$. We must have
+$\alpha\ge\beta$ by $V_\infty(-\alpha)=r$. Indeed at smaller angles
+the support is $r\cos\alpha+(B+m)\sin\alpha>r$.
+The contact direction $(\sin\alpha,-\cos\alpha)$ consequently has
+width one. There is an opposite support point
+\[
+ Z=(-\sqrt{(1-r)^2-h^2},h),\qquad h=(1-r)\cos\alpha\in[0,r],
+\]
+since $L\subseteq(1-r)\mathbb B$. Bounding both right endpoints by
+the unit disk about $Z$ gives
+\[
+ 2m+s\le G(h)= -2\sqrt{(1-r)^2-h^2}
+ +\sqrt{1-(r-h)^2}+\sqrt{1-(r+h)^2}.
+\]
+The even function $G$ is strictly convex on $[-r,r]$. Its second
+derivative is at least
+\[
+ \frac{2}{1-r}-1-(1-4r^2)^{-3/2}>0,
+\]
+using convexity of $(1-u^2)^{-3/2}$ to maximize the sum of its
+values at $r-h$ and $r+h$. For the strict sign use the strict
+concavity of
+$\log((1+r)/(1-r))+\tfrac32\log(1-4r^2)$
+on $[0,4/15]$ and its endpoint values, zero and positive respectively. Indeed its second derivative
+is $4r/(1-r^2)^2-12(1+4r^2)/(1-4r^2)^2<0$, and
+$19^2\cdot161^3>11^2\cdot225^3$.
+Hence
+\[
+ 2m\le G(r)-s=1-2a<0.
+\]
+By \eqref{eq:split} we have
+$P(H)-S(r)\le 2pmx+o(x)$. Comparison with the construction forces
+$x/\lambda\to1$ and $2m=1-2a$. Therefore $h=r$ and
+$\alpha=\arccos(r/(1-r))>\beta$. Both endpoint bounds from the
+disk about $Z$ are equalities. The upper right endpoint is $T_+$,
+and $Z=T_-$. Thus $L\subseteq L_0$ by diameter. Equal perimeter
+forces $L=L_0$, proving the selection statements on every subsequence.
+
+
+\subsection{Controlling the remainder}
+Now take a sequence within $O(q^2)$ of the unscaled optimum.
+Put $\zeta=1-W(-y)$ and choose $Z'=(u,h')\in H$ supporting
+$-n_3$. By selection, $\zeta\to0$ and $Z'\to T_-$. Since
+$|Z'|\ge1-r-\zeta$, we have
+\[
+ u\le-\sqrt{(1-r)^2-(h')^2}+O_r(\zeta).
+\]
+Use $H\subseteq Z'+\mathbb B$ to estimate $V(-\beta)$, and use
+also the top cut $Y\le r$ for $U(\beta)$. For the latter support,
+the top cut is active in the truncated disk since $h'+2r>r$.
+Therefore
+\begin{align*}
+ V(-\beta)-V(\beta)
+ &=V(-\beta)+U(\beta)-1+D_+\\
+ &\le g(h')+D_++O_r(\zeta),\\
+ g(v)&=-2s\sqrt{(1-r)^2-v^2}
+       +s\sqrt{1-(r-v)^2}+2r(r-v).
+\end{align*}
+Here $g'(r)=2r(s/a-1)>0$, and $h'\le r$. Thus for all sufficiently
+small $q$ the right side uses $g(h')\le g(r)=s(1-2a)$.
+
+The interval outside $[-\beta,\beta]$ contains a fixed neighborhood
+of $-y$ modulo $\pi$ by selection. Interpolating the width to
+distance $\arccos(1-\zeta)$ on either side of this direction shows
+$E\ge2F(1-\zeta)\ge(2\sqrt2/3)\zeta^{3/2}$. Substitute in
+\eqref{eq:split}. The $dxD_+$ term is absorbed by $pD_+$ and the
+maximum of $C_r x\zeta-(2\sqrt2/3)\zeta^{3/2}$ is $O_r(x^3)$. Hence
+\[
+ P(H)\le S(r)+p(1-2a)x+O_r(x^2)
+ \le S(r)+p(1-2a)\lambda+O_r(q).
+\]
+This proves the upper estimate. The same arguments apply along any
+sequence of $r$ tending to an interior point of $(0,r_c)$, with
+all expansions uniform in a neighborhood and the limiting selection
+made at that point. Compactness gives the stated uniformity.
+\end{proof}
+
+
+\subsection{A rate of convergence for the selected body}
+
+\begin{corollary}\label{cor:rate}
+In Theorem~\ref{thm:slice}, if the unscaled perimeter is within
+$O(q^2)$ of the optimum, then in the coordinates of that proof
+\[
+ x-\lambda=O(q),\qquad
+ y-\arccos(r/(1-r))=O(q^{1/3}),\qquad
+ d_{\mathrm H}(J,L_0)=O(\sqrt q).
+\]
+Here $d_{\mathrm H}$ is Hausdorff distance.
+\end{corollary}
+
+\begin{proof}
+We record the slack in the last comparison. Let $D_U$ be the gap
+between the truncated disk bound
+\[
+ s\left(u+\sqrt{1-(r-h')^2}\right)+2r^2
+\]
+and $U(\beta)$. Write $Q$ for the sum of the integrals of the two
+nonnegative errors in sine interpolation in \eqref{eq:split}.
+The same computation, retaining $Q$ and $D_U$, gives
+\begin{align*}
+ P(J)-S(r)
+ &\le -p(D_-+D_+)-E-Q-(P(H)-P(J))\\
+ &\quad +d x\big[g(h')+D_+-D_U+O_r(\zeta)\big]+O_r(x^2).
+\end{align*}
+Use $g(h')\le g(r)-c_r(r-h')$ for some $c_r>0$.
+Absorb the $O_r(x\zeta)$ error into $E/2+O_r(x^3)$, and
+$dxD_+$ into $pD_+/2$. Since $x\sim\lambda$, $dg(r)=p(1-2a)<0$
+and $P(J)\ge S(r)+dg(r)\lambda-O_r(q)$, we obtain
+\[
+ D_-+D_++E+Q+P(H)-P(J)
+ +x(r-h'+D_U)+(x-\lambda)=O_r(q).
+\]
+Constants may also depend on the assumed error bound.
+
+Consequently $\zeta=O_r(q^{2/3})$, $r-h'=O_r(\sqrt q)$ and
+$D_U=O_r(\sqrt q)$. The radial bound and
+$|Z'|\ge1-r-\zeta$ imply $Z'=T_-+O_r(\sqrt q)$.
+Since $|Z'+(1-r)n_3|^2\le2(1-r)\zeta$, this proves the estimate
+on $y$. A supporting point for $U(\beta)$ has coordinates at most
+$u+1,r$. Its projection on $(s,2r)$ differs from that of $(u+1,r)$
+by $O_r(\sqrt q)$. Both components of the normal are positive,
+so this point is $T_++O_r(\sqrt q)$. The two unit disk constraints
+from these points, together with the two almost opposite cuts,
+give $H\subseteq(1+C_r\sqrt q)L_0$ for some fixed $C_r$.
+Indeed each constraint of $L_0$ is violated by at most
+$O_r(\sqrt q)$, and each defining set contains $r\mathbb B$.
+
+Finally a nonnegative uniformly Lipschitz function with integral
+$O_r(q)$ on an interval of length bounded below has maximum
+$O_r(\sqrt q)$, by integrating next to a maximum point. Apply this
+to the exterior width deficit and to the errors defining $Q$. The
+interpolants are uniformly Lipschitz since their interval lengths
+tend to $\beta$. Moving the split at $x$ back to zero costs
+$O_r(\sqrt q)$ uniformly, by the sine formula. The resulting sums
+interpolate $2r$ at zero and $1-D_\pm$ at the outer endpoints,
+so they differ from the widths of $L_0$ by $O_r(q)$. Thus all
+widths of $H$ differ from those of $L_0$ by $O_r(\sqrt q)$.
+Together with the one-sided inclusion this gives the same bound for
+the support functions, by subtracting the opposite supports.
+Apply the Lipschitz argument once more to $h_H-h_J$ using
+$P(H)-P(J)=O_r(q)$. The support formula for Hausdorff distance
+proves the assertion.
+\end{proof}
+
+
+\begin{corollary}\label{cor:distinct}
+For each fixed $0<r<r_c$ and all sufficiently small positive $q$,
+every balancing triple of circumcontacts of every inner-perimeter
+maximizer is scalene. No body maximizes both inner area and inner
+perimeter at these parameters.
+\end{corollary}
+
+\begin{proof}
+The ordered supplements of the three circumcircle gaps converge to
+$0,\alpha,\pi-\alpha$ with $\alpha=\arccos(r/(1-r))\in(0,\pi/2)$.
+The corresponding chord lengths are $2R\cos(x/2)$,
+$2R\cos(y/2)$ and $2R\cos((\pi-x-y)/2)$, with distinct limits.
+Theorem~\ref{thm:slice} applies to every sequence of choices of
+balancing triples. On the other hand $1/3<t<1/2$ and
+$1/2<R<1-t$ for sufficiently small positive $q$, so Theorem~1.8
+of \cite{Inner} allows only contact triangles with at least two
+equal sides for the area maximum.
+\end{proof}
+
+
+\section{A unique transition at small positive scale}
+The first correction distinguishes two families of contact triangles.
+Write $x_0=2\arctan(2/5)$. For a circumcontact triple take the
+smallest angle $x$ as in Theorem~\ref{thm:slice}. Call the triple
+small if $x<x_0$ and large if $x>x_0$. In this section $U,V$
+denote restricted optimal perimeters. The subdivision separates
+the limiting models without assuming symmetry of either optimizer.
+
+\begin{theorem}\label{thm:tie}
+There is a fixed open interval about $r_c$ on which, for every
+sufficiently small $q>0$, there is a unique transition $r_*(q)$.
+Below it every balancing circumcontact triple of every maximizer is
+small. Above it every such triple is large. At the transition both
+types occur, on different maximizing bodies, and no maximizing body
+has triples of both types. No maximizing triple in this interval has
+$x=x_0$. With $p_c=\tan(\tfrac12\arccos(2r_c))$ and
+$a_c=\sqrt{1-2r_c}$, one has
+\[
+ r_*(q)=r_c-
+ \frac{4p_c a_c(2a_c-1)}{I'(r_c)-S'(r_c)}\sqrt q+O(q).
+\]
+\end{theorem}
+
+\begin{proof}
+Set $b_q=(1-t)/(2q)=1/(4q)+1/2$. In the normalized coordinates
+consider triples as before and bodies $H$ satisfying
+\begin{equation}\label{eq:admissibletie}
+ r\mathbb B\subseteq H\subseteq (1-r)\mathbb B,\quad
+ D(H)\le1,\quad
+ f_{i,r}(X):=n_i\cdot X-r+\frac{|X|^2-r^2}{2(b_q-r)}\le0
+ \quad(X\in H).
+\end{equation}
+The last constraints are the three disk constraints. Denote by $U$
+and $V$ the maximal perimeters in this problem with $x\le x_0$ and
+$x\ge x_0$, respectively. They exist by compactness. We have
+\[
+ N(R,t)/(2q)=\max(U,V).
+\]
+Indeed the adjoining of $r\mathbb B$ in Theorem~\ref{thm:slice}
+preserves all three disk constraints. Conversely the hull of
+$2qH+t\mathbb B$, $(1-R)\mathbb B$ and the circumcontacts is
+admissible, with inner body containing $2qH$. Also a maximizing
+outer body already has $K_t/(2q)=H$ after adjoining the disk, by
+strict monotonicity.
+
+For fixed small $q$, both functions are continuous in $r$ near $r_c$.
+Upper semicontinuity follows by compactness. For the reverse, vary
+the angles continuously to satisfy their bounds, which are
+$\lambda\le x\le x_0$ or $x_0\le x\le\pi/3$ and
+$x\le y\le(\pi-x)/2$. Shrink $H$ about zero by a fixed arbitrarily
+small factor of contraction to make the radial and disk inequalities
+strict. It remains feasible for nearby parameters after adjoining the
+new incircle disk, using the radial constraint to preserve diameter.
+
+As $(q,r)\to(0,r_c)$ with $q>0$,
+\begin{equation}\label{eq:twoasym}
+ U=S(r)-4pa(2a-1)\sqrt q+O(q),\qquad
+ V=I(r)+O(q),
+\end{equation}
+where $p,a$ depend on $r$ as in Theorem~\ref{thm:slice}. Indeed the
+constructed $L_x$ after the stated contraction and adjoining the disk
+is in the first class. At the limit $r_c$ the other maximizer of the
+diagram is the triangle of sides $1,1,2a_0$, where
+$a_0\in(.404,.406)$ by \eqref{eq:base} and the bracket on $r_c$.
+Its smallest angle is $2\arcsin a_0>x_0$. Thus every maximizing
+sequence for $U$ has $x\to0$, by strictness of the small-angle
+comparison at $r_c$ for $0<x\le x_0$. The proof of
+Theorem~\ref{thm:slice} then applies verbatim, since beyond
+$x\to0$ it needs only the model lower estimate and the limiting
+slice, even for sequences approaching $r_c$ from above. It gives
+the same selection $H\to L_0$ evaluated at $r_c$.
+
+The projection bound above $x_0$ gives $V\le I(r)$, and a contraction
+by $1-Cq$ of the isosceles model about its incenter followed
+by adjoining $r\mathbb B$ gives the reverse bound to order $q$.
+By equality in the projection comparison, every sequence maximizing
+$V$ converges, up to orthogonal transformations, to the isosceles
+triangle $T$ at $r_c$. Its three contact normals are the limiting
+triple. This proves \eqref{eq:twoasym}, with different limiting
+bodies and strict separation from $x_0$.
+
+
+We next show that in some neighborhood of $(0,r_c)$ one has
+\begin{equation}\label{eq:slopes}
+ U(q,r_2)-U(q,r_1)\le4(r_2-r_1),\qquad
+ V(q,r_2)-V(q,r_1)\ge\tfrac92(r_2-r_1)
+\end{equation}
+for $r_1<r_2$ and $q>0$. It suffices to work along arbitrary
+sequences with $q\downarrow0$, $r_1,r_2\to r_c$ and
+$\delta=r_2-r_1>0$. No lower bound on $\delta$ is assumed.
+
+\subsection{Cutting down the first family}
+Choose $H_2$ maximizing $U(q,r_2)$. For $r_1$ keep $y$ fixed and
+increase $x$ to $\max(x,\lambda(q,r_1))$. This is permissible by
+the selected limit of $y$, strictly between zero and $\pi/2$.
+It changes the normals by $O(\sqrt q\,\delta)$ by differentiation
+of $\lambda$. Intersect $H_2$ with the three new disks, obtaining
+a feasible $H_1$. On $H_2$ all new defining functions $f_{i,r_1}$
+are at most $(1+o(1))\delta$ since their quadratic parts vary by
+$O(q\delta)$. Each is uniformly negative at the origin, so convexity
+gives $0\le h_{H_2}-h_{H_1}\le C\delta$ uniformly.
+
+For almost every unit $v$ the limit $L_0$ at $r_c$ has a unique
+support point $X$ in direction $v$. If none of the limiting half-plane
+constraints is active there, the quotient
+$(h_{H_2}(v)-h_{H_1}(v))/\delta$ tends to zero, by convergence of
+support points. The contact with $n_3$ lies in the interior of a
+smooth arc, hence contributes only one direction. The remaining
+directions, except the two face normals and arc endpoints, support
+one of the four corners at a unique active normal $n$ among $n_1,n_2$.
+For any interior point $Y$ of the limit we have
+\[
+ \limsup \frac{h_{H_2}(v)-h_{H_1}(v)}{\delta}
+ \le \frac{v\cdot(X-Y)}{r_c-n\cdot Y}.
+\]
+Indeed join a supporting point of $H_2$ to $Y$, which is in $H_2$
+eventually. By convexity the segment meets the active new constraint
+after a fraction at most $(1+o(1))\delta/(r_c-n\cdot Y)$. The other
+two remain strict.
+
+Let $Y$ approach $X$ along the adjacent circular arc, using interior
+approximation. If the angle from $n$ to the arc normal is $\gamma$
+and that from $n$ to $v$ is $u\in(0,\gamma)$, the last ratio tends
+to $\sin(\gamma-u)/\sin\gamma$ by the tangent direction. For the two
+top corners $\gamma=\pi/2$, and for the lower corners $\gamma=\beta_c$
+with $\beta_c=\arccos(2r_c)$. Integrating the pointwise bounds by the
+uniform domination already proved gives
+\[
+ \limsup\frac{U(q,r_2)-U(q,r_1)}{\delta}
+ \le 2+2\tan(\beta_c/2)<4.
+\]
+
+\subsection{Expanding the second family}
+Choose $H_1$ maximizing $V(q,r_1)$, in coordinates converging to $T$.
+Write $T(r)$ for the smooth family of isosceles models near $r_c$,
+with incenter zero and the same orientation. Apply to $H_1$ the affine
+map $F_\delta(X)=A_\delta X+b_\delta$ taking the three vertices of
+$T(r_1)$ to the corresponding vertices of
+$(1-\delta/10)T(r_1+9\delta/10)$. Transform the actual contact
+normals by the inverse transpose of $A_\delta$ and renormalize them.
+They still balance, and the angle bounds are strict at the limit.
+
+We check feasibility for $r_2$ before adjoining $r_2\mathbb B$.
+The radial constraint has strict room since the largest vertex norm
+of $T$ is $r_c/a_0<1-r_c$. Diameter is at most one. Otherwise
+offending pairs would limit to a diametral pair of $T$, necessarily
+a pair of endpoints of one of its two unit legs. On each such leg
+of $T(r_1)$ the map contracts length by the factor $1-\delta/10$.
+By smooth dependence, the quotient
+$(|A_\delta v|-1)/\delta$ for unit vectors $v$ tending to either
+limiting leg direction tends to $-1/10$, a contradiction.
+
+For the disk inequalities let $n'_i$ be the transformed normal.
+If a point $X\in H_1$ could violate one after transport, its limit
+on a subsequence would be on the corresponding supporting line
+of $T$. On that subsequence,
+\[
+ \frac{n'_i\cdot F_\delta(X)-n_i\cdot X}{\delta}
+ \longrightarrow 9/10-r_c/10.
+\]
+Indeed the divided difference extends continuously to $\delta=0$
+by smoothness in $r_1,\delta,n_i,X$. Evaluate it using the
+corresponding side of $T(r_1)$, on which the original support is
+$r_1$ and the image support is
+$(1-\delta/10)(r_1+9\delta/10)$. This limit is strictly less than
+one, while the quadratic term of $f_{i,r}$ changes by $O(q\delta)$.
+Hence there can be no violation. Adjoining the new incircle disk
+now preserves all constraints.
+
+Finally the perimeter difference quotient also extends continuously
+in the body under Hausdorff convergence. Indeed changing variables
+in Cauchy's formula gives
+\[
+ P(AH)=\int_{\mathbb S^1}
+ \frac{h_H(v)}{|\det A|\,|A^{-T}v|^3}\,dv,
+\]
+and $dv$ is angular measure. The change
+$v=A^T u/|A^T u|$ has inverse angular Jacobian
+$1/(|\det A|\,|A^{-T}v|^2)$ and $|A^T u|=1/|A^{-T}v|$.
+The kernel is smooth near the identity. Thus we may compute
+the limiting quotient on $T(r_1)$ itself, obtaining
+\[
+ \liminf\frac{V(q,r_2)-V(q,r_1)}{\delta}
+ \ge\tfrac{9}{10}I'(r_c)-\tfrac{1}{10}I(r_c)>\tfrac92.
+\]
+Here $I'(r_c)>5.8$ follows from \eqref{eq:base} and
+$.404<a_0<.406$. This proves \eqref{eq:slopes}.
+
+The difference $V-U$ is consequently strictly increasing in $r$ on
+a fixed neighborhood for all small $q$. By \eqref{eq:twoasym} it
+is positive at $r_c$ and negative at $r_c-C\sqrt q$ for fixed large
+$C$. Existence and uniqueness follow by continuity. Taylor expansion
+at $r_c$ gives the claimed formula. The distinct limits and strict
+angular separation proved above exclude equality at $x_0$ and also
+exclude a maximizing outer body carrying both types of triples.
+\end{proof}
+
+
+\section{The exact three-arc branch}
+
+The triangle at zero scale persists as a triangle of circular arcs.
+Two of its three chords are diameters. The point requiring comparison
+is that a competitor may fit into an intersection of three disks with
+longer chords, trimming the corners to meet the diameter constraint.
+
+Use $q,t,R,x_0$ and the two restricted problems from
+Theorem~\ref{thm:tie}, extending the same definitions of $U,V$
+to the parameters below. Here $q=1/2-t$ and $R=1/2+q(1-2r)$.
+Write
+\[
+ B=b_q=\frac1{4q}+\frac12,\qquad
+ L=2B\arcsin\frac1{2B},\qquad
+ r_-=\frac25\sqrt{\frac37},\qquad
+ r_E(q)=r_e+B-\sqrt{B^2-1/4}.
+\]
+The endpoint $r_E(q)$ corresponds to the equilateral
+three-disk threshold of \cite{Inner}, expressed in the present
+coordinates. Since $r_-<r_c$, we have $r_-<r_*(q)<r_E(q)$
+for sufficiently small $q$. For $0<u<\pi/2$ set
+\[
+ \ell(u)=B\left(u-\arcsin((1-r/B)\sin u)\right),\qquad
+ f=\ell^{-1}.
+\]
+Here $u$ denotes half a gap of the contact normals and $f$ depends
+on $q,r$.
+
+\begin{theorem}\label{thm:arctriangle}
+For all sufficiently small $q>0$ and $r_-\le r\le r_E(q)$ the
+large-triple optimum of Section~8 is
+\begin{equation}\label{eq:arcvalue}
+ V(q,r)=2(L+h),\qquad f(L-h)+2f(h)=\pi,\quad 0<h\le L/2 .
+\end{equation}
+The indicated solution is unique, using the continuous extension
+$f(0)=0$ at zero. Up to orthogonal transformations
+the maximizing triple has successive normal gaps
+$2f(L-h),2f(h),2f(h)$. Its unique maximizing normalized inner body
+is the full intersection
+\[
+ F=\bigcap_{i=1}^3\left(-(B-r)n_i+B\mathbb B\right).
+\]
+It has two chords of length one joining its corners, all three at
+$r=r_E(q)$.
+
+For $r_*(q)<r\le r_E(q)$ this gives the unrestricted optimum
+$N(R,t)/(2q)$ and every maximizing triple. At $r_*(q)$ it gives
+exactly the large-triple part of the tie. In these cases the outer
+maximizers for the displayed triple are exactly the diameter-one
+bodies satisfying
+\[
+ \operatorname{conv}\big((2qF+t\mathbb B)\cup\{-Rn_1,-Rn_2,-Rn_3\}\big)
+ \subseteq K\subseteq R\mathbb B .
+\]
+They have exactly the three specified circumcontacts.
+
+Uniformly for $r_c\le r\le r_e$, writing $p$ for the half-base in
+\eqref{eq:base},
+\begin{equation}\label{eq:arcexpansion}
+ \frac{N(R,t)}{2q}
+ = I(r)-\frac{4r(1+p^3)}{1-p-p^2}\,q+O(q^2).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let the successive half-gaps be $u_1\ge u_2\ge u_3$, of sum $\pi$.
+Thus the smallest angle of the tangent triangle is $\pi-2u_1$.
+In the large class $\pi-2u_1\ge x_0$, so all $u_i$ are bounded
+away from zero and $\pi/2$. The contact chord constraints are
+automatic for small $q$, uniformly in this class.
+
+\subsection{The arcs and the model}
+Write $\ell_i=\ell(u_i)$. On the circle with center $-(B-r)n_i$
+the portion lying in the adjacent disk on the side of a gap $2u$
+ends at a radius direction turned through
+\[
+ u-\arcsin((1-r/B)\sin u)=\ell(u)/B
+\]
+from $n_i$ toward that gap. Indeed the difference of the two
+centers has length $2(B-r)\sin u$, making angle $\pi/2-u$ with
+$n_i$ as seen from the first center. The radius direction must
+make angle at most $\arccos((1-r/B)\sin u)$ with this difference.
+The cutoff on the other side is bounded away from zero.
+Since $\ell(u)=r\tan u+O(B^{-1})$ uniformly on these intervals,
+the two adjacent constraints leave exactly the arc between the
+two near cutoffs. There is no second component since both angular
+intervals contain $n_i$ and have length less than $\pi$.
+Label the corners by their corresponding gaps. We obtain
+\begin{equation}\label{eq:chords}
+ P(F)=2\sum_i\ell_i,\qquad
+ c_{ij}=2B\sin\frac{\ell_i+\ell_j}{2B},
+\end{equation}
+where $c_{ij}$ is the chord between corners $i,j$.
+
+As $B$ tends to infinity the disks tend locally to the tangent
+half-planes, and $F$ tends to their triangle. Indeed $F$ lies
+inside that uniformly bounded triangle and contains its contraction
+by $1-C/B$ for a fixed large $C$ by \eqref{eq:admissibletie}.
+The corners converge to the corresponding vertices, since both
+incident constraints there tend to equalities. A diameter of $F$
+joins two corners. Otherwise an endpoint on an open arc has the
+other endpoint on its inward radius at distance $D(F)<B$. Moving
+the first endpoint a little along the arc increases their distance.
+
+The function $\ell$ is strictly increasing and strictly convex.
+For $k=1-r/B$ its derivative is
+$B(1-k\cos u/\sqrt{1-k^2\sin^2u})$ and its second derivative is
+$Bk(1-k^2)\sin u/(1-k^2\sin^2u)^{3/2}$. Hence $f$ is strictly
+increasing and strictly concave. On bounded length intervals it has
+the smooth extension at $1/B=0$ given by
+\begin{equation}\label{eq:farc}
+ f(l)=\arctan\frac{\sin(l/B)}{\cos(l/B)-1+r/B}
+ =\arctan(l/r)+\frac{l^3}{2B(r^2+l^2)}+O(B^{-2}).
+\end{equation}
+The exact formula follows by expanding $\sin(u-l/B)=k\sin u$.
+
+The left side of the equation in \eqref{eq:arcvalue} is strictly
+increasing for $0\le h\le L/2$, starting below $\pi$. At $L/2$
+it is at least $\pi$ precisely when $r\le r_E(q)$, since
+$\ell(\pi/3)=L/2$ at $r_E(q)$ by \eqref{eq:farc}. Thus the solution
+exists and is unique. At $1/B=0$ it is the half-base
+$p\in[2/5,1/2]$ of the limiting triangle, by its tangent lengths
+$1-p,p,p$. Here and below this means that along a sequence of
+parameters with limiting radius $r_0$ one takes $p$ from
+\eqref{eq:base} at $r_0$.
+The model $(\ell_1,\ell_2,\ell_3)=(L-h,h,h)$ has diameter one by
+\eqref{eq:chords}. It is admissible for small $q$ because its limiting
+smallest angle is $2\arcsin p>x_0$ and its limiting largest vertex
+norm is $r_0/p=\sqrt{(1-p)/(1+p)}<1-r_0$. The strict radial inequality is
+equivalent after squaring to $1-p^2<1$. The incircle disk belongs to
+each defining disk.
+
+\subsection{The comparison of opening angles}
+For any sequence of maximizers in the large class with $q\to0$,
+pass to limits of the radii, triples and bodies in
+\eqref{eq:admissibletie}. The normal gaps remain nondegenerate.
+The limiting contact lines are tangent to the disk of radius $r_0$.
+By the model lower estimate and the large-angle comparison in
+Section~4, the limiting perimeter is $I(r_0)$. Equality there forces
+the isosceles limiting triangle just described, including its
+equilateral endpoint. Thus the triples of all maximizers lie
+arbitrarily close to this compact family for small $q$.
+
+For such a triple let $X=\ell_1+\ell_2$, $Y=\ell_1+\ell_3$ and
+$w_i=f'(\ell_i)$, so $w_1\le w_2\le w_3$. Put $D=w_2+w_3-w_1>0$.
+The angle sums for the model and the competitor agree. Concavity of
+$f$ therefore gives
+\[
+ 0\le-D(L-h-\ell_1)+w_2(L-X)+w_3(L-Y),
+\]
+strictly unless all three lengths agree with the model.
+Substitution in \eqref{eq:chords} yields
+\begin{equation}\label{eq:arccomparison}
+ P(F)-2(L+h)\le
+ \frac{2(w_3-w_1)}D(X-L)+
+ \frac{2(w_2-w_1)}D(Y-L).
+\end{equation}
+Both coefficients are nonnegative and less than $.7$ for small
+$q$. Indeed their common limit along any converging sequence is
+\[
+ \frac{(1+p)(1-2p)}{1-p-p^2}
+ =1-\frac{p^2}{1-p-p^2}\le\frac7{11},
+\]
+since $w_1\to p^2/r_0$ and $w_2,w_3\to(1-p)/(2r_0)$.
+
+\subsection{Trimming corners}
+For the competitor $H\subseteq F$ insert the two opposite directions
+of each of the chords $12,13$ into the normal cones at the
+corresponding corners of $F$. At the limiting triangle all four
+directions are strictly inside these cones, since its angles are
+acute. The incident disk normals converge to the normals of the
+sides, so the same holds for small $q$. On each of these cones
+the support of $F$ is linear. Sine interpolation as in
+\eqref{eq:two} lets us subtract the support losses at the inserted
+directions from $P(F)$ with the sum of the two adjacent half-angle
+tangents as coefficient. At the shared corner both coefficients
+tend to $(1+u^2)/(1+u)$ with $u=\tan(\arcsin p)$, at least
+$2\sqrt2-2$. At the other corners the limiting coefficients are at
+least one. Outside the cones and at all their endpoints the losses
+are nonnegative. The two losses for each chord sum to at least its
+excess over one, by diameter. Consequently
+\[
+ P(H)\le P(F)-.8\big((c_{12}-1)_++(c_{13}-1)_+\big).
+\]
+By \eqref{eq:chords} the chord as a function of arc length has
+derivative tending uniformly to one on bounded intervals. Thus the
+subtracted term is at least $.76((X-L)_++(Y-L)_+)$ for small $q$.
+This dominates every positive term in \eqref{eq:arccomparison}.
+Strictness there forces the model lengths for any maximizer, and
+strict monotonicity of perimeter forces $H=F$.
+
+Theorem~\ref{thm:tie} puts the large optimum on the upper envelope
+from $r_*(q)$ through a fixed right neighborhood of $r_c$.
+On the rest of the interval through $r_E(q)$ any sequence of
+small-triple winners with $q\to0$ would have a limiting radius in
+$(r_c,r_e]$. A limiting antipodal pair would give at most
+$S(r_0)<I(r_0)$, and a strict triple with smallest angle at most
+$x_0$ gives strictly less than $I(r_0)$ by Section~5.
+The outer inclusions now follow from the reduction in Section~8,
+since $2qF+t\mathbb B$ contains $(1-R)\mathbb B$. Any further
+circumcontact would prescribe a further supporting line tangent
+to $r\mathbb B$. Its point of tangency would lie strictly inside
+each defining disk of $F$, which is impossible.
+
+\subsection{The first derivative}
+At $1/B=0$ the derivative of the left side in
+\eqref{eq:arcvalue} with respect to $h$ is
+$(1-p-p^2)/r>0$, uniformly on the compact interval. As
+$L=1+O(B^{-2})$, the coefficient of $1/(2B)$ at fixed $h=p$
+is, by \eqref{eq:farc},
+\[
+ \frac{(1-p)^3}{r^2+(1-p)^2}
+ +\frac{2p^3}{r^2+p^2}=1+p^3.
+\]
+The implicit function theorem and $1/B=4q+O(q^2)$ now give
+\eqref{eq:arcexpansion}.
+\end{proof}
+
+\subsection{Stability up to the equilateral endpoint}
+
+\begin{corollary}\label{cor:arcstable}
+For the parameters of Theorem~\ref{thm:arctriangle} choose a
+balancing triple with $x\ge x_0$ and $H$ admissible for that triple
+in \eqref{eq:admissibletie}. Put $\varepsilon=V(q,r)-P(H)$. Write
+$\ell^*=(L-h,h,h)$ and let $F^*$ be the model body. After a suitable orthogonal
+transformation,
+\[
+ \max_i|\ell_i-\ell_i^*|+d_{\mathrm H}(H,F^*)\le C\sqrt\varepsilon.
+\]
+Neither exponent can be improved uniformly in the parameters. For the length
+error alone one also has, writing $d=L/2-h$,
+\[
+ \max_i|\ell_i-\ell_i^*|
+ \le C\min\{d+\varepsilon,\ \varepsilon/d\},
+\]
+where the second term is omitted at $d=0$.
+The same statements apply to a nonempty normalized inner body $J$
+before adjoining $r\mathbb B$, with a chosen balancing triple
+satisfying $x\ge x_0$ and with $\varepsilon=V(q,r)-P(J)$.
+\end{corollary}
+
+\begin{proof}
+We seek constants independent of $q,r$ in the stated range.
+We may take $q,\varepsilon$ sufficiently small. Indeed all bodies
+are uniformly bounded, as are the lengths, and $d$ is bounded.
+The compactness argument for maximizers works unchanged along sequences
+with $\varepsilon\to0$ and $q\to0$. Thus all near maximizers satisfy
+the same strict coefficient estimates. On an interval containing the
+three lengths and the model lengths, $f'$ and $-f''$ are bounded
+above and bounded away from zero uniformly, by \eqref{eq:farc}
+and its smooth extension. Write $a_X=2(w_3-w_1)/D$ and
+$a_Y=2(w_2-w_1)/D$ as in \eqref{eq:arccomparison}. Strong concavity
+adds a negative term $-c\sum_i|\ell_i-\ell_i^*|^2$ on its right side
+for a uniform $c>0$. With the trimming estimate this gives
+\[
+ \varepsilon\ge c\sum_i|\ell_i-\ell_i^*|^2+
+ \sum_{Z=X,Y}\left[
+ .06(Z-L)_+ + a_Z(L-Z)_+\right],
+\]
+where the last sum is over the two labelled chords, including when
+their lengths agree. Thus the length errors are $O(\sqrt\varepsilon)$
+and $P(F)-P(H)\le \varepsilon+.7((X-L)_++(Y-L)_+)=O(\varepsilon)$.
+The nonnegative difference $h_F-h_H$ is uniformly Lipschitz with
+this integral, so its supremum is $O(\sqrt\varepsilon)$. Aligning
+one normal gives errors $O(\sqrt\varepsilon)$ for all three by
+the Lipschitz bound on $f$. In \eqref{eq:admissibletie} each
+left side changes by $O(\sqrt\varepsilon)$ on the bounded bodies.
+Each disk inequality has uniform strict room at zero. Contraction by
+$1-C\sqrt\varepsilon$ therefore gives the two inclusions needed for
+$d_{\mathrm H}(F,F^*)=O(\sqrt\varepsilon)$. For an unaugmented $J$,
+the same argument applies since $J\subseteq F$ and adjoining the
+disk gives an admissible body with no larger deficit.
+
+For the refinement, let $l_0=\ell(\pi/3)$. We have
+$h\le l_0\le L/2$ by monotonicity and $r\le r_E(q)$. Convexity of
+$\ell$ gives $\bar l=\sum_i\ell_i/3\ge l_0$. Consequently
+\[
+ 0\le\ell_1-\ell_3\le3(X-2\bar l)\le C(\varepsilon+d).
+\]
+Since $l_0$ lies between $\ell_3$ and $\ell_1$, this gives the first
+term. If $d$ exceeds a sufficiently large multiple of
+$\sqrt\varepsilon$, the first estimate gives $\ell_1-\ell_2\ge d$,
+so both $a_X,a_Y\ge c'd$ by the bound on $-f''$. It follows that
+$|X-L|+|Y-L|=O(\varepsilon/d)$. The map from lengths to
+$(X,Y,\sum_i f(\ell_i))$ has a uniformly bounded local inverse
+derivative since the absolute determinant is $D$, bounded away
+from zero near the model. This proves the second term. For smaller
+positive $d$ the square root estimate already implies it.
+
+For sharpness take the equilateral triple with lengths $l_0$ and
+the full intersection $F_0$, letting $r$ tend to $r_E(q)$ from
+below. It contains $r\mathbb B$ and has diameter
+$2B\sin(l_0/B)\le1$, hence satisfies the radial constraint as well.
+The model lengths have average $l_*=L/2-d/3$.
+Taylor expansion of $f$ around $l_*$ in the model angle sum gives
+$f(l_*)-f(l_0)$ bounded above and below by positive multiples of
+$d^2$, hence the same holds for $V(q,r)-P(F_0)=6(l_*-l_0)$.
+But $L/2-l_0\ge d/3$, so both the length error and the diameter
+difference from $F^*$ are at least a fixed positive multiple of $d$.
+Hausdorff distance is at least half the diameter difference.
+These examples are also attained by the unaugmented inner bodies,
+using the hull construction and the three disk constraints.
+\end{proof}
+
+\section{From three arcs to constant width}
+For $r\ge r_E(q)$ the equilateral triple returns. We adapt the
+estimate of Section~3 by averaging support points over short arcs.
+The dispersion of those points costs more in the diameter inequality
+than it can gain in the angular comparison.
+
+\begin{theorem}\label{thm:clip}
+For all sufficiently small $q>0$ and every
+$r_E(q)\le r<r_w$, let $0<c\le\pi/6$ and $e>0$ be determined by
+\begin{equation}\label{eq:clipangles}
+ e=\arcsin(\sin c/B),\qquad r+b=\cos c+B(1-\cos e).
+\end{equation}
+Then
+\[
+ \frac{N(R,t)}{2q}=\pi-6(c-Be).
+\]
+The only maximizing triple is equilateral. Up to orthogonal
+transformations the unique normalized inner body about the
+circumcenter is
+\[
+ D_0=\bigcap_{i=1}^3\left[
+ (-(B-r)n_i+B\mathbb B)\cap(-bn_i+\mathbb B)\right],
+\]
+where the $n_i$ are equally spaced unit vectors. The outer
+maximizers satisfy exactly the inclusions in
+Theorem~\ref{thm:arctriangle} with $D_0$ replacing $F$. Each has
+exactly three circumcontacts.
+
+For $r_w\le r<1/2$ the answer is $\pi$ in the same normalization.
+The outer maximizers are precisely $2qJ+t\mathbb B$ with $J$ of
+constant width one and inradius $r$.
+\end{theorem}
+
+\begin{proof}
+For the last assertion use Corollary~\ref{cor:limit}. In equality
+the normalized inner body $J$ has constant width one. Then $K$
+contains the width-one body $2qJ+t\mathbb B$, so equals it by
+diameter and strict monotonicity of perimeter. Circumradius gives
+$R(J)=1-r$. This argument also gives the converse by inclusion.
+
+\subsection{The equilateral construction}
+The right side in \eqref{eq:clipangles} decreases strictly with
+$c>0$ since its derivative is
+$-\sin c\,(1-\cos c/(B\cos e))$. It runs from $r_w+b$ to
+$r_E(q)+b$. Set $\gamma=\pi/6$, $V_i=-(B-r)n_i$ and
+$X_i=-bn_i$. For $u_i(s)$ the rotation of $n_i$ by $s$ set
+$Y_i=V_i+B u_i(e)=X_i+u_i(c)$. On $0\le s\le\gamma$ prescribe
+a support function $h_0$ by
+\[
+ h_0(u_i(s))=
+ \begin{cases}
+ B+V_i\cdot u_i(s)&0\le s\le e,\\
+ Y_i\cdot u_i(s)&e\le s\le c,\\
+ 1+X_i\cdot u_i(s)&c\le s\le\gamma,
+ \end{cases}
+ \qquad h_0(-u_i(s))=-X_i\cdot u_i(s).
+\]
+Reflect in $n_i$ for negative $s$. These sectors cover the circle
+and the prescriptions match in value and first derivative at the
+joins. At $\gamma$ this follows from $X_i+u_i(\gamma)=X_j$ for
+the adjacent $-n_j$. The curvature density $h_0+h_0''$ is
+$B,0,1$ on the three pieces and zero on the opposite sector. This
+defines a convex body. Its perimeter is $6(Be+\gamma-c)$. Its
+widths on the three pieces are
+\[
+ B-(B-r-b)\cos s,\qquad \cos(c-s),\qquad 1.
+\]
+The first increases to $\cos(c-e)$, so diameter is one.
+
+Each $X_i$ belongs to the body, giving the unit disk inclusions.
+The difference $g$ between the support of the disk of radius $B$
+at $V_i$ and $h_0$ vanishes to first order at $n_i$ and satisfies
+$g''+g\ge0$. Integration against the sine kernel on either side out
+to angle $\pi$ gives $g\ge0$. Conversely, the six disks bound the
+support on each circular arc. At the intervening corners the same
+conclusion follows by sine interpolation between the incident
+normals, including the two incident normals at each $X_i$. At $c=\gamma$ the unit disk inequalities still give the endpoint bounds even though the unit arcs have shrunk to points.
+This proves that the constructed body is $D_0$.
+All six disks contain $r\mathbb B$, so $D_0\subseteq(1-r)\mathbb B$
+by diameter. The outer chords have length $\sqrt3 R<1$ for small
+$q$. Thus the construction is admissible in \eqref{eq:admissibletie}.
+
+\subsection{Trimming the angular intervals}
+Take any sequence of maximizing triples and augmented bodies $H$
+as $q\downarrow0$, with $r_E(q)\le r<r_w$. Pass to convergent
+subsequences of the radii, normals and bodies. The constructed
+perimeter converges to the value in Theorem~\ref{thm:main} at
+the limiting radius, since $Be-\sin c\to0$. The limit contains
+the centered incircle and the limiting normals balance and support
+it. Consequently it has the prescribed inradius. The diameter bound
+in the proof of Theorem~\ref{thm:main} suffices, including its
+equality analysis. The limit is the clipped Reuleaux triangle,
+including its two endpoints. The incircle has only the three stated
+contact normals, even at the Reuleaux endpoint. Indeed a point of
+the incircle is strictly inside each defining disk and half-plane
+unless its radial direction is one of these three. Thus the limiting
+normals are equally spaced. The opposite supports are attained at
+unique vertices $-bn_i$ in the limit.
+
+For the actual normals let $w_i$ be the balancing weights as in
+Section~3. We have $w_i\to1/3$. Put
+\[
+ z=\tan((c-e)/2),\quad A=\sin e+z\cos e,\quad
+ A_i=3Aw_i,\qquad z_i=(A_i-\sin e)/\cos e.
+\]
+Here $\sin e/z\to0$ uniformly, since $e\le c/B$ by convexity
+of arcsine and $z\ge(c-e)/2$. Thus $z_i/z\to1$ even if $c\to0$.
+
+In every gap modulo $\pi$ trim a length $e$ at each end. The
+remaining length tends to $\pi/3$. Apply Lemma~\ref{lem:interval}
+there with target angles $2\arctan z_i$ at the two ends, each
+strictly shorter than the remaining length eventually since
+$z\le2-\sqrt3$. On the trimmed pieces use
+\[
+ h_H(u_i(s))\le B-(B-r)\cos s,\qquad
+ k_i(s)=h_H(-u_i(s)),\qquad |s|\le e.
+\]
+Combining the endpoint term of the lemma with the integral over
+the adjacent piece, we obtain
+\begin{equation}\label{eq:trim}
+ P(H)\le\pi+2\sum_i\left[-e-2\arctan z_i+Be+(1+B)z_i
+ -(B-r)A_i+J_i\right],
+\end{equation}
+where
+\[
+ J_i=\tfrac12\left[\int_{-e}^{e} k_i(s)\,ds+
+ z_i\big(k_i(-e)+k_i(e)\big)\right].
+\]
+
+
+\subsection{Averaging opposite support points}
+On $[-e,e]$ give the $i$th interval the probability measure with
+density $\cos s/(2A_i)$ and atoms of mass $z_i\cos e/(2A_i)$ at
+both endpoints. Choose support points $Z_i(s)$ for $-u_i(s)$.
+One may take the one-sided limiting support at ambiguous directions,
+which is measurable by the one-sided derivative formula for support
+functions. With expectations in this measure put $v_i=\mathbb E Z_i$
+and $\Delta_i=Z_i-v_i$. Thus $v_i\in H$. If $n_i^\perp$ is the
+positive right-angle rotation of $n_i$, symmetry gives
+\[
+ J_i=A_i\left[-n_i\cdot v_i-
+ \mathbb E\big(\tan s\, n_i^\perp\cdot\Delta_i\big)\right].
+\]
+
+Write $\delta_{ij}=1-|v_i-v_j|^2\ge0$ and
+$W=\sum_i(w_i-1/3)^2$. Keeping the distance deficits in the
+variance calculation of Section~3 gives
+\[
+ \sum_i w_i(-n_i)\cdot v_i
+ \le b-\frac{\sqrt3}4 W
+ -\frac{\sqrt3}2\sum_{i<j}w_iw_j\delta_{ij}.
+\]
+For each $i$ the two vectors $v_i-v_j$ with $j\ne i$ have uniformly
+bounded inverse matrix, since the support points converge uniformly
+to the vertices of the limiting unit equilateral triangle by
+uniqueness. Also $|Z_i-v_j|\le1$ gives
+$2\Delta_i\cdot(v_i-v_j)\le\delta_{ij}$. The scalar product has
+mean zero, so its mean absolute value is at most $\delta_{ij}$.
+Consequently
+\[
+ \mathbb E|\Delta_i|\le C\sum_{j\ne i}\delta_{ij}
+\]
+with bounded $C$. Since $\tan e\to0$ and the weights stay bounded
+away from zero, the distance deficits absorb the terms containing
+$\tan s$, with strict room. Thus
+\[
+ \sum_i J_i\le3A(b-\sqrt3 W/4),
+\]
+strictly unless all $\delta_{ij}$ vanish.
+
+
+\subsection{The strict comparison}
+Since $\sum z_i=3z$, Taylor's formula bounds the increase of
+$\sum_i(-2\arctan z_i)$ over $-6\arctan z$ by
+\[
+ 2\max_i z_i\sum_i(z_i-z)^2
+ =18(\max_i z_i) A^2 W/\cos^2e.
+\]
+The coefficient of $AW$ here is strictly less than $3\sqrt3/4$
+eventually, since its limsup is at most
+$18(2-\sqrt3)^2<3\sqrt3/4$. Combining the estimates in
+\eqref{eq:trim} and using $(1+B)z=(B-r-b)A$ from
+\eqref{eq:clipangles} gives $P(H)\le\pi+6(Be-c)$.
+
+Equality requires $W=0$ and $\delta_{ij}=0$ for all pairs.
+As in Section~3, equality in the projection bound then forces
+$v_i=m-bn_i$ for some vector $m$. The dispersion estimate gives
+$Z_i=v_i$ almost surely, in particular at the endpoint atoms.
+At each endpoint the disk bound for $h_H$ must be an equality
+since $z_i>0$. The endpoint width must also be $\cos(c-e)$ by
+Lemma~\ref{lem:interval}. Since $B-(B-r-b)\cos e=\cos(c-e)$,
+we have $m\cdot u_i(e)=0$ for every $i$, hence $m=0$.
+Diameter now gives $H\subseteq D_0$ and equality of perimeter
+gives $H=D_0$. This sequential argument proves the assertion for
+all sufficiently small positive $q$ throughout the stated range.
+The outer characterization follows as in Section~9. No fourth
+circumcontact is possible since for $n$ different from the three
+$n_i$ the point $rn$ lies strictly inside all six disks.
+\end{proof}
+
+
+\begin{corollary}\label{cor:cliperror}
+Uniformly for $r_E(q)\le r\le r_w$, with $w=r+b$,
+\[
+ M(r)-\frac{N(R,t)}{2q}
+ =12(1-w)\sqrt{1-w^2}\,q+O\left((1-w^2)^{3/2}q^2\right).
+\]
+\end{corollary}
+
+\begin{proof}
+Both sides vanish at $w=1$. Otherwise squaring the cosine identity
+in \eqref{eq:clipangles} gives
+$\cos c=w-(1-w^2)/(2(B-w))$. In particular
+$\sin^2 c=O(1-w^2)$, so $Be-\sin c=O((1-w^2)^{3/2}/B^2)$.
+By Theorem~\ref{thm:clip} the left side is
+$6(F(\cos c)-F(w))-6(Be-\sin c)$, where $F$ is the function
+of Section~1. Use $F'(w)=-\sqrt{(1-w)/(1+w)}$ and
+$F''(u)=1/((1+u)\sqrt{1-u^2})$ for $\cos c\le u\le w$.
+Taylor's formula and $1/B=4q+O(q^2)$ give the estimate.
+\end{proof}
+
+Together Theorems~\ref{thm:arctriangle} and \ref{thm:clip} give
+the exact maximum from the moving tie $r_*(q)$ through the
+constant-width range for all sufficiently small $q>0$. At $r_E(q)$ the two formulas agree since $h=L/2$,
+$c=\pi/6$ and $6Be=3L$. At the
+tie the large triples have been classified and the other class
+also attains the maximum. We next determine the small triples there and below the tie,
+with a fixed positive lower bound on $r$.
+
+
+\section{The asymmetric six-arc branch}
+
+The last comparison concerns the small triples. On any fixed
+interval bounded away from $r=0$ the limiting asymmetric lens
+of Theorem~\ref{thm:slice} now gives an exact construction. In the
+normalized coordinates its upper chord remains of length one, and
+the third large disk removes a short arc from one side of the lens.
+The size of this cut is fixed by balancing two coefficients in a
+support function inequality.
+
+\begin{theorem}\label{thm:six}
+Fix $0<\rho<r_c$. For all sufficiently small $q>0$ and
+$\rho\le r\le r_*(q)$, the small-triple maximum is the unrestricted
+maximum. Up to orthogonal transformations there is exactly one
+maximizing small triple and one maximizing normalized inner body
+for it. With notation specified below they are given by
+$x=\lambda$, $n_3=-L/|L|$ and
+\begin{equation}\label{eq:sixbody}
+ H_*=\bigcap_{i=1}^3(C_i+B\mathbb B)\ \cap\
+ (L+\mathbb B)\ \cap\ (A+\mathbb B).
+\end{equation}
+Its six arcs have total length
+\begin{equation}\label{eq:sixvalue}
+ \frac{N(R,t)}{2q}
+ =2B\tau+B(b_++b_-)+\pi-c_+-c_--2\delta+2B\gamma .
+\end{equation}
+The outer maximizers for this triple satisfy precisely the
+inclusions in Theorem~\ref{thm:arctriangle} with $F$ replaced
+by $H_*$, and have exactly three circumcontacts. For $r<r_*(q)$
+these are all maximizers. At $r_*(q)$ there is also the large
+triple of Theorem~\ref{thm:arctriangle}.
+\end{theorem}
+
+\subsection{Parameters of the five disks}
+Use the axes of Section~7. Thus
+\[
+ n_1=(0,1),\qquad n_2=(-\sin x,-\cos x),\qquad
+ n_3=(\sin y,-\cos y),\qquad C_i=-(B-r)n_i .
+\]
+Retain $a=\sqrt{1-2r}$, $\beta=\arccos(2r)$,
+$p=\tan(\beta/2)$ and put $\alpha=\arccos(r/(1-r))$.
+In particular $\beta<\alpha<\pi/2$. We describe a family
+for small $x\ge\lambda$ and $y$ close to $\alpha$.
+First take an unknown $l$ close to $a$ and put
+\[
+ L=(-l,\sqrt{B^2-l^2}-B+r),\qquad
+ \tau=\arcsin(1/(2B)),\qquad m=\arcsin(l/B)-\tau.
+\]
+Let $e_1,e_2$ be the coordinate axes rotated by $m$ and set
+$A=L+e_1$. These are the endpoints of a unit chord of the
+circle about $C_1$. For $\sigma=\pm1$ write
+\[
+ v_\sigma(s)=\sigma\sin s\,e_1-\cos s\,e_2,\quad
+ u_\sigma(s)=-v_\sigma(s),\qquad L_+=L,\quad L_-=A .
+\]
+Then $L_\sigma=C_1+B u_\sigma(\tau)$.
+Define $c_\sigma$ near $\beta$ and $b_\sigma$ near zero by
+\[
+ Y_\sigma=L_\sigma+v_\sigma(c_\sigma)
+          =C_2+Bv_\sigma(b_\sigma).
+\]
+The $b_\sigma$ are signed angles. In particular $b_+$ can be
+negative. The angular length of the lower arc is $b_++b_-$. We use the signs $+,-$ as
+subscripts for $\sigma=1,-1$. The third disk cuts the
+unit arc centered at $L$. Set
+\[
+ T=|L-C_3|,\quad v_+(d)=(L-C_3)/T,\qquad
+ \gamma=\arcsin(\sin\delta/B)
+\]
+with $d$ near $\alpha$ and $\delta$ a second unknown near zero.
+The cut endpoints have unit normals $v_+(d\pm\delta)$ and
+large-disk normals $v_+(d\pm\gamma)$ if
+\begin{equation}\label{eq:bite}
+ T=B\cos\gamma-\cos\delta.
+\end{equation}
+Finally put
+\[
+ t_\sigma=\tan((c_\sigma-b_\sigma)/2),\quad
+ t_3=\tan((\delta-\gamma)/2),\quad M=2(\sin\delta-t_3\cos\delta),
+\]
+\[
+ D_\sigma=
+ \frac{1-\cos(c_\sigma-\tau)-t_\sigma\sin(c_\sigma-\tau)}
+      {\cos\tau}.
+\]
+Our second equation for $l,\delta$ is
+\begin{equation}\label{eq:bitebalance}
+ D_++M\frac{\sin(d-\tau)}{\cos\tau}=D_-.
+\end{equation}
+To determine the maximizing triple, couple \eqref{eq:bite} and
+\eqref{eq:bitebalance} with $x=\lambda$ and $n_3=-L/|L|$.
+We use the local solutions tending to $l=a,\delta=0,y=\alpha$
+as $x=\lambda\to0$ in the theorem.
+
+\begin{proof}
+By the compactness and selection arguments in Sections~7 and 8,
+all small-triple maximizers in the asserted range satisfy $x\to0$
+and $y-\alpha\to0$. Indeed any sequence has a subsequence with
+limiting radius in $[\rho,r_c]$. Below $r_c$ use the construction
+and strict comparisons in Section~7, and at $r_c$ use Section~8.
+The same arguments exclude a large maximizing triple below
+$r_*(q)$, by strictness of $I<S$ away from the transition and
+Theorem~\ref{thm:tie} near it. We may therefore work locally near
+each limiting radius. All strict inequalities used below persist
+on a neighborhood, so the resulting assertion is uniform by
+compactness.
+
+Write $\eta=1/B$. The parameters extend analytically to
+$\eta=0$ near the indicated limits. In fact $L$ extends by
+rationalization and $c_\sigma$ is obtained by inserting
+$Y_\sigma$ in the second disk equation of
+\eqref{eq:admissibletie}. At $x=\eta=0$ this gives
+$\cos c_\sigma=2r$, a simple root. The angle $b_\sigma$ is
+then read from the unit vector $\eta(Y_\sigma-C_2)$.
+In particular $b_\sigma=-\sigma x+O(\eta)$.
+The angle $d$ extends with value $y$ at $\eta=0$.
+Subtracting $B$ in \eqref{eq:bite} gives a regular equation,
+since $T-B$ extends with value $n_3\cdot L-r$.
+At $x=\eta=\delta=0$ the two equations reduce to
+\[
+ 1-r-l\sin y-r\cos y=0,\qquad 0=0.
+\]
+The first has derivative $-\sin y$ in $l$ and zero in
+$\delta$. The left side minus the right side of
+\eqref{eq:bitebalance} has zero derivative in $l$ and derivative
+$\sin y$ in $\delta$. The implicit function theorem thus gives
+a unique local solution. At $\eta=0$ and $b_\sigma=0$ the formula
+for $D_\sigma$ vanishes identically in $c_\sigma$, with
+$b_\sigma$ derivative $\tan(c_\sigma/2)$. Consequently
+\[
+ l=\frac{1-r-r\cos y}{\sin y}+O(x^2+\eta),\quad
+ D_\sigma=-\sigma p x+O(x^2+\eta),\quad
+ \delta=\frac{2p x}{\sin y}+O(x^2+\eta).
+\]
+As $x\ge\lambda$, we have $\eta=O(x^2)$. In particular
+$\delta>0$ and $D=D_->0$.
+
+
+\subsection{The intersection and a relaxation}
+Temporarily impose only the three radius-$B$ disks and diameter
+at most one, omitting both centered disk conditions of
+\eqref{eq:admissibletie}. For each $x,y$ under consideration
+let $H$ denote the intersection in \eqref{eq:sixbody} with the
+parameters just defined.
+
+The boundary consists of the upper arc from $L$ to $A$ about
+$C_1$, the bottom arc between the $Y_\sigma$ about $C_2$, and the
+unit arcs of normal $v_\sigma(s)$ from $c_\sigma$ to $\pi/2$,
+with $[d-\delta,d+\delta]$ on the plus arc replaced by the arc
+about $C_3$ of normals from $d-\gamma$ to $d+\gamma$.
+To verify the list, first ignore $C_3$. At the limiting parameters
+the upper and lower constraints are parallel lines cutting the
+two unit disks. The top endpoints and the lower intersections
+are transverse, each strictly within all unused constraints.
+Indeed the limiting top chord runs from $(-a,r)$ to $(1-a,r)$,
+and the bottom chord has length $2\sin\beta-1>0$. The arcs
+between intersections satisfy the unused constraints strictly
+away from their endpoints. Thus the same incidences hold nearby
+by transversality and compactness, using the disk equations in
+\eqref{eq:admissibletie} for smooth dependence up to $\eta=0$.
+The limiting third line supports just the interior point
+$L+v_+(\alpha)$ of the right unit arc. Near this point its
+disk cuts that arc at the two points in \eqref{eq:bite} and
+excludes exactly the part between them, since there
+$|L+v_+(s)-C_3|^2=T^2+1+2T\cos(s-d)$.
+The short replacement arc lies in the unit disk and strictly
+within all remaining constraints. Summing lengths gives the
+right side of \eqref{eq:sixvalue}, denoted by $P_0(x,y)$.
+
+The corner $L_\sigma$ supports the entire cone of directions
+$u_\sigma(s)$ for $\tau\le s\le\pi/2$. Its opposite width is
+at most one by the unit disk about $L_\sigma$, with equality
+on the retained unit arcs. These cones and their antipodes
+cover all directions except those within $\tau$ of $\pm e_2$.
+There widths tend to $2r<1$. Thus $H$ is feasible for the
+relaxed problem.
+
+\subsection{An exact perimeter certificate}
+We prove that $H$ is its unique maximizer. Let $\phi$ be a
+continuous nonnegative function of the normal direction, vanishing
+on the arcs of $H$, for which the measure
+\[
+ (1+\phi)\,ds+\phi''=\mu+\nu
+\]
+is a sum of nonnegative measures. Here $s$ measures angle,
+the second derivative is distributional, $\mu$ is supported on
+contacts with the three large disks, and $\nu$ is antipodally
+even and supported on tight widths. If $h$ is a competing support
+function then
+\[
+ \int h\,ds=\int h\,d(\mu+\nu)-\int\phi\,d(h+h'')
+ \le\int h_H\,d(\mu+\nu)=P(H).
+\]
+Indeed the support constraints give the comparison on $\mu$,
+diameter gives it on $\nu$, and $h+h''$ is a nonnegative
+measure. The integration by parts follows by periodic smoothing,
+since both functions are continuous with finite measure second
+derivatives.
+
+We specify $\phi$ on each corner cone. On the lower cones
+$v_\sigma([b_\sigma,c_\sigma])$ and on the two additional cones
+$v_+([d-\delta,d-\gamma])$ and $v_+([d+\gamma,d+\delta])$
+use on an interval $[j,k]$ the function
+\[
+ \frac{\cos(s-(j+k)/2)}{\cos((k-j)/2)}-1 .
+\]
+Its endpoint derivative jumps relative to zero are
+$\tan((k-j)/2)$ and its interior satisfies $\phi''+\phi=-1$.
+On the upper cones $u_\sigma([\tau,\pi/2])$ set
+\begin{align*}
+ \phi(u_\sigma(s))
+ &=D\cos s+G_\sigma(s)+\mathbf{1}_{\{\sigma=1\}}J(s),\\
+ G_\sigma(s)&=
+ \begin{cases}
+ \cos(c_\sigma-s)-1+t_\sigma\sin(c_\sigma-s)&s\le c_\sigma,\\
+ 0&s>c_\sigma,
+ \end{cases}\\
+ J(s)&=-\int_{d-\delta}^{d+\delta}\sin((v-s)_+)\,dv
+      +t_3\sum_{\pm}\sin((d\pm\delta-s)_+).
+\end{align*}
+Both upper functions vanish at $\pi/2$. Also
+$J(s)=-M\sin(d-s)$ for $s\le d-\delta$, so both vanish at
+$\tau$ by \eqref{eq:bitebalance} and the definition of $D_-$.
+
+Set $\phi=0$ off the listed cones. We check positivity. From $c_-$ onwards the minus function
+is $D\cos s$. On $[c_+,d-\delta]$ the plus function is
+$D\cos s-M\sin(d-s)$. The ratio $\sin(d-s)/\cos s$ decreases
+there as $d<\pi/2$. At $c_+$ this function divided by $x$ tends
+as $(x,y,\eta)\to(0,\alpha,0)$ to
+\[
+ p\left(\cos\beta-\frac{2\sin(\alpha-\beta)}{\sin\alpha}\right)
+ =2pr\left(\frac{\sin\beta}{a}-1\right)>0.
+\]
+On $[d-\delta,d+\delta]$ we have $J=O(\delta^2)$ and
+$D\cos s$ is bounded below by a positive multiple of $x$.
+Beyond this interval $J=0$. On $[\tau,c_\sigma]$ the equation
+$\phi''+\phi=-1$ and the endpoint values give strict positivity
+in the interior by the sine formula, adding the lower-cone
+function for this interval to the sine interpolation of the
+endpoint values. In particular the derivatives into the two
+upper cones at $\tau$ are positive.
+
+We now have the required measures. To see the jumps in $J$,
+note that the operator $1+d^2/ds^2$ applied to $\sin((v-s)_+)$
+on the interior of the upper cone gives a unit mass at $v$.
+Thus $J$ removes the density opposite the entire cut and inserts
+the two endpoint masses. On large-disk arcs use
+angular measure for $\mu$, and add the inward derivative magnitudes
+of the adjacent cone functions as atoms at the endpoints.
+On the retained unit arcs and their antipodes use angular
+measure for $\nu$. Add atoms of mass $t_\sigma$ at $v_\sigma(c_\sigma)$
+and their antipodes, of mass $t_3$ at $v_+(d\pm\delta)$ and
+their antipodes, and of mass $D$ at each horizontal normal.
+These are exactly the derivative jumps, by the formulas for
+$G_\sigma,J$. In the upper cones the ordinary density
+$1+\phi+\phi''$ is one opposite the retained unit arcs and zero
+elsewhere. This proves the certificate.
+
+In equality the competitor has the prescribed support on every
+large-disk arc and width one throughout the retained unit arcs.
+On each open corner cone its curvature measure vanishes, hence
+its support is a linear functional there. Every such cone is
+adjacent to a large-disk arc. At its common endpoint the supporting
+point of the competitor is fixed by contact with the containing
+disk. Thus the support on the cone is fixed, and the widths
+then fix the remaining arcs. This proves uniqueness.
+
+
+\subsection{Choosing the last contact}
+The relaxed value $P_0(x,y)$ is analytic through $\eta=0$,
+since $b_++b_-$, $\tau$ and $\gamma$ vanish there. Its
+$x$ derivative at the limiting parameters is $p(1-2a)<0$.
+Indeed with $\eta=0$ the bottom disk becomes the tilted line
+of Section~7. In that computation replace $-a,1-a$ by
+$-l,1-l$. The two signed distances are
+$r(1+\cos x)-l\sin x$ and $r(1+\cos x)+(1-l)\sin x$.
+The sum of the arc lengths and the bottom chord, including the
+top unit chord, is
+\[
+ 1-\cos x+\sum_{\pm}\big(\arcsin d_\pm+\sqrt{1-d_\pm^2}\big)
+\]
+for these distances $d_\pm$, before the third cut. The cut
+adds $2(\sin\delta-\delta)=O(x^3)$. Differentiating at zero
+gives the assertion. Thus for fixed nearby $y$ the best $x$
+is $\lambda$.
+
+For fixed $x$ the certificate computes the derivative in $y$.
+Keep its measures fixed at the original $y$. When changing $y$
+to $y'$ only the third large disk moves, so
+\[
+ P_0(x,y')-P_0(x,y)\le
+ (C_3(y')-C_3(y))\cdot\int u\,d\mu_3(u),
+\]
+where $\mu_3$ is the part of $\mu$ on this disk. Its angular
+interval and the two atoms of mass $t_3$ give
+$\int u\,d\mu_3(u)=2(\sin\gamma+t_3\cos\gamma)v_+(d)$.
+Since the two sides agree for $y'=y$, differentiating there
+gives
+\[
+ \partial_y P_0(x,y)
+ =-\frac{2(B-r)}T(\sin\gamma+t_3\cos\gamma)\,n_3'(y)\cdot L .
+\]
+The last scalar product extends analytically and at
+$x=\eta=0$ equals
+\[
+ \frac{r-(1-r)\cos y}{\sin y}.
+\]
+It has a simple increasing zero at $\alpha$, with derivative $1-r$ there. Thus for $x=\lambda$
+the relaxed optimum over nearby $y$ is unique and occurs at
+$n_3=-L/|L|$. These angles are admissible since
+$\lambda\to0$ and $0<\alpha<\pi/2$.
+
+At that optimum $|L|=B-r-T<1-r$ since
+$T=B\cos\gamma-\cos\delta>B-1$ for $\delta>0$ and $B>1$.
+For the last inequality differentiate in $\delta$ to get
+$\sin\delta\,(1-\cos\delta/(B\cos\gamma))>0$.
+Also $|A|<1-r$ by the strict limiting inequality.
+Consequently all five disks contain $r\mathbb B$ and diameter
+implies the outer radial constraint. The relaxed optimum is
+therefore feasible in \eqref{eq:admissibletie}. Uniqueness and
+the outer inclusions follow from the construction of Section~8.
+No other circumcontact can occur, since for $n\notin\{n_1,n_2,n_3\}$
+the point $rn$ lies strictly inside all five disks.
+\end{proof}
+
+
+\subsection{The next coefficient and analyticity of the tie}
+
+\begin{corollary}\label{cor:sixseries}
+Put $s=\sin\beta$, $Z=a^2+(1-a)^2$ and
+\[
+ C(r)=4pa(2a-1),\qquad
+ K(r)=16a^2\left(\frac12-rp-\frac{pZ}{2s^2}\right)
+      -4p(Z+s^2-s).
+\]
+The small-triple optimum is analytic in $\sqrt q$ at zero for
+fixed $0<r<r_c$ and jointly analytic in $r,\sqrt q$ near
+$(r_c,0)$, using continuation across the tie. It satisfies
+\[
+ U=S(r)-C(r)\sqrt q+K(r)q+O(q^{3/2})
+\]
+uniformly on the range of Theorem~\ref{thm:six}. The tie is analytic
+in $\sqrt q$ at zero. With $G=I-S$, $u$ given by \eqref{eq:base}
+in place of $a$, and $D(r)=4r(1+u^3)/(1-u-u^2)$, it satisfies
+\[
+ r_*(q)=r_c-h\sqrt q+
+ \frac{D(r_c)+K(r_c)+h C'(r_c)-h^2G''(r_c)/2}{G'(r_c)}q
+ +O(q^{3/2}),\qquad h=\frac{C(r_c)}{G'(r_c)}.
+\]
+\end{corollary}
+
+\begin{proof}
+The selection argument for the restricted small class applies
+along all sequences $(r,q)\to(r_c,0)$ with positive $q$ by
+Section~8, even on the other side of the tie. Thus its formula
+extends throughout a neighborhood. All defining equations for
+the model, including $n_3'(y)\cdot L=0$, are regular there by
+the preceding proof. Moreover $\eta=4q+O(q^2)$ and
+$\lambda=2\arctan\sqrt{4R^2-1}=4a\sqrt q+O(q^{3/2})$
+are analytic in $\sqrt q$ from the right. In fact $y=\alpha+O(x^2+\eta)$ since $n_3'(y)\cdot L$ agrees
+with its limiting expression up to $O(x^2+\eta)$. Hence
+$l=a+O(x^2+\eta)$.
+
+First put $\eta=0$ in the length formula. The two signed
+distances in the preceding proof are then
+$2r-ax-rx^2/2+O(x^3)$ and
+$2r+(1-a)x-rx^2/2+O(x^3)$.
+At $z=2r$ the first two derivatives of
+$\arcsin z+\sqrt{1-z^2}$ are $p$ and $-p/s^2$.
+The coefficient of $x^2$ is therefore
+$1/2-rp-pZ/(2s^2)$.
+
+To compute the coefficient of $\eta$ set $x=0$ in the analytic
+formula. The third cut changes it by $O(\eta^3)$ since
+$\delta=O(\eta)$ and $B\gamma-\delta=O(\delta^3)$.
+Write $d_+,d_-$ for the vertical distances from $L,A$ to the
+corresponding lower corners. To first order, a point with
+horizontal coordinate $v$ on the upper or lower large circle has
+height $\pm(r-\eta v^2/2)+O(\eta^2)$. The upper horizontal
+coordinates tend to $-a,1-a$ and the lower ones to $s-a,1-a-s$.
+Consequently
+\[
+ d_++d_-=4r-\eta(Z+s^2-s)+O(\eta^2).
+\]
+The two lateral unit arcs before the cut have total length
+$\arcsin d_++\arcsin d_-$, since the tilt of the unit chord
+cancels. Each large arc differs from its horizontal projection
+by $O(\eta^2)$. The sum of the projections is
+$\sqrt{1-d_+^2}+\sqrt{1-d_-^2}$, by subtracting the horizontal
+component of the unit chord from the two lower offsets and then
+adding it back at the top. This proves the claimed coefficient
+of $\eta$ and therefore the formula for $K$.
+The expansions at either coordinate axis here use the analytic
+extensions of arc lengths, without requiring admissibility there.
+
+The large-triple formula in Section~9 is analytic near the
+limiting crossing by its nonzero implicit derivative.
+Since $G'(r_c)>0$, the implicit function theorem applied to $V-U$
+gives the analytic tie. Taylor expansion gives its displayed
+coefficients.
+\end{proof}
+
+\subsection{A change of sign inside the first interval}
+The term of order $q$ in the small-triple formula can vanish.
+Its zero lies strictly inside the interval where the asymmetric
+construction wins.
+
+\begin{corollary}\label{cor:sign}
+There is exactly one $r_s\in(0,r_c)$ for which $K(r_s)=0$.
+It satisfies
+\[
+ .25834148<r_s<.25834149.
+\]
+The coefficient $K$ is negative below $r_s$ and positive above
+it through $r_c$.
+\end{corollary}
+
+\begin{proof}
+Use $a=\sqrt{1-2r}$, $s=a\sqrt{2-a^2}$ and $Z=a^2+(1-a)^2$.
+Then
+\[
+ (2-a^2)K/(4p)=3s(2-a^2)-Y,\qquad
+ Y=(4a^2-3a^4)(2-a^2)+(4-a^2)Z>0.
+\]
+Hence $K$ has the sign of $Q(a)=9a^2(2-a^2)^3-Y^2$.
+Our interval has $2/3<a<1$. Set $a=(2+3u)/(3+3u)$.
+The coefficients in increasing powers of $u$ of
+$(3+3u)^{12}Q(a)$ are
+\[
+ \begin{gathered}
+ 250848,\quad 344736,\quad -15990696,\quad -122064408,\\
+ -445510125,\quad -1004110020,\quad -1522535454,\\
+ -1607549976,\quad -1190316303,\quad -608362164,\\
+ -205018128,\quad -41098104,\quad -3720087.
+ \end{gathered}
+\]
+After division by $u>0$ the expression is strictly decreasing.
+Direct substitution gives $Q(.695210064)>0>Q(.695210065)$.
+Converting by $r=(1-a^2)/2$ gives the asserted bracket and signs.
+The integer expansion and both endpoint tests are reproduced in
+\texttt{Sign.py}.
+\end{proof}
+
+Together the formulas give all maximizers and the exact value
+for $\rho\le r<1/2$ at sufficiently small positive scale for each
+fixed $0<\rho<r_c$. The threshold may depend on $\rho$. In particular
+the comparison of normal directions in Section~11 uses separation
+of $\alpha$ and $\beta$ and a strictly positive limit at $c_+$.
+Both margins shrink as $r$ tends to zero. We study the scale $r=O(\sqrt q)$ next.
+
+
+\section{When the two parameters vanish together}
+The preceding comparison is uniform for $r$ bounded away from zero.
+We now set
+\[
+ e=\sqrt q,\qquad r=ke,\qquad 0<k\le M,
+\]
+where $M>2$ is arbitrary and fixed. As $k$ increases a new tie
+occurs close to two. Just below it the limiting unit segment has the circumcenter
+at its midpoint. Just above it the circumcenter is an endpoint.
+
+Use $B,L,\ell$ from Section~9 and $\lambda$ from Section~7.
+Set $a_*=(\pi-\lambda)/2=\arcsin(1/(2R))$. In this section the
+\emph{symmetric} triple has $x=y=\lambda$, hence two unit chords
+between circumcontacts. The corresponding three-disk intersection
+is denoted by $F_s$. All inner bodies and perimeters below are
+normalized by dividing lengths by $2q$. Write $P_*=N(R,t)/(2q)$.
+
+\begin{theorem}\label{thm:thin}
+For all sufficiently small $e>0$ depending on $M$ there are three
+thresholds, real analytic at zero, with
+\begin{align*}
+ k_0(e)&=1-e/2+O(e^2),\\
+ k_1(e)&=2-6e+3e^2+\tfrac{161}3e^3+O(e^4),\\
+ k_2(e)&=2-6e+13e^2-24e^3+O(e^4).
+\end{align*}
+The first and last thresholds are the geometric feasibility tests
+from the terminal area comparison and Lemma~23.1 of \cite{Inner},
+respectively, in the present coordinates. They are determined by
+$2\ell(a_*)=L$ and $\ell(a_*)+\ell((\pi-a_*)/2)=L$.
+
+For $0<k\le k_1(e)$ the symmetric triple maximizes. Its inner
+body is $F_s$ up to $k_0(e)$. Thereafter intersect $F_s$ also with
+the two unit disks centered at the endpoints of the horizontal
+unit chord of its upper circle, in the coordinates of Section~7.
+
+For $k_1(e)\le k\le k_2(e)$ the maximizing model has successive
+half-gaps
+\[
+ a_*,\qquad v=\ell^{-1}(L-\ell(a_*)),\qquad w=\pi-a_*-v .
+\]
+Its inner body is the full three-disk intersection and
+$P_*=2(L+\ell(w))$. At $k_1(e)$ the two distinct models tie, and this is
+the only tie on $0<k\le k_2(e)$.
+
+These are all the triples and inner bodies for $0<k\le k_2(e)$
+up to orthogonal transformations, taking both at the tie. Each
+outer maximizer has exactly three circumcontacts, and the outer
+bodies are given by the inclusions of Theorem~\ref{thm:arctriangle}
+with the corresponding inner body.
+
+Uniformly on the indicated intervals one has
+\[
+ P_*=
+ \begin{cases}
+ 2k+k^2e+(k^3+7k)e^2+O_M(e^3)&0<k\le k_0,\\
+ 2+4(k-1)e+(-4k^2+12k+2)e^2+O_M(e^3)&k_0\le k\le k_1,\\
+ 2+4e+(\tau-17)e^2+O_M(e^3)& k_1\le k\le k_2,\\
+ 2+4(k-1)e+(-4k^2+20k-4)e^2+O_M(e^3)& k_2\le k\le M,
+ \end{cases}
+\]
+where $\tau=(k-2+6e)/e^2$. In the last range every maximizing
+triple has $x=\lambda+O_M(e^2)$ and $y=\pi/2-O_M(e)$.
+
+For fixed $1\le k<2$ the maximizing inner bodies tend to the
+horizontal segment with abscissas $[-1/2,1/2]$. For fixed $k\ge2$
+the limiting segment has abscissas $[-1,0]$. In particular the
+quadratic coefficients for fixed $k$ immediately below two and
+at two differ in the limit by ten.
+\end{theorem}
+
+\begin{proof}
+The contact reduction \eqref{eq:admissibletie} applies throughout.
+We use the same choice of axes and write $(u,v)$ for point
+coordinates where no confusion with the half-gap is possible.
+All error terms in this proof are uniform with constants allowed
+to depend on $M$. We have $B=1/(4e^2)+1/2$ and
+$\lambda=4e-4ke^2+O(e^3)$.
+
+\subsection{The full intersection}
+On a defining circle a gap $2u$ of adjacent normals imposes the
+angular cutoff $\ell(u)/B$ on its own side of the contact normal
+and $\pi-u-\arcsin((1-r/B)\sin u)$ on the other side.
+The first increases to $\arccos(1-r/B)$ as $u\uparrow\pi/2$,
+and the second decreases to the same value. Thus the two near
+cutoffs in the proof of \eqref{eq:chords} remain active even
+without uniform separation of the normals. The perimeter is
+$2\sum_i\ell(u_i)$ for the three half-gaps $u_i$.
+As in the terminal area comparison of \cite{Inner}, the constraints
+$u_i\le a_*$, $\sum u_i=\pi$ give a simplex whose vertices are
+the permutations of $(a_*,a_*,\lambda)$. Strict convexity of
+$\ell$ forces the symmetric triple at the maximum over full
+intersections.
+
+Write $g(b)=\arctan(2e\sqrt{b(1+e^2 b)})$. Using the complementary
+angles for $R$ and $1-t$ gives
+\begin{equation}\label{eq:terminalarc}
+ \ell(a_*)=B\big(g(1)-g(1-2ke)\big)
+ =k/2+k^2e/4+k(k^2-1)e^2/4+O(e^3).
+\end{equation}
+For instance expand $g(b)=2e\sqrt b-\tfrac53 e^3 b^{3/2}
++O(e^5)$ near $b=1$. Also $\ell(\lambda)=4ke^2+O(e^3)$.
+These expressions are analytic through zero. The maximum full
+perimeter $4\ell(a_*)+2\ell(\lambda)$ gives the first expansion
+whenever the symmetric intersection has diameter at most one.
+
+
+With $u$ the horizontal coordinate define the top and bottom
+graphs of the symmetric intersection by
+\[
+ G(u)=r-B+\sqrt{B^2-u^2},\qquad
+ J(u)=(B-r)\cos\lambda-
+ \sqrt{B^2-((B-r)\sin\lambda+|u|)^2}.
+\]
+They are used on the bounded interval where $G\ge J$.
+Indeed, the tangent lines already give $|u|\le r\cot(\lambda/2)$.
+Uniformly on bounded intervals,
+\[
+ G(u)=r-2e^2u^2+O(e^3),\qquad
+ J(u)=-r+\lambda|u|+2e^2u^2+O(e^3).
+\]
+For the latter formula one can insert the disk equation at equality
+with $|v|=O(e)$ for the vertical coordinate $v$.
+The positive intersection has abscissa
+$u_0=B\sin(\ell(a_*)/B)$ by the chord formula of Section~9.
+Thus $u_0=k/2+k^2 e/4+O(e^2)$.
+The diameter of $F_s$ is $2u_0$. Indeed the graph slopes are
+$O(e)$, so the vertical difference for points with horizontal
+separation $d$ is at most $C e(2u_0-d)$ by comparison with
+the two common-height tips. This gives the claim by squaring.
+If $u_0\le1/2$, the full body is admissible and its perimeter
+is the full maximum by inclusion. The condition is
+$2\ell(a_*)\le L$. Since $\partial_k\ell(a_*)=1/2+O(e)$ by
+analyticity in \eqref{eq:terminalarc}, equality defines the unique
+analytic threshold $k_0(e)$ with the stated expansion. Equality
+of perimeters forces the entire intersection. No extra
+circumcontact is possible, since every other point of the centered
+incircle lies strictly inside the three disks.
+
+\subsection{The symmetric model with a unit chord}
+Suppose $u_0>1/2$. Put $T_\pm=(\pm1/2,G(1/2))$.
+Denote the intersection with the two further unit disks about
+these points by $D_0$. On the right, its boundary consists of
+the top graph to $T_+$, the unit arc about $T_-$ down through
+angle $\theta$ to a point $Y$ of the lower graph, and that
+graph back to the axis. In fact on $0\le u\le1/2$ the upper
+graph lies inside both disks since its height above $T_+$
+is at most $C e^2(1/2-u)$. The controlling lower boundary
+of the two unit disks there is
+$G(1/2)-\sqrt{1-(1/2+u)^2}$, which starts below $J$ and
+has derivative bounded below by a positive constant. Thus
+\[
+ Y=(\cos\theta-1/2,G(1/2)-\sin\theta),\qquad
+ \theta=2(k-1)e+(2k-1)e^2+O(e^3).
+\]
+Indeed $\theta=O(e)$ and $J(Y_1)=J(1/2)+O(e^3)$.
+The model contains $r\mathbb B$ since $|T_\pm|<1-r$.
+Its diameter is one. Each upper corner supports the sector
+between its top circle normal and the horizontal, so its
+opposite widths are at most one by the unit disk inclusion.
+The remaining directions lie within $\iota=\arcsin(1/(2B))$
+of the vertical modulo $\pi$ and have width $O(e)$.
+The top arc has length $1+O(e^4)$, and the two bottom arcs
+have total length
+$1-\theta^2+8e^2+O(e^3)$ since their absolute slope is
+$4e+O(e^2)$. Adding $2\theta$ gives the middle expansion of
+the theorem for this model, also when $k\ge2$.
+
+\subsection{A dual with a strict cost for the displaced normals}
+Use the right-facing normals $v(s)=(\sin s,-\cos s)$ for
+$0\le s\le\pi/2$. The lower disk arc runs from $v(b_0)$
+to $v(b)$, where
+\[
+ b_0=\arcsin((1-r/B)\sin\lambda),\qquad
+ b=\arcsin((1-r/B)\sin\lambda+Y_1/B).
+\]
+Set $c=\pi/2-\theta$, so $\iota<b_0<b<c$.
+Use the certificate of Section~11 with the following
+modifications. On the bottom corner cones, of angular ranges
+$[-b_0,b_0]$, $[b,c]$ and its reflection, use
+$\cos(s-(j+l)/2)/\cos((l-j)/2)-1$ for each range $[j,l]$.
+On the upper left cone $-v(s)$, $\iota\le s\le\pi/2$, use
+\[
+ \phi(-v(s))=D\cos s+
+ \begin{cases}
+ \cos(c-s)-1+t_0\sin(c-s),&s\le c,\\
+ 0,&s\ge c,
+ \end{cases}
+\]
+where
+\[
+ t_0=\tan((c-b)/2),\qquad
+ D=\frac{1-\cos(c-\iota)-t_0\sin(c-\iota)}{\cos\iota}>0.
+\]
+The perimeter of the symmetric model in this case is exactly
+$P_s=2B(\iota+b-b_0)+2\theta$. The sign of $D$ follows from
+$b>\iota$. Reflect for the other upper
+corner and use zero elsewhere. On $[\iota,c]$ the function
+solves $\phi''+\phi=-1$ with endpoint values $0,D\cos c>0$,
+so it is positive in the interior, with positive inward
+derivative at $\iota$.
+
+Thus $(1+\phi)\,ds+\phi''=\mu+\nu$ as in Section~11.
+The measure $\mu$ is supported on the three large circle arcs,
+with angular density one there and the inward derivative
+magnitudes at their endpoints as atoms. In particular it has
+mass $t_0\to1$ at the normal at $Y$ and its reflection,
+and uniformly bounded total mass. The even measure $\nu$
+has angular density one on the unit arcs and their antipodes,
+atoms $t_0$ at $v(c)$ and its reflection and their antipodes,
+and atoms $D$ at both horizontal directions. This follows by
+the differential equation and the derivative jumps. As in
+Section~11 the certificate proves uniqueness for competitors
+obeying the same three disk constraints. For an arbitrary
+diameter-one or smaller competitor $H$ it gives
+\begin{equation}\label{eq:thincharge}
+ P(H)-P(D_0)\le\int(h_H-h_{D_0})\,d\mu .
+\end{equation}
+
+Write $f_{\sigma,\alpha}$ for the left side of the disk
+inequality in \eqref{eq:admissibletie} with normal
+$(\sigma\sin\alpha,-\cos\alpha)$, $\sigma=\pm1$.
+We claim that along any sequence of competitors with
+$x=O(e)$, $y=o(1)$ and $\Delta=y-\lambda>0$, the right
+side of \eqref{eq:thincharge} is strictly negative eventually.
+Indeed $|v|=O(e)$ throughout the bodies by the top and
+the second disk. For either sign,
+\[
+ f_{\sigma,\lambda}(u,v)\le C e^2\Delta .
+\]
+To see this, on $u\le0$ it suffices to bound the minus sign,
+which follows by comparison with $f_{-,x}\le0$ and
+$|\cos x-\cos\lambda|=O(e\Delta)$.
+On $u\ge0$ it suffices to treat the plus sign. Comparing
+with $f_{+,y}$ and $f_{-,x}$ in turn gives
+\[
+ f_{+,\lambda}\le\min\{
+ \Delta(-u/2+C e y),\ C e u+C e^2\Delta\}.
+\]
+For $\Delta\le e$ the first bound suffices. Otherwise
+$y=O(\Delta)$, and unless the first bound is nonpositive
+the second suffices.
+
+For any point $Z$ of either symmetric lower arc of normal $n$,
+and any point $X$ of $H$, the exact disk identity gives
+\[
+ n\cdot(X-Z)=(1-r/B) f_{\sigma,\lambda}(X)-|X-Z|^2/(2B).
+\]
+All positive costs in \eqref{eq:thincharge} therefore total
+$O(e^2\Delta)$, as the upper disk is unchanged. But at
+$Z=Y$ the right side is at most $-c_1\min(\Delta,e^2)$ for
+some uniform $c_1>0$. Indeed when $u\ge1/4$ use the first
+bound involving $-u/2$, and otherwise $|X-Y|\ge1/5$
+eventually. The atom of mass $t_0$ proves the claim.
+
+\subsection{The angular alternatives}
+For any sequence of maximizers write the horizontal projection
+of $H$ as $[-a,b]$. Then $a,b\ge r$ and $a+b\le1$. The
+tangent triangle gives
+\[
+ a\le r\cot(x/2),\quad b\le r\cot(y/2),\qquad
+ r\cot(\lambda/2)=k/2+O(e).
+\]
+The entire vertical extent is $O(e)$ since the lowest
+vertex has distance $r/\cos((x+y)/2)\le2r$ from zero.
+Thus $P(H)\le2(a+b)+O(e)$ by inclusion
+in the enclosing rectangle. If $k$ tends to a positive limit
+below two, the symmetric construction gives
+$a+b\ge\min(k,1)-O(e)$. Consequently both $a,b$ stay
+bounded below, forcing $x,y=O(e)$. For $u_0>1/2$ the dual
+comparison proves the required strictness. In that case
+the unit disks contain the centered incircle strictly. Thus the
+symmetric model also has no further circumcontacts.
+
+Whenever $k$ has a limit at least two the symmetric model
+shows $a+b=1-O(e)$, so $x=O(e)$. Consider any subsequence
+on which $y$ is bounded below. We have $b=O(e)$. In the
+tangent triangle the two bottom lines meet at abscissa
+\[
+ m=r\frac{\sin((y-x)/2)}{\cos((y+x)/2)}\le r.
+\]
+Clipping this triangle to the projection interval
+$[-a,b]$ gives, with $w=a+b$,
+\begin{align*}
+ P(H)&\le (w+2r)(1+\sec x)+(b-a)\tan x\\
+ &\qquad -(b-m)(\tan x+\tan y-\sec y+\sec x)\\
+ &\le 2+4r-x-c_2(b-m)+O(e^2),
+\end{align*}
+where $c_2>0$ since $y$ stays bounded below.
+Comparison with the symmetric model gives
+$x=\lambda+O(e^2)$ and $b-m=O(e^2)$, so
+$b=r+O(e^2)$ and $\pi/2-y=O(e)$.
+The latter follows also from
+$1-m/r=(\cos(y/2)-\sin(y/2))(\cos(x/2)+\sin(x/2))/
+\cos((x+y)/2)$.
+
+\subsection{Comparing two distinct triples}
+
+Define
+\[
+ X_0(k,e)=\ell(a_*)+\ell((\pi-a_*)/2).
+\]
+Uniformly on bounded $k$ intervals its derivative in $k$ tends
+to $1/2$ by \eqref{eq:terminalarc} and the smooth extension
+$\ell(u)=r\tan u+O(r^2/B)$ near $\pi/4$.
+Thus $X_0=L$ determines a unique $k_2(e)$, analytic at zero.
+For $k=2-6e+\tau e^2$ with $\tau$ bounded we have
+\begin{align*}
+ \ell(a_*)&=1-2e+(\tau/2-9/2)e^2+O(e^3),\\
+ \ell(\pi/4+D e/2)&=2e+(2D-6)e^2+O(e^3),\qquad L=1+O(e^4)
+\end{align*}
+for bounded $D$. Taking $D=2+O(e)$ gives
+$X_0-L=(\tau-13)e^2/2+O(e^3)$, proving the expansion
+for $k_2$ through order two.
+
+Consider any sequence of maximizers with $k\le k_2(e)$ and
+$y$ bounded away from zero. By the angular alternatives we may
+assume $k\to2$, with $x=\lambda+O(e^2)$ and $y=\pi/2-O(e)$.
+The largest half-gap is bounded by $a_*$, and the two others are
+$\pi/4+O(e)$. Hence
+\[
+ 2+4(k-1)e+O(e^2)\le P_*
+ \le 2\ell(a_*)+4ke+O(e^2)
+ =k+(k^2/2+4k)e+O(e^2).
+\]
+This first gives $2-k=O(e)$, then $k\ge2-6e-O(e^2)$.
+Thus $\tau$ is bounded. In particular the following comparison
+on bounded $\tau$ intervals suffices. The lower bound on $\tau$
+can be chosen fixed by the uniform estimates or by contradiction
+along a sequence with $\tau\to-\infty$.
+
+For bounded $\tau$ and $k\le k_2$, solve
+$\ell(a_*)+\ell(v)=L$ by writing $v=\pi/4+D e/2$.
+The two expansions give
+$D=(21-\tau)/4+O(e)$. The solution is analytic in $(e,\tau)$
+through zero, by the implicit function theorem after division
+by $e^2$. Monotonicity and $X_0\le L$ give $a_*>v\ge w>0$
+with $w=\pi-a_*-v$. The outer chord conditions follow.
+The intersection has bounded size since its containing tangent
+triangle has diameter at most $2r\cot(\lambda/2)$. Its longest
+chord between corners has arc length $L$, hence length one.
+As in Section~9 every diameter joins corners. Thus this asymmetric
+candidate is admissible. Its perimeter is
+\[
+ P_a=2(L+\ell(w))=2+4e+(\tau-17)e^2+O(e^3).
+\]
+
+
+Let $A'\ge B'\ge C'$ be the three $\ell$ values for the competitor,
+and $A_0=\ell(a_*)$, $B_0=\ell(v)$, $C_0=\ell(w)$.
+Let $g_1,g_2,g_3$ be the derivatives of $\ell^{-1}$ at the
+three competitor lengths. They are positive with $g_1<g_2\le g_3$
+and $g_2/g_3\to1$, since $\ell'(u)/r$ tends uniformly to $\sec^2u$
+near $\pi/4$. Concavity and the angle sums give
+\[
+ 0\le g_1(A_0-A')+g_2(B_0-B')+g_3(C_0-C').
+\]
+Writing $F'$ for the full competitor intersection and $X=A'+B'$,
+this gives
+\[
+ P(F')-P_a\le
+ 2\frac{g_2-g_1}{g_3}(A'-A_0)
+ +2\frac{g_3-g_2}{g_3}(X-L).
+\]
+This inequality is strict unless all three lengths equal the
+model lengths. Moreover $A'\le A_0$.
+
+The arc of length $X$ lies on the first disk since its adjacent
+normal gaps have supplements $x$ and $y$. Its endpoint normals
+are within $O(e^2)$ of the upward vertical since all arc lengths
+are bounded. Thus the chord is horizontal up to $O(e^2)$.
+Both outward chord directions lie inside the respective corner
+cones. At the left end the other normal tends to the downward
+vertical. At the right end the other normal is within $O(e^2)$
+of $n_3$, whose angle below the horizontal is at least $x/2$
+by $y\le(\pi-x)/2$. The intervals back to the two upper arc
+normals have lengths tending to $\pi/2$. As in Section~9 we may
+therefore subtract at least $\tfrac12(X-L)_+$ from $P(F')$,
+since the chord derivative tends to one. This dominates the
+second coefficient, which tends to zero. Equality forces the
+asymmetric model with no trimming.
+
+Consequently on the bounded $\tau$ interval under consideration
+the optimum is $\max(P_a,P_s)$, where the symmetric model gives
+$P_s=2+4e-14e^2+O(e^3)$. Both functions extend analytically
+near $e=0$. For $P_s$ the two graph functions are analytic near
+the positive intersection coordinates in the construction, by
+the disk equations. The equation for $\theta$ is simple at zero
+since the derivative of $\sin\theta$ is one there and that of
+$\cos\theta$ is zero. Each short large-circle arc of chord length
+$b'$ has length $2B\arcsin(b'/(2B))$, analytic through $1/B=0$.
+Thus $(P_a-P_s)/e^2$ is analytic with limiting value $\tau-3$.
+The implicit function theorem and compactness give a single
+crossing at $\tau=3+O(e)$, real analytic at zero. This gives
+$k_1$ as stated. The angular alternatives exclude any other
+maximizing triples up through $k_2$. The outer inclusions follow
+from Section~8. No fourth circumcontact is possible, since the
+only tangencies to the centered incircle in either model occur
+at the three given normals.
+
+For precision, carry the local expansions one step further.
+Write $k=2-6e+t_2e^2+t_3e^3$, with bounded coefficients. Then
+\begin{align*}
+ \lambda&=4e-8e^2+\tfrac{38}3 e^3+O(e^4),\\
+ \ell(a_*)&=1-2e+(t_2/2-9/2)e^2+(t_3/2+t_2+2)e^3+O(e^4),\\
+ X_0-L&=(t_2-13)e^2/2+(t_3/2+2t_2-14)e^3+O(e^4).
+\end{align*}
+For the first two lines use $\lambda=2g(1-2ke)$ and
+\eqref{eq:terminalarc}. The term in $e^5$ of $g$ has a smooth
+coefficient in its argument, so cancels to order six in the
+difference before multiplication by $B$. For the last line use
+\[
+ \ell(\pi/4+s/2)=r(1+s+s^2/2)+O(e^4),\qquad s=O(e),
+\]
+with $s=\lambda/2$. This gives the cubic term $-24$ in $k_2$.
+
+At $t_2=3$, write $v=\pi/4+s/2$.
+The equation for $v$ gives $s=\tfrac92e+O(e^2)$ and
+$w=\pi/4+(\lambda-s)/2$. Adding the last expansion at $s$
+and $\lambda-s$ and using $\ell(v)=L-\ell(a_*)$ gives
+\[
+ P_a=2+4e-14e^2+(t_3-17)e^3+O(e^4).
+\]
+For the symmetric model put $u=\cos\theta-1/2$. The graph
+equation $G(1/2)-J(u)=\sin\theta$ uses
+\[
+ G(1/2)=r-e^2/2+O(e^4),\qquad
+ J(u)=(u\sin\lambda-r+2e^2u^2)(1+\lambda^2/2)+O(e^4).
+\]
+Inserting $u=1/2-\theta^2/2+O(e^4)$ gives
+$\theta=2e-9e^2+(43/3)e^3+O(e^4)$. Using the lower arc angles $b,b_0$ from the symmetric construction,
+we obtain
+\[
+ 2B(b-b_0)=2u(1+\lambda^2/2)+u^2\lambda/B+O(e^4)
+ =1+4e^2+8e^3+O(e^4),
+\]
+by Taylor expansion of arcsine. The top arc has length $1+O(e^4)$.
+Thus $P_a-P_s=(t_3-161/3)e^3+O(e^4)$, giving the cubic term in
+$k_1$.
+
+\subsection{The asymmetric upper bound}
+For a difference $(z,v)=(u_1,v_1)-(u_2,v_2)$ in $H-H$,
+the top and left lower disks yield
+\begin{align*}
+ v&\le 2r+xu_2-2e^2(u_1^2+u_2^2)+O(e^3),\\
+ -v&\le 2r+xu_1-2e^2(u_1^2+u_2^2)+O(e^3).
+\end{align*}
+For $z\ge0$ use
+$u_1\le b=r+O(e^2)$, $u_2=u_1-z$, and
+$u_1^2+u_2^2\ge z^2-O(e)$ to obtain
+\[
+ v\le D_++(\lambda+4e^2)(1-z)+O(e^3),\quad
+ -v\le D_-+4e^2(1-z)+O(e^3),
+\]
+where $D_-=2r+(4k-2)e^2$ and $D_+=D_--\lambda$.
+For $z<0$ the positive half estimates apply to $(-z,-v)$.
+
+For $0\le t\le\pi/2$ write
+$g_D(t)=h_{\mathbb B\cap\{v\le D\}}(\cos t,\sin t)$.
+For $D=D_+$ or $D_-$ respectively and
+$T=\lambda+4e^2$ or $T=4e^2$, the support of $H-H$ at
+$(\cos t,\pm\sin t)$ is at most
+\[
+ g_D(t)+(T\sin t-\cos t)_++O(e^3).
+\]
+Indeed $0\le D=O(e)$ eventually. Put $z_0=\sqrt{1-D^2}$.
+If $z\ge z_0$, diameter gives $\pm v\le D$ directly.
+On $0\le z\le z_0$ compare with the point $(z_0,D)$ of
+the cap, paying at most $T(1-z_0)=O(e^3)$ and the displayed
+positive part. For $z<0$ use the bound on $(-z,-v)$,
+which gives $\pm v\le D+T+O(e^3)$ and the same conclusion.
+The integral of $g_D$ is
+$\arcsin D+\sqrt{1-D^2}=1+D-D^2/2+O(e^3)$, and the integral
+of the positive part is $\sqrt{1+T^2}-1$.
+Adding gives
+\[
+ P(H)\le 2+4(k-1)e+(-4k^2+20k-4)e^2+O(e^3).
+\]
+
+\subsection{Matching polygons}
+Set $x=\lambda$, $y=(\pi-x)/2$, so
+$\cos y=2e+O(e^2)$. For $k\ge2$ define horizontal
+coordinates of right and left vertices respectively by
+\[
+ U_\pm=ke\pm2k e^2,\quad
+ L_+=-1+ke+(2k^2-2k)e^2,\quad
+ L_-=-1+ke+(2k+2(k-2)^2)e^2 .
+\]
+For the upper pair use ordinate $r-2e^2u^2$, and for
+the lower pair use $-r-\lambda u+2e^2u^2$.
+At the left the difference between these graphs is
+$2(k-2)e+(8k-4)e^2+O(e^3)$, and at the right it is
+$2k e+4k e^2+O(e^3)$. Thus the unused upper or lower constraint
+is strict, even at $k=2$. The active constraints hold to within
+$O(e^3)$, including the third one on the right since
+$u-2e v=r+O(e^3)$ there. The radial constraint holds strictly
+on the left with margin of order $e^2$ since
+\[
+ 2k^2-2k>k^2/2,\qquad 2k+2(k-2)^2>(k-4)^2/2.
+\]
+The two diagonals have length $1+O(e^3)$ and the two nearly
+horizontal edges have lengths at most $1+O(e^3)$ including their
+vertical changes. Indeed for a left-right pair at leading heights
+$z_L e,z_U e$, the second-order length coefficient equals
+the right minus the left abscissa coefficient plus
+$(z_U-z_L)^2/2$. It vanishes on both diagonals and equals
+$-2k(k-2)$ on both other pairs.
+
+Move both right points left by $C e^3$, both left points
+right by $C e^3$, both upper points down by $C e^3$ and
+the lower points up by $C e^3$. Taking $C$ uniformly large
+now ensures all inequalities exactly, since the active
+directions tend to the corresponding coordinate directions.
+Adjoin $r\mathbb B$ and take the hull. This preserves
+admissibility by the radial bound. The two nearly horizontal
+edges of the quadrilateral have total length
+$2-4k(k-2)e^2+O(e^3)$, and the two others have combined
+length at least the sum of the stated vertical differences
+up to $O(e^3)$. The quadrilateral is convex in the stated cyclic
+order since both vertical separations are positive and the
+horizontal shift of the left edge is $O((k-2)e^2)$.
+This proves the matching lower estimate.
+
+The improvement over the symmetric model has coefficient
+$8k-6>0$. Hence no sequence of maximizers with $k\ge2$ on
+a compact interval can have $y\to0$, by the strict dual
+comparison above or the symmetric optimum itself. The other
+angular alternative proves the asserted expansion and angles.
+\subsection{Uniformity up to the edge}
+We extend the asymmetric expansion and
+angle estimates to $k_2(e)\le k\le2$. In this interval
+$k=2+O(e)$. The symmetric construction still gives the comparison
+used for the angular alternatives. On a subsequence with $y$
+bounded below, the same argument and asymmetric upper bound apply
+since
+\[
+ D_+=2(k-2)e+(8k-2)e^2+O(e^3)\ge 2e^2-O(e^3)>0.
+\]
+For the matching construction the two left vertices may be very
+close, so we use exact graph heights.
+
+Take $x=\lambda$, $y=(\pi-\lambda)/2$. Let $G$ be the top graph
+and let $J_-$ be the lower graph of the disk with normal
+$(-\sin\lambda,-\cos\lambda)$. Thus $J_-=J$ on $u\le0$ and
+$J_-(u)=-r-\lambda u+2e^2u^2+O(e^3)$ on bounded intervals.
+With $a=(\pi-\lambda)/2$ we have
+\[
+ \ell(a)+\ell((\pi-a)/2)\ge L,\qquad
+ \ell((\pi-a)/2)=r+4e^2+O(e^3).
+\]
+The first sum increases with $k$, since $a$ increases, $a>(\pi-a)/2$,
+$\ell$ is strictly convex and for fixed angle it increases with $r$.
+At the edge the sum equals $L$. The second estimate follows from
+$\tan(\pi/4+\lambda/4)=1+2e+O(e^2)$.
+The intersection of the two graphs on the left has abscissa
+$-u_0=-B\sin(\ell(a)/B)$. Hence
+$u_0\ge1-r-4e^2-O(e^3)$.
+
+Choose abscissas
+\[
+ l=-1+r+4e^2+C e^3,\qquad d_\pm=r\pm2k e^2-C e^3.
+\]
+Take both graph heights at $l$, and take $G(d_+),J_-(d_-)$ on
+the right. For sufficiently large fixed $C$ we have $l>-u_0$,
+so the left height difference is strictly positive. The vertical
+differences on the left and right are respectively
+\[
+ 2(k-2)e+(8k-4)e^2+O(e^3),\qquad
+ 2ke+4ke^2+O(e^3).
+\]
+Both right points lie between the graphs. The third disk is slack
+on the left, and on the right its inequality has left side
+$u-r-2ev+O(e^3)=-Ce^3+O(e^3)$.
+The squared radial distance on the left is
+$(1-r)^2-4e^2+O(e^3)$ and on the right it is $O(e^2)$.
+
+Both left ordinates equal $2e+O(e^2)$. The squared distances to
+the upper and lower right points are therefore
+\[
+ 1+4(k-2)e^2-4Ce^3+O(e^4),\qquad
+ 1+4(2-k)e^2-4Ce^3+O(e^3),
+\]
+respectively. In the third disk and distance tests all unshown
+coefficients at order three are bounded independently of $C$,
+since the graph slopes are $O(e)$ and the horizontal shifts
+are explicit. As $2-k=O(e)$ we may choose $C$ uniformly large.
+The four points form a convex quadrilateral, since the left
+edge is vertical and the right edge has horizontal displacement
+$O(e^2)$ and height of order $e$. Adjoining $r\mathbb B$
+preserves admissibility.
+
+The top and bottom lengths sum to $2+O(e^3)$, since their
+horizontal projections sum to $2-8e^2+O(e^3)$ and the lower
+edge gains $8e^2+O(e^3)$ from the vertical difference.
+Adding the lateral lengths and using $k-2=O(e)$ gives
+\[
+ 2+4(k-1)e+(-4k^2+20k-4)e^2+O(e^3).
+\]
+This exceeds the symmetric value by $(8k-6)e^2+O(e^3)$.
+The strict comparison for displaced normals with $y=o(1)$ excludes
+that alternative for a maximizer. Thus the upper bound and angular
+conclusions hold uniformly on the claimed interval.
+
+For each fixed $1\le k<2$ the normalized inner body has horizontal
+projection $[-1/2,1/2]$ and thickness $O(e)$. For fixed $k\ge2$
+the angular alternatives give $b=r+O(e^2)$ in the notation for
+the right abscissa, and $a+b=1-O(e)$. Thus the limiting segment
+is $[-1,0]$ on the horizontal axis. This proves the theorem.
+\end{proof}
+
+The exact optimizing bodies above $k_2(e)$ for bounded $k$ remain
+to be determined. The next comparison also covers the intermediate
+regime $r\to0$, $r/\sqrt q\to\infty$, with a larger error bound.
+
+\section{A uniform comparison without a cutoff}
+
+One can combine all rates of decay of the radius parameter. For
+$0<r\le r_*(q)$ let $P_f$ be the full symmetric intersection
+perimeter in Section~12, with no trimming for diameter. Thus
+$P_f=4\ell((\pi-\lambda)/2)+2\ell(\lambda)$. We keep $e=\sqrt q$.
+
+\begin{theorem}\label{thm:uniformall}
+As $q\downarrow0$, uniformly for $0<r\le r_*(q)$,
+\[
+ \frac{N(R,t)}{2q}=
+ \min\{P_f,\ S(r)-C(r)e\}+O(q),
+ \qquad C(r)=4pa(2a-1),
+\]
+where $a=\sqrt{1-2r}$, $\beta=\arccos(2r)$ and
+$p=\tan(\beta/2)$. The order of the uniform error cannot be
+improved to $o(q)$.
+\end{theorem}
+
+\begin{proof}
+Here $P_*=N(R,t)/(2q)$.
+The full-intersection bound $P_*\le P_f$ follows for all these
+parameters by the angle argument of Section~12. For $r$ bounded
+away from zero the result follows from Section~11. In fact on
+each fixed $0<r<r_c$ the full perimeter tends to infinity, since
+\eqref{eq:terminalarc} before expansion gives
+$\ell((\pi-\lambda)/2)\sim(1-\sqrt{1-2r})/(2e)$.
+Thus Corollary~\ref{cor:sign} also proves sharpness of the error.
+
+When $k=r/e$ is bounded, Section~12 applies. Here
+$S(r)-C(r)e=2+4(k-1)e+O(e^2)$. At and above $k_0$ this differs
+from $P_*$ by $O(e^2)$, including the short interval where
+$k=2-6e+O(e^2)$. Below $k_0$ the full value is exact. It exceeds
+the displayed approximation by at most $O(e^2)$, since
+$2k+k^2 e-2-4(k-1)e$ is increasing up to $k_0$ for small $e$
+and is $O(e^2)$ there.
+
+By the sequential criterion for a uniform bound it remains to work
+along arbitrary sequences with $r\to0$ and $e/r\to0$. We prove
+$P_*=S(r)-C(r)e+O(e^2)$ along each such sequence.
+
+\subsection{Keeping the unit arcs}
+Use the model $L_x$ of Section~7 with $x=\lambda$ and
+$y=\arccos(r/(1-r))$. The angles are admissible since
+$\pi/2-y$ is asymptotic to $r$ and $\lambda=O(e)$. Both unit
+centers are retained by the cuts, whose separation is of order $r$ on this bounded lens. The arc calculation in Section~7 applies
+uniformly, since the signed distances to the lower cut are $O(r)$
+and its two intersections stay uniformly transverse. Hence
+\[
+ P(L_x)=S(r)-p(2a-1)x+O(x^2).
+\]
+The third large disk already contains the whole unit disk about
+$T_-=-(1-r)n_3$. Move the two cutting lines inward by $4e^2$.
+On $L_x\subseteq(1-r)\mathbb B$ this enforces both remaining disk
+inequalities in \eqref{eq:admissibletie}. The cuts are separated
+by order $r$ on the bounded lens. Their intersections with both
+unit circles move by $O(e^2)$ by transversality, so the change in
+the sum of arc and chord lengths is $O(e^2)$. Diameter and the
+radial condition persist. Adjoin the centered inball as before.
+This gives the lower bound since $\lambda=4ae+O(e^3)$.
+
+
+\subsection{Separating the angular losses}
+Use $U,V,W,D_\pm,E$ and $d=1/(1+2r)$ from the split estimate
+\eqref{eq:split} on a maximizing augmented body. Write $s=\sin\beta$.
+The horizontal span is at most one and the vertical extent is
+$O(r)$ by the tangent triangle. Since $P_*\ge2-O(r)$ the span
+is $1-O(r)$. Thus $x=O(r)$ by the tangent bounds of Section~12.
+In particular
+\[
+ V(-\beta)+V(\beta)\ge1-O(r)
+\]
+by evaluating at the horizontal extremes.
+
+If $y\le\beta$ split $V$ at both contacts as in Section~7, now
+keeping $y$ exact. Set $u=\tan(y/2)$ and
+$H(v)=p-\tan((\beta-v)/2)$. We get
+\begin{align*}
+ P_*-S(r)&\le-p(D_-+D_+)-E+2r\tan((x+y)/2)\\
+ &\quad-H(x)(V(\beta)+r)-H(y)(V(-\beta)+r).
+\end{align*}
+Here $H(y)=(1+p^2)u/(1+pu)\ge u$, and
+$H(y)\ge H(x)=dx+O(x^2)$. Write $\Delta=V(-\beta)-r\ge0$.
+Consequently
+\begin{equation}\label{eq:twoends}
+\begin{aligned}
+ P_*-S(r)&\le-p(D_-+D_+)-E-(H(y)-H(x))\Delta\\
+ &\quad+x\big[r(1+u^2)-d(V(-\beta)+V(\beta))\big]+O(x^2).
+\end{aligned}
+\end{equation}
+If $y>\beta$, the right abscissa of the projection is at most
+$r\cot(y/2)=O(r)$, so $V(-\beta)=O(r)$.
+Now \eqref{eq:split} alone gives
+\[
+ P_*-S(r)\le -p(D_-+D_+)-E+
+ dx(V(-\beta)-V(\beta))+O(x^2).
+\]
+All Taylor remainders are uniform since the tangent arguments
+stay away from $\pi/2$. In either case the coefficient of $x$
+is at most $-1+O(r)$. Comparison with the lower construction
+gives $x=O(e)$.
+
+In fact the vertical extent is at most $2r+O(e)$ by the upper
+and almost opposite contacts. Comparing again with a rectangle
+and using $S(r)=2+4r+O(r^2)$ gives horizontal span at least
+$1-O(r^2+e)$. Hence $V(-\beta)+V(\beta)\ge1-O(r^2+e)$.
+For $y\le\beta$ the coefficient in \eqref{eq:twoends} is therefore
+at most $-1+(3+u^2)r+O(r^2+e)$. Our target is
+$-p(2a-1)=-1+4r+O(r^2)$. If $u\le1/2$ this suffices.
+Otherwise $H(y)-H(x)$ is bounded below by a positive constant.
+Also
+\[
+ \Delta+D_-=1-r-U(-\beta)\ge 1-r-sa-2r^2
+ =r^2/2+O(r^3).
+\]
+Indeed $U(-\beta)$ is bounded by the support of the radius-$(1-r)$
+disk cut at height $r$, with the cut active. This absorbs the
+possible $O(xr^2)$ error. Thus $P_*\le S(r)-p(2a-1)x+O(e^2)$
+when $y\le\beta$.
+
+
+\subsection{The third contact beyond the split}
+For $y>\beta$ put $\zeta=1-W(-y)$ and choose
+$Z'=(u',h')$ supporting $-n_3$. We have $u'=-1+O(r)$ by the
+horizontal span and the right abscissa bound, since
+$\cos y=O(r)$. In particular $\zeta=O(r)$. The two nearly
+opposite contacts give $-r-O(x)\le h'\le r$. Let $h$ denote
+$h'$ clipped to $[-r,r]$. Since $|Z'|\ge1-r-\zeta$,
+\[
+ u'\le-\sqrt{(1-r)^2-h^2}+O(x+\zeta).
+\]
+Use both rightward supports on the unit disk centered at $Z'$,
+keeping the two vertical bounds. We get
+\[
+ V(-\beta)+U(\beta)\le
+ s\left(2u'+\sqrt{1-(r-h)^2}+\sqrt{1-(r+h)^2}\right)
+ +4r^2+O(x).
+\]
+Indeed one may move the disk center vertically by $O(x)$ to height
+$h$ and use the strip $[-r,r]$ with endpoint errors $O(x)$.
+More explicitly, at ordinate $v$ the two support objectives are
+$s(u'+\sqrt{1-(v-h')^2})\pm2rv$. Their derivatives in $v,h'$
+are uniformly bounded here. With $h'$ replaced by $h$ the maxima
+on $[-r,r]$ occur at the top and bottom respectively.
+
+The convexity estimate for $G$ of Section~7 now yields
+\[
+ V(-\beta)-V(\beta)
+ \le sG(r)+4r^2-1+D_++O(x+\zeta)
+ =s(1-2a)+D_++O(x+\zeta).
+\]
+The exterior interval of length $\pi-2\beta$ contains $-y$
+modulo $\pi$. On at least one side a length
+$l=\min(r,\sqrt\zeta)$ fits inside. Thus \eqref{eq:sine} gives
+\[
+ E\ge l-(2-\zeta)\tan(l/2)\ge l\zeta/4
+\]
+for small $r$, using $\tan(l/2)\le l/2+l^3/8$.
+Since $x/r\to0$, the term $O(x\zeta)$ is absorbed by $E$
+up to $O(x^3)$, by maximizing a linear term minus
+$\zeta^{3/2}/4$ in the case $l=\sqrt\zeta$.
+Absorb $dxD_+$ by $pD_+$ as well. As $ds=p$ this gives the
+same upper estimate as in the other case. Finally $x\ge\lambda$
+proves the theorem.
+\end{proof}
+
+
+This determines the leading correction on the slice side except
+where the full-intersection bound intervenes. The comparison is
+uniform for positive $r$ and sufficiently small scale, with the
+exact formulas of Sections~9 and 10 available above $r_*(q)$.
+A classification at arbitrary depths remains open.
+
+\section*{Verification}
+The finite comparisons in Sections~3 and 5 use only integers and rational numbers.
+Run \texttt{python3 Short.py} and \texttt{python3 Lower.py} with
+assertions enabled. The file \texttt{Variance.lean} checks the
+three-point variance and projection bounds and the equality implication
+for positive weights. It does not formalize the geometric reduction,
+the interval checks or the full theorem. The additional file
+\texttt{Selection.lean} checks the algebraic sign for $G''$ in
+Section~7 and the numerical slope comparison in Section~8 from the
+triangle equation and its differentiated identity. The asymptotic
+arguments are on paper. The file \texttt{Arcs.lean} checks the
+algebraic comparison of arc excesses, the trimming inequality from
+the two input bounds, the limiting coefficient estimate and the
+strict numerical margin of Section~10. The geometric and stability
+arguments of Sections~9 and 10 are outside the formal checks.
+For Section~11 run \texttt{python3 Sign.py}. This checks the polynomial
+identity at thirteen distinct integers after clearing denominators,
+which suffices by the degree bound, and verifies the rational signs.
+The separate file \texttt{Correction.lean} checks algebra in the
+coefficient calculation. The geometric and analytic comparisons
+are proved in the text. The file \texttt{Thin.lean} checks
+the algebra of the one-chord comparison and coefficient identities
+in Section~12. The estimates supplying the inputs, the limiting
+arguments and the joint theorem remain outside Lean.
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+\begin{thebibliography}{99}
+\bibitem{Delyon}
+A.~Delyon, \emph{Shape Optimisation Problems Around the Geometry of Branchiopod Eggs}, doctoral thesis, Universit\'e de Lorraine, 2020, \href{https://docnum.univ-lorraine.fr/public/DDOC_T_2020_0123_DELYON.pdf}{thesis}.
+\bibitem{DHP}
+A.~Delyon, A.~Henrot and Y.~Privat, \emph{The missing $(A,D,r)$ diagram}, Ann. Inst. Fourier (Grenoble) \textbf{72} (2022), 1941--1992, \href{https://doi.org/10.5802/aif.3484}{doi:10.5802/aif.3484}.
+\bibitem{GM}
+B.~Gonz\'alez Merino, \emph{Narrowing the gaps of the missing Blaschke--Santal\'o diagrams}, 2023, \href{https://arxiv.org/abs/2309.07772}{arXiv:2309.07772}.
+\bibitem{HS}
+M.~A.~Hern\'andez Cifre and G.~Salinas, \emph{Some optimization problems for planar convex figures}, Rend. Circ. Mat. Palermo Suppl. \textbf{70}, part I (2002), 395--405.
+\bibitem{HSS}
+M.~A.~Hern\'andez Cifre, G.~Salinas and S.~Segura Gomis, \emph{Complete systems of inequalities}, J. Inequal. Pure Appl. Math. \textbf{2} (2001), article 10, \href{https://ftp5.gwdg.de/pub/EMIS/journals/JIPAM/images/032_00_JIPAM/032_00_www.pdf}{article}.
+\bibitem{Santos}
+B.~M.~Rey dos Santos, \emph{Os sistemas completos de desigualdades propostos por Santal\'o}, master's thesis, Universidade Federal de S\~ao Carlos, 2007, \href{https://repositorio.ufscar.br/server/api/core/bitstreams/28474e90-7457-4128-a68b-75bd6f0fb77a/content}{thesis}.
+\bibitem{Schneider}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, second expanded edition, Encyclopedia of Mathematics and its Applications 151, Cambridge University Press, 2014, \href{https://doi.org/10.1017/CBO9781139003858}{doi:10.1017/CBO9781139003858}.
+\bibitem{Inner}
+D.~P.~Singh, \emph{Inner area at fixed diameter and circumradius through every feasible depth}, tenth edition, 2026, \href{https://devsingh05.github.io/math/results/sharp-inner-area/}{paper and source}.
+\bibitem{First}
+D.~P.~Singh, \emph{The perimeter, diameter and inradius diagram for planar convex bodies}, first edition, 2026, \href{https://github.com/DevSingh05/math/blob/b5c5e3573fabcd653da00737233089b3c06f4df0/perimeter-diagram/Perimeter.pdf}{archived paper}.
+\bibitem{Second}
+D.~P.~Singh, \emph{The perimeter, diameter and inradius diagram for planar convex bodies}, second edition, 2026, \href{https://github.com/DevSingh05/math/blob/ecf08cef2d1ee2a45c7b9d71aad816eb8a9e3671/perimeter-diagram/v2/Perimeter.pdf}{archived paper}.
+\bibitem{Third}
+D.~P.~Singh, \emph{The perimeter, diameter and inradius diagram for planar convex bodies}, third edition, 2026, \href{https://github.com/DevSingh05/math/blob/bb03f39463b0e1638a2f8c6aba50bfa2dc0bcd18/perimeter-diagram/v3/Perimeter.pdf}{archived paper}.
+\bibitem{Fourth}
+D.~P.~Singh, \emph{The perimeter, diameter and inradius diagram for planar convex bodies}, fourth edition, 2026, \href{https://github.com/DevSingh05/math/blob/b795c16c694f457f7f6038450fc0f4e5abb08069/perimeter-diagram/v4/Perimeter.pdf}{archived paper}.
+\end{thebibliography}
+\end{document}

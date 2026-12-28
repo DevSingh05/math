@@ -39,3 +39,11 @@ lake env sh /absolute/path/to/progression-discrepancy/v4/lean/verify.sh
 The construction of the spectral measure, continued-fraction bounds, interval enclosures, averaging and asymptotic estimates require the written argument. The comparison of the recorded dependency lists does not independently establish those inputs.
 
 Compile [the source](Chords.tex) with pdfLaTeX three times in a new directory. The [hash manifest](SHA256SUMS) covers this edition except for the manifest itself.
+
+## Earlier numerical notes
+
+These notes accompany the earlier calculations used in Sections 1 to 11. Their targets are the original ones for those sections.
+
+- [The first backward check](checks/ChordsReverse.md)
+- [Interlaced lengths](checks/InterlacedReverse.md)
+- [The grid and enclosures in Section 9](checks/Frequency.md)

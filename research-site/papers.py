@@ -26,12 +26,13 @@ LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
              PAIRED_SHA: 'Paired-Sha.tex', JACOBI_TOWERS: 'Jacobi-Towers.tex',
              INTERPOLATION: 'Thresholds.tex', COVERING: 'Covering.tex', SPECTRUM: 'Spectrum.tex', JACOBI: 'Jacobi-Index.tex', PROGRESSION: 'Chords.tex'}
-GEOMETRY_NOTES = {'sharp-inner-area': 'Inner-Area.tex', 'square-boundary-partitions': 'Square-Partitions.tex', 'cheeger-nonagon': 'Nonagon.tex', 'disk-packing-deficit': 'Disk-Packing.tex'}
+GEOMETRY_NOTES = {'perimeter-diagram': 'Perimeter.tex', 'sharp-inner-area': 'Inner-Area.tex', 'square-boundary-partitions': 'Square-Partitions.tex', 'cheeger-nonagon': 'Nonagon.tex', 'disk-packing-deficit': 'Disk-Packing.tex'}
 LOCAL_TEX.update(GEOMETRY_NOTES)
 GLOBAL_NUMBERING = {BALLS, AUTO, PROGRESSION} | REED_MULLER_PAPERS | AMSART_PAPERS
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    'perimeter-diagram': ('75', 'The perimeter, diameter and inradius diagram for planar convex bodies', '28 December 2026', 'Geometry'),
     'sharp-inner-area': ('72', 'Inner area at fixed diameter and circumradius through every feasible depth', '28 December 2026', 'Geometry'),
     JACOBI_TOWERS: ('71', 'Signed Jacobi indices in prime-power cyclotomic towers', '28 December 2026', 'Number theory'),
     PAIRED_SHA: ('70', 'Prescribing the full p-primary Tate–Shafarevich group in cyclic extensions', '28 December 2026', 'Number theory'),

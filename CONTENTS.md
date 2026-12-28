@@ -77,3 +77,4 @@
 | 71 | [Signed Jacobi indices in prime-power towers](https://devsingh05.github.io/math/results/jacobi-towers/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
 | 72 | [Sharp inner areas and Cheeger contact transitions at fixed diameter and circumradius](https://devsingh05.github.io/math/results/sharp-inner-area/) | Geometry / Analysis | Proof | Lean 4 · selected steps | Related prior work |
 | 73 | [Pairing signs and building words by substitution](https://devsingh05.github.io/math/results/progression-structures/) | Combinatorics / Number theory / Analysis / Probability | Partial result | Lean 4 · selected steps | Related prior work |
+| 74 | [The five-vertex minimum is attained](https://devsingh05.github.io/math/results/five-vertex-nieuwland/) | Geometry / Analysis | Partial result | Lean 4 · stated result | Related prior work |

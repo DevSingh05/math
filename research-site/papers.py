@@ -13,12 +13,15 @@ BALLS = 'three-site-inequality'
 AUTO = 'automatic-progressions'
 STEINER = 'steiner-matching'
 NIEUWLAND = 'tetrahedron-nieuwland'
+INTERPOLATION = 'boolean-interpolation'
 LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
-             STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex'}
-GLOBAL_NUMBERING = {BALLS, AUTO}
+             STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
+             INTERPOLATION: 'Interpolation.tex'}
+GLOBAL_NUMBERING = {BALLS, AUTO, INTERPOLATION}
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    INTERPOLATION: ('62', 'Boolean interpolation with arbitrary lower coefficients', '28 December 2026', 'Combinatorics'),
     NIEUWLAND: ('61', 'The minimum Nieuwland number among tetrahedra', '28 December 2026', 'Geometry'),
     STEINER: ('60', 'A sharp matching bound for the Steiner lengths of tetrahedral faces', '25 December 2026', 'Geometry'),
     ENDPOINT: ('59', 'Sign sequences with square-root progression discrepancy: counts, local laws and a vector solution', '27 December 2026', 'Combinatorics'),
@@ -187,19 +190,28 @@ class Edition:
         tex = self.source.read_text()
         macros = '\n'.join(line for line in tex.splitlines() if line.startswith(r'\newcommand')
                            and not line.startswith((r'\newcommand{\sect}',r'\newcommand{\lead}',r'\newcommand{\whisker}')))
-        tex = tex.split(r'\begin{abstract}',1)[1]
-        tex, refs = re.split(r'\\begin\{thebibliography\}\{\d+\}',tex)
+        preamble, tex = tex.split(r'\begin{abstract}',1)
+        tex, refs = re.split(r'\\begin\{thebibliography\}\{[A-Za-z0-9]+\}',tex)
         refs = refs.split(r'\end{thebibliography}')[0]
-        refs = re.split(r'\\bibitem\{([^}]+)\}',refs)[1:]
-        self.bib = {key:i for i,key in enumerate(refs[::2],1)}
+        # Keep explicit citation labels in both the text and the bibliography.
+        labels = re.findall(r'\\bibitem\[([A-Za-z0-9]+)\]',refs)
+        refs = re.split(r'\\bibitem(?:\[[A-Za-z0-9]+\])?\{([^}]+)\}',refs)[1:]
+        keys = refs[::2]
+        self.bib = dict(zip(keys, labels or range(1, len(keys)+1), strict=True))
         if self.slug == AUTO:
             # amsart layout commands have no counterpart in the web edition.
             tex = tex.replace(r'\maketitle\enlargethispage{1\baselineskip}', '')
             tex = re.sub(r'\\lbl'+BRACED, lambda m:r'\textbf{'+m[1]+'.} ', tex)
             tex = tex.replace(r'\par}', '}')
-            # Pandoc accepts booktabs rules in tabular but not in math arrays.
-            tex = re.sub(r'\\begin\{array\}.*?\\end\{array\}',
-                         lambda m:re.sub(r'\\(?:top|mid|bottom)rule', '', m[0]), tex, flags=re.S)
+        elif self.slug == INTERPOLATION:
+            keywords = re.search(r'\\keywords'+BRACED,preamble)[1]
+            tex = tex.replace(r'\maketitle', r'\emph{Key words and phrases.} '+keywords+'.')
+            tex = tex.replace(r'\smallskip', '')
+            tex = re.sub(r'\\supp\b', r'\\operatorname{supp}', tex)
+            tex = tex.replace('exponent in [E]', r'exponent in \cite{E}')
+            # Keep the empty set distinct from the diameter sign in MathML.
+            tex = tex.replace(r'\varnothing', r'\emptyset')
+            tex = re.sub(r'\\\\\s*\\bottomrule', '', tex)
         elif self.slug == NIEUWLAND:
             tex = tex.replace(r'\maketitle', '').replace(r'\smallskip', '')
             tex = re.sub(r'\\includegraphics\[[^]]+\]\{shadows\.pdf\}', self.picture, tex)
@@ -217,6 +229,10 @@ class Edition:
                 lambda m:self.block(f'<p class="ack"><a href="@@PDF@@" data-pdf-page="{page}">Acknowledgments · original PDF, page {page}</a></p>'),
                 tex, flags=re.S)
             assert done==1
+        if self.slug in (AUTO, INTERPOLATION):
+            # Pandoc accepts booktabs rules in tabular but not in math arrays.
+            tex = re.sub(r'\\begin\{array\}.*?\\end\{array\}',
+                         lambda m:re.sub(r'\\(?:top|mid|bottom)rule', '', m[0]), tex, flags=re.S)
         tex = re.sub(r'\{\\small\\raggedright\s*$|\\begingroup\s*\\small\s*$','',tex)
         tex = self.heading('abstract','Abstract',page=1) + tex.replace(r'\end{abstract}', '\n\n')
         # Preserve inter-column spacing in non-math table rows.
@@ -242,12 +258,23 @@ class Edition:
         elif self.slug == NIEUWLAND:
             tex = tex.replace(r'\subsection*{AI acknowledgement}',
                               self.heading('acknowledgement','AI acknowledgement',page=self.pages['section*.1']))
+        elif self.slug == INTERPOLATION:
+            for i, title in enumerate(('Reproducibility', 'Acknowledgment'), 1):
+                tex = tex.replace(r'\section*{'+title+'}',
+                                  self.heading(title.lower(),title,page=self.pages[f'section*.{i}']))
         assert r'\label{' not in tex
         tex += self.heading('references','References',page=self.pages.get('cite.'+refs[0],self.total))
-        tex += self.block('<ol class="references">')
-        for n, entry in enumerate(refs[1::2],1):
-            tex += self.block(f'<li id="bib-{n}">')+entry.strip()+self.block('</li>')
-        tex += self.block('</ol>')
+        if labels:
+            tex += self.block('<div class="references" role="list">')
+            for label, entry in zip(labels,refs[1::2],strict=True):
+                tex += self.block(f'<div id="bib-{label}" role="listitem">')
+                tex += r'\textbf{['+label+']} '+entry.strip()+self.block('</div>')
+            tex += self.block('</div>')
+        else:
+            tex += self.block('<ol class="references">')
+            for n, entry in enumerate(refs[1::2],1):
+                tex += self.block(f'<li id="bib-{n}">')+entry.strip()+self.block('</li>')
+            tex += self.block('</ol>')
         tex = re.sub(r'\\(ref|eqref)\{([^}]+)\}',self.reference,tex)
         tex = re.sub(r'\\cite(?:\[([^\]]*)\])?\{([^}]+)\}',self.cite,tex)
         tex = re.sub(r'\{\\rm\s+([^{}]+)\}',r'{\\mathrm{\1}}',tex)
@@ -264,6 +291,15 @@ class Edition:
         assert self.count['picture'] == len(ILLUSTRATIONS.get(self.slug,[]))
         assert len(doc.xpath('.//table')) == tex.count(r'\begin{tabular}')
         assert len(doc.xpath('.//div[@class="proof"]')) == tex.count(r'\begin{proof}')
+        if self.slug == INTERPOLATION:
+            assert self.total == 11 and len(self.contents) == 18
+            assert len(doc.xpath('.//section[@class="statement"]')) == 7
+            assert len(doc.xpath('.//div[@class="numbers"]/a')) == 8
+            assert len(self.labels) == 24 and len(self.bib) == 21
+            assert set(self.bib) == {k[5:] for k in self.pages if k.startswith('cite.')}
+            assert len(doc.xpath('.//math[@display="inline"]')) == tex.count('$') // 2
+            assert len(doc.xpath('.//math[@display="block"]')) == tex.count(r'\[') + tex.count(r'\begin{align*}')
+            assert not doc.xpath('.//merror | .//a//a')
         return result
 
 

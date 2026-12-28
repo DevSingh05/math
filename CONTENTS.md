@@ -65,3 +65,4 @@
 | 59 | [How many sign sequences can meet the square-root bound?](https://devsingh05.github.io/math/results/erdos-177/) | Combinatorics / Number theory / Analysis | Bounds | Lean 4 · selected steps | Related prior work |
 | 60 | [A sharp matching bound for the Steiner lengths of tetrahedral faces](https://devsingh05.github.io/math/results/steiner-matching/) | Geometry / Tensor geometry | Proof | Argument and checks |  |
 | 61 | [The minimum Nieuwland number among tetrahedra](https://devsingh05.github.io/math/results/tetrahedron-nieuwland/) | Geometry / Algebra | Proof | Lean 4 · stated result | Related prior work |
+| 62 | [Boolean interpolation with arbitrary lower coefficients](https://devsingh05.github.io/math/results/boolean-interpolation/) | Combinatorics / Algebra | Bounds | Argument and checks | Related prior work |

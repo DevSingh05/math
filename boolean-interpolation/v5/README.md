@@ -10,7 +10,7 @@ At one sixty-fourth of the top layer per space, we can guarantee **more than 23.
 
 ## How big can the most common pair get?
 
-Now turn the question around. You want to keep any one of the four pairs from taking up too much of the cube. The other person wants to make one pair as common as possible. At the same width, [Theorem 13](Thresholds.pdf#page=18) gives the exact limiting answer, about **26.572018%**. For a single output, the best guarantee for its less common bit is about **48.892621%**.
+Now turn the question around. You want to keep any one of the four pairs from taking up too much of the cube. The other person wants to make one pair as common as possible. At the same width, [Theorem 13](Thresholds.pdf#page=17) gives the exact limiting answer, about **26.572018%**. For a single output, the best guarantee for its less common bit is about **48.892621%**.
 
 Here is why a union enters the picture. Swap the labels of the output bits so that the most common pair is 00. All the remaining inputs form the union of two supports. By keeping only a band of degrees, we can count exactly on the exponential scale how often that union can be small.
 

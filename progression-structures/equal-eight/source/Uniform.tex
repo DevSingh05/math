@@ -1,0 +1,136 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Propagating one coefficient in the size-eight calculation}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{Propagating one coefficient in the size-eight calculation}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+We treat the 68,062 listed candidates with common image length eight. The last twelve pass a short series test. In each of them one nonzero coefficient survives forever, and seven times its exponent stays a fixed distance from an exact multiple of the common divisor. This is inconsistent with divisibility by arbitrarily large powers of two. The calculation here starts with the candidate files. Their generation requires a separate check.
+\end{abstract}
+\maketitle
+
+\section{Inputs and scope}
+Use the setup and preliminary results of \cite{Permutation,Scalar}. The calculation takes as input the two orbit files \texttt{orbits-6 -16} and \texttt{orbits-10 16} for $(T,D)=(6,-16),(10,16)$ described in the size-eight audit. Each line gives the three words and the proposed exceptional past direction of the lengths, as in \cite{Orbits}.
+
+\begin{theorem}
+No listed rule with lengths on the forward projective orbit of its listed direction supports a covered signing with $D_x(d)\ll\sqrt d$.
+\end{theorem}
+
+The coverage of all possible rules by those lists, in particular the earlier Taylor screening, is outside this calculation. The following proof assumes the cap and derives a contradiction. After simultaneous relabelling the counts of the last two images agree, the level-$n$ lengths for $n\ge1$ are $(a_n,b_n,b_n)$ and
+\[
+ \binom{a_{n+1}}{b_{n+1}}=M_0\binom{a_n}{b_n},
+ \qquad M_0=\begin{pmatrix}A&8-A\\ B&8-B\end{pmatrix},
+ \qquad \beta=A-B=\pm 2 .
+\]
+Use digits $0,1,2$ for the letters. Here $A,B$ count zeros in the images of $0,1$. Put $m_n=\min(a_n,b_n)$ and $g_n=\gcd(a_n,b_n)$. As in \cite{Permutation} the two lengths differ, $m_n\sim c8^n$, $|a_n-b_n|=O(2^n)$, $2g_n\mid g_{n+1}$, and no two level-$n$ tiles are identical. The normalized length column tends in the following precise sense to the second eigenline. Put
+\[
+        (x,y)=\frac{(8-A,-B)}{\gcd(8-A,B)} .
+\]
+For each fixed $r$, the pair $(a_n,b_n)/g_n$ is congruent modulo $2^r$ to an odd multiple of $(x,y)$ for all large $n$. Also $g_{n+1}=2g_n$ eventually. Indeed decompose the lengths over the two rational eigenlines. At large $n$ the valuation of their gcd is $n$ plus a fixed integer, and the contribution of the $8$-eigenline after dividing tends to zero $2$-adically. No odd prime can be gained in the gcd since $\det M_0=\pm16$.
+
+If the last two images agree after identifying $1,2$, apply \cite{Scalar}. For the other cases we may use either orientation and move common first letters to the end until the first column is nonconstant. Here are details of the language justification. Replacing $\tau(i)=U V_i$ by $\sigma(i)=V_i U$ preserves counts, with $U$ a common prefix shorter than eight. Then
+\[
+       \tau^r(i)U_r=U_r\sigma^r(i),\qquad
+       U_r=\tau^{r-1}(U)\cdots\tau(U)U,\qquad |U_r|<8^r .
+\]
+At each level the two tilings of the infinite concatenation differ by the coded prefix $U_r$. The analogous suffix move is the inverse operation, allowing a finite prefix to be discarded there too. For the other orientation first move the common suffix to the front, then reverse all the tiles and use the reversal argument of \cite{Permutation}. The length direction and the sampled rank condition are unchanged. A permutation column at the beginning now gives the contradiction in that note.
+
+\section{The two coincident first letters}
+In the remaining orientation let $f$ denote the first letter map. Write $i<j$ for the pair with $f(i)=f(j)$ and $l$ for the other letter. Let $p$ be the common prefix of the images of $i,j$ up to their first disagreement and $s_n$ its physical length at level $n$. The images are different because identical images would give identical tiles. Call a disagreement \emph{inside} if both letters compared still have a sign there.
+
+For all sufficiently high $n$ there is a first disagreement at $h_n$ between the isolated tile $l$ and each of $i,j$, and a later first disagreement at $e_n$ between $i,j$, both inside. For the argument below in the stable case, only the first disagreement and the indicated occurrences of the second are needed. We detail the two cases.
+
+\paragraph{Stable case.}
+If the image of $f^2$ has size two, $f$ permutes two letters, one from each of the two classes $\{i,j\},\{l\}$. These two letters must have an inside disagreement at some level. Otherwise their tiles agree on the shorter length at every level and have different lengths. As in \cite{Permutation}, their second children would agree on the interiors at a nonzero shift $o(m_n)$. Restrict to the first children once more. Both letters now belong to the permuted pair, whose tiles agree on the shorter length. This yields a forbidden period by \cite[Lemma 2]{Permutation}. Thus a fixed first disagreement of the permuted pair persists, and $h_n=h$ is fixed on a tail.
+
+If the first different letters after $p$ are in different classes then $e_{n+1}=s_n+h$ is inside. If they are $i,j$, there must be at least one sufficiently high level with an inside disagreement of $i,j$. Indeed otherwise these two tiles agree throughout the shorter length, so have different lengths. At their first differing child, either a nonzero short shift already occurs between corresponding later children, or no later child exists. The latter is impossible since the parent length difference is twice the maximum child length difference. In the former case the shift is nonzero and $o(m_n)$ over the interiors. Restricting to the first children gives a shifted relation between the two classes or within one class. Within one class the two first children coincide and give a forbidden period. Between classes we obtain a shifted relation between the isolated tile and a tied tile. The second-shift argument of the last section of \cite{Permutation} applies to these two relations at consecutive levels. Indeed $f$ takes the two classes to different classes, and takes a tied tile to one fixed representative of its image class. The magnitudes of the two shifts are $|a_n-b_n|$ and $|a_{n-1}-b_{n-1}|$, which differ by a factor two. This is impossible. Once an inside disagreement of $i,j$ occurs, $e_{n+1}=s_n+e_n$ keeps it inside.
+
+\paragraph{Coalescing case.}
+If $f^2$ is constant then the two distinct values of $f$ are $i,j$. An inside disagreement of $i,j$ must occur at every sufficiently high level. Otherwise their lengths differ and in the comparison of their images at least one pair of corresponding children has a nonzero displacement between starts. Indeed the total length difference is twice the maximum child length difference, so the last child alone cannot account for it. The displaced children agree at a nonzero shift $o(m_n)$ through their interiors. Restricting to their first grandchildren gives the same word on both sides since $f^2$ is constant, a forbidden period. Now $h_{n+1}=e_n$ is inside the first children, and hence precedes $e_{n+1}$. The latter equals $s_n+e_n$ if the first different letters after $p$ are $i,j$, and $s_n+h_n$ otherwise.
+
+In both cases put $z_n=e_n-h_n$. The sampled ratio assertion of \cite{Permutation} gives $g_n\mid z_n$. The alternatives just proved are
+\[
+ z_{n+1}=s_n+qz_n,\qquad
+ \begin{array}{c|cc}
+   &\text{different classes}&\text{same class}\\\hline
+ \text{stable}&0&1\\
+ \text{coalescing}&-1&0
+ \end{array}
+\]
+where the table gives $q$. For $q=0$ this requires $s_n/g_n$ even. Test it by evaluating the prefix on $(x,y)$.
+
+For $q=\pm1$ let $w$ count the zero and nonzero letters in $p$ as a row. Set $R=w(M_0-qI)^{-1}$. Then $z_n-R(a_n,b_n)^t$ evolves by multiplication by $q$. Clear its fixed denominator and use divisibility by $g_n\to\infty$ to obtain equality to zero. Thus $R$ evaluated on the primitive length pair must be integral. This test is constant along the entire projective orbit. Indeed $R$ has odd denominator dividing $(8-q)(\beta-q)$, the gcd gained at each step on primitive integral pairs is a power of two, and $RM_0=w+qR$. We can therefore use any fixed iterate of the listed pair. The script uses the twentieth. Its formula decomposes the primitive pair as $c(1,1)+v(x,y)$ and evaluates $R$ as $c|p|/(8-q)+vw(x,y)^t/(\beta-q)$.
+
+\section{A short calculation with series}
+For the next test use only orientations with $q=0$. Write $Z_r=1-X^{L_{n,r}}$ and $P_r$ for the level-$n$ sign polynomials. Put
+\[
+ V_n=\frac{P_j Z_i-P_i Z_j}{P_l Z_i-P_i Z_l}
+       \in\Q(X^{g_n}).
+\]
+Its order at zero is $z_n=s_{n-1}$ and its leading coefficient is $\pm1$, since the two inside disagreements give differences of signs. Let $B_n$ be the prefix matrix with monomial $X^{\text{physical prefix length}}$ for each occurrence. Replace the old column by the column with entries $0,V_n,1$ in order $i,j,l$, by subtracting a multiple of $Z$ and scaling. If $p_r$ are the entries after applying $B_n$, the update is
+\[
+ V_{n+1}=\frac{p_j Z'_i-p_i Z'_j}{p_l Z'_i-p_i Z'_l},
+\]
+where primes indicate new lengths. This fractional linear map has determinant of order $\ord_0\det B_n$, since the corresponding basis changes have determinants which are units at zero. In detail the three columns consisting of the $j,l$ coordinate vectors and $Z$ have determinant $\pm Z_i$, and $B_nZ=Z'$.
+
+Begin with either leading monomial $\pm X^{s_{n-1}}$, accurate through order $t=s_{n-1}$ for the correct sign. Suppose the approximation $N/D$ is accurate through $t$, and put $o=\ord D$. Compute $N',D'$ by using entries $0,N,D$ in the displayed update without cancelling. With $o'=\ord D'$ the new precision is
+\[
+                    t'=t+\ord\det B_n-2(o'-o).
+\]
+This follows by cross multiplication provided $t\ge o'-o$, which ensures the two evaluated denominators have the same order. The script checks this inequality. Let $\Pi$ keep exponents congruent to $o'$ modulo $g_{n+1}$. The true ratio at this level commutes as a multiplier with $\Pi$. Therefore
+\[
+               N'\Pi D'-D'\Pi N'
+\]
+must vanish through $t'+2o'$. The same test may be applied to the following level.
+
+The script uses exponent pairs in the lengths at level $n-1$. For any fixed finite calculation distinct pairs give distinct exponents at all large levels, by $a_{n-1}/b_{n-1}\to1$ and $a_{n-1}\ne b_{n-1}$. Order by the sum of the two coordinates, breaking ties by the first coordinate multiplied by the sign of $a_{n-1}-b_{n-1}$. For negative $\beta$ either sign is available along an infinite subsequence. For positive $\beta$ the sign is that of $(a-b)(Ba+(8-A)b)$ at the listed past direction $(a,b)$ by the eigenline decomposition. For the $j$th update use the congruence of exponent pairs evaluated on $(x,y)$ modulo $2^{j+1}$, by the normalization at the start. An orientation is excluded when both possible leading signs fail at an available length order.
+
+\section{One coefficient that persists}
+Up to choosing orientation and moving the common prefix as above, the remaining twelve rows have one of these forms.
+\[
+\begin{array}{ccc|ccc|c}
+ \tau(0)&\tau(1)&\tau(2)&i&j&l&p\\\hline
+ 21001000&21002102&02121002&0&1&2&2100\\
+ 10100002&01210202&10202201&0&2&1&10\\
+ 02110020&11022210&02121210&0&2&1&021\\
+ 01220010&01212120&22011120&0&1&2&012
+\end{array}
+\]
+In every row the map is stable, the first difference after $p$ is between $l$ and $j$, and the prefix count row $w$ satisfies $wM_0=8w$. Hence $z_{n+1}=8z_n$, with $z_n/m_n\to |p|/8$. Write $U_n=X^{-z_n}V_n$. In the numerator of the update the common prefix cancels and the two next letters contribute $\pm X^{z_{n+1}}(V_n-1)$. In all four displayed rules the first-letter values are precisely $i$ and $l$. Thus the denominator has constant term $1$ or $-1$, with no $V_n$ correction before $m_n$. The next letters in each comparison are at least $m_n$ positions later. The factors $Z'_r$ differ from one only at exponents at least $m_{n+1}>z_{n+1}+m_n$ for large $n$. Therefore for some sign $\sigma$
+\[
+           U_{n+1}=\sigma(1-X^{z_n}U_n)+O(X^{m_n}).
+\]
+Choose a large starting level $N$ and $r_N=0$, $r_{n+1}=r_n+z_n$. Then $7r_n=z_n-z_N$. In particular $0<r_{n+1}<m_n$ for all $n\ge N$. The constant coefficient of $U_N$ is nonzero. At every subsequent step its descendant at $r_{n+1}$ is nonzero by the displayed identity. But $U_n\in\Q(X^{g_n})$ so $g_n\mid r_n$ and $g_n\mid z_n$. This would give $g_n\mid z_N$ forever, a contradiction.
+
+\section{Scope of the checks}
+On the two candidate files the counts in the order used by \texttt{CheckUniform.py} are
+\[
+ \begin{array}{lr}
+ \text{Scalar product}&26760\\
+ \text{Permutation after moving common letters}&16186\\
+ \text{Parity in stable and coalescing cases}&11920+2038\\
+ \text{Integrality for }q=1,-1&6550+3630\\
+ \text{Series test, first and second update}&721+245\\
+ \text{Coefficient propagation}&12
+ \end{array}
+\]
+Run \texttt{python3 CheckUniform.py DIRECTORY}, with the two input files in the indicated directory. Their SHA-256 hashes are checked. The accompanying Lean files check the finite mask identity, odd-numerator uniqueness, degree arithmetic, and the final divisibility contradiction. The analytic arguments, the earlier screening and these finite enumerations are outside Lean.
+\begin{thebibliography}{3}
+\bibitem{Permutation}\href{Permutation.pdf}{A permutation at one end of a substitution}.
+\bibitem{Scalar}\href{Scalar.pdf}{Two rates of dilation and a scalar product of masks}.
+\bibitem{Orbits}\href{https://devsingh05.github.io/math/progression-structures/Orbits.pdf}{Exceptional seed lengths for substitutions on three letters}.
+\end{thebibliography}
+\end{document}

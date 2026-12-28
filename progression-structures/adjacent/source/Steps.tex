@@ -1,0 +1,435 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How often can neighbouring steps both have small discrepancy?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Neighbouring steps]{How often can neighbouring steps both have small discrepancy?}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+For a family of signs with positive entropy, consider the steps $d$
+for which both $d$ and $d+1$ have discrepancy at most a constant
+times the square root of the step. We bound the harmonic sum of
+these indices up to $X$ by $o((\log(2+\log^* X))^2)$. Here
+$\log^* X$ counts logarithms, so the bound is smaller than any
+fixed positive power of any fixed iterate of the logarithm.
+The proof assigns divisors to one of two affine forms across a
+growing number of prime ranges. For this particular rule for choosing a side, we show that the remaining loss is necessary up to arbitrarily small powers.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+For $x\in\{-1,1\}^{\Z}$ let $D_x(d)$ be the supremum of the absolute
+sum on a finite arithmetic progression of step $d$. A closed
+shift-invariant family has positive entropy if, for some $c>0$,
+at least $\exp(cN)$ different words of length $N$ occur in the
+family for all $N$. Define
+\[
+  \log^* x=\min\{j\ge0:\log^{\circ j} x\le 2\},\qquad
+  W(x)=\log(2+\log^* x) \qquad (x\ge1).
+\]
+All logarithms are natural.
+
+\begin{theorem}\label{main}
+Let $n_i(d)=a_i d+b_i$ for $i=1,2$, with integer coefficients,
+$a_i>0$ and $a_1b_2-a_2b_1\ne0$. Let $T\subseteq\N$ be a set on
+which both forms are positive. Suppose for all $x$ in a family
+of positive entropy and all $d\in T$,
+\[
+   D_x(n_i(d))\le C\sqrt{n_i(d)}/F(d)
+             \qquad(i=1,2).
+\]
+If $F=1$ or $F=W$, then
+\[
+             \sum_{d\in T}\frac{F(d)^2}{d W(d)^2}<\infty.
+\]
+\end{theorem}
+
+Thus at the square root the harmonic sum up to $X$ is $o(W(X)^2)$,
+by cutting the series at a fixed index and then taking the tail
+arbitrarily small. A saving of $W$ on both forms gives finite
+harmonic sum. The result also applies to all occurrences in one
+signing whose orbit closure has positive entropy, since each
+progression inequality passes to that closure. The requirement of
+positive entropy is essential to the method. In particular, the
+argument does not rule out an isolated solution of the all-step
+square-root problem.
+
+The analytical input from \cite[Section 8]{moving} is as follows.
+For each $i$ there is a summable sequence $\beta_{iq}>0$, indexed
+by the divisors of the tested steps of form $i$, such that for all
+sufficiently large $d\in T$
+\begin{equation}\label{cost}
+           \sum_{q\mid n_i(d)}
+           \frac{\varphi(q)^2 F(d)^2}{n_i(d)^3\beta_{iq}}\le 1.
+\end{equation}
+Indeed apply the divisor criterion to each image list with envelope
+$\sqrt{n_i(d)}/F(d)$, eventually at least one. This is where the
+positive entropy hypothesis enters. We will use the criterion only
+after an elementary allocation argument.
+
+\begin{lemma}\label{allocate}
+For any sufficiently large $D$ and any set $I$ of integers in
+$[D,3D/2)$, assign to each $d\in I$ one index $k(d)\in\{1,2\}$ and
+a set $Q(d)$ of divisors of $n_{k(d)}(d)$ so that
+\[
+   \sum_{q\in Q(d)}\frac{\varphi(q)}{n_{k(d)}(d)}
+          \gg\frac1{W(D)} ,
+   \qquad
+   \#\{d\in I:k(d)=i,\ q\in Q(d)\}\le1\quad(i=1,2).
+\]
+Constants may depend on the forms.
+\end{lemma}
+
+\section{A bound on the number of possible competitors}
+In one block $[D,3D/2)$, for fixed $k$, every ratio $n_k(e)/n_k(d)$
+lies strictly between $1/2$ and $2$ once $D$ is large. Write it as
+$a/b$ in lowest terms. Distinct $e$ give distinct ratios. In particular $b>1$ if $e\ne d$. For a
+shared divisor $q$ of $n_k(d)$ and $n_k(e)$ the denominator $b$
+divides $r=n_k(d)/q$.
+
+Take a large real $Y$ and write
+\[
+   U=\log\log Y,\quad Y'=(\log Y)^6,\quad
+   M=\exp((\log Y)^2),\quad B=U^{12},\quad A=U^{40}.
+\]
+Fix $d,k$. Consider indices $e\ne d$ with $b\le M$. Suppose that
+for each of them primes $p\in(Y',Y]$ of total reciprocal sum at
+least $1/U$ divide a nonzero integer
+\begin{equation}\label{linear}
+                 c n_k(d)a+f b ,
+\end{equation}
+where $c,f$ are fixed nonzero integers with
+$|c|+|f|\ll B$. Then at most $O(U^2)$ such indices are possible.
+Indeed, for distinct ratios $a/b,s/t$, common primes divide the
+nonzero integer $f(bs-at)$. Its logarithmic size is $O((\log Y)^2)$.
+The common reciprocal sum is $O((\log Y)^{-4})$. Taking
+$\lceil C_0 U^2\rceil$ indices and subtracting pair intersections
+would give union mass at least
+$C_0 U-O(C_0^2 U^4/(\log Y)^4)$, impossible for large fixed $C_0$
+by Mertens' theorem. The constants are uniform for all sufficiently
+large $Y$.
+
+\section{Dividing the list into levels}
+Choose a sufficiently large absolute cutoff $Y_*$, increased if
+necessary for the fixed forms. Set $Y_0=(\log D)^2$ and
+$Y_{h+1}=(\log Y_h)^6$ until the first $H$ with $Y_H\le Y_*$.
+Use $U_h,M_h,B_h,A_h$ for the parameters at $Y_h$, $0\le h<H$.
+We always take $D$ large enough that $H\ge1$.
+For large $Y$, two iterations of $Y\mapsto(\log Y)^6$ give a value
+below $\log Y$. Thus $H\ll 1+\log^*D$. Also $U_{h+1}=\log(6U_h)$
+is at most $U_h/2$ while both levels are active. In particular
+$\sum_{h<H}1/U_h$ can be made arbitrarily small by increasing
+$Y_*$. We have $2A_h<Y_{h+1}$.
+
+Initially all indices are active. At level $h$ write $Y=Y_h$ and use
+the parameters above. Call an active $e$ high if for some $j$
+\[
+            \sum_{\substack{Y'<p\le Y\\p\mid n_j(e)}}1/p\ge 1/U .
+\]
+Fix one such $j$, using the smaller index in a tie. Its primes in
+this sum will be called its witnesses. Put $i=3-j$. Among high
+indices with the same choice of $j$, look for $e^*\ne e$ with
+\[
+              n_i(e^*)/n_i(e)=s/t
+          \quad\hbox{in lowest terms},\qquad t\le B .
+\]
+If none exists, stop $e$ at this level and assign $k(e)=i$.
+Otherwise remember one such $e^*$ and continue $e$. These decisions
+use the full list entering the level before any stops are made.
+All indices which are not high continue. At level $H$ stop everything
+left and assign $k=1$. Denote the stopping level by $h(e)$.
+
+Two observations will handle different kinds of competition.
+\begin{enumerate}
+\item For $d$ active at level $h$, fix $k$ and consider high $e\ne d$
+at this level which either continue or stop with $k(e)=k$. Among
+them at most $O(U^2 B^2)$ ratios $n_k(e)/n_k(d)=a/b$ have $b\le M$.
+Indeed when $k=i$ for the choice at $e$, every witness at $e$ divides
+\[
+              a_j n_i(d)a+\Delta b,\qquad
+              \Delta=a_i b_j-a_j b_i,
+\]
+since this equals $a_i b n_j(e)$. This gives $O(U^2)$ by~\eqref{linear}.
+If $k=j$ then $e$ continues. Use the witnesses at its remembered
+$e^*$ instead. They divide
+\[
+ a_i t b\, n_j(e^*)=a_i s a\,n_j(d)+\Delta(t-s)b .
+\]
+This is~\eqref{linear} for each fixed $s/t$, with nonzero constant
+coefficient $\Delta(t-s)$. There are $O(B^2)$ choices of $s,t$.
+This transfer lets either final side use the same level.
+\item For fixed $d,k$ there is at most one $e\ne d$ stopping on
+side $k$ at this level with $b\le B^{1/3}$ in $n_k(e)/n_k(d)=a/b$.
+If there were two, their mutual ratio would have denominator
+at most $2B^{2/3}\le B$ in either direction. They used the same
+$j=3-k$ and would have found one another. Moreover among
+\emph{all} $e$ stopping on side $k$ with $b\le M$ there are only
+$O(U^2)$ possibilities by the direct witness calculation.
+\end{enumerate}
+
+\section{Keeping a positive fraction up to a small loss}
+Fix $d$, write $k=k(d)$, $n=n_k(d)$ and choose $r$ as the gcd of
+$n$ with a uniform residue modulo $n$. Its prime valuations are
+independent, by the Chinese remainder theorem. For any $b\mid n$,
+$\Pr(b\mid r)=1/b$, and $\Pr(r=n/q)=\varphi(q)/n$ for $q\mid n$.
+
+First require $r$ to avoid all primes in the following sets.
+\begin{itemize}
+\item primes above $Y_0$ or at most $P_*=\max(Y_*,100(H+1)^2)$,
+\item primes in $(Y_{h+1},Y_h]$ at every level $h<H$ reached by
+$d$ where $d$ is not high.
+\end{itemize}
+The probability is $\gg1/W(D)$. Indeed the primes at most $P_*$
+cost at most a factor $O(\log P_*)=O_{Y_*}(W(D))$ by Mertens'
+theorem. The primes dividing $n$ above $Y_0$ have total reciprocal
+sum $O(\log D/Y_0)$, and the additional bands cost a reciprocal sum
+at most $\sum_{h<H}1/U_h$. The product of $(1-1/p)$ over the latter
+two lists is bounded below. Conditional on this avoidance, each
+divisibility probability is still at most $1/b$.
+
+Write $r_{\le Y}$ for the part of $r$ supported on primes at most
+$Y$, retaining full powers. Require $r_{\le Y_h}\le M_h$ for every
+$h<H$. The conditional expectation of its logarithm is at most
+$\sum_{p\le Y_h}(\log p)/(p-1)\ll\log Y_h$, by partial summation
+of Chebyshev's estimate. Thus the conditional probability of any
+failure is $O(\sum_{h<H}1/\log Y_h)$.
+
+Finally, at each $h<H$ reached by $d$, reject a cofactor $r$
+if it is divisible by a denominator $b$ in either list below,
+computed for $d,k$ as in the two observations.
+\begin{enumerate}
+\item Use the first observation with $A_h<b\le M_h$. Its conditional
+cost is $O(U_h^2B_h^2/A_h)=O(U_h^{-14})$.
+\item Use the second observation for \emph{every} other index stopping
+on side $k$ at this level with $b\le M_h$. Those with $b>B_h^{1/3}$
+cost $O(U_h^2/B_h^{1/3})=O(U_h^{-2})$. The one possible smaller
+denominator costs at most $1/P_*$, since it is greater than one
+and either has a forbidden prime factor or exceeds $P_*$.
+\end{enumerate}
+All costs are conditional on prime avoidance alone. Their sum,
+including the size tests, is at most $1/2$ for sufficiently large
+$Y_*$, since $H/P_*\le1/100$. Keep $q=n/r$ for all surviving $r$.
+This proves the mass assertion of Lemma~\ref{allocate}.
+
+\emph{No divisor can be kept twice on the same side.}
+Suppose distinct $d,e$ share $q$ on side $k$ and let
+$n_k(e)/n_k(d)=a/b$ in lowest terms. Then $b\mid r(d)$ and
+$a\mid r(e)$, with $r(d)=n_k(d)/q$ and similarly for $e$. At the
+start of each level reached by both, all prime factors of $a,b$
+are at most $Y_h$. This is true initially. Assuming it holds at
+$h<H$, both integers are at most $M_h$ by the size tests.
+Neither index can stop then, by the second rejection rule at the
+other index. If either is high, the first rejection rule at the
+other index gives the corresponding denominator at most $A_h$.
+The reverse denominator is at most twice that, and $2A_h<Y_{h+1}$.
+If neither is high, both cofactors avoided the entire band.
+This proves the induction. At level $H$ both $a,b$ have all prime
+factors at most $Y_*$, which were forbidden. Thus $a=b=1$, so
+$d=e$. This proves Lemma~\ref{allocate}.
+
+\section{Adding the blocks}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply the lemma in the successive blocks $D=(3/2)^m$ for large
+integers $m$. Fix a side $i$ and work with any finite collection
+$I$ of indices assigned to it. Write $n=n_i(d)$ and
+$z_d=F(d)/(W(d)\sqrt n)$. The mass estimate gives
+\[
+ \sum_{d\in I}z_d^2
+    \ll \sum_q \sum_{\substack{d\in I\\q\in Q(d)}}
+        z_d\,\frac{\varphi(q)F(d)}{n_i(d)^{3/2}} .
+\]
+At fixed $q$ the inner terms are $\varphi(q)F(d)^2/(n_i(d)^2 W(d))$,
+with at most one term per block. Their sum is at most a constant
+times their Euclidean norm. Indeed, relative to the first occupied
+block a term $h$ blocks later is $O((h+1)(3/2)^{-2h})$ times
+the first term. This uses monotonicity and the fact that multiplying
+a sufficiently large argument by $3/2$ increases $\log^*$ by at most
+one. Now Cauchy--Schwarz gives
+\[
+ \sum_{d\in I} z_d^2\ll
+ \left(\sum_q\beta_{iq}\right)^{1/2}
+ \left(\sum_{d\in I} z_d^2\sum_{q\in Q(d)}
+          \frac{\varphi(q)^2 F(d)^2}{n_i(d)^3\beta_{iq}}\right)^{1/2}.
+\]
+Use~\eqref{cost}. The resulting bound on $\sum_{d\in I} z_d^2$ is
+uniform in $I$. Sum over both sides and use $n_i(d)\asymp d$.
+\end{proof}
+
+\paragraph{What the argument still pays for.}
+In each prime range there is at most one stopped competitor on the
+chosen side with a small denominator relative to the current
+index. Excluding small prime factors of the random gcd pays for all
+$H$ such exceptions. This is the only part where the retained
+fraction is allowed to tend to zero. It remains open here whether
+$\sum_{d\in T}1/d$ must converge when $F=1$.
+
+
+\section{Why the small denominators are costly}\label{barrier}
+
+One might try to keep the choice of sides in Lemma~\ref{allocate} and improve
+the selection of divisors. The loss in this approach is nearly
+optimal. Here the choice of sides matters.
+
+\begin{theorem}\label{barrierthm}
+Take $n_1(d)=d$ and $n_2(d)=d+1$. For every $0<\epsilon<1$ there
+are arbitrarily large blocks $[D,3D/2)$ and nonempty finite lists
+$I$ in them on which the preceding stopping rule assigns side $1$
+everywhere. For every choice of mutually disjoint sets $Q(d)$ of
+divisors of $d$,
+\[
+    \min_{d\in I}\sum_{q\in Q(d)}\frac{\varphi(q)}d
+                 \ll_\epsilon W(D)^{-1+\epsilon}.
+\]
+On these same lists one can assign disjoint sets on side $2$ with
+mass at least $1/2$ at every index.
+\end{theorem}
+
+\begin{proof}
+We first build a finite list whose divisors are expensive to
+separate. Later we arrange that its indices stop at different
+levels. Let $J$ be a large integer, $Z=\exp J$ and $P=\prod_{p\le Z}p$.
+Fix a small constant $\eta>0$, and put $c=J^\eta$. Give the divisors
+$k$ of $P$ the probability weights
+\[
+  w(k)=C_P\,\frac{c^{\omega(P/k)}}{P/k},\qquad
+  C_P=\prod_{p\le Z}\frac{p}{p+c},
+\]
+where $\omega$ counts distinct prime factors. Equivalently each prime
+$p\le Z$ is omitted from $k$ independently with probability $c/(p+c)$.
+Consequently
+\[
+ \E\log(P/k)=\sum_{p\le Z}\frac{c\log p}{p+c}\ll cJ
+\]
+by Chebyshev's estimate and partial summation. For a large absolute
+constant $C_1$, the list $\mathcal K$ with $P/k\le\exp(C_1cJ)$
+has probability at least $1/2$ and size at most $\exp(C_1cJ)$.
+Split it into bins $[K,4K/3)$ with $K$ running through powers of
+$4/3$. There are $O(cJ)$ nonempty bins.
+
+For $v\mid P$ put $m=P/v$ and write $k=vb$ when $v\mid k$. Then
+\[
+  w(k)\frac{\varphi(v)}k=L_v c^{-\omega(b)},\qquad
+  L_v=C_P\frac{c^{\omega(m)}}m\frac{\varphi(v)}v .
+\]
+The total of the $L_v$ is
+\begin{equation}\label{Ltotal}
+  \prod_{p\le Z}\left(1-\frac1{p+c}\right)
+       \ll\frac{\log(2c)}{J}.
+\end{equation}
+Indeed one may discard primes at most $c$. On the remaining primes
+the ratio to the usual Mertens product is bounded by
+$\exp(O(c\sum_{n>c}n^{-2}))$. Under the normalized weights $L_v$
+the primes of $m$ occur independently with probabilities $c/(p+c-1)$.
+
+For each bin $\mathcal B$ put
+\[
+  C(\mathcal B)=\sum_{v\mid P}\ \max_{\substack{k\in\mathcal B\\ v\mid k}}
+                   w(k)\frac{\varphi(v)}{k},
+\]
+where the maximum over the empty set is zero and the bins include
+only the retained $k$. This is the largest weighted total obtainable
+by assigning every divisor to at most one member of the bin.
+For fixed $v$ the sum of its contributions over all bins is at most
+\[
+ L_v\left(O(cJ)c^{-s}+\sum_{j=0}^{s-1}
+             \binom{\omega(m)}j c^{-j}\right)
+\]
+for any positive integer $s$. Indeed a maximizing $b$ with at least
+$s$ prime factors costs at most $c^{-s}$ in each bin. All remaining
+$b$ may be summed individually, since $vb$ belongs to only one bin.
+With the normalized weights $L_v$, the expectation of the $j$th
+summand is at most
+\[
+  \frac1{j!}\left(\sum_{p\le Z}\frac1{p+c-1}\right)^j
+        \ll_j (\log J)^j .
+\]
+Choose a fixed integer $s>1+1/\eta$. By~\eqref{Ltotal},
+$\sum_{\mathcal B} C(\mathcal B)\ll_\eta(\log J)^s/J$.
+Thus there is a nonempty bin $\mathcal B\subseteq[K,4K/3)$ with
+\begin{equation}\label{binbound}
+   C(\mathcal B)\ll_\eta \frac{(\log J)^s}{J}
+                         \sum_{k\in\mathcal B}w(k).
+\end{equation}
+
+The bound holds also for the list $Qk$, $k\in\mathcal B$, whenever
+$(Q,P)=1$. Every divisor is uniquely $uv$ with $u\mid Q$, $v\mid k$,
+and its mass factors as
+$(\varphi(u)/Q)(\varphi(v)/k)$. For each $u$ the maximum weighted
+total is therefore at most $(\varphi(u)/Q)C(\mathcal B)$, and these
+bounds sum to $C(\mathcal B)$.
+
+It remains to force the choice of sides. Put
+$N=\lceil\exp(C_1 cJ)\rceil$. Use a block whose number of levels
+is $H=4N$. This is possible by taking $Y_H=Y_*$ and working
+backwards by $Y_h=\exp(Y_{h+1}^{1/6})$ and $D=\exp(\sqrt{Y_0})$.
+The cutoff can be taken large enough that each backwards step
+is larger than the square of its argument. Thus
+$Y_{N+1}>2P$ for large $J$, since $\log P\ll\exp J$.
+Also $\log^* D\le H+O_{Y_*}(1)$, as each backwards step is
+at most an exponential. In particular $W(D)\ll cJ$.
+
+Assign the $k\in\mathcal B$ distinct levels $h(k)$ in
+$\{1,\ldots,N\}$. Choose $Q$ in
+$[D/K,\, (11/10)D/K)$, so $Qk$ lies in $[D,3D/2)$ for every
+$k$ in the bin. Require $Q\equiv1\bmod P$. At every prime
+$p\in(Y_{N+1},Y_1]$ in the band assigned to $k$, require
+\[
+                 Q\equiv-1/k\bmod p.
+\]
+On unassigned bands in this range take $Q\equiv1\bmod p$.
+All these primes exceed $2P$. In an assigned band every prime
+therefore divides $Qk+1$ and divides none of the other $Qk'+1$
+or any $Qk'$. In an unassigned band none of these numbers has a
+prime factor in the band.
+
+The Chinese remainder theorem leaves one residue class of modulus
+$\le\exp(O(Y_1))$, and $Y_1=(2\log\log D)^6=o(\log D)$.
+There are at least $D^{1/2}$ choices in the prescribed interval,
+since $K\le P<Y_1$. Choose uniformly from this class in the interval.
+For $Y_1<p\le Y_0$, the probability that $p$ divides any one fixed
+$Qk$ or $Qk+1$ is at most $1/p+D^{-1/2}$. The expected reciprocal
+mass in level zero for that form is at most
+\[
+ O(Y_1^{-1}+D^{-1/2}\log Y_0).
+\]
+Multiplying by $2N U_0$ gives $o(1)$ since $U_0=\log\log Y_0$
+and $Y_{N+1}$ grows faster than every fixed power of $N$.
+Thus some $Q$ gives no high index at level zero. In each assigned
+band the reciprocal mass of all its primes exceeds $1/U_h$ by
+Mertens' theorem. The first high occurrence of $Qk$ is at $h(k)$
+on form $2$, and no other active index is high there. It stops
+immediately on side $1$.
+
+Now~\eqref{binbound} bounds the minimum assigned mass on side $1$
+by $O_\eta((\log J)^s/J)$. Take, for example, $\eta=\epsilon/2$.
+Then $(1+\eta)(1-\epsilon)<1$ and $W(D)\ll J^{1+\eta}$ gives
+the stated estimate. On side $2$, choose for each $k$ one prime
+$p$ of its assigned band and keep all divisors of $Qk+1$ containing
+$p$. These sets are disjoint, and the normalized totient mass
+retained is at least $1-1/p$. This proves the last assertion.
+\end{proof}
+
+In particular the example tests the rule for choosing a side. It
+does not show that the loss is necessary for the original discrepancy
+problem.
+
+
+\begin{thebibliography}{9}
+\bibitem{moving}
+Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/overlap/Moving.pdf}{Moving every step by one can destroy positive entropy in progression discrepancy}, research draft, Section 8 and the one-level argument of Section 10.
+\end{thebibliography}
+\end{document}

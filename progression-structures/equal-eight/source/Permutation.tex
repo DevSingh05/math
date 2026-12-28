@@ -1,0 +1,93 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A permutation at one end of a substitution}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{A permutation at one end of a substitution}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+A primitive substitution on three letters with any common image length cannot support square-root progression discrepancy if the first letters of the three images are distinct. The same holds at the last letters. The proof uses the sampled polynomial relation to force two long prefixes to coincide. Unequal lengths then produce a short shift. Following the first letters preserves this shift, while a second application produces a different one, giving a forbidden repetition.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Write $D_x(d)$ for the supremum of absolute sums over finite arithmetic progressions of step $d$ in a signing $x$. Let $\tau$ be a primitive substitution on three letters, with all images containing $l\ge 2$ letters. Code each letter by an arbitrary nonempty sign word. The level-$n$ tiles $W_{n,i}$ are the coded words $\tau^n(i)$, with lengths $L_{n,i}$. Suppose that at every level some tail of $x$ is tiled by the three tiles.
+
+\begin{theorem}
+If the first letters of the three images are distinct, or the last letters are distinct, then
+\[
+            \limsup_{d\to\infty} D_x(d)/\sqrt d = \infty .
+\]
+\end{theorem}
+
+Suppose otherwise. Splitting progressions gives $D_x(d)\le C\sqrt d$ for every $d$. We recall from \cite{Three,Torsion} the inputs for the remaining case. We may assume one endpoint class and $\operatorname{rank} M=\operatorname{rank} M^2=2$ for the image count matrix $M$, images as rows. Write $g_n=\gcd_i L_{n,i}$, and let $K$ generate the integral kernel of $M$.
+\begin{enumerate}
+\item $2g_n\mid g_{n+1}$. Sampling the three tiles in any fixed residue class modulo $g_n$ gives a column of sums equal to an odd multiple of $K$.
+\item The sign polynomial columns of these samples, with exponents starting at zero separately in each residue class, together with the column $(1-Z^{L_{n,i}/g_n})_i$ have rank two over $\Q(Z)$.
+\end{enumerate}
+
+The matrix has distinct real eigenvalues $l,\beta,0$ with $0<|\beta|<l$. Indeed the remaining eigenvalue after $l,0$ is integral and nonzero by rank stability and simplicity of the Perron root. Thus
+\[
+           L_n=c l^n{\bf1}+\beta^n v,\qquad n\ge1,
+\]
+with $c>0$ and a fixed column $v$. The case $v=0$ is already excluded by the aligned block bound of \cite[Corollary 19.2]{Singh}. In detail, beyond the first level the common length is $L_{1,i}l^{n-1}$, supported on a fixed set of primes. There are at most three aligned words of this growing length at a tile boundary, contrary to that bound.
+
+For $v\ne0$ no two tiles at a common level $n\ge1$ can be identical. Indeed equal lengths imply $v_i=v_j$, so the $i,j$ coordinates agree throughout the image plane $\langle {\bf1},v\rangle$. Identical tiles would force $K_i=K_j$ by the first input. This is impossible since the kernel is transverse to that plane. In particular with $m_n=\min_i L_{n,i}$ we have $m_n\sim c l^n$, all length differences are $o(m_n)$, and distinct letters always give different finite words.
+
+We give the argument at the first letters. For the last letters reverse every tile and every substitution image. Both inputs remain true. In the second, reversal permutes residues and replaces $Z$ by $Z^{-1}$, multiplying row $i$ by $Z^{L_{n,i}/g_n-1}$ and the length column by an additional common factor. Absolute progression sums in individual words are unchanged on reversal.
+
+\section{Two prefixes must coincide}
+Let $P_{n,i}(z)$ be the sign polynomial of the tile, starting at exponent zero. The power series
+\[
+                F_{n,i}(z)=P_{n,i}(z)/(1-z^{L_{n,i}})
+\]
+reads its periodic repetition. Whenever two pairwise differences among the $F_{n,i}$ are nonzero, their ratio belongs to $\Q(z^{g_n})$. Indeed at $Z=z^{g_n}$ the full column $P_n$ is a linear combination of the sample columns, with coefficients $z^r$ for residues $r$. Divide each row by $1-z^{L_{n,i}}$. Taking differences kills the constant column, so by the second input the difference columns span at most one dimension over the smaller field. The quotient assertion follows. Thus the orders of nonzero differences are congruent modulo $g_n$.
+
+Let $f$ be the permutation of first letters. Some level has two tiles differing inside their common length range. Otherwise every triple consists of nested prefixes, possibly with unequal lengths. To see that this alternative is impossible we use the following elementary observation.
+
+\begin{lemma}\label{powers}
+There is $C_0$ such that no factor of any tile of length at least $C_0p$ has period $p\ge1$.
+\end{lemma}
+\begin{proof}
+Every finite tile occurs inside arbitrarily high tiles, and in $x$, by primitivity. For any $p$ choose the first level $r$ with $m_r\ge p+1$. The maximum length at level $r$ is $O(p)$, since the ratio of maximum to minimum is uniformly bounded. Every legal factor of length $p+1$ occurs within at most two adjacent level-$r$ tiles in a high expansion. All legal letter pairs appear in every image after a fixed number of iterations, by finiteness and primitivity. Consequently every level-$(r+c_0)$ tile for some fixed $c_0$ contains every such factor. This tile length is still $O(p)$. A sufficiently long multiple of $p$ in any high expansion contains a complete such tile. If the long factor has period $p$, every legal factor of length $p+1$ has equal first and last signs. Hence arbitrarily long tiles have period $p$, contradicting finiteness of $D_x(p)$.
+\end{proof}
+
+If all tiles agree up to $m_n$ for arbitrarily large consecutive levels $n,n+1$, choose $i,j$ with $L_{n,f(i)}\ne L_{n,f(j)}$. In the two common level-$(n+1)$ prefixes, the second children then begin a nonzero distance $o(m_n)$ apart. Since these children agree through $m_n$, their overlaps give a factor of length comparable to $m_n$ with that period, contrary to Lemma~\ref{powers}. Thus the first disagreement exists.
+
+Once there is a disagreement within the shortest tile range, the same first disagreement persists at all later levels by permutation of the first children. Denote its position by $h$ with the first sign at zero. At this position exactly two signs agree. Call their letters the tied pair. The tied pair at level $n+1$ maps under $f$ to the tied pair at $n$.
+
+At any sufficiently high level $n$ the two tied tiles agree throughout their common length range. For if a first difference occurs at $e$ inside both, then $e>h$. Both orders $h,e$ persist at every higher level by pulling the corresponding pairs back through the permutation of first letters. The quotient assertion gives $g_{n+j}\mid e-h$ for every $j$, an impossibility. The tied tiles therefore have different lengths since they cannot be identical.
+
+\section{Two incompatible shifts}
+Let $d_n>0$ be the absolute difference between lengths of the tied tiles. We have $g_n\mid d_n$, hence $d_n\to\infty$, and $d_n=o(m_n)$.
+
+In the two common prefixes of the tied tiles at level $n+1$, the first children are tied at level $n$. Their second children start $d_n$ apart. Consequently two level-$n$ tiles agree with a shift of magnitude $d_n$ over their interiors. More explicitly, for some letters $p,q$ and signed $s$ with $|s|=d_n$,
+\begin{equation}\label{shift}
+                W_{n,p}[r]=W_{n,q}[r+s]
+\end{equation}
+whenever both indices lie in $[0,m_n)$. Indeed both positions in the parent tiles are inside their common prefix up to a possible final $o(m_n)$ positions when $l=2$. In that case restrict instead to $[0,m_n-o(m_n))$, losing at most the largest level-$n$ length difference. This smaller range works in every case.
+
+The two letters in~\eqref{shift} cannot coincide or be the tied pair. In either case their words agree without shift through $m_n$, giving a forbidden period by Lemma~\ref{powers}. Thus the shifted equality relates the remaining letter to one member of the tied pair.
+
+Now restrict~\eqref{shift} to the first children of $p,q$. This gives a shifted equality between $f(p),f(q)$ at level $n-1$, over the interior of the first $m_{n-1}$ positions. The shift still has magnitude $d_n=o(m_{n-1})$. Since $f$ is a permutation carrying the tied pair to the tied pair, it carries the remaining letter to the remaining letter. On the other hand the same construction starting one level lower gives a shifted equality there of magnitude $d_{n-1}$, again between the remaining letter and a tied letter.
+
+Orient both equalities with the remaining letter on the left. The two tied tiles agree through $m_{n-1}$. Hence if the two signed shifts differ, their difference in absolute value gives a nonzero period $o(m_{n-1})$ on an interval of length comparable to $m_{n-1}$ of a tied tile. For example use the indices from $m_{n-1}/4$ to $3m_{n-1}/4$ on the left for both equalities. This contradicts Lemma~\ref{powers}. We conclude $d_n=d_{n-1}$ for every sufficiently large $n$, contradicting $d_n\to\infty$ and proving the theorem.
+
+\begin{thebibliography}{3}
+\bibitem{Three}\href{https://devsingh05.github.io/math/progression-structures/Three.pdf}{A branching argument for three growing words}.
+\bibitem{Torsion}\href{https://devsingh05.github.io/math/progression-structures/Torsion.pdf}{A polynomial test on every sampled word}.
+\bibitem{Singh} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Hexagon 2612.09297v1 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,128 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\title{The initial calculation for eight equal image sizes}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\maketitle
+\begin{theorem}
+Let a primitive substitution on three letters have exactly eight letters in each image. Code the letters by any nonempty sign words. If a signing $x$ admits a tiling by the resulting level words on a tail at every level, then
+\[
+                 \limsup_{d\to\infty} D_x(d)/\sqrt d=\infty .
+\]
+\end{theorem}
+Here $D_x(d)$ denotes the supremum over finite arithmetic progressions of step $d$ of the absolute value of the sum of the signs. This is a computer-assisted argument for review. The inputs below include the companion notes on the sampled polynomial test and the finite-prime obstruction.
+
+\section{The reduction}
+As in \href{Scalar.pdf}{Two rates of dilation}, a bound on the ratios implies one endpoint class, $\operatorname{rank}M=\operatorname{rank}M^2=2$ for the count matrix with images as rows, and eigenvalues $8,\beta,0$ with $\beta=\pm 2$ or $\pm4$. We can exclude $\pm4$: diagonalization over the rationals gives an integer $H>0$ such that every length at level $n\ge1$ is divisible by $q=2^{2n-v_2(H)}$ for large $n$. The three-word dictionary has total square-root cost $O(8^{n/2})=o(q)$, contradicting the tiled-tail case of the dictionary theorem in \href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}{Fibre}. Thus $(T,D)=(8+\beta,8\beta)$ is $(6,-16)$ or $(10,16)$.
+
+Write $K$ for a primitive generator of $\ker M$ and $w$ for a primitive integral $\beta$-eigenvector. The case of length vectors on an eigenline is excluded by the same dictionary theorem at equal lengths. The primitive length vectors converge projectively over the two-adic field to $w$ by the two distinct valuations. Hence $K\equiv w\pmod 2$ by the sampled parity condition. The gcd ratios are eventually two: the valuation at two increases by one eventually, and the gcd ratio divides $|D|$ by \href{https://devsingh05.github.io/math/progression-structures/Torsion.pdf}{Torsion}. The signed prefix matrix $B(K,-1)$ must therefore contain $K$ in its image over the rationals by that same note.
+
+\section{The computation}
+The script \texttt{UniformCases.py} takes the 45 nonnegative rows of sum eight in all triples. It checks trace, determinant zero, and a non-loop incoming and outgoing edge at every vertex, which on three vertices implies strong connectivity. Positive trace then implies primitivity. Simultaneous permutations of rows and columns implement relabelling, retaining the lexicographically first matrix. The script obtains $K,w$ by taking primitive cross products of independent rows of $M$ and $M-\beta I$ respectively.
+
+\texttt{OrbitPass.cpp} orders each row multiset in all distinct ways. It applies the signed image test by column cross products. The rank is at most two since the matrix kills the nonzero column $((-1)^{K_i}-1)_i$ by telescoping and $MK=0$. It then applies the recursive Taylor test of Section 2 of \href{Eight.pdf}{Eight}, using the integral eigenvector $w$ directly, $2\gamma=\beta$ and $\lambda'=8$. That derivation uses a primitive two-adic eigenvector of valuation-one eigenvalue with the other eigenvalue of larger valuation. It does not require irrational eigenvalues once the limit direction is known. The code checks a nonzero pivot modulo two in $(w\times K)/2$ on every matrix. The precision budget in that section at degree nine leaves
+\[
+                64-v_2(10!)-1-4\cdot9=19
+\]
+bits, sufficient for the parity and divisibility tests. The computations are unsigned modulo $2^{64}$. Taking the odd factor inverse uses six Newton iterations starting at one.
+
+Finally \href{https://devsingh05.github.io/math/progression-structures/Orbits.pdf}{Orbits} requires some past rational direction $v$ in the image plane on which the prefix determinant vanishes identically. For a primitive normal $u$ to this plane, first form the linear function $u^t B'(v,1)K$ of $v$. It vanishes on any such direction because the adjugate of $M$ is a nonzero scalar multiple of $Ku^t$. Its coefficient at each letter is the sum, weighted by $u$, of all $K$-values strictly after that letter at every occurrence. If the restriction of this form to the plane is nonzero, its kernel there gives the sole candidate. Otherwise group determinant terms of exponent vector $p$ by $u\times p$, combining coefficients and dropping zeros. If nothing remains the determinant is identically singular on the plane, already impossible by Orbits. Otherwise a fixed surviving term must cancel against another, so try the primitive directions of all differences of their grouped vectors. In either branch the code checks the full identity by direct grouping along each direction and discards eigenlines.
+
+\[
+\begin{array}{lrr}
+\toprule
+ (T,D)&(6,-16)&(10,16)\\\midrule
+ \text{Matrices}&142&110\\
+ \text{After parity}&65&62\\
+ \text{Orderings after parity}&729\,180\,928&735\,250\,432\\
+ \text{After signed image}&98\,152\,176&130\,215\,872\\
+ \text{After degree nine}&62\,120&910\,998\\
+ \text{Rule and direction pairs}&10\,324&57\,738\\\bottomrule
+\end{array}
+\]
+The last two files are the inputs of \href{Uniform.pdf}{Propagating one coefficient in the size-eight calculation}. Its exclusions give the contradiction. \section{Checking the Taylor test by normalizing one coordinate}\label{other-screen}
+
+A second program, \texttt{Second.cpp}, starts directly with the $3^8$
+words and groups them by their three counts. For each triple of count
+rows it checks the trace, zero determinant, positivity of $M^5$, and
+minimality under simultaneous relabelling. The power test is exact here.
+A strongly connected three-vertex graph with a loop has walks of length
+five between all pairs, by going via the loop and waiting there.
+The positive trace supplies a loop.
+
+The program obtains $w$ and $K$ by taking primitive generators from
+nonzero columns of $M(M-8I)$ and $(M-\beta I)(M-8I)$ respectively.
+Each product has rank one by the three distinct eigenvalues. After the
+parity check, each row ordering is grouped by its row of $B(K,-1)$.
+The signed image test uses ranks of all matrices formed by replacing
+one column by $K$. For a rank-$r$ matrix with $r<3$, a column outside
+its span would increase the rank upon replacing a column outside a
+chosen basis. Every ordering in passing groups then goes through the
+following calculation.
+
+Write $Y=X-1$, $\xi=(1+Y)^\beta-1$, $B=B(w,1+Y)$ and
+$Q_i=((1+Y)^{w_i}-1)/Y$, where $i$ indexes letters. Choose a pivot
+$p$ where $(w\times K)/2$ is odd. The Taylor argument in
+\emph{Eight} supplies an integral $2$-adic row series $R$ with
+\[
+   R_p=1,\qquad RQ=0,\qquad
+   R(\xi) B=J R,\qquad J(0)=8.
+\]
+Its constant row is the normalization of $(w\times K)^\top$ at $p$.
+
+Suppose $R$ is known through degree $j-1$. Choose a trial coefficient
+at degree $j$ supported on a single coordinate $a\ne p$ with $w_a$ odd,
+determined uniquely by vanishing of $[Y^j]RQ$. Such an $a$ exists by
+the odd minor at $p$. Write $\widehat R$ for this trial polynomial.
+The difference $h$ of the trial and true coefficients satisfies
+$hw=0$. Therefore $hM$ kills both $w$ and $K$, making it a multiple
+of $R(0)$. The trial changes $[Y^j]R(\xi)B$ only by $\beta^j hM$,
+which disappears upon normalizing the pivot.
+
+More explicitly, write $R_i,J_i$ for coefficients by degree and set
+\[
+ S=[Y^j]\widehat R(\xi)B-\sum_{i=1}^{j-1}J_i R_{j-i}.
+\]
+Then $8R_j=S-S_p R_0$, where $S_p$ denotes the pivot entry.
+Failure of divisibility by eight excludes the ordering. Otherwise
+divide, replace the trial by the computed coefficient and record the
+corrected pivot of $R(\xi)B$ at this degree for later updates.
+
+The starting binomial coefficients are formed as signed integers
+before reduction. Through degree ten all their upper arguments have
+absolute value at most $800$, so even the undivided numerator is at
+most $810^{10}$ in absolute value. Signed 128-bit arithmetic suffices.
+The series operations are done modulo $2^{32}$, building odd inverses
+one bit at a time. One division by eight per degree leaves at least
+$32-3\cdot9=5$ bits. The precision claim follows by induction using
+common absolute precision for all coefficients at each step.
+
+Finally, on the image plane write $v=c{\bf1}+d w$.
+A prefix of $n$ letters and total $w$-weight $s$ has exponent $cn+ds$.
+The second program expands the determinant using these two integer
+coordinates directly. After collecting terms, a fixed nonzero term
+must collide with another. Test each resulting line by summing the
+coefficients at each specialized exponent, omitting the two eigenlines.
+
+Both programs give the same rejection counts by degree. After sorting,
+the lists of ordered rules passing the Taylor tests agree with multiplicity
+at both traces, as do the final lists of rule and direction pairs.
+The comparison uses \texttt{ComparePrefix.py} to expose the intermediate
+lists and \texttt{CompareAll.py} to compare the complete lines.
+
+The check in \texttt{EveryRule.py} also compares each individual
+decision. It places the first program's outcomes in lexicographic
+order by the three words for each matrix. The second program puts
+its grouped outcomes in the same order by the index of each word.
+One byte records a signed image rejection, the first failing Taylor
+degree or acceptance through degree nine. All $1\,464\,431\,360$
+bytes agree, as do the matrix entries preceding each block.
+
+
+\end{document}

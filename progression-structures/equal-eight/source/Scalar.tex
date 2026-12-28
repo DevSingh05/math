@@ -1,0 +1,179 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.10in,bottom=1.08in,left=1.08in,right=1.08in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Two rates of dilation and a scalar product of masks}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\neglog}{\log^-}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Two rates of dilation]{Two rates of dilation and a scalar product of masks}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+In a primitive substitution of constant image length a power of two, suppose two images have the same letter counts and agree after identifying their two letters. For three letters this excludes square-root progression discrepancy, with arbitrary nonempty seed words and any number of disagreements in the two images. The main step is an obstruction for products of trigonometric polynomials sampled at two different rates. We average over many odd numerators of a dyadic displacement. A zero at a small displacement can spoil only one numerator at one scale. At a fixed displacement, recurrence confines persistent zeros to rational coordinates.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Write $D_x(d)$ for the supremum of absolute sums over finite arithmetic progressions of step $d$ in a signing $x$. A substitution replaces each letter by a word. Iterating $k$ times on one letter and then replacing the letters by nonempty sign words gives the level-$k$ tiles. The sign words may have different lengths.
+
+\begin{theorem}\label{main}
+Let $\tau$ be a primitive substitution on $A,B,C$, with all three images of length $2^a$, $a\ge1$. Suppose $\tau(B)$ and $\tau(C)$ have the same letter counts and become the same word upon identifying $B$ and $C$. If at every level some tail of $x$ is tiled by the three tiles, then
+\[
+             \limsup_{d\to\infty}\frac{D_x(d)}{\sqrt d}=\infty .
+\]
+\end{theorem}
+
+The binomial argument of \cite{Swap} treats a single exchange, without a restriction on image lengths. For several disagreements the binomial becomes a sum with many terms. The following argument uses the two different rates at which the prefix lengths grow. It applies equally to a product whose factors have complex coefficients. We first give this part independently of the substitution.
+
+\section{A product at two rates}
+Put $\T=\mathbb R/\Z$ and $\e(t)=\exp(2\pi i t)$. Fix $a>b\ge1$ and $\epsilon=\pm1$. For $t\in\T$ put
+\[
+         u_k=2^{ak}t,\qquad v_k=(\epsilon 2^b)^k t.
+\]
+Let $F$ be a nonzero trigonometric polynomial in two variables and assume $F(u_k,v_k)$ is not identically zero as a function of $t$ for $k\ge k_0\ge1$. Form
+\[
+        G_n(t)=\prod_{k\ge k_0,\ bk<n} F(u_k,v_k).
+\]
+Later factors are unchanged by translations through $h/2^n$.
+
+\begin{theorem}\label{prod}
+Let $\lambda$ be a probability on $\T$ with $\lambda(I)\ll |I|^s$ on arcs for some $s>0$. It is impossible that for every positive odd $h$,
+\begin{equation}\label{bad}
+       |G_n(t+h/2^n)/G_n(t)|\longrightarrow0
+                  \quad\text{for $\lambda$-almost every $t$.}
+\end{equation}
+\end{theorem}
+
+Here are two ingredients. We give the details because the exceptional small translations and the fixed translations have different explanations.
+
+\begin{lemma}\label{small}
+Let $\mathcal A$ be a compact family of holomorphic functions on a neighbourhood of the closed unit disc, with locally uniform convergence. No member is identically zero. There are $r\in(0,1)$ and an integer $d$ with the following property. For any finite set $H$ of positive odd integers put
+\[
+      S_H=\{h2^{-j}:h\in H,\ j\ge1,\ h2^{-j}<r\}.
+\]
+For $f\in\mathcal A$ with $f(0)\ne0$, one may omit at most $d$ points from $S_H$ so that
+\[
+        \sum_{s\text{ remaining}} \neglog |f(s)/f(0)|\le C_H.
+\]
+Here $\neglog x=\max(0,-\log x)$, and $d,r$ do not depend on $H$.
+\end{lemma}
+\begin{proof}
+Near each member in this family choose a centred circle of radius $R<1$ free of zeros. On the circle the moduli stay uniformly bounded above and away from zero, and the number of inside zeros is constant by Rouch\'e's theorem. By shrinking the neighbourhood we may keep those zeros away from the circle. Divide out the inside zeros with their multiplicities. The remaining factor and its reciprocal are uniformly bounded inside the circle by the maximum principle. Its logarithmic modulus varies by $O(s)$ from $0$ to $s<R/2$ by the interior derivative bound. A finite cover gives the common radius $r$ and a common upper bound $d$ on the number of zeros.
+
+For each inside zero $w\ne0$ the loss is $\neglog|1-s/w|$. For $s\le |w|/2$ this is $O(s/|w|)$ with summable geometric tails. For $s\ge2|w|$ there is no loss. In between, there are $O(|H|)$ points with relative separation bounded below in terms of $H$ alone. Indeed the odd numerators are distinct and the possible ratios in $[1/4,4]$ form a finite set. Omit the point nearest $w$ in this middle range. The remaining losses are bounded in terms of $H$. The analytic factor contributes $O(\sum_{s\in S_H}s)$, completing the proof.
+\end{proof}
+
+\begin{lemma}\label{curve}
+Let $\sigma$ be a probability invariant by
+$T(u,v)=(2^a u,\epsilon 2^b v)$. Let $P$ be a trigonometric polynomial with no identically zero horizontal or vertical fibre. Almost every point of its zero set with respect to $\sigma$ has both coordinates rational.
+\end{lemma}
+\begin{proof}
+Use variables $X=\e(u)$ and $Y=\e(v)$. We need only the irreducible components $C$ of the complex zero set in $(\C^*)^2$ which meet the unit torus. Each such component has both coordinate functions nonconstant, since a constant coordinate would give a whole vertical or horizontal circle of zeroes. For each $m\ge1$ the intersection $C\cap T^{-m}C$ is finite. Otherwise the irreducible curve is mapped into itself by
+$(X,Y)\mapsto(X^{2^{am}},Y^{(\epsilon2^b)^m})$, since two distinct irreducible curves have finite intersection. Its function field $K$ would have a self-embedding $\phi$ with those values on $X,Y$. Computing the field degree $[K:\phi K]$ by the two towers through $\C(X^{2^{am}})$ and through $\C(Y^{(\epsilon2^b)^m})$ gives respectively $2^{am}$ and $2^{bm}$. For example $[\phi K:\C(X^{2^{am}})]=[K:\C(X)]<\infty$. This is impossible. By recurrence almost every visit to $C$ belongs to the countable union of these intersections. Every atom of an invariant probability is periodic, by recurrence applied to its singleton. Hence its two coordinates are rational.
+\end{proof}
+
+\section{Proof of Theorem~\ref{prod}}
+Factor $F$ into factors in the first variable alone, factors in the second variable alone and a remaining factor with no identically zero coordinate fibre. This is ordinary Laurent polynomial factorization. Omit constants. Base values are nonzero almost everywhere simultaneously by the hypothesis on $k$ and atomlessness. We describe the change in a factor at $t+h2^{-n}$.
+
+\begin{itemize}
+\item For the remaining two-variable factor $P$ and $ak<n$, set $j=n-ak$. Its value changes from $f_k(0)$ to $f_k(h2^{-j})$, where
+\[
+   f_k(w)=P(u_k+w,v_k+\epsilon^k 2^{-(a-b)k}w).
+\]
+For $ak\ge n>bk$, set $j=n-bk$ and use $f_k(w)=P(u_k,v_k+\epsilon^k w)$.
+\item For a factor in just one variable use only its own rate $c=a$ or $b$. The factor changes only for $ck<n$, and then $j=n-ck$ with $f_k(w)$ the translate of that factor by $w$ or $\epsilon^k w$ in its variable.
+\end{itemize}
+
+After discarding finitely many initial $k$, each such family is contained in a compact family as in Lemma~\ref{small}. In the first case the possible limiting functions as $k\to\infty$ are horizontal fibres, all nonzero as functions. Compactness of the torus then rules out an identically zero function for any sufficiently large $k$. The discarded factors have ratios tending to one almost everywhere.
+
+Suppose~\eqref{bad} holds. Take $t$ of law $\lambda$, take $n$ uniformly in $1,\ldots,N$ and independently choose $h$ uniform in a fixed finite $H$ of positive odd integers. Call an evaluation small when its $h2^{-j}$ is below the radius in Lemma~\ref{small}. For each $t,k$ and each family, at most $d$ pairs $(n,h)$ give omitted small evaluations. Indeed $h2^{-j}$ determines $j,h$ uniquely and the family specifies $n$ from $j,k$. Thus the probability of even one omission is $O(1/|H|)$ with a constant independent of $H$. Outside the omissions the sum of negative logarithms over all small evaluations is bounded in probability for fixed $H$. This follows by summing the lemma over $O(N)$ indices $k$ before dividing by $N|H|$.
+
+All other evaluations have $j$ in a fixed finite list depending on $H$. There are boundedly many such terms per trial. By~\eqref{bad} the total negative logarithmic loss tends to infinity in probability. Hence for any $\delta>0$, with lower limiting probability at least $1-O(1/|H|)$ some evaluation on this finite list has translated modulus at most $\delta$. Indeed all base moduli are bounded above, so if every listed numerator exceeds $\delta$ their total loss stays bounded.
+
+Pass to a subsequential weak limit $\nu$ of the laws of $2^nt$. For each listed rate $c$ the index $k$ with $n=ck+j$ runs over an interval from a bounded initial index to $N/c+O_H(1)$. Pass also to weak limits of the joint laws of the finitely many listed coordinates and $2^nt$, including the finitely many residue classes of $n$ needed to specify which entries occur. For clarity, a listed entry may be recorded as absent. Its marginal on $(u_k,v_k)$ when present, without renormalizing, is dominated in the limit by a constant times a weak limit of
+\[
+        \frac1{\lfloor N/c\rfloor}
+          \sum_{k=1}^{\lfloor N/c\rfloor} (u_k,v_k)_*\lambda .
+\]
+Such limits are $T$-invariant by telescoping. This domination also holds if one splits by $\epsilon^k$.
+
+By the closed-set bound for weak convergence, followed by $\delta\downarrow0$, with probability at least $1-O(1/|H|)$ some listed limiting numerator vanishes. For a two-variable factor this is a zero of $P$ translated in just one coordinate by a fixed rational number. In the first family the extra term $\epsilon^k2^{-(a-b)k}h2^{-j}$ tends to zero. Lemma~\ref{curve} applies to the translated polynomial. For a single-variable factor the translated zero set is finite, so the corresponding marginal of the invariant measure there consists of periodic atoms. In each case the coordinate at rate $c$ is rational. Since $2^nt$ equals $2^j$ times this coordinate up to a sign, $\nu(\Q/\Z)\ge1-O(1/|H|)$. The original limit $\nu$ was fixed and $|H|$ can be arbitrarily large. Thus $\nu$ is carried by a countable set.
+
+Finally this contradicts the arc bound. Use binary digits and entropy in bits. The first $N$ digits of $t$ have entropy at least $sN-O(1)$ by the largest interval mass. Partition the digits into disjoint blocks of $m$ consecutive digits for each of the $m$ possible offsets, losing at most $2m$ digits per offset. Subadditivity and concavity show that the entropy of the first $m$ digits of the random $2^nt$ is at least $sm-o(1)$ as $N\to\infty$ for fixed $m$. Here we may start at digit two at a cost of one bit. On the other hand choose $B$ points carrying more than $1-s/4$ of $\nu$. Their open $2^{-m}$-neighbourhoods meet at most $4B$ dyadic cells of resolution $m$. Along the subsequence their union has probability greater than $1-s/3$ for large $N$. The entropy is at most $1+\log_2(4B)+sm/3$. Taking $m$ large gives the contradiction. This proves Theorem~\ref{prod}.
+
+\section{The substitution}
+Suppose $D_x(d)\le C\sqrt d$ for all $d$. A bound for all sufficiently large $d$ implies such a bound by splitting progressions. We recall the inputs from \cite{Three,Torsion,Seven}. With $M$ the image count matrix, images as rows, we may assume $\rank M=\rank M^2=2$ and one endpoint class. Write $L_k=M^k L_0$ for the length column, $g_k$ for its gcd, $K$ for a primitive integral generator of $\ker M$, and $P_k(z)$ for the column of sign polynomials starting at exponent zero. We use the following facts.
+\begin{enumerate}
+\item $2g_k\mid g_{k+1}$. For every offset modulo $g_k$ the three sums of signs in that residue class form an odd multiple of $K$.
+\item For every $q\mid g_k$, the columns of sample polynomials at all offsets modulo $q$, with the exponent in each sample starting at zero, together with $(Z^{L_{k,i}/q}-1)_i$, have rank two over $\Q(Z)$.
+\item If the two nonzero eigenvalues are $\rho,\beta$, every prime divisor of $\rho\beta$ divides $\rho+\beta$ by the two-prime theorem of \cite{Seven}.
+\end{enumerate}
+Here $\rho=2^a$ and $\beta$ is a nonzero integer, $|\beta|<\rho$. Hence $\beta=\epsilon2^b$ for $1\le b<a$, since an odd prime divisor of $\beta$ or the case of $\beta$ odd would violate the last condition. The three eigenvalues are distinct, so for an integer $J>0$ clearing denominators,
+\begin{equation}\label{length}
+          J L_k=U2^{ak}+V(\epsilon2^b)^k\quad (k\ge1)
+\end{equation}
+with fixed integral columns $U,V$.
+
+Rows $B,C$ of $M$ agree. Its image is the plane of columns with equal $B,C$ entries, so $K_B\ne K_C$ by stability of rank. In particular
+\[
+                 D_k(z)=P_{k,B}(z)-P_{k,C}(z)\ne0
+\]
+by the first input, and the corresponding lengths agree for $k\ge1$. At each disagreement between $\tau(B)$ and $\tau(C)$ the prefix lengths agree, as the two images coincide after identifying $B,C$. Write $p_j$ for the count row of the prefix preceding disagreement $j$ in $\tau(B)$. Its contribution to $D_{k+1}$ is $\delta_j z^{p_j L_k}D_k(z)$, with $\delta_j=1$ or $-1$ according to the order of $B,C$. Consequently
+\[
+ D_{k+1}(\e(Jt))=F(u_k,v_k)D_k(\e(Jt)),\qquad
+ F(u,v)=\sum_j\delta_j\e\big((p_j U)u+(p_j V)v\big).
+\]
+The nonvanishing of every $D_k$ verifies the hypothesis on the factors in Theorem~\ref{prod}.
+
+\section{Why the ratios must tend to zero}
+Take a weak limit $\mu$ of the squared moduli of the Fourier polynomials of the first $l$ signs divided by $l$, against normalized circle measure. The cap gives
+\[
+                  \int\|d\theta\|^{-2}\,d\mu(\theta)\ll_C d .
+\]
+Indeed multiplying the polynomial by a fixed geometric sum at step $d$ and integrating bounds the resulting limit by $C^2d$ by Parseval. Averaging over lengths of the geometric sum and applying Fatou gives the displayed estimate, with infinite integrand at a pole. On an arc of length $r$ centred at $\theta_0$, choose $1\le d\ll r^{-1/2}$ with $\|d\theta_0\|\ll\sqrt r$ by Dirichlet. The integrand is $\gg1/r$ on the arc, so $\mu(I)\ll_C |I|^{1/2}$. By the fixed-prime transversal theorem \cite[Theorem 19.1]{Singh} there is a positive-measure compact set $E$ with pairwise disjoint translates by distinct dyadic rationals modulo one.
+
+For completeness, for $q\mid g_k$ and $\omega=\e(\alpha)$ with $q\alpha=0$ in $\T$, the second input above gives
+\[
+ D_k(\omega z)P_k(z)-D_k(z)P_k(\omega z)
+              =c(z)(z^{L_{k,i}}-1)_i
+\]
+for a rational function $c$. Indeed the polynomial columns are linear combinations of the sample columns at $Z=z^q$, and the $B,C$ difference kills the length column. Concatenate all complete level-$k$ tiles in a long prefix after dropping the fixed untiled part. Every start measured from the first tile is a multiple of $q$, so the right side telescopes to $c(z)(z^{l'}-1)$ for the retained length $l'$. The discarded length is bounded at fixed $k$, leaving the same weak limit of normalized squared moduli by Cauchy--Schwarz. Dividing by the square root of the original length, the telescoping term tends uniformly to zero off any neighbourhood of the poles. Cauchy--Schwarz and atomlessness therefore give
+\[
+   |D_k(\e(\theta+\alpha))|^2\,d\mu(\theta)
+       = |D_k(\e(\theta))|^2\,d\mu_{\alpha}(\theta),
+       \qquad \mu_\alpha(S)=\mu(S+\alpha).
+\]
+
+Fix a positive odd $h$, take $k=n$, and use $\alpha=Jh/2^n$. This is allowed since $2^n\mid g_n$. For all sufficiently large $n$ these translates are distinct. Dividing by the squared denominator and integrating over $E$ shows
+\[
+   \sum_{n\text{ large}}\int_E
+       \left|\frac{D_n(\e(\theta+Jh/2^n))}{D_n(\e(\theta))}\right|^2
+        d\mu(\theta)\le1.
+\]
+Put $t=\theta/J$ using representatives in $[0,1)$, and take $\lambda$ to be the image of the normalized restriction to $E$. It satisfies the arc bound with $s=1/2$. In the ratios the initial factor $D_1$ contributes a ratio tending to one almost everywhere and the factors with $bk\ge n$ cancel exactly. Thus~\eqref{bad} holds with $k_0=1$. This contradicts Theorem~\ref{prod} and proves Theorem~\ref{main}.
+
+\begin{thebibliography}{5}
+\bibitem{Three}\href{https://devsingh05.github.io/math/progression-structures/Three.pdf}{A branching argument for three growing words}.
+\bibitem{Torsion}\href{https://devsingh05.github.io/math/progression-structures/Torsion.pdf}{A polynomial test on every sampled word}.
+\bibitem{Seven}\href{https://devsingh05.github.io/math/progression-structures/Seven.pdf}{Two different primes and seven-letter images}.
+\bibitem{Swap}\href{https://devsingh05.github.io/math/progression-structures/Swap.pdf}{How one swap spreads spectral mass over dyadic translates}.
+\bibitem{Singh} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Hexagon 2612.09297v1 (2026).
+\end{thebibliography}
+\end{document}

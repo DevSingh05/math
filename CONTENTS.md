@@ -75,6 +75,6 @@
 | 69 | [A sharp aspect ratio for square partitions with bounded boundary complexity](https://devsingh05.github.io/math/results/square-boundary-partitions/) | Geometry / Combinatorics | Proof | Exact certificates | Related prior work |
 | 70 | [Prescribing the full p-primary Tate–Shafarevich group](https://devsingh05.github.io/math/results/paired-sha/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
 | 71 | [Signed Jacobi indices in prime-power towers](https://devsingh05.github.io/math/results/jacobi-towers/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
-| 72 | [When scalene maximizers disappear in the inner area problem](https://devsingh05.github.io/math/results/sharp-inner-area/) | Geometry / Analysis | Proof | Lean 4 · selected steps | Related prior work |
+| 72 | [Inner area at fixed diameter and circumradius through every feasible depth](https://devsingh05.github.io/math/results/sharp-inner-area/) | Geometry / Analysis | Proof | Lean 4 · selected steps | Related prior work |
 | 73 | [Pairing signs and building words by substitution](https://devsingh05.github.io/math/results/progression-structures/) | Combinatorics / Number theory / Analysis / Probability | Partial result | Lean 4 · selected steps | Related prior work |
 | 74 | [The five-vertex minimum is attained](https://devsingh05.github.io/math/results/five-vertex-nieuwland/) | Geometry / Analysis | Partial result | Lean 4 · stated result | Related prior work |

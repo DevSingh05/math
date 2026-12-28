@@ -1,0 +1,1600 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=26mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+\hypersetup{pdftitle={Sharp inner areas at fixed diameter and circumradius in two ranges}}
+\title[Sharp inner areas in two ranges]{Sharp inner areas at fixed diameter and circumradius in two ranges}
+\subjclass[2020]{Primary 52A40, Secondary 52A10, 49Q10}
+\keywords{inner parallel body, Cheeger constant, diameter, circumradius, mixed area}
+\begin{document}
+\begin{abstract}
+For planar convex bodies of diameter one we maximize the area remaining after erosion by a disk, with circumradius $R$ prescribed. We prove a sharp bound at every depth up to $1/4$ for $1/2<R\le 0.56$. Near the Jung radius $1/\sqrt3$ a different bound becomes sharp, with two unit chords between circumcircle contacts. We determine the minimum Cheeger constant for $1/2<R\le0.5618$ and from a threshold near $0.5714958047$ through the Jung radius. A perturbation with four cuts rules out equilateral contact triples for every minimizer when $0.5646918\le R<1/\sqrt3$. For all radii we reduce area maximization to a finite list of candidate values using at most nine circular arcs. We do not identify the winning configurations throughout the intermediate range.
+\end{abstract}
+\maketitle
+
+\section{The two ranges}
+For a planar convex body $K$ write $d(K)$ and $R(K)$ for its diameter and circumradius. Let $B$ be the closed unit disk, and put
+\[
+ K_t=\{y:y+tB\subseteq K\},\qquad
+ M_R(t)=\max\{|K_t|:d(K)=1,\ R(K)=R\}.
+\]
+We take $1/2<R\le J_*=1/\sqrt3$ and $0\le t\le1/4$. At $R=1/2$ a disk is optimal by inclusion. Every circumcircle contact $V$ gives a constraint on the inner body, since $K\subseteq V+B$. In particular
+\begin{equation}\label{eq:constraints}
+ K_t\subseteq V+(1-t)B,\qquad d(K_t)\le 1-2t
+\end{equation}
+when $K_t$ is nonempty.
+
+The first edition \cite{First} solved the problem through $R=27/50$.
+Its proof separates six angular intervals attached to three contacts.
+They can overlap even when the candidate shape is well defined.
+We repair the comparison by adding a centrally symmetric body whose
+curvature density is concentrated on the overlaps. A different
+phenomenon occurs at larger radii. The area of the intersection of
+the three disks in \eqref{eq:constraints} is \emph{minimized} at
+the equilateral triple. Its maximum becomes feasible near $J_*$.
+
+\subsection{The equilateral model and its range}
+Use the parameters
+\[
+ q=\tfrac12-t,\qquad s=1-t,\qquad m=s/2,\qquad b=m/q,\qquad L=\pi/3.
+\]
+Where $b$ denotes this ratio it lies in $[1,3/2]$.
+For $0<x\le1/2$ set
+\begin{equation}\label{eq:angles}
+ c=\arcsin x,\qquad e=\arcsin(x/b),\qquad
+ R=P(x,b)=\frac{2\sqrt{b^2-x^2}+x/\sqrt3-\sqrt{1-x^2}}{4b-2}.
+\end{equation}
+Equivalently $R=s\cos e+m\sin e/\sqrt3-q\cos c$.
+For each fixed $b$, $P$ increases strictly from $1/2$ to
+$R_{\rm tr}(t)=\sqrt{s^2-q^2}-q/\sqrt3$. Indeed its numerator
+has $x$-derivative at least $1/\sqrt3-x/\sqrt{1-x^2}$.
+For fixed $x$ it is nonincreasing in $b$. The numerator is
+concave in $b$, and at $b=1$ the sign of the quotient derivative
+is the sign of $1/\sqrt{1-x^2}-2P(x,1)\le0$. Thus
+\eqref{eq:angles} determines $x,e,c$ uniquely up to the transition.
+Define
+\begin{equation}\label{eq:maximum}
+ A_R(t)=q^2(\pi-6c)+3s(se-R\sin e),\qquad X_0=951/2000.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+If $1/2<R\le P(X_0,b)$, then $M_R(t)=A_R(t)$. In particular
+the formula holds for $1/2<R\le14/25$ at every depth under
+consideration. It is attained even at constant width one.
+Up to isometry the only maximizing inner body is $E$ of
+Section~\ref{sec:model}. Write $V_i=R(\cos(2iL),\sin(2iL))$
+for $i=1,2,3$. Among bodies of diameter one, the equality cases
+are exactly those satisfying, after an isometry,
+\begin{equation}\label{eq:class}
+ \operatorname{conv}\big((E+tB)\cup\{V_1,V_2,V_3\}\big)\subseteq K\subseteq RB .
+\end{equation}
+If one requires an equilateral triple of circumcircle contacts,
+the same conclusions hold up to $R_{\rm tr}(t)$.
+\end{theorem}
+The uniform endpoint follows from $P(X_0,3/2)>0.56$ by squaring
+or by the rational check in Section~\ref{sec:boxes}.
+The Cheeger constant is $h(K)=\inf_{F\subseteq K,\ |F|>0}P(F)/|F|$,
+with measurable $F$ and perimeter $P(F)$ in the sense of De Giorgi.
+
+\begin{corollary}\label{cor:cheeger}
+For $1/2<R\le0.5618$ the minimum Cheeger constant at diameter one
+and circumradius $R$ is $1/t_R$. Here $t_R$ is the unique solution of
+$A_R(t_R)=\pi t_R^2$ in the range $0<t_R<1/4$ with
+$R\le P(X_0,m/q)$ at that depth. All minimizers are given by
+\eqref{eq:class} at $t=t_R$, with the same diameter condition.
+The minimum remains unchanged if constant width is required.
+\end{corollary}
+
+\subsection{What changes near the endpoint}
+Theorem~\ref{thm:terminal} gives the complementary sharp area formula
+for $R_{\rm end}(t)\le R\le J_*$. Corollary~\ref{cor:terminal}
+gives the Cheeger minimum there when $R\ge R_\dagger$, with
+$0.57149580470<R_\dagger<0.57149580471$. These bounds are attained
+by using two unit chords. Theorem~\ref{thm:instability} shows that
+even \emph{before} the equilateral model loses its free arcs the
+maximum can be strictly larger than $A_R(t)$.
+Theorem~\ref{thm:finite} reduces the entire problem to two angular
+parameters and gives a finite critical-value prescription, including
+in the interval between the explicit formulas.
+
+At zero depth the model is the classical nonagon of constant width.
+For the area problem at fixed diameter and circumradius see
+Hern\'andez Cifre \cite{HC}, and for Bonnesen's fixed-annulus
+problem see \cite[p.~416]{HL}. We claim no novelty at zero depth.
+Ftouhi, Masiello and Paoli \cite[Conjecture 6.3 and Fig.~18]{FMP}
+conjectured that the same nonagon minimizes $h$. Our earlier
+note \cite{Singh} gives perturbations in both directions.
+Delyon, Henrot and Privat \cite[Theorem 1.5]{DHP} maximize area at
+fixed diameter and inradius. Ftouhi, Masiello and Paoli
+\cite[Proposition 4.2]{FMP} apply that theorem to inner bodies.
+Section~\ref{sec:prior} compares this relaxation with the sharp results.
+
+\section{The equilateral model}\label{sec:model}
+All terminating decimals in inequalities below are exact rational numbers.
+For the construction we allow the whole range $0<x\le1/2$.
+Put $\delta=R-1/2$.
+Let $u(\theta)=(\cos\theta,\sin\theta)$. We use support functions $p(\theta)=\max_{x\in M}x\cdot u(\theta)$. A $2\pi$-periodic $C^1$ function $p$ that is piecewise $C^2$ with $p+p''\ge0$ on its pieces is a support function. Indeed the curve $pu+p'u'$ has derivative $(p+p'')u'$ there. The scalar product with each $u(\phi)$ is therefore maximal at $\theta=\phi$. The density $p+p''$ gives arc length per unit normal angle, with zero density on intervals corresponding to vertices.
+
+For $0<a\le3m/2$ define a profile $b_a(x)$ for $x\ge0$. If $a\le q$ it is zero. Otherwise put
+\begin{equation}\label{eq:profile}
+ z=\arcsin(a\sin e/q),\qquad
+ b_a(x)=q\big(1-\cos((z-x)_+)\big)-a\big(1-\cos((e-x)_+)\big),
+\end{equation}
+where $y_+=\max(y,0)$. At $a=q$ the same formula gives zero with $z=e$. On the active branch $a>q$,
+\[
+e<z\le\arcsin(3/4)
+\]
+since $a\sin e/q\le (3/2)x$. The function is $C^1$ with $b_a'(0)=0$ by $q\sin z=a\sin e$. On $[0,e]$ its derivative is $-(a\cos e-q\cos z)\sin x$, and on $[e,z]$ it decreases to zero. In particular $0\le b_a\le q(1-\cos z)<q$ on this branch.
+
+To define $E$, set
+\[
+ a_0=m(\cos e+\sin e/\sqrt3),\qquad b_0=2m\sin e/\sqrt3 .
+\]
+On $[0,L/2]$ put
+\[
+ f_0(\theta)=
+ \begin{cases}
+ a_0\cos\theta-m & 0\le\theta\le e,\\
+ b_0\cos(\theta+L) & e\le\theta\le L/2,
+ \end{cases}
+ \qquad g_0(\theta)=b_m(\theta).
+\]
+Extend to $[0,L]$ by $f_0(L-\theta)=-f_0(\theta)$, $g_0(L-\theta)=g_0(\theta)$, then evenly with period $2L$. Define $E$ by the support
+\begin{equation}\label{eq:model}
+ p_0=q+f_0-g_0 .
+\end{equation}
+
+\begin{lemma}\label{lem:model}
+The body $E$ has area $A_R(t)$, diameter $2q$ and inradius $s-R$. The convex hull on the left of \eqref{eq:class} has diameter one and lies in a body $C\subseteq RB$ of constant width one and circumradius $R$.
+\end{lemma}
+\begin{proof}
+The two pieces of $f_0$ agree in value and derivative at $e$ by the angle addition formulas, and $f_0(L/2)=0$. Thus $p_0$ is $C^1$. Direct differentiation gives
+\[
+ p_0+p_0''=
+ \begin{cases}
+ 0 & 0<\theta<c,\\
+ q & c<\theta<L-c,\\
+ 0 & L-c<\theta<L-e,\\
+ s & L-e<\theta<L .
+ \end{cases}
+\]
+The third interval disappears at $t=0$ and the second at $c=L/2$. Interpret formulas for collapsed pieces by continuity. This proves the support assertion. On the first, second and last intervals the respective formulas for $p_0$ are
+\[
+ X\cos\theta,\qquad q+b_0\cos(\theta+L),\qquad
+ s-R\cos(L-\theta),\qquad X=m\sin e/\sqrt3+q\cos c .
+\]
+The area is $\tfrac12\int_0^{2\pi}p_0(p_0+p_0'')\,d\theta$. The cosine on the second interval integrates to zero by reflection, giving \eqref{eq:maximum}.
+
+The support decreases on $[0,L]$. On the third interval its derivative solves $y''+y=0$ with negative endpoint values, hence is negative by sine interpolation on an interval of length less than $\pi$. The minimum $s-R$ occurs at three equally spaced normals. Their sum is zero, so summing their support inequalities for any inscribed disk proves optimality of $(s-R)B$. The widths are $2q-2g_0$, attaining $2q$ at $L/2$ even if the second interval collapses.
+
+For the outer body $C$ take
+\[
+ p_C(\theta)=\tfrac12+f_0(\theta)+g_0(\theta)
+ \quad(0\le\theta\le L/2),\qquad p_C(L-\theta)=1-p_C(\theta)
+\]
+on the first sector, then extend evenly with period $2L$. On $[0,e]$ this is $R\cos\theta$ by \eqref{eq:angles}. On $[e,c]$ it is $R\cos\theta+s(1-\cos(\theta-e))$, as follows by expanding the cosines. It is $C^1$, with curvature density $0,s,1/2$ on the successive intervals cut by $e,c$ in the first half-sector. Reflection replaces each value by its complement in one, preserving nonnegativity. Thus $C$ has constant width one. Both $f_0$ and $g_0$ are nonincreasing on the first half-sector, so $p_C$ decreases on $[0,L]$. The maximum $R$ is attained at the directions of the three vertices $V_i$, which belong to $C$. Thus $C\subseteq RB$ and $R(C)=R$.
+
+On the first half-sector $p_C-p_0-t=2g_0\ge0$ and on the second it is zero. Hence $E+tB\subseteq C$. The indicated hull lies in $C$ and has diameter one because $d(E+tB)=2q+2t=1$.
+\end{proof}
+
+At positive depth these outer bodies are distinct. For $e<\theta<c$ the hull has support $\max(R\cos\theta,p_0(\theta)+t)$, strictly less than $p_C(\theta)$ by the two formulas above. At zero depth $c=e$ and $C=E$ has constant width one.
+
+\section{A comparison body for three contacts}\label{sec:comparison}
+Center the circumcircle of $K$ at the origin. Three of its contact points $Ru_i$ with $K$ form a triangle containing the origin in its interior. Indeed the center lies in the convex hull of the contact points, since otherwise strict separation permits a small shift reducing the enclosing radius. Apply Carath\'eodory's theorem and use $2R>1$ to exclude an antipodal pair. Choose weights
+\begin{equation}\label{eq:weights}
+ \sum_{i=1}^3 w_i u_i=0,\qquad \sum_{i=1}^3 w_i=3,\qquad w_i>0 .
+\end{equation}
+The strict triangle inequality gives $w_i<3/2$. Set $U=\sum_i(w_i-1)^2$.
+
+
+For distinct $i,j,k$ let $\pi-\ell_k$ be the gap between $u_i,u_j$
+avoiding $u_k$. The gaps are less than $\pi$ and $\sum_k\ell_k=\pi$.
+The antipodes interlace the three directions. Thus consecutive
+signed directions from indices $i,j$ have separation $\ell_k$.
+Taking determinants in \eqref{eq:weights} gives
+$w_i=3\sin\ell_i/\sum_j\sin\ell_j$.
+Write
+\[
+ \alpha=\min_i\ell_i,\quad z_i=\arcsin(w_i x),\quad
+ z=\max_i z_i,\quad r_i=\max(e,z_i),
+\]
+\[
+ o_k=(z_i+z_j-\ell_k)_+,\quad O=\sum_k o_k.
+\]
+Here $x\le X_0$ unless the contacts are equilateral. In the
+equilateral case $z_i=c$, $\ell_i=L$, and $O=0$ even at $x=1/2$.
+
+\begin{lemma}\label{lem:boxes}
+For $0<x\le X_0$ one has $\sin z<0.64$, $e+z<\alpha$,
+$O<1/5$ and $A_R(t)>2.46q^2$. For $U>0$, put
+\[
+ k=\max\left(\tfrac12,1+\frac{4(w_1-1)(w_2-1)(w_3-1)}U\right).
+\]
+Then
+\begin{equation}\label{eq:loss}
+ \begin{aligned}
+ &4\sqrt3\,k+\frac{32x}{9}-4\tan z
+ -\frac{2\sum_i o_i^3}{3x^2 U}\\
+ &\qquad -\frac{2}{2.46}\max\left\{\frac{O^2}{x^2 U},
+          \frac83(\sec z-1)^2\right\}>\frac35 .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+The scalar proof, including the complete finite test, is in
+Section~\ref{sec:boxes}. Notice that $z\ge c\ge e$.
+The intervals of half-length $r_i$ about $\pm u_i$ may overlap.
+But a core of half-length $e$ meets no other interval in its
+interior. Only neighboring tails can overlap, since each
+half-length is less than the minimum center spacing. Each
+$o_k$ is the length of two antipodally paired overlaps if positive.
+There are no triple overlaps. For the equilateral case at $x=1/2$
+the intervals can touch at their endpoints, which is harmless.
+
+\subsection{Repairing the curvature}
+On the core about $u_i$ set $\lambda=mw_i$ and on its antipode
+set $\lambda=-mw_i$. Elsewhere set $\lambda=0$.
+At each signed direction place the even profile $b_{mw_i}$
+of \eqref{eq:profile} as a function of the absolute angular
+offset. Denote their sum by $g$. Let $\eta$ be $q$ on the
+double-covered tails and zero elsewhere. Values at endpoints do
+not affect the argument. Integrals without limits are over a full
+turn. The function
+\[
+ l(\theta)=\frac14\int|\sin(\theta-\phi)|\,\eta(\phi)\,d\phi
+\]
+is antipodally even and satisfies $l+l''=\eta$ almost everywhere,
+by the derivative jumps of size two at zero and $\pi$.
+It is $C^1$ and piecewise $C^2$. In particular
+$0\le l\le qO/2$ and $\int l=\int\eta=2qO$.
+
+Since $\int\lambda u=0$ by balance, the equation
+$f''+f=-\lambda$ has an antipodally odd periodic $C^1$ solution.
+Indeed $-\int_0^\theta\lambda(\phi)\sin(\theta-\phi)\,d\phi$
+has matching values and derivatives at $0,2\pi$. Take its
+half-difference under the antipodal shift. The remaining first
+harmonic is a translation.
+
+The trial body $M$ has support $p=q+f-g+l$. The point of the
+correction is the identity
+\begin{equation}\label{eq:density}
+ q-g-g''+\eta=|\lambda|+\beta,\qquad
+ p+p''=|\lambda|-\lambda+\beta
+\end{equation}
+with $\beta$ antipodally even and nonnegative. On a single active
+profile $q-g-g''$ is $mw_i$ on the core and zero on the tails.
+On inactive cores the residual is $q-mw_i\ge0$. Off all profiles
+and cores the residual is $q$. On the overlap of two tails,
+$q-g-g''=-q$, exactly canceled by $\eta$.
+Thus the support test applies. At most two profiles contribute,
+each bounded above by $q(1-\cos z)$, so the widths
+$2(q-g+l)$ are positive. They are at most $2q(1+O/2)$.
+For equal weights choose $f=f_0$ in the model orientation.
+Then $M=E$.
+
+For any convex body $J$ satisfying
+\begin{equation}\label{eq:relax}
+ d(J)\le2q,\qquad J\subseteq Ru_i+sB\quad (i=1,2,3),
+\end{equation}
+use mixed area and Minkowski's inequality
+\cite[Chapters 5 and 7]{Schneider},
+\[
+ 2V(M,J)=\int p_J(p+p''),\qquad V(M,J)^2\ge |M|\,|J|.
+\]
+Equality in the inequality requires a positive homothety and
+translation. Put
+\[
+ G=\int g,\qquad H=\int\lambda f,\qquad
+ Q=\sum_j\int((g_j')^2-g_j^2),
+\]
+where $g_j$ are the six individual profiles. Subscripts $0$
+indicate the equilateral case, and $A=A_R(t)$.
+
+\begin{lemma}\label{lem:mixed}
+Writing $D_G=G-G_0-2qO$, one has
+\[
+ \begin{aligned}
+ V(M,J)&\le A-qD_G/2,\\
+ |M|&\ge\pi q^2-q(G-2qO)-(Q+H)/2-2q^2\sum_i(o_i-\sin o_i).
+ \end{aligned}
+\]
+Both estimates are equalities for $M=J=E$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:density} pair antipodes to bound $\int\beta p_J$
+by $q\int\beta$. At offset $v$ from $-u_i$ the disk constraint
+gives $p_J\le s-R\cos v$.
+The negative cores support $|\lambda|-\lambda$. Since $s-q=1/2$
+and $\sum w_i=3$, it follows that
+\[
+ 2V(M,J)\le 2\pi q^2-q(G-2qO)-6m\int_{-e}^e(R\cos v-1/2)\,dv .
+\]
+For $M=J=E$ the widths are $2q$ wherever $\beta>0$, and each
+negative core has tight disk support. Subtracting gives the first
+estimate.
+
+For the second estimate expand $2|M|=\int(p^2-(p')^2)$.
+The odd terms contribute $-H$ by integration by parts.
+On an overlap of length $o$ each profile has integral
+$q(o-\sin o)$ and satisfies $g_j+g_j''=q$. For a pair,
+integrating by parts on the full circle gives
+$\int(g_i'g_j'-g_i g_j)=-q^2(o-\sin o)$ on accounting for
+their common support. Thus
+\[
+ \int((g')^2-g^2)=Q-4q^2\sum_i(o_i-\sin o_i),\qquad
+ \int g\eta=4q^2\sum_i(o_i-\sin o_i).
+\]
+The correction contributes $2q\int l-2\int g\eta+\int l\eta$
+to twice the area. Dropping the last nonnegative integral
+gives the result.
+\end{proof}
+
+\section{The cost of unequal weights}
+
+\begin{lemma}\label{lem:odd}
+For $U>0$ one has
+\[
+ H_0-H\ge 4\sqrt3\, k q^2x^2 U + 4m^2(e-\sin e\cos e)U .
+\]
+\end{lemma}
+\begin{proof}
+Let $\kappa$ be twice the area of the triangle with side lengths $w_i$. Its directed sides can be taken as $w_i u_i$ by balance. We claim that
+\begin{equation}\label{eq:odd}
+ H=8m^2\sin^2 e\,\kappa-2m^2(2e-\sin(2e))\sum_i w_i^2 .
+\end{equation}
+Choose a half-turn with endpoints outside the six cores. It contains exactly three cores, one for each $i$. On this half-turn $\int\lambda u=0$ since the integrand repeats antipodally. Using the sine integral for $f$ from the left endpoint, its homogeneous part drops out, giving
+\[
+ H=-2\iint_{x<y}\lambda(x)\lambda(y)\sin(y-x)\,dx\,dy
+\]
+with both angles in the chosen half-turn. For each single interval the integral of the sine over its ordered pairs is $2e-\sin(2e)$. For two distinct intervals in order, the integral with weights is the determinant of their vectors $\int\lambda u$. These vectors are the $2m\sin e\,w_i u_i$ in the induced order, independent of the signs of the intervals. They sum to zero. By interlacing, the signs of $\lambda$ alternate. Thus the three determinants in order $(1,2),(1,3),(2,3)$ after relabeling have signs $-,+,-$ and common magnitude $4m^2\sin^2 e\,\kappa$. This proves \eqref{eq:odd}.
+Put $y_i=3-2w_i$. Heron's formula gives
+$\kappa=(\sqrt3/2)\sqrt{y_1y_2y_3}$. By the arithmetic-geometric
+mean inequality on pair products, whose sum is $3-2U$,
+\[
+ \sqrt{y_1y_2y_3}\le (1-2U/3)^{3/4}\le 1-U/2.
+\]
+There is a second useful estimate. Expand the product as
+$1-2U-8\prod_i(w_i-1)$ and bound its square root by the tangent
+at one. Taking the better estimate gives
+$\kappa_0-\kappa\ge(\sqrt3/2)kU$.
+Substitute in \eqref{eq:odd} and use $\sum_i w_i^2=3+U$.
+\end{proof}
+
+\begin{lemma}\label{lem:even}
+The profile integrals satisfy
+\[
+ \begin{aligned}
+ Q-Q_0&\le 4m^2(\sin^2 e\tan z-e+\sin e\cos e)U,\\
+ 0\le G-G_0&\le4qx(\sec z-1)\sqrt{2U/3}.
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+For one profile on the half-line let
+\[
+ I(a)=\int_0^\infty b_a(x)\,dx,\qquad
+ D(a)=\int_0^\infty\big((b_a'(x))^2-b_a(x)^2\big)\,dx .
+\]
+For $a>q$ put $v=\arcsin(a\sin e/q)$. Then we have $dv/da=\sin e/(q\cos v)$. Integration in \eqref{eq:profile} gives
+\[
+ I(a)=qv-ae,\qquad I'(a)=\sin e/\cos v-e .
+\]
+On the active branch, writing $v=\arcsin(a\sin e/q)$, this
+derivative is at least $\tan e-e\ge0$ and is increasing. Thus
+$I$ is convex across the threshold $a=q$. Up to the largest
+argument used it is Lipschitz with constant
+$\sin e(\sec z-1)$, since $v\le z$.
+In $G-G_0=4\sum_i(I(mw_i)-I(m))$, use convexity for the lower
+bound. For the upper bound keep just the positive weight
+increments. Their sum in units of $m$ is at most $\sqrt{2U/3}$
+by Cauchy--Schwarz, subtracting the mean from the indicator
+of the positive indices before applying the inequality.
+
+Write $\dot b_a$ for the derivative in $a$. On $(0,v)$, apart from $e$,
+\[
+ -b_a''-b_a=a\,\mathbf 1_{\{x<e\}}-q ,
+\]
+where $\mathbf 1$ denotes an indicator. Both $b_a$ and $b_a'$ vanish at $v$, so differentiating the energy gives no moving endpoint term. Integrate by parts using $b_a'(0)=\dot b_a'(0)=0$ and continuity of the first derivatives at $e$ to obtain
+\[
+ D'(a)=2\int_0^v b_a(-\dot b_a''-\dot b_a)\,dx
+      =2\int_0^e b_a(x)\,dx .
+\]
+On $[0,e]$ we have $\dot b_a=q\sin(v-x)\,dv/da-(1-\cos(e-x))$. Integrating this expression gives
+\[
+ D''(a)=2\big(\sin^2e\tan v-e+\sin e\cos e\big).
+\]
+The latter bracket lies between $\tan e-e$ and
+$\sin^2 e\tan z-e+\sin e\cos e$ on the active range.
+The expression for $D'$ tends to zero at the threshold, so $D'$
+is continuous there. Consequently the upper bound for $D''$
+gives a quadratic Taylor upper bound across the threshold as well.
+In $Q-Q_0=4\sum_i(D(mw_i)-D(m))$ the linear terms at $m$
+cancel. This proves the claim.
+\end{proof}
+
+\section{Stability and equality}
+\begin{proposition}\label{prop:deficit}
+Suppose $0<x\le X_0$. Choose any triple of circumcircle contacts
+whose triangle contains the center, and $w_i$ as in \eqref{eq:weights}.
+Then
+\[
+ A_R(t)-|K_t|\ge\frac{m^2e^2}{6}\sum_i(w_i-1)^2 .
+\]
+\end{proposition}
+\begin{proof}
+Let $J=K_t$ have interior and $U>0$. The mixed area is positive,
+so Lemma~\ref{lem:mixed} and Minkowski's inequality give
+\[
+ \begin{aligned}
+ |M|(A-|J|)&\ge |M|A-(A-qD_G/2)^2\\
+ &\ge\frac A2\left[H_0-H-(Q-Q_0)-4q^2\sum_i(o_i-\sin o_i)
+            -\frac{q^2 D_G^2}{2A}\right].
+ \end{aligned}
+\]
+Use $D_G^2\le\max((G-G_0)^2,4q^2O^2)$ and
+$o_i-\sin o_i\le o_i^3/6$. Also
+$e-\sin e\cos e\ge(2/3)\sin^3 e$ by differentiation, and
+$\sin e=x/b\ge2x/3$. Lemmas~\ref{lem:odd} and~\ref{lem:even}
+therefore bound the bracket divided by $q^2x^2U$ below by
+the left side of \eqref{eq:loss}. It exceeds $3/5$.
+By isodiametry $|M|\le\pi q^2(1+O/2)^2$. Hence the deficit is
+at least
+\[
+ \frac{0.3\cdot2.46}{\pi(1.1)^2}\,q^2x^2 U
+ \ \ge\ m^2 e^2 U/6 ,
+\]
+since $e\le c\le\arcsin X_0<1/2$ and $\sin e\ge23e/24$.
+For zero inner area use $A>2.46q^2$, $U\le3/2$, $m\le3q/2$.
+For $U=0$ the comparison $M=E$ gives $|J|\le A$ directly,
+even through $x=1/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:deficit} and the equal-weight comparison we have $|K_t|\le A$, and equality requires $U=0$. The contacts must therefore be equilateral, since three unit vectors with sum zero are equally spaced. Rotate to the model orientation and take $M=E$. Equality in Minkowski's inequality and equality of areas give $K_t=E+y$ for some vector $y$. The three disk constraints are tight for $E$ at the normals $-V_i/R$. Hence $y\cdot(-V_i/R)\le0$ for each $i$. These normals sum to zero and span the plane, so $y=0$.
+
+This gives \eqref{eq:class} by convexity. Conversely any body of diameter one satisfying \eqref{eq:class} has circumradius $R$ and contains $E+tB$. Its inner body contains $E$ and hence has maximal area. Lemma~\ref{lem:model} supplies such a body of constant width.
+\end{proof}
+
+By \cite[Theorem 1]{KLR}, in the convention of
+\cite[proof of Lemma 2.9]{FMP}, $1/h(K)$ is the unique positive
+root of $|K_t|=\pi t^2$. The open and closed inner sets have
+equal area at depths below the inradius.
+
+\begin{proof}[Proof of Corollary~\ref{cor:cheeger}]
+For fixed $R$ the allowed depths $R\le P(X_0,m/q)$ form an
+initial interval by monotonicity. On it $A_R$ is continuous by
+\eqref{eq:angles} and nonincreasing as the maximum over one class
+of decreasing inner areas. At zero it is positive. For $R\le0.56$
+it is strictly below $\pi/16$ at $1/4$ by isodiametry since $E$
+has nonconstant widths there.
+
+To reach the larger endpoint, take $x=X_0$ and vary $q$ from
+$1/4$ to $33/125$. Along this curve write
+\[
+ r(q)=\sqrt{s^2-4q^2x^2}+qx/\sqrt3-q\sqrt{1-x^2},\qquad s=q+1/2.
+\]
+At $q=33/125$ we have $r>0.5618$ and
+$A_{r(q)}(1/2-q)-\pi(1/2-q)^2<-47/10^6$.
+These signs follow by the interval procedure in
+Section~\ref{sec:terminalcheeger}, implemented in \texttt{bracket.py}.
+The difference is increasing throughout this short interval.
+Indeed the derivative of $q^2(\pi-6c)+3s^2e-6qxr(q)$ is
+\[
+ 2q(\pi-6c)+6se+3x/\cos e-6xr(q)-6qx r'(q).
+\]
+It is positive since $e>0.31$, $r(q)<0.58$ and $r'(q)<1$
+by direct differentiation. Thus even when the range of proved
+depths stops before $1/4$, its last depth gives a negative
+difference for $R\le0.5618$. Existence and uniqueness of the
+root follow, and comparison at that depth gives the assertion.
+\end{proof}
+
+\section{The interval certificate}\label{sec:boxes}
+\begin{proof}[Proof of Lemma~\ref{lem:boxes}]
+Substitution in \eqref{eq:maximum} and
+$e-\sin e\cos e\ge(2/3)\sin^3e$ give
+\[
+ \frac{A}{q^2}
+ =\pi-6(c-\sin c\cos c)+12b^2(e-\sin e\cos e)-2\sqrt3 x^2
+ \ge\pi-6(c-\sin c\cos c)+\frac{16}3x^3-2\sqrt3 x^2 .
+\]
+The lower expression decreases since its derivative is
+$-12x^2/\sqrt{1-x^2}+16x^2-4\sqrt3 x<0$. At $X_0$ it exceeds
+$2.46$ as checked below.
+
+The contact chords give $2R\cos(\alpha/2)\le1$.
+For $x\le0.15$, \eqref{eq:angles} gives
+$R\ge P(x,3/2)\ge1/2+x/10$ by rationalizing
+$\sqrt{9-4x^2}-3\ge-4x^2/5$ and using $1-\sqrt{1-x^2}\ge0$.
+Thus $\alpha\ge4\sqrt{x/10}/(1+x/5)>3.1x$.
+We have $r_i\le\arcsin(1.5x)<1.54x$ by integration, so $O=0$.
+In \eqref{eq:loss} use $k\ge1/2$, $\tan z<0.24$ and
+$\sec z<1.03$. This proves all assertions for these $x$.
+
+For clarity we specify the remaining certificate in detail.
+The program \texttt{Caps.py} uses integer endpoints in units of
+$10^{-14}$, rounding outwards at each operation. The square root
+of an endpoint $n$ in these units uses the integer square root
+of $10^{14}n$ and the next integer. It encloses $\pi$ by
+Machin's identity with 16 and 17 terms for each arctangent,
+and sine on $[0,2.1]$ by its 13- and 14-term alternating sums,
+including the maximum one for intervals crossing $\pi/2$.
+For an arcsine upper bound, bisect $[0,1]$ on the integer grid,
+keeping the right endpoint only when its sine is certified
+larger than the argument. The left endpoint need not be certified.
+All comparisons below require strictly separated intervals.
+
+On $0.15\le x\le X_0$ the smallest possible radius exceeds
+$1/(2\cos(0.28))$, so $\alpha>0.56$. The identity
+\[
+ w_i=\tfrac32(1-\tan(\ell_j/2)\tan(\ell_k/2))
+ \le \frac{3\cos\alpha}{1+\cos\alpha}
+\]
+follows by dividing $\sin\ell_i$ by the sum of sines.
+The routine \texttt{cores} starts with $[0.15,X_0]\times[1,3/2]$
+in $(x,b)$. At each box use the smallest $x$ and largest $b$
+for the radius lower bound $R_-$, and set
+$y=1/(2R_-^2)-1\ge\cos\alpha$.
+Use $p=x_{\max}/b_{\min}$ and $v=3x_{\max}y/(1+y)$ as
+upper bounds on $\sin e$ and $\sin z$. Test
+\[
+ \sqrt{1-p^2}\sqrt{1-v^2}-pv>y .
+\]
+This implies $e+z<\alpha$. Bisect inconclusive boxes, alternating
+$x$ and $b$, starting with $x$. All 23 leaves pass by depth seven.
+
+For the remaining checks order the gaps and use
+\[
+ \ell_1=\alpha,\qquad \ell_2=\alpha+\tfrac12 u(\pi-3\alpha),
+ \qquad \ell_3=\pi-\ell_1-\ell_2.
+\]
+The routine \texttt{overlaps} starts with
+$[0.56,\pi/3]\times[0,1]$ in $(\alpha,u)$, using the upper
+enclosure at the right. Bilinearity bounds each gap by its
+corner values. Enclose the weights by their sine ratios.
+On each box with right endpoint $\alpha_+$ bound $x$ above
+by $X_0$ and the constraint
+$P(x,3/2)\le1/(2\cos(\alpha_+/2))$.
+Bisect the integer grid to retain an upper bound $\bar x$,
+lowering it only upon a certified violation.
+For fixed angles it suffices to substitute $\bar x$ for $x$.
+Indeed $\tan z=xw_{\max}/\sqrt{1-x^2w_{\max}^2}$ has derivative
+at least one, so $32x/9-4\tan z$ decreases.
+Each $o_i/x$ is nondecreasing by convexity of arcsine, and the
+other adverse terms are also nondecreasing.
+
+Check $\sin z<0.64$, $O<1/5$ and \eqref{eq:loss}, using the
+upper enclosures for the three $z_i$ to bound each overlap.
+When all three overlaps vanish use $k\ge1/2$ and drop the
+zero ratios without dividing by $U$. Otherwise require a
+positive lower bound on $U$ and use both bounds defining $k$.
+Bisect inconclusive boxes in $\alpha$ when five times its
+interval length exceeds that of $u$, and in $u$ otherwise.
+All 559 leaves pass by depth 18. In both routines the children
+share the splitting endpoint, so the verification includes
+every box boundary.
+\end{proof}
+\section{The terminal range}\label{sec:terminal}
+
+Near the Jung radius the three contact disks alone give a sharp upper
+bound.  Their intersection has \emph{least} area for an equilateral
+triple.  The largest area occurs when two contact chords have length
+one.  The diameter of this last intersection determines exactly when
+the bound can be attained.
+
+Throughout this section let $1/2<R\le J_*=1/\sqrt3$ and
+$0\le t\le1/4$, with $s=1-t$, $q=1/2-t$ and $L=\pi/3$.  Put
+\[
+ a=\arcsin\frac1{2R},\qquad
+ \alpha(t)=\arcsin\frac1{2s}+\arcsin\frac qs,\qquad
+ R_{\rm end}(t)=\frac1{2\sin\alpha(t)} .
+\]
+The two arguments in the sum defining $\alpha$ are $x=1/(2s)$
+and $1-x$.  The sum of their squares is less than one, so $\alpha<\pi/2$.
+As $x$ increases from $1/2$ to $2/3$, strict convexity of the arcsine
+shows that $\alpha$ increases strictly from $L$.  Hence
+$R_{\rm end}$ decreases strictly from $J_*$.
+
+For $0\le v\le\pi/2$ define
+\begin{equation}\label{eq:terminalradial}
+ \begin{aligned}
+ X(v)&=\sqrt{s^2-R^2\sin^2v}-R\cos v,\\
+ \Phi(v)&=\int_0^v X(u)^2\,du\\
+ &=s^2\big(v-\arcsin((R/s)\sin v)\big)-R\sin v\,X(v).
+ \end{aligned}
+\end{equation}
+The last identity follows by differentiation.  Write
+\begin{equation}\label{eq:terminalarea}
+ T_R(t)=2\Phi(a)+\Phi(\pi-2a).
+\end{equation}
+
+\begin{theorem}\label{thm:terminal}
+For every planar convex body $K$ with $d(K)=1$ and $R(K)=R$,
+\[
+ |K_t|\le T_R(t).
+\]
+The bound is attained if and only if $R_{\rm end}(t)\le R\le J_*$.
+In this range choose three points $V_i$ on the circle of radius $R$
+about zero with successive angular gaps $2a,2a,2\pi-4a$.  Put
+\begin{equation}\label{eq:terminalhull}
+ F=\bigcap_{i=1}^3(V_i+sB),\qquad
+ H=\operatorname{conv}\big((F+tB)\cup\{V_1,V_2,V_3\}\big).
+\end{equation}
+Up to isometry the unique maximizing inner body is $F$.
+After the same alignment, the maximizing outer bodies are exactly the convex bodies of diameter
+one containing $H$, all of which lie in $RB$.  The maximum is attained
+even among bodies of constant width one.
+\end{theorem}
+
+\subsection{Completion and realization}\label{sec:terminalcompletion}
+
+We give the short Euclidean completion argument, including the
+containment needed to preserve the circumradius.
+
+\begin{lemma}\label{lem:completion}
+Every planar convex body $H$ of diameter one is contained in a body
+of constant width one.  If $(1-R)B\subseteq H$, every extension of
+diameter one lies in $RB$.
+\end{lemma}
+\begin{proof}
+A point $y\ne0$ in such an extension has distance $|y|+1-R$
+from $-(1-R)y/|y|$, proving the containment.
+By Zorn's lemma take a maximal set $C$ of diameter one containing $H$,
+using unions as upper bounds for chains.  Maximality gives
+$C=\bigcap_{y\in C}(y+B)$, so $C$ is compact and convex.
+
+Let $n$ be an outer unit normal at $p\in\partial C$.  The set
+$S=\{p-y:y\in C,\ |p-y|=1\}$ is compact and nonempty, since otherwise
+all the disk inequalities would be uniformly strict at $p$.
+For $z\in\operatorname{int}C$ and $v\in S$, expanding
+$|z-p+v|\le1$ gives $2v\cdot(p-z)\ge |p-z|^2$.
+Thus $\operatorname{conv}S$ stays away from zero and the cone
+generated by $S$ is closed.  It contains $n$.  Indeed, otherwise
+separation gives $w\cdot n>0$ and $w\cdot v\le0$ for $v\in S$.
+Adding a small positive multiple of $z-p$ to $w$ makes the latter
+inequalities uniformly strict while preserving the former.
+Then $p+\epsilon w\in C$ for sufficiently small $\epsilon>0$.
+To see this, expand $|p-y+\epsilon w|^2$ for all $y\in C$.
+The linear coefficient is uniformly negative near the active centers,
+and the constant term is uniformly less than one away from them.
+This contradicts support at $p$.
+
+Write $n=\sum_i c_iv_i$ with $v_i\in S$ and $c_i\ge0$.
+Then $\sum_i c_i\ge1$.  For every $y\in C$ we have
+$|p-y-v_i|\le1$, since $p-v_i\in C$.  Therefore
+\[
+ 2n\cdot(p-y)\ge\sum_i c_i|p-y|^2\ge |p-y|^2 .
+\]
+It follows that $|p-n-y|\le1$ for all $y\in C$, so $p-n\in C$.
+This gives width one in every direction.
+\end{proof}
+
+Consider any triple $V_i$ on the circle of radius $R$ about zero,
+with zero interior to its triangle and all chords of length at most
+one.  Define $F,H$ by \eqref{eq:terminalhull} for this triple.
+Since $s>R$, we have $(s-R)B\subseteq F$.  If $d(F)\le2q$, then
+$d(F+tB)\le1$ and $F+tB\subseteq V_i+B$ for each $i$.
+Consequently $d(H)\le1$, as convexification preserves diameter.
+In fact $d(H)=1$, since $(1-R)B\subseteq H$ and the point of this
+disk opposite any $V_i$ is at distance one from it.
+Lemma~\ref{lem:completion} now applies.  Every diameter-one extension
+$K$ of $H$ has circumradius $R$.  Indeed, positive weights of sum
+one averaging the $V_i$ to zero give weighted mean $R^2+|z|^2$
+for their squared distances from any $z$.  Moreover $F\subseteq K_t$
+by construction, and $K_t\subseteq F$ since $K\subseteq V_i+B$.
+Thus the entire intersection is realized, also at constant width.
+
+\subsection{The three disks}\label{sec:terminaldisks}
+
+Let $2A_i$ be the successive angular gaps of the triple.  They are
+less than $\pi$ and the chord bound gives
+\[
+ \sum_i A_i=\pi,\qquad 0<A_i\le a.
+\]
+On a ray making angle $v$ with the nearest of the directions
+$-V_i/R$, the radial function of $F$ is $X(v)$.  Indeed, the most
+restrictive disk on that ray has boundary at the positive root of
+$\rho^2+2R\rho\cos v+R^2=s^2$.  The directions $-V_i/R$ have the
+same gaps as the contacts.  Each gap contributes $\Phi(A_i)$ to the
+polar area integral, half from each end.  Also
+\[
+ X'(v)=\frac{R\sin v\,X(v)}{\sqrt{s^2-R^2\sin^2v}}>0
+ \qquad (0<v<\pi/2).
+\]
+In particular $\Phi$ is strictly convex.  The possible triples of
+angles form the convex hull of the permutations of $(a,a,\pi-2a)$,
+since the nonnegative numbers $a-A_i$ sum to $3a-\pi$ and $a<\pi/2$.
+We obtain
+\begin{equation}\label{eq:terminalconvexity}
+ 3\Phi(L)\le |F|=\sum_i\Phi(A_i)\le T_R(t).
+\end{equation}
+Equality on the left requires all $A_i=L$, and on the right a
+permutation of $(a,a,\pi-2a)$.
+
+The three vertices of $F$ are on the bisectors of the gaps between
+the directions $-V_i/R$, at distances $X(A_i)$ from zero.
+There the two active circles meet transversely since the distance
+of their distinct centers is less than $2s$.  Elsewhere the boundary
+is locally an arc of one circle.  If a diametral pair $P,Y$ has $P$
+in an open arc centered at $V_i$, then $V_i=Y$ or $V_i$ is strictly
+between $P$ and $Y$.  Indeed, for $Y\ne V_i$ the squared distance
+from $Y$ on this circle has a local maximum only at the point opposite
+the direction of $Y-V_i$.  In particular, when all three centers
+lie outside $F$, every diameter joins vertices.
+
+\begin{proof}[Proof of Theorem~\ref{thm:terminal}]
+Center the circumcircle of $K$ at zero.  Three contacts have zero
+strictly inside their triangle.  To recall why, strict separation
+of zero from the convex hull of all contacts would allow a small
+shift of the center reducing the radius, by compactness.
+Carath\'eodory's theorem now gives the triple, since $2R>1$ excludes
+antipodal contacts.  For this triple $K_t\subseteq F$ and, when
+nonempty, $d(K_t)\le1-2t$ by $K_t+tB\subseteq K$.
+Equation~\eqref{eq:terminalconvexity} proves the upper bound.
+Equality forces the stated gaps and $K_t=F$, since a proper closed
+convex subset of a convex body omits positive area.
+
+For the stated gaps the two vertices of radius $X(a)$ are separated
+by angle $2a$, so their distance is $D=2X(a)\sin a$.  This is the
+largest vertex distance.  Each of the other two angles is
+$\pi-a\in(\pi/2,2a]$, and each radius is at most $X(a)$.
+For obtuse angles the chord length increases in both radii and
+in the angle, by the cosine rule.
+With $\beta=\arcsin(1/(2s))<a$ we have
+\[
+ X(a)=s\cos\beta-\tfrac12\cot a,\qquad
+ D=2s\sin(a-\beta).
+\]
+Thus $D\le2q$ is necessary and is equivalent to $a\le\alpha(t)$,
+or $R\ge R_{\rm end}(t)$.
+
+Suppose this condition holds.  At positive depth each $V_i$ lies
+outside $F$ since it is incident with a unit chord and $s<1$.
+The open arc argument gives $d(F)=D$.  In particular,
+\[
+ \max_{y\in F+tB}|y|=X(a)+t\le \frac{q}{\sin a}+t
+ =2Rq+t=R-(2R-1)t<R .
+\]
+At depth zero we must have $R=J_*$ and $D=1$.  Each center is then
+a boundary point of $F$.  The intersection is strictly convex, so
+a center cannot lie strictly between the endpoints of a diameter.
+A diameter with one endpoint in an open arc therefore has the center
+as its other endpoint and has length one.  Hence $d(F)=1$ in this
+case as well.
+
+The realization argument following Lemma~\ref{lem:completion} proves
+attainment and sufficiency of the stated hull condition.  Conversely,
+$K_t=F$ implies $F+tB\subseteq K$ and the three contacts belong to
+$K$, hence $H\subseteq K$.
+\end{proof}
+
+\subsection{Loss of equilateral optimality}\label{sec:terminalasymmetry}
+
+\begin{proposition}\label{prop:terminalasymmetry}
+For $0<t\le1/4$ one has
+\[
+ R_{\rm tr}(t)=\sqrt{s^2-q^2}-q/\sqrt3<R_{\rm end}(t)<J_* .
+\]
+If $R_{\rm tr}(t)<R<J_*$, a body of constant width one and
+circumradius $R$ has strictly larger inner area at depth $t$ than
+every body of diameter one and circumradius $R$ admitting an
+equilateral triple of circumcontacts.
+\end{proposition}
+\begin{proof}
+For the equilateral triple the vertex distance is
+$\sqrt3X(L)=\sqrt3(\sqrt{s^2-3R^2/4}-R/2)$.
+It decreases strictly with $R$ and equals $2q$ at $R_{\rm tr}(t)$.
+We have $R_{\rm tr}(t)>s/\sqrt3$, since
+\[
+ 3(s^2-q^2)-(s+q)^2=2(s+q)(s-2q)>0 .
+\]
+At $R=R_{\rm end}(t)$ one has $a=\alpha(t)>L$, so
+$\sqrt3X(L)<2X(a)\sin a=2q$.  This gives the strict ordering.
+
+Now fix $R_{\rm tr}(t)<R<J_*$.  Take half-gaps
+$L+\epsilon,L+\epsilon,L-2\epsilon$ with $\epsilon>0$ small.
+The contact chords have lengths strictly between $s$ and one by
+continuity from $\sqrt3R$.  Thus every diameter of the intersection
+joins vertices.  All three vertex distances are strictly less than
+$2q$ for small $\epsilon$, by continuity from $\sqrt3X(L)$.
+In particular $X(L+\epsilon)+(s-R)\le d(F)<2q$, by pairing a
+vertex of largest radius with the opposite point of $(s-R)B$.
+Thus $X(L+\epsilon)+t<R$.
+The realization argument gives a constant-width body with this
+inner body.  By \eqref{eq:terminalconvexity} its inner area strictly
+exceeds $3\Phi(L)$, an upper bound for any body with an equilateral
+contact triple.
+\end{proof}
+
+\subsection{The terminal Cheeger bound}\label{sec:terminalcheeger}
+
+\begin{corollary}\label{cor:terminal}
+There is a unique $t_\dagger\in(1/5,1/4)$ such that
+\[
+ T_{R_{\rm end}(t_\dagger)}(t_\dagger)=\pi t_\dagger^2 .
+\]
+Put $R_\dagger=R_{\rm end}(t_\dagger)$.  For
+$R_\dagger\le R\le J_*$ the minimum of $h(K)$ at diameter one and
+circumradius $R$ is $1/\tau$, where $\tau$ is the unique root in
+$(1/5,1/4)$ of $T_R(\tau)=\pi\tau^2$.  All minimizers are given
+by Theorem~\ref{thm:terminal} at depth $\tau$, and the minimum is
+unchanged if constant width is required.  The thresholds satisfy
+\begin{equation}\label{eq:terminalbrackets}
+ \begin{aligned}
+ 0.23109125973&<t_\dagger<0.23109125975,\\
+ 0.57149580470&<R_\dagger<0.57149580471 .
+ \end{aligned}
+\end{equation}
+\end{corollary}
+\begin{proof}
+At fixed $R$ the function $T_R(t)$ is continuous and nonincreasing,
+being the area of nested disk intersections for fixed centers.
+Define $W(t)=T_{R_{\rm end}(t)}(t)-\pi t^2$.  For $t\le1/5$ the
+intersection contains the disk of radius $s-R_{\rm end}(t)$ about
+zero, and $s-R_{\rm end}(t)\ge4/5-J_*>1/5$.  Thus $W(t)>0$.
+At $1/4$ the intersection has diameter $1/2$ and three corners,
+so strict isodiametry gives $W(1/4)<0$.
+
+To control the variation of the centers, set $x=1/(2s)$.  Then
+\[
+ 0\le\alpha'=\frac1{2s^2}
+ \left(\frac1{\sqrt{1-x^2}}-\frac1{\sqrt{1-(1-x)^2}}\right)
+ \le\frac89\left(\frac3{\sqrt5}-\frac3{\sqrt8}\right)<\frac3{10}.
+\]
+Since $L\le\alpha<\pi/2$, this gives
+$|R_{\rm end}'|=\alpha'\cos\alpha/(2\sin^2\alpha)<1/10$.
+At fixed $v$, \eqref{eq:terminalradial} gives
+$\partial_R\Phi(v)=-2\sin v\,X(v)$ and $\partial_t\Phi(v)\le0$.
+Using $0<X(v)\le1$ for $0\le v\le\pi/2$ and $a=\alpha(t)$ along
+the curve, we find
+\[
+ \frac{d}{dt}T_{R_{\rm end}(t)}(t)
+ \le 6|R_{\rm end}'|+
+ 2\alpha'\big(X(\alpha)^2-X(\pi-2\alpha)^2\big)<\frac65 .
+\]
+As $2\pi t>6/5$ on $[1/5,1/4]$, $W$ decreases strictly there.
+This proves existence and uniqueness of $t_\dagger$.
+
+For $R_\dagger\le R\le J_*$ choose $t_0\in[0,t_\dagger]$ with
+$R_{\rm end}(t_0)=R$.  At fixed $R$ the strictly decreasing function
+$T_R(t)-\pi t^2$ is positive at $1/5$, nonnegative at $t_0$ by
+$W(t_0)\ge0$, and negative at $1/4$ by the same isodiametric
+argument.  Thus $\tau\ge t_0$, so $R\ge R_{\rm end}(\tau)$.
+Theorem~\ref{thm:terminal} is sharp at $\tau$.
+By \cite[Theorem 1]{KLR}, in the convention of
+\cite[proof of Lemma 2.9]{FMP}, $1/h(K)$ is the unique positive
+solution of $|K_t|=\pi t^2$.  Open and closed inner sets have equal
+area below the inradius.  Comparison at $\tau$ gives the claimed
+minimum and all equality cases.
+
+Conversely, suppose $R<R_\dagger$ and the bound is attained at a
+root $\tau\in[0,1/4]$ of $T_R(\tau)=\pi\tau^2$.  Then
+$R_{\rm end}(\tau)\le R<R_{\rm end}(t_\dagger)$, so
+$R=R_{\rm end}(t_0)$ for some $t_0\in(t_\dagger,\tau]$.
+But $T_R(t_0)-\pi t_0^2=W(t_0)<0$, contradicting the root at $\tau$.
+
+For completeness we give the interval calculation for
+\eqref{eq:terminalbrackets}.  At $R=R_{\rm end}(t)$ let
+$b=\pi-2\alpha$ and $c_0=\cos\alpha$.  Since $R\sin\alpha=1/2$ and
+$R\sin b=c_0$, \eqref{eq:terminalradial} gives
+\[
+ W(t)=s^2\big(\pi-2\arcsin x-\arcsin(c_0/s)\big)
+      -X(\alpha)-c_0 X(b)-\pi t^2 .
+\]
+With $u=\sqrt{1-x^2}$ and $v=\sqrt{1-(1-x)^2}$ one has
+$\sin\alpha=xv+(1-x)u$, $c_0=uv-x(1-x)$ and $\cos b=2\sin^2\alpha-1$.
+Write $t_-,t_+$ for the two rational endpoints in the first line
+of \eqref{eq:terminalbrackets}.  The following intervals enclose
+the indicated quantities.
+\[
+ \begin{array}{c|r|r}
+ t & 10^{17}W(t) & 10^{17}R_{\rm end}(t)\\ \hline
+ t_- &[2425720,2425721]&[57149580470508906,57149580470508907]\\
+ t_+ &[-3473789,-3473788]&[57149580470375720,57149580470375721]
+ \end{array}
+\]
+Here are details to reproduce the table, also supplied in
+\texttt{bracket.py}.  Use rational interval operations, rounding
+outward to multiples of $10^{-25}$.  For each square root bound
+$\sqrt y$ between $k/10^{25}$ and $(k+1)/10^{25}$ at either
+endpoint, with $k$ the integer square root of $\lfloor10^{50}y\rfloor$.
+Use $\pi=6\arcsin(1/2)$.  For each arcsine of $0<z<1$ start with
+$p_0=z$ and use the power series with recurrence
+\[
+ p_{j+1}=p_j z^2\frac{(2j+1)^2}{(2j+2)(2j+3)} .
+\]
+Sum $p_0$ through $p_{69}$ and enclose the remaining terms between
+zero and $p_{70}/(1-z^2)$, since the ratios are bounded by $z^2$.
+The opposite signs of $W$ and the strict decrease of $R_{\rm end}$
+give \eqref{eq:terminalbrackets}.
+\end{proof}
+\section{Loss of equilateral optimality}\label{sec:instability}
+
+At $R=R_{\rm tr}(t)$ an equilateral triple gives a disk intersection
+of diameter exactly $2q$. A perturbation which enlarges its area
+can make two vertex chords too long. We shorten both chords by cuts
+at their endpoints. The area gain and the cost of the cuts are both
+of second order.
+
+\begin{theorem}\label{thm:instability}
+Suppose $0<t\le 1/4$ and
+\[
+ b=\frac{\sqrt{s^2-q^2}}{q}>\frac{12+9\sqrt3}{11}.
+\]
+There exists $\delta_t>0$ such that for
+$R_{\rm tr}(t)-\delta_t<R\le R_{\rm tr}(t)$ a body $K$ of constant
+width one and circumradius $R$ satisfies
+\[
+ |K_t|>3\Phi(L).
+\]
+Thus $K$ beats every diameter-one body of the same circumradius
+with an equilateral triple of circumcircle contacts. In particular
+$A_R(t)$ can fail to be the unrestricted maximum even when
+$c<\pi/6$ in \eqref{eq:angles}.
+\end{theorem}
+
+\begin{proof}
+First fix $R=R_{\rm tr}(t)=q(b-1/\sqrt3)$. Choose three contacts
+$V_i$ on the circle of radius $R$ about zero. Let $g_i$ be the angular
+gap between the other two contacts avoiding $V_i$. For small
+$\epsilon>0$ prescribe
+\[
+ g_1=2L+2\epsilon,\qquad g_2=g_3=2L-\epsilon.
+\]
+The contact chords stay strictly below one since $R<J_*$. Write
+$D_\epsilon=\bigcap_i(V_i+sB)$ and let $P_i$ be the vertex
+on the bisector of the gap between $-V_j,-V_k$ avoiding $-V_i$.
+Thus $|P_i|=w(g_i)$, where
+\[
+ w(g)=X(g/2),\qquad W=w(2L)=\frac{2q}{\sqrt3},\qquad
+ Y=w'(2L)=\frac{q(b-1/\sqrt3)}{b+\sqrt3}.
+\]
+These values follow from $w^2+2R\cos(g/2)w+R^2=s^2$.
+Since the second derivative of $\Phi(g/2)$ in $g$ is $w(g)w'(g)$,
+\begin{equation}\label{eq:perturbgain}
+ |D_\epsilon|-3\Phi(L)=3WY\epsilon^2+O(\epsilon^3).
+\end{equation}
+For $d_i=|P_j-P_k|$, the angle between $P_j$ and $P_k$ is
+$\pi-g_i/2$. Hence
+\[
+ d_i^2=w(g_j)^2+w(g_k)^2+2w(g_j)w(g_k)\cos(g_i/2).
+\]
+Expanding gives
+\[
+ d_i=2q-\lambda(g_i-2L)+O(\epsilon^2),\qquad
+ \lambda=\frac{\sqrt3}{2}Y+\frac W4=\frac{Wb}{b+\sqrt3}.
+\]
+
+The long chords are $P_1P_2$ and $P_1P_3$. Cut each by two lines
+perpendicular to it, at inward distances $a_1$ from $P_1$ and $a_2$
+from the other endpoint. Retain the region between the lines for
+each chord, obtaining $J\subset D_\epsilon$. We will take $a_1,a_2$
+to be positive constant multiples of $\epsilon$.
+
+To estimate the removed area, consider the tangent wedges at the
+three vertices. At $\epsilon=0$ the disk arcs have half-angle
+$e=\arcsin(q/s)$ since their chords have length $2q$. Thus the
+outer normal cone at each vertex has half-angle $\gamma=L-e$
+about the radial direction. Each incident chord, oriented toward
+the vertex, makes angle $\theta=\pi/6$ with that direction.
+In particular $0<\theta<\gamma$. All these angles vary by
+$O(\epsilon)$, since the vertices and the disk normals vary smoothly.
+
+At $P_2,P_3$ each removed piece is contained in the triangle cut
+from its tangent wedge, with altitude $a_2$ and limiting base to
+altitude ratio
+\[
+ B_2=\cot(\gamma-\theta)+\cot(\gamma+\theta)
+    =\frac{(\sqrt3 b-1)(b+\sqrt3)}{b(b-\sqrt3)} .
+\]
+Together these two pieces cost at most $(B_2+O(\epsilon))a_2^2$.
+At $P_1$ we estimate the union of the two cuts. In the limiting
+wedge let $h$ be distance inward along the symmetry axis and $y$
+the transverse coordinate. The wedge has $h\ge |y|\tan\gamma$.
+The portion removed by at least one cut satisfies
+\[
+ h\cos\theta-|y|\sin\theta<a_1.
+\]
+In $y\ge0$ this cuts out a triangle of area
+$a_1^2\sec^2\theta/(2(\tan\gamma-\tan\theta))$. Reflection
+gives the other half. The same calculation at the perturbed
+vertex uses the perturbed angles, by symmetry. Thus the cost
+at $P_1$ is at most $(B_1+O(\epsilon))a_1^2$, with
+\[
+ B_1=\frac{\sec^2\theta}{\tan\gamma-\tan\theta}
+    =\frac{2(b+\sqrt3)}{\sqrt3(b-\sqrt3)}.
+\]
+Choose
+\[
+ a_1=\frac{B_2}{B_1+B_2}\eta\lambda\epsilon,\qquad
+ a_2=\frac{B_1}{B_1+B_2}\eta\lambda\epsilon.
+\]
+The leading cost divided by the gain in \eqref{eq:perturbgain} is
+bounded above by
+\[
+ \eta^2\frac{B_1B_2\lambda^2}{3WY(B_1+B_2)}
+ =\eta^2\frac{4b^2}{3(b-\sqrt3)(5b-\sqrt3)}.
+\]
+At $\eta=1$ this is below one since
+$11b^2-18\sqrt3 b+9>0$ by hypothesis. Fix $\eta>1$ sufficiently
+close to one. For all small $\epsilon>0$ we have $|J|>3\Phi(L)$.
+
+We verify the full diameter constraint. The hypothesis implies
+$q<1/3$ since $b^2=(q+1/4)/q^2$ decreases with $q$.
+Consequently $2W=4q/\sqrt3<s$ and
+$d(D_\epsilon)\le 2\max_i w(g_i)<s$ for small $\epsilon$.
+No endpoint of a diameter of $J$ can be interior to a line
+segment or to a circular arc. On an open arc of radius $s$ a
+local maximum of distance to a fixed point has value at least
+$s$. Thus both endpoints are vertices. Each cut line meets
+$D_\epsilon$ only within $O(\epsilon)$ of its designated vertex,
+by the tangent wedge estimate and the strict cone margins.
+All vertices of $J$ are therefore within $O(\epsilon)$ of some
+$P_i$.
+
+Consider two such vertices near distinct $P_j,P_k$. Along the
+direction of $P_jP_k$ their projected distance is at most $d_1$
+for the short chord, because the two outward chord directions
+remain in the endpoint normal cones. For either long chord it
+is at most $d_i-a_1-a_2$ by the cuts. The transverse difference is
+$O(\epsilon)$, so their distance is at most
+\[
+ \begin{cases}
+  2q-2\lambda\epsilon+O(\epsilon^2)&\text{for the short chord},\\
+  2q-(\eta-1)\lambda\epsilon+O(\epsilon^2)&\text{for a long chord}.
+ \end{cases}
+\]
+Pairs near the same vertex have distance $O(\epsilon)$.
+This proves $d(J)<2q$.
+
+At $\epsilon=0$ each limiting cut line has distance $q$ from
+zero, strictly greater than $s-R$. Hence $(s-R)B\subset J$.
+The hull of $J+tB$ and the three contacts has diameter one.
+Indeed $J\subset D_\epsilon$ ensures the cross distances are
+at most one, and the centered disk $(1-R)B$ in the hull realizes
+distance one to each contact. The contacts force circumradius
+at least $R$, while every diameter-one extension stays in $RB$
+by this same centered disk. Lemma~\ref{lem:completion} gives
+a constant-width extension $K$ and $J\subset K_t$.
+
+Finally fix one sufficiently small $\epsilon>0$. Vary $R$ and
+$t$ slightly, keeping the angular gaps and cut depths fixed and
+using the new chord directions. The disks and cut half-planes
+contain a common disk about zero, so their intersection varies
+continuously in Hausdorff distance, for instance by radial
+functions. The strict inequalities on area, diameter, contact
+chords and cut offsets persist. This proves the theorem and also
+gives persistence in a neighborhood of the chosen pair $(R,t)$.
+\end{proof}
+
+\begin{corollary}\label{cor:instabilitycheeger}
+Let $q_0$ be the unique zero in $(1/4,1/2)$ of
+\[
+ f(q)=3s^2\arcsin(q/s)-3qR_{\rm tr}(t)-\pi t^2,
+ \qquad t=1/2-q,\quad s=1/2+q,
+\]
+and put $R_0=R_{\rm tr}(1/2-q_0)$. For some $\delta>0$ and every
+$R_0-\delta<R<J_*$ a body of constant width one and circumradius
+$R$ has smaller Cheeger constant than every diameter-one body of
+circumradius $R$ with an equilateral triple of circumcircle contacts.
+In particular no minimizer there has threefold rotational symmetry.
+\end{corollary}
+
+\begin{proof}
+On the transition curve the equilateral intersection has area
+$3s^2\arcsin(q/s)-3qR_{\rm tr}(t)$, by the three circular arcs
+of chord length $2q$. Write $r(q)=R_{\rm tr}(1/2-q)$.
+On $[1/4,1/2]$ one has
+$0\le r'(q)=1/(2\sqrt{s^2-q^2})-1/\sqrt3<1/4$. Thus
+\[
+ f'(q)=6s\arcsin(q/s)+\frac{3s}{2\sqrt{s^2-q^2}}
+       -3r(q)-3qr'(q)+2\pi t>0,
+\]
+using $6s\arcsin(q/s)\ge6q$ and $3r(q)\le\sqrt3$.
+Strict isodiametry gives $f(1/4)<0$. At $q=27/100$ we have
+\[
+ f(q)\ge 3sq+\frac{q^3}{2s}-\sqrt3 q-\pi t^2>0
+\]
+by $\arcsin x\ge x+x^3/6$, $\sqrt3<1.733$ and $\pi<22/7$.
+This proves existence and puts $q_0$ in the range of
+Theorem~\ref{thm:instability}.
+
+At $(R_0,1/2-q_0)$ the equilateral disk bound equals $\pi t^2$,
+while the cut body $J$ has strictly larger area. Increase $t$
+slightly to $t_1$ in the construction. By continuity $|J|>\pi t_1^2$
+still holds, while the equilateral disk bound is now strictly
+less than $\pi t_1^2$ since the disks shrink. Both strict
+inequalities persist for $R$ near $R_0$. Comparing Cheeger roots
+proves the assertion there.
+
+For $R_0<R<J_*$ let $q_*=r^{-1}(R)$ and $t_*=1/2-q_*$.
+At $t_*$ the equilateral disk bound exceeds $\pi t_*^2$ since
+$f(q_*)>0$. At $1/4$ it is strictly below $\pi/16$, since the
+equilateral intersection has diameter less than $1/2$.
+There is a crossing at some $\tau\in(t_*,1/4)$, where
+$R>R_{\rm tr}(\tau)$. The perturbation in the proof of
+Proposition~\ref{prop:terminalasymmetry} gives a constant-width
+competitor beating the equilateral disk bound at $\tau$. This proves the strict
+Cheeger comparison. Threefold symmetry would carry any contact
+to an equilateral triple.
+\end{proof}
+
+\subsection{An explicit interval below the transition}\label{sec:instabilityexample}
+We can take $R_0-\delta=0.5646918$ in
+Corollary~\ref{cor:instabilitycheeger}.
+The accompanying \texttt{Witness.py} gives rational checks for
+\[
+ 0.26545867316<q_0<0.26545867318,\qquad
+ 0.56469186991<R_0<0.56469186993.
+\]
+It also verifies a single example with
+\[
+ R=0.5646918,\qquad t=0.23454144,\qquad x=0.49.
+\]
+Use the contact directions $(1,0)$ and $(-x,\pm\sqrt{1-x^2})$.
+Take the same four cuts as in the proof, now all at depth
+$(d_2-2q)/2+0.000021$. Here $d_2=d_3$ are the two long chord
+lengths. The checks give $R<R_{\rm tr}(t)$ and
+\[
+ 3\Phi(L)<\pi t^2-2\cdot10^{-7},\qquad
+ |J|>\pi t^2+2\cdot10^{-7}.
+\]
+This example covers the small interval up to $R_0$ as follows.
+For $R\le R'\le R_0$, move the contacts radially to $V_i'=R'V_i/R$.
+Their chords remain shorter than one even at radius $0.56469187$.
+Put $\rho=(s-R')/(s-R)$. Then $\rho J$ contains $(s-R')B$,
+has diameter below $2q$ and lies in each $V_i'+sB$, since
+$\rho s+R'-\rho R=s$. The area loss satisfies
+\[
+ (1-\rho^2)|J|\le 2\frac{R'-R}{s-R}\,\pi q^2
+ <2\cdot10^{-7}
+\]
+by $s-R>0.2$, $R'-R<7\cdot10^{-8}$ and $\pi q^2<0.23$.
+The hull and completion construction therefore still yields an
+inner area above $\pi t^2$. The equilateral disk bound only
+decreases as the radius increases, by \eqref{eq:terminalradial}.
+Hence the Cheeger constants lie strictly on opposite sides of $1/t$
+throughout this interval.
+
+For clarity, the script computes the uncut area by adding to the
+vertex triangle three circular segments, each of area
+$s^2\arcsin(z/s)-z\sqrt{s^2-z^2}$ for half-chord $z$.
+It subtracts the four individual tangent-triangle areas as upper
+bounds on the loss. It checks the contact chords and the cut offsets,
+and verifies $2\max_i|P_i|<s$. Thus the diameter test reduces to
+pairs of vertices as above. All pairwise intersections of the
+boundary circles and cut lines are considered, discarding points
+proved infeasible and skipping parallel lines. The remaining pairs
+have distance less than $2q$. Arithmetic uses outward rounding
+to multiples of $10^{-26}$, integer square roots, Machin's formula
+with alternating arctangent bounds, and the first thirty terms
+of the arcsine series. The positive tail is less than twice the
+first omitted term since all arguments are below $1/2$.
+\section{A finite reduction at every radius}\label{sec:finite}
+
+There is also an exact description that does not require choosing
+between the two preceding contact patterns. It reduces the remaining
+question to disk triples and, for each fixed pair of parameters, to
+finitely many candidate values. We give no claim of practical
+efficiency for the final cell decomposition.
+
+Fix $1/2<R\le J_*$ and $0\le t\le1/4$. For each admissible triple
+$V=(V_1,V_2,V_3)$ on the circle of radius $R$ with center in the
+interior of its triangle and all chords at most one, let
+\[
+ F_V=\bigcap_i(V_i+sB),\qquad
+ B(V)=\max\{|P|: P\subseteq F_V,\quad d(P)\le 2q,\quad
+ P\text{ a convex body}\}.
+\]
+Write $M_R(t)$ for the maximum inner area at diameter one and
+circumradius $R$.
+
+\begin{theorem}\label{thm:finite}
+One has $M_R(t)=\max_V B(V)$, with the same maximum for constant
+width one. For each $V$ there is a unique maximizing body $P$ in
+the definition of $B(V)$. Its boundary consists of at most nine
+circular arcs, joined possibly at corners. Exactly three are parts
+of the given circles of radius $s$. The others are in at most
+three opposite pairs on circles of radius $q$. Every optimal
+inner body is of this form, and each maximizing outer body has exactly three circumcircle contacts. For fixed $R,t$ the maximum can be
+expressed as the largest of a finite list of areas obtained from
+semialgebraic conditions and circular arc angles.
+\end{theorem}
+
+Here and below a pair of opposite arcs has antipodal normal
+intervals and a common center. The free arcs in diameter problems
+have precedents in the work of Delyon, Henrot and Privat
+\cite[Section 3]{DHP}. Their constraint concerns the inradius. We
+use the three containing disks to bound the number of contact
+intervals and give a converse test for a fixed triple.
+
+\begin{proof}
+Existence in both the fixed and variable triple problems follows
+from compactness. Indeed, the allowed half-gaps are in the closed
+interval $[\pi-2a,a]$ of Section~\ref{sec:terminal}, and Blaschke
+selection applies to the contained sets. Only positive area is
+relevant since $(s-R)B$ is feasible.
+
+The inequality $M_R(t)\le\max_V B(V)$ follows from the contact
+constraints. For a maximizing pair $V,P$ form the convex hull of
+$P+tB$ and the three contacts. It has diameter at most one. Include
+it in a body $C$ of constant width one by Lemma~\ref{lem:completion},
+first dilating about an interior point if needed to reach diameter
+one. Then $R'=R(C)\ge R$ and $C_t\supseteq P$.
+If $R'>R$, let $\lambda=(R-1/2)/(R'-1/2)$. The body
+$\lambda C+(1-\lambda)B/2$ has constant width one and circumradius
+$R$, since adding a disk adds its radius to the circumradius.
+Its inner body contains $\lambda P+(1-\lambda)qB$.
+By isodiametry $|P|<\pi q^2$, for a radius-$q$ disk in $F_V$
+would have center within $s-q=1/2$ of every contact. Thus
+Brunn--Minkowski gives an inner area strictly larger than $|P|$,
+a contradiction. We conclude $R'=R$ and $P=C_t$. This also shows
+that any maximizing outer body's erosion solves the fixed problem
+for each admissible triple of its contacts.
+
+\textbf{Regularity and first variations.}
+Fix a triple and an optimizer $P$. By maximality for inclusion,
+\[
+ P= F_V\cap\bigcap_{y\in P}(y+2qB).
+\]
+Indeed a point in the intersection could be adjoined and the
+convex hull taken. Since $2q\le s$, the body is an intersection
+of disks of radius $s$ (each smaller disk is such an intersection).
+At every supporting point $p$ with normal $n$ it is contained in
+$p-sn+sB$. To see this, take the compact set of all radius-$s$
+disk centers whose disks contain $P$. As in the proof of
+Lemma~\ref{lem:completion}, the normal $n$ is a nonnegative
+combination of active unit normals with coefficient sum at least
+one. For each active normal $v$ and $z\in P$ we have
+$2s v\cdot(p-z)\ge |p-z|^2$, so the same holds for $n$.
+
+In particular support points are unique. For two such points $p,p'$
+and normals $n,n'$ the last inequalities give
+$|p-p'|^2\le s(n-n')\cdot(p-p')$. Thus the supporting point
+is Lipschitz in the normal. The support function $p_P$ is $C^{1,1}$
+since its derivative is the supporting point dotted with $u'$
+(by the two one-sided support inequalities). The boundary point
+parametrization $p_Pu+p_P'u'$ has derivative $\rho u'$ almost
+everywhere, where $0\le\rho=p_P+p_P''\le s$. The lower bound follows
+from monotonicity of supporting points, and the upper one from the
+Lipschitz bound. The length measure in normal angle is $\rho\,d\theta$
+by absolute continuity.
+
+For a continuous function $v$ of the normal, intersect the
+half-planes with right sides $p_P+\epsilon v$. The derivative of
+area at $\epsilon=0$ is $\int v\rho$. We recall the planar argument for this classical Aleksandrov variation, which allows right sides that are not themselves
+support functions. Work with an interior origin. In a direction
+$w$ the radial length is the minimum of
+$(p_P(n)+\epsilon v(n))/(w\cdot n)$ over $w\cdot n>0$.
+Minimizing normals have $w\cdot n$ bounded away from zero uniformly
+for small $|\epsilon|$, by the inner and outer radius bounds
+about the origin. The minimum therefore varies uniformly
+Lipschitzly in $\epsilon$. At a point of unique normal $n$ its
+derivative is $v(n)/(w\cdot n)$ by comparison at the old and new
+minimizers. Only a null set of rays is exceptional, since corners
+have disjoint open normal intervals. Differentiate the polar area
+integral by dominated convergence and use the arc length element
+$r(w)\,d\arg w/(w\cdot n)$ for radial length $r(w)$. This gives
+the asserted formula.
+
+\textbf{Classification and sufficiency.}
+Each contact set
+\[
+ C_i=\{\theta:p_P(\theta)=s+V_i\cdot u(\theta)\}
+\]
+is empty, a point or a single closed interval on the circle.
+Indeed $V_i+su(\theta)$ must belong to every containing disk.
+Each distinct radius-$s$ disk cuts out an interval of length
+less than $\pi$ on this circle, and these intervals have a
+connected intersection when nonempty. The body cannot itself
+be a radius-$s$ disk. Distinct $C_i$ do not meet by uniqueness
+of support points. On the interior of $C_i$ we have $\rho=s$.
+
+Put $w(\theta)=p_P(\theta)+p_P(\theta+\pi)$. Anywhere outside
+the $C_i$ with $w<2q$, a nonnegative continuous bump of small
+support preserves feasibility for a small outward variation.
+Consequently $\rho=0$ almost everywhere there. In the interior of
+a contact interval $w''\ge s-w\ge0$ almost everywhere.
+Thus $w$ is convex there, and is strictly below $2q$ except
+possibly if constant at $2q$ throughout. In that case
+$\rho(\theta+\pi)=2q-s=0$ there almost everywhere.
+It follows that on an opposite contact interval, away from actual
+contacts, the density vanishes almost everywhere.
+
+On the open complement of the contact intervals and their
+antipodes, arbitrary continuous perturbations with compact support
+there and odd under the antipodal map preserve both constraints
+for sufficiently small amplitudes of either sign. The variation
+formula gives $\rho(\theta)=\rho(\theta+\pi)$ almost everywhere
+on this complement. On each component $w$ is concave. Indeed,
+$w''=-w$ where $w<2q$ almost everywhere, and $w''=0$ almost
+everywhere on the level set $w=2q$ because $w'$ vanishes there.
+Here we use that a Lipschitz function has derivative zero almost
+everywhere on its zero set, by differentiability at accumulation
+points. Hence the tight portion is an interval, possibly a point
+or empty. On its interior $\rho=q$ almost everywhere. Opposite
+such intervals trace arcs of the same circle since the width is
+constant and the two supporting points then differ by $2qu$.
+
+All three contact intervals have positive length. Otherwise
+take a disk $D$ of radius $q$ centered at the midpoint of the two
+relevant centers, at the sole relevant center, or at zero if there
+are none. Then $D$ respects all disk constraints with positive-length
+contact because each pair of centers has distance at most one and
+$s-q=1/2$. It also has width $2q$. Thus integration against the
+length measure, pairing the free arcs, gives $V(P,D)\le |P|$ even
+if $D$ violates an unused disk constraint. This contradicts
+$|P|<\pi q^2$ by Minkowski's inequality.
+Removing the at most six
+signed contact intervals leaves at most six components.
+The normal parametrization now proves the arc count, since zero
+density on an interval gives a vertex.
+
+Conversely any feasible body with boundary composed of these
+contact arcs and paired arcs is optimal. For any competitor $P'$
+the inequalities $p_{P'}\le p_P$ on the contact arcs and
+$w_{P'}\le2q$ on the pairs give $V(P,P')\le|P|$ after integration.
+Thus $|P'|\le |P|$. Equality would require a translation by the
+mixed area equality case. A nonzero translation has strictly
+negative support increment on part of a positive-length contact
+arc if it respects the constraints on that arc. This contradicts
+equality in the integral, proving uniqueness.
+
+If a globally optimal outer body had a fourth circumcontact,
+the ray opposite it would lie strictly between two of the chosen
+rays in a sector of angle less than $\pi$, since antipodal
+contacts are impossible. The two bounding contacts and the
+fourth one give another surrounding triple. The same optimal
+inner body would have a positive-length arc of radius $s$
+centered at a fourth point, which its decomposition for the
+first triple excludes since $q<s$.
+
+\textbf{Finite candidate values.}
+For precision we give a prescription using real semialgebraic
+cell decomposition. Its purpose is to eliminate the continuous
+optimization for a fixed pair $R,t$, without identifying which
+contact patterns win throughout the intervening range.
+
+Enumerate cyclic lists of at most nine positive-length arcs with
+the types just proved. For each use its center $b$, radius
+$r\in\{s,q\}$ of the required type, and initial and final normals
+$n,n'$ in positive angular order. Split at coordinate axes in
+normal space, so that there are at most 13 subarcs with normals
+in closed quadrants, since each of the four axis normals cuts at most one arc.
+Enumerate also the possible quadrant assignments and cyclic starts.
+Require the normals to advance once around the circle, allowing
+unused intervals at vertices. This means ordinary increasing
+order in each quadrant, with nonoverlapping interval interiors.
+Require consecutive boundary endpoints $b+rn'$ and the next
+$b'+r'n_{\rm next}$ to agree, including the last and first.
+Use the prescribed centers $V_i$ for contact arcs and impose the
+common centers and opposite intervals on pairs. Impose containment
+in the three disks and the pairwise distance bound for all points
+on the listed arcs. All these are semialgebraic tests, using the
+unit circle and determinants for angular membership and real
+quantifier elimination for the universal tests. Include the
+triple constraints and allow its coordinates to vary.
+
+These lists trace convex boundaries. Indeed the continuous path
+in normal angle is constant across unused intervals, with
+derivative a nonnegative multiple of $u'$ on each piece.
+Projection onto any given normal is maximal at its parameter by
+the support test of Section~\ref{sec:model}. It traces the boundary
+of its convex hull once, since each open arc has its specified
+outer normals in cyclic order and connecting gaps trace vertices.
+The positive arc length gives nonempty interior. The hull is
+feasible by convexity. Its area is the sum over subarcs of
+\[
+ \frac12\left(r\det(b,n'-n)+r^2\omega\right),
+\]
+where $\omega$ is the swept angle, by integration of the boundary
+determinant. For fixed radii the differential is semialgebraic,
+since $d\omega=\det(n',dn')-\det(n,dn)$ on these charts.
+
+Decompose each parameter set into finitely many semialgebraic
+$C^1$ cells \cite[Theorem 6.6]{Coste}. On each cell take the set
+where the displayed sum has zero differential on the tangent
+space, including all zero-dimensional cells. This test is
+semialgebraic, since tangency can be expressed by limits of
+secants in local coordinates, or by the derivatives of the
+semialgebraic cell charts. Subdivide each such set again into
+$C^1$ cells. The area is constant on every resulting cell, by
+integration along piecewise smooth paths within that cell.
+Choose one point per cell. The greatest of the resulting finitely
+many area values is $M_R(t)$, since a maximizing list exists and
+is stationary on its own original cell. This description does
+not require comparison of rounded angles.
+\end{proof}
+
+In particular, for every $R$ the smallest Cheeger constant is
+$1/\tau$ where $M_R(\tau)=\pi\tau^2$, also in the constant-width
+class. Indeed a minimizer exists by compactness with the
+circumcenter fixed. A limit cannot be a segment since $R>1/2$.
+For continuity of $h$, convergence of convex bodies with interior
+sandwiches the approximants between homothetic copies of the
+limit with factors tending to one about an interior point, by
+uniform convergence of supports. Use monotonicity and scaling.
+The minimizing body has Cheeger depth at most $1/4$ by
+isodiametry of its inner body. At this depth all other inner
+areas are at most $\pi\tau^2$, and uniqueness of the depth follows
+by monotonicity. Theorem~\ref{thm:finite} supplies constant-width
+attainment.
+
+\section{Comparison with earlier bounds}\label{sec:prior}
+Write $r(K)$ for the inradius. Any inscribed disk of center $x$ and radius $r$ satisfies $|y-x|+r\le1$ for every $y\in K$, so $r(K)\le1-R$. The inner area argument in \cite[Proposition 4.2]{FMP} uses the maximum $\Psi(D,r)$ of area at diameter $D$ and inradius $r$. For a positive-area inner body, $r(K_t)=r(K)-t$ by adding disks. Optimizing the resulting estimate over the inradius gives
+\begin{equation}\label{eq:old}
+ |K_t|\le\Psi(1-2t,1-R-t)=:B_R(t).
+\end{equation}
+Indeed $r=1-R$ is attained within our class by any constant-width body in the class, since opposite supports sum to one and the circumcircle contacts balance. For clarity we verify the monotonicity needed in \eqref{eq:old}.
+
+By \cite[Theorem 1.5]{DHP}, the two successive branches of $\Psi$ in increasing $D/r$ are, after scaling from $r=1$,
+\begin{align*}
+ \Psi_E(D,r)&=\frac{3\sqrt3\,r}{2}\left(\sqrt{D^2-3r^2}-r\right)
+   +\frac{3D^2}{2}\left(\frac{\pi}{3}-\arccos\frac{\sqrt3\,r}{D}\right),\\
+ \Psi_S(D,r)&=r\sqrt{D^2-4r^2}+\frac{D^2}{2}\arcsin\frac{2r}{D}.
+\end{align*}
+They agree at the transition, which lies below $2\sqrt3$. Their respective $r$ derivatives are $3\sqrt3(\sqrt{D^2-3r^2}-r)$ and $2\sqrt{D^2-4r^2}$. Their $D$ derivatives are $3D(\pi/3-\arccos(\sqrt3\,r/D))$ and $D\arcsin(2r/D)$. These are nonnegative on their branches. Increase the diameter first and the inradius second in order to stay in $D\ge2r$.
+
+For every $R$ in $(1/2,J_*]$ and $0\le t\le1/4$,
+\[
+ M_R(t)<B_R(t).
+\]
+Indeed, equality would require the extremal inner body to have
+diameter $1-2t$ and inradius $1-R-t$ by the strict monotonicity in
+the interior of the parameter range. As $R>1/2$, every optimizer
+at these two parameters in \cite[Theorem 1.5]{DHP} has a boundary
+segment. This contradicts Theorem~\ref{thm:finite}. Thus the
+sharp Cheeger minimum is strictly larger than the lower bound
+obtained from the root of $B_R(t)=\pi t^2$. This root exists
+in $(0,1/4)$ by continuity and monotonicity, using strict
+isodiametry at $1/4$.
+
+This comparison is specific to the diameter and inradius
+relaxation. Other combinations of prior estimates need not be
+weaker. For instance, after completing to constant width with
+circumradius preserved, the inner perimeter bound of Bogosel
+\cite[Theorem 3.1]{Bogosel} and coarea give
+\[
+ |K_t|\le N-|T|+|T_t|,
+\]
+where $T$ is the Reuleaux triangle of width one and $N$ is the
+classical maximum area at diameter one and circumradius $R$.
+Indeed one may first adjoin $(1-R)B$ with the circumcenter
+at zero, by the triangle inequality, and then use
+Lemma~\ref{lem:completion}. Integrate the lower bound on inner
+perimeter from zero to $t$. This estimate need not be sharp:
+it retains only the initial area and a perimeter inequality
+which does not use $R$.
+
+
+\subsection{Two comparisons at fixed radii}
+Here is a stronger test using the same perimeter result. Denote
+the right side $N-|T|+|T_u|$ at depth $u$ by $B(u)$, and write
+$Y=\sqrt{B}$ and $P(u)=(1-u)(2\pi-6\arcsin(1/(2-2u)))$.
+This is the perimeter of $T_u$ by the three circular arcs,
+so $B'=-P$. The un-eroded maximum used here is
+\[
+ N=\pi/4+3a_0/2-3R\sin a_0,\qquad
+ a_0=\pi/6-\arccos(\sqrt3 R),
+\]
+by the classical nonagon formula, also obtained by integrating
+the support in Section~\ref{sec:model} at depth zero.
+
+For a constant-width completion $C$ as above the function
+$\sqrt{|C_t|}$ is concave by Brunn--Minkowski. At $u\le1/4$
+it has value at most $Y(u)$ and derivative at most
+$-P(u)/(2Y(u))=Y'(u)$ by coarea and perimeter continuity
+(the inradius is $1-R>1/4$). Hence for $u\le t$ up to the
+Cheeger depth it lies below the tangent to $Y$ at $u$.
+Intersect this line with $\sqrt\pi\,t$. For $B(u)\ge\pi u^2$
+we obtain
+\[
+ h(K)\ge h(C)\ge
+ \frac{\sqrt\pi-Y'(u)}{Y(u)-uY'(u)}
+ =\frac{2\sqrt{\pi B(u)}+P(u)}{2B(u)+uP(u)} .
+\]
+If $1/h(C)<u$ this follows directly since the quotient is at
+most $1/u$. These bounds are deductions from earlier inequalities.
+
+For the two examples below the best tangent occurs at the unique
+zero of $g=-2P'B-P^2$. Indeed $4B^{3/2}Y''=g$,
+$g'=-2P''B>0$ since $P''<0$ by differentiation, and the derivative
+of the quotient has the sign of $g(u)(u\sqrt\pi-Y(u))$.
+The following are strict enclosures for the optimized tangent
+and the sharp minimum, respectively:
+\[
+\begin{array}{c|c|c}
+ R & \text{tangent bound} & \text{sharp minimum}\\ \hline
+ 0.56 &(4.17806387,4.17806388)&(4.22222265,4.22222266)\\
+ 0.572 &(4.30132186,4.30132187)&(4.33231107,4.33231108)
+\end{array}
+\]
+The supplement \texttt{bracket.py} checks opposite signs of $g$
+at $0.04314277145,0.04314277146$ and at
+$0.22104044965,0.22104044966$, respectively, and verifies the
+area condition and quotient on the resulting intervals. It uses
+$|T|=(\pi-\sqrt3)/2$ and $|T_u|=T_{J_*}(u)$.
+For the last column it tests the two area residuals at reciprocal
+endpoints, bracketing $x$ in \eqref{eq:angles} by 55 bisections
+in the first example and applying \eqref{eq:terminalarea} in the
+second. All calculations use the interval rules in
+Section~\ref{sec:terminalcheeger}.
+
+\subsection{The nonagon comparison}
+
+\begin{corollary}\label{cor:nonagon}
+The classical nonagon of constant width one fails to minimize
+$h$ at every $1/2<R<J_*$, even among bodies of constant width one.
+\end{corollary}
+\begin{proof}
+For $R\ge R_0$ this follows from
+Corollary~\ref{cor:instabilitycheeger}, so suppose $R<R_0$.
+Among bodies with an equilateral contact triple, the maximum
+area is $A_R(t)$ at all depths up to the transition by
+Theorem~\ref{thm:main}. Its Cheeger crossing occurs strictly
+before that transition. Indeed, if the transition occurs by
+depth $1/4$, then $q<q_0$ there and $f(q)<0$ in the notation
+of the same corollary. Otherwise use strict isodiametry at
+$1/4$. Let $t$ be this crossing depth and write $N_R$ for the
+zero-depth nonagon.
+
+Its parameter $\alpha$ satisfies
+$R=(\cos\alpha+\sin\alpha/\sqrt3)/2$ by \eqref{eq:angles} at
+zero. With $e,c$ at the crossing, subtraction gives
+\[
+ \tfrac12(\cos e+\sin e/\sqrt3)-R
+ =\tfrac t2\sin e\left(\frac1{\sqrt3}-\tan\frac{c+e}{2}\right)>0 ,
+\]
+using $q(\sin c-\sin e)=(t/2)\sin e$ and $c,e<L/2$.
+Hence $\alpha<e$. For $\alpha<v<e$ the zero-depth support gives
+\[
+ 1-R\cos v-p_{N_R}(L-v)=\tfrac12(1-\cos(v-\alpha))>0 .
+\]
+But $p_0(L-v)+t=1-R\cos v$. Thus $N_R$ cannot contain
+$E+tB$ in the orientation of its only three circumcircle contacts.
+By the equality case, $|(N_R)_t|<A_R(t)=\pi t^2$, proving
+the claim by comparison with the constant-width example.
+\end{proof}
+
+The two explicit Cheeger ranges leave a question between
+$0.5618$ and $R_\dagger$. The finite description applies there,
+but we have not determined the optimal contact triples throughout
+this interval. The transition for the equilateral construction
+is not the threshold for global optimality.
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+\begin{thebibliography}{99}
+\bibitem{Bogosel}
+B.~Bogosel, \emph{A geometric proof of the Blaschke--Lebesgue theorem for the Cheeger constant}, Ann. Inst. Fourier (Grenoble) \textbf{76} (2026), 1035--1053, \href{https://doi.org/10.5802/aif.3728}{doi:10.5802/aif.3728}.
+\bibitem{Coste}
+M.~Coste, \emph{An Introduction to O-Minimal Geometry}, lecture notes, Section 6.2, \href{https://perso.univ-rennes1.fr/michel.coste/polyens/OMIN.pdf}{online text}.
+\bibitem{DHP}
+A.~Delyon, A.~Henrot and Y.~Privat, \emph{The missing $(A,D,r)$ diagram}, Ann. Inst. Fourier (Grenoble) \textbf{72} (2022), 1941--1992, \href{https://doi.org/10.5802/aif.3484}{doi:10.5802/aif.3484}.
+\bibitem{FMP}
+I.~Ftouhi, A.~L.~Masiello and G.~Paoli, \emph{Sharp inequalities involving the Cheeger constant of planar convex sets}, ESAIM Control Optim. Calc. Var. \textbf{30} (2024), article 23, \href{https://doi.org/10.1051/cocv/2024015}{doi:10.1051/cocv/2024015}.
+\bibitem{HC}
+M.~A.~Hern\'andez Cifre, \emph{Optimizing the perimeter and the area of convex sets with fixed diameter and circumradius}, Arch. Math. (Basel) \textbf{79} (2002), 147--157, \href{https://doi.org/10.1007/s00013-002-8297-y}{doi:10.1007/s00013-002-8297-y}.
+\bibitem{HL}
+A.~Henrot and I.~Lucardesi, \emph{Body of constant width with minimal area in a given annulus}, J. \'Ec. polytech. Math. \textbf{8} (2021), 415--438, \href{https://doi.org/10.5802/jep.150}{doi:10.5802/jep.150}.
+\bibitem{KLR}
+B.~Kawohl and T.~Lachand-Robert, \emph{Characterization of Cheeger sets for convex subsets of the plane}, Pacific J. Math. \textbf{225} (2006), 103--118, \href{https://doi.org/10.2140/pjm.2006.225.103}{doi:10.2140/pjm.2006.225.103}.
+\bibitem{Schneider}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, second expanded edition, Encyclopedia of Mathematics and its Applications 151, Cambridge University Press, 2014, \href{https://doi.org/10.1017/CBO9781139003858}{doi:10.1017/CBO9781139003858}.
+\bibitem{Singh}
+D.~P.~Singh, \emph{The constant-width nonagon is a saddle for the Cheeger constant}, 2026, \href{https://devsingh05.github.io/math/results/cheeger-nonagon/}{paper and source}.
+\bibitem{First}
+D.~P.~Singh, \emph{Sharp inner areas at fixed diameter and circumradius near the disk}, first edition, 2026, \href{https://github.com/DevSingh05/math/blob/7ac09c2e38162b3e67f7ff241c47a2bea61f1b1e/sharp-inner-area/Inner-Area.pdf}{archived paper}.
+\end{thebibliography}
+\end{document}

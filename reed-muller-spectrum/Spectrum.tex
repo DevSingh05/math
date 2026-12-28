@@ -1,0 +1,618 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{145A62}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Dev Pratap Singh},pdftitle={The first binary Reed--Muller weight congruent to two modulo four above five halves of the minimum}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\RM}{\mathrm{RM}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
+\setlength{\emergencystretch}{2.5em}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\allowdisplaybreaks
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+
+\title[The first weight in a residue class]{The first binary Reed--Muller weight congruent to two modulo four above five halves of the minimum}
+\begin{document}
+\begin{abstract}
+For $c\ge7$, $n\ge 2c$, put $D=2^c$. In $\RM(n-c,n)$ the least
+weight congruent to two modulo four and greater than $5D/2$ is
+$11D/4-14$. The case $c=7$ is due to Lou and Wang.
+The proof transfers their exclusion to larger $c$ using the first two
+Fourier moments, a restriction argument for two low-weight forms and
+a structural analysis of the fibers over a minimum section. It yields
+a negative answer to their question about $c=8$. Three linear flats
+attain the endpoint. Signing them also determines the first odd
+volume of a simple $[t]$-trade above $5\cdot2^{t-1}$ for $t\ge6$.
+\end{abstract}
+\maketitle
+
+\section{The first missing interval above the classical range}
+Write $\RM(r,n)$ for the binary code of evaluations of multilinear
+polynomials of total degree at most $r$ on $\F_2^n$. Its weights are
+the possible support sizes. In the formulation of the Carlet--Sol\'e
+question given by Lou and Wang \cite[Conjecture~1]{LW}, every even
+integer from $5D/2$ to $2^n-5D/2$ is predicted to occur in
+$\RM(n-c,n)$ for $D=2^c$ and $n\ge2c$. Lou and Wang disproved this
+prediction for $c=7$ and asked in Section~6 about $c=8$.
+The printed central range of the Carlet--Sol\'e preprint
+\cite[p.~11]{CS} begins at $3D$. We do not settle that distinct
+prediction or Conjecture~2 in \cite{LW}.
+
+\begin{theorem}\label{main}
+For $c\ge7$, $n\ge 2c$ and $D=2^c$, the least weight of
+$\RM(n-c,n)$ above $5D/2$ congruent to $2$ modulo $4$ is
+\[
+                         W_* = 11D/4-14 .
+\]
+In particular the $D/16-4$ weights $5D/2+2,5D/2+6,\ldots,W_*-4$
+and their complements in $2^n$ are absent.
+\end{theorem}
+
+For $c=8$ this excludes $642,646,\ldots,686$ and attains $690$.
+We make no assertion here about multiples of four in this interval.
+
+\subsection{Construction}
+Work in a $2c$-dimensional linear subspace decomposed as
+$U\oplus V\oplus W\oplus Z$ of respective dimensions $c-3,3,3,c-3$.
+Take the sum over $\F_2$ of the indicator functions of
+$U\oplus V$, $U\oplus W$ and $V\oplus Z$. Each indicator has degree
+$n-c$ in the ambient space. The three pairwise intersections have
+sizes $D/8$, $8$ and $1$, and the triple intersection has size $1$.
+The weight is $3D-2(D/8+8+1)+4=W_*$.
+
+\subsection{Induction statement}
+We simultaneously prove that no weight $W\equiv 2\bmod 4$ belongs to
+\begin{equation}\label{both}
+       (2D,5D/2-6)\quad\text{or}\quad (5D/2,11D/4-14).
+\end{equation}
+The first interval follows also from the classical list of
+Kasami, Tokura and Azumi \cite{KTA}, as recorded in \cite[Lemma~4]{Kro}.
+We include it so that the two gaps can be proved together starting
+with a vacuous case. In particular the argument also recovers the
+exclusion of Lou and Wang for $c=7$. We build on the characteristic point,
+restriction and Fourier arguments of \cite{LW}. To handle the far
+end of the second interval we will also use the projections of the
+two types of low-weight sections and an affine extension from the
+complement of a subspace.
+
+
+\section{Facts used in the induction}
+
+We use the minimum weight $d=2^{m-r}$ of $\RM(r,m)$ and the fact that
+its minimum supports are affine $(m-r)$-flats. The Kasami--Tokura
+theorem \cite{KT} gives the positive weights below $2d$ in the form
+\[
+ 2d-2^{m-r+1-\mu}.
+\]
+For $r\ge2$ its two normal forms, up to affine substitution, are
+\begin{align}
+ x_1\cdots x_{r-2}\sum_{i=1}^{\mu}u_i v_i
+ &\qquad (1\le\mu,\ 2\mu\le m-r+2),\label{kt1}\\
+ x_1\cdots x_{r-\mu}(u_1\cdots u_\mu+v_1\cdots v_\mu)
+ &\qquad (3\le\mu\le\min(r,m-r)).\label{kt2}
+\end{align}
+All displayed variables in each form are distinct.
+In particular the first three positive weights, when available,
+are $d,3d/2,7d/4$. Every word of degree less than $m$ has even
+weight, since each of its monomials does. When $2r<m$ and $m-r\ge2$
+the weight is divisible by four. Indeed each monomial has weight
+divisible by four, and inductively adding one monomial changes the
+weight by that weight minus twice an even intersection.
+
+If a word vanishes on a flat $E$, then on every parallel flat its
+restriction has degree at most $r-1$. In coordinates transverse to $E$,
+with $E$ at the origin, every monomial uses a transverse variable.
+This is the simplest case of interpolation of the coefficients of
+restrictions. We also use the next case. If $E$ has codimension two,
+the other three sections have the form $g,h,g+h+b$ with
+$\deg g,\deg h\le r-1$ and $\deg b\le r-2$, by writing the word as
+$sg+th+stb$.
+
+\begin{lemma}\label{cover}
+For $a\ge1$ and $r\ge\max(4,a)$, any word of $\RM(r,r+a)$ of
+weight less than $5\cdot 2^a/2$ vanishes on a codimension-two flat.
+\end{lemma}
+\begin{proof}
+This is the needed case of the two-hyperplane covering principle
+used in \cite[Section~2]{LW}. Put $d=2^a$. For $a=1$ the support
+has at most four points and lies in a hyperplane. Otherwise take a
+smaller of two parallel hyperplane sections and apply induction on
+$a$. This gives an empty codimension-three flat $E$ in the original
+space. Suppose no codimension-two flat is empty.
+Every hyperplane section then has weight at least $d$, since a
+smaller one has an affine factor by \eqref{kt1}--\eqref{kt2}
+with $m-r=a-1$, and would leave an empty half in that hyperplane.
+
+Translate $E$ to the origin. Write $w_v$ for the support sizes in
+its cosets indexed by $\F_2^3$, so $w_0=0$. For each $v\ne0$,
+the three planes through $0,v$ in the quotient give three hyperplanes
+upstairs whose section weights sum to $W+2w_v$, with $W$ the total
+weight. Hence $w_v\ge(3d-W)/2>d/4$. On parallel flats the degree
+drops, so the minimum weight there is $d/4$ and the next is at least
+$3d/8$ (for $a=2$ integrality suffices). This forces $W\ge21d/8$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{triple}
+For $a\ge6$, $q=2^a$ and $r'\ge a$, three words of
+$\RM(r',r'+a)$ of weights $3q/2,b,2q-2$, with
+$7q/4\le b\le 2q-16$, cannot have sum
+of degree less than $r'$.
+\end{lemma}
+\begin{proof}
+We adapt \cite[Lemma~5]{LW}. Denote their top forms by $G,H,K$.
+In the associated graded algebra a repeated linear factor gives
+zero, so multiplication of top forms is exterior multiplication
+over $\F_2$. Put $s=r'-a$. The last weight forces \eqref{kt2} with
+$\mu=a$, since $2a>a+2$. Thus
+\[
+ K=C_*(X_*+Y_*),
+\]
+where $C,X,Y$ are complementary coordinate spaces of linear forms
+of dimensions $s,a,a$, and a star denotes the product of a basis.
+Choose subspaces $U,V$ of linear factors of $G,H$ of dimensions
+$r'-2,s+3$ respectively. For $H$ this is possible in
+\eqref{kt1} because $r'-2\ge s+3$, and in \eqref{kt2} because
+$2q-b\ge16$ implies $\mu\le a-3$.
+
+Suppose $G+H=K$. Then $uvK=0$ for $u\in U$, $v\in V$.
+The two terms have different $X$-degrees, so the $X$-projections
+of $u,v$ are dependent, as are their $Y$-projections.
+Since the image of $U$ in $X+Y$ has dimension at least $a-2$,
+we may assume its $X$-projection has dimension at least two.
+Then $V\subset C+Y$ and its $Y$-projection has dimension at least
+three, giving $U\subset C+X$.
+Choose bases adapted to $U$ in $C+X$ and to three independent
+$Y$-projections from $V$ by lifting the latter to $V$.
+These lifts add only forms in $C$, so the two terms of $K$ are
+unchanged as volume forms of $C+X$ and $C+Y$.
+More precisely one may choose the $C$-basis adapted to $U\cap C$,
+extend it by lifts from $U$ and other $X$-coordinates, and then
+append the lifted $Y$-basis.
+All monomials of $G$ have $(C+X)$-degree at least $s+a-2$,
+and all those of $H$ have $(C+X)$-degree at most $s+a-3$.
+These ranges are disjoint, so $G=C_*X_*$.
+This is impossible since the quadratic part of \eqref{kt1} for
+$\mu=2$ has rank four and has no linear factor.
+Indeed multiplication of $u_1v_1+u_2v_2$ by a nonzero linear
+form in the remaining variables is nonzero in the exterior algebra.
+Thus $G$ has exactly $r'-2$ independent linear factors.
+\end{proof}
+
+
+\section{Forcing a minimum hyperplane section}
+
+We prove the exclusion \eqref{both} by induction on $c$.
+For this induction only we allow $c\ge4$, retaining $n\ge2c$.
+For $c=4$ neither open interval contains any integer of the required
+residue. Assume $c\ge5$ and suppose the claim holds for $c-1$.
+Set $q=D/2=2^{c-1}$. A forbidden weight has one of the forms
+\[
+ \text{I}\quad W=4q+t,\quad 2\le t\le q-10,\qquad
+ \text{II}\quad W=5q+\delta,\quad 2\le\delta\le q/2-18,
+\]
+with $t,\delta\equiv2\pmod4$. Case II can arise only for
+$c\ge7$, so there $q\ge64$. The $c=7$ exclusion also follows
+directly from \cite[eq.~(5) and Theorem~3]{LW}. Suppose such a word $f$ exists.
+Choose the smallest $n\ge2c$ for this $W$ and put $r=n-c$,
+$S=\supp(f)$. Every hyperplane meets $S$.
+Indeed an empty hyperplane would give the same weight in
+$\RM(r-1,n-1)$, impossible by minimality for $n>2c$ and by
+divisibility by four for $n=2c$.
+
+As in \cite[Lemma~2]{LW}, there is a point $p$ such that
+\[
+ |S\cap H|\equiv 2\,1_H(p)\pmod4
+\]
+for every affine hyperplane $H$.
+On affine functions the map $\ell\mapsto\wt(f\ell)/2\bmod2$
+is linear because $\wt(f\ell\ell')$ is even. Its value at $1$ is
+one, so it is evaluation at a unique point.
+
+\smallskip\noindent
+\textit{An empty codimension-two flat.}
+In case I this follows from Lemma~\ref{cover}. In case II first
+suppose every hyperplane section has weight at least $5q/2$.
+Through $p$ the weight is $2$ modulo four, so induction gives
+weight at least $11q/4-14$. Write $N=2^n$ and
+$h_\ell=\sum_{x\in S}(-1)^{\ell(x-p)}$ for linear $\ell$.
+For $\ell\ne0$, its two parallel sections therefore give
+\[
+ -10\le 2(11q/4-14)-W\le h_\ell\le W-5q=\delta .
+\]
+On this interval $h_\ell^2\le(\delta-10)h_\ell+10\delta$.
+Since $\sum_\ell h_\ell=N1_S(p)$, $h_0=W$ and
+$\sum_\ell h_\ell^2=NW$ by orthogonality, summation gives
+\[
+  W-W^2/N\le 10\delta+(\delta-10)(1_S(p)-W/N)-10\delta/N
+ \le 11\delta + 10 W/N.
+\]
+But $N\ge4q^2$, $5q<W<6q$ and $W-11\delta=5q-10\delta\ge180$,
+while $(W^2+10W)/N<10$.
+Thus some hyperplane section has weight
+less than $5q/2$, and Lemma~\ref{cover} inside it gives an empty
+codimension-three flat $E$.
+
+If no codimension-two flat is empty, every hyperplane section has
+weight at least $2q$ by the affine factor argument in Lemma~\ref{cover}.
+Those through $p$ then have weight at least $5q/2-6$ by induction.
+Among the three quotient planes through $0,v$ at least one contains
+the image of $p$. The same count as in Lemma~\ref{cover} gives
+\[
+ W+2w_v\ge4q+5q/2-6,\qquad w_v>q/2 .
+\]
+Each coset has degree at most $r-1$ and minimum positive weight $q/2$,
+so $w_v\ge 3q/4$. The total excess over seven copies of $3q/4$
+is at most $q/4-18$. Every positive excess is at least $q/8$
+by \eqref{kt1}--\eqref{kt2}. Hence at most one coset can be larger.
+This one must have weight $2$ modulo four and at most $q-18$.
+Below $q$ the only possible weight with that residue is $q-2$,
+a contradiction. If there is no excess the total is divisible by four.
+
+\smallskip\noindent
+\textit{A section of weight $q$.}
+The three nonempty sections parallel to an empty codimension-two flat
+belong to $\RM(r-1,n-2)$, with minimum weight $q$.
+If none has weight $q$, order their weights $a_1\le a_2\le a_3$.
+If $a_1\ge7q/4$, the excess above three copies of $7q/4$ is
+at most $q/4-18$. A positive excess in one term is at least $q/8$.
+As before at most one term can increase, and that term would have to
+be $2$ modulo four and at most $2q-18$, which is impossible.
+Thus $a_1=3q/2$. In case I the sum is below $5q-6$, forcing
+$a_2=3q/2$ and $a_3<2q-6$, impossible by the same residue test.
+
+In case II, $a_2\le(W-3q/2)/2\le2q-9$.
+If $a_2=3q/2$ then $a_3=2q+\delta$ is excluded by induction.
+Otherwise $7q/4\le a_2\le 2q-16$ by the low-weight list, so
+$a_3\le7q/4+\delta<5q/2-6$ and $a_3\equiv2\bmod4$.
+Induction and the low-weight list give $a_3=2q-2$.
+Now Lemma~\ref{triple} applies with $a=c-1$ and $r'=r-1$,
+since the three sections have sum of degree at most $r-2$.
+This contradiction gives a section of weight $q$.
+Joining the empty section to one of weight $q$ gives a hyperplane
+$H$ whose support is a $(c-1)$-flat $L$.
+
+\section{The outside sections}
+Translate to make $L\subset H$ linear. Then $p\notin H$.
+Choose $H=L\oplus J$ and write $x=l+j+\tau p$ with $\tau\in\F_2$.
+Define
+\[
+ n_j=|S\cap(p+j+L)|,\qquad R=\sum_{j\in J}n_j=W-q,\qquad
+ h_b=\sum_{j\in J}n_j(-1)^{b(j)}\quad(b\in J^*).
+\]
+For any $v\notin H$ write
+$f(z+\tau v)=1_L(z)+\tau d_v(z)$ on $H\times\F_2$, where
+$d_v\in\RM(r-1,n-1)$. If $v=p+j$ then
+\begin{equation}\label{der}
+ \wt(d_v)=W-2n_j,\qquad \wt(d_v|_L)=q-n_j .
+\end{equation}
+Thus every $n_j$ is positive by minimality of $n$ or by divisibility
+at $n=2c$.
+
+For nonzero $b\in J^*$, the hyperplanes $b(j)=1$ and $b(j)+\tau=1$
+both avoid $L$ and split the outside support. Their weights are
+\[
+ A_b=(R-h_b)/2\equiv0\pmod4,\qquad
+ B_b=(R+h_b)/2\equiv2\pmod4
+\]
+since only the second contains $p$. If $n>2c$ both are at least
+$|J|/2\ge2q$. Induction gives $B_b\ge5q/2-6$, impossible since
+$R\le9q/2-18$. Hence $n=2c$, $|J|=2q$, and every $n_j$ is odd
+by \eqref{der} and divisibility by four.
+
+
+We list the possible Fourier coefficients, postponing one possibility.
+If $B_b<2q$, the only choice is $B_b=2q-2$.
+Otherwise $B_b\ge5q/2-6$. In case I this forces $A_b=q$,
+as $R\le4q-10$ and $A_b<3q/2$. In case II it gives
+$A_b\le2q-12$, so $A_b=2q-\Delta_b$ with
+$16\le\Delta_b\le q$ a power of two and $h_b=2\Delta_b+\delta$.
+
+\smallskip\noindent
+\textit{An upper bound on the largest fiber in case II.}
+We claim
+\begin{equation}\label{fib}
+ n_j\le (q+\delta)/2 .
+\end{equation}
+Otherwise \eqref{der} gives $\wt(d_v)<4q$, with the minimum
+weight here $2q$. In \eqref{kt1}, restriction to $L$ has odd
+weight. On the affine flat cut out in $L$ by its linear factors
+the remaining quadratic must have odd weight, so this flat has
+dimension at most two. Hence $\wt(d_v|_L)$ is $1$ or $3$.
+Equation \eqref{der} would put $\wt(d_v)$ strictly between
+$3q$ and $7q/2$, which is impossible.
+
+In \eqref{kt2}, $f$ is the sum of indicators of three affine $c$-flats,
+one the cylinder over $L$ and the other two lying in the outside half.
+Write $s_1,s_2,s_3$ for the pairwise intersection sizes and $e$ for
+the triple intersection size. Then
+\[
+ s_1+s_2+s_3-2e=(6q-W)/2=(q-\delta)/2
+\]
+is odd. One pair therefore meets in a singleton and $e\in\{0,1\}$.
+The other two sizes have sum $(q-\delta)/2-1+2e$, which
+is at least $q/4+8$ and at most $q/2$.
+Neither can equal $q/2$, since equality of their sum to $q/2$
+requires $e=1$, when both sizes are positive.
+Each is zero or a power of two at most $q/4$. One must be $q/4$, since otherwise their sum is at most $q/4$.
+The other is therefore at least $8$.
+Their directions inside the third flat have dimensions at least
+$c-3,3$ and meet trivially since the original pair met in one point.
+The lower bound $q/4+8$ above is strict unless
+$\delta=q/2-18$ and $e=0$. In that boundary case the two
+intersections inside the third flat are disjoint, since the triple
+intersection is empty. Disjoint affine flats with trivially
+intersecting directions in dimension $c$ cannot have dimensions
+summing to $c$, since complementary directions force them to meet.
+In every other case the second size exceeds $8$ and hence is at
+least $16$, also impossible. This proves \eqref{fib}.
+
+\smallskip\noindent
+
+\textit{Forcing a section of weight $2q-2$.}
+Suppose that no $B_b$ has this weight. In case I every $h_b$ for
+$b\ne0$ is $q+t>q$ and $h_0=R>q$, giving $n_0>q$ by inversion.
+So assume case II. We first show that the Fourier coefficients
+have very limited freedom.
+
+On $J$ define an integer-valued function
+\[
+ M_j=\frac{n_j-1}{2}-\frac{\delta}{2}1_{\{0\}}(j).
+\]
+Its unnormalized Fourier coefficients are $\Delta_b$ for $b\ne0$
+and $\Delta_0=q$. All are positive, and Fourier inversion with
+\eqref{fib} gives
+\begin{equation}\label{mmean}
+  \frac1{2q}\sum_b\Delta_b=M_0
+       \le\frac{q-\delta-2}{4}<\frac q4 .
+\end{equation}
+All $M_j$ are nonnegative by positivity of the average and
+$n_j\ge1$ for $j\ne0$. In particular $\sum_j M_j=q$.
+
+Let $u$ be the smallest $\Delta_b$, so $16\le u\le q/8$.
+If $\Delta_b\le q/4$, then
+\[
+ B_b=2q+\delta+\Delta_b\le 11q/4-18 .
+\]
+Induction leaves only $5q/2-6$ and $5q/2-2$, both congruent to two
+modulo four. Distinct powers of two at least 16 cannot differ by
+four. Thus for a fixed $e\in\{2,6\}$ we have
+\begin{equation}\label{poss}
+ \delta=q/2-u-e,\qquad
+             \Delta_b\in\{u,q/2,q\}\quad\text{for all }b.
+\end{equation}
+By \eqref{mmean}, strictly more than half of the characters have
+$\Delta_b=u$.
+
+We claim that for any $b$ with $\Delta_b=u$ and any $a\ne0,b$,
+\begin{equation}\label{diff}
+ |\Delta_a-\Delta_{a+b}|
+   =\left|\sum_{j:\ b(j)=1}n_j(-1)^{a(j)}\right|
+   \in\{0,u,q-u\}.
+\end{equation}
+The equality follows by subtracting the two Fourier coefficients.
+To prove the membership, consider the support in the slice
+$b(j)=1$, outside $H$. Since the half inside $H$ is empty,
+this restriction has degree at most $c-1$ on $2(c-1)$ variables and
+weight $2q-u$. It projects onto every point of the affine base
+$b(j)=1$ with odd fiber size.
+
+In form~\eqref{kt2} the support is the symmetric difference of two
+affine flats of size $q$ meeting in $u/2$ points. Exactly one
+projects bijectively onto the base. Indeed a nonbijective projection
+has all fiber sizes even, while two bijections would give even
+sizes in the symmetric difference. The first flat contributes zero
+to the character sum in \eqref{diff}. For the other flat the sum is
+zero or has magnitude $q$. Subtract twice the contribution of their
+intersection, which is zero or has magnitude $u/2$ before doubling.
+If the character is constant on the second flat it has the same
+constant sign on the intersection. This proves \eqref{diff}.
+
+In form~\eqref{kt1} the containing flat has dimension $c+1$ and
+projects onto the whole base of dimension $c-1$. Choose affine
+coordinates on it consisting of the base and two fiber coordinates.
+Odd fiber weights force the quadratic in those two coordinates to have
+mixed coefficient one. Completing the product shows that the fiber
+size has the form $2\pm(-1)^{P(j)}$ with $\deg P\le2$ and a fixed
+choice of sign. All nonzero Walsh sums of the sign of a quadratic
+have the same magnitude. Indeed squaring the sum for any character
+and substituting a difference variable leaves only differences in
+the radical of the polar form. On this radical the remaining sign
+is a character, whose sum is either zero or the size of the radical.
+The trivial Walsh sum has magnitude $u$ because the total is $2q-u$.
+This proves \eqref{diff} in the other case.
+
+If some $\Delta_a=q/2$, the majority property yields $b$ with
+$\Delta_b=\Delta_{a+b}=u$. This contradicts \eqref{diff}, since
+$0<u\le q/8$. Thus only $u,q$ occur. Let
+$K=\{b:\Delta_b=q\}$. This is a linear space, as equality to the
+total mass of $M$ means the character is identically one on its
+support. Write $T=K^\perp$ and $h=\dim T$. Inversion now gives
+\begin{equation}\label{mt}
+ M_j=u1_{\{0\}}(j)+\frac{q-u}{2^h}1_T(j).
+\end{equation}
+Since $u<q$, $T$ is nontrivial. Integrality at a nonzero point of $T$
+gives $2^h\mid q-u$, hence $2^h\le u\le q/8$. Thus
+$\dim K=c-h\ge4$. Also $h\ge4$, since otherwise
+\[
+ M_0\ge q/8+7u/8
+    > q/8+(u+e-2)/4=(q-\delta-2)/4,
+\]
+contrary to \eqref{mmean}.
+
+\subsection{Extending the graph}
+For $j\notin T$ there is exactly one support point in $p+j+L$.
+Write it as $p+j+\varphi(j)$. For nonzero $b\in K$, the part over
+$b(j)=1$ has weight $A_b=q$ and is a minimum word on the outside
+slice. Hence $\varphi$ is affine there, since the support is a flat
+projecting bijectively onto the base.
+
+These affine restrictions extend to one affine map $J\to L$.
+In fact use coordinates $x_1,\ldots,x_{c-h}$ on $J/T$ from a basis
+of $K$ and append coordinates on $T$. On each $x_i=1$ the map is
+affine. The linear coefficient of $x_j$ is the same on all charts
+with $i\ne j$, by comparison on their intersections. The same holds
+for every coordinate on $T$. After subtracting this common linear
+map, the restrictions are constants agreeing on all overlaps, as
+required.
+
+Let $G$ be the resulting graph in the outside half, an affine
+$c$-flat. The word $f+1_G$ is supported in
+$L+T+\langle p\rangle$ and its support spans this $(c+h)$-space
+affinely. Indeed it contains $L$, and every fiber over $T$ in the
+outside half still contains a point since \eqref{mt} gives $n_j>1$
+there. Its weight is at most
+\[
+ W-2q+2|T|\le 3q+\delta+2u<4q ,
+\]
+since $G$ contains all $2q-|T|$ original graph points off $T$.
+Support inside a subspace of codimension $c-h$ factors out its
+indicator, so on the smaller space the degree is at most $h$.
+Indeed, with that space given by zeroing $c-h$ coordinates,
+the indicator is a product of the corresponding $1+x_i$.
+Multiplying by a polynomial on the remaining coordinates increases
+its degree by exactly $c-h$.
+The minimum positive weight is $2^c=2q$. Both low-weight forms
+then contradict the full affine span, except possibly \eqref{kt2}
+with $\mu=h$. In that exceptional case the weight must be
+$4q-2^{c+1-h}$. Its deficit from $4q$ is
+$4q/2^h\le q/4$ by $h\ge4$, while the preceding upper bound
+gives a deficit at least $q-\delta-2u=q/2-u+e>q/4$.
+This contradiction proves that $B_{b_*}=2q-2$ for some $b_*\ne0$.
+Set $J_0=\ker b_*$.
+
+
+\subsection{The final Fourier test}
+On the hyperplane $b_*(j)+\tau=1$ the half $\tau=0$ is empty, so its
+outside half, indexed by $L\oplus J_0$, has degree at most $c-1$
+and weight $2q-2$. By \eqref{kt2} its support is the symmetric
+difference of two affine $(c-1)$-flats meeting in a single point.
+Under projection along $L$ exactly one of the two flats projects
+bijectively onto $J_0$, since every $n_j$ is odd.
+The other projects onto an affine flat $F$ with fiber size $2^k$,
+$k\ge1$, $2^k|F|=q$. Thus, writing $z$ for the image of their
+common point, on $J_0$ we have
+\[
+ n_j=1+2^k1_F(j)-2\,1_{\{z\}}(j),\qquad z\in F.
+\]
+For any nonzero character of $J_0$ with extensions $b,b+b_*$
+to $J$, the corresponding Fourier coefficient of this restriction is
+\begin{equation}\label{signed}
+ (h_b+h_{b+b_*})/2\ \in\ \{2,-2,q-2,2-q\}.
+\end{equation}
+Indeed the sum of a character over $F$ is either zero or $|F|$
+times its value at $z$.
+
+In case I every nontrivial $h_b$ is either $q-t-4$ or $q+t$.
+Since $2\le t\le q-10$, the first lies strictly between $2$
+and $q-2$, and the second exceeds $q$. Their possible half-sums
+meet \eqref{signed} only at $q-2$.
+In case II the possibilities are
+\[
+ -\delta-4,\qquad 2\Delta+\delta\quad
+  (16\le\Delta\le q,\ \Delta\text{ a power of two}).
+\]
+Two negative terms give $-\delta-4$, outside \eqref{signed}.
+A mixed pair gives $\Delta-2>2$, and two positive terms give
+at least $32+\delta>2$. Again the only possible value is $q-2$.
+The trivial coefficient of the restriction is $2q-2$.
+Fourier inversion at zero on $J_0$ therefore gives
+\[
+ n_0=\frac{2q-2+(q-1)(q-2)}q=q-1.
+\]
+In case II this contradicts \eqref{fib}. In case I,
+$\wt(d_p)=W-2(q-1)=2q+t+2$ lies strictly between
+the first two positive weights $2q$ and $3q$.
+This completes the induction. Adding $1$ complements the weight.
+\hfill$\square$
+
+\section{The first odd volume above five halves for simple trades}
+Ghorbani, Kamali, Khosrovshahi and Krotov \cite[Section~5]{GKKK}
+determined the simple trade spectrum through the scale
+$(5/2)2^t$. We consider the next odd volume.
+A simple $[t]$-trade is a pair of disjoint families of subsets of an
+$n$-set such that each subset of size at most $t$ is contained in
+equally many members of the two families. Their common size $v$ is
+the volume. Following the observation in \cite{Kro}, identify subsets
+with binary vectors. The indicator of the union is orthogonal modulo
+two to every monomial of degree at most $t$. It therefore belongs to
+$\RM(n-t-1,n)$ by monomial complementation and has weight $2v$.
+It follows from Theorem~\ref{main} that for $t\ge6$ no odd volume
+satisfies
+\[
+                  5\cdot 2^{t-1}<v<11\cdot 2^{t-2}-7.
+\]
+If $n<2(t+1)$ one can first adjoin unused coordinates to the
+ground set. The same argument applies to a simple uniform
+$t$-trade with block size at least $t$, since summing the balance
+conditions over all containing $t$-sets gives the lower-order conditions.
+
+The right endpoint is attained. Set $c=t+1$ and take the three
+coordinate flats $A,B,C$ from the construction in Section~1, in
+that order. Over the integers take
+\[
+   \sigma(x)=(-1)^{|x|}\big(1_A(x)-1_B(x)-1_C(x)\big)
+\]
+where $|x|$ is the number of ones. Since $B\cap C=\{0\}\subset A$,
+all values are $0$ or $\pm1$. The support is the same symmetric
+difference as before. On each flat separately, the alternating sum
+against any squarefree monomial of degree at most $t$ is zero by
+summing in a free coordinate absent from that monomial. Thus the
+positive and negative sets are the two legs of a simple $[t]$-trade
+of volume $11\cdot2^{t-2}-7$.
+
+This construction also gives a simple uniform trade by sending
+$x\mapsto(x,\mathbf1-x)$ on twice as many coordinates. Membership
+in any fixed set of at most $t$ coordinates of the new block is a
+polynomial of degree at most $t$ in the old bits, so the same balance
+holds. Every block now has size $2c$ on a ground set of size $4c$.
+Consequently $11\cdot 2^{t-2}-7$ is the first odd volume strictly
+above $5\cdot 2^{t-1}$ for both classes when the ground set and block
+size may vary. For example at $t=7$ this volume is $345$.
+
+\section*{Checks}
+The script \texttt{gap\_checks.py} tests the arithmetic exclusions and
+the endpoint constructions in finite ranges. The proof uses the
+general inequalities and geometric arguments above.
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{KTA}
+\bibitem[GKKK]{GKKK} E.~Ghorbani, S.~Kamali, G.~B.~Khosrovshahi and
+D.~S.~Krotov, \href{https://arxiv.org/abs/1810.02296}{On the volumes
+and affine types of trades}, Electronic Journal of Combinatorics
+\textbf{27} (2020), no.~1, P1.29.
+\bibitem[Kr]{Kro} D.~S. Krotov,
+\href{https://arxiv.org/abs/1811.00015}{On the gaps of the spectrum
+of volumes of trades}, arXiv:1811.00015.
+\bibitem[CS]{CS} C.~Carlet and P.~Sol\'e,
+\href{https://arxiv.org/abs/2301.13497}{The weight spectrum of two
+families of Reed--Muller codes}, Discrete Mathematics \textbf{346}
+(2023), 113568.
+\bibitem[KT]{KT} T.~Kasami and N.~Tokura,
+\href{https://doi.org/10.1109/TIT.1970.1054545}{On the weight structure
+of Reed--Muller codes}, IEEE Trans.\ Inform.\ Theory \textbf{16}
+(1970), 752--759.
+\bibitem[KTA]{KTA} T.~Kasami, N.~Tokura and S.~Azumi,
+\href{https://doi.org/10.1016/S0019-9958(76)90355-7}{On the weight
+enumeration of weights less than $2.5d$ of Reed--Muller codes},
+Information and Control \textbf{30} (1976), 380--395.
+\bibitem[LW]{LW} Y.~Lou and Q.~Wang,
+\href{https://arxiv.org/abs/2610.36687}{The exact weight spectrum
+of $\RM(m-7,m)$: A counterexample to the Carlet--Sol\'e conjecture},
+arXiv:2610.36687v1 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,774 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{145A62}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Dev Pratap Singh},pdftitle={Generalized covering radii of Reed--Muller codes at constant rate}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\RM}{\mathrm{RM}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
+\setlength{\emergencystretch}{2.5em}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\allowdisplaybreaks
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+\title[Covering radii at constant rate]{Generalized covering radii of Reed--Muller codes at constant rate}
+\begin{document}
+\begin{abstract}
+For fixed prime-power alphabet size $s$ and fixed covering order $\ell$,
+we show that the normalized generalized covering radius of a Reed--Muller
+code of limiting rate $R\in(0,1)$ tends to $H_{s^\ell}^{-1}(1-R)$,
+the sphere bound. For binary codes at half degree the ordinary limit is
+$0.1100278644\ldots$. The proof converts a mean distortion estimate into
+a uniform one by interpolating a common random shift across slices,
+then interpolating corrections independently on most slices.
+We also give explicit asymptotically optimal families for arbitrary
+finite alphabets using a product of evaluation grids.
+\end{abstract}
+\maketitle
+
+\section{The fixed-rate problem}
+Let $C$ be a nonempty code of length $N$ over an alphabet of size $s\ge2$.
+Its rate is $N^{-1}\log_s|C|$. For a fixed integer $\ell\ge1$ form
+the set of $\ell$-row matrices with each row in $C$. A column is one
+symbol in an alphabet of size $q=s^\ell$. Define $\rho_\ell(C)$ to be
+the maximum over all target matrices of the minimum fraction of columns
+differing from such a matrix. In particular $\rho_1$ is the ordinary
+covering radius divided by $N$. All the rows must use the same code.
+Let
+\[
+ H_q(u)=\frac{H_2(u)+u\log_2(q-1)}{\log_2 q},\qquad
+ H_2(u)=-u\log_2 u-(1-u)\log_2(1-u)
+\]
+with the usual convention at zero and inverse on $[0,1-1/q]$.
+
+For a prime power $s$, let $C_s(w,j)$ be the code obtained by evaluating
+polynomials of total degree at most $j$ over $\F_s$ on $\F_s^w$.
+Individual degrees may be restricted to at most $s-1$. For $s=2$
+this is the usual binary Reed--Muller code.
+
+\begin{theorem}\label{thm:cover}
+For every fixed prime power $s$, fixed $\ell\ge1$ and sequence of
+integers $j=j(w)$ for which $C_s(w,j)$ has rate tending to
+$R\in(0,1)$,
+\[
+             \lim_{w\to\infty}\rho_\ell(C_s(w,j))
+             =H_{s^\ell}^{-1}(1-R).
+\]
+\end{theorem}
+
+For $s=2$, Elimelech, Wei and Schwartz \cite[Theorem~24]{SharpEWS}
+give the sphere lower bound and an asymptotic upper estimate with
+leading constant $1-2^{-\ell}$. The question after their equation~(22)
+asks for existence and value of the limit, explicitly mentioning
+$\ell=1$ at half degree. For the binary ordinary half-degree case they also give the
+sharper comparison upper constant $1/4$ on p.~4387.
+Theorem~\ref{thm:cover} determines the limit whenever the rates converge. At $j=\lfloor w/2\rfloor$
+the rate tends to $1/2$ and $H_2^{-1}(1/2)=0.1100278644\ldots$.
+The exact half-rate subsequence $w$ odd, $j=(w-1)/2$ avoids any
+discretization issue. We compare here with the displayed estimate in
+\cite{SharpEWS}, without assuming it was the last available upper bound.
+
+\begin{theorem}\label{thm:explicit}
+For every fixed alphabet size $s\ge2$, every fixed $\ell\ge1$, and
+$0<\rho<1-s^{-\ell}$, there is an explicit family at lengths $s^w$
+with normalized $\ell$-covering radius at most $\rho$ eventually and rate
+tending to $1-H_{s^\ell}(\rho)$. For a prime power $s$ the family
+is linear over $\F_s$. For rational $\rho$ a repeated-block variant
+at all lengths has polynomial construction and covering search time.
+\end{theorem}
+
+Li, Shangguan and Wei \cite[Theorems~1--2]{SharpLSW} establish the
+optimal asymptotic rate by existence arguments. Their question on p.~16
+asks for explicit constructions. The contribution in Theorem~\ref{thm:explicit}
+is the evaluation family with a specified degree rule. We make no
+claim of a matching finite-length redundancy term or of an efficient
+covering algorithm for a single unbroken Reed--Muller block. Repetition
+of short blocks is a standard device, for instance in \cite{PZ}.
+Even exhaustive search on sufficiently short blocks can have polynomial
+cost in the total length.
+
+\subsection{Plan of proof}
+The ordinary sphere count explains the formula. A ball of normalized
+radius $u\le1-1/q$ contains at most $q^{NH_q(u)}$ words.
+This follows by comparing the probability of each such error under
+independent errors of symbol-change probability $u$ with
+$q^{-NH_q(u)}$. Since there are $|C|^\ell$ choices of a center, a
+cover needs rate at least $1-H_q(u)$.
+
+For the reverse direction, add independent noise of the prescribed
+entropy to a uniform evaluation word. We adapt the erasure argument
+of Reeves and Pfister \cite{SharpRP} and show that the output has
+entropy within $o(N)$ of the maximum. Coupling to a uniform target
+then yields a small \emph{average} approximation error. There are
+exponentially many targets, so this alone does not bound the radius.
+The second step uses the degree budget twice, on different sets of
+variables. On one block we can simulate a uniform shift on almost all
+positions. On the other block we can prescribe separate corrections on
+almost all slices. The same random shift serves on every slice, which
+avoids a union bound over targets. The finite inequality
+\eqref{eq:sharp-transfer} is the key to this step.
+
+\subsection{Related entropy estimates}
+In the scalar binary case with a fixed strict entropy gap,
+Zyskind \cite[Theorem~1.1]{Z} gives a stronger entropy estimate for
+the syndrome of independent Bernoulli noise. Indeed the noisy
+output here is uniform inside each coset conditional on the syndrome,
+so its total entropy deficit agrees with that of the syndrome.
+The two-user decoding theorem of Abdelhadi, Sandon, Abbe and
+Urbanke \cite[Theorem~2]{ASAU} also gives the saturation needed for
+symmetric two-bit noise by approaching the threshold from below in
+code rate. The argument below treats every fixed covering order,
+including equality of rates. Its worst-target step uses interpolation
+separately from the entropy calculation.
+
+\section{Entropy on the binary grid}
+All unqualified entropies are in bits. We use the chain rule and
+the entropy bound for a finite alphabet \cite{Shannon}. In Pinsker's
+inequality we use $D_2(P\Vert Q)\ge\|P-Q\|_1^2/(2\ln 2)$.
+For example, group the coordinates with $P_i\ge Q_i$ and apply
+the log-sum inequality. The binary divergence as a function of its
+first argument has second derivative at least $4/\ln 2$ at interior
+points. The endpoints follow by limits.
+\subsection{Entropy of the noisy evaluation code}
+\label{sec:sharp-noisy}
+Fix $q=2^\ell$ and write $L=\log_2 q$.
+Let $C(m,j)$ be the code of polynomials of degree at most $j$
+with coefficients in $\mathbb F_q$ evaluated on $\mathbb F_2^m$.
+Its length is $N=2^m$ and its rate over $\mathbb F_q$ is
+$R_m=2^{-m}\sum_{i\le j}\binom mi$.
+This is a scalar extension of a binary code. Its evaluation domain
+remains binary even for $q>2$.
+
+For $0\le p\le 1$, let $\nu_p$ assign mass $p$ to zero and equal
+mass to every nonzero symbol. Set
+\[
+ h_q(p)=\mathsf H(\nu_p)
+       =H_2(p)+(1-p)\log_2(q-1).
+\]
+We give a specialization of the conditional variance and erasure
+argument of Reeves and Pfister \cite[Lemmas~10, 14--16 and 19]{SharpRP}.
+It provides the needed conclusion at equality of code rate and
+channel capacity as well.
+
+\begin{lemma}\label{lem:sharp-noisy}
+Suppose $R_m\to R\in(0,1)$. Let $X$ be uniform on $C(m,j)$ and let
+$Z$ have independent entries of law $\nu_p$, independently of $X$.
+For fixed $p$,
+\[
+ \frac{\mathsf H(X+Z)}{N}
+ \longrightarrow \min\{L,RL+h_q(p)\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $Y=X+Z$ and denote the uniform probability vector by $u$.
+The case $p=1/q$ is immediate. Otherwise,
+$\lambda=(qp-1)/(q-1)\ne0$ and the channel sends a probability
+vector $v$ to $u+\lambda(v-u)$.
+
+Let $S_t$ retain each coordinate independently with probability $t$,
+independently of $(X,Z)$. Use $0$ to denote the coordinate at the origin.
+For each set $B$ containing $0$ write
+\[
+ T_B=S_t\cap(B\setminus\{0\}),\qquad
+ \pi_{B,t}=\Pr(X_0=\cdot\mid T_B,Y_{T_B}),
+ \qquad
+ \pi_t=\pi_{\mathbb F_2^m,t}.
+\]
+Only retention flags within $B\setminus\{0\}$ are included in this
+local observation. The other flags are independent of these data and
+$X$ and can be dropped when computing this posterior.
+Adding a fixed codeword to $X$ and $Y$ translates the posterior by the
+corresponding symbol at $0$. Multiplication by a nonzero scalar permutes
+the nonzero symbols transitively and preserves the joint law. Conditioning
+first on the zero codeword and then translating shows that
+\[
+ \mathbb E(\pi_t\mid X)=u+a_t(e_{X_0}-u)
+\]
+for some real $a_t$, where $e_x$ is the probability vector concentrated
+at $x$. Taking inner products with $e_{X_0}-u$ and using the posterior
+identity gives
+\[
+ \mathbb E\|\pi_t-u\|_2^2=(1-1/q)a_t,\qquad
+ \mathbb E\|\pi_t-\mathbb E(\pi_t\mid X)\|_2^2
+        =(1-1/q)a_t(1-a_t).
+\]
+In particular $0\le a_t\le1$. Thinning a retained set gives a less
+informative observation, so $a_t$ is nondecreasing.
+
+For any family $\mathcal B$ of coordinate sets intersecting exactly
+in $\{0\}$, conditional independence of the individual retained-or-erased coordinate observations given $X$ gives
+\begin{equation}\label{eq:sharp-variance}
+ (1-1/q)a_t(1-a_t)
+ \le\sum_{B\in\mathcal B}\mathbb E\|\pi_t-\pi_{B,t}\|_2^2.
+\end{equation}
+Indeed, condition on $X$, and take the independent variables to be
+the retained or erased outputs away from $0$. Orthogonally decompose
+$\pi_t$ by subsets of these variables, using in each coordinate the
+sum of projection onto constants and its orthogonal complement.
+Each nonconstant component disappears under conditional expectation
+on the variables in at least one $B\setminus\{0\}$. Summing the squared
+errors of these projections therefore bounds the conditional variance.
+Omitting $X$ from each conditioning set can only increase the squared
+errors by optimality of conditional expectation. The tower property
+then gives $\pi_{B,t}$.
+
+Suppose the code punctured to $B$ is transitive on its coordinates.
+Set $f_B(t)=|B|^{-1}\mathsf H(Y_{S_t\cap B}\mid S_t)$, and write $f$
+for the full coordinate set. Differentiating the independent retention
+probabilities one at a time and using transitivity yields
+\[
+ f'_B(t)=\mathsf H(Y_0\mid S_t,Y_{S_t\cap(B\setminus\{0\})}).
+\]
+Thus $f'_B(t)-f'(t)$ is the expected relative entropy in bits of the
+full predictive law of $Y_0$ relative to the one using $B$.
+Both predictive laws are obtained by applying the channel to the
+corresponding posteriors. Pinsker's inequality gives
+\[
+ \frac{\lambda^2}{2\ln 2}\mathbb E\|\pi_t-\pi_{B,t}\|_2^2
+     \le f'_B(t)-f'(t).
+\]
+On integration the right side becomes
+\[
+ \frac{\mathsf H(Y_B)}{|B|}-\frac{\mathsf H(Y)}{N}
+ \le \frac{\mathsf H(X_B)}{|B|}-\frac{\mathsf H(X)}{N}
+ =L(R_B-R_m),
+\]
+where $R_B$ is the rate of the punctured code.
+Indeed $\mathsf H(Y_B)=\mathsf H(X_B)+|B|h_q(p)-\mathsf H(X_B\mid Y_B)$.
+The conditional entropy per coordinate is at least
+$\mathsf H(X\mid Y)/N$, by first conditioning on all of $Y$ and then
+averaging the conditional chain rule bound over the translates of $B$.
+
+Take $k=\lceil\log_2 m\rceil$. As in the proof of
+\cite[Lemma~16]{SharpRP}, use one subcube $B_0$ of codimension $k$
+through the origin and the sets $\mathbb F_2^m\setminus\{i\}$ for
+$i\in B_0\setminus\{0\}$. Restriction to the subcube gives
+$C(m-k,j)$, so its rate exceeds $R_m$ by at most $O(k/\sqrt m)$,
+by the maximum binomial mass. Each single puncturing gives a
+transitive code because the original binary affine group acts doubly
+transitively. Its rate excess is at most $1/(N-1)$. The total excess
+is $O(k/\sqrt m+2^{-k})=o(1)$. Equation~\eqref{eq:sharp-variance}
+therefore gives
+\[
+ \int_0^1 a_t(1-a_t)\,dt=o(1).
+\]
+
+Along any subsequence pass to a further one on which $a_1$ converges.
+If $a_1\to1$, then $\mathbb E\|\pi_1\|_2^2\to1$. Sampling from the
+posterior estimates $X_0$ with error $o(1)$, and transitivity and Fano's
+inequality give $\mathsf H(X\mid Y)=o(N)$. Thus the output entropy per
+symbol tends to $RL+h_q(p)$. Otherwise $a_1$ stays bounded away from
+one, so monotonicity gives $\int_0^1 a_t\,dt=o(1)$. The predictive
+law $u+\lambda(\pi_t-u)$ then tends to $u$ in mean square averaged
+over $t$. Entropy continuity gives
+$\mathsf H(Y)/N=\int_0^1f'(t)\,dt\to L$.
+Both expressions bound the limiting output entropy from above, so
+each subsequential limit is their minimum.
+\end{proof}
+
+\section{A uniform bound for every target}
+\subsection{From average distortion to all cosets}
+\label{sec:sharp-all}
+
+For a word $v$ write $\widehat\nu(v)$ for its empirical distribution.
+Use total variation distance $\|\mu-\nu\|_{\rm TV}
+=\tfrac12\sum_b|\mu(b)-\nu(b)|$. Changing a fraction $a$ of the
+coordinates changes the empirical distribution by at most $a$ in
+this distance. We first record a finite inequality. It is useful
+because it has no factor for the number of cosets.
+
+For a distribution $\nu$ on $\mathbb F_q$, set
+\[
+ D_{w,j}(v,\nu)=
+ \min_{c\in C(w,j)}\|\widehat\nu(v+c)-\nu\|_{\rm TV}.
+\]
+\begin{lemma}\label{lem:finite-transfer}
+For integers $0\le b\le t<w$ and $j\ge b$, let $m=w-t$.
+If $U$ is uniform on $\mathbb F_q^{2^m}$, then
+\begin{equation}\label{eq:sharp-transfer}
+ \max_{v\in\mathbb F_q^{2^w}}D_{w,j}(v,\nu)
+ \le\mathbb E D_{m,j-b}(U,\nu)
+       +\Pr(\operatorname{Bin}(m,1/2)>j)
+       +\Pr(\operatorname{Bin}(t,1/2)>b).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write a point as $(x,a)\in\mathbb F_2^m\times\mathbb F_2^t$.
+Fix any word $v$ and write $v_a(x)=v(x,a)$. Interpolate $U(x)$ on
+$|x|\le j$ by a polynomial $G(x)$ of degree at most $j$. Such
+interpolation follows from the triangular inclusion matrix, which is
+also invertible over $\mathbb F_q$. For each $a$ with $|a|\le b$,
+choose $c_a\in C(m,j-b)$ minimizing the distance to $\nu$ for
+$v_a+U+c_a$. Interpolate this list of codewords on $|a|\le b$,
+using the same triangular matrix in the $a$ variables. The resulting
+polynomial $P(x,a)$ has degree at most $b$ in $a$ and at most $j-b$
+in $x$, since each coefficient in $a$ is a linear combination of
+the $c_a$. Consequently $G+P\in C(w,j)$.
+
+On each interpolated slice, $v+G+P$ agrees with $v_a+U+c_a$ except
+possibly at $|x|>j$. On the other slices use the trivial bound one.
+The empirical distribution of the whole word is the average of
+the slice distributions. By convexity of total variation, followed
+by expectation over $U$, this proves~\eqref{eq:sharp-transfer}
+since $v_a+U$ is uniform for each fixed $a$.
+The same random word $U$ serves on every slice.
+\end{proof}
+
+We allow an optional weighted filtration on the binary grid.
+Give $r$ exceptional variables positive integer weights of sum $Q$,
+give the remaining variables weight one, and set $D=w-r+Q$.
+Weighted degree uses the sum of a monomial's variable weights.
+The weight-$d$ component is its top in the filtration through $d$,
+and a lift adds arbitrary lower terms. Scalar extension simply
+allows coefficients in $\mathbb F_q$. Write $\Phi$ for the standard
+normal distribution function.
+
+\begin{prop}\label{prop:sharp-all}
+Fix $q=2^\ell$. Suppose $C(w,j)$ has limiting rate $R\in(0,1)$.
+If $h_q(p)\ge(1-R)\log_2 q$, then
+\[
+ \max_{v\in\mathbb F_q^{2^w}}D_{w,j}(v,\nu_p)=o(1).
+\]
+The statement also holds for the scalar extension of the weighted
+degree filtration with $Q=o(\sqrt w)$ and the same limiting rate.
+\end{prop}
+
+\begin{proof}
+First consider the average over uniform ambient words for any sequence
+of such codes. With $X,Z,Y=X+Z$ as in Lemma~\ref{lem:sharp-noisy},
+the entropy deficit $N\log_2 q-\mathsf H(Y)$ is $o(N)$.
+Couple $Y$ to a uniform word $U$ one coordinate at a time.
+Conditional on the previous pairs, use a maximal coupling of the
+next conditional law of $Y$ given its own past and the uniform law.
+The mismatch probability equals their total variation distance.
+Pinsker's inequality, the entropy chain rule and Cauchy--Schwarz give
+\[
+ \frac{\mathbb E d_{\rm H}(U,Y)}{N}
+ \le\sqrt{\frac{\ln 2}{2N}
+            (N\log_2q-\mathsf H(Y))}=o(1).
+\]
+Sample $X,Z$ conditional on $Y$ in their original law.
+The empirical law of $Y-X=Z$ tends to $\nu_p$ in mean total
+variation by the law of large numbers. Using the codeword $-X$
+for $U$ proves $\mathbb E D_{m,j}(U,\nu_p)=o(1)$ at this rate.
+
+Now take $t=\lfloor w^{2/3}\rfloor$ and
+$b=\lceil t/2+w^{2/5}\rceil$ in~\eqref{eq:sharp-transfer}.
+The binomial central limit theorem gives $j=w/2+O(\sqrt w)$.
+Since $t/\sqrt w\to\infty$ and $w^{2/5}/\sqrt t\to\infty$,
+both tail terms tend to zero. Moreover
+\[
+ \frac{2(j-b)-m}{\sqrt m}
+       =\frac{2j-w}{\sqrt w}+o(1).
+\]
+Thus $C(m,j-b)$ has the same limiting rate and the average term tends
+to zero as well.
+
+For the weighted claim, if $r$ variables have total weight $Q$, the
+weighted code contains $C(w,j-Q+r)$ and is contained in $C(w,j)$.
+Their rates differ by $O((Q-r)/\sqrt w)=o(1)$ by the maximum binomial
+mass. Apply the ordinary result to the smaller code.
+\end{proof}
+
+\subsection{Both endpoints of the symbol frequency interval}
+Define
+\[
+ [p_-(R),p_+(R)]
+   =\{p\in[0,1]\mid h_q(p)\ge(1-R)\log_2q\}.
+\]
+The interval contains $1/q$. In particular $p_-(R)=0$ exactly when
+$R\ge 1-\log_q(q-1)$.
+
+For the scalar extension $C$ of either code in
+Proposition~\ref{prop:sharp-all}, let $P_0(v)$ be the fraction of
+zero symbols in a word $v$. Then
+\[
+ \max_v\min_{c\in C} P_0(v+c)=p_-(R)+o(1),\qquad
+ \min_v\max_{c\in C} P_0(v+c)=p_+(R)+o(1).
+\]
+Indeed, the proposition supplies both attainability bounds, including
+the endpoint zero. Conversely the number of words with $P_0=a$
+is at most $2^{2^w h_q(a)}$ by the binomial bound. At a fixed positive
+distance outside the interval, strict concavity gives a fixed entropy
+deficit relative to $(1-R)\log_2 q$. Summing over at most $2^w+1$
+types leaves fewer words than there are cosets, so some coset has no
+such word.
+
+The second equality gives normalized covering radius $1-p_+(R)+o(1)$.
+For $q=2^\ell$, expanding each symbol in a binary basis identifies
+the Hamming distance with the size of the union of the $\ell$ binary
+error supports. This gives the asymptotic value of the generalized
+covering radius in the fixed-rate range studied by Elimelech, Wei
+and Schwartz \cite[Theorem~24]{SharpEWS}.
+
+The first equality gives a converse for interpolation. For each
+prescribed $\ell$-tuple of tops, encode its coordinates in a binary
+basis of $\mathbb F_q$ and take the code of degree at most $d-1$.
+The tuple of lifts ranges over a single coset. Subtracting a fixed
+symbol changes no prescribed top when $d\ge1$. Thus for every tuple
+and any specified symbol there is a choice of lifts giving that
+symbol frequency at most $p_-(R)+o(1)$, where $R$ is the limiting
+rate of the lower code. The lifts may depend on the symbol.
+
+For pairs at $d=\lfloor D/2-C_0\sqrt w\rfloor$ this rate is
+$R=\Phi(-2C_0)$. Consequently no pair of tops can force a fixed
+positive overlap for
+\[
+ C_0\le\tfrac12\Phi^{-1}(\log_4 3).
+\]
+At this threshold the conclusion is an overlap of density $o(1)$.
+The argument does not assert disjointness.
+
+\section{Explicit code families}
+\subsection{Prime-power alphabets and explicit generalized coverings}
+\label{sec:sharp-extension}
+For a prime power $s$ and a fixed positive integer $\ell$ put $q=s^\ell$.
+Let $C_s(w,j)$ consist of evaluations on $\mathbb F_s^w$ of polynomials
+over $\mathbb F_s$ of total degree at most $j$, with individual degrees
+at most $s-1$. For a linear code $C\subseteq\mathbb F_s^n$ let
+$\rho_\ell(C)$ denote its generalized covering radius divided by $n$.
+For any $\ell$ target words one chooses $\ell$ codewords, minimizing
+the fraction of positions where at least one target differs from its
+chosen codeword. The radius is the maximum over the targets.
+Expanding in a fixed $\mathbb F_s$-basis of $\mathbb F_q$ identifies
+this with the ordinary normalized covering radius of the scalar
+extension of $C$ to $\mathbb F_q$.
+
+\begin{prop}\label{prop:sharp-extension}
+If the rates of $C_s(w,j)$ tend to $R\in(0,1)$ as $w\to\infty$, then
+\[
+ \rho_\ell(C_s(w,j))\longrightarrow 1-p_+(R),
+ \qquad h_q(p_+(R))=(1-R)\log_2 q,\qquad p_+(R)\ge 1/q.
+\]
+\end{prop}
+\begin{proof}
+We detail the changes for a nonbinary evaluation domain.
+Order the elements of $\mathbb F_s$ as $a_0,\ldots,a_{s-1}$.
+The point with index vector $i$ has coordinates $a_{i_h}$.
+Points with $\sum_h i_h\le j$ form an information set for the
+degree bound $j$. Indeed the Newton polynomials
+\[
+ \prod_h\prod_{b<i_h}(x_h-a_b)
+\]
+give a triangular evaluation matrix with nonzero diagonal over
+$\mathbb F_q$. The polynomials are indexed by exactly as many
+vectors as the allowed monomials.
+
+Let $T_w$ be a sum of $w$ independent uniforms on
+$\{0,\ldots,s-1\}$. The rate is $\Pr(T_w\le j)$.
+Write $\mu=(s-1)/2$ and $\sigma^2=(s^2-1)/12$.
+The central limit theorem gives $(j-\mu w)/(\sigma\sqrt w)\to
+\Phi^{-1}(R)$. The maximum point mass of $T_w$ is $O_s(1/\sqrt w)$
+by Berry--Esseen. In Lemma~\ref{lem:sharp-noisy} the evaluation
+domain now has size $s^m$. Its affine group acts doubly transitively,
+since composition preserves total degree and reduction by $x_h^s=x_h$
+cannot raise it. A subcube of codimension $k=\lceil\log_s m\rceil$
+raises the rate by at most $O_s(k/\sqrt m)$, by conditioning on the
+last $k$ summands. The single puncturings contribute $O(s^{-k})$ in
+total. This proves the same noisy entropy formula for the scalar
+extension.
+
+Use the Newton information sets twice
+in~\eqref{eq:sharp-transfer}, with the index sum in place of binary
+weight. The two tails are now $\Pr(T_m>j)$ and $\Pr(T_t>b)$.
+Take $t=\lfloor w^{2/3}\rfloor$, $m=w-t$ and
+$b=\lceil\mu t+w^{2/5}\rceil$. The tails vanish and the standardized
+cutoff changes by $o(1)$. All remaining steps, including the sphere
+count, depend only on the output alphabet $\mathbb F_q$. This proves
+the claim.
+\end{proof}
+
+For $s=2$ the proposition answers the limit question posed after
+equation~(22) in the journal version of Elimelech, Wei and Schwartz
+\cite[p.~4387]{SharpEWS}. For every prime-power alphabet it gives
+explicit linear families attaining the optimal asymptotic rate of Li,
+Shangguan and Wei \cite[p.~16]{SharpLSW}. We next describe the choice
+of degrees for a prescribed radius. This also handles the integer
+rounding of the radius.
+
+\paragraph{An explicit rate bound.}
+The proofs above give the following quantitative estimate.
+For $p$ in any fixed closed subinterval of $(1/q,1)$ and coded
+rate $R_m\ge 1-h_q(p)/L$, write $N=s^m$.
+Then
+\[
+ L-\frac{\mathsf H(Y)}{N}
+   =O_{s,\ell,p}\big(m^{-1/4}(\log m)^{3/2}\big)
+\]
+uniformly over the interval.
+Indeed $|\lambda|$ is bounded away from zero, so the integral
+of $a_t(1-a_t)$ is bounded by $\Delta=O(\log m/\sqrt m)$.
+If $a_1\le 1-\sqrt\Delta$, then $\int_0^1a_t\,dt\le\sqrt\Delta$.
+For any probability vector $v$, $L-\mathsf H(v)\le
+q\|v-u\|_2^2/\ln2$ by $\ln x\le x-1$.
+Apply this to the predictive law in the derivative formula to bound
+the deficit by $O_q(\sqrt\Delta)$. Otherwise the posterior sampling
+error is at most $\sqrt\Delta$ and Fano's inequality bounds
+$\mathsf H(X\mid Y)/N$ by $O_q(\sqrt\Delta\log(1/\Delta))$.
+The rate assumption makes this an upper bound for the deficit.
+Coupling and the mean deviation bound $O_q(N^{-1/2})$ for empirical
+frequencies give
+\[
+ \mathbb E D_{m,j}(U,\nu_p)=
+ O_{s,\ell,p}\big(m^{-1/8}(\log m)^{3/4}\big),
+\]
+where the distance uses the scalar extension on the $s$-ary grid.
+
+Fix $0<\rho<1-1/q$, take the above $t,m,b$, and put
+$p_w=1-\rho+1/\lfloor w^{1/16}\rfloor$. For sufficiently large $w$ choose
+\[
+ j=b+\min\{a\in\mathbb Z_{\ge0}\mid
+                 \Pr(T_m\le a)\ge 1-h_q(p_w)/L\}.
+\]
+The binomial replacements in the transfer bound have tails
+$O(w^{-1/3})$ and $O(w^{-2/15})$ by Chebyshev's inequality.
+These and the coupling error are $o(w^{-1/16})$.
+Hence $\rho_\ell(C_s(w,j))\le\rho$ eventually. The rate tends to
+$1-h_q(1-\rho)/L$ by the central limit theorem and the vanishing
+maximum atom. This choice involves no search over generator matrices.
+
+\paragraph{All lengths and covering search.}
+For a prescribed rational $\rho$ the following variant guarantees
+the exact bound even at small lengths. Take the largest power
+$M=s^w\le\log_q n$ for sufficiently large $n$, use copies of the
+same length-$M$ code and take the full space on the remaining
+fewer than $M$ coordinates. On each block take the least degree
+with $\rho_\ell(C_s(w,j))\le\rho$ by exact enumeration. This degree
+exists since the full code works, and the preceding result bounds its
+limiting rate from above. The sphere bound supplies the matching lower
+bound. The remainder has rate cost $o(1)$ and the block radii add.
+At each tested degree there are at most $q^M\le n$ target tuples and
+at most $q^M\le n$ codeword tuples. Construction and covering search
+are therefore polynomial in $n$ for fixed $s,\ell$. For the finitely
+many lengths without such a block use the full code.
+At $\rho=0$ the full code is optimal, and for $\rho\ge1-1/q$ the
+repetition code suffices by choosing the most frequent column.
+\subsection{Explicit coverings for arbitrary finite alphabets}
+\label{sec:sharp-product}
+
+The construction extends to alphabets of arbitrary size by assigning
+different rates to the prime-power factors. The allocation uses
+conditional entropies of one target error distribution.
+
+Factor $s=\prod_{i=1}^k s_i$ into prime powers. Identify the alphabet
+with $\prod_i\mathbb F_{s_i}$, put $q_i=s_i^\ell$, $L_i=\log_2 q_i$
+and $q=s^\ell$. An $\ell$-tuple of symbols is identified, using a
+basis for each factor, with a point of the additive group
+$G=\prod_i\mathbb F_{q_i}$. Write $L=\sum_i L_i=\log_2 q$.
+Let $Z=(Z_1,\ldots,Z_k)$ have mass $p$ at zero in $G$ and equal
+mass on all the other symbols, with $1/q<p<1$. Define
+\[
+ R_i(p)=1-\frac{\mathsf H(Z_i\mid Z_1,\ldots,Z_{i-1})}{L_i}.
+\]
+Each $R_i(p)$ lies strictly between zero and one. In fact, given a
+nonzero prefix, the next symbol is uniform. Given a zero prefix, it
+has symmetric law with zero probability $p_i$ strictly between $1/q_i$
+and one. Put $\theta_i=\Pr(Z_{<i}=0)$. The chain rule gives
+\begin{equation}\label{eq:sharp-product-rate}
+ R_i(p)=\theta_i\big(1-h_{q_i}(p_i)/L_i\big),\qquad
+ \sum_i\frac{L_i}{L}R_i(p)=1-\frac{h_q(p)}L.
+\end{equation}
+
+Use the common coordinate set $\prod_i\mathbb F_{s_i}^w$ of size $s^w$.
+The $i$-th component of a codeword, with all coordinates outside
+$\mathbb F_{s_i}^w$ held fixed, must belong to $C_{s_i}(w,j_i)$.
+There is a separate unrestricted choice of such a codeword for every
+setting of the other coordinates and every $i$. Call the resulting
+code $A(w,\boldsymbol j)$. Its rate in base $s$ is the weighted
+average, with weights $L_i/L$, of the component rates. Indeed,
+component $i$ uses $(s/s_i)^w$ independent copies of the length-$s_i^w$
+code. For an $\ell$-tuple of codewords the analogous description holds
+with scalar extension to $\mathbb F_{q_i}$ in each component.
+
+\begin{prop}\label{prop:sharp-product}
+If the component rates tend to $R_i(p)$, then
+\[
+ \rho_\ell(A(w,\boldsymbol j))\longrightarrow 1-p.
+\]
+\end{prop}
+
+\begin{proof}
+We first record the version of Lemma~\ref{lem:sharp-noisy} with
+retention probability $0<\theta\le 1$. For a component code of
+limiting rate $R'$ and symmetric noise law with zero mass $p_i$,
+the function $f$ in that proof satisfies
+\begin{equation}\label{eq:sharp-side}
+ f(\theta)\longrightarrow
+ \min\{\theta L_i,R' L_i+\theta h_{q_i}(p_i)\}.
+\end{equation}
+Along any subsequence take a further one on which $a_\theta$
+converges. If it stays bounded away from one, integrate the
+predictive entropy only up to $\theta$. Otherwise $a_\theta\to1$.
+The posterior estimator still ignores its own
+coordinate, so Fano's inequality gives $\mathsf H(X\mid S_\theta,
+Y_{S_\theta})=o(N_i)$ for the length $N_i=s_i^w$. The identity
+\[
+ N_i f(\theta)=\mathsf H(X)+\theta N_i h_{q_i}(p_i)
+              -\mathsf H(X\mid S_\theta,Y_{S_\theta})
+\]
+gives the second alternative. Again both expressions are upper bounds.
+
+Now let $\boldsymbol X$ be a uniform $\ell$-tuple from
+$A(w,\boldsymbol j)$, and take an independent array $\boldsymbol Z$
+of $s^w$ copies of $Z$. Put $\boldsymbol Y=\boldsymbol X+\boldsymbol Z$.
+For each component,
+\[
+ \mathsf H(\boldsymbol Y_i\mid\boldsymbol Y_{<i})
+ \ge \mathsf H(\boldsymbol Y_i\mid\boldsymbol Y_{<i},\boldsymbol Z_{<i})
+ =\mathsf H(\boldsymbol Y_i\mid\boldsymbol Z_{<i}).
+\]
+The equality uses independence of the codeword components from
+one another and from all noise. Given the previous noise arrays,
+positions with nonzero prefix give independent uniform outputs,
+also independent of those at zero prefixes. Averaging over the
+previous noise arrays, the zero-prefix positions in each component
+block have the law of an independent retained set of
+parameter $\theta_i$, on which the channel noise has law
+$\nu_{p_i}$. The conditional entropy per position is therefore
+$(1-\theta_i)L_i+f(\theta_i)=L_i-o(1)$
+by~\eqref{eq:sharp-side} and the chosen rate. Summing over $i$ yields
+$\mathsf H(\boldsymbol Y)=s^w(L-o(1))$. The sequential coupling
+in Proposition~\ref{prop:sharp-all} now gives mean total variation
+error $o(1)$ for uniform ambient words over $G$, with target law
+equal to that of $Z$.
+
+For the passage to arbitrary words, write the domain as
+\[
+ \left(\prod_i\mathbb F_{s_i}^m\right)
+ \times\left(\prod_i\mathbb F_{s_i}^t\right),
+ \qquad t=\lfloor w^{2/3}\rfloor,\quad m=w-t.
+\]
+Write points as $(x,a)$ in these two factors. Put
+$b_i=\lceil (s_i-1)t/2+w^{2/5}\rceil$.
+Choose one uniform ambient word $U(x)$ over $G$.
+For every $i$ and fixed $x_{-i}$, interpolate the function
+$U_i(x_i,x_{-i})$ in $x_i$ on the degree-$j_i$ Newton information
+set. Here $x_{-i}$ lists all blocks except $i$. These interpolants
+give a valid $\ell$-tuple independent of $a$, agreeing with $U(x)$
+outside a fraction $o(1)$ of points by the union bound on the $k$
+tails.
+
+On every slice $a$ lying in the product of the degree-$b_i$
+information sets, choose a correction $c_a$ from the $\ell$-fold
+product of $A(m,\boldsymbol j-\boldsymbol b)$ that minimizes the
+empirical error for the target slice plus $U$. Interpolate the
+$i$-th component of these corrections in $a_i$ for every fixed
+$a_{-i},x_{-i}$. When $a_{-i}$ is outside its prescribed product
+set, take zero. The result has degree at most $j_i-b_i$ in $x_i$
+and at most $b_i$ in $a_i$. This gives a valid correction in the
+original code and realizes all chosen slices simultaneously.
+The untreated fraction of slices is $o(1)$ by the same union bound.
+The local component rates still tend to $R_i(p)$, so the preceding
+average estimate and convexity of total variation give a worst-case
+error $o(1)$. In particular the normalized radius is at most
+$1-p+o(1)$. The sphere bound and~\eqref{eq:sharp-product-rate}
+give the reverse inequality.
+\end{proof}
+
+For fixed $0<\rho<1-1/q$, an explicit degree choice giving normalized
+radius at most $\rho$ eventually is
+\[
+ p_w=1-\rho+1/\lfloor w^{1/16}\rfloor,\qquad
+ j_i=b_i+\min\{a\in\mathbb Z_{\ge0}\mid
+       \Pr(T_{m,i}\le a)\ge R_i(p_w)\},
+\]
+where $T_{m,i}$ sums $m$ independent uniforms on
+$\{0,\ldots,s_i-1\}$. The quantitative argument of
+Section~\ref{sec:sharp-extension} applies uniformly for these $p_w$.
+Indeed all the $p_i$ stay away from $1/q_i$. The same test on
+$a_{\theta_i}$ in place of $a_1$ bounds
+$\theta_i L_i-f(\theta_i)$ by the same order, by integrating over
+$[0,\theta_i]$ or applying Fano's inequality at $\theta_i$.
+The finitely many component deficits add, so the final error
+remains $o(w^{-1/16})$. The rates tend to the values
+in~\eqref{eq:sharp-product-rate} at $p=1-\rho$.
+For rational $\rho$, the chosen $p_w$, all $p_i$ and all $\theta_i$
+are rational with denominators polynomial in $w$. The degree tests
+are comparisons of rational linear combinations of logarithms of
+rationals. Clearing denominators and exponentiating reduces each
+test to comparison of integers of bit length polynomial in $s^w$,
+since the additional denominator for the rate is $s_i^m$.
+
+The all-length polynomial search variant works as well. On blocks
+of length $M=s^w\le\log_q n$, test the $O_s((w+1)^k)$ possible
+degree vectors by enumeration and choose the lowest-rate feasible
+code. For a fixed rational radius this is an exact finite search.
+The preceding degree choice proves the asymptotic rate bound.
+The construction applies to unrestricted codes for every finite
+alphabet and is linear over $\mathbb F_s$ when $s$ is a prime power
+by taking just one factor.
+
+\subsection{Conclusion of the construction}
+Proposition~\ref{prop:sharp-extension} proves Theorem~\ref{thm:cover}.
+For Theorem~\ref{thm:explicit} take one prime-power factor when
+available, and otherwise use the product construction above.
+For direct sums the normalized radius is a length-weighted average,
+since each block can be optimized independently and target blocks
+attaining their separate maxima can be concatenated. At a prescribed
+rational $\rho$, comparing an integer block radius with $\rho M$
+enforces the floor automatically. The full-space remainder has zero
+radius. For a fixed real $\rho$ the degree rule is a mathematical
+parameterization, with the finite arithmetic claim made for rational
+$\rho$ only.
+
+\section*{Scope and checks}
+The parameter $\ell$ is fixed throughout. The code constructions and
+the existence of a nearby codeword require no claim about the time
+needed to find one in a long evaluation block. The companion script
+\texttt{finite.py} checks the interpolation inequality on small grids,
+the posterior identities for retained coordinates, and the noise
+factorization for composite alphabets. These checks do not establish
+the asymptotic statements.
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{LSW}
+\bibitem[Z]{Z} G.~Zyskind,
+\href{https://hexagonmath.org/2612.09654v1}{\emph{Reed--Muller
+hashing achieves the Shannon rate for Bernoulli sources}},
+Hexagon 2612.09654v1 (2026).
+\bibitem[ASAU]{ASAU} D.~Abdelhadi, C.~Sandon, E.~Abbe and R.~Urbanke,
+\href{https://arxiv.org/abs/2506.08651}{\emph{Reed--Muller codes for
+quantum Pauli and multiple access channels}}, arXiv:2506.08651 (2025).
+\bibitem[PZ]{PZ} Aditya Potukuchi and Yihan Zhang,
+\href{https://arxiv.org/abs/1902.07408}{\emph{Improved efficiency
+for covering codes matching the sphere-covering bound}},
+arXiv:1902.07408v3 (2020), Section II.A.
+\bibitem[S]{Shannon}
+C.~E. Shannon, \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}
+{\emph{A mathematical theory of communication}},
+Bell System Technical Journal \textbf{27} (1948), 379--423.
+\bibitem[RP]{SharpRP}
+Galen Reeves and Henry D. Pfister,
+\href{https://arxiv.org/abs/2305.07779}{\emph{Achieving Capacity
+on Non-Binary Channels with Generalized Reed--Muller Codes}},
+arXiv:2305.07779 (2023).
+\bibitem[EWS]{SharpEWS}
+Dor Elimelech, Hengjia Wei and Moshe Schwartz,
+\href{https://doi.org/10.1109/TIT.2022.3158762}{\emph{On the Generalized
+Covering Radii of Reed--Muller Codes}},
+IEEE Transactions on Information Theory \textbf{68} (2022), no.~7,
+4378--4391.
+\href{https://www.ece.mcmaster.ca/~schwam10/publications/MSjrnl60.pdf\#page=10}{Journal version, p.~4387}.
+\bibitem[LSW]{SharpLSW}
+Hengzhuo Li, Chong Shangguan and Hengjia Wei,
+\href{https://arxiv.org/abs/2608.24856v2}{\emph{The Optimal Asymptotic
+Rate of Generalized Covering Codes}}, arXiv:2608.24856v2 (2026).
+
+\end{thebibliography}
+\end{document}

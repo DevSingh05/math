@@ -1,0 +1,299 @@
+The minimum Nieuwland number among tetrahedra
+Dev Pratap Singh
+Supplementary verification record, 28 December 2026
+
+Lean 4.37.0 on arm64 macOS
+mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+
+The first build compiled Hervay and its dependencies from source, then
+KernelReject, Audit and MatrixAudit. A second clean build compiled the
+entire MatrixAudit import closure in one run. The source files and the
+per-module diagnostics agreed across the two builds. The optional direct
+upstream comparison was checked in both environments. Only the two
+cited upstream definition files were used by that additional check.
+
+Fresh replay of MatrixAudit in the first build
+----------------------------------------------
+replaying MatrixAudit with --fresh
+857.99 real       764.45 user        24.56 sys
+Exit status 0.
+
+Direct comparison using the upstream files
+------------------------------------------
+Matched eed30a1dff56e977937d848e0065ff4ef00dfe381dc64911c433732a10b9c0da Polyhedra.lean
+Matched f79a6cfb116e0d26a1f57e18f3c324756faf6c7abdf7918eb4e7595e8f86ba9f Rupertness.lean
+'Original.same_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original.same_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original.four_vertex_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  Direct check with the two unmodified upstream definition files.
+
+Clean build, negative controls and exact certificate replay
+----------------------------------------------------------
+1/130 NearCore 2.94 s
+2/130 Basic 6.3 s
+3/130 FarTree 1.63 s
+4/130 Labels 1.64 s
+5/130 FarTest 1.63 s
+6/130 Main 9.68 s
+7/130 Affine 3.76 s
+8/130 Strong 10.42 s
+9/130 Bridge 1.71 s
+10/130 KernelFast 1.4 s
+11/130 Middle 2.05 s
+12/130 Discovery 1.42 s
+13/130 FarOrder 5.06 s
+14/130 FarReal 3.47 s
+15/130 KernelTree 1.16 s
+16/130 Combine 1.57 s
+17/130 Reference 2.67 s
+18/130 FarSound 2.24 s
+19/130 KernelReject 1.27 s
+20/130 Rigid 1.36 s
+21/130 Variance 1.06 s
+22/130 FarApply 1.29 s
+23/130 Proper 1.46 s
+24/130 PatternPerm 1.06 s
+25/130 SparseBase 1.39 s
+26/130 Thin 3.21 s
+27/130 Patterns 1.47 s
+28/130 Sparse 1.5 s
+29/130 SparseDet 1.31 s
+30/130 NearLayout 9.8 s
+31/130 UpperHard 4.27 s
+32/130 SparseRows 2.33 s
+33/130 NearView 2.6 s
+34/130 SparseCases 2.35 s
+35/130 NearTilt 3.69 s
+36/130 NearRoll 2.76 s
+37/130 NearResidual 2.52 s
+38/130 KernelPart000 14.56 s
+39/130 NearGeom 1.68 s
+40/130 KernelPart001 14.17 s
+41/130 KernelPart002 10.3 s
+42/130 Normalize 1.73 s
+43/130 Assemble 1.47 s
+44/130 Strict 2.35 s
+45/130 KernelPart003 7.6 s
+46/130 FitGrowth 2.14 s
+47/130 KernelPart004 14.61 s
+48/130 KernelPart005 16.31 s
+49/130 KernelPart007 13.33 s
+50/130 KernelPart006 14.83 s
+51/130 KernelPart011 4.65 s
+52/130 KernelPart008 13.57 s
+53/130 KernelPart009 13.55 s
+54/130 KernelPart010 13.89 s
+55/130 KernelPart014 6.38 s
+56/130 KernelPart012 12.78 s
+57/130 KernelPart013 10.07 s
+58/130 KernelPart018 5.15 s
+59/130 KernelPart016 7.57 s
+60/130 Symmetries 63.52 s
+61/130 KernelPart015 13.71 s
+62/130 KernelPart017 12.48 s
+63/130 KernelPart019 12.33 s
+64/130 KernelPart020 13.85 s
+65/130 KernelPart022 9.03 s
+66/130 KernelPart021 13.88 s
+67/130 KernelPart023 9.32 s
+68/130 KernelPart024 9.19 s
+69/130 Sharp 22.32 s
+70/130 KernelPart025 11.91 s
+71/130 KernelPart026 12.25 s
+72/130 KernelPart027 12.43 s
+73/130 KernelPart028 10.72 s
+74/130 KernelPart029 10.64 s
+75/130 KernelPart030 8.39 s
+76/130 KernelPart033 6.16 s
+77/130 KernelPart035 6.16 s
+78/130 KernelPart034 8.94 s
+79/130 KernelPart032 11.36 s
+80/130 KernelPart031 15.36 s
+81/130 KernelPart039 5.92 s
+82/130 KernelPart036 11.53 s
+83/130 KernelPart037 11.46 s
+84/130 KernelPart041 4.61 s
+85/130 KernelPart040 12.98 s
+86/130 KernelPart038 14.88 s
+87/130 KernelPart043 7.83 s
+88/130 KernelPart042 10.18 s
+89/130 KernelPart045 5.74 s
+90/130 KernelPart044 9.17 s
+91/130 KernelPart049 4.47 s
+92/130 KernelPart046 11.99 s
+93/130 KernelPart048 10.93 s
+94/130 KernelPart047 13.5 s
+95/130 KernelPart050 12.22 s
+96/130 KernelPart051 8.79 s
+97/130 KernelPart054 9.24 s
+98/130 KernelPart052 13.91 s
+99/130 KernelPart053 13.34 s
+100/130 KernelPart055 10.4 s
+101/130 KernelPart056 12.85 s
+102/130 KernelPart059 6.53 s
+103/130 KernelPart057 8.98 s
+104/130 KernelPart060 12.94 s
+105/130 KernelPart058 16.2 s
+106/130 KernelPart063 8.83 s
+107/130 KernelPart061 15.65 s
+108/130 KernelPart062 13.78 s
+109/130 KernelPart065 6.51 s
+110/130 KernelPart066 9.49 s
+111/130 KernelPart064 11.37 s
+112/130 KernelPart067 13.15 s
+113/130 KernelPart071 7.22 s
+114/130 KernelPart068 14.15 s
+115/130 KernelPart069 13.68 s
+116/130 KernelPart070 13.68 s
+117/130 KernelPart076 3.15 s
+118/130 KernelPart073 9.36 s
+119/130 KernelPart072 12.43 s
+120/130 KernelPart074 14.19 s
+121/130 KernelPart075 13.71 s
+122/130 KernelCert 1.56 s
+123/130 Lower 1.13 s
+124/130 SanityTransit 1.69 s
+125/130 SanityExamples 2.2 s
+126/130 Sanity 1.07 s
+127/130 Passage 1.17 s
+128/130 Audit 1.54 s
+129/130 Hervay 1.68 s
+130/130 MatrixAudit 1.87 s
+'FourVertices.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourVertices.exact_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourVertices.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourVertices.scale_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourVertices.number_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourVertices.matrix_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Main theorem closure: 126 project modules
+130 Lean sources checked. No forbidden tokens or compiler warnings.
+65 axiom reports passed the allowlist.
+Source digests recorded by build: 130
+PASS Unchanged accepted
+PASS LargerClaim rejected
+PASS NextDecimal rejected
+PASS WrongTetrahedron rejected
+PASS BrokenProjection rejected
+PASS BoundaryContact rejected
+PASS ZeroPlane rejected
+PASS   150 roots, 44832 splits, 1100 exclusions, 8711 height reductions, 35171 affine maps, depth 24
+
+Reports from the proof modules
+------------------------------
+Affine
+'Tetra.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.affine_fit_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.affine_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Audit
+'IndependentCheck.audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentCheck.exact_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Combine
+'Passage.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.thin_improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Discovery
+'Passage.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passage.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FarOrder
+'Tetra.Far.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Hervay
+'FourVertex.passes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourVertex.four_vertex_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourVertex.equality_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+KernelCert
+'Tetra.Far.roots_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+KernelReject
+'Tetra.Far.Fast.testGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.Far.Fast.rejectSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.Far.Fast.rejectPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.Far.Fast.rejectImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+KernelTree
+'Tetra.Far.Fast.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lower
+'Tetra.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.straight_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.tetrahedron_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.equality_requires_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MatrixAudit
+'FourVertices.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourVertices.exact_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourVertices.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourVertices.scale_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourVertices.number_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourVertices.matrix_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NearCore
+'Near.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.ratio_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.smallRoll' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NearGeom
+'Tetra.near_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passage
+'Tetra.minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.minimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.sharp_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.uniform_transit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.endpoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Patterns
+'Tetra.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Sanity
+'Tetra.Sanity.transit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.Sanity.concrete_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SanityExamples
+'Tetra.Sanity.regular_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.Sanity.right_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.Sanity.right_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.Sanity.reject_collapsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SanityTransit
+'Tetra.Sanity.guaranteed_transit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.Sanity.endpoint_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Sharp
+'Tetra.no_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.unit_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.regular_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Sparse
+'Tetra.sparsify' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SparseCases
+'Tetra.block_2323' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.block_0101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.block_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Strict
+'Tetra.from_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Strong
+'Strong.annulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strong.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strong.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Symmetries
+'Tetra.Orbit.all_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+UpperHard
+'Tetra.block_repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.block_0102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetra.block_0212' depends on axioms: [propext, Classical.choice, Quot.sound]
+

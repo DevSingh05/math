@@ -1,0 +1,708 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,booktabs}
+\usepackage{graphicx}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9.15in,centering,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{125756}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={The minimum Nieuwland number among tetrahedra},pdfauthor={Dev Pratap Singh}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\file}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\title[The minimum Nieuwland number among tetrahedra]{The minimum Nieuwland number among tetrahedra}
+\author{Dev Pratap Singh}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 52B10. Secondary 52A40, 52B55}
+\keywords{Nieuwland number, Rupert's problem, tetrahedron, convex polytope, singular values, formal proof}
+\begin{abstract}
+The Nieuwland number of a convex body is the supremum of the scales at which a similar copy can pass without turning through a straight tunnel in the body, with positive clearance. We prove the four-vertex case of a conjecture of Bence Hervay. The regular tetrahedron uniquely minimizes the Nieuwland number up to similarity. More precisely, a tetrahedron with shortest edge $\ell$ and longest edge $d$ has Nieuwland number at least $2\sqrt{3}-\sqrt{6}+(1-\ell/d)/3700$. Near the regular tetrahedron we construct a passage by matching a shortest edge to a longest edge. Away from regularity we use affine maps that expand a plane and an exact finite subdivision in squared edge lengths. We also give an analytic proof of the known regular optimum by reducing a variance inequality to stochastic matrices with at most six positive entries. The minimum, equality case and quantitative bound are formalized in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+How large a copy of a tetrahedron can slide straight through a tunnel cut in the original?
+There are two optimization problems here. For a fixed tetrahedron one seeks the best orientations of the two copies. Across all tetrahedra one asks which shape leaves the least room even in its best orientations.
+
+Let $K\subset\RR^3$ be compact and convex with nonempty interior, and write $\pi(x,y,z)=(x,y)$. A \emph{strict fit} at scale $s>0$ consists of rotations $G,H\in\SO(3)$ and a vector $t\in\RR^2$ such that
+\begin{equation}\label{fit}
+ s\pi(GK)+t\subseteq\intr\pi(HK).
+\end{equation}
+The moving copy on the left is the \emph{plug}, and the body on the right is the \emph{host}. Omitting the interior operator gives a \emph{weak fit}, which allows contact. The Nieuwland number $\nu(K)$ is the supremum of the scales of strict fits. This convention agrees with Hervay's definition \cite{Hnote}. Throughout, a tetrahedron is the convex hull of four affinely independent points.
+
+\begin{theorem}\label{main}
+Let $T$ be a tetrahedron, $\ell$ its shortest edge length and $d$ its longest. Put
+\[
+ q=2\sqrt3-\sqrt6=\sqrt{18-12\sqrt2},\qquad \delta=1-\ell/d.
+\]
+Then
+\begin{equation}\label{stability}
+ \nu(T)\ge q+\frac{\delta}{3700}.
+\end{equation}
+The minimum of $\nu$ over tetrahedra is $q$, attained precisely by the regular tetrahedra.
+\end{theorem}
+
+In particular the uniform passage question has a strict endpoint. Every tetrahedron admits every scale $0<s<q$. At $s=q$, precisely the nonregular tetrahedra admit a strict fit. We do not claim optimality of the coefficient in \eqref{stability}.
+
+\subsection{Previous results}
+The classical question asks whether a congruent copy can pass through a straight tunnel. In the strict convention this is equivalent to $\nu(K)>1$. Scriba~\cite{Scriba} established the Rupert property for the regular tetrahedron in 1968. Jerrard, Wetzel and Yuan~\cite{JWY} studied passages of Platonic solids. For computational approaches see Fredriksson~\cite{Fred} and Steininger and Yurkevich~\cite{SY}. The latter authors constructed a convex polyhedron without the property~\cite{Nopert}. At the other end of the vertex count, a Lean proof in the Noperts project of Tom Murphy~VII and collaborators~\cite{Murphy}, building on ideas of Jason Reed, gives $\nu(K)>1$ for every full-dimensional convex polyhedron with at most six vertices.
+
+Tonpho and Wichiramala~\cite{TW} reported the lower bound $1.01461$ for the regular tetrahedron in Table~1 of their 2022 manuscript. See also Tonpho's dissertation~\cite{Tonpho}. Gosain and Grimmer~\cite{GG} exhibited the fit at $q$ and conjectured its optimality for this solid. Steininger and Yurkevich~\cite{Oct} conjectured that the regular tetrahedron, cuboctahedron and truncated octahedron share a Nieuwland number and reported work toward both conjectures. For the cube and octahedron, Satheeskumar and Benoit~\cite{Polar} proved equality by polar duality, and Steininger and Yurkevich~\cite{Oct} obtained the octahedral value independently.
+
+Hervay~\cite{Hopt,Hcode} established the regular tetrahedron optimum by a certificate checked in Lean. He separately conjectured the minima among polyhedra with four, five and six vertices on numerical grounds~\cite{Hnote}. Theorem~\ref{main} resolves the four-vertex case and gives uniqueness and a quantitative estimate. The five- and six-vertex questions remain separate.
+
+\subsection{Strategy}
+Two properties of a simplex make the minimization tractable. An arbitrary choice of images of its vertices determines an affine map. Also, the squared length of a fixed zero-sum combination of its vertices is linear in the squared edge lengths. Together these facts turn one fit into a certificate for a region of shapes. Near regularity, where a sharp estimate is needed, we instead adjust a trapezoid inscribed in an equilateral triangle.
+
+Normalize $d=1$ and let $r=1-(1-\delta)^2$. We prove the following overlapping estimates.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Lower bound for $\nu(T)$ & Argument\\
+\midrule
+$\delta\le 1/50$ & $q(1+4\delta/9)$ & Section~\ref{near}\\
+$7/200\le r\le9/50$ & $\sqrt{103/100}$ & Section~\ref{middle}\\
+$9/50\le r<1$ & $\sqrt{103/100}$ & Section~\ref{outer}\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $\delta>1/50$ then $r>99/2500>7/200$. Since $q<1.014612$ and $\sqrt{103/100}>1.014888$, the three estimates imply \eqref{stability}. Section~\ref{upper} proves $\nu(T)\le q$ for the regular tetrahedron by a separate argument. Section~\ref{formal} describes how to check the formal proof. The supplementary source establishes the conclusions of Theorem~\ref{main} independently of the previous regular upper bound.
+
+\section{Shadows and affine maps}\label{affine}
+Any orthonormal pair of rows in $\RR^3$ can be completed to a rotation by taking the cross product as the last row. We can therefore use arbitrary orthonormal two-row matrices $U,V$ in place of $\pi G,\pi H$ in \eqref{fit}. In particular, an in-plane reflection can be realized by also reversing the discarded coordinate.
+
+A weak fit $sUK+t\subseteq VK$ implies strict fits at every smaller positive scale. Indeed, contract the left-hand side about any interior point of $VK$ and adjust the translation. Conversely, a strict fit persists under a sufficiently small increase of scale by compactness. The scales are bounded since $K$ contains a ball of positive radius and has finite diameter. Thus the strict-fit scales form the interval $(0,\nu(K))$.
+
+This formulation also gives a physical passage. Thicken the compact inner shadow in \eqref{fit} by a small open disk so that the closure of the resulting convex set remains inside the host shadow. Drill the cylinder over this set parallel to the third coordinate. The plug moves by translation along that axis with a single positive clearance radius for all its points throughout the motion. Compactness gives finite starting and ending times on opposite sides of the host.
+
+\begin{proposition}\label{svd}
+For a tetrahedron $T$, with singular values in decreasing order,
+\[
+ \nu(T)=\max\{\sigma_2(M): MT+t\subseteq T\text{ for some }t\in\RR^3\}.
+\]
+In particular, if an affine self-map of $T$ has linear part $M$ and there is a two-dimensional subspace on which $\|Mz\|>s\|z\|$ for all nonzero $z$, then $\nu(T)>s$.
+\end{proposition}
+
+\begin{proof}
+The possible tuples of four vertex images form the compact set $T^4$, and affine interpolation depends continuously on these images. For a weak fit $sUT+b\subseteq VT$, choose $y_i\in T$ with $Vy_i=sUp_i+b$ at each vertex $p_i$. The interpolating affine self-map $x\mapsto Mx+t$ satisfies $VM=sU$ by affine independence. Thus $M^\top$ stretches the row plane of $V$ by exactly $s$. This plane meets the span of the last two left singular vectors nontrivially, so $s\le\sigma_2(M)$.
+
+Conversely, let $s=\sigma_2(M)>0$. Take an orthonormal left singular basis $e_1,e_2,e_3$ and a unit vector $w$ in the span of $e_1,e_3$ with $\|M^\top w\|=s$. Such a vector exists by continuity, including when the extreme singular values agree. With rows $e_2^\top,w^\top$ the matrix $V$ has orthonormal rows and so does $U=VM/s$. Hence
+\[
+ sUT+Vt=V(MT+t)\subseteq VT.
+\]
+The identity map guarantees a candidate with $s>0$. For the last assertion intersect the given input plane with the span of the last two right singular vectors.
+\end{proof}
+
+\subsection{A test linear in the edge data}
+Let $p_i$ be the vertices and $D_{ij}=\|p_i-p_j\|^2$. For any row $z$ of sum zero, expansion gives
+\begin{equation}\label{energy}
+ E_D(z):=-\sum_{i<j} z_i z_j D_{ij}
+       =\left\|\sum_i z_i p_i\right\|^2 .
+\end{equation}
+Write the images of the vertices as convex combinations of $p_j$, with weights given by the rows of a stochastic matrix $W$. The image displacement has weights $zW$. For fixed zero-sum rows $p,p'$ and $z=Xp+Yp'$, consider the binary quadratic form
+\begin{equation}\label{gain}
+ E_D(zW)-s^2 E_D(z).
+\end{equation}
+Positive definiteness forces $p,p'$ to be independent and certifies the plane expansion in Proposition~\ref{svd}. For each fixed $(X,Y)$, expression \eqref{gain} is linear in $D$. Consequently the same $W,p,p'$ work on the convex hull of any collection of edge arrays at which they pass this test. This argument interpolates the quadratic form itself. The determinant is used only at the corners. The formal corner arrays need not themselves be realizable.
+
+\section{The near-regular range}\label{near}
+
+\begin{proposition}\label{local}
+If $0\le\delta\le1/50$, then
+\[
+ \nu(T)\ge q\frac{1-5\delta/9}{1-\delta}\ge q(1+4\delta/9).
+\]
+\end{proposition}
+The starting pose is the regular fit of Gosain and Grimmer~\cite{GG}.
+We match a shortest edge of the plug to a longest edge of the host. A tilt compensates for the horizontal displacement of the opposite edge. A roll about the base direction then balances the two sloping-side constraints.
+Put $\tau=3-2\sqrt2$, so $q^2=6\tau=1+\tau^2$ and $q\sqrt{2/3}=1-\tau$.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{shadows.pdf}
+\caption{The unit-edge regular case. The host shadow is an equilateral triangle. At scale $q$ the plug has parallel sides $1$ and $\tau$ and height $q/\sqrt{2}=(1-\tau)\sqrt{3}/2$. Boundary contact suffices for a lower bound on the supremum.}
+\label{fig:regular}
+\end{figure}
+
+\begin{proof}[Proof of Proposition~\ref{local}]
+
+
+Normalize the longest edge to length one and put $a=1-\delta$. Project the host perpendicular to a face containing a longest edge. Its shadow contains the triangle with base $(-1/2,0),(1/2,0)$ and apex $(j,h)$ with $h>0$. If $l_2,l_3$ are its other side lengths then
+\[
+j=(l_2^2-l_3^2)/2,\qquad h^2=(l_2^2+l_3^2)/2-1/4-j^2.
+\]
+
+Give the moving copy a shortest base edge from $(-a/2,0,0)$ to $(a/2,0,0)$. Its other two vertices may be written
+\[
+(u_2,v,o-w/2),\qquad (u_3,v,o+w/2),\qquad v,w>0.
+\]
+Choose the last coordinate axis along the component of the opposite edge perpendicular to the base. The middle axis is perpendicular to both edges. Choose the base direction so $\Delta=u_2-u_3\ge0$ and put $U=(u_2+u_3)/2$. Orient the host triangle so $jU\ge0$. These choices are independent because every orthonormal pair of projection rows, including a reflected pair, completes to a proper rotation by taking its cross product.
+
+Write $d_*$ for the length of the opposite edge and $p_{0i},p_{1i}$ for the distances from the two base endpoints to upper vertex $i$. Set $\zeta_2=o-w/2, \zeta_3=o+w/2$. Then
+\[
+u_i=(p_{0i}^2-p_{1i}^2)/(2a),\qquad
+v^2+\zeta_i^2=(p_{0i}^2+p_{1i}^2)/2-a^2/4-u_i^2,\qquad w^2=d_*^2-\Delta^2.
+\]
+
+\smallskip\noindent\emph{Bounds on the coordinates.}
+
+All terminating decimals are exact. We use $\delta=1/50$ in the monotone bounds obtained after replacing the shape parameters by their uniform estimates and factoring out $\delta$ where necessary. Put $M=(1-a^2)/(2a)$. Using $1-a^2\le2\delta$ and $h^2\ge a^2-1/4-j^2$, we get
+\[
+|j|\le\delta,\quad 3/4-2\delta\le h^2\le 3/4,\quad
+|u_i|\le M\le1.011\delta,\quad
+0\le\Delta\le 2M,\quad 0.978<w\le1.
+\]
+Indeed $a\ge0.98$ and $w^2\ge a^2-4M^2$. Subtracting the two equations for $v^2+\zeta_i^2$ and using $\zeta_3^2-\zeta_2^2=2ow$ gives
+\[
+|o|\le\frac{1-a^2+M^2}{2w}\le1.03\delta.
+\]
+For this last estimate use $1-a^2+M^2\le 2\delta+(1.011^2-1)\delta^2$.
+
+Averaging those two equations and cancelling the terms $\Delta^2/4$ gives
+\[
+v^2=\tfrac14\sum_{i=2,3}(p_{0i}^2+p_{1i}^2)-(a^2+d_*^2)/4-U^2-o^2.
+\]
+Consequently
+\[
+0.65<v\le\sqrt{1/2+\delta}<0.722.
+\]
+For the lower bound use $v^2\ge3a^2/4-1/4-M^2-o^2$. For the upper bound use $v^2\le1-a^2/2$.
+
+\smallskip\noindent\emph{Tilt and roll.}
+
+Choose
+\[
+z=\tau-\tfrac{10}{3}\delta+\Delta,\quad R=\sqrt{1+z^2},\quad s=R/a,\quad B=s/h.
+\]
+For a roll parameter $b\in[-0.151,0.151]$ set $c=\sqrt{1-b^2}$. The two projection rows
+\[
+(1,zb,zc)/R,\qquad(0,c,-b)
+\]
+are orthonormal. Project the moving copy and scale it by $s$. Its base now matches the host base. Its two other points have coordinates
+\[
+X_i=(u_i+z(vb+\zeta_i c))/a,\qquad Y_i=s(vc-\zeta_i b).
+\]
+Since $0.171<\tau<0.172$, $1.014<q<1.015$, $\Delta\le2.022\delta$ and $q^2=1+\tau^2=6\tau$, we have
+\[
+0.104<z\le at,\qquad R\le q,\qquad 1.17<B<1.23.
+\]
+For the lower bound on $B$, the tangent line to $\sqrt{1+z^2}$ at $\tau$ gives
+\[
+s\ \ge\ \frac{q+(z-\tau)\tau/q}{a}\ \ge\ q\frac{1-5\delta/9}{1-\delta}\ \ge\ q.
+\]
+For the upper bound use $h^2\ge0.71$. We also have $(1-5\delta/9)/(1-\delta)=1+4\delta/(9(1-\delta))$. It remains to verify that this scale fits.
+
+Let $A_i=X_i-jY_i/h$. The tests for membership in the triangle are $Y_i\ge0$ and $2|A_i|+Y_i/h\le1$. First $Y_i>0$ since $c>0.988$, $v>0.65$ and $|\zeta_i|\le0.521$.
+
+Now put $F_2=-2A_2+Y_2/h-1$ and $F_3=2A_3+Y_3/h-1$. We want equality of these two residuals. Their half-difference is
+\[
+D=\tfrac12(F_3-F_2)=
+\frac{2U}{a}+\left(\frac{2zo}{a}-2jBv\right)c
+-\left[B(w/2-2jo)-2zv/a\right]b.
+\]
+The coefficient in square brackets exceeds
+\[
+1.17(0.978/2-2\cdot1.03/50^2)-2\cdot0.172\cdot0.722>0.322.
+\]
+Write $D=P+Qc-Kb$, with $P=2U/a$, $Q=2zo/a-2jBv$ and $K=B(w/2-2jo)-2zv/a$. The absolute value of $P+Qc$ is less than $0.0484$ throughout $0\le c\le1$. Since $jU\ge0$, the terms $2U/a$ and $-2jBvc$ have opposite signs or one vanishes. Consequently
+\[
+\begin{aligned}
+|P+Qc| &\le 2\max(M/a,\delta Bv)+2\tau|o|\\
+&\le\left(2\max\left(\frac{1.011}{0.98},1.23\cdot0.722\right)+2\cdot0.172\cdot1.03\right)\delta<0.048352.
+\end{aligned}
+\]
+Hence $D$ has opposite signs at $b=\pm0.151$, and some roll between them gives $D=0$. One can also write the roll directly. Put $L=K^2+Q^2$ and $T_0=\sqrt{L-P^2}$. Then set
+\[
+b=\frac{PK+QT_0}{L},\qquad c=\frac{KT_0-PQ}{L}.
+\]
+Since $K>|P|$, both $L$ and $L-P^2$ are positive. Substitution gives $D=0$ and $b^2+c^2=1$. Also $(KT_0)^2-(PQ)^2=(K^2-P^2)L>0$, so $c>0$. Thus $|Kb|=|P+Qc|<0.0484$ gives $|b|<0.151$ and $c>0.988$.
+
+\smallskip\noindent\emph{Checking the other sides.} At this roll, $A_2+A_3=Bwb/2$. To ensure $A_2\le0\le A_3$, it suffices to show $A_3-A_2>|A_2+A_3|$. Indeed,
+\[
+\begin{aligned}
+a(A_3-A_2-|A_2+A_3|)&=zwc-\Delta+j a B w b-aBw|b|/2\\
+&\ge (\tau-10\delta/3)\cdot0.978\cdot0.988
+-\Delta(1-0.978\cdot0.988)\\
+&\quad -1.23\cdot0.52\cdot0.151>0.
+\end{aligned}
+\]
+The last lower bound exceeds $0.002869$ on substituting $\tau>0.171$, $\delta\le1/50$ and $\Delta\le2.022/50$.
+
+\smallskip\noindent\emph{The common residual.} At the selected roll $F_2=F_3=E$, their mean. We compute
+\[
+a E=-a-\Delta+(zw+Rv/h)c+(R/h)(jw-o)b.
+\]
+We bound the two coefficients of $c,b$ separately. First,
+\[
+Rv/h\le q\sqrt{\frac{1/2+\delta}{3/4-2\delta}}
+\le(1-\tau)(1+5\delta/2).
+\]
+Indeed $q\sqrt{2/3}=1-\tau$, and
+\[
+(1+5\delta/2)^2(1-8\delta/3)-(1+2\delta)
+=\delta(1/3-85\delta/12-50\delta^2/3)\ge0.
+\]
+Since $w\le1$, $1-\tau<0.83$ and $10/3-1-0.83\cdot5/2>1/4$, this gives
+\[
+0<zw+Rv/h\le a+\Delta-\delta/4.
+\]
+Also $|(R/h)(jw-o)|\le1.23(1+1.03)\delta\le2.50\delta$. Writing $W=a+\Delta$, Cauchy--Schwarz yields
+\[
+a E\le-W+\sqrt{(W-\delta/4)^2+(2.50\delta)^2}\le 0,
+\]
+since the difference of the squared bounds is $\delta(8W-101\delta)/16\ge0$ for $W\ge0.98$ and $\delta\le 1/50$. Thus $F_2,F_3\le0$. The sign check shows each upper vertex is on the required side of the center line, so these are exactly the remaining two triangle tests.
+
+By convexity, the entire scaled shadow fits in the host triangle. Contact at the boundary is allowed for a supremum. Shrinking the fitted shadow about an interior point gives positive clearance at every smaller positive scale. This proves the proposition.\end{proof}
+
+
+\section{A short certificate for the middle band}\label{middle}
+
+\begin{proposition}\label{mid}
+If $7/200\le r\le9/50$, then $\nu(T)>\sqrt{103/100}$.
+\end{proposition}
+
+\begin{proof}
+For this argument rescale the squared edge lengths so that a longest edge $AB$ has squared length $200$. The largest deficit from $200$ is $R_0=200r\in[7,36]$. A shortest edge either meets $AB$ or is opposite to it. Label this edge $ij$ and specify the other four deficits by the following table.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Shortest edge & $(i,j,k,l)$ & Edges of deficits $(a,b,c,d')$\\
+\midrule
+$AC$ & $(A,C,B,D)$ & $(AD,BC,BD,CD)$\\
+$CD$ & $(C,D,A,B)$ & $(AC,AD,BC,BD)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $I=200-R_0$ and $(A',B',C',D')=(200-a,200-b,200-c,200-d')$. The primes denote squared lengths. Map $i,j$ to $A,B$, respectively, and both $k,l$ to a common vertex $Z\in\{C,D\}$. In the opposite case use $Z=C$. In the adjacent case use $Z=C$ if $a\ge b$ and $a\ge d'$, and $Z=D$ otherwise.
+
+Identifying vertices with their position vectors, take the input plane spanned by $j-i$ and $(k+l-i-j)/2$. A vector with coefficients $(X,Y)$ in this basis has vertex weights
+\[
+ (-X-Y/2, X-Y/2,Y/2,Y/2)
+\]
+in source order. Its image has weights $(-X-Y/2,X-Y/2,Y)$ on $A,B,Z$. Put
+\[
+ U=ik^2+il^2,\quad V=jk^2+jl^2,\quad W=kl^2,
+ \qquad x=AZ^2,\quad y=BZ^2,
+\]
+where $ik$ denotes the length of edge $ik$. By \eqref{energy}, the matrix of the image squared norm minus $103/100$ times the source squared norm, multiplied by $400$, is
+\[
+ \begin{pmatrix} J & K_0\\ K_0 & L\end{pmatrix},\qquad
+ \begin{aligned}
+ J&=4(20000-103I),\\
+ K_0&=200(x-y)-103(U-V),\\
+ L&=100(2x+2y-200)-103(U+V-I-W).
+ \end{aligned}
+\]
+Here the entries can be read directly from the squared lengths.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$ij$ & $(U,V,W)$ & $(x,y)$ for $Z=C$ & $(x,y)$ for $Z=D$\\
+\midrule
+$AC$ & $(200+A',B'+D',C')$ & $(I,B')$ & $(A',C')$\\
+$CD$ & $(A'+C',B'+D',200)$ & $(A',C')$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For fixed $R_0$, threshold all four deficits simultaneously at a level $\xi\in[0,R_0]$, replacing a deficit $u$ by $R_0\mathbf 1_{u\ge\xi}$. Averaging over uniform $\xi$ recovers each original deficit. This is a finite convex combination, since the thresholded tuple changes only at the four deficits. Every weak comparison is preserved. Thus we can check $Z=C$ on the closed region $a\ge b, a\ge d'$ and $Z=D$ on the union $a\le b$ or $a\le d'$, including ties for both tests. Along each resulting binary ray the matrix is affine in $R_0$, so only $7$ and $36$ are needed.
+
+For clarity, the next table gives the minima of $JL-K_0^2$. Each entry is obtained by looping over the sixteen tuples in $\{0,R_0\}^4$ and retaining those satisfying the indicated choice. The common entry $J$ is $484$ at $7$ and $12432$ at $36$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$(ij,Z)$ & Tuples per endpoint & $R_0=7$ & $R_0=36$\\
+\midrule
+$(AC,C)$ & 10 & 5\,763\,672 & 175\,488\\
+$(AC,D)$ & 14 & 4\,620\,887 & 175\,488\\
+$(CD,C)$ & 16 & 3\,922\,959 & 25\,226\,736\\
+\bottomrule
+\end{tabular}
+\end{center}
+All these matrices are positive definite. Convexity and Proposition~\ref{svd} give the result.
+\end{proof}
+
+The 80 integer tests above prove the proposition directly. The Lean proof uses a different subdivision and allows a separate choice of map for each of the 24 permutations ordering the four deficits by weak inequalities, in each of the two edge cases. It checks five corners at two radii for each permutation, hence 480 tests counting repetitions. Both arguments allow equal edge lengths.
+
+\section{A finite cover away from regularity}\label{outer}
+
+\begin{proposition}\label{far}
+If $r\ge9/50$, then $\nu(T)>\sqrt{103/100}$.
+\end{proposition}
+We give the geometric reductions and the full specification of the finite calculation. Its integer witnesses accompany the article. We first handle tetrahedra near a line, for which a direct passage avoids a poorly conditioned search.
+
+\begin{lemma}\label{height}
+Normalize a longest edge $AB$ to length one. If the larger distance $h$ of $C,D$ to the line $AB$ is at most $1/3$, then $\nu(T)>1.015$.
+\end{lemma}
+\begin{proof}
+Suppose $C$ realizes $h$. View $ABC$ face-on, in coordinates $(0,0),(1,0),(x,h)$. Both $k=x$ and $k=1-x$ satisfy $k^2+h^2\le1$. View the plug along $AB$ and divide its shadow by $h$. We get a triangle with vertices the origin, a unit vector, and a point in the closed unit disk. Place its longest side from $(0,0)$ to $(L,0)$ with third vertex $(b,a)$ above it. We have $1\le L\le2$ and $0\le b\le L$. The other two sides have length at most one, so $a^2+z^2\le1$ for $z=b,L-b$. In particular $a\le\sqrt3/2$.
+
+At scale $s$, place the left endpoint of the plug at $(u,0)$. The two base vertices require $0\le u\le1-shL$. The apex requires
+\[
+ s(xa-hb)\le u\le1-s((1-x)a+hb).
+\]
+These intervals meet if and only if
+\[
+ s\max\{hL,a,(1-x)a+hb,xa+h(L-b)\}\le1 .
+\]
+Let $A_0=\sqrt{1-h^2}$. Since $A_0\ge\sqrt3 h$, Cauchy--Schwarz gives
+\[
+ ka+hz\le (A_0-\sqrt3 h)a+h(\sqrt3 a+z)
+ \le (A_0-\sqrt3 h)\frac{\sqrt3}{2}+2h
+ =\frac{\sqrt3 A_0+h}{2}.
+\]
+This increases up to $h=1/3$ on the interval under consideration. Its value there is $\sqrt{2/3}+1/6<59/60$. The other two terms are bounded by $2/3$ and $\sqrt3/2$. Thus the maximum in the interval test is below $59/60$. Taking $s=60/59$ gives a weak fit, whence $\nu(T)\ge60/59>1.015$.
+\end{proof}
+
+\subsection{Root simplices}
+Put $x=(1-AC^2,1-AD^2,1-BC^2,1-BD^2,1-CD^2)$, indexed from $0$ to $4$. We cover all $x\in[0,1]^5$ with $\max_i x_i=r\ge r_0=9/50$. Choose an ordering $p_1,\ldots,p_5$ of the indices with $x_{p_1}\ge\cdots\ge x_{p_5}$. The independent interchanges of $A,B$ and $C,D$ act transitively on the four cross edges. Thus we may take $p_1=0$ or take $p_1=4$ and $p_2=0$. This gives $24+6=30$ orders. Ties are allowed.
+
+Let $S_j$ be the indicator vector of the first $j$ indices. For each order, use the five simplices
+\begin{equation}\label{roots}
+ \conv\{r_0S_1,\ldots,r_0S_i,S_i,\ldots,S_5\},\qquad 1\le i\le5.
+\end{equation}
+To see that these suffice, put $d_j=x_{p_j}-x_{p_{j+1}}$ for $j<5$ and $d_5=x_{p_5}$. Then $x=\sum_jd_j S_j$ and $\sum_jd_j=r$. Split $d_j=r_0\alpha_j+\beta_j$ into nonnegative terms by filling $\alpha_j$ in order up to capacity $d_j/r_0$, stopping when their sum is $(1-r)/(1-r_0)$. There is enough capacity since $r\ge r_0$. The total of the $\alpha_j$ and $\beta_j$ is one. At most one index has both coefficients positive, and the stopping index gives a simplex in \eqref{roots} containing $x$. If all $\alpha_j$ vanish, take $i=1$.
+
+Each internal node bisects one edge. Its two children replace opposite endpoints by the same midpoint. They cover the parent, as is seen by comparing the two endpoint weights in any barycentric representation.
+
+\subsection{Terminal tests}
+A node is certified if a single witness passes at all six corners. The squared edge array $D$ has $D_{AB}=1$, its five other entries above the diagonal are $1-x_i$ in the prescribed order, and it is symmetric with zero diagonal.
+
+\begin{enumerate}
+\item \emph{Exclusion.} A zero-sum row $z$ satisfies $E_D(z)<0$ at every corner. By affinity the whole cell contradicts \eqref{energy}.
+
+\item \emph{Small heights.} The squared height of $C$ over $AB$ equals
+\[
+ 3/4-(x_0+x_2)/2-(x_0-x_2)^2/4.
+\]
+Replace the last term by $-(x_0-x_2)\eta/2+\eta^2/4$. The resulting affine function exceeds the original by $(x_0-x_2-\eta)^2/4$. Use a second parameter for $D$ and entries $x_1,x_3$. If both majorants are strictly below $1/9$ at all corners, apply Lemma~\ref{height}.
+
+\item \emph{Expansion.} Give $W,p,p'$ as in \eqref{gain}. At each corner, test the form with $s^2=103/100$ for positive definiteness by its leading entry and determinant. The same test holds throughout the simplex by the argument following \eqref{gain}. Proposition~\ref{svd} applies to every physical tetrahedron in the cell.
+\end{enumerate}
+
+\subsection{Encoding and exact verification}
+The file \file{coverage.log} encodes a forest in preorder. Roots use lexicographic order on the admissible permutations and then increasing $i$ in \eqref{roots}. The first integer of each line is the node type. For a split the two subsequent integers index the edge in the six-vertex list, starting at zero. The first child replaces the first endpoint, the second child the second endpoint. Denominator $50\cdot2^{40}$ suffices for the gap coordinates, with exact divisibility checked at each split.
+\begin{center}
+\begin{tabular}{@{}cllr@{}}
+\toprule
+Type & Meaning & Witness & Nodes\\
+\midrule
+0 & Split & two endpoint indices & 44\,832\\
+1 & Exclusion & integer triple $n$ & 1\,100\\
+2 & Small heights & two integers, denominator $10^5$ & 8\,711\\
+3 & Expansion & $n,Y_A,Y_B,Y_C,Y_D$ & 35\,171\\
+\bottomrule
+\end{tabular}
+\end{center}
+In this table $n$ and each $Y_i$ are integer triples. To decode them use
+\[
+ v_A=(1,1,1),\quad v_B=(1,-1,-1),\quad
+ v_C=(-1,1,-1),\quad v_D=(-1,-1,1),
+\]
+and put $z(u)_i=u\cdot v_i$. The exclusion row is $z(n)$. For an expansion set
+\[
+ W_{ij}=\frac{100+Y_i\cdot v_j}{400}.
+\]
+Check nonnegativity and row sums. Choose $e=(1,0,0)$ unless $n$ is parallel to that vector, in which case use $(0,1,0)$. Take $p=z(n\times e)$ and $p'=z(n\times(n\times e))$. The rows have zero sum since $\sum v_i=0$. After clearing the denominator of $W$, the multiplier of the input energy is $400^2\cdot103/100=164800$. No eigenvalue computation is needed to check a leaf.
+
+\begin{proof}[Proof of Proposition~\ref{far}]
+The supplied proof terms verify all $150$ roots, with $44\,982$ terminal cells and maximum depth $24$. Each terminal test is an exact integer comparison. The split rule propagates the result to the parent. Since $1.015^2>1.03$, all nonexcluded terminal cells supply the claimed strict lower bound. By \eqref{roots} this proves the proposition.
+\end{proof}
+
+To find the certificate, the search tries vertex images at vertices and rational points on edges. In a cell it estimates a plane using the negative eigendirection of a difference form at the mean edge data, rounds its normal to integers, and tests all corners. Unresolved cells are subdivided. These choices affect proof size. The exact proof terms are described in Section~\ref{formal}.
+
+\section{Sharpness at the regular tetrahedron}\label{upper}
+
+Steininger and Yurkevich~\cite[Section~3, p.~7]{Oct} observed that if the host shadow in an optimal regular tetrahedron passage is triangular, it must be equilateral. They also discussed quadrilateral host shadows. We give an analytic proof of the known upper bound~\cite{Hopt} that treats both shapes at once. The key is to preserve expansion on a fixed plane while removing positive entries from a stochastic matrix.
+
+\begin{proposition}\label{regprop}
+A weak fit of a regular tetrahedron in itself has scale at most $q$.
+\end{proposition}
+
+\subsection{From a fit to a variance inequality}
+Use the regular tetrahedron with vertices $v_i$ from Section~\ref{outer}, of squared edge length eight. For $z\in\RR^4$ set
+\[
+ \vv(z)=4\sum_i z_i^2-\left(\sum_i z_i\right)^2,
+ \qquad K=q^2=18-12\sqrt2.
+\]
+The form is unchanged by adding a constant vector. If $u,v\in\RR^4$ list the first and second coordinates of the vertices in any orthogonal view, then
+\begin{equation}\label{moment}
+ \vv(\alpha u+\beta v)=16(\alpha^2+\beta^2).
+\end{equation}
+Indeed $\sum_i v_i=0$ and $\sum_i v_i v_i^\top=4I_3$.
+
+For a weak fit take the barycentric coordinates of the four scaled plug vertices in the host shadow. Thus there is a row-stochastic matrix $W$ sending the host coordinate columns to the scaled plug coordinate columns, up to translation. If $s>q$, then by \eqref{moment}, for $z=\alpha u+\beta v$ with $(\alpha,\beta)\ne(0,0)$,
+\begin{equation}\label{growth}
+ \vv(Wz)=s^2\vv(z)> K\vv(z).
+\end{equation}
+We show that the strict inequality alone is impossible.
+
+\begin{lemma}\label{sparse}
+If a row-stochastic $4\times4$ matrix satisfies the strict inequality in \eqref{growth} on the given plane, one with at most six positive entries does so on the same plane.
+\end{lemma}
+\begin{proof}
+Let $B$ denote the symmetric bilinear form of $\vv$. If more than six entries are positive, vary just those entries by a matrix $D$. Impose four zero row sums on $D$ and the two homogeneous linear conditions
+\[
+ B(Wu,Du)=B(Wv,Dv),\qquad B(Wu,Dv)+B(Wv,Du)=0 .
+\]
+There is a nonzero solution. Reverse its sign if necessary so that the common diagonal value $c$ is nonnegative. Then, for $\epsilon\ge0$,
+\[
+ \vv((W+\epsilon D)z)-\vv(Wz)=2\epsilon c(\alpha^2+\beta^2)+\epsilon^2\vv(Dz)\ge0 .
+\]
+Some entry of $D$ is negative. Taking the least $W_{ij}/(-D_{ij})$ over such entries preserves stochasticity and strictly reduces the support. Iteration proves the lemma. The new matrix need only preserve the strict inequality on the plane.
+\end{proof}
+
+\subsection{Reduction to nine support pairs}
+Permutations of rows and columns are harmless, with the input plane permuted along with the columns. At least two of the four rows are coordinate vectors. We first dispose of two cases.
+
+If two rows agree, put them first. Choose a nonzero coefficient pair satisfying $(Wz)_2+(Wz)_3=2(Wz)_0$, a single homogeneous equation. Then
+\[
+ \vv(Wz)=2((Wz)_2-(Wz)_3)^2\le2(\max z_i-\min z_i)^2\le\vv(z).
+\]
+The last inequality follows by placing the extreme entries first in the identity
+$\vv(z)=2(z_0-z_1)^2+2(z_2-z_3)^2+(z_0+z_1-z_2-z_3)^2$.
+If three rows are distinct coordinate vectors, arrange them first as $e_0,e_1,e_2$. Choose a nonzero coefficient pair making the fourth output equal to the fourth input. Again strict growth is impossible.
+
+In the remaining case take the first rows to be $e_0,e_1$ and denote the last two by $p,r'$. Each has exactly two positive entries. There are six choices for each support. Swap the last two rows, interchange columns $2,3$, or simultaneously interchange rows $0,1$ and columns $0,1$. These operations reduce the 36 ordered support pairs to the seven in Table~\ref{dets} and the two pairs $(01,02)$ and $(02,12)$. Here $ij$ means $a e_i+(1-a)e_j$ for $p$ and $b e_i+(1-b)e_j$ for $r'$. The reduction can also be seen by sorting edges into $01$, $23$, and the four cross edges. Two cross edges are equal, share one of the first two columns, share one of the last two, or are disjoint.
+
+\subsection{The determinant obstruction}
+The difference $\vv(Wz)-\vv(z)$ depends only on
+$w=(z_1-z_0,z_2-z_0,z_3-z_0)^\top$. Write it as $w^\top G w$. If $e=(1,0,0)^\top$, $p_*,r_*$ are the last three entries of $p,r'$ as columns, and $\mathbf1=(1,1,1)^\top$, then
+\[
+ G=4(ee^\top+p_*p_*^\top+r_*r_*^\top-I_3)
+  -(e+p_*+r_*)(e+p_*+r_*)^\top+\mathbf1\mathbf1^\top .
+\]
+If \eqref{growth} holds, passage to differences is injective on the trial plane, since constant vectors cannot have strict growth. Thus $G$ is positive on a plane. If $\det G\ge0$ it follows that $G$ is positive semidefinite, since at least two eigenvalues are positive.
+
+\begin{table}[htbp]
+\centering
+\caption{Determinants obtained by substitution into $G$. All are nonnegative for $0\le a,b\le1$.}\label{dets}
+\begin{tabular}{@{}ll@{}}\toprule
+Supports & $\det G$\\\midrule
+$01,01$ & $4((2a-1)^2+(2b-1)^2+2(a-b)^2)$\\
+$01,23$ & $8b(1-b)(2a-1)^2$\\
+$02,02$ & $8ab$\\
+$02,03$ & $8ab(a(1-b)+b)$\\
+$02,13$ & $16ab(a(1-b)+b)$\\
+$02,23$ & $8a^2b(1-b)$\\
+$23,23$ & $0$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Test $z=(0,0,1,-1)$. We have $\vv(z)=8$ and $Wz=(0,0,x,y)$ with $|x|,|y|\le1$, so $\vv(Wz)=4(x^2+y^2)-(x+y)^2\le8$. Positive semidefiniteness forces equality. Hence $x=-y$ and $|x|=|y|=1$. Only the coordinate rows $e_2,e_3$ attain these extremes on $z$, contradicting the two positive entries in each of $p,r'$. Even if endpoint weights are allowed, equality would make $W$ a permutation matrix, which preserves variance and contradicts \eqref{growth}. This excludes Table~\ref{dets}.
+
+\subsection{The two remaining pairs}
+Only columns $0,1,2$ occur. Put
+\[
+ X=(z_0-z_1)/2,\qquad Y=(z_0+z_1-2z_2)/6,\qquad
+ R=z_3-(z_0+z_1+z_2)/3 .
+\]
+Subtracting the mean of the first three entries gives $(X+Y,-X+Y,-2Y,R)$. Thus $\vv(z)=8X^2+24Y^2+3R^2$, and
+\[
+ \vv(Wz)-K\vv(z)=AX^2+2BXY+CY^2-3KR^2 .
+\]
+The map from the trial plane to $(X,Y)$ must be injective, since a nonzero vector in its kernel has nonpositive residual. Hence it is onto. Strict growth requires $C>0$ and $AC-B^2>0$.
+
+\smallskip\noindent\emph{Supports $01,02$.}
+Directly expanding the two rows gives
+\begin{align*}
+ A&=12a^2-4ab-12a+3b^2+2b-8K+11,\\
+ B&=-3(b-1)(2a-3b-1),\qquad C=27(1-b)^2-24K .
+\end{align*}
+Then $(AC-B^2)/96=Fa^2+Ga+H$ with
+\begin{align*}
+ F&=3(1-b)^2-3K,\qquad G=-3(1-b)^2+bK+3K,\\
+ H&=-3b^2K+3b^2+4bK-6b+2K^2-5K+3 .
+\end{align*}
+We have $F<0$. Since $1.029<K<1.03$, the condition $C>0$ implies $b<1/20$. The identity
+\[
+ 4FH-G^2=(621-432\sqrt2)(3-2\sqrt2-b)
+  \left(b+\frac{37-26\sqrt2}{17}\right)\frac{C}{27}
+\]
+has positive right-hand side. Completing the square gives $Fa^2+Ga+H<0$, a contradiction.
+
+\smallskip\noindent\emph{Supports $02,12$.}
+In this case
+\begin{align*}
+ A&=3a^2+2ab+3b^2-8K+8,\qquad B=3(a-b)(3a+3b-2),\\
+ C&=-3(-9a^2+6ab+12a-9b^2+12b+8K-12).
+\end{align*}
+Set $m=(a+b)/2$, $n=(a-b)/2$. Then $(AC-B^2)/96$ is a quadratic in $n^2$ with leading coefficient $3$. Since $0\le n^2\le m^2$, it suffices by convexity to check the two endpoints of this enlarged interval. At $n^2=0$ the value is
+\[
+ 3(m-3+2\sqrt2)^2(m-2\sqrt2+1)(m-2\sqrt2+3)\le0
+\]
+because $0\le m\le1$. At $n^2=m^2$ it is
+\[
+ 3(12\sqrt2-17)(4m^2-2m+8\sqrt2-11)\le0 ,
+\]
+since the last factor has minimum $8\sqrt2-45/4>0$. This excludes the last pair and proves Proposition~\ref{regprop}. The repeated factor in the first expression recovers the parameter $3-2\sqrt2$ of Figure~\ref{fig:regular}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The three ranges in Sections~\ref{near}--\ref{outer} imply \eqref{stability} by the comparison in the introduction. If $\delta>0$ the right-hand side is strictly greater than $q$. If $\delta=0$ all edges coincide, and Proposition~\ref{regprop} gives the reverse bound. All regular tetrahedra are similar.
+\end{proof}
+
+\section{Formalization and reproducibility}\label{formal}
+
+The supplementary archive contains the Lean~4 \cite{Lean} proof and its mathlib \cite{Mathlib} dependency specification. It proves Theorem~\ref{main}, including the sharp upper bound, without importing an optimality theorem for a particular solid.
+
+\subsection{What is minimized}
+The main representation starts with $P:\{0,1,2,3\}\to\RR^3$ and assumes affine independence. In \file{Proper.lean} the host and plug placements are proper affine isometries $F(x)=Hx+a$, $G(x)=Ux+b$. Removing the host translation replaces the planar offset $t$ by $t+s\pi b-\pi a$ and gives exactly \eqref{fit}. Orthogonality and positive determinant imply determinant one. In the other direction one takes $a=b=0$.
+
+The comparison is also checked as a theorem. The supplementary file \file{MatrixAudit.lean} expresses the scale set with two special orthogonal matrices, a single planar translation, and the convex hull of the scaled vertex set of the plug. For each scale, \file{FourVertices.scale\_set} proves equivalence with the affine-isometry formulation. A four-element vertex set whose convex hull has nonempty interior can be labelled by four affinely independent points, and conversely. Thus \file{FourVertices.matrix\_minimum} states the minimum over these finite sets as $\sqrt{18-12\sqrt2}$, together with the equality characterization. These are local transcriptions of the definitions in \cite{Hnote,Hcode}.
+
+As a further check, \file{comparison/Original.lean} imports the unmodified definition files of \cite{Hcode}. Lean accepts the fit predicate and the number as definitionally equal after the finite set is packaged as a polyhedron. The theorem \file{Original.four\_vertex\_conjecture} gives the least value and equality condition directly in that notation. No upstream optimality proof is used.
+
+\subsection{Formal statements}
+\file{Tetra.stability} proves \eqref{stability}. It uses the plane-expansion implication of Proposition~\ref{svd}. The full optimization identity is included here to explain that criterion. The near-regular proof exports the additive estimate needed for the theorem. Section~\ref{middle} and the Lean proof certify the same middle-band bound by different tests. The printed proof uses 80 tests at binary corners. The chamber proof in \file{Strong.lean} uses 480 corner tests counting repetitions and can choose a different map.
+
+The 44\,982 outer leaves are checked as proof terms, in 77 batches. The final root proof depends on the particular root simplices and on proofs for both children of each split. The text parser and the search program supply no axioms. The kernel checks the integer inequalities by reduction. The only axioms reported for the main results are propositional extensionality, classical choice and quotient soundness.
+
+The file \file{Passage.lean} proves the minimum is attained, characterizes equality, and proves the strict endpoint assertions. The formal motion predicate requires an open convex bore with closure in the interior of the host shadow, a single positive clearance radius for every point at all times, and two finite times when the whole plug lies on opposite sides of the host. Its equivalence to strict shadow containment is proved in \file{Sanity.lean}.
+
+\subsection{Availability and computational methods}
+The proof and build instructions are at
+\begin{center}
+\url{https://github.com/DevSingh05/math/tree/main/tetrahedron-nieuwland}.
+\end{center}
+Start with \file{Lean/MatrixAudit.lean}. The build uses Lean 4.37.0 and the mathlib revision in \file{Lean/lakefile.toml}.
+
+To verify Proposition~\ref{far} without Lean, open the \file{anc/} directory in the source distribution or download the \href{https://devsingh05.github.io/math/tetrahedron-nieuwland/Tetrahedron-checks.zip}{standalone checks}. Keep \file{coverage.log} next to \file{check\_far.py} and run \file{python3~check\_far.py} there. This standard-library program reconstructs the 150 roots and tests all 44\,982 leaves using integers. Run \file{python3~middle\_check.py} for the 80 tests printed in Section~\ref{middle}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean declaration\\
+\midrule
+Stability estimate & \file{Tetra.stability}\\
+Sharp minimum & \file{Tetra.sharp\_minimum}\\
+All equality cases & \file{Tetra.minimum\_iff}\\
+Regular upper bound & \file{Tetra.regular\_upper}\\
+Uniform strict passage & \file{Tetra.uniform\_transit}\\
+Strict passage at $q$ & \file{Tetra.endpoint\_iff}\\
+Equivalence of feasible scales & \file{FourVertices.scale\_set}\\
+Finite-set minimum & \file{FourVertices.matrix\_minimum}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As a check on the endpoint convention, the audit shows that the regular tetrahedron admits $n/10^{30}$ but excludes $(n+1)/10^{30}$, where
+\[
+ n=1014611872354576488857608608305.
+\]
+The comparison uses exact rational arithmetic and the identity $q^2=18-12\sqrt2$. It is a test of the statement and does not enter the lower-bound argument.
+
+\subsection*{AI acknowledgement}
+I used Astra for computation and drafting of the paper.
+
+\begin{thebibliography}{16}\raggedright
+\bibitem{Fred}
+A. Fredriksson, Optimizing for the Rupert property,
+\emph{Amer. Math. Monthly} \textbf{131} (2024), 255--261.
+\doi{10.1080/00029890.2023.2285200}.
+
+\bibitem{GG}
+R. Gosain and B. Grimmer,
+Some new insights from highly optimized polyhedral passages,
+\emph{Amer. Math. Monthly} \textbf{133} (2026), 649--660.
+\doi{10.1080/00029890.2026.2662830}.
+Preprint \href{https://arxiv.org/abs/2509.08190}{arXiv:2509.08190}.
+
+\bibitem{Hopt}
+B. Hervay,
+\emph{Nieuwland numbers of 175 convex polyhedra, proved in Lean},
+version 1.0, Zenodo, 2026.
+\doi{10.5281/zenodo.24564757}.
+
+\bibitem{Hnote}
+B. Hervay,
+\emph{First Hypernopert, smallest canonical Nopert, etc.},
+research note, 2026, sections ``Definitions'' and
+``The lowest Nieuwland numbers with 4, 5, and 6 vertices.''
+\url{https://bence.io/research/first-hypernopert-and-sub-projects/},
+accessed 28 December 2026.
+
+\bibitem{Hcode}
+B. Hervay, \emph{Nieuwland numbers of convex polyhedra, proved in Lean},
+\url{https://github.com/bence-hervay/nopert-nieuwland-lean},
+revision \texttt{6e5b9fbf},
+\href{https://github.com/bence-hervay/nopert-nieuwland-lean/tree/6e5b9fbf5f24845b10e50ae981332e99f04acc06/Definitions}{Definitions},
+\href{https://github.com/bence-hervay/nopert-nieuwland-lean/tree/6e5b9fbf5f24845b10e50ae981332e99f04acc06/Polyhedra/Platonic/Tetrahedron}{Platonic tetrahedron}, accessed 28 December 2026.
+
+\bibitem{JWY}
+R. Jerrard, J. E. Wetzel and L. Yuan,
+Platonic passages,
+\emph{Math. Mag.} \textbf{90} (2017), 87--98.
+\doi{10.4169/math.mag.90.2.87}.
+
+\bibitem{Mathlib}
+The mathlib Community,
+The Lean mathematical library,
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, 2020, 367--381.
+\doi{10.1145/3372885.3373824}.
+
+\bibitem{Lean}
+L. de Moura and S. Ullrich,
+The Lean 4 theorem prover and programming language,
+in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science \textbf{12699}, Springer, 2021, 625--635.
+\doi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem{Murphy}
+T. Murphy VII and the Noperts contributors,
+\emph{Minimality: Every nopert has at least 7 vertices},
+\url{https://github.com/tom7/noperts}, 2026, revision \texttt{fe53b4ea},
+\href{https://github.com/tom7/noperts/blob/fe53b4ea73b73a9de3e7c73eedd6c7efc0a47081/minimality.md}{\file{minimality.md}} and
+\href{https://github.com/tom7/noperts/blob/fe53b4ea73b73a9de3e7c73eedd6c7efc0a47081/proof/Minimality.lean}{\file{proof/Minimality.lean}}.
+
+\bibitem{Polar}
+K. Satheeskumar and L. Benoit,
+On Nieuwland numbers and polar duality,
+\href{https://arxiv.org/abs/2608.14912}{arXiv:2608.14912}, 2026.
+
+\bibitem{Scriba}
+C. J. Scriba, Das Problem des Prinzen Ruprecht von der Pfalz,
+\emph{Praxis der Mathematik} \textbf{10} (1968), 241--246.
+
+\bibitem{SY}
+J. Steininger and S. Yurkevich,
+An algorithmic approach to Rupert's problem,
+\emph{Math. Comp.} \textbf{92} (2023), 1905--1929.
+\doi{10.1090/mcom/3831}.
+
+\bibitem{Nopert}
+J. Steininger and S. Yurkevich,
+A convex polyhedron without Rupert's property,
+\href{https://arxiv.org/abs/2508.18475}{arXiv:2508.18475}, 2025, revised 2026.
+
+\bibitem{Oct}
+J. Steininger and S. Yurkevich,
+The Nieuwland number of the octahedron,
+\href{https://arxiv.org/abs/2609.10788}{arXiv:2609.10788}, 2026.
+
+\bibitem{Tonpho}
+P. Tonpho,
+\emph{Rupert property of some solids in higher dimensions},
+Ph.D. thesis, Chulalongkorn University, 2024.
+\doi{10.58837/CHULA.THE.2024.944}.
+
+\bibitem{TW}
+P. Tonpho and W. Wichiramala,
+Rupert property of some particular $n$-simplices and $n$-octahedrons,
+\emph{Geom. Dedicata} \textbf{218} (2024), no.~2, article 51.
+\doi{10.1007/s10711-024-00894-3}.
+\href{https://www.researchgate.net/publication/361602528_Rupert_property_of_some_particular_n-simplex_and_n-octahedrons}{Authors' manuscript}, June 2022, p.~2, Table~1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.06in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdftitle={Repayment on all multiples}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh / Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\raggedbottom
+\begin{document}
+\noindent{\sffamily\small\color{teal} DEV PRATAP SINGH\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Repayment on all multiples}\par
+\vspace{6pt}\noindent\textit{An exact range, every finite protection list, and a common estimate on all residues}\par\vspace{8pt}
+
+Write $D_x(e)$ for the supremum of the absolute sums in an infinite sign word on progressions of step $e$. Splitting the extremal interval at step $d$ among $q$ residues gives $D_x(qd)\ge D_x(d)/q$. We can approach this bound on all multiples at once, while imposing all the marked comparisons of \emph{Beyond the last marked height} (Beyond).
+
+\begin{thm}\label{main}
+Let $g$ be any nondecreasing function on the positive integers with $g\ge1$ and $g(q)\to\infty$. There is a finite function $B(q)$ with
+$B(2^v r)\le 100g(2^v r)$ for each fixed odd $r$ and all sufficiently large $v$ depending on $g,r$. For every $d=2^s$, $s\ge1$, and positive even $R,K$, put $H=R+2K$. There is one infinite word $x$ satisfying
+\[
+ D_x(d)=H,\qquad H/q\le D_x(qd)\le H/q+B(q)\quad(q\ge1).
+\]
+At every $e$ with $d\nmid e$ there is a bound for $D_x(e)$ depending only on $e$ and $g$. Every finite set $F$ of other steps and every width $W$ admit the full array of Beyond, with fixed lengths at arbitrarily late starts.
+
+If any word with $D(e)\le C\sqrt e$ exists, a second version gives
+\[
+ D_x(qd)\le H/q+O_C(\sqrt q),\qquad
+ D_x(e)\ll_C \sqrt e\,(e/(e,d))^{3/2}\quad(d\nmid e).
+\]
+The exact range and the same protection conclusions hold in this version.
+\end{thm}
+In both versions every interval of the constructed $d$-walk splits almost equally. In the first version, for every interval $I$ of walk indices, its signs $y_i$ and every residue $b$,
+\[
+ \left|\sum_{i\in I,\ i\equiv b\ (q)}y_i-\frac1q\sum_{i\in I}y_i\right|\le B(q).
+\]
+In the second, the error is $O_C(\sqrt q)$. This applies simultaneously to an ascent and its repayment, even for overlapping subdivisions.
+
+The last section gives a second construction under the same hypothesis. It controls the ratios at all nonmultiples by $O_C(1+\log d)$, with a corresponding change at the multiples.
+\newpage
+\sect{The comparison requirements}
+Use $S_x(a,d,m)=\sum_{i<m}x_{a+id}$. For any finite set $F$ of positive steps other than $d$ and integer $W\ge0$, the same $\ell>2K$ and $N_1<\cdots<N_R$ work at arbitrarily late $a$. With $0\le t\le R+1$,
+\[
+ S_x(a,d,N_j+t\ell)=
+ \begin{cases}
+ j&1\le j<R,\\
+ R&j=R,\ t=R,\\
+ 0&j=R,\ t\ne R.
+ \end{cases}
+\]
+The $K$ signs before $a$ and before each terminal zero, and the $K$ immediately after the peak, are positive on this walk. At the same time
+\[
+ S_x(a+w,e,N_j+t\ell)=S_x(a+w,e,N_j)
+ \quad(e\in F,\ -Kd\le w\le W).
+\]
+Consequently, with $M=N_R+R\ell$, an interval of length $\ell+2i$ gains $R+2i$ and the following $\ell-2i$ terms repay exactly that gain for each $0\le i\le K$. The first interval starts at $a+(M-\ell-i)d$. When $R\ge4$, the sums from $a$ never exceed $R$ through $M$, then the next $K$ terms set new records.
+
+\sect{A supply of signs}
+Start from any word $z$ such that
+\[
+ z_{2i+1}=-z_{2i},\qquad D_z(q)\le A(q)<\infty\quad(q\ge1).
+\]
+Its prefix sums are in $[-1,1]$. Under the cap hypothesis put $z_{2i}=u_i$ for a capped word $u$, negating $u$ if needed so $u_0=1$. Even steps sample one parity, odd steps split into two progressions in $u$, so $A(q)=2C\sqrt q$ works.
+
+Unconditionally choose odd positive integers $b_i$ for $i\ge0$ so that
+$O_v=\prod_{i<v}b_i\le g(2^v)$ and every odd integer eventually divides $O_v$. This is possible by waiting with factors one until each next product is allowed. Set $P_v=2^vO_v$. Start with a single positive sign. At level $v$ concatenate $2b_v$ copies of the current word of length $P_v$, alternately unchanged and negated. The nested prefixes define $z$. Whenever $q\mid P_v$, every aligned pair of successive $P_v$ blocks starting at a multiple of $2P_v$ has opposite copies, hence balances each residue modulo $q$. Thus $A(q)=4P_v/q$ works using the first such $v$. For $q=2^v r$, $r$ fixed odd and $v$ sufficiently large, this is at most $4g(q)$. In particular $A(q)$ can be chosen independently of $d,R,K$.
+\newpage
+\sect{Changing a short piece and undoing its residue sums}
+Begin with $y=z$ and work with row indices. At an even index replace an even number of signs by a prescribed balanced word of the same length. The pieces needed are
+\[
+       -^K+^K,\quad +^j-^j\ (j<R),\quad
+       +^{R+K}-^{R+2K}+^K .
+\]
+The total change is zero. Each changed position contributes $+2$ or $-2$, equally many of the two. Fix a threshold $Q$ and $L=\operatorname{lcm}(1,\ldots,Q)$.
+
+For each such change make a fresh opposite change later at a position congruent to the original one modulo $L$. The required old sign is available within $(\lfloor A(L)\rfloor+2)L$ positions, since a longer run missing it on that progression violates the bound. Use the original list of negative changes in increasing order and the original list of positive changes in increasing order, alternating the two lists, negative first. The correcting changes themselves thus run $+2,-2,+2,-2,\ldots$. These corrections can be completed in a bounded space depending on $R,K,Q,z$. Keep this space clear of other pieces.
+
+The entire group now has zero change in every residue at every $q\le Q$. On the original piece the new height follows the prescribed path from zero. During correction the change to the prefix total is either zero or two, so the actual height is in $[-1,3]$. All ordinary prefix heights lie in $[-K,R+K]$.
+
+\md{Every partial change} Measure the error of a string of changes by its sum on one residue minus $1/q$ times its full sum. On a prefix of one constant run, the error has modulus at most
+\[
+                    1+A(q)+2/q.
+\]
+Indeed a constant run has residue counts within one of proportional, and the removed signs are a segment of $z$. During correction each of the two lists has processed an initial segment. Restricted to any one constant run, its processed changes are exactly the nonzero changes from a prefix of that run, because all changes on the run have the same sign. Their opposite changes preserve residues for $q\le Q$. Hence for any cut in the group, including during correction, the error is at most $6(A(q)+3)$. The number of required corrections and the lengths of the intervening gaps do not enter.
+
+\newpage
+\sect{Placing all the cuts}
+In both versions take
+\[
+             x_{di+r}=\psi_r y_i\quad(0\le r<d),
+\]
+where $\psi$ consists of the first $d/2$ signs of $z$ followed by their negatives. Then $\psi_0=1$. Let $x^0$ denote the embedding before any edits. All its discrepancies are finite by splitting into the $d$ columns, each a progression in $z$ up to sign.
+
+Fix $E\ge1$ with $F\subset[1,E]$, and a width $W$. Choose $n=R+2$, $Z=Rn+R+1$ and an integer $B_0>\max(E,d)(Z+1)+10$. Put
+\[
+             N_j=(B_0+jn)m+j,\qquad \ell=m .
+\]
+We can take an arbitrarily large even $m$, fixed for infinitely many origins $a=dp$ with $p$ even, so the protection equalities already hold in $x^0$. Indeed colour multiples of $2d$ by the finite list of heights
+\[
+ F_e(u+w+ej)=\sum_{0\le i<u+w+ej,\ i\equiv u+w+ej\ (e)} x_i^0
+ \quad(e\in F,\ -Kd\le w\le W).
+\]
+Include every $1\le j\le R$ and use only positions $u\ge Kd$. Apply the finite van der Waerden theorem in disjoint intervals to obtain monochromatic progressions $a+cm$ through $c=E(B_0+Z)$. The grid spacing can first be restricted to multiples of any desired large multiple of $2d$. The finite bound leaves a fixed difference $m$ on infinitely many intervals. Subtracting heights proves the assertion.
+
+Anchor $-^K+^K$ to end at $p$. For each centre $p+N_j+tm$, centre $+^j-^j$ at its change of sign if $j<R$. On the final row use $-^K+^K$ ending at each ordinary centre. At $t=R$ begin the long piece $R$ places before the centre. All pieces begin at even indices, since a centre in row $j$ has parity $j$.
+
+\newpage
+Place the corrections of Section 3 immediately after each piece. Choose $m$ initially large enough for these corrections at the selected $Q$. The centres are separated by at least $m$. The initial changes end before every protected added interval. The later changes all lie within a bounded distance of the ambient region
+\[
+         [a+d B_0m,\ a+d(B_0+Z)m].
+\]
+For $e<d$ the protected added intervals end before this region and for $e>d$ they start afterwards. Indeed their analogous bands have multiplier $e$, and $B_0>\max(E,d)(Z+1)$ gives separation with a positive margin times $m$. All offsets, row widths and correction lengths are fixed before $m$. Thus the comparisons pass unchanged from $x^0$. At the centres the sums are precisely the displayed heights, since the even cut $p$ has height zero. The long piece attains both extrema. Through its centre the earlier pieces reach at most $\max(R,3)$.
+
+\sect{Repeating a fixed pattern without accumulating errors}
+Let $M_0$ bound four times the sum of the absolute changes for an entire placement including the individual corrections of Section 3. Such a bound depends only on $R,K$, since each original sign requires at most one correction. Choose $Q$ once and for all with $g(Q)\ge M_0$. This is the fixed threshold for the individual corrections and determines the gaps needed in Section 4. In the conditional case take $g(q)=\sqrt q$.
+
+Set $F=\{1,\ldots,E\}\setminus\{d\}$. Schedule each pair $(E,W)$ infinitely often with its fixed $m$ at successively later permitted origins. For placement number $l\ge1$, choose an increasing sequence $Q_l\ge Q$ with $g(Q_l)\ge lM_0$. After the entire placement and every protected endpoint, undo every change again at fresh later sites, now matching residues modulo $\operatorname{lcm}(1,\ldots,Q_l)$. Each original change and its opposite correction form a pair. Undo the two members successively, making the positive change first. This gives heights in $[-1,3]$ during this last operation. The same availability argument gives finite positions. Start the next placement beyond the whole operation, with room for its incoming signs and protected intervals.
+\newpage
+For $q\le Q_l$ the whole placement including its final operation has zero change in every residue. For $q\le Q$ each pair in that operation has zero change as well, so the unfinished pair costs at most two in the proportional error. For $Q<q\le Q_l$ twice the entire absolute cost is at most $M_0\le g(q)$.
+
+For a fixed $q$ the earlier placements with $Q_l<q$ have total absolute cost at most $g(q)$ together, since their number times $M_0$ is at most $g(q)$. They cost at most $2g(q)$ in proportional error. Including the unedited $z$, every prefix of $y$ has proportional error at most
+\[
+          A(q)+1+6(A(q)+3)+3g(q).
+\]
+Subtract two prefixes. Thus $B(q)=2(7A(q)+19+3g(q))$ suffices for every interval of the edited walk. Its exact discrepancy is $H$, because its prefix heights stay in $[-K,R+K]$ and the long piece drops the whole distance. The lower bound $H/q$ follows by splitting this drop.
+
+\sect{The other ambient steps}
+All columns are copies of $y$ up to a sign, proving the estimates at multiples. For $d\nmid e$ write $a_0=\gcd(e,d)$ and $h=e/a_0$. At an ambient residue $b$ the complete rows contribute $C(i)y_i$ with
+\[
+             C(i)=\sum_{\substack{0\le r<d\\di+r\equiv b\bmod e}}\psi_r .
+\]
+Each partial or full row coefficient has modulus at most $2A(e)$, by the two parts of $\psi$. The full coefficients have period $h$ and sum zero over a period. In fact each $r\equiv b\pmod{a_0}$ occurs once there, and the half rows cancel since $a_0\mid d/2$. Counting those $r$ also gives $\sum_{i<h}|C(i)|\le d/a_0$. Since $h$ is odd, at most $(h-1)/2$ entries have the less frequent strict sign. The positive and negative totals have equal magnitude. Thus
+\[
+         \sum_{i<h}|C(i)|\le\min\{2(h-1)A(e),d/a_0\}.
+\]
+Sum over the $h$ residue classes of complete rows, subtracting the same full sum divided by $h$ in each class. Include two partial rows to obtain
+\[
+       D_x(e)\le 4A(e)+\min\{2(h-1)A(e),d/a_0\}B(h).
+\]
+The first alternative gives a bound depending only on $e$ and $g$ by taking the largest value over $h\mid e$. In the conditional construction both alternatives give
+\[
+          \frac{D_x(e)}{\sqrt e}\ll_C
+               1+\min\{h^{3/2},d/a_0^{3/2}\}.
+\]
+In particular the ratio at nonmultiples is bounded uniformly in $e,R,K$ for fixed $d$.
+\newpage
+\sect{Keeping only the two distinguished columns}
+There is a tradeoff in the conditional construction. We can reduce the bound on all nonmultiples to a logarithmic loss in $d$ if we allow a square-root term at the other columns of the multiples.
+
+\begin{thm}\label{layers}
+Suppose a sign word $u$ satisfies $D_u(e)\le C\sqrt e$ for all positive $e$. Let $d=2^s$, $s\ge1$, and let $R,K$ be positive even integers with $H=R+2K\ge C\sqrt{d/2}$. There is a single word $x$ with the comparisons of Section 1, $D_x(d)=H$, and
+\[
+\begin{aligned}
+ D_x(qd)&\le\max\{C\sqrt{qd/2},\ H/q+C_1\sqrt q\},\\
+ D_x(e)&\le C_2\sqrt e\left(1+\frac{\log_2(d/a_0)}{\sqrt{a_0}}\right)
+                    &&(d\nmid e,\ a_0=\gcd(e,d)),
+\end{aligned}
+\]
+where $C_1,C_2$ depend only on $C$. If $H\ge C_3\sqrt d\log_2(2d)$ for a sufficiently large $C_3$ depending only on $C$, the largest value of $D_x(e)/\sqrt e$ is attained uniquely at $e=d$.
+\end{thm}
+
+\begin{proof}
+Keep the signs on columns zero and $d/2$. Fill the other positions according to their exact power of two,
+\[
+   x_{di}=y_i,\qquad x_{di+d/2}=-y_i,\qquad
+   x_{2^j(2t+1)}=u_t\quad(0\le j<s-1).
+\]
+These formulas partition the nonnegative integers. Use this embedding also for the initial word $x^0$ with $z$ in place of $y$, before making any choices of origins. All its discrepancies are finite by splitting into finitely many residue classes and applying the bounds on $u,z$. The colouring and scheduling arguments of Sections 4 and 5 still apply. The edits affect only the two distinguished columns, in the same time intervals, and the prescribed walk is on column zero.
+
+At step $qd$ the distinguished columns satisfy the earlier bound. A progression starting on any other column remains in one class $2^j(2t+1)$ and reads $u$ with step $qd/2^{j+1}$. This proves the first inequality. At $q=1$ the distinguished columns have exact range $H$, and the assumption on $H$ controls every other column.
+\newpage
+Now $e=a_0h$ with $a_0=2^r$, $r<s$, and $h$ odd. If the starting point is not divisible by $a_0$, it has a fixed valuation $j<r$ throughout the progression. Its sum is bounded by $C\sqrt{e/2^{j+1}}$.
+
+Otherwise write the sites as $2^r(b+ih)$. For each $j=r,\ldots,s-2$, the condition of having exact valuation $j$ selects one class of $i$ modulo $2^{j+1-r}$, since $h$ is odd. Two consecutive selected sites differ by $2^{j+1}h$. After the change to the index $t$ in the definition of $x$, this reads a progression of step $h$ in $u$. The contribution of these classes together is at most
+\[
+                              (s-1-r)C\sqrt h .
+\]
+The two remaining columns contribute at most $2B(h)+2$. Indeed, across complete rows each selects one residue of the row index modulo $h$. Their common average cancels by the opposite signs, and each partial row costs at most one because the two entries are opposite. This gives the second inequality.
+
+Finally, for $q\ge2$ the ratio at $qd$ is bounded by
+\[
+     \max\left\{\frac{C}{\sqrt2},
+                 \frac{H}{2\sqrt{2d}}+\frac{C_1}{\sqrt d}\right\}.
+\]
+At nonmultiples the ratio is at most $C_2(1+\log_2 d)$. The stated choice of $C_3$ makes both bounds strictly smaller than $H/\sqrt d$.
+\end{proof}
+
+\md{What the construction tests} The existence assumption supplies the word $u$. The word made from it has a new constant that may grow with the chosen $d$ and $H$. Choosing a larger $H$ changes the word. Consequently the unique maximum assertion does not imply that one fixed word has arbitrarily large ratios. A proof of unboundedness still needs information that connects different target steps within the same word.
+
+\md{Verification} The accompanying Lean source checks the paired residue cancellations, the arithmetic of the proportional errors and the conversion of prefix errors to interval bounds. The construction, finite colouring, infinite scheduling and decomposition by powers of two are written proofs.
+\end{document}

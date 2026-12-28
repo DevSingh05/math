@@ -1,0 +1,102 @@
+'Interlace.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlace.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlace.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlace.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceData.sizes' does not depend on any axioms
+'InterlaceData.checked' does not depend on any axioms
+'InterlaceData.strip' depends on axioms: [propext, Quot.sound]
+'InterlaceData.triple' depends on axioms: [propext, Quot.sound]
+'InterlaceGeometry.intersections' does not depend on any axioms
+'InterlaceGeometry.planar' does not depend on any axioms
+'InterlaceGeometry.all_points' depends on axioms: [propext, Quot.sound]
+'InterlaceWeights.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceWeights.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceWeights.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceWeights.crude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceRow.budget_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceRow.charge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceRow.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceRow.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceRow.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceRoots.checked' depends on axioms: [propext]
+'InterlaceRoots.residual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceRoots.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceRoots.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceConvex.abs_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceConvex.square_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceConvex.bare_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceConvex.blend_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceConvex.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceConvex.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceConvex.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceConvex.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceConvex.blend_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceConvex.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceResidues.weights' depends on axioms: [propext]
+'InterlaceResidues.representatives' does not depend on any axioms
+'InterlaceResidues.transitions' does not depend on any axioms
+'InterlaceResidues.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceCount.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterlaceCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargerLanes.cancel' depends on axioms: [propext, Quot.sound]
+'LargerLanes.correctedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargerLanes.correctedTotal' depends on axioms: [propext, Quot.sound]
+'LargerLanes.oneRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargerLanes.addRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargerLanes.fromCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargerLanes.payRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargerLanes.oldPackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+InterlaceGeometry.intersections :
+  (InterlaceGeometry.planes.all fun p =>
+      InterlaceGeometry.planes.all fun q => InterlaceGeometry.planes.all (InterlaceGeometry.cover p q)) =
+    true
+InterlaceData.triple {R : InterlaceData.Row} (hr : R ∈ InterlaceData.rows) {p q u : InterlaceData.Point}
+  (hp : p ∈ R.points) (hq : q ∈ R.points) (hu : u ∈ R.points) :
+  4 * InterlaceData.charge p q u ≤ InterlaceData.budget R p + 2 * InterlaceData.budget R q + InterlaceData.budget R u
+InterlaceRow.row.{u_1, u_2} {ι : Type u_1} {τ : Type u_2} [Fintype τ] (I : Finset ι) (c : ι → ℝ) (l₀ r₀ : ι → τ → τ)
+  (l₁ r₁ : ι → Equiv.Perm τ) (hc : ∀ i ∈ I, 0 ≤ c i) (hs : ∑ i ∈ I, c i = InterlaceRow.C) {R : InterlaceData.Row}
+  (hr : R ∈ InterlaceData.rows) (P : τ → InterlaceData.Point) (hp : ∀ (t : τ), P t ∈ R.points) :
+  ∑ t,
+      (InterlaceRow.cost R (P t) +
+          InterlaceRow.γ *
+            ∑ i ∈ I,
+              c i *
+                Chords.gain ((InterlaceRow.X + InterlaceRow.Y) (P (l₀ i t))) ((InterlaceRow.X + InterlaceRow.Y) (P t))
+                  ((InterlaceRow.X + InterlaceRow.Y) (P (r₀ i t))) +
+        ∑ i ∈ I,
+          c i *
+            Interlace.joint InterlaceRow.X InterlaceRow.Y InterlaceRow.middle InterlaceRow.parent (P ((l₁ i) t)) (P t)
+              (P ((r₁ i) t))) ≤
+    ↑(Fintype.card τ) * InterlaceRow.M
+InterlaceConvex.convex.{u_1, u_2} {ι : Type u_1} {τ : Type u_2} [Fintype τ] (I : Finset ι) (c : ι → ℝ)
+  (l₀ r₀ l₁ r₁ : ι → τ → τ) (psd₀ : ∀ (z : τ → ℝ), 0 ≤ Chords.form Finset.univ I c l₀ r₀ z)
+  (psd₁ : ∀ (z : τ → ℝ), 0 ≤ Chords.form Finset.univ I c l₁ r₁ z) {p : ℝ} (hp : 0 ≤ p) (hq : p ≤ 1)
+  (x y u v x' y' u' v' : τ → ℝ) (hx : ∀ (t : τ), 0 ≤ x t ∧ 0 ≤ x' t ∨ x t ≤ 0 ∧ x' t ≤ 0)
+  (hy : ∀ (t : τ), 0 ≤ y t ∧ 0 ≤ y' t ∨ y t ≤ 0 ∧ y' t ≤ 0) :
+  InterlaceConvex.energy I c l₀ r₀ l₁ r₁ (InterlaceConvex.blend p x x') (InterlaceConvex.blend p y y')
+      (InterlaceConvex.blend p u u') (InterlaceConvex.blend p v v') ≤
+    Chords.mix p (InterlaceConvex.energy I c l₀ r₀ l₁ r₁ x y u v) (InterlaceConvex.energy I c l₀ r₀ l₁ r₁ x' y' u' v')
+InterlaceWeights.margin :
+  6842 / 1000 * (2999 / 3000) * (99999 / 100000) / (2 * Real.pi ^ 2) >
+    (12528 / 10000) ^ 2 * (88297 / 100000) / 4 + 29 / 1000000
+InterlaceCount.count {x : ℕ → ℝ} {K N X : ℕ} {A D : ℝ} (ha : 0 ≤ A) (hd : 0 ≤ D) (hK : 2 ≤ K) (hn : 4 * K * X ^ 2 ≤ N)
+  (hx : ProductShadow.countConstant (InterlaceCount.C A D) InterlaceCount.B < ↑X)
+  (estimates :
+    ∀ (Y U : ℝ),
+      1 ≤ U →
+        U ≤ Y →
+          2 * Y ≤ ↑X →
+            ∃ I,
+              0 ≤ I ∧
+                6842 / 1000 * (2999 / 3000) * Real.log (Y / U) ≤
+                    2 * Real.pi ^ 2 * I + A * (1 + ProgressionWord.excess x N K X InterlaceCount.B Y / U) ∧
+                  99999 / 100000 * I ≤
+                    InterlaceCount.B ^ 2 / 4 * (88297 / 100000) * Real.log (Y / U) +
+                      D * (1 + ProgressionWord.excess x N K X InterlaceCount.B Y / U)) :
+  (↑X / (16 * ProductShadow.countConstant (InterlaceCount.C A D) InterlaceCount.B)) ^ (1 / 4) ≤
+    ↑{q ∈ Finset.Icc 1 X |
+          ∃ a m,
+            q ≤ m ∧
+              m ≤ K * q ∧ ProgressionWord.internal N a q m ∧ 12528 / 10000 * √↑q < |ProgressionWord.apSum x a q m|}.card
+LargerLanes.oneRun {q r m n z h A : ℤ} (hq : 1 ≤ q) (count : |q * r - m| ≤ q) (hw : |n| ≤ A) (hh : |h| ≤ 2)
+  (hs : z = 1 ∨ z = -1) : |q * (z * r - n) - (z * m - h)| ≤ (A + 3) * q

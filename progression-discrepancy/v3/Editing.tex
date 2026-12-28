@@ -1,0 +1,173 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Changing a sign word at sparse sites},pdfauthor={Dev Pratap Singh}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Changing a sign word at sparse sites]{Changing a sign word at sparse sites}
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+\begin{document}
+\begin{abstract}
+Starting from a recurrent sign word with finite discrepancy at each step, we raise the discrepancy at selected primes and their multiples. At each selected prime $p$ we specify an integer $1\le k<p$. The increase at $qp$ is $2k/q$ up to an absolute additive error for $1\le q\le k$. At steps divisible by none of the selected primes every progression sum changes by at most four. Simultaneously, at every step $d$ all sums of length at most an arbitrary preassigned $G(d)$ change by at most four. If a finite large-step multiplier is attainable, then every larger finite multiplier is attainable as an exact limsup.
+\end{abstract}
+\maketitle
+
+For an infinite word of signs indexed from zero put
+\[
+ S_x(a,d,m)=\sum_{0\le i<m}x_{a+id},\qquad D_x(d)=\sup_{a,m}|S_x(a,d,m)|.
+\]
+All steps are positive. Call a word recurrent if each finite block in it occurs arbitrarily late. We assume $D_x(d)<\infty$ for each $d$, with no common rate of growth. In particular, each infinite progression in $x$ contains both signs arbitrarily late. This elementary observation allows us to put prescribed changes into specified congruence classes.
+
+\section{A simultaneous bound on the effect of changes}
+Choose any nonempty set of primes $p_j$, finite or infinite, and integers $1\le k_j<p_j$. One may choose all primes. Call a step active if it has the form $e=p_j q$ with $1\le q\le k_j$. This representation is unique since $q<p_j$ makes $p_j$ the unique prime divisor of $e$ greater than $\sqrt e$.
+
+
+\begin{theorem}\label{profile}
+Let $x$ be recurrent with every $D_x(e)$ finite. For any function $G:\N_{\ge1}\to\N_{\ge1}$ there is a word $y$ obtained from $x$ by changing signs at sites with successive gaps tending to infinity, with the following properties.
+\begin{enumerate}
+\item At each active $e=p_j q$, writing $m=\ceil{k_j/q}$,
+\[
+          D_x(e)+2m\ \le\ D_y(e)\ \le\ D_x(e)+2m+6 .
+\]
+The lower bound is witnessed by keeping a whole block of sum $D_x(e)$ and extending it at the same start and step. Each height $D_x(e)+2i$ for $1\le i\le m$ is reached as a new record on that run.
+\item At every other step $e$, including all nonmultiples of the selected primes,
+\[
+ D_x(e)\le D_y(e)\le D_x(e)+8 .
+\]
+Every individual sum at such a step changes by at most eight. If no selected prime divides $e$, each sum changes by at most four.
+\item At every step, $|S_y(a,e,n)-S_x(a,e,n)|\le4$ whenever $n\le G(e)$.
+\end{enumerate}
+\end{theorem}
+
+Growth takes place in the changed word. This is a construction of large sums and a limitation on using only certain comparisons to control them. It does not imply that every word must have unbounded normalized discrepancy.
+
+\section{Returning to an exact maximum}
+\begin{lemma}\label{returns}
+For each $e$ there is a residue $r_e$ and an infinite succession of disjoint blocks on that residue of sum $D_x(e)$. The sum from the beginning of any one of them to the beginning of any later one is zero.
+\end{lemma}
+\begin{proof}
+An extremal block exists by integrality. By recurrence of the finite word containing it, take infinitely many disjoint copies in a single residue. Suppose first that their sum is $D=D_x(e)$. For two copies let $b$ be the sum from the start of the first to the start of the second. The piece spanning both sums to $b+D$, and the gap sums to $b-D$. Both have modulus at most $D$, giving $b=0$. The same calculation after negating the signs works for negative copies. In that case the gaps between consecutive copies have sum $D$, so use those gaps as the desired positive blocks.
+\end{proof}
+
+For each chosen prime $p=p_j$ and $k=k_j$, retain one such residue for every $e=qp$, $1\le q\le k$. There is a residue $b_p$ modulo $p$ distinct from the reductions of all $r_e$, since $k<p$. Fix integer representatives of these residues. We use $b_p$ for the negative changes in the first half of each stage for this prime.
+
+\section{Selecting the sites}
+Work in units of two, writing $z=(y-x)/2$. A change of $+1$ requires an old negative sign, and a change of $-1$ requires an old positive sign. We choose sites in strictly increasing order.
+
+For each $p,k$ perform one stage for each $e=qp$ in the selected list. The stages can be repeated, and we arrange to visit each one infinitely often. Before stage number $j$ leave an untouched interval containing a copy of the first $j$ letters of $x$. Then begin at the start $a$ of a fresh extremal block in residue $r_e$. Keep that entire block unaltered. Later stages always start beyond the previous stage and all its reserved cuts.
+
+
+\paragraph{The two progressions of prescribed residues.}
+At this stage set $r=r_e$ and $b=b_p$. When a modulus $M$ divisible by $p$ is used, write $M=p^v m$ with $p\nmid m$. Let $c_M$ be the unique residue modulo $M$ with
+\[
+              c_M\equiv b\pmod{p^v},\qquad c_M\equiv r\pmod m.
+\]
+The residues are compatible under divisibility of $M$. Use the two lists
+\[
+             A_i=r+pi,\qquad B_i=c_M+pi
+                         \pmod M,\quad 0\le i<k.
+\]
+The first half of the stage is, in order of increasing $i$, a positive change at a site in $A_i$ and a negative one in $B_i$. In the second half traverse this list in reverse order, reversing every change. Always use fresh later sites. In particular the changes in the second half are also positive first in each pair.
+
+\paragraph{Choosing both sites of a pair.}
+Immediately before each pair of changes take a positive integer $M$ divisible by the preceding modulus, by every integer up to $pk$, and by \emph{every positive difference between any two previously chosen sites}. These conditions form a finite list at every stage. We may also include all positive integers up to the running number of changes. Choose the positive site $P$ first, in its prescribed class modulo $M$. Require in addition that the negative site $N$ satisfy
+\[
+                           N\equiv P\pmod{m'},
+\]
+where $m'$ is the least common multiple of $m$ and all the prime-to-$p$ parts of the differences $P-w$ for earlier changed sites $w$. This is consistent. The two prescribed classes agree modulo $m$, and $m'$ is coprime to $p$. Thus one can impose the negative site's prescribed $p^v$ coordinate together with this new congruence. It then also has its prescribed class modulo $M$. Each new site can be chosen arbitrarily late despite the fixed residue and prescribed old sign. The corresponding infinite progression in $x$ is not eventually constant.
+
+After a changed site $w$, require that the next site exceed
+\[
+                      w+\max_{1\le d\le w} d G(d),
+\]
+and require the gaps to tend to infinity. Begin above zero. We may always leave further space.
+
+\paragraph{Realizing the records.}
+At the stage for $e=qp$, the changes on the original residue during the first half are exactly the positive changes for $i=0,q,2q,\ldots<k$. Indeed $M$ is divisible by $e$, and the second list lies in another class modulo $p$. After each such change wait for the end of a further extremal block in Lemma~\ref{returns} before making any more changes. At that cut the original sum from $a$ is exactly $D_x(e)$ again. At the reserved cut following the $i$th positive change on this residue the new sum is $D_x(e)+2i$, while all earlier cuts before that change are at most $D_x(e)+2(i-1)$. In particular the indicated level sets a new record at its first occurrence. There are $\ceil{k/q}$ such changes. The second half undoes their net contribution. We may finish by waiting for a later start from the lemma, so the full sum from $a$ returns to zero.
+
+\section{Why other steps do not accumulate errors}
+Fix any step $d$ and residue $u$ modulo $d$. Split the global list just before the first pair for which $d\mid M$. Before the last preceding pair there can be at most one earlier change on this residue. Otherwise a difference of two earlier sites would already have forced $d\mid M$ for that pair. The last preceding pair contributes at most one in modulus to any subinterval, since it consists of opposite changes. Thus the entire initial segment costs at most two units in modulus on this residue, with the same bound if the segment is empty.
+
+After the split, each stage projects onto a definite list modulo $d$. For the possibly incomplete first stage, extend this list backwards \emph{formally} to its start, using the template at a modulus divisible by $d$. Compatibility makes the actual suffix agree with this list. Each complete list has total zero in every residue. Consequently any interval of the suffix has a sum equal to a difference of two partial sums of complete lists, each started at zero.
+
+
+If $p\nmid d$, the two changes in each pair have the same residue modulo $d$, since $d\mid m$. Each partial sum on a residue is zero or one. If $d=pq'$ the two lists are disjoint modulo $p$. Each residue is visited by at most $\ceil{k/q'}$ indices of one list, since two indices hitting the same residue must agree modulo $q'$. During the second half the path on each residue retraces the first half.
+
+For inactive $d$, each partial sum is thus in $[-1,1]$. Together with the initial two units the interval bound is four in $z$, hence eight in $y-x$. Untouched copies of longer and longer prefixes give $D_y(d)\ge D_x(d)$.
+
+For active $d=qp_j$ write $m_*=\ceil{k_j/q}$. Only stages for this one prime can contribute partial sums of magnitude greater than one. On the residue $u$ all such contributions have one common sign, even across stages for different multiples of this prime. They can be negative only if $u\equiv b_{p_j}\pmod{p_j}$, where they can never be positive. Thus all partial sums lie in $[-1,m_*]$ or all in $[-m_*,1]$. The difference bound is $m_*+1$. Adding the initial two units and multiplying by two proves the upper bound in Theorem~\ref{profile}.
+
+\paragraph{The sharper bound on nonmultiples.}
+Suppose no chosen prime divides $d$. All pairs after the split make a zero change on the residue or give the two successive changes $+1,-1$. Consider the running sum of $z$ on the residue before the last preceding pair. It has made at most one move, to a value $v\in\{-1,0,1\}$. If that pair hits the residue zero times or twice, later values lie in $\{v,v+1\}$. If only its negative site hits, the later values lie in $\{v-1,v\}$. In each case the entire range, including zero, has width at most two. If only its positive site hits, then $v=0$. Indeed an earlier hit at $w$ would give $d\mid P-w$ and hence $d\mid m'$, forcing the negative site to hit too. The range in this last case is contained in $[0,2]$. If the split is at the beginning the values are just zero or one. Multiplying by two gives the bound of four.
+
+Finally three changed sites on the same progression of length at most $G(d)$ would have middle site $w\ge d$. The third would be strictly beyond $w+dG(d)$, which is impossible. This proves the last assertion. \hfill$\square$
+
+\paragraph{One prime in isolation.}
+For a single prime $p$ and $1\le k<p$, repeat just its $k$ stages indefinitely, including every step through $pk$ in the modulus from the start. For $e=pq$, $1\le q\le k$, there are no initial errors. On any residue all partial sums have one sign and modulus at most $\ceil{k/q}$. The lower and upper bounds therefore coincide.
+\[
+                      D_y(pq)=D_x(pq)+2\ceil{k/q}.
+\]
+The bound of four on every progression of step prime to $p$ and the length restriction still hold.
+
+\section{Consequences for the multiplier}
+Put $\Lambda(x)=\limsup_{d\to\infty}D_x(d)/\sqrt d$. For a given function $G$, define $\Lambda_G(x)$ in the same way but with lengths restricted to $1\le n\le G(d)$. The theorem preserves $\Lambda_G$ exactly. At an active step we have
+\begin{equation}\label{envelope}
+ 0\le
+ \frac{D_y(p_jq)-D_x(p_jq)}{\sqrt{p_jq}}-
+ \frac{2k_j}{\sqrt{p_j}\,q^{3/2}}
+ \le\frac8{\sqrt{p_jq}}.
+\end{equation}
+Consequently the unnormalized increments satisfy a simultaneous estimate at \emph{every} step,
+\[
+  0\le D_y(e)-D_x(e)\le 8+\max_{j:p_j\mid e}\frac{2k_jp_j}{e},
+\]
+with the empty maximum zero. The absolute difference from this maximum is at most eight. Indeed, terms from inactive multiples are less than two, and at an active multiple there is a unique term at least two.
+The exponent $3/2$ is the scaling obtained by splitting a step-$p$ sum among $q$ residues and dividing by $\sqrt{pq}$. Here the estimate describes the change from the original discrepancy at every active multiple.
+
+
+\begin{corollary}\label{ray}
+If any finite value $L$ of $\Lambda$ occurs, then every real $T>L$ also occurs. For each prescribed function $G$, the new word can be chosen with $\Lambda_G\le L$. One can also have $\Lambda=\infty$ with every individual discrepancy finite and $\Lambda_G\le L$.
+\end{corollary}
+\begin{proof}
+First take a recurrent word $x$ with $\Lambda(x)\le L$. To justify this reduction, any word with finite $\Lambda$ has finite discrepancies at every step. Otherwise splitting among residues would give infinite discrepancies at all multiples of some fixed step. In the closed shift orbit of the given word take a minimal nonempty closed forward-invariant subset, which exists by compactness and the chain intersection property. Every orbit tail in it is dense there. Hence a word in it is recurrent and all its finite blocks occur in the given word, proving the reduction.
+
+Let $\eta=(T-L)/2$. For every sufficiently large prime $p$, $D_x(pq)\le (T-\eta)\sqrt{pq}$ for all $q\ge1$. Put
+\[
+        t_p=\min_{q\ge1}\frac q2\big(T\sqrt{pq}-D_x(pq)\big),
+        \qquad k_p=\lceil t_p\rceil .
+\]
+Each term is at least $\eta\sqrt p\,q^{3/2}/2$ and the first is at most $T\sqrt p/2$. Thus every minimizing $q$ is bounded independently of $p$. For large $p$ it satisfies $q\le k_p<p$. One can use all sufficiently large primes, since the active steps have unique representations.
+
+At every active multiple $pq$ the upper estimate gives
+\[
+ D_y(pq)\le D_x(pq)+2k_p/q+8\le T\sqrt{pq}+10 .
+\]
+At the minimizing $q$ the lower estimate gives $D_y(pq)\ge T\sqrt{pq}$. The inactive steps give limsup at most $L$. Thus $\Lambda(y)=T$. To obtain infinite limsup take instead $k_{p_j}=\lceil j\sqrt{p_j}\rceil$ with sufficiently large primes. In both cases Theorem~\ref{profile} preserves the restricted limsup.
+\end{proof}
+
+\section{How sparse the large effects can be}
+Let $F(X)$ tend to infinity arbitrarily slowly. Even in the infinite-limsup construction, one can require a set $\mathcal E$ with $\#(\mathcal E\cap[1,X])\le F(X)$ for all sufficiently large $X$ and
+\[
+           \frac{D_y(e)-D_x(e)}{\sqrt e}\longrightarrow0
+                          \quad(e\to\infty,\ e\notin\mathcal E).
+\]
+Indeed put into $\mathcal E$ only the first $j^2$ multiples of $p_j$. Choose $p_j$ so large that $F(X)\ge\sum_{i\le j}i^2$ for every $X\ge p_j$, as well as meeting the earlier conditions. Outside these multiples the main added term of~\eqref{envelope} is at most $(2j+2)/j^3$. Each active interval is finite, so $j$ tends to infinity as active steps tend to infinity. By increasing the primes further one can also make $\sum_{e\in\mathcal E}1/e$ arbitrarily small.
+
+The changes are sparse even as seen from a moving interval. For any $J$, all but finitely many gaps exceed $J$. The proportion of changed sites in any interval of length $N$ is therefore at most $1/J+O_J(1/N)$. It follows that $x$ and $y$ have the same limiting frequencies of every fixed finite pattern along every sequence of intervals with lengths tending to infinity where those frequencies converge.
+
+\paragraph{Scope.} The modification can exceed all the old records on selected steps, with the original extremal blocks retained. It does not force the original word to exceed its own bound. If there is a word with a uniform square-root bound, the examples with infinite limsup demonstrate exactly how a test with preassigned finite length limits could miss the largest gains in a different word.
+
+\paragraph{Verification.} The files \texttt{Collisions}, \texttt{ResidueEdit}, \texttt{Gap}, \texttt{Trace}, \texttt{Nonmultiples} and \texttt{Profile} check the first repeated residues, congruence compatibility, counting of hits, the reversal of a stage, the gap obstruction, return and extension identities, and scalar estimates for the limsup. The infinite construction, scheduling and limiting deductions are written proofs.
+\end{document}

@@ -9,7 +9,7 @@ The [numbered index](CONTENTS.md) covers 66 entries across eight subjects. Filte
 | Question | Where to start |
 | --- | --- |
 | What makes the square extremal for a matching bound on four points? | [Sharp Steiner matching bound](https://devsingh05.github.io/math/results/steiner-matching/) · [Paper and checks](steiner-matching/) |
-| How large a lead must one colour take at arbitrarily large steps? | [Five-quarters bound](https://devsingh05.github.io/math/results/progression-discrepancy/) · [Paper and checks](progression-discrepancy/) |
+| How large a lead must one colour take at arbitrarily large steps? | [Large-step bound, 1.2528](https://devsingh05.github.io/math/results/progression-discrepancy/) · [Paper and checks](progression-discrepancy/v2/) · [Five-quarters bound](progression-discrepancy/) |
 | How many sign sequences can meet the square-root bound? | [Erdős problem 177](https://devsingh05.github.io/math/results/erdos-177/) · [Paper and checks](erdos-177/) |
 | How long can a run of identical letters be if we read every 130th letter? | [Monochromatic progressions in automatic words](https://devsingh05.github.io/math/results/automatic-progressions/) · [Paper and verification scripts](automatic-progressions/) |
 | How far must pairwise intersecting balls expand before all of them meet? | [The three-site inequality](https://devsingh05.github.io/math/results/three-site-inequality/) · [Paper and computations](https://github.com/DevSingh05/tensor-geometry/tree/main/papers/04-three-site-inequality) |

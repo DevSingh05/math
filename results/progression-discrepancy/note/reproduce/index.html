@@ -1,84 +1,50 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reproducing the calculations · Dev Pratap Singh</title>
-<meta name="description" content="If red gains ground in two adjacent blocks, their combined lead can be large. If blue catches up in the second block, much of the first gain disappears. The proof compares sixteen pairs of block lengths on the same sequence of running sums."><link rel="canonical" href="https://devsingh05.github.io/math/results/progression-discrepancy/note/reproduce/">
-<meta property="og:title" content="Reproducing the calculations"><meta property="og:description" content="If red gains ground in two adjacent blocks, their combined lead can be large. If blue catches up in the second block, much of the first gain disappears. The proof compares sixteen pairs of block lengths on the same sequence of running sums.">
+<title>Reproducing the large-step comparison · Dev Pratap Singh</title>
+<meta name="description" content="Split a progression into its even and odd terms. Suppose the even terms give gains of three and one on two adjacent blocks. The odd terms give losses of one and three. Each part favours one colour twice, yet the combined sums are two and mi"><link rel="canonical" href="https://devsingh05.github.io/math/results/progression-discrepancy/note/reproduce/">
+<meta property="og:title" content="Reproducing the large-step comparison"><meta property="og:description" content="Split a progression into its even and odd terms. Suppose the even terms give gains of three and one on two adjacent blocks. The odd terms give losses of one and three. Each part favours one colour twice, yet the combined sums are two and mi">
 <meta property="og:url" content="https://devsingh05.github.io/math/results/progression-discrepancy/note/reproduce/"><meta property="og:type" content="article">
 <link rel="icon" href="../../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../site.css"></head>
 <body><a class="skip" href="#content">Skip to content</a><header><a href="../../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a aria-current="page" href="../../../../catalogue/index.html">Index</a><a href="../../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../../experiments/index.html">Experiments</a><a href="../../../../history/index.html">Updates</a><a href="../../../../about/index.html">About</a><a href="https://github.com/DevSingh05/math">GitHub</a></nav></header>
-<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 64</p><a href="../../../../results/progression-discrepancy/index.html">Overview</a><a href="../../../../results/progression-discrepancy/read/index.html">Read online</a><a href="../../../../results/progression-discrepancy/read/index.html#pdf">Paper (PDF)</a><a href="../../../../results/progression-discrepancy/note/index.html">Research note</a><a aria-current="page" href="#content">Supplement 64.02</a><p>On this page</p><a href="#where-the-estimates-enter">Where the estimates enter</a><a href="#exact-calculations-and-the-example">Exact calculations and the example</a><a href="#graph-computations">Graph computations</a><a href="#lean-checks">Lean checks</a><a href="#typesetting">Typesetting</a></div></nav><div class="mast"><a href="../../index.html">← 64 / Result overview</a> &nbsp; · &nbsp; <a href="../index.html">Main note</a></div><article class="reading"><div class="note-label">Supplement 64.02</div><h1 id="reproducing-the-calculations">Reproducing the calculations</h1>
-<details class="contents sections"><summary>Sections in this note</summary><ul><li><a href="#where-the-estimates-enter">Where the estimates enter</a></li><li><a href="#exact-calculations-and-the-example">Exact calculations and the example</a></li><li><a href="#graph-computations">Graph computations</a></li><li><a href="#lean-checks">Lean checks</a></li><li><a href="#typesetting">Typesetting</a></li></ul></details><p>Dev Pratap Singh · Version 1 · 28 December 2026</p>
-<p>Run the commands from the folder containing this guide. The inputs to each calculation are local. The <a href="https://github.com/DevSingh05/math/tree/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/reports">reports</a> give the expected output. The analytic arguments and the strict improvement in the exponent are written proofs.</p>
-<h2 id="where-the-estimates-enter">Where the estimates enter</h2>
-<ul>
-<li><a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/background/Counts.pdf">Counts</a> develops the finite variance estimates in Sections 1–3. Sections 7–10 cover short denominators, the fourth-root count, density and the strict exponent. The selected background material retains the section numbers cited in the papers.</li>
-<li><a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/background/Six.pdf">Six</a> proves the continued-fraction comparison at 6.57 and explains the summation over 35 indices. <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/background/Fork.pdf">Fork</a> gives the seven-walk inequalities. <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/background/Clock.pdf">Clock</a> treats adjacent equal blocks, finite endpoints and the cosine table. <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/Chords.pdf">Chords</a> uses these reductions with its own graph at 6.864. Both numerical targets enter <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/Conditional.pdf">Conditional</a>, which uses <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/background/Moving.pdf">Moving</a> for conditional heights.</li>
-<li><a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/Exact.pdf">Exact</a> uses the sampling argument in <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/background/Residues.pdf">Residues</a> and the multiple averages in <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/background/Cascade.pdf">Cascade</a>. <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/Beyond.pdf">Beyond</a> combines Exact and Conditional with the placement argument in <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/background/Accumulation.pdf">Accumulation</a>. <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/Sharp.pdf">Sharp</a> tests the resulting identities on a periodic word. <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/Strips.pdf">Strips</a> and <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/Extreme.pdf">Extreme</a> are separate investigations of sliding sums and accumulated heights.</li>
-</ul>
-<h2 id="exact-calculations-and-the-example">Exact calculations and the example</h2>
-<p>Use Python 3.10 or later with assertions enabled and Node.js for the page test. These scripts use only standard libraries.</p>
-<pre class="sh"><code>python3 -B checks/CheckFork.py
-python3 -B checks/CheckChords.py
-python3 -B checks/CheckConditional.py
-python3 -B checks/six/Table.py
-python3 -B checks/additional/cosine_check.py
-python3 -B checks/additional/geometry_check.py
-python3 -B checks/additional/weights_check.py
-python3 -B checks/Example.py
-node checks/Test.cjs</code></pre>
-<p>The additional checks use a Bernstein polynomial bound, a second enumeration of the planar vertices and a separate solution of the linear systems. The example script checks 64 schedules and 576 protected comparisons. The Node.js test compares all 36,000 signs in <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/Record.html">the demonstration</a> with the formula in <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/lean/Witness.lean">Witness</a> and exercises its three controls using display stubs. It does not check browser rendering.</p>
-<h2 id="graph-computations">Graph computations</h2>
-<p>Use a C++17 compiler with signed 128-bit integers, the count-leading-zeros intrinsic and undefined-behaviour sanitization. Run the programs sequentially. The <a href="../checks/chordsreverse/index.html">rounding note</a> describes the second implementation.</p>
-<pre class="sh"><code>set -eu
-build="$(mktemp -d)"
-run_graph() {
-  c++ -O3 -std=c++17 -fsanitize=undefined -fno-sanitize-recover=all \
-    "checks/$1.cpp" -o "$build/$2"
-  "$build/$2"
-}
-run_graph Chords forward
-run_graph ChordsReverse backward
-run_graph six/ModSix six_forward
-run_graph six/Verify six_backward
-run_graph additional/rectangle_check diagnostic</code></pre>
-<table>
-<thead>
-<tr>
-<th>Target</th>
-<th>Forward edges</th>
-<th>Backward edges</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>6.864</td>
-<td><a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/reports/GraphChecked.log">15,228,960</a></td>
-<td><a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/reports/BackwardChecked.log">16,231,248</a></td>
-</tr>
-<tr>
-<td>6.57</td>
-<td><a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/reports/ModSix.log">4,669,032</a></td>
-<td><a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/reports/VerifySix.log">11,716,992</a></td>
-</tr>
-</tbody>
-</table>
-<p>The last program samples 52,800 rectangle costs using floating-point arithmetic. This diagnostic is outside the proof.</p>
-<h2 id="lean-checks">Lean checks</h2>
-<p>Use Lean 4.33.1 through elan with Mathlib revision <code>0df444a360eaa60ab8c11dca51a86af692955474</code> already built as a dependency of a Lake project. Set the path to the project containing <code>.lake/packages/mathlib</code>.</p>
+<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 64</p><a href="../../../../results/progression-discrepancy/index.html">Overview</a><a href="../../../../results/progression-discrepancy/read/index.html">Read online</a><a href="../../../../results/progression-discrepancy/read/index.html#pdf">Paper (PDF)</a><a href="../../../../results/progression-discrepancy/note/index.html">Research note</a><a aria-current="page" href="#content">Supplement 64.03</a><p>On this page</p><a href="#proof-dependencies">Proof dependencies</a><a href="#section-8">Section 8</a><a href="#lean">Lean</a><a href="#typesetting">Typesetting</a></div></nav><div class="mast"><a href="../../index.html">← 64 / Result overview</a> &nbsp; · &nbsp; <a href="../index.html">Main note</a></div><article class="reading"><div class="note-label">Supplement 64.03</div><h1 id="reproducing-the-large-step-comparison">Reproducing the large-step comparison</h1>
+<details class="contents sections"><summary>Sections in this note</summary><ul><li><a href="#proof-dependencies">Proof dependencies</a></li><li><a href="#section-8">Section 8</a></li><li><a href="#lean">Lean</a></li><li><a href="#typesetting">Typesetting</a></li></ul></details><p>Run from the v2 directory in a checkout of the math repository. Keep the parent directory with the first edition. The second edition uses its geometry, finite reductions and Lean dependencies. The graph computations are separate from the formalization.</p>
+<h2 id="proof-dependencies">Proof dependencies</h2>
+<p>Sections 1 to 7 reproduce the five-quarters argument. The <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/REPRODUCE.md">first edition's verification guide</a> gives the checks for those sections and the accompanying notes. See also the <a href="../checks/chordsreverse/index.html">first backward calculation</a>. The direct sources are <a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/background/Counts.pdf">Counts</a>, <a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/background/Six.pdf">Six</a>, <a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/background/Fork.pdf">Fork</a> and <a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/background/Clock.pdf">Clock</a>.</p>
+<h2 id="section-8">Section 8</h2>
+<p>Use Python 3.10 or later with assertions enabled. The programs require only the standard library.</p>
+<pre class="sh"><code>python3 -B ../checks/CheckFork.py
+python3 -B ../checks/CheckChords.py
+PYTHONPATH=../checks python3 -B checks/CheckInterlaced.py
+python3 -B checks/VerifyRows.py</code></pre>
+<p>The earlier checks include the unmodified comparison for row A. The two later programs use separate ways of enumerating the strip vertices and solving the weighted system. Compare <a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/v2/reports/Interlaced.log">the exact allocation</a> and <a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/v2/reports/VerifyRows.log">the independent calculation</a>. They cover 4,242 ordered triples and 744 further vertex tests.</p>
+<p>Use a C++17 compiler supporting signed 128-bit integers. The forward calculation takes about a gigabyte of memory. Run each check separately.</p>
+<pre class="sh"><code>build="$(mktemp -d)"
+c++ -O3 -std=c++17 -fsanitize=undefined -fno-sanitize-recover=all checks/Interlaced.cpp -o "$build/forward"
+"$build/forward"
+c++ -O3 -std=c++17 -fsanitize=undefined -fno-sanitize-recover=all checks/InterlacedReverse.cpp -o "$build/backward"
+"$build/backward"</code></pre>
+<p>Both programs check the fixed target 6.842. The <a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/v2/reports/Interlaced-graph.log">forward report</a> uses 332 intervals per axis. The <a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/v2/reports/InterlacedReverse-graph.log">backward report</a> uses 347. See the <a href="../checks/interlacedreverse/index.html">rounding proof</a> for the second implementation. After allowing for the transfer error and the restricted measure, the final margin is greater than 0.000029.</p>
+<h2 id="lean">Lean</h2>
+<p>Use Lean 4.33.1 through elan and a Lake project with Mathlib revision <code>0df444a360eaa60ab8c11dca51a86af692955474</code> already built as a dependency. The script writes into a fresh directory.</p>
 <pre class="sh"><code>MATHLIB_PROJECT=/absolute/path/to/project sh lean/verify.sh</code></pre>
-<p>The script builds 24 modules in a fresh directory and runs <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/lean/Audit.lean">Audit.lean</a>. It checks for warnings, errors and 177 axiom reports. Compare the output in the new build directory with <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/reports/Audit.log">Audit.log</a>. The checked statements include scalar identities, weighted inequalities, a fourth-root implication assuming the analytic estimates and parts of the periodic example. The graph programs run separately. The full theorems have no end-to-end formalization here.</p>
+<p>The <a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/v2/lean/InterlaceAudit.lean">audit</a> reports dependencies for 48 additional declarations. In particular Lean checks the following parts of the argument.</p>
+<ul>
+<li>The finite lists, their intersection and vertex tests, and the row E comparisons use integer arithmetic. The centres in the Lean data are rounded to ten decimal places and all inequalities are checked again at those centres.</li>
+<li>The cyclic averaging, row budgets and interpolation are checked under the stated positivity hypotheses. The weights and margins use exact rational values. The fourth-root implication assumes the two analytic comparisons.</li>
+<li><a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/v2/lean/LargerLanes.lean">LargerLanes.lean</a> checks residue cancellation, proportional errors and the conversion of prefix estimates to interval bounds in <a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/v2/Repayment.pdf">Repayment</a>.</li>
+</ul>
+<p>The interpretation of the strip geometry, positivity from the Fourier transform, graph enclosures, spectral estimates, strict exponent, density proof and construction of an infinite word have written proofs. A successful run of the scripts alone does not establish them.</p>
 <h2 id="typesetting">Typesetting</h2>
-<p>With pdfLaTeX and the packages listed in each preamble, build the papers in a fresh directory.</p>
-<pre class="sh"><code>set -eu
-typeset_dir="$(mktemp -d)"
-for file in Chords.tex source/*.tex background/*.tex
+<pre class="sh"><code>typeset_dir="$(mktemp -d)"
+for file in Chords.tex Repayment.tex
 do
   for pass in 1 2 3
   do
     pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$typeset_dir" "$file"
   done
-done</code></pre>
-</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/REPRODUCE.md">Original Markdown at 0e101bc</a></p><script>
+done
+shasum -a 256 -c SHA256SUMS</code></pre>
+</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/v2/REPRODUCE.md">Original Markdown at 884e7be</a></p><script>
 (()=>{
  const links=[...document.querySelectorAll('.rail a[href^="#"]')];
  const heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));

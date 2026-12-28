@@ -344,6 +344,16 @@ def make_page(slug, math, tensors, site, portfolio=False):
         # The manuscript predates its first public release.
         first = json.loads((ROOT/'edition-history.json').read_text())[slug][0]
         fields['PUBLISHED'] = first['date'].replace('-', '/')
+    if slug in LOCAL_TEX:
+        record = json.loads((ROOT/'records'/f'{slug}.json').read_text())
+        if record.get('tracked_bound'):
+            from datetime import date as calendar_date
+            versions = [v for v in json.loads((ROOT/'edition-history.json').read_text())[slug] if v.get('bound')]
+            fields['PUBLISHED'] = versions[0]['date'].replace('-', '/')
+            day = calendar_date.fromisoformat(versions[-1]['date'])
+            fields['DATE'] = day.strftime('%d %B %Y').lstrip('0')
+            if len(versions)>1:
+                fields['DATE'] += ' · '+versions[-1]['bound']['edition']
     result=re.sub('@@([A-Z]+)@@',lambda m:fields[m[1]],(ROOT/'paper-template.html').read_text())
     assert '@@' not in result
     (folder/'index.html').write_text(re.sub(r'(?m)^[ \t]+$', '', result))

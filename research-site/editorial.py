@@ -4,6 +4,7 @@ from html import escape as esc, unescape
 import re
 from urllib.parse import quote
 from art import thumb, sculpture
+import bounds
 
 RESULTS = dict(proof="Proof", counter="Disproof", partial="Partial result",
                bounds="Bounds", conditional="Conditional result", open="Open conjecture",
@@ -95,6 +96,11 @@ def listing(r):
  if r['lean']!='none':extra+=' formalized formalised formal proof'
  if 'tensor' in r:extra+=' tensor geometry'
  if r['slug']=='three-site-inequality':extra+=' euclidean metric geometry'
+ edition=''
+ if r.get('bound_versions'):
+  extra+=' '+bounds.keywords(r)
+  v=r['bound_versions'][-1]
+  edition=f'<span class="bound-index">{esc(bounds.label(r,v))} · {v["edition"]}</span>'
  identifier=number(r)
  data=dict(slug=r['slug'],num=r['number'],key=extra,topic='|'.join(r['subjects']),scope='paper' if 'tensor' in r else r['scope'],
            result=r['result'],lean=r['lean'],pdf=int(r['pdf']),note=int(r['has_note']),
@@ -104,7 +110,7 @@ def listing(r):
  return f'''<a class="item" id="r{identifier}" href="{path(r)}" {attrs}>
  <span class="num">{identifier}</span>
  <span class="work"><span class="heading">{title(r["short_title"])}</span>
- <span class="meta">{byline(r)}</span><span class="tease">{esc(r["teaser"])}</span></span>
+ <span class="meta">{byline(r)}</span>{edition}<span class="tease">{esc(r["teaser"])}</span></span>
  <span class="outcome">{tag(r)}{creditline}<span class="scope-line">{esc(r["extent"])}</span></span>
  <span class="verify-cell">{verification(r)}</span></a>'''
 

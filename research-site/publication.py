@@ -1,5 +1,6 @@
 """Dated public source snapshots and links to exact statements."""
 from datetime import date
+import bounds
 from html import escape
 from pathlib import Path
 import json
@@ -87,10 +88,11 @@ def history(r):
     for v in reversed(HISTORY[slug]):
         url = v['url']
         sha = PIN.fullmatch(url)[1]
+        bound_line, bound_nav = bounds.revision(r, v)
         badge = ' · Latest revision' if v == current else ''
         rows.append(f'''<li id="rev-{sha[:12]}">{stamp(v['date'])}
- <div><a href="{escape(url)}">{KINDS[v['kind']]} <code>{sha[:10]}</code></a>{badge}
- <p>{escape(v['detail'])}</p></div></li>''')
+ <div>{bound_line}<a href="{escape(url)}">{KINDS[v['kind']]} <code>{sha[:10]}</code></a>{badge}
+ <p>{escape(v['detail'])}</p>{bound_nav}</div></li>''')
     return '''<h2 id="history">Version history</h2>
  <p class="fine">Selected source revisions and site updates, dated by Git commit. <a href="../../about/index.html#versions">About these dates</a></p>
  <ol class="revisions">''' + ''.join(rows) + '</ol>'
@@ -113,3 +115,18 @@ def statements(path):
     assert items, path
     return ('<details class="statements" id="statements"><summary>Exact statements in the paper</summary>'
             '<ul>' + ''.join(items) + '</ul></details>')
+
+
+def edition_citation(r, v):
+    """Cite the archived paper and proof, even after the landing page advances."""
+    day = v['date']
+    item = next(e for e in HISTORY[r['slug']] if e['url'] == v['pdf'])
+    title = item['bound']['title']
+    record = v['links'].get('Hexagon')
+    key = 'Singh'+day[:4]+''.join(x.title() for x in r['slug'].split('-'))+v['edition']
+    fields = dict(author='Singh, Dev Pratap', title='{'+tex(title)+'}', year=day[:4],
+                  howpublished='Hexagon preprint '+record.split('/')[-1] if record else 'Preprint',
+                  url=record or v['pdf'], version=v['edition'], relatedurl=v['pdf'],
+                  note=tex(bounds.label(r,v)+'. Source revision '+v['pin']+'.'))
+    return '@misc{'+key+',\n'+',\n'.join(
+        f'  {name} = {{{value}}}' for name,value in fields.items())+'\n}\n'

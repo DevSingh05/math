@@ -88,7 +88,39 @@ for slug, row in lookup.items():
     events=editions[slug]
     source_dates=[v['date'] for v in events if v['kind']!='catalogue']
     assert page.xpath('//div[@class="dates"]/span/time/@datetime')==[source_dates[0],source_dates[-1]]
-    assert page.xpath('//ol[@class="revisions"]//a/@href')==[v['url'] for v in reversed(events)]
+    revisions=page.xpath('//ol[@class="revisions"]/li')
+    assert len(revisions)==len(events)
+    for node,event in zip(revisions,reversed(events)):
+        assert node.xpath('./div/a/@href')==[event['url']]
+        if 'bound' not in event:
+            assert node.xpath('.//a/@href')==[event['url']]
+            continue
+        b=event['bound']
+        pin=event['url'].split('/blob/')[1].split('/')[0]
+        anchor='rev-'+pin[:12]
+        assert node.get('id')==anchor
+        assert b['value'] in node.text_content() and b['edition'] in node.text_content()
+        assert b['value'] in item.get('data-key') and event['date'] in item.get('data-key')
+        expected=['https://github.com/DevSingh05/math/blob/'+pin+'/'+slug+'/'+b[key]
+                  for key in ('proof','checks') if key in b]
+        if b.get('hexagon'):
+            expected.append('https://hexagonmath.org/'+b['hexagon'])
+        citation='editions/'+pin[:12]+'.bib'
+        expected.extend([citation,'#'+anchor])
+        assert node.xpath('.//div[@class="bound-links"]/a/@href')==expected
+        per_version=(folder/citation).read_text()
+        assert pin in per_version and b['value'] in per_version and b['edition'] in per_version
+        assert f'../results/{slug}/index.html#{anchor}' in (s/'history/index.html').read_text()
+    if record.get('tracked_bound'):
+        versions=row['bound_versions']
+        assert len(versions)==sum('bound' in v for v in events)
+        assert versions[-1]['pin']==record['source_commit']
+        assert versions[-1]['value'] in page.get_element_by_id('bound').text_content()
+        assert versions[-1]['value'] in item.text_content()
+        assert page.get_element_by_id('bound').xpath('.//math')
+        reader=html.fromstring((folder/'read/index.html').read_text())
+        assert reader.xpath('//meta[@name="citation_publication_date"]/@content')==[versions[0]['date'].replace('-','/')]
+        assert len(versions)==1 or versions[-1]['edition'] in reader.xpath('//*[@class="byline"]')[0].text_content()
     assert len(page.xpath('//*[@id]'))==len(set(page.xpath('//*[@id]/@id'))),slug
     if row['pdf']:
         assert page.xpath('//details[@id="statements"]//a')

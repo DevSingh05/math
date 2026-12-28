@@ -3,6 +3,7 @@ from pathlib import Path
 from art import mark
 import papers
 import publication
+import bounds
 import typeset
 from mathspace import space_operators
 import rail
@@ -83,7 +84,7 @@ from notes import render_note
 from external import EXTERNAL,render_external
 from urllib.parse import quote
 def log(rows,location=False):
- return ''.join(f'<div class="timeline"><time>{date}</time>'+(f'<br>{btn("../"+route(r)+"index.html#history",r["title"])}' if location else '')+f'<p>{e(info)}</p></div>' for date,info,r in sorted(rows,key=lambda t:t[0],reverse=True))
+ return ''.join(f'<div class="timeline"><time>{date}</time>'+(f'<br>{btn("../"+route(r)+"index.html#"+anchor,r["title"])}' if location else '')+f'<p>{e(info)}</p></div>' for date,info,r,anchor in sorted(rows,key=lambda t:t[0],reverse=True))
 def preprint(r):
  p=r['paper'];path=route(r);file=r['pdf_path'];d=p['date']
  assert hashlib.sha256(file.read_bytes()).hexdigest()==p['sha256']
@@ -102,6 +103,8 @@ def record(r):
  title=papers.PAPERS[n][1] if r['pdf'] else r['title']
  panel,meta,bib=publication.citation(r,base+route(r),title)
  save(route(r)+'citation.bib',bib)
+ for v in r.get('bound_versions', []):
+  save(route(r)+'editions/'+v['pin'][:12]+'.bib',publication.edition_citation(r,v))
  body=ed.mast(r)+panel
  if 'paper' in r:
   body+=preprint(r)+ed.evidence(r)
@@ -125,7 +128,7 @@ def record(r):
    summary=f'<h2>Abstract</h2><div class="body abstract">{r["abstract_typeset"]}</div><h2>Summary</h2>'+summary
   heading = '' if r['pdf'] else '<h2 id="statement">Statement and scope</h2>'
   body+=f'''<div class="src">{src}</div>{links(actions)}{heading}
-  <div class="fact"><div class="over">{r.get('typeset_label') or e(r['label'])}</div><div class="display">{r.get('typeset_value') or r['value_html']}</div><p class="fine">{r.get('typeset_note') or r['note_html']}</p></div>
+  <div class="fact"><div class="over">{r.get('typeset_label') or e(r['label'])}</div><div class="display">{r.get('typeset_value') or r['value_html']}</div><p class="fine">{r.get('typeset_note') or r['note_html']}</p>{bounds.overview(r)}</div>
   {summary}
   {ed.evidence(r)}'''
  if n in ('mo-499047','prime-digits-151413'):
@@ -173,6 +176,7 @@ papers.assets(site)
 for r in rows:
  if r['slug'] in papers.LOCAL_TEX:
   r['local_pdf']='Tetrahedron.pdf' if r['slug']==papers.NIEUWLAND else Path(papers.LOCAL_TEX[r['slug']]).with_suffix('.pdf').name
+for r in rows:bounds.prepare(r,publication.HISTORY[r['slug']])
 ed.prepare(rows)
 typeset.prepare(root,rows)
 by_slug={r['slug']:r for r in rows}
@@ -181,7 +185,12 @@ save('research-mark.svg',mark().replace('<svg ','<svg xmlns="http://www.w3.org/2
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(max_workers=4) as pool:
  list(pool.map(record,rows))
-history=[(v['date'],v['detail'],r) for r in rows for v in reversed(publication.HISTORY[r['slug']]) if v['kind']!='catalogue']
+history=[]
+for r in rows:
+ for v in reversed(publication.HISTORY[r['slug']]):
+  if v['kind']!='catalogue':
+   anchor,detail=bounds.update(r,v)
+   history.append((v['date'],detail,r,anchor))
 page('history/','Updates and corrections','Dated changes from the research catalogue.','<div class="mast"><div class="over">Research log</div><h1>Updates and corrections</h1><p>First records, selected revisions and corrections. Each title links to the dated sources. <a href="https://github.com/DevSingh05/math/blob/main/corrections-2026-12-06/README.md">Earlier priority corrections · 6 December 2026</a></p></div>'+log(history,True))
 description='Papers, proofs, counterexamples and open problems in tensor geometry, number theory, probability and combinatorics.'
 home=ed.home(rows,(root/'templates/cover.html').read_text())
@@ -199,7 +208,7 @@ def row_md(r):
 save('CONTENTS.md','# Mathematical research by Dev Pratap Singh\n\n[Search the index]('+base+'catalogue/) · [Verification and credit]('+base+'about/)\n\n| No. | Work | Subject | Result | Evidence | Credit |\n|---|---|---|---|---|---|\n'+'\n'.join(row_md(r) for r in rows)+'\n')
 paths=sorted(Path(p).parent.as_posix() for p in outputs if p.endswith('index.html'))
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+e(base+(p+'/' if p!='.' else ''))+'</loc></url>\n' for p in paths)+'</urlset>')
-save('catalogue.json',json.dumps([{**{k:r[k] for k in ('number','slug','title','short_title','scope','result','outcome','extent','lean','method','verification','verdict','area','topic','subjects','origin','teaser','related','pdf','has_note','supplements','credit','evidence')},'case':r.get('case'),'lean_link':r.get('lean_link'),'lean_scope':r.get('lean_scope'),'overlap':r.get('overlap'),'series':'tensor-geometry' if 'tensor' in r else None} for r in rows],indent=2,ensure_ascii=False))
+save('catalogue.json',json.dumps([{**{k:r[k] for k in ('number','slug','title','short_title','scope','result','outcome','extent','lean','method','verification','verdict','area','topic','subjects','origin','teaser','related','pdf','has_note','supplements','credit','evidence')},'case':r.get('case'),'lean_link':r.get('lean_link'),'lean_scope':r.get('lean_scope'),'overlap':r.get('overlap'),'series':'tensor-geometry' if 'tensor' in r else None,**({'tracked_bound':r['tracked_bound'],'bound_versions':r['bound_versions']} if r.get('bound_versions') else {})} for r in rows],indent=2,ensure_ascii=False))
 print(f'{len(rows)} results, {len(paths)} HTML pages, {len(history)} updates')
 
 save('revisions.json',json.dumps({'DevSingh05/math':rev,**{'DevSingh05/math/'+r['slug']:r['source_commit'] for r in rows if 'source_commit' in r},'DevSingh05/tensor-geometry':lock['revision'],**{ext['repo']:ext['commit'] for ext in EXTERNAL.values()}},indent=2))

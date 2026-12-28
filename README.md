@@ -2,12 +2,14 @@
 
 [Research website](https://devsingh05.github.io/math/) · [Research index](https://devsingh05.github.io/math/catalogue/) · [Tensor geometry](https://devsingh05.github.io/math/tensor-geometry/) · [Experiments](https://devsingh05.github.io/math/experiments/) · [Updates](https://devsingh05.github.io/math/history/)
 
-The [numbered index](CONTENTS.md) covers 66 entries across eight subjects. Filter by [papers](https://devsingh05.github.io/math/catalogue/?view=pdf), [disproofs](https://devsingh05.github.io/math/catalogue/?result=counter), [Lean coverage](https://devsingh05.github.io/math/catalogue/?view=formal) or [earlier work](https://devsingh05.github.io/math/catalogue/?view=prior). A proof of one named case may leave the larger question open.
+The [numbered index](CONTENTS.md) covers 71 entries across eight subjects. Filter by [papers](https://devsingh05.github.io/math/catalogue/?view=pdf), [disproofs](https://devsingh05.github.io/math/catalogue/?result=counter), [Lean coverage](https://devsingh05.github.io/math/catalogue/?view=formal) or [earlier work](https://devsingh05.github.io/math/catalogue/?view=prior). A proof of one named case may leave the larger question open.
 
 ## Selected research
 
 | Question | Where to start |
 | --- | --- |
+| Which full primary Tate–Shafarevich groups occur in cyclic extensions of fixed degree? | [Realization and ramification](https://devsingh05.github.io/math/results/paired-sha/) · [Source](paired-sha/) |
+| How often does each signed Jacobi index occur at an odd prime power? | [Distribution and limiting law](https://devsingh05.github.io/math/results/jacobi-towers/) · [Source](jacobi-towers/) |
 | What makes the square extremal for a matching bound on four points? | [Sharp Steiner matching bound](https://devsingh05.github.io/math/results/steiner-matching/) · [Paper and checks](steiner-matching/) |
 | How large a lead must one colour take at arbitrarily large steps? | [Large-step bound, 1.2565](https://devsingh05.github.io/math/results/progression-discrepancy/) · [Paper and checks](progression-discrepancy/v3/) · [Second edition](progression-discrepancy/v2/) · [Five-quarters bound](progression-discrepancy/) |
 | How many sign sequences can meet the square-root bound? | [Erdős problem 177](https://devsingh05.github.io/math/results/erdos-177/) · [Paper and checks](erdos-177/) |

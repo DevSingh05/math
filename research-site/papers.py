@@ -19,15 +19,21 @@ SPECTRUM = 'reed-muller-spectrum'
 REED_MULLER_PAPERS = {INTERPOLATION, COVERING, SPECTRUM}
 PROGRESSION = 'progression-discrepancy'
 JACOBI = 'jacobi-index'
+PAIRED_SHA = 'paired-sha'
+JACOBI_TOWERS = 'jacobi-towers'
+AMSART_PAPERS = {JACOBI, PAIRED_SHA, JACOBI_TOWERS}
 LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
+             PAIRED_SHA: 'Paired-Sha.tex', JACOBI_TOWERS: 'Jacobi-Towers.tex',
              INTERPOLATION: 'Thresholds.tex', COVERING: 'Covering.tex', SPECTRUM: 'Spectrum.tex', JACOBI: 'Jacobi-Index.tex', PROGRESSION: 'Chords.tex'}
 GEOMETRY_NOTES = {'square-boundary-partitions': 'Square-Partitions.tex', 'cheeger-nonagon': 'Nonagon.tex', 'disk-packing-deficit': 'Disk-Packing.tex'}
 LOCAL_TEX.update(GEOMETRY_NOTES)
-GLOBAL_NUMBERING = {BALLS, AUTO, JACOBI, PROGRESSION} | REED_MULLER_PAPERS
+GLOBAL_NUMBERING = {BALLS, AUTO, PROGRESSION} | REED_MULLER_PAPERS | AMSART_PAPERS
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    JACOBI_TOWERS: ('71', 'Signed Jacobi indices in prime-power cyclotomic towers', '28 December 2026', 'Number theory'),
+    PAIRED_SHA: ('70', 'Prescribing the full p-primary Tate–Shafarevich group in cyclic extensions', '28 December 2026', 'Number theory'),
     'square-boundary-partitions': ('69', 'A sharp aspect ratio for square partitions with bounded boundary complexity', '28 December 2026', 'Geometry'),
     'disk-packing-deficit': ('68', 'The sum of disk radii in a square at every large packing size', '28 December 2026', 'Geometry'),
     'cheeger-nonagon': ('67', 'The constant-width nonagon is a saddle for the Cheeger constant', '28 December 2026', 'Geometry'),
@@ -159,6 +165,9 @@ class Edition:
                 title += ' ('+m['thmtitle']+')'
             return self.block(f'<section class="statement" id="{ident}">')+r'\textbf{'+title+r'.} '
         if m['endthm']:
+            if self.slug in (PAIRED_SHA, JACOBI_TOWERS):
+                page = self.pages[f'theorem.{self.count["theorem"]}']
+                return self.block(f'<p class="ack"><a href="@@PDF@@" data-pdf-page="{page}">Original PDF, page {page}</a></p></section>')
             return self.block('</section>')
         if m['equation']:
             env, eq = m['equation'],m['content']
@@ -251,13 +260,16 @@ class Edition:
             tex = tex.replace(r'\maketitle',r'\emph{2020 Mathematics Subject Classification.} '
                               + msc + '.\n\n' + r'\emph{Key words and phrases.} '+ keywords + '.')
             tex = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}',self.picture,tex,flags=re.S)
-        elif self.slug == JACOBI:
+        elif self.slug in AMSART_PAPERS:
             keywords = re.search(r'\\keywords'+BRACED,preamble)[1]
             msc = re.search(r'\\subjclass\[2020\]'+BRACED,preamble)[1]
             tex = tex.replace(r'\maketitle', r'\emph{2020 Mathematics Subject Classification.} '
                               + msc + '.\n\n' + r'\emph{Key words and phrases.} ' + keywords + '.')
+            # A subscript ends a TeX command, as in \ord_\ell(p).
             for name, op in re.findall(r'\\DeclareMathOperator\{\\([A-Za-z]+)\}\{([A-Za-z]+)\}', preamble):
-                tex = re.sub(r'\\'+name+r'\b', r'\\operatorname{'+op+'}', tex)
+                tex = re.sub(r'\\'+name+r'(?![A-Za-z])', r'\\operatorname{'+op+'}', tex)
+            if self.slug == PAIRED_SHA:
+                tex = tex.replace(r'\smallskip', '').replace(r'\texorpdfstring{$T$}{T}', 'T')
         elif self.slug == PROGRESSION:
             tex = tex.replace(r'\maketitle', '')
         elif first_interpolation:
@@ -312,7 +324,7 @@ class Edition:
         tex = re.sub(r'\\cmidrule\(lr\)\{[^}]*\}','',tex)
         tex = re.sub(r'\\(lead|paragraph)'+BRACED, lambda m:'\n\n'+r'\textbf{'+m[2]+('.' if m[1]=='lead' else '')+'} ',tex)
         thms = '|'.join(THEOREMS)
-        headings = r'(?:section|subsection)\*?' if self.slug == JACOBI or self.slug in GEOMETRY_NOTES else 'section|sect|subsection'
+        headings = r'(?:section|subsection)\*?' if self.slug in AMSART_PAPERS or self.slug in GEOMETRY_NOTES else 'section|sect|subsection'
         tex = re.sub(
             r'\\appendix|\\(?P<kind>'+headings+r')\{(?P<name>[^{}]+)\}(?:\\label\{(?P<hkey>[^}]+)\})?|'
             r'\\begin\{(?P<thm>'+thms+r')\}(?:\[(?P<thmtitle>.*)\])?(?:\\label\{(?P<tkey>[^}]+)\})?|'
@@ -367,19 +379,26 @@ class Edition:
         assert self.count['picture'] == len(ILLUSTRATIONS.get(self.slug,[]))
         assert len(doc.xpath('.//table')) == tex.count(r'\begin{tabular}')
         assert len(doc.xpath('.//div[@class="proof"]')) == tex.count(r'\begin{proof}')
-        if first_interpolation or self.slug in (JACOBI, PROGRESSION):
+        if first_interpolation or self.slug in AMSART_PAPERS or self.slug == PROGRESSION:
             counts = (self.total, len(self.contents), len(doc.xpath('.//section[@class="statement"]')),
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
             expected = {INTERPOLATION: (11, 18, 7, 8, 24, 21), JACOBI: (7, 13, 6, 4, 10, 11),
+                        PAIRED_SHA: (8, 14, 5, 13, 18, 15), JACOBI_TOWERS: (7, 11, 7, 2, 9, 8),
                         PROGRESSION: {
                             'v2': (11, 16, 4, 5, 11, 9),
                             'v3': (17, 25, 5, 5, 13, 9),
                         }.get(self.source.parent.name, (8, 9, 3, 4, 8, 9))}
             assert counts == expected[self.slug], (self.slug, counts)
-            if self.slug == JACOBI:
+            if self.slug in AMSART_PAPERS:
                 assert doc.xpath('.//h2/@id | .//h3/@id') == [item[0] for item in self.contents]
-                assert doc.xpath('.//section[@class="statement"]/@id') == [f'statement-{i}' for i in range(1,7)]
-                assert doc.xpath('.//div[@class="numbers"]/a/@id') == [f'eq-{i}' for i in range(1,5)]
+                statements = range(1, counts[2]+1)
+                equations = range(1, counts[3]+1)
+                assert doc.xpath('.//section[@class="statement"]/@id') == [f'statement-{i}' for i in statements]
+                assert doc.xpath('.//div[@class="numbers"]/a/@id') == [f'eq-{i}' for i in equations]
+                if self.slug in (PAIRED_SHA, JACOBI_TOWERS):
+                    links = doc.xpath('.//section[@class="statement"]//a/@data-pdf-page')
+                    assert links == [str(self.pages[f'theorem.{i}']) for i in statements]
+                    assert all(f'equation.{i}' in self.pages for i in equations)
         elif self.slug in REED_MULLER_PAPERS:
             assert len(self.contents) == 2 + len(titles) + sum(k.startswith(('section.', 'subsection.')) for k in self.pages)
             assert len(doc.xpath('.//section[@class="statement"]')) == sum(k.startswith('theorem.') for k in self.pages)
@@ -395,7 +414,7 @@ class Edition:
                 assert numbers == ordinary[:6] + ranks + ordinary[6:]
             else:
                 assert numbers == ordinary + ranks
-        if self.slug in REED_MULLER_PAPERS or self.slug in (JACOBI, PROGRESSION):
+        if self.slug in REED_MULLER_PAPERS or self.slug in AMSART_PAPERS or self.slug == PROGRESSION:
             assert set(self.bib) == {k[5:] for k in self.pages if k.startswith('cite.')}
             assert len(doc.xpath('.//math[@display="inline"]')) == tex.count('$') // 2 + tex.count(r'\(')
             assert len(doc.xpath('.//math[@display="block"]')) == tex.count(r'\[') + tex.count(r'\begin{align*}')
@@ -423,6 +442,9 @@ def paper_source(slug, math, tensors):
         record = json.loads((ROOT/'records'/f'{slug}.json').read_text())
         src = math/slug/record.get('source_subdir','')/LOCAL_TEX[slug]
         revision = record.get('source_commit','main')
+        if slug in (PAIRED_SHA, JACOBI_TOWERS):
+            assert re.fullmatch('[0-9a-f]{40}', revision), slug
+            assert str(record['number']) == PAPERS[slug][0], slug
         source_url = f'https://github.com/DevSingh05/math/blob/{revision}/{src.relative_to(math).as_posix()}'
     else:
         entry = next(t for t in lock['papers'] if t['slug']==slug)
@@ -480,7 +502,7 @@ def make_page(slug, math, tensors, site, portfolio=False):
         BACK=back, BACKLABEL='Portfolio' if portfolio else 'Overview',
         BIB=local+'citation.bib', FILE=pdf.name,OVERVIEW=url if portfolio else '../index.html',
         SOURCE=source_url,NAV='\n        '.join(nav),BODY=body.replace('@@PDF@@',local+pdf.name), PDF=local+pdf.name)
-    if slug in (STEINER, JACOBI):
+    if slug == STEINER or slug in AMSART_PAPERS:
         # Publication can postdate the manuscript.
         first = json.loads((ROOT/'edition-history.json').read_text())[slug][0]
         fields['PUBLISHED'] = first['date'].replace('-', '/')

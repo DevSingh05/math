@@ -73,3 +73,5 @@
 | 67 | [The constant-width nonagon is a saddle for the Cheeger constant](https://devsingh05.github.io/math/results/cheeger-nonagon/) | Geometry / Analysis | Disproof | Lean 4 · selected steps | Related prior work |
 | 68 | [The sum of disk radii in a square at every large packing size](https://devsingh05.github.io/math/results/disk-packing-deficit/) | Geometry / Analysis | Bounds | Lean 4 · selected steps | Related prior work |
 | 69 | [A sharp aspect ratio for square partitions with bounded boundary complexity](https://devsingh05.github.io/math/results/square-boundary-partitions/) | Geometry / Combinatorics | Proof | Exact certificates | Related prior work |
+| 70 | [Prescribing the full p-primary Tate–Shafarevich group](https://devsingh05.github.io/math/results/paired-sha/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
+| 71 | [Signed Jacobi indices in prime-power towers](https://devsingh05.github.io/math/results/jacobi-towers/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |

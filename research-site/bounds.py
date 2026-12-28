@@ -117,6 +117,22 @@ def keywords(record):
                     for v in record.get('bound_versions', []))
 
 
+def edition_index(record):
+    """Show an edition-by-edition comparison with stable links on one overview."""
+    versions = record.get('bound_versions', [])
+    if len(versions) < 2:
+        return ''
+    rows=[]
+    for v in reversed(versions):
+        pin=v['pin'][:12]
+        rows.append(f'<li><a class="edition-link" href="#rev-{pin}">'
+                    f'<span>{escape(v["edition"])}</span> <strong>{escape(v["value"])}</strong></a>'
+                    f'<a href="{escape(v["pdf"])}">PDF</a>'
+                    f'<a href="editions/{pin}.bib" download>BibTeX</a></li>')
+    return ('<nav class="edition-index" aria-label="Compare editions">'
+            '<span>Compare editions</span><ol>'+''.join(rows)+'</ol></nav>')
+
+
 def overview(record):
     if not record.get('bound_versions'):
         return ''
@@ -127,7 +143,7 @@ def overview(record):
         raise ValueError('The bound must have a typeset formula')
     return (f'<div class="tracked-bound" id="bound"><div class="over">'
             f'{escape(label(record,v))} <a href="#rev-{v["pin"][:12]}">{v["edition"]}</a></div>'
-            f'{formula}<p class="fine">{escape(config["explanation"])}</p></div>')
+            f'{formula}<p class="fine">{escape(config["explanation"])}</p>{edition_index(record)}</div>')
 
 
 def revision(record, event):

@@ -19,7 +19,7 @@ ap.add_argument('--base',default='https://devsingh05.github.io/math/')
 ap.add_argument('--math-repo',type=Path,help='Read research Markdown from a local math checkout at the given revision')
 ap.add_argument('--revision',default='b95f1be7fb1a9ae7cfcaefd6d3e6d3ccb9bad7d0')
 ap.add_argument('--tensor-repo',type=Path,default=root/'tensor-source')
-ap.add_argument('--reuse-readers',action='store_true',help='Reuse checked-in paper readers for catalogue-only changes')
+ap.add_argument('--reuse-readers',action='store_true',help='Reuse readers whose pinned PDFs are unchanged')
 args=ap.parse_args()
 base=args.base.rstrip('/')+'/'
 assert base.startswith(('https://','http://localhost','http://127.0.0.1'))
@@ -150,9 +150,12 @@ def record(r):
    folder=site/route(r)
    pdf,=folder.glob('*.pdf')
    published=root.parent/route(r)
-   if pdf.read_bytes()!=(published/pdf.name).read_bytes():
-    raise ValueError('A changed PDF requires a fresh reader build')
-   shutil.copytree(published/'read',folder/'read')
+   # Regenerate only the changed edition. Readers for every unrelated paper
+   # can be preserved byte for byte when the catalogue gains a new version.
+   if (published/pdf.name).is_file() and pdf.read_bytes()==(published/pdf.name).read_bytes():
+    shutil.copytree(published/'read',folder/'read')
+   else:
+    papers.make_page(n,source,args.tensor_repo,site)
   else:
    papers.make_page(n,source,args.tensor_repo,site)
   outputs.add(route(r)+'read/index.html')

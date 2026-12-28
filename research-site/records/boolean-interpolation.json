@@ -7,39 +7,39 @@
   "also": [
     "Algebra"
   ],
-  "title": "Boolean interpolation with arbitrary lower coefficients",
-  "short_title": "Boolean interpolation with arbitrary lower coefficients",
+  "title": "Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients",
+  "short_title": "Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients",
   "scope": "answer",
   "verdict": "Preprint",
   "lean": "none",
   "method": "analysis",
   "result": "bounds",
-  "extent": "All four output pairs under arbitrary changes to lower-degree coefficients",
-  "teaser": "Choose the quartic parts of two polynomials on 32 bits. Can every pair of outputs still occur over four million times, however the lower terms change?",
-  "source_commit": "fd434589c496610bb10f4da374701a9f0c594e4c",
+  "extent": "Four output pairs under every choice of lower coefficients",
+  "teaser": "The first bound gave each pair more than 1/1024 of the inputs. With the same degree and dimensions, the new guarantee is more than 16%.",
+  "source_commit": "52f0f2822fe2ce422e1ef3a0291f520c4b439122",
   "source_html": "Combinatorics · Dev Pratap Singh, 28 Dec 2026 · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>",
-  "summary_html": "Take two lists of 3,038 quartics on 32 bits. Pick any nonempty subset of each list and add up each selection modulo two. You can now change every cubic, quadratic, linear and constant term. The lists can be chosen so that each output pair still occurs on more than 4,194,304 inputs. Section 4.1 gives this example. The general proof counts pairs of top components with at least one bad completion, counting each pair just once.",
-  "label": "Dimension of each space · Theorem 1",
-  "value_html": "dim U = dim A ≥ 2^w/(250000√w)",
-  "note_html": "For sufficiently large w, the two spaces have the largest possible order of dimension for a single layer.",
+  "summary_html": "Pick the highest-degree terms of two Boolean polynomials, one nonzero choice from each of two large spaces. Hand someone else every lower coefficient. Can they make the two answers never both equal one? Even the rarest of the four pairs must occur on more than 16% of the inputs. The first edition guaranteed more than 1/1024. We choose the spaces anew at the same degree and dimensions. The <a href=\"https://devsingh05.github.io/math/results/boolean-interpolation/Interpolation.pdf#page=5\">32-bit example in v1</a> is a separate finite calculation.",
+  "label": "Joint density guarantee · Theorem 1, part 1",
+  "value_html": "1/1024 → 4/25",
+  "note_html": "Both editions use degree ⌊D/2 − 2√w⌋ and dimension ⌊B/64⌋ per space, where B is the number of monomials in that degree layer.",
   "overlap": "Ido Ben-Eliezer, Rani Hod and Shachar Lovett proved a correlation bound for random Boolean polynomials in a smaller degree range.",
   "evidence": [
-    "Theorem 1 covers all lower terms. Proposition 5 treats any fixed number of independent top components. Proposition 6 settles the case of complementary degrees.",
-    "A separate AI review checked the finite proof. Four programs reproduce the small examples, entropy inequalities and numerical estimates. No formal verification or journal peer review is claimed.",
-    "Section 7 gives a conditional application to number fields. The inherited field estimates and the separate group count are not needed for the Boolean result."
+    "Fixing one bit gives two restrictions. They reveal information together and also share the highest remaining layer. Theorem 2 counts both contributions.",
+    "For a positive fraction of the layer, the critical degree shift is approximately 0.4075304 times the square root of the number of bits. The exact optimum for a prescribed fraction of the layer remains open.",
+    "A separate AI review checked the proof. Three programs check the entropy, rank and finite examples. No formal verification is claimed."
   ],
   "links": [
     {
       "label": "Source and checks",
-      "url": "https://github.com/DevSingh05/math/tree/fd434589c496610bb10f4da374701a9f0c594e4c/boolean-interpolation"
+      "url": "https://github.com/DevSingh05/math/tree/52f0f2822fe2ce422e1ef3a0291f520c4b439122/boolean-interpolation/v2"
     },
     {
       "label": "LaTeX",
-      "url": "https://github.com/DevSingh05/math/blob/fd434589c496610bb10f4da374701a9f0c594e4c/boolean-interpolation/Interpolation.tex"
+      "url": "https://github.com/DevSingh05/math/blob/52f0f2822fe2ce422e1ef3a0291f520c4b439122/boolean-interpolation/v2/Thresholds.tex"
     },
     {
-      "label": "References",
-      "url": "https://github.com/DevSingh05/math/blob/fd434589c496610bb10f4da374701a9f0c594e4c/boolean-interpolation/Interpolation.bib"
+      "label": "First edition (PDF)",
+      "url": "https://devsingh05.github.io/math/results/boolean-interpolation/Interpolation.pdf"
     },
     {
       "label": "Related correlation bound",
@@ -53,6 +53,8 @@
   ],
   "render_note": true,
   "related": [
+    "reed-muller-covering",
+    "reed-muller-spectrum",
     "erdos-177",
     "automatic-progressions"
   ],
@@ -61,6 +63,7 @@
     "symbol": "c",
     "direction": "lower",
     "formula": "\\Pr[(f,h)=(a,b)]>c",
-    "explanation": "Each of 00, 01, 10 and 11 has probability greater than c on a uniform input. Choose one nonzero top from each space at degree ⌊D/2 − 2√w⌋, where D is the total weight of the w bits. The exceptional weights sum to o(√w). Both sets of lower terms are arbitrary."
-  }
+    "explanation": "Each of 00, 01, 10 and 11 has probability greater than c on a uniform input. The result holds for all sufficiently large numbers w of bits. D is the total weight and exceptional weights sum to o(√w). Each top must be nonzero. The lower terms are arbitrary."
+  },
+  "source_subdir": "v2"
 }

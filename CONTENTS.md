@@ -65,6 +65,8 @@
 | 59 | [How many sign sequences can meet the square-root bound?](https://devsingh05.github.io/math/results/erdos-177/) | Combinatorics / Number theory / Analysis | Bounds | Lean 4 · selected steps | Related prior work |
 | 60 | [A sharp matching bound for the Steiner lengths of tetrahedral faces](https://devsingh05.github.io/math/results/steiner-matching/) | Geometry / Tensor geometry | Proof | Argument and checks |  |
 | 61 | [The minimum Nieuwland number among tetrahedra](https://devsingh05.github.io/math/results/tetrahedron-nieuwland/) | Geometry / Algebra | Proof | Lean 4 · stated result | Related prior work |
-| 62 | [Boolean interpolation with arbitrary lower coefficients](https://devsingh05.github.io/math/results/boolean-interpolation/) | Combinatorics / Algebra | Bounds | Argument and checks | Related prior work |
+| 62 | [Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients](https://devsingh05.github.io/math/results/boolean-interpolation/) | Combinatorics / Algebra | Bounds | Argument and checks | Related prior work |
 | 63 | [A sharp index bound for signed Jacobi sums](https://devsingh05.github.io/math/results/jacobi-index/) | Number theory / Algebra | Bounds | Argument and checks | Related prior work |
 | 64 | [A five-quarters lower bound for progression discrepancy](https://devsingh05.github.io/math/results/progression-discrepancy/) | Combinatorics / Number theory / Analysis | Bounds | Lean 4 · selected steps | Related prior work |
+| 65 | [Generalized covering radii of Reed–Muller codes at constant rate](https://devsingh05.github.io/math/results/reed-muller-covering/) | Combinatorics / Algebra | Bounds | Argument and checks | Related prior work |
+| 66 | [The first Reed–Muller weight above five halves in the class 2 mod 4](https://devsingh05.github.io/math/results/reed-muller-spectrum/) | Combinatorics / Algebra | Disproof | Argument and checks | Related prior work |

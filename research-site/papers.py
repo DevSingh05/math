@@ -14,18 +14,23 @@ AUTO = 'automatic-progressions'
 STEINER = 'steiner-matching'
 NIEUWLAND = 'tetrahedron-nieuwland'
 INTERPOLATION = 'boolean-interpolation'
+COVERING = 'reed-muller-covering'
+SPECTRUM = 'reed-muller-spectrum'
+REED_MULLER_PAPERS = {INTERPOLATION, COVERING, SPECTRUM}
 PROGRESSION = 'progression-discrepancy'
 JACOBI = 'jacobi-index'
 LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
-             INTERPOLATION: 'Interpolation.tex', JACOBI: 'Jacobi-Index.tex', PROGRESSION: 'Chords.tex'}
-GLOBAL_NUMBERING = {BALLS, AUTO, INTERPOLATION, JACOBI, PROGRESSION}
+             INTERPOLATION: 'Thresholds.tex', COVERING: 'Covering.tex', SPECTRUM: 'Spectrum.tex', JACOBI: 'Jacobi-Index.tex', PROGRESSION: 'Chords.tex'}
+GLOBAL_NUMBERING = {BALLS, AUTO, JACOBI, PROGRESSION} | REED_MULLER_PAPERS
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    SPECTRUM: ('66', 'The first binary Reed–Muller weight congruent to two modulo four above five halves of the minimum', '28 December 2026', 'Combinatorics'),
+    COVERING: ('65', 'Generalized covering radii of Reed–Muller codes at constant rate', '28 December 2026', 'Combinatorics'),
+    INTERPOLATION: ('62', 'Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients', '28 December 2026', 'Combinatorics'),
     PROGRESSION: ('64', 'A five-quarters lower bound for arithmetic progression discrepancy', '28 December 2026', 'Combinatorics'),
     JACOBI: ('63', 'A sharp index bound for signed Jacobi sums', '28 December 2026', 'Number theory'),
-    INTERPOLATION: ('62', 'Boolean interpolation with arbitrary lower coefficients', '28 December 2026', 'Combinatorics'),
     NIEUWLAND: ('61', 'The minimum Nieuwland number among tetrahedra', '28 December 2026', 'Geometry'),
     STEINER: ('60', 'A sharp matching bound for the Steiner lengths of tetrahedral faces', '25 December 2026', 'Geometry'),
     ENDPOINT: ('59', 'Sign sequences with square-root progression discrepancy: counts, local laws and a vector solution', '27 December 2026', 'Combinatorics'),
@@ -206,8 +211,19 @@ class Edition:
         refs = ', '.join(r'\hyperlink{bib-'+str(n)+'}{'+str(n)+'}' for n in numbers)
         return '['+refs+(', '+m[1] if m[1] else '')+']'
 
+    def rank_display(self, m):
+        # The rank argument uses explicit tags, outside the numbered equation counter.
+        tag = re.search(r'\\tag\{(R\d+)\}\s*$', m[1])
+        if not tag:
+            return m[0]
+        number = tag[1]
+        link = f'<a id="eq-{number}" href="#eq-{number}">({number})</a>'
+        return (self.block('<div class="numbered">') + r'\[' + m[1][:tag.start()] + r'\]' +
+                self.block('<div class="numbers">'+link+'</div></div>'))
+
     def convert(self):
         tex = self.source.read_text()
+        first_interpolation = self.slug == INTERPOLATION and self.source.name == 'Interpolation.tex'
         macros = '\n'.join(line for line in tex.splitlines() if line.startswith(r'\newcommand')
                            and not line.startswith((r'\newcommand{\sect}',r'\newcommand{\lead}',r'\newcommand{\whisker}')))
         preamble, tex = tex.split(r'\begin{abstract}',1)
@@ -232,7 +248,7 @@ class Edition:
                 tex = re.sub(r'\\'+name+r'\b', r'\\operatorname{'+op+'}', tex)
         elif self.slug == PROGRESSION:
             tex = tex.replace(r'\maketitle', '')
-        elif self.slug == INTERPOLATION:
+        elif first_interpolation:
             keywords = re.search(r'\\keywords'+BRACED,preamble)[1]
             tex = tex.replace(r'\maketitle', r'\emph{Key words and phrases.} '+keywords+'.')
             tex = tex.replace(r'\smallskip', '')
@@ -241,6 +257,13 @@ class Edition:
             # Keep the empty set distinct from the diameter sign in MathML.
             tex = tex.replace(r'\varnothing', r'\emptyset')
             tex = re.sub(r'\\\\\s*\\bottomrule', '', tex)
+        elif self.slug in REED_MULLER_PAPERS:
+            tex = re.sub(r'\\(?:maketitle|smallskip|hfill)\b', '', tex)
+            tex = re.sub(r'\\(supp|wt)\b', r'\\operatorname{\1}', tex)
+            tex = re.sub(r'\}\s*\n\\label\{(sec:[^}]+)\}', r'}\\label{\1}', tex)
+            if self.slug == INTERPOLATION:
+                tex = re.sub(r'\\\[(.*?)\\\]', self.rank_display, tex, flags=re.S)
+                tex = re.sub(r'\((R\d+)\)', r'\\hyperlink{eq-\1}{(\1)}', tex)
         elif self.slug == NIEUWLAND:
             tex = tex.replace(r'\maketitle', '').replace(r'\smallskip', '')
             tex = re.sub(r'\\includegraphics\[[^]]+\]\{shadows\.pdf\}', self.picture, tex)
@@ -258,7 +281,7 @@ class Edition:
                 lambda m:self.block(f'<p class="ack"><a href="@@PDF@@" data-pdf-page="{page}">Acknowledgments · original PDF, page {page}</a></p>'),
                 tex, flags=re.S)
             assert done==1
-        if self.slug in (AUTO, INTERPOLATION):
+        if self.slug == AUTO or first_interpolation:
             # Pandoc accepts booktabs rules in tabular but not in math arrays.
             tex = re.sub(r'\\begin\{array\}.*?\\end\{array\}',
                          lambda m:re.sub(r'\\(?:top|mid|bottom)rule', '', m[0]), tex, flags=re.S)
@@ -288,10 +311,18 @@ class Edition:
         elif self.slug == NIEUWLAND:
             tex = tex.replace(r'\subsection*{AI acknowledgement}',
                               self.heading('acknowledgement','AI acknowledgement',page=self.pages['section*.1']))
-        elif self.slug == INTERPOLATION:
+        elif first_interpolation:
             for i, title in enumerate(('Reproducibility', 'Acknowledgment'), 1):
                 tex = tex.replace(r'\section*{'+title+'}',
                                   self.heading(title.lower(),title,page=self.pages[f'section*.{i}']))
+        elif self.slug in REED_MULLER_PAPERS:
+            # Paragraphs and tagged displays also advance hyperref's anonymous counter.
+            # The final destinations belong to the closing sections and the bibliography.
+            titles = re.findall(r'\\section\*\{([^}]+)\}', tex)
+            last = max(int(k.split('.')[1]) for k in self.pages if k.startswith('section*.'))
+            for i, title in enumerate(titles, last-len(titles)):
+                tex = tex.replace(r'\section*{'+title+'}',
+                                  self.heading(title.lower().replace(' ', '-'),title,page=self.pages[f'section*.{i}']))
         assert r'\label{' not in tex
         tex += self.heading('references','References',page=self.pages.get('cite.'+refs[0],self.total))
         if labels:
@@ -321,7 +352,7 @@ class Edition:
         assert self.count['picture'] == len(ILLUSTRATIONS.get(self.slug,[]))
         assert len(doc.xpath('.//table')) == tex.count(r'\begin{tabular}')
         assert len(doc.xpath('.//div[@class="proof"]')) == tex.count(r'\begin{proof}')
-        if self.slug in (INTERPOLATION, JACOBI, PROGRESSION):
+        if first_interpolation or self.slug in (JACOBI, PROGRESSION):
             counts = (self.total, len(self.contents), len(doc.xpath('.//section[@class="statement"]')),
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
             expected = {INTERPOLATION: (11, 18, 7, 8, 24, 21), JACOBI: (7, 13, 6, 4, 10, 11),
@@ -331,8 +362,18 @@ class Edition:
                 assert doc.xpath('.//h2/@id | .//h3/@id') == [item[0] for item in self.contents]
                 assert doc.xpath('.//section[@class="statement"]/@id') == [f'statement-{i}' for i in range(1,7)]
                 assert doc.xpath('.//div[@class="numbers"]/a/@id') == [f'eq-{i}' for i in range(1,5)]
+        elif self.slug in REED_MULLER_PAPERS:
+            assert len(self.contents) == 2 + len(titles) + sum(k.startswith(('section.', 'subsection.')) for k in self.pages)
+            assert len(doc.xpath('.//section[@class="statement"]')) == sum(k.startswith('theorem.') for k in self.pages)
+            assert len(doc.xpath('.//li')) == tex.count(r'\item')
+            equations = sum(k.startswith('equation.') for k in self.pages)
+            tagged = sum(k.startswith('AMS.') for k in self.pages)
+            numbers = doc.xpath('.//div[@class="numbers"]/a/@id')
+            assert numbers == ([f'eq-{i}' for i in range(1, equations+1)] +
+                               [f'eq-R{i}' for i in range(1, tagged+1)])
+        if self.slug in REED_MULLER_PAPERS or self.slug in (JACOBI, PROGRESSION):
             assert set(self.bib) == {k[5:] for k in self.pages if k.startswith('cite.')}
-            assert len(doc.xpath('.//math[@display="inline"]')) == tex.count('$') // 2
+            assert len(doc.xpath('.//math[@display="inline"]')) == tex.count('$') // 2 + tex.count(r'\(')
             assert len(doc.xpath('.//math[@display="block"]')) == tex.count(r'\[') + tex.count(r'\begin{align*}')
             assert not doc.xpath('.//merror | .//a//a')
         return result

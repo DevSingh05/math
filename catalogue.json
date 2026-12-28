@@ -2409,12 +2409,12 @@
   {
     "number": 62,
     "slug": "boolean-interpolation",
-    "title": "Boolean interpolation with arbitrary lower coefficients",
-    "short_title": "Boolean interpolation with arbitrary lower coefficients",
+    "title": "Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients",
+    "short_title": "Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients",
     "scope": "answer",
     "result": "bounds",
     "outcome": "Bounds",
-    "extent": "All four output pairs under arbitrary changes to lower-degree coefficients",
+    "extent": "Four output pairs under every choice of lower coefficients",
     "lean": "none",
     "method": "analysis",
     "verification": "Argument and checks",
@@ -2426,8 +2426,10 @@
       "Algebra"
     ],
     "origin": "Paper",
-    "teaser": "Choose the quartic parts of two polynomials on 32 bits. Can every pair of outputs still occur over four million times, however the lower terms change?",
+    "teaser": "The first bound gave each pair more than 1/1024 of the inputs. With the same degree and dimensions, the new guarantee is more than 16%.",
     "related": [
+      "reed-muller-covering",
+      "reed-muller-spectrum",
       "erdos-177",
       "automatic-progressions"
     ],
@@ -2436,9 +2438,9 @@
     "supplements": 0,
     "credit": "",
     "evidence": [
-      "Theorem 1 covers all lower terms. Proposition 5 treats any fixed number of independent top components. Proposition 6 settles the case of complementary degrees.",
-      "A separate AI review checked the finite proof. Four programs reproduce the small examples, entropy inequalities and numerical estimates. No formal verification or journal peer review is claimed.",
-      "Section 7 gives a conditional application to number fields. The inherited field estimates and the separate group count are not needed for the Boolean result."
+      "Fixing one bit gives two restrictions. They reveal information together and also share the highest remaining layer. Theorem 2 counts both contributions.",
+      "For a positive fraction of the layer, the critical degree shift is approximately 0.4075304 times the square root of the number of bits. The exact optimum for a prescribed fraction of the layer remains open.",
+      "A separate AI review checked the proof. Three programs check the entropy, rank and finite examples. No formal verification is claimed."
     ],
     "case": null,
     "lean_link": null,
@@ -2450,7 +2452,7 @@
       "symbol": "c",
       "direction": "lower",
       "formula": "\\Pr[(f,h)=(a,b)]>c",
-      "explanation": "Each of 00, 01, 10 and 11 has probability greater than c on a uniform input. Choose one nonzero top from each space at degree ⌊D/2 − 2√w⌋, where D is the total weight of the w bits. The exceptional weights sum to o(√w). Both sets of lower terms are arbitrary."
+      "explanation": "Each of 00, 01, 10 and 11 has probability greater than c on a uniform input. The result holds for all sufficiently large numbers w of bits. D is the total weight and exceptional weights sum to o(√w). Each top must be nonzero. The lower terms are arbitrary."
     },
     "bound_versions": [
       {
@@ -2465,6 +2467,20 @@
         "links": {
           "Proof": "https://github.com/DevSingh05/math/blob/fd434589c496610bb10f4da374701a9f0c594e4c/boolean-interpolation/Interpolation.tex",
           "Verification": "https://github.com/DevSingh05/math/blob/fd434589c496610bb10f4da374701a9f0c594e4c/boolean-interpolation/README.md"
+        }
+      },
+      {
+        "edition": "v2",
+        "date": "2026-12-28",
+        "pin": "52f0f2822fe2ce422e1ef3a0291f520c4b439122",
+        "value": "4/25",
+        "previous": "1/1024",
+        "change": "Improved bound",
+        "pdf": "https://github.com/DevSingh05/math/blob/52f0f2822fe2ce422e1ef3a0291f520c4b439122/boolean-interpolation/v2/Thresholds.pdf",
+        "detail": "For the same degree and dimensions, the guarantee for each output pair rises from 1/1024 to 4/25. The proof chooses new spaces and identifies the critical degree shift.",
+        "links": {
+          "Proof": "https://github.com/DevSingh05/math/blob/52f0f2822fe2ce422e1ef3a0291f520c4b439122/boolean-interpolation/v2/Thresholds.tex",
+          "Verification": "https://github.com/DevSingh05/math/blob/52f0f2822fe2ce422e1ef3a0291f520c4b439122/boolean-interpolation/v2/README.md"
         }
       }
     ]
@@ -2573,5 +2589,85 @@
         }
       }
     ]
+  },
+  {
+    "number": 65,
+    "slug": "reed-muller-covering",
+    "title": "Generalized covering radii of Reed–Muller codes at constant rate",
+    "short_title": "Generalized covering radii of Reed–Muller codes at constant rate",
+    "scope": "answer",
+    "result": "bounds",
+    "outcome": "Bounds",
+    "extent": "The limiting worst-case distance at every fixed rate between zero and one",
+    "lean": "none",
+    "method": "analysis",
+    "verification": "Argument and checks",
+    "verdict": "Preprint",
+    "area": "Combinatorics",
+    "topic": "Combinatorics",
+    "subjects": [
+      "Combinatorics",
+      "Algebra"
+    ],
+    "origin": "Paper",
+    "teaser": "At half degree, how much of a Boolean truth table might we have to change to reach a Reed–Muller code? The worst-case fraction tends to about 11.003%.",
+    "related": [
+      "boolean-interpolation",
+      "reed-muller-spectrum"
+    ],
+    "pdf": true,
+    "has_note": true,
+    "supplements": 0,
+    "credit": "",
+    "evidence": [
+      "The alphabet is a fixed finite field of size s and the number of simultaneous targets ℓ is fixed. R is the limiting rate. The inverse entropy uses its increasing branch.",
+      "Theorem 2 addresses the construction question of Hengzhuo Li, Chong Shangguan and Hengjia Wei. Polynomial-time search uses repeated short blocks. The proof gives no such algorithm for a single long block.",
+      "A separate AI review checked the proof. The finite program tests 356 transfer inequalities, 420 retention masks and 864 mixed-alphabet masses. No formal verification is claimed."
+    ],
+    "case": null,
+    "lean_link": null,
+    "lean_scope": null,
+    "overlap": "Dor Elimelech, Hengjia Wei and Moshe Schwartz asked whether this limit exists and what it equals. Their 2022 paper discusses the half-degree case on page 4387.",
+    "series": null
+  },
+  {
+    "number": 66,
+    "slug": "reed-muller-spectrum",
+    "title": "The first binary Reed–Muller weight congruent to two modulo four above five halves of the minimum",
+    "short_title": "The first Reed–Muller weight above five halves in the class 2 mod 4",
+    "scope": "answer",
+    "result": "counter",
+    "outcome": "Disproof",
+    "extent": "A counterexample for c = 8 and the exact endpoint for every c ≥ 7",
+    "lean": "none",
+    "method": "analysis",
+    "verification": "Argument and checks",
+    "verdict": "Preprint",
+    "area": "Combinatorics",
+    "topic": "Combinatorics",
+    "subjects": [
+      "Combinatorics",
+      "Algebra"
+    ],
+    "origin": "Paper",
+    "teaser": "Can a degree-at-most-eight Boolean polynomial on 16 bits equal one exactly 642 times? The first possible count in that progression is 690.",
+    "related": [
+      "boolean-interpolation",
+      "reed-muller-covering"
+    ],
+    "pdf": true,
+    "has_note": true,
+    "supplements": 0,
+    "credit": "",
+    "evidence": [
+      "The result answers the question about the interval starting at five halves of the minimum. The distinct prediction starting at three times the minimum remains open. Multiples of four are outside this theorem.",
+      "The proof uses the Kasami–Tokura classification. Signing the three flats gives the first possible odd volume of a simple trade above the corresponding threshold.",
+      "A separate AI review checked the argument. The program tests 98,216 arithmetic cases and constructs examples through c = 18. These checks do not enumerate all polynomials or formally verify the proof."
+    ],
+    "case": null,
+    "lean_link": null,
+    "lean_scope": null,
+    "overlap": "Yueying Lou and Qichun Wang proved the case c = 7. Section 6 of their paper asks about c = 8 in the formulation of their Conjecture 1.",
+    "series": null
   }
 ]

@@ -122,6 +122,8 @@ def render_note(r, source, rev, page, route):
                 '<p><strong>Methods.</strong> <a href="methods/README.md">What pairwise comparisons miss</a> looks at the limits of the numerical bound and a different way to predict the next sign.</p>'))
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>New proof.</strong> <a href="overlap/README.md">What changes when every step goes up by one?</a> A one-step shift can change how many sign words satisfy the square-root bound.</p>'))
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Two further results.</strong> <a href="equal-eight/README.md">Eight letters in every replacement</a> completes the three-letter case through length eight. <a href="adjacent/README.md">Neighbouring steps</a> bounds how often two consecutive steps can both have small discrepancy under a positive entropy assumption.</p>'))
         done.add(src)
         heading = doc.find('h1').text_content().strip()
 
@@ -156,6 +158,10 @@ def render_note(r, source, rev, page, route):
                     dest = main + 'words/neighbours/'
                 if target == 'progression-structures/overlap/README.md':
                     dest = main + 'words/overlap/'
+                if target == 'progression-structures/equal-eight/README.md':
+                    dest = main + 'words/uniform/'
+                if target == 'progression-structures/adjacent/README.md':
+                    dest = main + 'words/steppairs/'
                 if routes.setdefault(dest, target) != target:
                     raise ValueError(f'Route collision for {dest}')
                 if target not in done:

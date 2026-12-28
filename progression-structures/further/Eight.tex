@@ -1,0 +1,203 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,booktabs}
+\usepackage[letterpaper,top=1.1in,bottom=1.08in,left=1.08in,right=1.08in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Unequal image sizes at the eight-letter cutoff}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000\clubpenalty=10000\raggedbottom
+\title[Eight-letter images]{Unequal image sizes at the eight-letter cutoff}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+Every primitive three-letter substitution with images of at most eight letters, at least one shorter, fails the square-root progression bound. At growth rate $3+\sqrt{17}$ a test of the first forty Taylor coefficients at one leaves 32 rules after an exceptional-direction check. A swap accounts for six. We exclude the others by examining a rational quotient at zero. A gap between its allowed exponents is decisive for the last pair of reversed rules. The proof uses an exhaustive finite computation.
+\end{abstract}
+\maketitle
+
+\section{Statement and reductions}
+\begin{theorem}
+Let a primitive substitution on three letters have images of size at most eight, with at least one strictly shorter than eight. Code each initial letter by any nonempty word of signs. If an infinite signing $x$ admits a tiling at every level after discarding a finite prefix at that level, then
+\[
+                \limsup_{d\to\infty}D_x(d)/\sqrt d=\infty.
+\]
+Here $D_x(d)$ is the supremum of absolute sums on finite progressions of step $d$.
+\end{theorem}
+We use the earlier notes listed below. The case in which every replacement has exactly eight letters remains open here.
+
+Suppose a square-root bound holds, using splitting of progressions to include any omitted small steps. From \cite{Three} we may assume the endpoint graph has one vertex, the count matrix $M$ and all its positive powers have rank two, and the length columns $L_n=M^nL_0$ have gcds satisfying $2g_n\mid g_{n+1}$. The images index rows. The Perron root $\lambda$ is strictly below eight by the positive left Perron vector. Section 3 of \cite{Seven} reduces the case $\lambda\le7$ to $(T,D)=(2,-16),(2,-32)$, where the characteristic polynomial is $X(X^2-TX+D)$. Here one must repeat the finite tests even for these smaller growth rates, since the maximum image size is now eight. The earlier special rate $2+2\sqrt2$ is covered through size ten by \cite{Five}.
+
+For $7<\lambda<8$, the algebraic integer $\alpha=\lambda/2$ is quadratic. Just as in \cite{Seven}, its trace $t=T/2$ satisfies $1\le t<2\alpha$, and its norm is $m=D/4=\alpha(t-\alpha)$. Substituting $7/2<\alpha<4$ gives
+\[
+\begin{array}{c|rrrrrrr}
+t&1&2&3&4&5&6&7\\\hline
+m&-11,-10,-9&-7,-6&-3,-2&1&5&--&--
+\end{array}
+\]
+The parity argument of \cite{Three} excludes $t,m$ both odd, and the two-prime test of \cite{Seven} excludes $(1,-10),(2,-7),(2,-6)$. Case $(4,1)$ has $v_2(D)\le2v_2(T)$, excluded by \cite{Sharp}. Thus the only additional case is $(T,D)=(6,-8)$, or $\lambda=3+\sqrt{17}$.
+
+Let $K$ be a primitive integral column generating $\ker M$ and put $u_n=L_n/g_n$. For every offset modulo $g_n$, the three sample sums are an odd multiple of $K$, so $u_n\equiv K\bmod 2$.
+
+Let $\gamma,\delta$ be the odd and even roots of $Y^2-(T/2)Y+D/4$ in $\Z_2$, obtained by simple-root lifting. Then $v_2(\delta)=v_2(D)-2\ge1$. As in \cite[Section 4]{Seven}, $u_n$ has a subsequential two-adic limit on the $2\gamma$-eigenline with an odd coordinate. Indeed $4(M/2)^nL_0$ is integral for $n\ge1$ by its recurrence, and is a sum of two eigencomponents. The one with factor $\delta^{n-1}$ tends to zero, while the other has constant minimum valuation. Neither component vanishes since an integral nonzero $ML_0$ cannot belong to an irrational eigenline. In particular $v_2(g_{n+1}/g_n)=1$ eventually. Since $g_{n+1}/g_n$ divides $|D|$ for $n\ge1$ by \cite{Torsion}, eventually this ratio is exactly two.
+
+Choose a column $w$ on the $2\gamma$-eigenline with minimum valuation zero. It must agree with $K$ modulo two. We also need $K\in\im B(K,-1)$ over $\Q$ by \cite{Torsion}, where $B(u,X)$ is the prefix matrix. In row $i$ an occurrence of $j$ contributes $X^{p\cdot u}$ to entry $ij$ for its preceding count vector $p$.
+
+\section{A recursive Taylor test at one}
+We explain the fast arithmetic test and its precision. Put $Y=X-1$, $Q(u)_i=(X^{u_i}-1)/Y$ with powers defined by binomial expansion, and
+\[
+ A_j(u)=B(M^{j-1}u,X)\cdots B(u,X),\qquad A_0=I .
+\]
+For $u$ in the image plane, consider the direction at each truncation
+\[
+ R(u)=\big(Q(M^j u)\times K\big)^\top A_j(u)
+               \quad\text{through degree }j-1 ,
+\]
+normalizing a fixed pivot to one over $\Q_2$. Its unnormalized constant row is $D^j(u\times K)^\top$, by projecting a test column onto the image plane along $K$. For $u=u_n$ the wedge argument of \cite[Sections 3--4]{Five} applies with determinant $D$ and all sufficiently large odd primes. It says the row annihilates $Q(u)$ and the sampled sign polynomial column $P$ through degree $j-1$. These are independent at zero as $P(1)$ is an odd multiple of $K$. Hence the normalized directions are compatible across all $j$.
+
+For all matrices passing the length parity test, the code checks that $(w\times K)/2$ has an odd entry $d$. Along a convergent subsequence of $u_n$ tending to a unit multiple of $w$, the same entry is odd eventually. Thus choosing $d$ as pivot gives integral coefficients in $\Z_2$. Indeed $H=(P-Q(u))/2$ is integral and $Q(u)\times H$ has odd constant term at $d$, so we can use its ratios. Coefficients at every fixed order depend continuously on $u$ for nonzero pivot, and rescaling $u$ by a unit $c$ just substitutes $X^c$ in the ratios. Thus $R=R(w)$ is a well-defined integral row. Because $Mw=2\gamma w$, shifting the formula for $A_j$ one step gives
+\[
+ RQ(w)=0,\qquad G B(w,X)=J(Y)R,\qquad G=R\big((1+Y)^{2\gamma}-1\big),
+\]
+where in the definition of $G$ we regard $R$ as a series in $Y$. The substitution of $X^{2\gamma}$ is valid over $\Q_2$ since the common factor $(X^{2\gamma}-1)/(X-1)$ has nonzero constant coefficient $2\gamma$ and cancels from the ratios. The scalar $J$ is the $d$th entry of $GB$. Its constant is $\lambda'=T-2\gamma$, since the constant row $R_0$ annihilates $K$ and $w$. In particular $v_2(\lambda')=v_2(D)-1=:s$.
+
+For the recursion, let $C=B(w,X)K$ and $E=B(w,X)e_d$. With subscripts denoting coefficients, $C_0=0$ and $J=GE$. For $j\ge1$ use
+\begin{align*}
+ \lambda' R_j K
+   &=\sum_{i=0}^{j-1}G_i C_{j-i}
+         -\sum_{i=1}^{j-1}(R_iK)J_{j-i},\\
+ R_j w&=-\sum_{i=0}^{j-1}R_i Q(w)_{j-i}.
+\end{align*}
+The first numerator must be divisible by $2^s$. The two answers must agree modulo two. Their half-difference gives $R_j(K-w)/2$. Together with zero in coordinate $d$ this recovers $R_j$ by a two-by-two system with odd determinant. We then compute $G_j,J_j$ from known data.
+
+\paragraph{Precision.}
+The program takes $w$ by removing the common power of two from $M^2\mathbf1-2\delta M\mathbf1$. This column lies on the required eigenline and is nonzero by irrationality. The root $\delta$ is lifted with 20 or more spare bits and the valuation removed is checked to be below 20. Thus the starting data are valid to the working precision $b$ bits. The odd root is lifted independently. Binomial coefficients through order $k+1$ cost at most $v_2((k+1)!)$ bits by clearing denominators. Forming $(K-w)/2$ costs one bit. Each step then loses at most $(s+1)$ more bits by the two divisions. All other operations, including inversion of odd units, preserve common absolute precision. In particular the conservative bound
+\[
+                 b-v_2((k+1)!)-1-(s+1)k>0
+\]
+holds for the first passes with $(b,k,s)=(128,22,3),(128,18,4),(128,22,2)$ respectively and the final pass $(256,40,2)$. In the first pass products use unsigned arithmetic modulo $2^{128}$. The factorials through $23!$ fit, and their valuations are below 64. Newton iteration from one by $v\mapsto v(2-av)$ doubles the number of correct bits for any odd $a$. The second pass uses arbitrary-precision integers reduced modulo $2^{256}$.
+
+\section{The finite calculation}
+The files \texttt{Screen.cpp} and \texttt{CheckIrrational.py} implement the following steps. Generate every nonnegative count matrix with nonzero row sums at most eight, trace $T$, sum of principal two-row minors $D$ and determinant zero. Retain strong connectivity, equivalent on three vertices to having a non-loop incoming and outgoing edge at each vertex. Positive trace supplies a loop. Relabel simultaneously to retain the lexicographically first matrix in each orbit, then take all distinct orderings within rows.
+
+The first two cases are settled by the initial Taylor test alone.
+\[
+\begin{array}{lrr}
+\toprule
+(T,D)&(2,-16)&(2,-32)\\
+\midrule
+\text{Matrices}&76&43\\
+\text{Orderings}&147\,528&465\,738\\
+\text{Length parity}&63\,810&259\,070\\
+\text{Signed image}&19\,715&90\,223\\
+\text{After degrees 22 and 18 respectively}&0&0\\
+\bottomrule
+\end{array}
+\]
+
+From here on take $(T,D)=(6,-8)$. Between the two Taylor passes we use the necessary exceptional-direction test of \cite{Orbits}. Restrict the exponent vectors of the determinant to the plane using two independent columns of $M$ as basis. If the formal sum is zero, exclude the rule. Otherwise a chosen nonzero term must collide with another on the exceptional line. Check the finitely many such lines by grouping the coefficient sums. A rule without such a line is impossible. No numerical approximation to a real exponent is used.
+\[
+\begin{array}{lr}
+\toprule
+\text{Stage}&\text{Orderings retained}\\
+\midrule
+\text{Initial count, 108 matrices}&79\,458\,064\\
+\text{Length parity, 55 matrices}&31\,549\,252\\
+\text{Signed image at }-1&6\,446\,908\\
+\text{Taylor through degree 22}&890\\
+\text{Exceptional direction}&344\\
+\text{Taylor through degree 40}&32\\
+\bottomrule
+\end{array}
+\]
+The last 32 break into six swaps covered by \cite{Swap}, 24 covered by the next section, and two covered by the final section. The script checks these classifications directly. We write $0,1,2$ for the letters $A,B,C$ in this enumeration.
+
+\section{Examining the quotient at zero}
+For all 26 remaining rules the final two count rows agree. In the rest of the proof $D$ denotes a polynomial instead of a matrix determinant. Write $a,b,b$ for the physical lengths of the current three tiles, $x=z^a$, $y=z^b$, and $P_A,P_B,P_C$ for their full polynomials. Put
+\[
+       D=P_B-P_C,\qquad H=(1-y)P_A-(1-x)P_C .
+\]
+Here $D$ is nonzero, since the last two entries of $K$ differ by transversality to the image plane, and the sums of the residue samples are odd multiples of $K$. We shall use the exact constraint
+\begin{equation}\label{exact}
+                        H/D\in\Q(z^{g_n}).
+\end{equation}
+Indeed, over $\Q(z^{g_n})$ all the sample columns and $(1-x,1-y,1-y)^\top$ together have rank two by \cite[Theorem 1]{Torsion}. Both linear forms $H,D$ kill this length column, so their ratio on the full sign column, a linear combination of the samples, is in that smaller field. The same argument applies when reversing all three images and all seed words. The reversed level tiles are the original tiles read backwards. Their sample matrix is obtained by permuting the residues, inverting the variable and rescaling each row by the monomial for its last sample index. The length column changes by a common nonzero factor as well. Thus reversal preserves this rank condition and $D\ne0$.
+
+\subsection{Twenty-four rules}
+Here $\tau(A)$ is $12122121$ or $21211212$, and both other images contain one $A$, three $B$ and three $C$. They begin with distinct letters from $\{B,C\}$ in the orientation tested. Lengths evolve as
+\[
+              a'=8b,\qquad b'=a+6b .
+\]
+The index of the first difference between the $B$ and $C$ tiles stays fixed as the levels grow since they each start with a copy of one of these two tiles, in opposite orders. Consequently for all sufficiently high levels
+\[
+             U=\frac{H}{(1-y)D}
+\]
+is regular at zero with constant $s=1$ if the first letter of $\tau(A)$ equals that of $\tau(B)$, and $s=0$ otherwise. Indeed at the first difference the tile for $A$ agrees with precisely one of the other tiles. By~\eqref{exact}, $U=s+O(z^{g_n})$ in power series.
+
+The update for $U$ is fractional linear. Replace the column by $(U,1,0)^\top$ by subtracting a multiple of the length column and dividing by $D$. Apply the prefix matrix $B$ and call the output $p$. Then
+\begin{equation}\label{mob}
+     U'=\frac{(1-y')p_A-(1-x')p_C}{(1-y')(p_B-p_C)},
+                 \qquad x'=y^8,\quad y'=xy^6 .
+\end{equation}
+The denominator has constant $\pm1$. The determinant of this two-by-two update is $(1-y)(1-y')\det B$. Indeed the basis comprising the first two coordinate vectors and the length column has determinant $1-y$, and $B$ sends the last vector to the new length column. Thus one update raises the order of the difference between any two regular inputs by $\ord_0\det B$. This follows by cross multiplication, since both denominators are units.
+
+Start at a sufficiently high level $n$ with the approximation $s$. After $j$ updates its numerator $N$ and denominator $D_0$ give an approximation to $U_{n+j}$ accurate through the sum of the $j$ determinant orders, inclusive. Let $\Pi$ retain only powers divisible by $2^j g_n$. By~\eqref{exact} and doubling, the power series
+\[
+                   N\,\Pi D_0-D_0\,\Pi N
+\]
+must have zero coefficients through this same sum. Indeed $N-U_{n+j}D_0$ vanishes through that order and $U_{n+j}$ commutes with the projection as a multiplier.
+
+The function \texttt{germ} checks this identity. Every exponent is stored as a pair $(h,k)$ for $ha+kb$ in terms of the two starting lengths. At every fixed depth these pairs can be ordered by $h(\sqrt{17}-3)+k$, since $a/b\to \sqrt{17}-3$ and this number is irrational. Thus distinct pairs remain distinct for all sufficiently large levels. Each determinant order is computed by expanding the six signed permutations, combining coefficients and taking the least remaining exponent. The lengths divided by $g_n$ have the first coordinate congruent to four modulo eight and the second odd for large $n$. Indeed eventually the gcd doubles exactly, and $a_{n+1}/g_{n+1}=4b_n/g_n$, while $b_n/g_n$ must be odd once the first coordinate is even. Thus $\Pi$ retains precisely $4h+k\equiv0\bmod 2^j$ for $j\le3$. Testing both orientations as needed, sixteen rules fail after one update and the remaining eight after three. No assumption on the size of the seeds enters this finite test.
+
+\section{A gap between exponents}
+The final two rules are reverses of one another. Take
+\[
+             A\mapsto1212,\qquad B\mapsto22022012,\qquad C\mapsto22022201 .
+\]
+Now $a'=4b$, $b'=2a+6b$ and $a/b\to4/(3+\sqrt{17})$, so we may take $b/2<a<2b/3$ at every level in the following argument.
+
+The new $A$ and $C$ words start respectively with the old $B$ and $C$. Hence $\ord_0 H'=\ord_0 D<b$. The new $B,C$ words share a prefix of length $a+4b$, so $E=\ord_0(D/H)$ is positive from the next level on. In particular $0<E<b$ at sufficiently high levels, using the current lengths. Direct concatenation gives
+\begin{align*}
+ D'&=xy^4\big(H+x(1-y)D\big),\\
+ H'&=(1+y^2)\big((1-x^2y^6-x^2y^5+x^2y^7)D
+                         -(1+y)(y^2+xy^5)H\big).
+\end{align*}
+For example the common prefix is $CCACC$ and the remaining triples are $ABC$ and $CAB$, giving the first identity. For the second subtract the length column to set $P_C=0$, $P_B=D$ and $P_A=H/(1-y)$.
+
+It follows that $E'=a+4b-E$, so $E'-a'=-(E-a)$. By~\eqref{exact}, $g_n\mid E-a$. Since $g_n$ grows unboundedly while $|E-a|$ is constant on a tail, $E=a$ there. Set $V=D/(xH)$. This is a unit series with constant $s=\pm1$ because the leading coefficients of $D,H$ are both $\pm2$. Its update is
+\[
+          V'=\frac{1+R V}{P V-Q},\qquad
+ \begin{aligned}
+ R&=x^2(1-y),\\
+ P&=(1+y^2)(1-x^2y^6-x^2y^5+x^2y^7),\\
+ Q&=(1+y^2)(1+y)(y^2/x+y^5).
+ \end{aligned}
+\]
+In particular the constant is unchanged. Since $2a<2b-a$, we have $V'=1/V+O(z^{2a})$. If $V-s$ had positive order strictly below $2a$, that order would remain unchanged at all subsequent steps, as $a$ strictly increases. This contradicts~\eqref{exact} and $g_n\to\infty$. Thus $V'=s+O(z^{2a'})$. Inverting the displayed update gives
+\[
+       \frac1V=\frac{P V'-R}{1+QV'}
+          = s-z^{2a}-z^{2b-a}+s z^{2b}+O(z^{2b+1}).
+\]
+Here $2a+b>2b$, $3b-a>2b$ and $2(2b-a)>2b$, so no omitted term contributes at or below $2b$.
+
+But $1/V=H/(D/x)$ and $D/x$ is a nonzero polynomial of degree less than $b-a$. Write $h=\ord_0(D/x)$. On multiplying the expansion by $D/x$, only the term $s z^{2b}$ contributes to the coefficient at $2b+h$. In fact $2b-a$ is the largest earlier exponent and $(2b-a)+(b-a)<2b$. The coefficient is therefore nonzero, impossible since $\deg H<a+b<2b$. This excludes both rules and completes the proof.
+
+\paragraph{Scope of checks.}
+The argument uses the companion results listed below. The file \texttt{Eight.lean} checks the reversal of the exponent error, its vanishing under the divisibility condition and the inequalities for the final coefficient gap. The series argument and the finite enumeration remain outside Lean. Run the two accompanying sources with the instructions in the Python file. The reported counts test all substitutions in these three characteristic-polynomial classes.
+
+\begin{thebibliography}{7}
+\bibitem{Sharp}\href{https://devsingh05.github.io/math/progression-structures/Sharp.pdf}{A two-adic limit excludes every singular direction}.
+\bibitem{Three}\href{https://devsingh05.github.io/math/progression-structures/Three.pdf}{A branching argument for three growing words}.
+\bibitem{Torsion}\href{https://devsingh05.github.io/math/progression-structures/Torsion.pdf}{A polynomial test on every sampled word}.
+\bibitem{Orbits}\href{https://devsingh05.github.io/math/progression-structures/Orbits.pdf}{Exceptional seed lengths for substitutions on three letters}.
+\bibitem{Five}\href{https://devsingh05.github.io/math/progression-structures/Five.pdf}{Five-letter images and the first irrational growth rate}.
+\bibitem{Seven}\href{https://devsingh05.github.io/math/progression-structures/Seven.pdf}{Two different primes and seven-letter images}.
+\bibitem{Swap}\href{https://devsingh05.github.io/math/progression-structures/Swap.pdf}{How one swap spreads spectral mass over dyadic translates}.
+\end{thebibliography}
+\end{document}

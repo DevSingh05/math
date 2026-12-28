@@ -70,3 +70,5 @@
 | 64 | [A lower bound for progression discrepancy at large steps](https://devsingh05.github.io/math/results/progression-discrepancy/) | Combinatorics / Number theory / Analysis | Bounds | Lean 4 · selected steps | Related prior work |
 | 65 | [Generalized covering radii of Reed–Muller codes at constant rate](https://devsingh05.github.io/math/results/reed-muller-covering/) | Combinatorics / Algebra | Bounds | Argument and checks | Related prior work |
 | 66 | [The first Reed–Muller weight above five halves in the class 2 mod 4](https://devsingh05.github.io/math/results/reed-muller-spectrum/) | Combinatorics / Algebra | Disproof | Argument and checks | Related prior work |
+| 67 | [The constant-width nonagon is a saddle for the Cheeger constant](https://devsingh05.github.io/math/results/cheeger-nonagon/) | Geometry / Analysis | Disproof | Lean 4 · selected steps | Related prior work |
+| 68 | [The sum of disk radii in a square at every large packing size](https://devsingh05.github.io/math/results/disk-packing-deficit/) | Geometry / Analysis | Bounds | Lean 4 · selected steps | Related prior work |

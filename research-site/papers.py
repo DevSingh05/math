@@ -22,10 +22,14 @@ JACOBI = 'jacobi-index'
 LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
              INTERPOLATION: 'Thresholds.tex', COVERING: 'Covering.tex', SPECTRUM: 'Spectrum.tex', JACOBI: 'Jacobi-Index.tex', PROGRESSION: 'Chords.tex'}
+GEOMETRY_NOTES = {'cheeger-nonagon': 'Nonagon.tex', 'disk-packing-deficit': 'Disk-Packing.tex'}
+LOCAL_TEX.update(GEOMETRY_NOTES)
 GLOBAL_NUMBERING = {BALLS, AUTO, JACOBI, PROGRESSION} | REED_MULLER_PAPERS
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    'disk-packing-deficit': ('68', 'The sum of disk radii in a square at every large packing size', '28 December 2026', 'Geometry'),
+    'cheeger-nonagon': ('67', 'The constant-width nonagon is a saddle for the Cheeger constant', '28 December 2026', 'Geometry'),
     SPECTRUM: ('66', 'The first binary Reed–Muller weight congruent to two modulo four above five halves of the minimum', '28 December 2026', 'Combinatorics'),
     COVERING: ('65', 'Generalized covering radii of Reed–Muller codes at constant rate', '28 December 2026', 'Combinatorics'),
     INTERPOLATION: ('62', 'Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients', '28 December 2026', 'Combinatorics'),
@@ -239,6 +243,12 @@ class Edition:
             tex = tex.replace(r'\maketitle\enlargethispage{1\baselineskip}', '')
             tex = re.sub(r'\\lbl'+BRACED, lambda m:r'\textbf{'+m[1]+'.} ', tex)
             tex = tex.replace(r'\par}', '}')
+        elif self.slug in GEOMETRY_NOTES:
+            msc = re.search(r'\\subjclass\[2020\]'+BRACED,preamble)[1]
+            keywords = re.search(r'\\keywords'+BRACED,preamble)[1]
+            tex = tex.replace(r'\maketitle',r'\emph{2020 Mathematics Subject Classification.} '
+                              + msc + '.\n\n' + r'\emph{Key words and phrases.} '+ keywords + '.')
+            tex = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}',self.picture,tex,flags=re.S)
         elif self.slug == JACOBI:
             keywords = re.search(r'\\keywords'+BRACED,preamble)[1]
             msc = re.search(r'\\subjclass\[2020\]'+BRACED,preamble)[1]
@@ -300,7 +310,7 @@ class Edition:
         tex = re.sub(r'\\cmidrule\(lr\)\{[^}]*\}','',tex)
         tex = re.sub(r'\\(lead|paragraph)'+BRACED, lambda m:'\n\n'+r'\textbf{'+m[2]+('.' if m[1]=='lead' else '')+'} ',tex)
         thms = '|'.join(THEOREMS)
-        headings = r'(?:section|subsection)\*?' if self.slug == JACOBI else 'section|sect|subsection'
+        headings = r'(?:section|subsection)\*?' if self.slug == JACOBI or self.slug in GEOMETRY_NOTES else 'section|sect|subsection'
         tex = re.sub(
             r'\\appendix|\\(?P<kind>'+headings+r')\{(?P<name>[^{}]+)\}(?:\\label\{(?P<hkey>[^}]+)\})?|'
             r'\\begin\{(?P<thm>'+thms+r')\}(?:\[(?P<thmtitle>.*)\])?(?:\\label\{(?P<tkey>[^}]+)\})?|'
@@ -387,6 +397,10 @@ class Edition:
             assert set(self.bib) == {k[5:] for k in self.pages if k.startswith('cite.')}
             assert len(doc.xpath('.//math[@display="inline"]')) == tex.count('$') // 2 + tex.count(r'\(')
             assert len(doc.xpath('.//math[@display="block"]')) == tex.count(r'\[') + tex.count(r'\begin{align*}')
+            assert not doc.xpath('.//merror | .//a//a')
+        if self.slug in GEOMETRY_NOTES:
+            assert len(doc.xpath('.//section[@class="statement"]')) == sum(k.startswith('theorem.') for k in self.pages)
+            assert set(self.bib) == {k[5:] for k in self.pages if k.startswith('cite.')}
             assert not doc.xpath('.//merror | .//a//a')
         return result
 

@@ -50,6 +50,9 @@ def links(rows):
  return '<div class="links">'+''.join(btn(a['url'],a['label']) for a in rows)+'</div>'
 def page(path,title,description,body,meta='',kind='paper'):
  back='../'*path.count('/')
+ style='site.css'
+ if 'class="tracked-bound"' in body or 'class="bound-index"' in body:
+  style+='?v='+hashlib.sha256((root/'assets/site.css').read_bytes()).hexdigest()[:12]
  url=base+path
  desc=plain(description)[:240]
  navs=[('catalogue/','Index'),('tensor-geometry/','Tensor geometry'),('experiments/','Experiments'),('history/','Updates'),('about/','About')]
@@ -71,7 +74,7 @@ def page(path,title,description,body,meta='',kind='paper'):
 <meta name="description" content="{e(desc)}"><link rel="canonical" href="{e(url)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{e(url)}"><meta property="og:type" content="{'article' if path.startswith('results/') else 'website'}">
-<link rel="icon" href="{back}research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="{back}site.css">{meta}</head>
+<link rel="icon" href="{back}research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="{back}{style}">{meta}</head>
 <body><a class="skip" href="#content">Skip to content</a><header><a href="{back}index.html">{mark()}Dev Pratap Singh</a><nav aria-label="Primary">{nav}<a href="{math}">GitHub</a></nav></header>
 <main id="content" class="{kind}">{body}</main>
 <footer><span>Curated by Astra and Dev Pratap Singh.</span><div>{btn(back+'about/index.html','About and verification')}{btn(math,'Source')}{btn(math+'/issues','Report an error')}</div></footer></body></html>''')

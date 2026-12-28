@@ -1,0 +1,49 @@
+# How rare can the rarest pair be?
+
+Dev Pratap Singh · 28 December 2026 · Fourth edition
+
+[Paper](Thresholds.pdf) · [LaTeX](Thresholds.tex) · [All editions](https://devsingh05.github.io/math/results/boolean-interpolation/) · [Checksums](SHA256SUMS)
+
+Pick two spaces of possible top terms. Someone else gets to choose one nonzero top from each space and every lower coefficient of both polynomials. On a random input, how often do you still see each of 00, 01, 10 and 11?
+
+At one sixty-fourth of the top layer per space, we can guarantee **more than 23.82186%** for every pair. A perfectly balanced pair would have 25% each. No choice of spaces can guarantee 23.8264% for all sufficiently large numbers of bits.
+
+## Same degree, same dimensions
+
+| Edition | Guaranteed frequency of each pair |
+|---|---:|
+| [v1](https://devsingh05.github.io/math/results/boolean-interpolation/Interpolation.pdf) | More than 1/1024 |
+| [v2](https://github.com/DevSingh05/math/blob/52f0f2822fe2ce422e1ef3a0291f520c4b439122/boolean-interpolation/v2/Thresholds.pdf) | More than 4/25 |
+| [v3](https://github.com/DevSingh05/math/blob/d67d2f5c4debb1003be9443f405c851f91366dd0/boolean-interpolation/v3/Thresholds.pdf#page=10) | More than 118323/500000 |
+| [v4](Thresholds.pdf#page=17) | More than 1191093/5000000 |
+
+The degree is $d=\lfloor D/2-2\sqrt w\rfloor$ and the dimension on each side is $\lfloor B/64\rfloor$. Here $w$ counts the bits, $D$ is their total weight and $B$ counts monomials of weight $d$. All ordinary weights are one. The exceptional weights are positive integers with sum $o(\sqrt w)$. Each edition gives an existence result and can choose the spaces anew. The formula in v2 already gives any constant below about 16.3824%. The [32-bit example](https://devsingh05.github.io/math/results/boolean-interpolation/Interpolation.pdf#page=5) is separate.
+
+## What changed in the proof?
+
+The second edition fixes bits until just one point is left. That last step loses the relations among the outputs. In the third edition, reproduced in Section 7, we stop early and use the remaining relations to count how many pairs can have an unusually small intersection. Lemma 8 turns that count into a question about the rank of a binary matrix on a random set of columns.
+
+In the fourth edition we look at the inputs where the first word is one. On those inputs, the second word has to supply the common ones. How many independent conditions does that impose? Lemma 9 lets us estimate the rank even if every column has its own sampling probability. Lemma 10 uses a second sample to count the sets that can make that rank small.
+
+[Theorem 12](Thresholds.pdf#page=17) leaves less than 0.00454 percentage points between the lower and upper bounds. Section 8.5 explains a limitation of the argument. Even a perfect estimate of this kind cannot close the entire gap, because the count includes the zero word.
+
+For the upper bound, add the two spaces. We can find a nonzero sum that vanishes on almost one thirty-second of the inputs, arranged in whole slices. On those slices we can keep the outputs from both being one. Theorem 4 handles the remaining slices. The exact value at this width is open.
+
+## Checks
+
+Run each program from this directory with Python 3.10 or later. They use only the standard library.
+
+```sh
+python3 -IB checks/sampling.py
+python3 -I checks/fixed.py
+python3 -I checks/shorten.py
+python3 -I checks/entropy.py
+python3 -I checks/character.py
+python3 -I checks/rank.py
+```
+
+[Unequal sampling](checks/sampling.out.txt) checks all four endpoint inequalities and the new lower bound with rational intervals. It also tests the rank inequalities on small cubes. [Fixed width](checks/fixed.out.txt) includes rational enclosures and enumerates every binary linear space of lengths one to five. [Shortening](checks/shorten.out.txt) tests the construction on ordinary and weighted cubes. [Entropy](checks/entropy.out.txt), [characters](checks/character.out.txt) and [ranks](checks/rank.out.txt) check the arguments carried over from v2. The programs check finite cases and numerical inequalities. The asymptotic proofs are in the paper.
+
+To build the paper, run `pdflatex -halt-on-error Thresholds.tex` three times in a fresh directory with TeX Live. The bibliography is included.
+
+© 2026 Dev Pratap Singh. The paper and LaTeX source are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The verification programs use the repository’s MIT license.

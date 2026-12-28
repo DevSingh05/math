@@ -1,5 +1,7 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<div class="row"><a href="#moving-steps">Moving every step by one</a><span>Try the fractions</span></div>
+<div class="row"><a href="note/words/overlap/index.html">Which steps can share a bound?</a><span>Entropy</span></div>
 <div class="row"><a href="#four-signs">What pairwise tests miss</a><span>Try four signs</span></div>
 <div class="row"><a href="note/words/methods/index.html">The last decimals and a new prediction test</a><span>Methods</span></div>
 <p>Suppose a long word satisfies the square-root bound up to step X. Take sums on overlapping blocks, then repeat with disjoint blocks, choosing the offsets after seeing the signs. For almost all pairs of step and length, the two distributions of scaled sums are close. The length cutoff can be as large as X² divided by log X when the word is sufficiently long. Corollary 2 gives the precise range.</p>
@@ -107,6 +109,72 @@
 })();
 </script>
 </section>
+<section id="moving-steps" class="pairing-lab">
+<style>
+#moving-steps .track{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:12px;margin:19px 8px 12px 0}
+#moving-steps .ruler{position:relative;height:25px;background:linear-gradient(transparent 49%,#b58593 49% 53%,transparent 53%);border-right:1px dashed #a68891}
+#moving-steps .ruler span{position:absolute;top:50%;transform:translate(-50%,-50%);height:8px;width:8px;background:white;border:1.5px solid #8b5066;border-radius:100%}
+#moving-steps .ruler .shared{background:#88103f;border-color:#88103f;width:11px;height:11px}
+#moving-steps .track button,#moving-steps .switch{min-height:40px;font:600 15px/1.3 var(--sans);border:1px solid #93596f;background:#fff;color:#76103b;border-radius:10px;padding:4px 8px}
+#moving-steps .track button[aria-pressed=true],#moving-steps .switch{background:#88103f;color:white}
+#moving-steps .switch{padding:10px 18px}
+#moving-steps .controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#moving-steps .smallprint{font:14px/1.5 var(--sans);color:#633848}
+#moving-steps #same-points{min-height:2.7em}
+</style>
+<div class="over">One signing, many steps</div>
+<h2>What changes if every step goes up by one?</h2>
+<p>Step 6 gives six fractions starting at zero, spaced a sixth apart. Step 10 lands on some of the same points. The dark dots mark fractions used by two or more rows.</p>
+<div class="track"></div>
+<div class="controls"><button class="switch" type="button">Add one to every step</button><span class="smallprint">Or tap a step to change just that row.</span></div>
+<div aria-live="polite">
+<div class="numbers">
+<div>Dots<b id="num-dots">31</b></div>
+<div>Distinct points<b id="num-unique">22</b></div>
+<div>Extra copies<b id="num-extra">9</b></div>
+</div>
+<p id="same-points" class="smallprint"></p>
+</div>
+<p>These rows illustrate an idea in the proof. On an infinite list chosen to reuse enough fractions, exponentially many sign words can beat the square-root bound. Moving each step forward by one leaves at most subexponentially many words, even with any fixed multiplier on the square root.</p>
+<p class="smallprint">The theorem concerns how many words are possible. The question of whether even one infinite signing works at every step remains open.</p>
+<p><a href="note/words/overlap/index.html">Read the result and its limits</a> · <a href="https://devsingh05.github.io/math/progression-structures/overlap/Moving.pdf">Full proof (PDF)</a></p>
+<script>
+(()=>{
+ const box=document.getElementById('moving-steps'), grid=box.querySelector('.track'),toggle=box.querySelector('.switch');
+ const base=[6,10,15], active=base.map(()=>false);
+ function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+ const rows=base.map((d,i)=>{
+   const button=document.createElement('button'), ruler=document.createElement('div');
+   button.type='button'; ruler.className='ruler'; ruler.setAttribute('aria-hidden','true');
+   button.addEventListener('click',()=>{active[i]=!active[i];draw()});
+   grid.append(button,ruler); return [button,ruler]
+ });
+ function draw(){
+  const hits=new Map(), marks=[], steps=base.map((d,i)=>d+Number(active[i]));
+  steps.forEach((d,i)=>{
+   const [button,ruler]=rows[i]; ruler.replaceChildren(); button.textContent=d;
+   button.setAttribute('aria-pressed', String(active[i]));
+   button.setAttribute('aria-label','Step '+d+', toggle between '+base[i]+' and '+(base[i]+1));
+   for(let a=0;a<d;++a){
+    const g=gcd(a,d), key=a?(a/g)+'/'+(d/g):'0', dot=document.createElement('span');
+    dot.style.left=(100*a/d)+'%';dot.title=key;
+    hits.set(key,(hits.get(key)||0)+1);marks.push([dot,key,a/d]);ruler.append(dot)
+   }
+  });
+  const repeated=new Set();
+  for(const [dot,key] of marks.sort((u,v)=>u[2]-v[2])) if(hits.get(key)>1){dot.className='shared';repeated.add(key)}
+  box.querySelector('#num-dots').textContent=marks.length;
+  box.querySelector('#num-unique').textContent=hits.size;
+  box.querySelector('#num-extra').textContent=marks.length-hits.size;
+  box.querySelector('#same-points').textContent=repeated.size===1?'The only shared point is zero.':'Shared points include '+[...repeated].join(', ')+'.';
+  toggle.textContent=active.some(Boolean)?'Restore the original steps':'Add one to every step';
+ }
+ toggle.addEventListener('click',()=>{active.fill(!active.some(Boolean));draw()});
+ draw();
+})();
+</script>
+</section>
+
 <section id="four-signs" class="pairing-lab">
 <style>
 #four-signs .draw{display:grid;grid-template-columns:repeat(3,1fr) 24px 1.15fr;align-items:end;gap:8px;margin:20px 0 16px}

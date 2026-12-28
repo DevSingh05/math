@@ -120,6 +120,8 @@ def render_note(r, source, rev, page, route):
                 '<p><strong>Update.</strong> The <a href="further/README.md">four new notes</a> extend the results below to longer blocks and unequal eight-letter replacements. The <a href="https://devsingh05.github.io/math/progression-discrepancy/v4/Chords.pdf">fourth edition</a> now gives the general multiplier 1.25661. The original collection follows.</p>'))
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>Methods.</strong> <a href="methods/README.md">What pairwise comparisons miss</a> looks at the limits of the numerical bound and a different way to predict the next sign.</p>'))
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>New proof.</strong> <a href="overlap/README.md">What changes when every step goes up by one?</a> A one-step shift can change how many sign words satisfy the square-root bound.</p>'))
         done.add(src)
         heading = doc.find('h1').text_content().strip()
 
@@ -152,6 +154,8 @@ def render_note(r, source, rev, page, route):
                     dest = main + 'words/methods/'
                 if target == 'progression-structures/methods/Steps.md':
                     dest = main + 'words/neighbours/'
+                if target == 'progression-structures/overlap/README.md':
+                    dest = main + 'words/overlap/'
                 if routes.setdefault(dest, target) != target:
                     raise ValueError(f'Route collision for {dest}')
                 if target not in done:

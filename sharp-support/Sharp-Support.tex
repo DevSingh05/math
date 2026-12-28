@@ -1,0 +1,883 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array,microtype,xcolor,needspace}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=24.8mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Minimal ramification for prescribed Tate-Shafarevich groups}]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.7pt plus .5pt minus .6pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ch}{\operatorname{Hom}_{\rm cont}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Minimal ramification for prescribed groups]{Minimal ramification for prescribed\\ Tate--Shafarevich groups}
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+\subjclass[2020]{Primary 11G05. Secondary 11R34, 11G40}
+\keywords{Elliptic curves, Tate--Shafarevich groups, Selmer groups, tame ramification}
+\newcommand{\rk}{\operatorname{rank}}
+\begin{document}
+\begin{abstract}
+Let $E$ be an elliptic curve over a global field of characteristic
+different from $p$ with irreducible $E[p]$ and zero $p$-Selmer group.
+In a cyclic extension of degree $q=p^k$ split at the exceptional
+places, the invariant primary Selmer group embeds in the sum of
+$E[e]$ over the ramified places of indices $e$. We characterize
+when the full primary group attains this bound with rank zero
+and trivial action.
+The criterion uses local torsion, decomposition groups and a single
+Selmer group at the degree-$p$ layer. For constant curves over
+$\F_r(t)$ in odd characteristic at $p=2$, we realize every prescribed
+double with exactly one pair of factors of order $q$ using the minimum
+number of ramified places. We allow arbitrary finite splitting
+conditions. Over $\Q$ we give a quartic application of cubic prime spin
+and a one-prime example of conductor $19993$.
+\end{abstract}
+\maketitle
+
+\section{The equality case}
+
+Let $E$ be an elliptic curve over a global field $K$ and let
+$p\ne\operatorname{char}K$ be a prime. Assume
+\begin{equation}\label{hyp}
+ V=E[p]\text{ is irreducible over }\F_p,\qquad \Sel_p(E/K)=0 .
+\end{equation}
+Here $E[n]$ denotes geometric torsion, $\Sel_n$ the usual Selmer
+group for multiplication by $n$, and $\Sh$ the kernel of localization
+on $H^1$ of an abelian variety. Let $\Sigma$ be a finite set containing
+the archimedean places, the bad places of $E$ and those above $p$.
+Splitting will always mean complete splitting.
+
+Fix a cyclic extension $L/K$ of degree $q=p^k>1$ split at $\Sigma$.
+Write $v_1,\ldots,v_m$ for its ramified places, $e_i$ for their
+indices and $L_d$ for the subfield of degree $d\mid q$. Put
+\[
+ B=\bigoplus_{i=1}^m\Z/e_i\Z,\qquad B_d=(q/d)B,\qquad
+ H=\{i:e_i=q\}.
+\]
+We call $v_i$ full if $i\in H$ and partial otherwise. An inertia
+evaluation at $v_i$ takes values in $E[e_i]$ for invariant Selmer
+classes at level $q$. In particular one needs at least $m$ places to
+realize $B\oplus B$ with rank zero and trivial action. In
+\cite[Theorem 1 and Proposition 2]{PS} this bound is attained if
+$|H|\ge2$, and one more place suffices if $|H|=1$. We study the
+equality case for a given extension and use it to remove the extra
+place in two families.
+
+Put $P=L_p$ and choose a generator $\sigma$ of $\Gal(P/K)$. Write
+\[
+ R=\operatorname{Res}_{P/K} E_P,\qquad
+ A=\ker(\Tr:R\to E),\qquad \pi=\sigma-1\quad\text{on }A .
+\]
+Geometrically $A$ is the kernel of summation on $E^p$. Thus $\pi$
+is an isogeny with kernel $V$ embedded diagonally. Write $\Sel_\pi(A/K)$
+for the subgroup of $H^1(K,V)$ cut out by zero image in
+$H^1(K_v,A)$ at every $v$. For $p=2$ this is the ordinary
+$2$-Selmer group of the quadratic twist by $P/K$.
+
+\begin{theorem}\label{criterion}
+Under \eqref{hyp}, the following statements are equivalent.
+\begin{enumerate}
+\item The rank of $E(L)$ is zero and $\Sh(E/L)[p^\infty]$ is
+isomorphic to $B\oplus B$ with trivial Galois action.
+\item For every $i$, all of $E[e_i]$ is rational over $K_{v_i}$
+and $v_i$ has a unique prolongation to $L$. In addition,
+$\Sel_\pi(A/K)=0$.
+\end{enumerate}
+When these hold, simultaneously for all $d\mid q$ one has
+\begin{equation}\label{tower}
+ \rk_\Z E(L_d)=0,\qquad
+ \Sh(E/L_d)[p^\infty]\simeq B_d\oplus B_d .
+\end{equation}
+Every class comes by restriction from $H^1(K,E)$. The isomorphisms
+can be chosen so that restriction is inclusion and corestriction
+is multiplication by the relative degree.
+\end{theorem}
+
+The only global test concerns $P/K$. We give a matrix for it, with a
+correction for nonsplit $4$-torsion in the quadratic case. Trace above
+$P$ reduces the split $E[pq]$ hypothesis of \cite[Proposition 3]{PS}
+to split $E[e_i]$ at each $v_i$.
+
+A labelled support assigns prescribed indices $e_i$ to distinct $v_i$.
+Fields on it are cyclic of degree $q$, split at $\Sigma$, ramified
+with those indices and unramified elsewhere.
+
+\begin{theorem}\label{constant}
+Let $K=\F_r(t)$ with $r$ odd and let $E/\F_r$ have irreducible $E[2]$.
+Take $p=2$, any $q=2^k>1$ and any $1<e_i\mid q$ with exactly one
+$e_i=q$. Include infinity in the prescribed finite splitting set
+$\Sigma$. There are infinitely many pairwise disjoint labelled supports
+of size $m$ on each of which every field has \eqref{tower} with the
+action and maps of Theorem~\ref{criterion}. The number of fields
+per support is
+\begin{equation}\label{count}
+                    \frac{\prod_i\varphi(e_i)}{\varphi(q)} .
+\end{equation}
+In particular, for $B=\Z/q\Z$ one ramified place suffices.
+\end{theorem}
+
+\begin{theorem}\label{rational}
+Let $K=\Q$, $p=2$ and assume \eqref{hyp}. Suppose $T=\Q(E[2])$
+is cyclic cubic and every totally positive unit of $T$ is a square.
+The same conclusion holds for $q=2$, $m=1$, and for $q=4$ with
+$e_1=4$ and $e_2=\cdots=e_m=2$, $m\ge2$. There is one field on
+each support.
+\end{theorem}
+
+We may avoid any finite set. Choose one field per disjoint support.
+They are linearly disjoint, since each nontrivial subfield ramifies at
+the full place, where any compositum of the others is unramified.
+
+\subsection{Related work}
+Graham \cite[Theorems 1 and 9]{G} computes fixed groups for suitable
+ordinary primes over $\Q$ and full groups high in towers ramified at
+$p$. Shaibat \cite{Shaib} studies one auxiliary prime and elementary
+divisors for $p\ge5$. For quadratic extensions of $\Q$, Morgan and
+Paterson \cite[Corollary 4.8]{MP} give trivial action on $\Sel_2$ and
+a norm formula when the base $\Sel_2$ vanishes. The quadratic case of
+Theorem~\ref{rational} follows from Friedlander, Iwaniec, Mazur and
+Rubin \cite[Theorems 1.1, 1.2 and 10.1]{FIMR} and trace descent.
+We use a partial prime for quartic splitting. Park \cite{Park} studies
+prime Selmer ranks of non-isotrivial curves. For constant curves
+we construct irreducible polynomials with prescribed residue symbols
+by combining monodromy with a resultant.
+
+\section{Inertia values and necessity}
+
+For any intermediate field $M$ one has $E(M)[p]=0$. Otherwise
+the $p$-group $J=\Gal(M/K)$ would have a nonzero fixed vector
+on $E(M)[p]$. Thus for any power $n>1$ of $p$,
+\begin{equation}\label{descent}
+ H^1(K,E[n])\xrightarrow{\ \sim\ } H^1(M,E[n])^J .
+\end{equation}
+The base Selmer group $\Sel_n(E/K)$ vanishes by \eqref{hyp},
+finite generation and the Kummer sequence. At a good place away
+from $p$ the ordinary Kummer condition is unramified. Indeed the
+division fibers extend to finite \'etale schemes over the local
+integers, and the two orders agree by reduction and Frobenius
+coinvariants.
+
+Fix prolongations and choose lifts $\tau_i$ of generators of the
+pro-$p$ tame inertia quotients and arithmetic Frobenius lifts $F_i$.
+For $d\mid q$ put
+\[
+ f_i=q/e_i,\qquad b_i(d)=d/\gcd(d,f_i),\qquad
+ D_d=\bigoplus_i E[b_i(d)] .
+\]
+The index at $v_i$ in $L_d/K$ is $b_i(d)$. When $d$ is understood
+write $b_i=b_i(d)$.
+
+\begin{lemma}\label{fixed}
+For $M=L_d$ the inertia values of the classes downstairs in
+\eqref{descent} give an injection
+\begin{equation}\label{inertia}
+ \Sel_n(E/M)^J\hookrightarrow
+              \bigoplus_i E[\gcd(n,b_i)] .
+\end{equation}
+If $E[e_i]$ splits at $v_i$ for all $i$, this is an isomorphism.
+It respects inclusions of torsion modules and restriction up the tower.
+\end{lemma}
+\begin{proof}
+At $\Sigma$ use complete splitting. Elsewhere inertia acts trivially
+on $E[n]$, so restriction of a cocycle to inertia is a homomorphism
+factoring through its pro-$p$ tame quotient. The inertia group upstairs
+maps onto $b_i\Z_p$ at $v_i$ and onto all of $\Z_p$ at other places.
+Thus descent imposes the ordinary conditions outside the $v_i$ and
+precisely $b_i c(\tau_i)=0$ at $v_i$. Zero inertia values everywhere
+give the zero base Selmer group.
+
+Let $N_i$ be the residue cardinality at $v_i$. The tame relation gives
+\begin{equation}\label{tame}
+ F_i c(\tau_i)=N_i c(\tau_i),\qquad N_i\equiv1\pmod {e_i},
+\end{equation}
+the second assertion by abelianity of the local extension. Under the
+splitting hypothesis every indicated value $x_i$ satisfies this relation.
+A local cocycle with inertia $x_i$ and Frobenius value zero exists
+by the tame presentation. Equivalently, map the tame generator to
+$x_i$ and Frobenius to zero in the trivial submodule generated by $x_i$.
+The comparison sequence \cite[Theorem 4.2 and (4.5.1)]{Ces} for
+relaxing the conditions at the $v_i$ realizes any such tuple modulo
+the unramified conditions, since the obstruction lies in the dual
+of the ordinary Selmer group of the dual isogeny, which is zero.
+The same representatives give the compatibility assertions.
+\end{proof}
+
+Taking $n=p$ proves the lower bound on the number of ramified
+places for any proposed double with $m$ generators in each summand.
+Here rank zero ensures $\Sel_p(E/L)=\Sh(E/L)[p]$.
+
+\begin{proof}[Necessity in Theorem~\ref{criterion}]
+Assume (1). Taking $d=n=q$ in \eqref{inertia} gives equality of orders.
+Surjectivity and \eqref{tame} imply that $F_i$ fixes $E[e_i]$ pointwise.
+This proves local splitting of the required torsion.
+
+Let $M=L_{q/p}$ and let $a$ be the number of places of $M$ above
+the $v_i$ in total. All ramify in $L/M$, since every nontrivial
+inertia subgroup contains the unique subgroup of order $p$. At
+each of the $a$ places the local quotient by the ordinary condition
+for $V$ has dimension two by the tame presentation. Relaxing there
+over $M$ gives exactly $\Sel_p(E/L)^{\Gal(L/M)}$ by the descent
+argument above. With $s=\dim_{\F_p}\Sel_p(E/M)$ the comparison
+sequence gives
+\[
+       2m=\dim_{\F_p}\Sel_p(E/L)^{\Gal(L/M)}
+            \ge s+2a-s=2a .
+\]
+The subtracted dimension bounds that of the obstruction, by
+self-duality. Hence $a=m$. Each $v_i$ has just one prolongation
+to $M$ and then to $L$.
+
+Write $W_N=\Sh(E/N)[p^\infty]$ for $N=P,L$. Restriction on $W_P$
+is injective since $E(L)$ is finite of order prime to $p$.
+Thus each $W_N$ is finite and killed by $q$. Corestriction on $W_L$
+is onto $W_P$ by adjunction for the perfect Cassels--Tate pairings.
+Indeed $\Sel_q$ and $\Sel_{q^2}$ both identify with $W_N$,
+and the map induced by $[q]$ from the latter to the former vanishes.
+Apply \cite[Theorem 1.3 and Example 1.4]{MS1} and
+\cite[Corollary 4.9]{MS2}, using that restriction and trace preserve
+the Kummer conditions. It follows that
+\[
+          \res W_P=\res\cor W_L=(q/p)W_L .
+\]
+In particular $W_P$ is fixed and killed by $p$.
+
+Let $j:A\to R$ be the inclusion. Shapiro's lemma globally and
+locally identifies $\Sel_n(R/K)$ with $\Sel_n(E/P)$, and the product
+polarization identifies $R$ with its dual. As above, with $p$ in
+place of $q$, the pairing
+\[
+                \Sel_p(R/K)\times\Sel_p(R^\vee/K)\to\Q/\Z
+\]
+is perfect. Every class in the second factor comes from $H^1(K,V)$
+by the diagonal inclusion, since this is restriction under Shapiro
+and $\Sel_p(E/P)=W_P$ is fixed. The dual $j^\vee$ kills that diagonal,
+which is dual to trace. Naturality \cite[Theorem 1.3(ii)]{MS1}
+makes $j_*\Sel_p(A/K)$ orthogonal to the entire second factor.
+Thus $j_*\Sel_p(A/K)=0$.
+
+The inclusion $A[\pi]\subset A[p]$ carries $\Sel_\pi(A/K)$ into
+$\Sel_p(A/K)$, since the local maps to $H^1(K_v,A)$ agree.
+Composing with $j_*$ on cohomology gives restriction from $K$ to
+$P$ on $V$, injective by \eqref{descent}. This proves
+$\Sel_\pi(A/K)=0$.
+\end{proof}
+
+\section{The first layer and the trace argument}
+
+Assume the local torsion and prolongation conditions of
+Theorem~\ref{criterion}(2). Choose an additive character
+$\chi:G_K\to\Z/q\Z$ cutting out $L$, and let $\bar\chi$ be its
+reduction modulo $p$. The ramified places of $P/K$ are exactly
+those indexed by $H$. For $x\in V^H$ let $c_x\in H^1(K,V)$
+have inertia values $x_i$ there and ordinary conditions elsewhere.
+Existence and uniqueness follow from the comparison in
+Lemma~\ref{fixed}.
+
+For $p$ odd put $C_i=0$. For $p=2$ and $i\in H$ put
+\begin{equation}\label{correction}
+ C_i(u)=(F_i-1)Y,\qquad 2Y=u,\quad Y\in E[4] .
+\end{equation}
+This defines an endomorphism of $V$ since $F_i$ fixes $V$. It
+vanishes if $q\ge4$. Consider the map on $V^H$
+\begin{equation}\label{matrix}
+ \mathcal M_\chi x=
+ \left(c_x(F_i)-\frac{\bar\chi(F_i)}{\bar\chi(\tau_i)}x_i
+                       -C_i(x_i)\right)_{i\in H}.
+\end{equation}
+The first two terms change by the same amount on changing the
+Frobenius lift, and inertia fixes $E[4]$ when \eqref{correction}
+is used. Take the empty map to be invertible.
+
+\begin{lemma}\label{kernel}
+Inertia evaluation identifies $\Sel_\pi(A/K)$ with
+$\ker\mathcal M_\chi$.
+\end{lemma}
+\begin{proof}
+At a place split in $P$, projection to the first $p-1$ factors
+identifies $A$ with $E^{p-1}$ and $V$ maps diagonally. This gives
+the ordinary condition. At a nonsplit unramified place we have
+good reduction away from $p$, also for $A$ by unramified descent.
+The isogeny $\pi$ extends there with finite \'{e}tale kernel,
+so its local Kummer image is unramified. It fills the unramified
+subgroup, since its order is $|A(K_v)[\pi]|=|V^{F_v}|$,
+the order of the Frobenius coinvariants.
+
+For this order calculation, also valid at each full place, take
+a $\sigma$-stable open pro-residue-characteristic subgroup of
+$A(K_v)$ by intersecting the translates under powers of $\sigma$
+of a sufficiently small formal subgroup. On it $\pi$ is invertible,
+since $p$ is invertible and factors through $\pi$ in $\Z[\sigma]$
+on $A$ by $1+\cdots+\sigma^{p-1}=0$. On the finite quotient kernel
+and cokernel have the same order.
+
+At $v_i$ for $i\in H$ the local image therefore has order $p^2$.
+For $p$ odd it contains the classes $\bar\chi\otimes u$ for
+$u\in V$. Indeed index the factors by $j\in\Z/p\Z$ so the element
+with character value $1$ acts by forward shift. The point
+$(-ju)_j$ belongs to $A$, since its coordinates sum to zero,
+and its coboundary is $\bar\chi$ times the diagonal $u$.
+These classes exhaust the local image.
+
+For $p=2$ identify $A$ with the twist. The Kummer class of $u\in V$
+on the twist, computed with $2Y=u$, is
+\[
+ g\longmapsto (-1)^{\bar\chi(g)}gY-Y=(g-1)Y+\bar\chi(g)u .
+\]
+Its inertia value is $u$ and its Frobenius value is
+$C_i(u)+\bar\chi(F_i)u$. Again these classes fill the image.
+Since $\tau_i,F_i$ determine classes with split coefficients at $v_i$,
+the full set of conditions is exactly \eqref{matrix} with value zero.
+\end{proof}
+
+In particular, for a fixed degree-$p$ subfield, changing ramification
+at partial places cannot repair a singular matrix. The matrix
+depends on $\bar\chi$ only up to a nonzero scalar multiple.
+
+\begin{proof}[Sufficiency in Theorem~\ref{criterion}]
+Put $n=pq$, $Z_d=\Sel_n(E/L_d)$ and $J_d=\Gal(L_d/K)$.
+By Lemma~\ref{fixed},
+\begin{equation}\label{coordinates}
+                Z_d^{J_d}=D_d,\qquad D_{d/p}=pD_d\quad(d>1),
+\end{equation}
+using inertia coordinates for the first identification.
+Inclusions of coefficients identify $\Sel_p(E/L_d)$ with $Z_d[p]$.
+Indeed in the Kummer sequences the map on point quotients is
+multiplication by $n/p$ and identifies the smaller quotient with
+the $p$-torsion of the larger, since $E(L_d)[p]=0$. The map on
+$\Sh$ is inclusion, which gives the assertion by exactness.
+
+\smallskip
+\noindent\textit{The degree-$p$ field.}
+Vanishing of $\Sel_\pi(A/K)$ gives $A(K)=\pi A(K)$ and
+$\Sh(A/K)[\pi]=0$. Since $\pi^p\in p\Z[\sigma]$, iteration
+gives $A(K)=pA(K)$ and hence rank zero. On $\Sh(A/K)[p]$
+the operator $\pi$ is nilpotent, so this subgroup is zero.
+Consequently $\Sh(A/K)[p^\infty]=0$.
+Trace to $E$ gives rank zero for $E(P)=R(K)$. The map $\sigma-1$
+on $R$ factors through $A$ and the norm through $E$. Thus both
+annihilate $\Sh(R/K)[p^\infty]=\Sh(E/P)[p^\infty]$. This group
+is fixed and killed by $p$, giving $Z_p=D_p$. This step treats the
+quadratic layer even when \eqref{correction} is nonzero.
+
+\smallskip
+\noindent\textit{Elements of order $p$ above the first layer.}
+Suppose $d>p$. In this range $C_i=0$ for every $i\in H$.
+Evaluate every element of $\Sel_p(E/L_d)$ at arithmetic Frobenius
+at the unique place over each $v_i$ with $b_i>1$. This gives a map
+\[
+       \Sel_p(E/L_d)\longrightarrow \bigoplus_{b_i>1} V .
+\]
+The target has trivial $J_d$-action and the map is equivariant.
+Indeed the local coefficients are split over $K_{v_i}$ and conjugation
+acts trivially on the unramified quotient.
+
+On invariants let $c$ be the class downstairs and write
+$x_i=c(\tau_i)$. We have $x_i=0$ if $b_i=1$. For $b_i>1$ the
+residue degree upstairs is $f_i$ by unique prolongation.
+Write $\chi(\tau_i)=f_i u_i$ with $u_i$ a unit and take
+$n_i u_i\equiv\chi(F_i)\pmod{b_i}$. Then $F_i^{f_i}\tau_i^{-n_i}$
+is an upstairs Frobenius lift and the value is
+\begin{equation}\label{row}
+                       f_i c(F_i)-n_i x_i .
+\end{equation}
+If $f_i>1$, the decomposition group condition forces $\chi(F_i)$
+to be a unit. Hence \eqref{row} is a nonzero scalar times $x_i$.
+In the kernel these partial coordinates vanish and the remaining
+rows are \eqref{matrix}, invertible by Lemma~\ref{kernel}. This
+proves injectivity on invariants. Any nonzero kernel would have a
+nonzero fixed vector since $J_d$ is a $p$-group. Thus $Z_d[p]$
+is fixed.
+
+\smallskip
+\noindent\textit{Lifting by trace.}
+Induct on $d$, and within degree $d>p$ on the order of $y\in Z_d$.
+Suppose $py$ is fixed. If $\gamma$ generates $J_d$, then
+$z=(\gamma-1)y\in Z_d[p]$ is fixed. Thus $\gamma^a y=y+az$ and
+for the step $L_d/L_{d/p}$ we have
+\begin{equation}\label{norm}
+       \res\cor y=\sum_{j=0}^{p-1}\gamma^{jd/p}y
+                  =py+(d/p)\binom p2 z=py .
+\end{equation}
+The last coefficient is divisible by $p$ since $d>p$. For $d=p=2$
+it would be $1$, which is why we treated the first layer separately.
+Corestriction preserves the Selmer conditions by trace on points.
+By degree induction and \eqref{coordinates}, $py$ therefore belongs
+to $D_{d/p}=pD_d$. Subtract from $y$ a fixed preimage of $py$.
+The difference is in $Z_d[p]$, hence fixed. This proves $Z_d=D_d$
+at every level, including $Z_1=0$.
+
+Each $Z_d$ is killed by $d<n$, so the point quotient forces rank
+zero. Also $\Sh(E/L_d)[n]$ killed by $d$ implies that the whole
+primary group is killed by $d$, by taking multiples of any element
+of larger order. Thus $D_d$ gives this entire group. Choosing bases
+of the $E[e_i]$ identifies $D_d$ inside $D_q$ with $B_d\oplus B_d$.
+The descended classes in $H^1(K,E[n])$ give the asserted classes
+in $H^1(K,E)$. Restriction is inclusion by Lemma~\ref{fixed},
+and the sum of conjugates formula gives corestriction.
+\end{proof}
+
+\section{One full place over a rational function field}
+
+Throughout this section let $k=\F_r$ of odd characteristic $c$,
+$K=k(t)$, $k_a=\F_{r^a}$, and $E/k$ have irreducible $E[2]$.
+Frobenius permutes the three nonzero points in a $3$-cycle.
+The permutation module on them splits as the constants and the
+coordinate-sum-zero module $V$. By Shapiro and Kummer theory this gives
+\begin{equation}\label{square}
+ H^1(K,V)=\ker\left(k_3(t)^\times/k_3(t)^{\times 2}
+             \xrightarrow{\ \mathrm{Norm}\ } K^\times/K^{\times 2}\right).
+\end{equation}
+The description is compatible with localization. All places have
+good reduction, so a $2$-Selmer class has even valuations everywhere
+over $k_3$. It is represented by a constant by unique factorization.
+Norm is an isomorphism on the constant squareclass groups, proving
+\eqref{hyp}.
+
+Write $S$ for the monic irreducible polynomials of the finite places
+of $\Sigma$, which also contains infinity. Put
+\[
+ U=\mathcal O_{K,\Sigma}^\times
+     =k^\times\langle s:s\in S\rangle,\qquad
+ F=K(\mu_q,U^{1/q},E[2q]).
+\]
+Here $F/K$ is finite Galois and unramified outside $\Sigma$.
+
+\subsection{What is required of the full place}
+Let $\rho$ act on coefficients by $r$-th powers. We seek a monic
+irreducible $v$ of degree divisible by $3q$, split in $F$, with
+\begin{equation}\label{spin}
+ v=\beta\,\rho\beta\,\rho^2\beta\quad\text{over }k_3,\qquad
+ \rho\beta,\rho^2\beta\text{ both nonsquares modulo }\beta ,
+\end{equation}
+where $\beta$ is monic irreducible over $k_3$.
+
+For any finite set $T_0$ of places outside $\Sigma$ split in $F$,
+the characters to $\Z/q\Z$ split at $\Sigma$ and unramified off
+$T_0$ are parametrized by their inertia values, independently in
+$\Z/q\Z$ at each place. Indeed the ring of $\Sigma$-integers is a
+localization of $k[t]$ and has trivial class group. Thus in the
+idele class quotient imposing these local conditions the unit groups
+at $T_0$ surject, with relations from $U$. Modulo $q$th powers
+those relations vanish since $T_0$ splits in $F$. Each local unit
+quotient is cyclic of order $q$ by reduction. This is the character
+calculation of \cite[Section 4]{PS}.
+
+Take $T_0=\{v\}$ for the moment. The unique quadratic subfield
+of the resulting degree-$q$ extension is $K(\sqrt v)$. Indeed it
+is unique already with only infinity required to split, by the same
+calculation, and the monic polynomial $v$ has even degree.
+Take a Frobenius lift at $v$ killing the quadratic character of $v$.
+The tuple $(\beta,\rho\beta,\rho^2\beta)$, evaluated locally at
+$\beta$, has additive quadratic character values
+\[
+                 (1,0,0)\text{ on inertia},\qquad
+                 (0,1,1)\text{ on Frobenius}.
+\]
+The first entry on Frobenius follows from the product $v$ and the
+other two from \eqref{spin}. These two tuples differ by the constant
+tuple. The squareclasses $\beta\,\rho\beta$ and $\beta\,\rho^2\beta$
+in \eqref{square} are unramified away from $v$, also at infinity.
+Taking the corresponding sums of cyclic shifts gives two independent
+inertia vectors, each equal to its Frobenius vector. Hence the
+one block in \eqref{matrix} is the identity. Here $C_i=0$ since
+$E[4]$ splits at $v$.
+
+\subsection{A rational function with prescribed fibers}
+
+\begin{lemma}\label{cover}
+Fix a nonsquare $B_0\in k^\times$. There are monic coprime
+polynomials $P_*,D$ of degrees $Q,\ell$ respectively, with
+$q\mid Q$, $\ell$ odd and $P_*\equiv B_0\bmod D$, such that
+$h=P_*/D$ has geometric monodromy $S_Q$. Every root $\xi$ of a
+polynomial in $S$ is fixed by $h$ and the fiber over $\xi$ is
+unramified.
+\end{lemma}
+\begin{proof}
+Choose a monic irreducible $D$ of odd prime degree $\ell\ne c$
+larger than the degrees in $S$, and another monic irreducible $H_0$
+prime to $D$ and every $s\in S$. Choose $P_0$ by the Chinese
+remainder theorem with
+\[
+ P_0\equiv B_0\pmod D,\qquad P_0\equiv tD\pmod{s^2}\ (s\in S),
+ \qquad P_0\equiv H_0^2 D\pmod{H_0^3}.
+\]
+Then $\Delta=P_0'D-P_0D'$ is congruent to $-B_0D'$ modulo $D$,
+to $D^2$ modulo each $s$ and to $2H_0H_0'D^2$ modulo $H_0^2$.
+In particular $\Delta$ is prime to $D$ and all $s$ and has simple
+zeros at the roots of $H_0$.
+
+Choose a polynomial $U_0$ such that $h=P_0/D+U_0^c$ fixes every
+root of $\Delta$ and every root of every $s$. This prescribes one
+residue for $U_0$ at each distinct irreducible factor involved,
+since the $c$-power map is bijective on each residue field. We may
+take $U_0$ monic of arbitrarily large degree $n$ with
+\[
+                   n\equiv1\pmod\ell,\qquad cn\equiv-\ell\pmod q ,
+\]
+by adding a monic multiple of the product of the factors. Thus
+$P_*=P_0+DU_0^c$ is monic of degree $Q=\ell+cn>2\ell$, with
+$q\mid Q$ and $\gcd(Q,\ell)=1$. The derivative is
+$\Delta/D^2$. All finite nonpole critical points are fixed, so their
+images are distinct. The prescribed roots of the $s$ are noncritical
+and their fibers contain no critical point. Each root of $H_0$
+gives a fiber with exactly one point of index two and all other
+points simple, since $c$ is odd. Its inertia gives a transposition.
+
+Over an algebraic closure $h$ has one pole of order $Q-\ell>Q/2$
+at infinity and $\ell$ simple poles. In any decomposition
+$h=g\circ j$ with both degrees greater than one, $\deg j\le Q/2$.
+Thus $g$ must have a multiple pole at $j(\infty)$. Every point
+over it under $j$ gives a multiple pole of $h$, so infinity alone
+lies above it. Hence $\deg j$ divides both $Q$ and $Q-\ell$,
+a contradiction. This argument permits wild ramification at infinity.
+
+By the intermediate field correspondence and L\"uroth's theorem,
+indecomposability makes the geometric monodromy primitive.
+The connected components of the graph of conjugates of a transposition
+form a block system. The graph must be connected, so the transpositions
+generate $S_Q$. This proves the lemma.
+\end{proof}
+
+Let $t_1,\ldots,t_Q$ be the roots of
+$P_*(t)-XD(t)$ over $k(X)$. Its splitting field $N$ is regular
+over $k$, since the arithmetic group acts faithfully on the same
+$Q$ letters and contains the geometric $S_Q$.
+
+\begin{lemma}\label{radicals}
+For every sufficiently large odd $a$ there exists $\theta$ of degree
+$3a$ over $k$ for which $P_*-\theta D$ is irreducible over $k_{3a}$.
+For a root $\alpha$, each $s(\alpha)$ with $s\in S$ is a $q$th
+power in $k_{3aQ}$.
+\end{lemma}
+\begin{proof}
+Over $N(\mu_q)$ adjoin chosen $q$th roots of all $s(t_i)$ for
+$s\in S$, $1\le i\le Q$, obtaining a Galois extension of $k(X)$.
+The radicands are independent modulo $q$th powers even over
+$N\overline{k}$. Indeed take a root $\xi$ of a given $s$. The
+fiber over $X=\xi$ is unramified, so the geometric splitting field is
+unramified there. By transitivity we may specialize any specified
+$t_i$ to $\xi$ at a place over it. The other sheets specialize to
+distinct values, none a root of any polynomial in $S$, since all
+such roots are fixed by $h$. Then $t_i-\xi$ has valuation one by
+the nonvanishing derivative. Thus $s(t_i)$ has valuation one and
+all other radicands have valuation zero. Applying these valuations
+to a relation proves independence.
+
+Kummer theory gives the full product of $Q|S|$ cyclic groups of
+order $q$ over $N(\mu_q)$, geometrically as well as arithmetically.
+The equality of degrees leaves just $k(\mu_q)$ as constant field.
+By regularity of $N$, prescribe a $Q$-cycle on the $t_i$ and
+$r^{3a}$-power Frobenius on constants. Lift this automorphism to the
+augmented field. For each $s$ it sends the chosen radicals around
+the same cycle up to roots of unity. Composing with an element of
+the full Kummer group removes every such multiplier independently.
+
+Function field Chebotarev \cite[Theorem 1]{Murty} gives a closed
+unramified point of degree $3a$ with this Frobenius class, for all
+sufficiently large $a$. The action on constants matches the degree,
+there are only finitely many classes to consider, and we can
+exclude the branch values, zeros and poles in question. Choose a
+place giving the specified representative and write $\theta$ for
+the residue of $X$. The cycle gives irreducibility and its $Q$th
+power fixes all chosen radicals. Their residues thus belong to
+$k_{3aQ}$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{constant}]
+Take $\theta,\alpha$ as in Lemma~\ref{radicals}. Write
+$g_u=P_*-uD$ for a conjugate $u$ of $\theta$ and put
+\[
+  \beta=\prod_{j=0}^{a-1} g_{\theta^{r^{3j}}},\qquad
+  v=\beta\,\rho\beta\,\rho^2\beta .
+\]
+Since $\theta=h(\alpha)$, the degree of $\alpha$ over $k$ is $3aQ$.
+Thus $v$ is irreducible over $k$, and $\beta$ over $k_3$.
+All constants in $k^\times$ are $q$th powers modulo $v$, since
+\[
+  q\ \bigm|\ \frac{r^q-1}{r-1}=
+          \prod_{j=0}^{k'-1}(r^{2^j}+1)
+       \ \biggm|\ \frac{r^{3aQ}-1}{r-1},\qquad q=2^{k'} .
+\]
+Together with Lemma~\ref{radicals} this gives splitting in
+$K(\mu_q,U^{1/q})$ by Hensel's lemma. The cube of constant
+Frobenius on the $2$-adic Tate module is the identity modulo $2$.
+Each squaring raises the guaranteed modulus by one power of $2$,
+so Frobenius to the power $3aQ$ fixes $E[2q]$. Thus $v$ splits in $F$.
+
+For distinct conjugates $u,w$, evaluate $g_w$ at the roots of $g_u$.
+Since $Q$ is even and $P_*\equiv B_0\bmod D$,
+\begin{equation}\label{resultant}
+ \operatorname{Res}(g_u,g_w)
+      =(u-w)^Q\operatorname{Res}(P_*,D)=(u-w)^Q B_0^\ell .
+\end{equation}
+For $j=1,2$ multiply over the two orbits giving $\beta,\rho^j\beta$.
+The product of the differences $u-w$ belongs to $k_3$ since the
+$r^3$-power map permutes the pairs. The remaining factor
+$B_0^{\ell a^2}$ is nonsquare in $k_3$. Hence
+$\operatorname{Res}(\beta,\rho^j\beta)$ is nonsquare there.
+This resultant is the norm of the residue of $\rho^j\beta$ modulo
+$\beta$. Norm between finite fields preserves quadratic character,
+proving \eqref{spin}.
+
+For each partial place choose a fresh prime split in $F$ and inert in
+$K(\sqrt v)$. Chebotarev gives these choices since $F$ is unramified
+at $v$ and the quadratic field ramifies there. For instance one may
+prescribe the image of tame inertia at $v$ in the compositum, with
+degrees compatible with the constants. The character calculation
+above gives $\prod_i\varphi(e_i)$ characters with the desired indices,
+all surjective. Dividing by $\varphi(q)$ gives \eqref{count}. All have
+the same quadratic layer, since the partial coefficients are even.
+Consequently every partial place has full decomposition group, as its
+image is nontrivial in the quadratic quotient. The identity block
+computed from \eqref{spin} and Theorem~\ref{criterion} give the
+conclusion for every field. Increasing $a$ and avoiding the earlier
+places gives disjoint supports.
+\end{proof}
+
+\subsection{A polynomial of degree twelve}
+For $k=\F_7$, $E:y^2=x^3+2$, $q=4$ and $\Sigma=\{\infty\}$, take
+\[
+       v=(t^4+1)^3+2(t+2)^3,\qquad
+       \beta=t^4+1+\eta(t+2),\qquad \eta^3=2 .
+\]
+Neither $2$ nor $-2$ is a cube in $k$. The polynomial $v$ divides
+$t^{7^{12}}-t$ and is coprime to $t^{7^j}-t$ for $j=4,6$, proving
+irreducibility. It is the norm of $\beta$ from $k_3$. The differences
+of its three factors are nonzero constant multiples of $t+2$.
+Thus the two resultants are fourth powers times $\beta(-2)=3$,
+a nonsquare in $k_3$. This verifies \eqref{spin} for one place.
+
+\section{Cyclic cubic division fields over the rationals}
+
+\begin{proof}[Proof of Theorem~\ref{rational}]
+Fix a generator $\rho$ of $\Gal(T/\Q)$. For an odd unramified
+degree-one prime $\mathfrak l=(\beta)$ of $T$ with totally positive
+generator, write $\ell=N\mathfrak l$ and use the quadratic symbol
+\[
+                \operatorname{spin}(\mathfrak l)
+                         =\left(\frac{\beta}{\rho\mathfrak l}\right)_T .
+\]
+The unit hypothesis makes the sign independent of this generator.
+We can impose a fixed congruence $\beta\equiv1\bmod M$ giving
+the following properties.
+\begin{enumerate}
+\item The prime $\ell$ splits in $\Q(E[4])$.
+\item We have $\ell\equiv1\bmod 8$ and $\ell\equiv1\bmod s$ for
+every odd finite $s\in\Sigma$.
+\item The element $\beta$ is locally square above $\Sigma$.
+\end{enumerate}
+Indeed $\Q(E[4])/T$ is abelian since the kernel of reduction
+from $\operatorname{GL}_2(\Z/4\Z)$ modulo $2$ is abelian. Take the
+narrow ray modulus divisible by its conductor and the finite part
+$M$ a rational integer divisible also by $8$ and all odd $s$.
+Splitting at $\mathfrak l$ gives the first assertion by degree one
+and normality. Taking the norm gives the second. Positivity and
+Hensel's lemma give the third.
+
+By \cite[Theorems 1.1 and 1.2]{FIMR} infinitely many such primes
+have spin $-1$. In degree three the power saving there is
+unconditional. The prime ideal theorem in the chosen ray class gives
+the main term of order $X/\log X$, and primes of higher residue
+degree contribute only $O(\sqrt X)$ up to norm $X$. This even gives
+positive lower density among rational primes, since at most three
+ideals occur over each. Avoid the finitely many exceptional primes.
+Quadratic reciprocity makes each finite $s\in\Sigma$ a square
+modulo $\ell$, so $\Q(\sqrt\ell)$ splits at $\Sigma$.
+By \cite[Theorem 10.1]{FIMR},
+\[
+                     \Sel_2(E^{(\ell)}/\Q)=0 .
+\]
+This proves the quadratic assertion by Theorem~\ref{criterion}.
+
+For the quartic case take an additive primitive character
+$\psi_\ell$ modulo $\ell$ of order four with values in $\Z/4\Z$.
+It kills $-1$ and its values at the finite $s\in\Sigma$ are even.
+Choose a prime $w\equiv1\bmod4$, split in $T$, satisfying
+\begin{equation}\label{signs}
+ \left(\frac{s}{w}\right)=(-1)^{\psi_\ell(s)/2}
+       \quad(s\in\Sigma\text{ finite}),\qquad
+ \left(\frac{\ell}{w}\right)=-1 .
+\end{equation}
+These conditions are consistent by Chebotarev. The squareclasses of
+$-1$, the finite primes of $\Sigma$ and $\ell$ are independent over
+$\Q$, and $T$ is disjoint from the multiquadratic extension by degree.
+For each further partial prime impose the same conditions with the
+first signs all $+1$. Write $\chi_w$ for the additive quadratic
+character modulo a partial prime $w$. Then
+\begin{equation}\label{quartic}
+                    \psi_\ell+2\sum_w\chi_w
+\end{equation}
+vanishes at $-1$ and at the finite $s\in\Sigma$. Its inertia orders
+are the prescribed ones. Each partial prime is inert in
+$\Q(\sqrt\ell)$ and hence has full decomposition group. Also $E[2]$
+splits at the partial primes and $E[4]$ at $\ell$.
+Theorem~\ref{criterion} applies with the same quadratic twist.
+
+By Kronecker--Weber and tame ramification every character giving such
+a field is a sum of local characters of these orders modulo the
+individual primes. The two choices at $\ell$ are negatives of one
+another, and negation leaves the other terms unchanged. Thus there
+is just one field, as in the quadratic case. All choices can avoid
+any finite set.
+\end{proof}
+
+The use of a partial prime in \eqref{signs} is essential to this
+argument. With only $\ell$ available, splitting at $2$ would require
+$2$ to be a fourth power modulo $\ell$. The ray condition used for
+the cubic spin theorem supplies a quadratic residue condition there.
+We give an individual one-prime quartic example below.
+
+\subsection{A curve with zero base Selmer group}
+Take $\theta=\zeta_7+\zeta_7^{-1}$, $f(X)=X^3+X^2-2X-1$ and
+\begin{equation}\label{curve}
+          E:y^2=x^3+3x^2-18x-27=27f(x/3) .
+\end{equation}
+Then $T=\Q(\theta)$ is cyclic cubic of discriminant $49$,
+$\mathcal O_T=\Z[\theta]$ and the Minkowski bound $14/9$ gives
+class number one. The conjugates of $\theta$ are units whose
+signatures have two negative entries and one positive entry.
+Together with $-1$ they span all signatures, so the unit theorem
+shows that every totally positive unit is a square.
+
+The displayed model has discriminant $16\cdot49\cdot3^6$.
+The primes $2,3$ are inert by irreducibility of $f$ modulo each,
+and $7$ is totally ramified. In the norm-square description
+\cite[Section 10, (10.1)]{FIMR}, every Selmer class has even
+valuations at good odd primes by unramifiedness. Above $2,3,7$
+this follows from the square norm and the unique place of odd
+residue degree. Hence each class is represented by a unit.
+
+Order the real roots increasingly. The local Kummer map $x-3\theta$
+allows only $(+,+,+)$ and $(+,-,-)$ by the sign of the cubic,
+including the limiting signs at the roots. The sole possible
+nonidentity unit class is therefore $u=\theta^2-2$.
+At $2$ put $b=x/3$. For integral $b$, the values of $27f(b)$
+modulo $8$ for the successive residues are
+\[
+                         5,\ 5,\ 5,\ 7,\ 5,\ 1,\ 5,\ 3 .
+\]
+Thus $b\equiv5\bmod8$, and $u\cdot3(b-\theta)\equiv3+2\theta^2\bmod4$.
+For nonintegral $b$ its valuation is negative even by the leading
+term. Scaling $3(b-\theta)$ by a square power of $2$ makes it an odd
+rational scalar modulo $4$. Its norm is square and the local degree
+is odd, so the scalar is $1$ modulo $4$. Multiplication by $u$
+then gives $2+\theta^2$ modulo $4$. Neither residue is a square.
+Indeed the coefficient triples of squares modulo $4$ in the basis
+$1,\theta,\theta^2$, obtained by squaring the eight residues modulo
+$2$, are
+\[
+                   000,\ 333,\ 001,\ 132,\ 100,\ 031,\ 121,\ 210 .
+\]
+The point at infinity contributes the identity. This proves
+$\Sel_2(E/\Q)=0$.
+
+\subsection{Two quartic fields}
+Take $\Sigma=\{\infty,2,3,7\}$. The following table gives two
+primes $\ell$, elements $\beta$ of norm $\ell$, a square root $z$
+of $\beta$ modulo $8$, and the values of $s^{(\ell-1)/4}$ modulo
+$\ell$ for $s=2,3,7$ in this order.
+\[
+\begin{array}{c|c|c|c}
+ \ell&\beta&z&\text{quartic values}\\ \hline
+ 19993&2+\theta+24\theta^2&3+\theta+\theta^2&(1,1,1)\\
+ 2689&4+3\theta+9\theta^2&3+2\theta+\theta^2&(1,-1,-1)
+\end{array}
+\]
+Both primes are $1$ modulo $168$. The two quadratics giving $\beta$
+are everywhere positive. Norms are computed by the determinant
+of multiplication. The congruence modulo $8$ gives a local square
+at $2$. At $3$ the residue norm is $1$, so the residue in $\F_{27}$
+is a square. At $7$ the residue cube is $1$, again giving a square.
+The residues under the three embeddings at $\ell$ are
+\[
+\begin{array}{c|c|c}
+ \ell&\theta&\beta\\ \hline
+ 19993&(2893,12373,4726)&(0,5889,14229)\\
+ 2689&(2203,2251,923)&(0,1637,1106)
+\end{array}
+\]
+In both rows the nonzero entries for $\beta$ are nonsquares,
+giving spin $-1$. All six ordered differences of distinct roots
+$r_i=3\theta_i$ of the cubic in \eqref{curve} are squares modulo
+$\ell$, by raising to $(\ell-1)/2$. This gives split $E[4]$.
+Indeed for $a^2=r_i-r_j$, $b^2=r_i-r_k$ the point
+$(r_i+ab,ab(a+b))$ doubles to $(r_i,0)$ by the tangent formula.
+Good reduction transfers the splitting to $\Q_\ell$.
+
+For $\ell=19993$ the unique quartic subfield $L$ of
+$\Q(\zeta_{19993})$ splits at $\Sigma$ by the first row. Theorem~\ref{criterion}
+and \cite[Theorem 10.1]{FIMR} give
+\[
+     \rk_\Z E(L)=0,\qquad
+     \Sh(E/L)[2^\infty]\simeq(\Z/4\Z)^2 .
+\]
+For $\ell=2689$ take $w=41$. It splits in $T$ since $41\equiv-1\bmod7$,
+and raising $2,3,7,2689$ to the twentieth power modulo $41$ gives
+$1,-1,-1,-1$. Thus \eqref{quartic} gives conductor $110249$ and
+full primary group $(\Z/4\Z)^2\oplus(\Z/2\Z)^2$ at rank zero.
+In both examples the quadratic layer has primary group $(\Z/2\Z)^2$.
+The accompanying file \texttt{Check-Support.py} verifies the finite
+arithmetic here and in the degree-twelve example.
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\medskip
+\noindent\textit{Reference convention.} When an arXiv version is listed
+alongside a journal reference, numbered citations follow that version.
+
+\begin{thebibliography}{99}
+\bibitem{Ces} K.~\v{C}esnavi\v{c}ius,
+\emph{$p$-Selmer growth in extensions of degree $p$},
+J. Lond. Math. Soc. (2) \textbf{95} (2017), 833--852,
+\href{https://arxiv.org/abs/1408.1151v3}{arXiv:1408.1151v3}.
+\bibitem{FIMR} J.~B.~Friedlander, H.~Iwaniec, B.~Mazur and K.~Rubin,
+\emph{The spin of prime ideals}, Invent. Math. \textbf{193} (2013),
+697--749, \href{https://arxiv.org/abs/1110.6331v2}{arXiv:1110.6331v2}.
+\bibitem{G} P.~Graham, \emph{The $p$-primary Tate--Shafarevich groups of
+elliptic curves in cyclic extensions and their invariant parts},
+\href{https://hexagonmath.org/pdf/2612.00109v2}{Hexagon 2612.00109v2}.
+\bibitem{MP} A.~Morgan and R.~Paterson,
+\emph{On $2$-Selmer groups of twists after quadratic extension},
+\href{https://arxiv.org/abs/2011.04374v2}{arXiv:2011.04374v2}.
+\bibitem{MS1} A.~Morgan and A.~Smith,
+\emph{The Cassels--Tate pairing for finite Galois modules},
+\href{https://arxiv.org/abs/2103.08530v3}{arXiv:2103.08530v3}.
+\bibitem{MS2} A.~Morgan and A.~Smith,
+\emph{Field change for the Cassels--Tate pairing and applications to class groups},
+\href{https://doi.org/10.1007/s40993-024-00545-2}{Res. Number Theory \textbf{10} (2024)}, article 61,
+\href{https://arxiv.org/abs/2206.13403v1}{arXiv:2206.13403v1}.
+\bibitem{Murty} V.~K.~Murty and J.~Scherk,
+\href{https://doi.org/10.3406/cras.1994.59237}{\emph{Effective versions of the Chebotarev density theorem for function fields}},
+C. R. Acad. Sci. Paris S\'er. I Math. \textbf{319} (1994), 523--528.
+\bibitem{Park} S.~W.~Park,
+\href{https://doi.org/10.1017/S0010437X26102905}{\emph{On the prime Selmer ranks of cyclic prime twist families of elliptic curves over global function fields}},
+Compos. Math. \textbf{161} (2025), 3277--3320.
+\bibitem{Shaib} B.~Shaibat, \emph{Selmer groups at one auxiliary prime and growth in cyclic fields},
+\href{https://hexagonmath.org/pdf/2612.03059v1}{Hexagon 2612.03059v1}.
+\bibitem{PS} D.~P.~Singh,
+\href{https://devsingh05.github.io/math/results/paired-sha/}{\emph{Prescribing the full $p$-primary Tate--Shafarevich group in cyclic extensions}},
+preprint, 28 December 2026,
+\href{https://github.com/DevSingh05/math/tree/462153aaa4bb8f149de7b8dde493b5c774685563/paired-sha}{revision 462153a}.
+\end{thebibliography}
+\end{document}

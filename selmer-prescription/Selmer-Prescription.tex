@@ -1,0 +1,890 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array,microtype,xcolor,needspace}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=24.8mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Prescribing cyclic Selmer growth with trivial Galois action}]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.7pt plus .5pt minus .6pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ch}{\operatorname{Hom}_{\rm cont}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rank}}
+\title[Prescribing cyclic Selmer growth]{Prescribing cyclic Selmer growth\\ with trivial Galois action}
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+\subjclass[2020]{Primary 11G05. Secondary 11R34, 11G40}
+\keywords{Selmer group, Tate--Shafarevich group, Frobenius, ramification}
+\begin{document}
+\begin{abstract}
+Let $E$ be an elliptic curve over a global field and $p$ an odd prime
+invertible in that field. Assume that $E[p]$ is absolutely irreducible
+and its image contains $-I$. We classify the primary Selmer groups
+with trivial action in cyclic extensions of degree $q$, a power of $p$.
+Each old finite cyclic factor grows by a factor of $q$. Any additional
+double of exponent dividing $q$ can occur, with equality of rational
+points throughout the tower. If the old reduced primary group has
+$c>0$ cyclic factors and the added double needs $2m$ generators,
+exactly $c/2+m$ ramified places suffice and are necessary under prescribed
+splitting. With no added factors we give an exact density at this minimum
+for independently sampled places split in a fixed radical extension
+and uniformly chosen primitive local characters. The proof separates local detection of the old finite group
+from a cup product obstruction on the divisible subgroup.
+\end{abstract}
+\maketitle
+
+\section{The problem and the results}
+How many places must ramify to realize a prescribed primary Selmer
+group in a cyclic extension with trivial action? The answer depends
+on the finite part of the base group. The rank of the curve, even
+when positive, need not cost a single extra place.
+
+Let $K$ be a global field, $E/K$ an elliptic curve, $p$ odd and
+$p\ne\operatorname{char}K$. Suppose
+\begin{equation}\label{hyp}
+ V=E[p]\text{ is absolutely irreducible},\qquad
+ -I\in\operatorname{im}(G_K\longrightarrow\GL(V)).
+\end{equation}
+Here $G_K$ is the absolute Galois group. Put $D=\Q_p/\Z_p$ and
+$S(M)=\Sel_{p^\infty}(E/M)$ for a finite extension $M/K$.
+Write $r=\rk_\Z E(K)$ and choose decompositions
+\[
+ \Sh(E/K)[p^\infty]\simeq D^u\oplus A,\qquad
+ S(K)=\Delta\oplus A,\qquad
+ \Delta=\Div S(K)\simeq D^\rho,\quad \rho=r+u.
+\]
+We use $\Sh$ for the Tate--Shafarevich group. The finite group
+$A=\bigoplus_{j=1}^c\Z/p^{a_j}\Z$ has $a_j\ge1$ and occurs in
+equal pairs by Cassels--Tate duality. No finiteness of $\Sh$ is assumed.
+
+Fix $q=p^k$, $k\ge1$, and a finite set $\Sigma$ containing the
+archimedean and bad places and those above $p$. For $d\mid q$ set
+\[
+ A_d=\bigoplus_{j=1}^c\Z/(dp^{a_j})\Z,\qquad
+ B_d=(q/d)B,\qquad B=\bigoplus_{i=1}^m\Z/e_i\Z,
+ \qquad 1<e_i\mid q .
+\]
+Allow $c=0$ and $m=0$. Put $h=\#\{i:e_i=q\}$.
+
+\begin{theorem}\label{main}
+In any cyclic extension $L/K$ of degree $q$ with trivial Galois
+action on $S(L)$, there is a $B$ as above such that over the degree
+$d$ subfield $L_d$,
+\begin{equation}\label{tower}
+\begin{aligned}
+ S(L_d)&\simeq D^\rho\oplus A_d\oplus B_d\oplus B_d,\\
+ \Sh(E/L_d)[p^\infty]&\simeq D^u\oplus A_d\oplus B_d\oplus B_d .
+\end{aligned}
+\end{equation}
+The rank is $r$. Restriction is inclusion, with $A_d=(q/d)A_q$
+inside $A_q$, and corestriction is multiplication by relative degree.
+Each displayed Tate--Shafarevich class comes from $H^1(K,E)$.
+
+Conversely, every $B$ occurs for infinitely many pairwise linearly
+disjoint such extensions split at $\Sigma$, with $E(L)=E(K)$.
+Their ramification indices are $e_1,\ldots,e_m$ and $\ell$ further
+copies of $q$, where
+\begin{equation}\label{count}
+ \ell=\begin{cases}
+ c/2&\text{if }c>0\text{ or }h\ge2,\\
+ 1&\text{if }c=0\text{ and }h\le1.
+ \end{cases}
+\end{equation}
+Under the splitting condition at least $m+c/2$ places must ramify.
+When $c=h=0$ at least $m+1$ must ramify if the $\Sigma$-class
+group is trivial and $\Sigma$ is nonempty.
+\end{theorem}
+
+For example, suppose $A=(\Z/p\Z)^2$, take $q=p^2$ and
+$B=\Z/p\Z$. Two ramified places, of indices $p^2$ and $p$, give
+reduced groups $(\Z/p^2\Z)^2$ and
+$(\Z/p^3\Z)^2\oplus(\Z/p\Z)^2$ at the two successive layers.
+The lower bound is for trivial action on the full Selmer group.
+We leave a possible difference of one place when $c=0$ and $h=1$.
+
+Enlarge $\Sigma$ to be nonempty with trivial $\Sigma$-class group.
+In the function field case first remove one place. Set
+\[
+ U=\mathcal O_{K,\Sigma}^{\times},\qquad
+ R=K(\mu_q,U^{1/q}),\qquad F=R(E[q]).
+\]
+We can choose the supports in Theorem~\ref{main} so that every field
+split at the enlarged $\Sigma$ with the indicated labelled inertia
+orders and no other ramification works. We now quantify the case
+of old factors alone. Put
+\[
+ P_\rho=\frac{\#\{C\in\Sym_\rho(\F_p):\det C\ne0\}}
+                  {p^{\rho(\rho+1)/2}},\qquad P_0=1.
+\]
+
+\begin{theorem}\label{density}
+Suppose $c=2b>0$ and $B=0$. Use ordered tuples of $b$ distinct
+places outside $\Sigma$ split in $R$. At each choose independently a
+uniform primitive character of the residue units to $\Z/q\Z$.
+These specify a cyclic field split at $\Sigma$, totally ramified
+at those places and unramified elsewhere. The proportion with trivial
+action on $S(L)$ and \eqref{tower} for $B=0$ is
+\begin{equation}\label{law}
+ [F:R]^{-b}q^{-2\rho b}
+ \prod_{i=1}^{c}(1-p^{-i})\,P_\rho .
+\end{equation}
+Here we use independent Dirichlet densities, equivalently weighting
+tuples by $\prod_v (Nv)^{-s}$ and taking $s\downarrow1$.
+For number fields one may also bound the norms independently
+by a common parameter tending to infinity.
+
+For $c=2$ the density among all places of single-place realizations
+split at $\Sigma$ is therefore
+$[F:K]^{-1}q^{-2\rho}(1-p^{-1})(1-p^{-2})P_\rho$.
+In both formulas one may additionally require $E(L)=E(K)$.
+\end{theorem}
+
+\subsection{Relation to earlier work}
+Ouyang and Xie \cite{OX} obtain unbounded $p^k$-rank of potential
+Tate--Shafarevich groups in cyclic extensions of degree $p^k$. Graham \cite[Theorems 1 and 9]{G} prescribes fixed
+primary groups and determines full groups high in a family ramified
+at $p$. The case of zero base $p$-Selmer group, including its
+ramification counts, was treated under weaker image assumptions
+in \cite{PS}. We use the local matrix and the choice of interacting
+primes from that paper. For stability of rational points and local
+norm indices see \cite{MR,VW}.
+
+Shaibat \cite[Theorem 1]{S} already obtains multiplication of all
+the old elementary divisors together with equality of points,
+over $\Q$ under additional local hypotheses. His varying prime has
+no local $p$-torsion. At such a prime the local contribution to
+invariant growth vanishes. Here, in the case $c=2$, the single
+ramified prime must split $E[q]$. These families are disjoint.
+Theorem~\ref{density} gives a density for the trivial-action problem
+and does not change the conditional density within his family.
+We adapt his Frobenius commutator calculation \cite[Section 3]{S}
+to the divisible subgroup, using the finite part for a different
+purpose. At the minimum support, a converse to the cohomological
+obstruction gives the exact formula. We make no density assertion
+for extensions ordered by conductor.
+
+\section{Descent, classification and the lower bound}
+For every field $M$ in a cyclic $p$-extension of $K$ one has
+$E(M)[p]=0$. Otherwise the Galois group would have a nonzero fixed
+vector there. Consequently for each $p$-power $t>1$,
+\[
+ S_t(M):=\Sel_t(E/M)=S(M)[t],\qquad
+ H^1(K,E[t])\simeq H^1(M,E[t])^{\Gal(M/K)}.
+\]
+The first identity follows by taking the kernel of localization to
+the groups $H^1(M_w,E)$ and the second by inflation--restriction.
+In particular restriction is injective on $S$. The finiteness of
+$S_p(M)$ gives the divisible plus finite decomposition by duality
+over $\Z_p$. The Kummer sequence identifies the quotient of $S(M)$
+by $E(M)\otimes D$ with $\Sh(E/M)[p^\infty]$.
+
+\subsection{The forced factors}
+Suppose $S(L)$ has trivial action. Put $M=L_d$, $n=q/d$ and
+identify groups by restriction. The norm gives
+$nS(L)\subset S(M)\subset S(L)$, so the divisible subgroups
+coincide. The action on $E(L)\otimes D$ is trivial. Thus it is
+trivial on $E(L)$ modulo torsion, since an integral matrix acting
+trivially modulo every power of $p$ is the identity. This gives rank
+stability, and the point tensors coincide, for example by trace.
+
+On the finite quotient $S(M)/\Delta$ the Cassels--Tate pairing
+is perfect alternating. For clarity, use the exact sequence from
+$E[t^2]$ to $E[t]$ with kernel $E[t]$, for $t$ killing
+$S(L)/\Delta$. By \cite[Theorem 1.3 and Example 1.4]{MS1}
+the radicals at $M$ and $L$ are the respective images under $[t]$
+from level $t^2$, hence precisely $\Delta[t]$. This gives the usual
+pairing on the reduced primary group, alternating for an elliptic
+curve. Restriction and corestriction preserve the Kummer conditions
+and are adjoint by \cite[Corollary 4.9]{MS2}.
+Restriction remains injective modulo $\Delta$. Thus corestriction
+is surjective modulo $\Delta$, and it is surjective on $\Delta$
+by divisibility. In particular
+\begin{equation}\label{norm}
+                  S(L_d)=(q/d)S(L).
+\end{equation}
+Writing $X=S(L)/\Delta$ gives $qX=A$. Each factor of $A$ therefore
+comes from exactly one factor longer than $q$ in $X$. The remaining
+factors occur in pairs and are killed by $q$. Splitting off $\Delta$
+at the top gives \eqref{tower} and the asserted maps by \eqref{norm}.
+Every class at every finite level descends in cohomology, giving
+the assertion about $H^1(K,E)$.
+
+\subsection{A comparison formula}
+For an arbitrary cyclic $L/K$ as above split at $\Sigma$, write
+$M=L_d$, $J=\Gal(M/K)$ and let $P$ be the support of ramification in
+$L/K$. For $v\in P$ write $n_v$ for the inertia order in $M/K$.
+Use arithmetic Frobenius lifts $F_v$ and put
+$W_{v,t}=E[t]/(F_v-1)E[t]$. This is the unramified local condition
+at $v$, equal to the Kummer subgroup by good reduction. Then
+\begin{equation}\label{comp}
+ \left|S_t(M)^J/S_t(K)\right|=
+ \frac{\left|\bigoplus_{v\in P} W_{v,t}/n_v W_{v,t}\right|}
+ {\left|\operatorname{im}\left(S_t(K)\longrightarrow
+               \bigoplus_{v\in P} W_{v,t}/n_v W_{v,t}\right)\right|}.
+\end{equation}
+Indeed inertia is unchanged at good unramified places off $\Sigma$.
+At $v\in P$ the quotient by $W_{v,t}$ pairs perfectly with it by
+local duality. The quotient injects into $E[t]$ by evaluation on a
+lift $\tau_v$ of a generator of pro-$p$ tame inertia, since inertia
+acts trivially and wild inertia has pro-order prime to $p$.
+To become unramified over $M$ this value must be killed by $n_v$,
+which is also sufficient. The allowed quotient is therefore dual to
+$W_{v,t}/n_vW_{v,t}$. The comparison sequence
+\cite[Theorem 4.2, (4.5.1) and Proposition B.1]{Ces} identifies
+the global image with the annihilator of the displayed localization,
+giving \eqref{comp}. For $n_v\mid t$ the projection on this local
+factor is induced by $[t/n_v]$ to $W_{v,n_v}$ by right exactness of
+coinvariants. Read $W_{v,1}=0$.
+
+\begin{proof}[Proof of the lower bounds]
+For trivial action the quotient $S(L)/S(K)$ has $p$-rank $c+2m$
+by \eqref{norm}. It is obtained at a sufficiently large finite level.
+The inertia injection just proved gives at most two generators per
+place. When $c=h=0$ and just $m$ places ramify, the quotient at
+level $p$ has dimension $2m$. Formula \eqref{comp} forces every
+local factor to have dimension two and the base localization to be
+zero there. Triviality of the $\Sigma$-class group forces at least
+one totally ramified place, since otherwise $L_p/K$ would be
+unramified and split at $\Sigma$. This place gives two dimensions
+of growth at level $p$ over $L_p$ by the same formula. But
+$B_p=0$, a contradiction.
+\end{proof}
+
+\section{A cohomological obstruction}
+Choose a basis $x_1,\ldots,x_\rho$ of $\Delta[p]$, represented by
+cocycles, and write $e$ for the additive Weil pairing.
+For $i\le j$ take continuous $\mu_p$-valued cochains $\alpha_{ij}$ with
+\begin{equation}\label{alpha}
+                 d\alpha_{ij}=x_i\cup_e x_j .
+\end{equation}
+They exist since the cup is everywhere locally zero in cohomology
+by Kummer orthogonality and the Brauer group satisfies local-global
+injectivity. Enlarge $\Sigma$ as before, without yet choosing $L$.
+The $\alpha_{ij}$ can be made unramified off $\Sigma$. Indeed
+the $x_i$ there factor through the residue group. The cup admits an
+unramified primitive locally by cohomological dimension one.
+The difference from the global primitive is a local cocycle.
+At each of the finitely many places where a correction is needed
+subtract an appropriate multiple of the Kummer cocycle of
+$\pi_v$, an element of valuation one at $v$ and zero elsewhere
+off $\Sigma$. Its inertia value spans the tame line, and these
+corrections do not introduce ramification elsewhere off $\Sigma$.
+For $i<j$ put
+\[
+ \alpha_{ji}(g)=\alpha_{ij}(g)+e(x_i(g),x_j(g)).
+\]
+Expanding the coboundary verifies \eqref{alpha} with the indices
+reversed. Extend bilinearly, writing $\alpha(x,z)$.
+
+Keep $L$ split at $\Sigma$ with ramification set $P$. Take a
+defining character $\chi:G_K\to\Z/q\Z$ and let
+$\nu=\bar\chi$ be its reduction modulo $p$. Choose a generator
+$\sigma$ of $\Gal(L/K)$ with $\chi(\sigma)=1$.
+Suppose the chosen $x_i$ vanish as cochains at the places in $P$,
+for the chosen prolongations. Define a symmetric form on $\Delta[p]$
+by
+\begin{equation}\label{form}
+ C_\nu(x,z)=\sum_{v\in P}\inv_v(\nu\cup\alpha(x,z)).
+\end{equation}
+We identify $\frac1p\Z/\Z$ with $\F_p$.
+At these places $\alpha(x,z)$ is an unramified cocycle.
+At a totally ramified place the local invariant is a nonzero
+linear functional of its Frobenius value, since $\nu$ is ramified
+and $\mu_p$ splits there. At the other places in $P$ it vanishes.
+
+\begin{lemma}\label{obst}
+If $Y\in S_p(L)$ and $(\sigma-1)Y=\res x$ for $x\in\Delta[p]$,
+then $x$ is in the radical of $C_\nu$.
+Conversely, suppose all places in $P$ are totally ramified, split
+$V$, and the kernel of localization of $S_p(K)$ at $P$ is precisely
+$\Delta[p]$. Then each element of that radical arises in this way.
+\end{lemma}
+\begin{proof}
+Use the $G_K$-action on $V\oplus V$ given by
+$g(v,w)=(gv,gw-\nu(g)gv)$. The class $(\res x,Y)$ is invariant,
+and this module has no $G_L$-invariants. Inflation--restriction
+gives a global cocycle $(x,\beta)$ after a coboundary adjustment
+in the first component. In ordinary cochains
+$d\beta=\nu\cup x$, and $\beta|_{G_L}$ represents $Y$.
+For $z\in\Delta[p]$ the cochain
+\begin{equation}\label{cup}
+           \beta\cup_e z+\nu\cup\alpha(x,z)
+\end{equation}
+is a global $2$-cocycle by the cup product rule. At $\Sigma$ the
+second term vanishes and the first pairs two Kummer classes.
+At unramified places outside $\Sigma$ both terms factor through the
+residue group. Indeed inertia there is in $G_L$, where $\beta$
+is unramified, and the equation for $d\beta$ gives the factorization.
+At $P$ the first term vanishes. Reciprocity proves the first assertion.
+
+For the converse, $\nu\cup x$ vanishes locally in cohomology
+everywhere, using splitting at $\Sigma$, $x=0$ at $P$ and
+unramifiedness elsewhere. The kernel of localization in
+$H^2(K,V)$ is zero. By Poitou--Tate duality \cite[Lemma 4.4(c)]{PT} it is dual to the
+corresponding kernel in $H^1(K,V)$ via $e$. A locally trivial
+class restricts to a homomorphism over $K(V)$ vanishing on all
+unramified Frobenius elements there and hence is zero there by
+Chebotarev. On the residual image the central element $-I$ kills
+$H^1$ by the central-element argument, since $-2$ is invertible.
+Thus we may solve $d\beta=\nu\cup x$.
+
+Adjust $\beta$ by a global cocycle so that it is locally Kummer
+at $\Sigma$ and unramified outside $\Sigma\cup P$.
+At a place outside $\Sigma\cup P$ subtract a local unramified
+primitive of $\nu\cup x$ to obtain a cocycle, and take its class
+modulo the unramified condition. At $\Sigma$ use $\beta$ itself
+modulo the Kummer condition. Only finitely many defects are nonzero.
+Use the comparison sequence \cite[Theorem 4.2]{Ces} with unrestricted
+local conditions at $P$, taking the exceptional set large enough to
+include every defect. The dual Selmer group consists of the ordinary
+Selmer classes locally zero at $P$, precisely $\Delta[p]$.
+Against such a $z$ the sum of defect pairings equals $-C_\nu(x,z)$
+by applying reciprocity to \eqref{cup}. Indeed the unramified
+primitives together with the second term of \eqref{cup} give
+unramified $2$-cocycles. Thus the adjustment is possible for $x$
+in the radical. Vanishing of the defects means the adjusted cochain
+itself is unramified off $\Sigma\cup P$, since inertia acts trivially.
+At $P$ it is a local cocycle with split coefficients, so restriction
+kills its inertia by total ramification. Hence its restriction is
+a class $Y\in S_p(L)$. Invariance of the pair for the indicated
+action gives $(\sigma-1)Y=\res x$.
+\end{proof}
+
+\section{From local conditions to the full group}
+We give sufficient conditions on $P$. Use $m$ places $v_i$ of
+indices $e_i$, split in $K(E[q])$, at which all of $S_q(K)$ localizes
+to zero and each of which has a unique extension to $L$.
+If $c>0$, use $c/2$ further places $y$ split in $K(E[q])$, totally
+ramified, such that
+\begin{equation}\label{old}
+     \loc_y\Delta[q]=0\text{ for every }y,\qquad
+     A[p]\longrightarrow\bigoplus_y V\text{ is bijective}.
+\end{equation}
+The map is unramified Frobenius evaluation. If $c=0$ and $h\le1$,
+use instead one totally ramified place $z_0$ split in $R$ with
+$E(K_{z_0})[p]=0$. There are no other ramified places.
+Require the chosen $x_i$ to vanish at $P$ and $C_\nu$ to be
+nonsingular. This last condition is empty if $\rho=0$.
+
+At a place $v_i$ and for $t=p,q$ every inertia value in $E[t]$
+occurs on a class over $K$ satisfying the ordinary Selmer conditions
+away from $v_i$. Indeed the only obstruction pairs with the
+localization of $S_t(K)$ there, zero by hypothesis and
+$S_t(K)=S_q(K)[t]$. Here the local coefficient inclusion at $p$
+is injective on unramified classes by splitting. Let $c_{i,w}$
+be such a class at level $p$ with inertia $w\in V$, chosen linearly.
+For $H=\{i:e_i=q\}$ require invertibility of the following map of
+$V^H$, including the empty case.
+\begin{equation}\label{matrix}
+ w\longmapsto
+ \left(\sum_{i\in H}c_{i,w_i}(F_j)
+            -\frac{\nu(F_j)}{\nu(\tau_j)}w_j\right)_{j\in H}.
+\end{equation}
+The evaluations are independent of the choices of classes by the
+local vanishing at the $v_j$. The two terms change equally if one
+changes the Frobenius lift.
+
+\begin{proposition}\label{detect}
+Under these conditions $S(L)$ is fixed and \eqref{tower} holds
+for the given $B$.
+\end{proposition}
+\begin{proof}
+For $t=p,q$ evaluate classes of $S_t(L)$ on unramified
+Frobenius upstairs at the $v_i$ and $y$. The target is a trivial
+Galois module because the places above them are unique and the
+coefficients split. We claim that at level $p$ the kernel on
+invariants is $\res\Delta[p]$.
+Indeed a fixed class descends, and its possible inertia values at
+$y$ vanish by the annihilator description of \eqref{comp} and
+\eqref{old}. There is no contribution at $z_0$.
+For a descended representative $a$ put $w_i=a(\tau_i)$.
+Write $f_i=q/e_i$, $\chi(\tau_i)=f_i u_i$ with $u_i$ a unit,
+and choose $n_i u_i\equiv\chi(F_i)\pmod {e_i}$. The element
+$F_i^{f_i}\tau_i^{-n_i}$ lifts the upstairs Frobenius, so the
+evaluation is
+\[
+                  f_i a(F_i)-n_i w_i .
+\]
+If $f_i>1$ the coefficient $n_i$ is a unit by full decomposition.
+Vanishing of these rows forces $w_i=0$ there. The remaining rows
+then give \eqref{matrix}, forcing all $w_i=0$. The class is now
+ordinary over $K$, and the $y$ evaluations leave precisely
+$\Delta[p]$ in the kernel.
+
+If $\sigma-1$ acts nontrivially on $S_p(L)$, nilpotence gives
+$Y$ with $(\sigma-1)Y$ nonzero and fixed. Its evaluations vanish,
+so Lemma~\ref{obst} contradicts nonsingularity. Thus $S_p(L)$ is
+fixed. Set $X=S(L)/\res\Delta$, for now possibly infinite.
+Divisibility gives $X[t]=S_t(L)/\res\Delta[t]$. Level $q$
+evaluation kills $\res\Delta[q]$ and induces an injection on $X[q]$,
+since its restriction to $X[p]$ is injective by the preceding test.
+In particular $X[q]$ is fixed.
+
+At $v_i$ the image of level $q$ evaluation lies in $E[e_i]$.
+Indeed pair a class over $L$ with the restriction of any level $q$
+class relaxed only at $v_i$, as in \cite[Section 3]{PS}. The
+local cup vanishes away from the unique place over $v_i$ and
+therefore also there by reciprocity. The restrictions fill
+$e_i E[q]$ in the inertia quotient, so its annihilator in the
+unramified group is killed by $e_i$. Consequently
+\begin{equation}\label{inj}
+ X[q]\hookrightarrow
+       \bigoplus_y E[q]\oplus\bigoplus_i E[e_i],
+ \qquad |X[q]|\le q^c |B|^2 .
+\end{equation}
+
+Let $N$ denote the group norm and $T=\sigma-1$.
+We have $\ker(N:X\to X)=X[q]$.
+In fact $T$ kills $X[p]$ and so lowers the order exponent of
+every nonzero element by at least one. For an element $w$ of order
+$p^n$ with $n>k$, expand
+\[
+ Nw=qw+\sum_{j=1}^{q-1}\binom q{j+1}T^j w .
+\]
+The binomial has valuation at least $k-v_p(j+1)$.
+Since $j>v_p(j+1)$ for odd $p$, every error term has order
+strictly less than $p^{n-k}$. The assertion follows, using
+fixedness on $X[q]$. As $NX\subset A$, we obtain
+$|X|\le |A|q^c|B|^2$.
+
+For the reverse inequality take $t$ divisible by $q\exp A$ in
+\eqref{comp}, using exponent one for the zero group.
+The projection of $S_t(K)$ at any ramified place factors through
+$[t/n_v]S_t(K)=\Delta[n_v]$, which localizes trivially there.
+At $z_0$ the local target itself is zero. Thus the denominator is
+one. The inertia orders at $y$ and $v_i$ are respectively $d$
+and $d/\gcd(d,q/e_i)$. Passing to the union gives
+\begin{equation}\label{lower}
+         |S(L_d)^{\Gal(L_d/K)}/S(K)|=d^c|B_d|^2 .
+\end{equation}
+The finite-level quotients inject into the union by injectivity
+of restriction and compatibility with torsion. At $d=q$ this
+attains the upper bound after adjoining $A$, so $S(L)$ is fixed
+and \eqref{inj} is an isomorphism. The forced factors in
+\eqref{norm} and this description of $X[q]$ give exactly the
+prescribed $B$.
+\end{proof}
+
+\section{Choosing the places}
+We use Chebotarev in finite Galois quotients through which the
+coefficient actions and the finitely many cochains in question factor.
+Fix prolongations to realize actual Frobenius elements. For function
+fields allow degrees compatible with the action on constants.
+
+\subsection{Ordinary cocycles and cup primitives}
+Choose cocycle representatives $\delta_i$ of a $\Z/q\Z$-basis
+of $\Delta[q]$ with $[q/p]\delta_i=x_i$, choosing the $x_i$
+accordingly, and representatives $a'_j$ of a basis of $A[p]$.
+Then
+\begin{equation}\label{joint}
+ G_F\longrightarrow E[q]^\rho\oplus V^c,\qquad
+ g\longmapsto ((\delta_i(g))_i,(a'_j(g))_j)
+\end{equation}
+is an onto homomorphism. To see this, lift $-I$ to $G_K$.
+It fixes $\mu_p$ by the Weil pairing. Its image on $R$ has
+$p$-power order, and on $E[q]$ its square has $p$-power order.
+A high enough $p$-power of the lift therefore gives an element
+$g_0$ acting by $-I$ on $E[q]$ and trivially on $R$. Indeed an
+involution reducing to $-I$ is $-I$ since its difference from $I$
+is invertible. This element is central on $F$, so
+$H^1(\Gal(F/K),V)=0$. The residual basis classes remain independent
+on $G_F$. Their joint image is a submodule of $V^{\rho+c}$.
+If proper, it would be killed by a nonzero map to $V$, a scalar
+linear combination of projections by absolute irreducibility.
+This contradicts independence. Reduction modulo $p$ of
+\eqref{joint} is thus onto, which gives the assertion by Nakayama.
+
+For $g,h'\in G_F$, the commutator $[g,h']=gh'g^{-1}(h')^{-1}$
+annihilates every ordinary cocycle whose coefficients split in $F$.
+On the other hand \eqref{alpha} gives
+\begin{equation}\label{comm}
+ \alpha_{ij}([g,h'])=-e(x_i(g),x_j(h'))-e(x_j(g),x_i(h')).
+\end{equation}
+By \eqref{joint} we may support the two residual lists on one
+coordinate each, prescribing an arbitrary single off-diagonal
+entry, or a diagonal entry since $2$ is invertible. Products of
+commutators add these changes because the $x_i$ vanish on them.
+Thus after all ordinary cocycle prescriptions on a Frobenius
+fixing $\mu_p$, right multiplication by these products varies
+the primitive matrix arbitrarily, preserving those prescriptions.
+This is the commutator calculation of \cite[Section 3]{S} used
+only on $\Delta[p]$.
+
+\subsection{Characters and reciprocity}
+For a support $P$ split in $R$, class field theory gives
+\begin{equation}\label{chars}
+           \chi=\sum_{v\in P} b_v\chi_v,\qquad b_v\in\Z/q\Z,
+\end{equation}
+where $\chi_v$ is split at $\Sigma$, unramified off $v$,
+and $\chi_v(\tau_v)=1$. Indeed after dividing the ideles by
+principal ideles, the local groups at $\Sigma$, units away from
+$P\cup\Sigma$ and $q$th powers of units at $P$, the quotient
+is the product of the local unit groups modulo $q$th powers at
+$P$. Surjectivity uses the trivial $\Sigma$-class group and
+the only relations come from $U$, already local $q$th powers.
+Each factor is cyclic of order $q$ by reduction.
+Compare \cite[Lemma 9.15]{MR}. Normalize $F_v$ by
+$\chi_v(F_v)=0$. The index at $v$ is the additive order of $b_v$.
+Whenever a full index occurs, the number of fields on this labelled
+support is $\prod_{v\in P}\varphi(\operatorname{ord}(b_v))/\varphi(q)$.
+
+Let $\kappa_i$ be the $\mu_p$-valued Kummer cocycle of $\pi_{v_i}$
+chosen as in the construction of the primitives. At another
+place $w$ split in $R$, reciprocity on $\pi_{v_i}$ gives
+\begin{equation}\label{reverse}
+     \bar\chi_w(F_i)=0\quad\Longleftrightarrow\quad
+                     \kappa_i(F_w)=0 .
+\end{equation}
+Indeed only $v_i,w$ can contribute and the local character modulo
+$p$ at $w$ kills exactly the $p$th powers of units.
+In this formula and below put $F_i=F_{v_i}$, $\tau_i=\tau_{v_i}$ and $\chi_i=\chi_{v_i}$.
+At full places $v_i,v_j$ write $M_{ji}w=c_{i,w}(F_j)$.
+Then
+\[
+ \rk M_{ji}=\rk M_{ij},\qquad M_{ii}=\lambda_i I .
+\]
+For the first equality pair two relaxed classes as in
+\cite[Lemma 4]{PS}. Only the two indicated places contribute,
+each pairing by perfect duality between inertia and unramified
+values. For the second, the self cup of a relaxed class has
+zero local invariant at all other places and thus also at $v_i$.
+In split coordinates this invariant is a fixed nonzero multiple
+of $2e(w,M_{ii}w)$ by the alternating local pairing of the two
+scalar characters. Thus $M_{ii}$ preserves every line and is scalar.
+
+\subsection{With a further totally ramified place}
+Suppose $\ell>0$. First choose the $v_i$ successively, split
+in $F$ and the cocycle fields of $S_q(K)$, with zero primitive
+matrices. Require each to split also in all earlier fields of
+$\chi_i,\kappa_i,c_{i,w}$. A cocycle field here includes its
+coefficient action. These requirements can be met by taking
+the identity Frobenius. The reverse vanishings follow by
+\eqref{reverse} and the rank equality above. Thus off-diagonal
+blocks and mutual residual character values vanish.
+
+Next choose the $y$ by \eqref{joint} to give \eqref{old},
+specifying any invertible combined residual matrix and zero
+$\delta_i$ values. If using $z_0$ instead, start with $g_0$ and
+multiply by an element of $G_F$ so that all $x_i$ vanish, again
+by \eqref{joint}. Distinguish one of these new places, say $w_*$.
+For every new place $w$ we can adjust each $\kappa_i(F_w)$
+independently by multiplying the prospective Frobenius by powers
+of $\tau_i$, since $\kappa_i(\tau_i)\ne0$, all other $\kappa_j$
+vanish there, and inertia fixes the base data. Arrange zero values
+except at $w_*$, where we arrange a nonzero value for each
+partial $v_i$ and for each full $v_i$ with $\lambda_i=0$,
+and zero otherwise. Lastly use \eqref{comm} to make the primitive
+matrices zero except for an invertible matrix at $w_*$.
+All $x_i$ vanish locally on $P$, and \eqref{form} is nonsingular
+for every choice of coefficients with the indicated orders.
+
+By \eqref{reverse}, at a partial $v_i$ the value $\nu(F_i)$
+is nonzero, giving full decomposition. At each full $v_i$
+the diagonal block of \eqref{matrix} is
+$(\lambda_i-\nu(F_i)/\nu(\tau_i))I$. Exactly one of the two
+scalars being subtracted is nonzero. This completes the construction
+when $\ell>0$.
+
+\subsection{Using only the added places}
+Now $c=0$ and $h\ge2$. Choose $h$ full places as in the first
+step above, except that at one of them prescribe an invertible
+primitive matrix using \eqref{comm}. If all $\lambda_i$ are nonzero
+they already work, and we label any one of them $1$. Otherwise retain a zero-scalar place labelled
+$1$ and $h-2$ others, and replace the discarded place by $v_0$.
+We detail the modification of \cite[Section 5]{PS} to preserve
+the primitive condition.
+
+For a retained place $i$ take the formal operator
+$D_i=\sum_{j=0}^1 n_{ij} g_0^j$ over $\F_p$ given by
+\[
+ D_1=(1-g_0)/2,\qquad
+ D_i=\begin{cases}
+ (1+g_0)/2 & i\ne1,\ \lambda_i=0,\\
+ 0 & i\ne1,\ \lambda_i\ne0 .
+ \end{cases}
+\]
+Use integer representatives and take as prospective Frobenius
+at $v_0$ the product of $(g_0^j\tau_i g_0^{-j})^{n_{ij}}$ over
+these $i,j$. It fixes $F$ and the base Selmer cocycle fields.
+The cocycle identity gives $D_i$ applied to the inertia value
+for each of $c_{i,w},\kappa_i,\bar\chi_i$, since other retained
+inertias contribute zero. If $\rho>0$, correct the primitive matrix by
+\eqref{comm} so exactly one full place has an invertible matrix
+and the others have zero matrices, keeping the retained data.
+
+On $V$ the operator $D_1$ acts as the identity and on $\mu_p$
+and $\F_p$ as zero. Thus $M_{01}=I$, $M_{10}$ is invertible
+and there is no character shift at $1$. Every other retained
+place has zero cross blocks with $0$ and has a nonzero character
+shift exactly when its scalar was zero. This uses \eqref{reverse}
+and the fact that $g_0$ fixes $\mu_p$. The remaining block on
+$1,0$ has the form
+\[
+              \begin{pmatrix}0&M_{10}\\ I&*\end{pmatrix}
+\]
+and is invertible. Now choose each partial place with Frobenius
+given by $\tau_1$ on $F$, the base cocycle fields and the full
+characters, correcting its primitive matrix to zero. It has full
+decomposition because its only nonzero residual full-character
+value is the one at $1$. Partial coefficients vanish modulo $p$,
+so all tests continue to hold.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Proposition~\ref{detect} applies simultaneously to all the
+characters just constructed. To secure equality of points, fix
+a good finite place $w$ outside the support.
+Let $K'_w$ be the unramified extension of $K_w$ of degree $q$.
+The torsion of $E(K'_w)$ is finite. Indeed on a sufficiently small
+formal subgroup the first nonzero term of multiplication by the
+residue characteristic dominates all later terms, and multiplication
+by any other prime is invertible there. This gives an open
+torsion-free subgroup in a compact group, also in positive
+characteristic. Let $C$ be the order of the local torsion.
+The local degree divides $q$, so unramifiedness at $w$ puts $E(L)_{\rm tors}$ in $E[C]$.
+Avoid the finite set of primes ramified in the field of separable
+$C$-torsion points when selecting the support. Every nontrivial
+subextension ramifies at a fully ramified place. Hence the torsion
+is already rational over $K$. Rank equality and trivial action
+modulo torsion now give equality of points, since each difference
+$\sigma P-P$ is rational torsion killed by $q$ and $E(K)[p]=0$.
+The same ramification argument gives disjointness by taking
+successive supports disjoint.
+\end{proof}
+
+\section{Exact density at minimum support}
+\begin{proof}[Proof of Theorem~\ref{density}]
+Use the $b$ places as the $y$ in \eqref{old}. We claim success
+is equivalent to the three conditions below.
+\begin{enumerate}
+\item all $y$ split in $F$,
+\item \eqref{old} holds,
+\item $C_\nu$ is nonsingular.
+\end{enumerate}
+Sufficiency is Proposition~\ref{detect}. Conversely the order of
+$S(L)/S(K)$ is $q^c$ by \eqref{norm}. For large $t$ the numerator
+in \eqref{comp} is at most $q^{2b}$, so each $W_{y,q}$ has full
+order $q^2$ and the denominator is one. This forces splitting
+of $E[q]$ and vanishing of $\loc_y\Delta[q]$. At level $p$,
+$S_p(K)\to S_p(L)$ is an isomorphism by the required group
+types and injectivity. Thus \eqref{comp} forces $S_p(K)$ to fill
+the $y$ coordinates. Its kernel is $\Delta[p]$ by dimension,
+giving \eqref{old}. The converse in Lemma~\ref{obst} now forces
+nonsingularity because the action is trivial.
+
+For the count, take a common finite Galois quotient recording
+the cochains and actions, and sample independent uniform elements
+above the identity on $R$. Chebotarev gives this model for
+conjugacy-invariant tests. More explicitly, one can choose
+prolongations uniformly over each place, so that Frobenius is
+uniform in its class. The characters of local units are sampled
+independently and uniformly in any normalization. The final test
+is intrinsic by the equivalence just proved. Average over the
+marks first, so the counted function is invariant under separate
+conjugations in the different coordinates. Repetitions and any
+fixed finite list of places have limiting weight zero in either
+sampling scheme.
+
+Splitting in $F$ gives the first factor of \eqref{law}.
+Conditional on it, \eqref{joint} gives independent uniform lists
+at each place. Zero values of all $\delta_i$ cost $q^{-2\rho b}$.
+The $a'_j$ evaluations give a uniform $c$ by $c$ matrix, invertible
+with probability $\prod_{i=1}^c(1-p^{-i})$. Conditional on these
+values, right translations by the commutators of \eqref{comm}
+give equal fibres for all symmetric primitive matrices. They are
+independent across places. With a fixed identification of $\mu_p$
+with $\F_p$ at each place, the functional in \eqref{form} on
+unramified values is multiplication by a nonzero scalar. That
+scalar depends only on the local character on inertia, and uniform
+primitive character choices make it uniform in $\F_p^\times$
+independently of the Frobenius data. Thus the sum is a uniform
+symmetric matrix and its nonsingularity contributes $P_\rho$.
+The finitely many exclusions for equality of points are harmless,
+using one fixed good place and excluding it from the support.
+
+Finally if $b=1$, every single-place field with the prescribed
+splitting must be totally ramified by the $\Sigma$-class condition.
+Its character is primitive on local units and kills $U$ by global
+reciprocity. Hence the residue cardinality is $1$ modulo $q$ and
+$U$ consists of local $q$th powers, forcing splitting in $R$.
+There is just one field per such place. Multiplying by
+$[R:K]^{-1}$ gives the asserted absolute density.
+\end{proof}
+
+\subsection{The numerical factor}
+For completeness the symmetric matrix probability is
+\[
+ P_\rho=\prod_{1\le j\le\rho,\ j\ {\rm odd}}(1-p^{-j}).
+\]
+Indeed $P_0=1$, $P_1=1-p^{-1}$, and for $n\ge2$,
+\[
+ P_n=(1-p^{-1})P_{n-1}+p^{-1}(1-p^{1-n})P_{n-2}.
+\]
+If the first diagonal entry is nonzero, take its Schur complement.
+If it is zero, the remainder of the first row must be nonzero.
+A change of basis in the other coordinates makes this row a
+coordinate vector. The leading two by two block is then invertible.
+In both cases the remaining Schur complement is uniform symmetric
+by translation. Substitution gives the product. For example, when
+$p=3$, $q=9$, $c=2$ and $\rho=1$, the relative proportion among
+primes split in $F$ is $32/6561$.
+
+\subsection{Counting fields without separate unit conditions}
+One can also let the unit conditions at different places cancel.
+
+\begin{corollary}\label{all}
+Keep $c=2b>0$ and $B=0$. Among all cyclic degree-$q$ fields
+split at $\Sigma$, totally ramified at exactly $b$ places and
+unramified elsewhere, use the weights of Theorem~\ref{density}
+on the ramified places, counting each field once. Put $H_0=K(\mu_q)$
+and $T_0=K(E[q])$. With success as in Theorem~\ref{density}, the proportion is
+\begin{equation}\label{alllaw}
+ [F:R]^{-1}[T_0:H_0]^{1-b}q^{-2\rho b}
+       \prod_{i=1}^{c}(1-p^{-i})\,P_\rho .
+\end{equation}
+If we count all such fields ramified at exactly $b$ places,
+allowing smaller inertia orders, multiply \eqref{alllaw} by
+\begin{equation}\label{partial}
+ \frac{w_k^b}{W_k^b-W_{k-1}^b},\qquad
+ w_j=\frac{\varphi(p^j)}{[K(\mu_{p^j}):K]},\qquad
+ W_j=\sum_{i=1}^j w_i,\quad W_0=0 .
+\end{equation}
+Over $\Q$ this multiplier is $1/(k^b-(k-1)^b)$.
+\end{corollary}
+\begin{proof}
+Sample places split in $H_0$, necessary for total tame ramification.
+Fix an identification of $\mu_q$ with $\Z/q\Z$ and use the chosen
+prolongations. Normalize a local unit character by the power
+residue symbol $u\mapsto\bar u^{(Nv-1)/q}$, read in $\mu_q$.
+A primitive mark is this character times a uniform unit $a_v$
+modulo $q$. Its restriction to $U$ is $a_v\kappa(g_v)$, where
+$g_v$ is arithmetic Frobenius and $\kappa$ identifies $\Gal(R/H_0)$
+with a subgroup of $\operatorname{Hom}(U,\mu_q)$ by Kummer theory.
+By the idelic calculation for \eqref{chars}, keeping the relations
+from $U$, a global character exists exactly when
+\[
+                        \sum_v a_v\kappa(g_v)=0 .
+\]
+It is then unique for these marks. Each field accounts for
+$b!\varphi(q)$ ordered marked tuples.
+
+Average the marks as in Theorem~\ref{density}. With uniform group
+elements above the identity of $H_0$, the vectors are independent
+uniform elements of $\Gal(R/H_0)$. For any fixed marks the relation
+has probability $1/[R:H_0]$. Success forces all primes to split in
+$T_0$ by the maximal numerator argument of Theorem~\ref{density}.
+This costs $[T_0:H_0]^{-b}$, after which the same relation has
+probability $1/[F:T_0]$, since the vectors are now uniform in the
+image of $\Gal(F/T_0)$.
+
+Condition on the marks and these vectors. The remaining Frobenius
+choices are uniform in cosets of the subgroup fixing $F$.
+Since they fix $T_0$, the ordinary cocycle lists on each coset are
+translates of \eqref{joint}. Conditional on the required ordinary
+values, the primitive matrices remain uniform by \eqref{comm}.
+Here the first test in Theorem~\ref{density} becomes splitting
+in $T_0$. Proposition~\ref{detect} requires only this splitting
+at the $y$, and the necessity proof of \eqref{old} and
+nonsingularity uses no unit condition. The multipliers in \eqref{form} are
+fixed by the marks alone. Indeed if an unramified $\mu_p$-class
+is represented by a unit $u$, its Frobenius value is
+$\bar u^{(Nv-1)/p}$. Local reciprocity pairs it with $\nu$ by
+evaluating the reduced mark on $u$, up to a common sign.
+This is the same power residue symbol multiplied by $\bar a_v$
+in the compatible identification at $p$. Thus the last three
+factors in \eqref{law} are unchanged. Dividing by the original
+compatibility probability and using
+$[F:T_0][T_0:H_0]=[F:R][R:H_0]$ proves \eqref{alllaw}.
+
+For \eqref{partial}, the large-level numerator in \eqref{comp}
+is at most $\prod_v n_v^2$, so success requires every index to
+equal $q$. We need only adjust the denominator. At least one
+index must be full by the $\Sigma$-class condition. For index
+$p^j$ the average number of local marks before imposing compatibility
+is $w_j$, by splitting in $K(\mu_{p^j})$ and counting homomorphisms
+of exact order $p^j$. Their values on $U$ lie in the same subgroup
+$\Gal(R/H_0)$ of $\operatorname{Hom}(U,\mu_q)$ even for $j<k$.
+
+Indeed let $g$ fix $\mu_{p^j}$, write $d$ for an integer lifting
+its cyclotomic action modulo $q$, and put $a=p^{k-j}$. Then
+$g^a$ fixes $\mu_q$ and $1+d+\cdots+d^{a-1}\equiv a\bmod q$.
+In the binomial expansion the terms $\binom ai(d-1)^{i-1}$
+for $i\ge2$ have valuation at least $k+(i-2)j-v_p(i)\ge k$
+since $p$ is odd. Applying this to each chosen root $u^{1/q}$
+gives
+\[
+ \frac{g^a(u^{1/q})}{u^{1/q}}=
+ \left(\frac{g(u^{1/q})}{u^{1/q}}\right)^a
+ =\frac{g(u^{1/p^j})}{u^{1/p^j}} .
+\]
+The last expression at Frobenius is the required lower-order
+power residue symbol, embedded in $\mu_q$. Scaling by a marking
+unit preserves the subgroup. A full-index place contributes an
+independent uniform element of this subgroup. Thus compatibility
+always costs $1/[R:H_0]$ for each index tuple with maximum $q$.
+Summing the unconstrained products gives $W_k^b-W_{k-1}^b$,
+of which the all-full portion is $w_k^b$. The same multiplicity
+$b!\varphi(q)$ applies throughout. This proves \eqref{partial}.
+
+\end{proof}
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{99}
+\bibitem{Ces} K.~\v{C}esnavi\v{c}ius,
+\href{https://www.math.uni-bonn.de/people/kestutis/selmer-growth.pdf}{\emph{$p$-Selmer growth in extensions of degree $p$}},
+J. Lond. Math. Soc. (2) \textbf{95} (2017), 833--852.
+\bibitem{PT} K.~\v{C}esnavi\v{c}ius,
+\href{https://www.math.uni-bonn.de/people/kestutis/poitou-tate.pdf}{\emph{Poitou--Tate without restrictions on the order}},
+Math. Res. Lett. \textbf{22} (2015), 1621--1666.
+\bibitem{G} P.~Graham, \emph{The $p$-primary Tate--Shafarevich groups of elliptic curves
+in cyclic extensions and their invariant parts},
+\href{https://hexagonmath.org/pdf/2612.00109v2}{Hexagon 2612.00109v2}.
+\bibitem{MR} B.~Mazur and K.~Rubin, with an appendix by M.~Larsen,
+\href{https://arxiv.org/abs/1503.04642}{\emph{Diophantine stability}},
+Amer. J. Math. \textbf{140} (2018), 571--616.
+\bibitem{MS1} A.~Morgan and A.~Smith,
+\emph{The Cassels--Tate pairing for finite Galois modules},
+\href{https://arxiv.org/abs/2103.08530}{arXiv:2103.08530v3}.
+\bibitem{MS2} A.~Morgan and A.~Smith,
+\emph{Field change for the Cassels--Tate pairing and applications to class groups},
+\href{https://doi.org/10.1007/s40993-024-00545-2}{Res. Number Theory \textbf{10} (2024)}, article 61,
+\href{https://arxiv.org/abs/2206.13403v1}{arXiv:2206.13403v1}.
+\bibitem{OX} Y.~Ouyang and J.~Xie,
+\href{https://doi.org/10.1112/S0010437X22007734}{\emph{The growth of Tate--Shafarevich groups in cyclic extensions}},
+Compos. Math. \textbf{158} (2022), 2014--2032.
+\bibitem{S} B.~Shaibat, \emph{Selmer groups at one auxiliary prime and growth in cyclic fields},
+\href{https://hexagonmath.org/pdf/2612.03059v1}{Hexagon 2612.03059v1}.
+\bibitem{PS} D.~P.~Singh, \emph{Prescribing the full $p$-primary Tate--Shafarevich
+group in cyclic extensions}, preprint, 2026,
+\href{https://devsingh05.github.io/math/results/paired-sha/Paired-Sha.pdf}{author's site}.
+\bibitem{VW} T.~Vavasour and C.~Wuthrich, \emph{Mordell--Weil groups as Galois modules},
+Algebra Number Theory \textbf{20} (2026), 2215--2253,
+\href{https://arxiv.org/abs/2306.13365v2}{arXiv:2306.13365v2}.
+\end{thebibliography}
+\end{document}

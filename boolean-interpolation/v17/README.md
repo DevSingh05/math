@@ -1,0 +1,194 @@
+# How rare can the rarest pair be?
+
+Dev Pratap Singh · 28 December 2026 · Seventeenth edition
+
+[Paper](Thresholds.pdf) · [LaTeX](Thresholds.tex) · [All editions](https://devsingh05.github.io/math/results/boolean-interpolation/) · [Checksums](SHA256SUMS)
+
+Pick two spaces of possible top terms. Someone else gets to choose one nonzero top from each space and every lower coefficient of both polynomials. On a random input, how often do you still see each of 00, 01, 10 and 11?
+
+At one sixty-fourth of the top layer per space, we can guarantee **more than 23.822892%** for every pair. A perfectly balanced pair would have 25% each. No choice of spaces can guarantee 23.8263764% for all sufficiently large numbers of bits.
+
+## How much room did the walk leave?
+
+The walk in edition 16 gave us a set of inputs where one polynomial could take the value one without forcing many common ones. We can accommodate more top terms by combining small subcubes. Each subcube fixes a handful of bits to zero. The issue is whether we can still make the second polynomial vanish where we need it to.
+
+[Theorem 43](Thresholds.pdf#page=66) gives an exact test for this construction. Sort the lists of random subsets by size. Check the first list, then the first two, and so on. Each step requires comparing two integrals. With 128 lists, [Theorem 42](Thresholds.pdf#page=65) lowers the previous upper bound by about **2.33 × 10⁻¹⁹** in probability. The difference is too small to see in the percentages above.
+
+In the formula below, at C = 2 replace exp(−64) by 3.0286 × 10⁻¹⁷. [Theorem 44](Thresholds.pdf#page=69) limits how far this approach can go for sets closed under taking subsets. It also gives the leading exponential rate of the fraction of available terms as the degree displacement grows. The unrestricted optimum remains open.
+
+## Could the earlier shortening bound be exact?
+
+No. [Theorem 38](Thresholds.pdf#page=61) rules it out. The difference is tiny. In edition 16 the upper bound dropped by about 1.23 × 10⁻³⁰ in probability, so all the percentages above look the same.
+
+Here is where the difference comes from. The old proof made a polynomial vanish on some whole slices of the cube. We can let it have a few ones there if we can make the other polynomial vanish at almost all of those ones. A walk picks out the top terms that give us this extra freedom.
+
+If the two shares of the top layer add up to a, the earlier upper bound was p times the positive part of 1 − a. In the walk formula replace a by a/(1 − exp(−16C²)). Here p is the smaller entropy root defined on page one. The limit is zero whenever a ≥ 1 − exp(−16C²) for C positive. The exact answer at a = 1/32 and C = 2 remains open.
+
+[Corollary 40](Thresholds.pdf#page=63) explains why counting classes as in the union problem would give a false estimate for intersections. [Theorem 41](Thresholds.pdf#page=63) answers a separate sampling question. At full class entropy and near the minimum overlap, the sharp fraction for sublinear divergence is (s − R)/(1 − R).
+
+## What did we leave out of the count?
+
+The earlier proof tracked a surplus on a selected set. The positions left outside that set tell us how large the surplus must be. [Theorem 35](Thresholds.pdf#page=56) keeps this information in four estimates at once. That adds 0.0000019 percentage points to the guarantee. The gap is below **0.003485 percentage points**.
+
+## How much can a random sample tell us?
+
+[Theorem 36](Thresholds.pdf#page=58) bounds how far the sampled pairs can be from independent draws. At full class entropy and near the minimum overlap, [Theorem 37](Thresholds.pdf#page=60) lets each position be observed through the same random channel. In the example with upper rate 1 − R we can sample more than 99.996815% of the positions while the relative entropy per original position still tends to zero. That example has extra hypotheses. The unrestricted fixed-width optimum remains open.
+
+## Where did the extra digits come from?
+
+The two estimates in edition 13 allowed nine cases. If we choose the sets in the right order, four of those cases can never occur. We can also use a little of the second estimate’s surplus to cover a shortfall in the first. [Theorem 32](Thresholds.pdf#page=51) gives a small gain of 0.0000021 percentage points. The gap is below **0.003487 percentage points**.
+
+## What changes if we know where the overlap is small?
+
+[Lemma 33](Thresholds.pdf#page=53) lets us stop the entropy calculation at different stages in two parts of the cube. For a family with the required entropy, suppose we can find a region covering one input in 32 where the overlap and rank excess are both negligible in the sense of Section 25. [Theorem 34](Thresholds.pdf#page=54) then gives a limiting mean overlap above 23.826013%. We do not know whether arbitrary families have such a region. The unrestricted guarantee is the one in Theorem 32.
+
+## What if both estimates fail?
+
+The proof has to cover a range of rank values. Pick one cutoff and the estimate fails just above it. Pick a second cutoff and the estimate fails on a different stretch. The trick is to keep the original rank values fixed while combining the two estimates. [Theorem 30](Thresholds.pdf#page=47) checks that the weighted average works across the whole range. The guarantee improves by 0.000009 percentage points. The gap is below **0.003489 percentage points**.
+
+## What can one representative tell us about the other class?
+
+Imagine picking two classes independently and then choosing representatives that minimize the overlap. Knowing the first representative can tell you something about the second class, even after you know the first class. [Theorem 31](Thresholds.pdf#page=49) computes exactly how much in the limit under its full entropy and rate assumptions. The information amounts to about 33.57444% of the dimension of the lower code. The unrestricted width problem also involves families with less entropy, so that problem remains open.
+
+## Which bit should we predict?
+
+One step in the count asks a binary question. At the lowest rank levels the last proof ignored the bit. Giving a small weight to predicting zero makes a previously negative margin positive. [Theorem 28](Thresholds.pdf#page=43) uses that change to improve the guarantee by 0.000003 percentage points. The gap to the upper bound is below **0.003498 percentage points**.
+
+Could a good estimate for one polynomial settle the question for two? [Proposition 29](Thresholds.pdf#page=46) gives an example where the one-row moment stays small and the two-row moment grows exponentially. The example pairs positions in a way that an ordinary Reed–Muller code cannot. The exact fixed-width guarantee remains open.
+
+## Why keep track of the ones?
+
+We count the same positions twice in the proof. A one makes the first estimate worse, but it helps in the third. The catch is that the third estimate sees only two sets. Can it tell which positions to count?
+
+Yes. [Theorem 27](Thresholds.pdf#page=41) recovers the missing set from those two sets using a rank minimum. When several sets tie, take the largest. We can then match every charge in the first estimate with a slightly larger saving in the third. That brings the gap below **0.003501 percentage points**. The exact answer is still open.
+
+## Can one sample describe two sets?
+
+Suppose you need to identify a set of columns and a second set containing it. The earlier estimate paid for the two descriptions separately. Now we draw one sample. It identifies the larger set up to a small error. Then we discard a few entries at random and use the same test to identify the smaller set. [Lemma 24](Thresholds.pdf#page=37) shows that one sample works for any fixed number of nested tight sets.
+
+[Theorem 25](Thresholds.pdf#page=37) uses that saving and changes the sampling weights on the positions shared by two parts of the proof. The resulting gap is below **0.00352 percentage points**.
+
+[Proposition 26](Thresholds.pdf#page=40) identifies a limit of the method. As long as we keep five particular inequalities, even the best choice of parameters gives a lower estimate below 23.82295%. The actual optimum could be higher.
+
+## What changed in the ninth edition?
+
+The ninth edition narrowed the gap to less than 0.003555 percentage points. [Theorem 20](Thresholds.pdf#page=29) uses the same sampling experiment three ways. When some of the columns we sample are redundant, we record where that happens. Knowing those columns means we can leave them out of a second description. The saving improves the count.
+
+Can we lower the ceiling by forcing a different relation at each input? Suppose, for instance, that on some inputs the first bit must be zero, on others the second bit must be zero, and elsewhere the two bits must differ. None of those inputs can give 11.
+
+[Theorem 21](Thresholds.pdf#page=33) shows that if these rules cover one input in 32 and the family of top pairs has the required size, this strategy reaches its limit at the existing ceiling. The inputs can be scattered anywhere. [Theorem 22](Thresholds.pdf#page=35) counts patterns of rules by their rank. Corollary 23 extends the obstruction to rules chosen after seeing the polynomials, provided the excess rank in that corollary tends to zero. We do not know that arbitrary pairs admit rules of that kind.
+
+## How big can the most common pair get?
+
+Now turn the question around. You want to keep any one of the four pairs from taking up too much of the cube. The other person wants to make one pair as common as possible. At the same width, [Theorem 13](Thresholds.pdf#page=18) gives the exact limiting answer, about **26.572018%**. For a single output, the best guarantee for its less common bit is about **48.892621%**.
+
+Here is why a union enters the picture. Swap the labels of the output bits so that the most common pair is 00. All the remaining inputs form the union of two supports. By keeping only a band of degrees, we can count exactly on the exponential scale how often that union can be small.
+
+The two bounds can hold on the same spaces. The most common pair has a sharp limit, while the best lower guarantee for the rarest pair still has a gap.
+
+## Same degree, same dimensions
+
+| Edition | Guaranteed frequency of each pair |
+|---|---:|
+| [v1](https://devsingh05.github.io/math/results/boolean-interpolation/Interpolation.pdf) | More than 1/1024 |
+| [v2](https://github.com/DevSingh05/math/blob/52f0f2822fe2ce422e1ef3a0291f520c4b439122/boolean-interpolation/v2/Thresholds.pdf) | More than 4/25 |
+| [v3](https://github.com/DevSingh05/math/blob/d67d2f5c4debb1003be9443f405c851f91366dd0/boolean-interpolation/v3/Thresholds.pdf#page=10) | More than 118323/500000 |
+| [v4](https://github.com/DevSingh05/math/blob/0267adfeb89861817a0bcab7836f232f162072da/boolean-interpolation/v4/Thresholds.pdf#page=17) | More than 1191093/5000000 |
+| [v5](https://github.com/DevSingh05/math/blob/04fb7575e6e56a2a7623230a530a879d7250eb9d/boolean-interpolation/v5/Thresholds.pdf#page=17) | Same guarantee, now with the sharp limit for the most common pair |
+| [v6](https://github.com/DevSingh05/math/blob/eb34995c4ab91a11fd1b11c1451c968c2ef057da/boolean-interpolation/v6/Thresholds.pdf#page=21) | More than 11911161/50000000 |
+| [v7](https://github.com/DevSingh05/math/blob/4b2a4858a6fbef6bb426ddbc5c5dfaebb3266bc0/boolean-interpolation/v7/Thresholds.pdf#page=24) | More than 95291/400000 |
+| [v8](https://github.com/DevSingh05/math/blob/20509d9b42b35f72a4a48b9617dd68c963e904fd/boolean-interpolation/v8/Thresholds.pdf#page=27) | More than 4764553/20000000 |
+| [v9](https://github.com/DevSingh05/math/blob/8fb9ec0fd0f8a53cafba83d97e014cdbaa0717d5/boolean-interpolation/v9/Thresholds.pdf#page=29) | More than 11911411/50000000 |
+| [v10](https://github.com/DevSingh05/math/blob/55290d1ef99fb404abb763be0a3c55b1cdb69d64/boolean-interpolation/v10/Thresholds.pdf#page=37) | More than 23822857/100000000 |
+| [v11](https://github.com/DevSingh05/math/blob/8325d6248724efd298cd905f0d72f79f5d34263a/boolean-interpolation/v11/Thresholds.pdf#page=41) | More than 5955719/25000000 |
+| [v12](https://github.com/DevSingh05/math/blob/6894ec8dcbc933550f9b605631116026ba049025/boolean-interpolation/v12/Thresholds.pdf#page=43) | More than 23822879/100000000 |
+| [v13](https://github.com/DevSingh05/math/blob/ddc4dc2c3254ea27bf3384942eca18e1a5367fba/boolean-interpolation/v13/Thresholds.pdf#page=47) | More than 2977861/12500000 |
+| [v14](https://github.com/DevSingh05/math/blob/ed77148833bed83153fd73c0ab6141ae0f2db2d7/boolean-interpolation/v14/Thresholds.pdf#page=51) | More than 238228901/1000000000 |
+| [v15](https://github.com/DevSingh05/math/blob/d0ad8be5b14924f47c3b5c205802c60023cea793/boolean-interpolation/v15/Thresholds.pdf#page=56) | More than 5955723/25000000 |
+| [v16](https://github.com/DevSingh05/math/blob/da14ff116040efa29a3ac53871ea06464202aeff/boolean-interpolation/v16/Thresholds.pdf#page=61) | Same lower guarantee, strictly smaller upper bound |
+| [v17](Thresholds.pdf#page=65) | Same lower guarantee, upper bound reduced again |
+
+The degree is $d=\lfloor D/2-2\sqrt w\rfloor$ and the dimension on each side is $\lfloor B/64\rfloor$. Here $w$ counts the bits, $D$ is their total weight and $B$ counts monomials of weight $d$. All ordinary weights are one. The exceptional weights are positive integers with sum $o(\sqrt w)$. Each edition gives an existence result and can choose the spaces anew. The formula in v2 already gives any constant below about 16.3824%. The [32-bit example](https://devsingh05.github.io/math/results/boolean-interpolation/Interpolation.pdf#page=5) is separate.
+
+## What changed in the proof?
+
+The second edition fixes bits until just one point is left. That last step loses the relations among the outputs. In the third edition, reproduced in Section 7, we stop early and use the remaining relations to count how many pairs can have an unusually small intersection. Lemma 8 turns that count into a question about the rank of a binary matrix on a random set of columns.
+
+In the fourth edition we look at the inputs where the first word is one. On those inputs, the second word has to supply the common ones. How many independent conditions does that impose? Lemma 9 lets us estimate the rank even if every column has its own sampling probability. Lemma 10 uses a second sample to count the sets that can make that rank small.
+
+[Theorem 12](Thresholds.pdf#page=17) leaves less than 0.00454 percentage points between the lower and upper bounds. Section 8.5 explains a limitation of the argument. Even a perfect estimate of this kind cannot close the entire gap, because the count includes the zero word.
+
+The sixth edition breaks the symmetry between 00, 01 and 10 while counting pairs that rarely produce 11. Why give those three outputs different weights? It lets the proof use information from the inputs where the first polynomial is zero. We average over all six ways to label the three outputs at the end. [Theorem 15](Thresholds.pdf#page=21) leaves less than 0.00406 percentage points between the bounds for the rarest pair.
+
+[Theorem 18](Thresholds.pdf#page=24) takes the count a step further. Imagine listing the inputs that make the second polynomial hard to predict. Adding a few more inputs can make the list much easier to describe. The proof gives five ways to count, then shows that at least one works for every first word. That leaves a gap below 0.00363 percentage points.
+
+[Theorem 17](Thresholds.pdf#page=22) treats a related question. Suppose the lower coefficients must be fixed affine functions of the tops, and we bound the average overlap across a whole family of tops. We determine the largest possible dimension in the limit. Even if we use many such families, covering all the pairs that allow small overlap can take exponentially many of them. The original question allows each pair to choose its own lower coefficients.
+
+[Corollary 19](Thresholds.pdf#page=27) uses a different sampling rate for each column in part of the remaining cube. The same rank information that tells us which columns to sample more often also tells us how much to raise the probability. The increase in the lower guarantee is 0.000015 percentage points. The gap is below 0.003612 percentage points.
+
+For the earlier upper bound, add the two spaces. We can find a nonzero sum that vanishes on almost one thirty-second of the inputs, arranged in whole slices. On those slices we can keep the outputs from both being one. Theorem 4 handles the remaining slices. The exact value at this width is open.
+
+## Checks
+
+Run each program from this directory with Python 3.10 or later. They use only the standard library.
+
+```sh
+python3 -IB checks/lists.py
+python3 -IB checks/profile.py
+python3 -IB checks/layers.py
+python3 -IB checks/walk.py
+python3 -IB checks/syndrome.py
+python3 -IB checks/recovery.py
+python3 -IB checks/observation.py
+python3 -IB checks/ordered.py
+python3 -IB checks/regions.py
+python3 -IB checks/mixture.py
+python3 -IB checks/information.py
+python3 -IB checks/shifts.py
+python3 -IB checks/compare.py
+python3 -IB checks/exterior.py
+python3 -IB checks/nested.py
+python3 -IB checks/endpoints.py
+python3 -IB checks/contraction.py
+python3 -IB checks/complementary.py
+python3 -IB checks/masks.py
+python3 -IB checks/variable.py
+python3 -IB checks/levels.py
+python3 -IB checks/affine.py
+python3 -IB checks/asymmetric.py
+python3 -IB checks/union.py
+python3 -IB checks/sampling.py
+python3 -I checks/fixed.py
+python3 -I checks/shorten.py
+python3 -I checks/entropy.py
+python3 -I checks/character.py
+python3 -I checks/rank.py
+```
+
+[Random lists](checks/lists.out.txt) checks the Gaussian integrals by integer arithmetic with the Simpson error and tail bounds in Section 30. [Layer profiles](checks/profile.out.txt) checks 747 signs and the method limitation at displacement two. [Comparison](checks/layers.out.txt) verifies the change from the v16 upper expression and tests restriction ranks, union with fixed sets and deletion on small cubes.
+
+[Walk](checks/walk.out.txt) brackets the old and new upper expressions using rational arithmetic. It tests the reflection count, containment of supports, ranks on the parts of a first visit and finite quotient comparisons. [Sampling](checks/syndrome.out.txt) tests the triangular cosets and conditional entropy identities and checks the sampling threshold.
+
+[Exterior deficit](checks/recovery.out.txt) checks the four estimates and the new threshold in Theorem 35. [Random observations](checks/observation.out.txt) checks the sampling fraction by intervals, tests the rank estimates on small codes and evaluates the binary entropy identity numerically.
+
+[Ordered maximizers](checks/ordered.out.txt) verifies the five possible interior cases, the rank comparison and the new threshold. [Two stopping rates](checks/regions.out.txt) tests the cutoff identity and the conditional regional estimate.
+
+[Averaging two cutoffs](checks/mixture.out.txt) checks the combined signs in Theorem 30 and verifies where each separate choice fails. [Information](checks/information.out.txt) checks the rate window and fraction in Theorem 31.
+
+[Two shifts](checks/shifts.out.txt) checks every endpoint of Theorem 28, including the sign change at the lowest level. [Moment comparison](checks/compare.out.txt) checks the exponent in Proposition 29 and finite examples.
+
+[Exterior recovery](checks/exterior.out.txt) checks the cancellation, the remaining endpoint inequalities and the sufficient expression in Theorem 27.
+
+[Nested sampling](checks/nested.out.txt) verifies the tenth edition’s threshold by rational intervals. [Endpoint tests](checks/endpoints.out.txt) checks the five rate intervals in the limitation proof.
+
+[Contraction](checks/contraction.out.txt) checks the ninth edition’s lower guarantee with rational intervals. [Complementary rates](checks/complementary.out.txt) checks the dimension cancellation and a character bound on small spaces. [Masks](checks/masks.out.txt) tests the ranks, the slice comparison and the four possible one-site multipliers.
+
+[Variable sampling](checks/variable.out.txt) verifies every branch and the final lower estimate with rational intervals. The decimal cross-check for Theorem 18 now uses the exact decimal cut 0.00626032, as the rational check already did. This leaves the previous bound unchanged.
+
+[Sampling levels](checks/levels.out.txt) verifies the endpoint tests in Corollary 16 and Theorem 18. The final comparison uses both decimal and rational intervals. [Affine families](checks/affine.out.txt) checks rank inequalities for position-dependent linear constraints.
+
+[Unequal weights](checks/asymmetric.out.txt) verifies the four signs and the numerical threshold in Theorem 15. [Union of supports](checks/union.out.txt) checks the numerical limits, quotient ranks and erasure comparisons. [Unequal sampling](checks/sampling.out.txt) checks all four endpoint inequalities and the new lower bound with rational intervals. It also tests the rank inequalities on small cubes. [Fixed width](checks/fixed.out.txt) includes rational enclosures and enumerates every binary linear space of lengths one to five. [Shortening](checks/shorten.out.txt) tests the construction on ordinary and weighted cubes. [Entropy](checks/entropy.out.txt), [characters](checks/character.out.txt) and [ranks](checks/rank.out.txt) check the arguments carried over from v2. The programs check finite cases and numerical inequalities. The asymptotic proofs are in the paper.
+
+To build the paper, run `pdflatex -halt-on-error Thresholds.tex` three times in a fresh directory with TeX Live. The bibliography is included.
+
+© 2026 Dev Pratap Singh. The paper and LaTeX source are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The verification programs use the repository’s MIT license.

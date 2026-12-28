@@ -1,0 +1,198 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.10in,bottom=1.08in,left=1.08in,right=1.08in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A comparison up to nearly quadratic block lengths}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[From single starts to long blocks]{A comparison up to nearly quadratic block lengths}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\begin{document}
+\begin{abstract}
+Suppose a finite sign word satisfies the square-root progression bound through step $X$. For all but a vanishing proportion of pairs $d\le X$, $m\le M$, the normalized sum has nearly the same distribution on consecutive disjoint blocks as on all sliding starts. The offsets in the different residue classes can be chosen after reading the word. This holds for every $X\le M=o(X^2)$ if the word has length at least $XM^2$. For linear block lengths it suffices that $H/(X^2\log^2(2X))$ tend to infinity, where $H$ is the word length. We average the starting classes at successively doubled widths and retain the diagonal terms separately when counting coincidences between nearby lengths.
+\end{abstract}
+\maketitle
+
+\section{A common distribution for all offsets}
+For a sign word on $[0,H)$ let $S_m(t,d)=\sum_{i=0}^{m-1}x_{t+id}$. Assume
+\[
+                  |S_m(t,d)|\le C\sqrt d
+\]
+for all internal progressions of positive step $d\le X$, with $C$ fixed. Write $P_{dm}$ for the empirical law of $S_m(t,d)/\sqrt X$ over all internal starts. Choose offsets $0\le s_r<m$ separately for $0\le r<d$. Let $Q_{dm,s}$ denote the empirical law on the starts $t=r+(s_r+jm)d$ with $j\ge0$ for which the block is internal. All selected starts have equal weight.
+
+For laws $P,Q$ on $[-C,C]$ put
+\[
+    \mathcal D(P,Q)=\sup_{\operatorname{Lip}(\phi)\le1}
+                        |P\phi-Q\phi|,
+\]
+where $P\phi$ denotes expectation. Let $M\ge X\ge2$ be integers, $H\ge 4XM$ and $H\ge X^2\log(2X)$. Define
+\[
+    B=1+M^2X/H,\quad A=B\log(2M).
+\]
+
+\begin{theorem}\label{main}
+For a power of two $1\le L\le X$, put
+\[
+ E_L=\sqrt{L/X}+\log(2X)\sqrt{A/X}
+          +\frac{XM\log(2X)}H+
+             \frac{\sqrt{B(M+L\log(2L))}}{L}.
+\]
+For every fixed function $\phi$ of Lipschitz constant at most one we have
+\begin{align}
+ \frac1{XM}\sum_{d\le X}\sum_{m\le M}\max_s
+          |P_{dm}\phi-Q_{dm,s}\phi|
+             &\ll_C E_L,\label{fixed}\\
+ \frac1{XM}\sum_{d\le X}\sum_{m\le M}\max_s
+          \mathcal D(P_{dm},Q_{dm,s}) &\ll_C \sqrt{E_L}.\label{all}
+\end{align}
+\end{theorem}
+
+\begin{corollary}\label{scales}
+The left side of~\eqref{all} tends to zero in each of the following ranges as $X$ tends to infinity.
+\begin{enumerate}
+ \item $X\le M=o(X^2)$ and $H\ge XM^2$.
+ \item $M=KX$ for a fixed positive integer $K$ and $H/(X^2\log^3(2X))\to\infty$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In the first range take $L$ dyadic within a factor of two below $(XM)^{1/3}$. The terms $\sqrt{L/X}$ and $\sqrt M/L$ are $O((M/X^2)^{1/6})$, and the remaining errors tend to zero. In the second range $B=o(X/\log^3(2X))$. Take $L$ dyadic within a factor of two below $X/\log(2X)$. Substituting in $E_L$ proves the result.
+\end{proof}
+
+These are average estimates over pairs, with a maximum over all offsets \emph{inside} the average. They permit an exceptional set of pairs. The first range extends the $X^{1+\delta}$ estimate in \cite{Linear} to every fixed $0<\delta<1$, and also allows cutoffs such as $X^2/\log\log X$.
+
+\section{The two estimates we use}
+Follow \cite[Sections 2--3]{Linear} and extend the signs by zero. Write $\E_H$ for the uniform average over $0\le t<H$. For $t=r+jd$, $0\le r<d$, put
+\[
+       g_d(t)=\frac1{\sqrt X}\sum_{i<j} x_{r+id},\qquad
+       Y_m(t)=g_d(t+md)-g_d(t).
+\]
+For every $1\le u\le X$,
+\begin{equation}\label{walk}
+ \frac1X\sum_{d\le X}\E_H|g_d(t+ud)-g_d(t)|^2\ll_C u/X.
+\end{equation}
+Indeed the proof of the smoothing lemma in \cite{Linear} gives
+$\sum_{d\le X}\int |D_u(d\theta)|^2\,d\mu(\theta)\ll_C uX$, with $D_u$ the geometric sum and $\mu$ the normalized squared Fourier polynomial. The only use there of the stronger lower bound on $H$ is to ensure
+$X+(X^3/H)\log(2X)\ll X$, which holds here. Parseval and restriction to $[0,H)$ give~\eqref{walk}.
+
+Choose offsets independently for all $(d,m)$. For fixed $d$ write
+\[
+  A_m(r+jd)=m\,\mathbf1_{\{j\equiv s_{m,r}\bmod m\}},\qquad
+  W_{m,w}(t)=\frac1w\sum_{i=0}^{w-1} A_m(t-id),\qquad
+  Z_{m,w}=W_{m,w}-1 .
+\]
+These masks refer to all integer sites. The nonnegative masks $W_{m,w}$ have mean one in each period $md$. Their mass on an arbitrary interval of $h$ consecutive sites is at most $h+md$. The same bound holds for $A_m$.
+
+For any disjoint subsets $I_j$ of $\{1,\ldots,M\}$ and arbitrary signs $\sigma_m$, the argument of the starting-class lemma in \cite{Linear} gives
+\begin{equation}\label{mask}
+ \sum_j \E_H \left|\sum_{m\in I_j}\sigma_m Z_{m,w}\right|^2
+   \ll \frac{B}{w}\sum_j\sum_{m,n\in I_j}\gcd(m,n).
+\end{equation}
+For clarity, split each subset by sign, losing at most a factor two. In one residue row the full-period mean of $Z_{m,w}Z_{n,w}$ is at most $\gcd(m,n)/w$ by counting intersections. Each sum of masks has Fourier frequencies separated by at least $M^{-2}$. Restricting to the actual row length $T\ge H/(2X)$ costs $O(1+M^2/T)$ by the triangular-weight estimate in the same lemma, before averaging over the rows.
+
+Two consequences matter. First,
+\begin{equation}\label{allmask}
+ \left\|\frac1M\sum_{m\le M}W_{m,w}\right\|_{L^2(\E_H)}
+                  \ll 1+\sqrt{A/w},
+\end{equation}
+by the usual divisor bound $\sum_{m,n\le M}\gcd(m,n)\ll M^2\log(2M)$. Second, if each $I_j$ lies in an interval of length $L$, then
+\[
+ \sum_j\sum_{m,n\in I_j}\gcd(m,n)
+ \le\sum_{m\le M}m+2\sum_{h\le L}\sum_{m\le M}\gcd(m,h)
+ \ll M^2+ML\log(2L).
+\]
+In fact the inner sum is at most $M$ times the number of divisors of $h$. The diagonal costs $O(M^2)$ even when $M$ is much larger than $L$. This is where we avoid a logarithm on the term that determines the upper range of $M$.
+
+\section{Doubling the width}
+We can assume $\phi(0)=0$. Choose a maximizing offset vector separately for each pair in~\eqref{fixed}. By the endpoint and normalization estimates of \cite[Section 4]{Linear}, we may replace $P_{dm}\phi$ by $\E_H\phi(Y_m)$, and $Q_{dm,s}\phi$ by $\E_H W_{m,1}\phi(Y_m)$, at cost $O_C(XM/H)$. The assumption $H\ge4XM$ ensures that the selected-start law is defined.
+
+For $w=1,2,4,\ldots,L/2$, use
+\[
+          2W_{m,2w}(t)=W_{m,w}(t)+W_{m,w}(t-wd).
+\]
+Set $e_{d,w}(t)=|g_d(t+wd)-g_d(t)|$. Shifting the second term and using the Lipschitz property, we obtain
+\begin{align*}
+ \big|\E_H (W_{m,2w}-W_{m,w})\phi(Y_m)\big|
+ &\le \tfrac12\E_H W_{m,w}(t)
+            \big(e_{d,w}(t)+e_{d,w}(t+md)\big)+O_C(XM/H)\\
+ &\le \E_H W_{m,w}(t)e_{d,w}(t)+O_C(XM/H).
+\end{align*}
+Both changes of origin only involve end intervals of length at most $XM$ and use the mass bound above. In the second line we used periodicity by $md$.
+
+Average first over $m$. By~\eqref{allmask}, Cauchy--Schwarz, and then~\eqref{walk} averaged over $d$, one doubling costs
+\[
+       O_C\left(\sqrt{w/X}+\sqrt{A/X}+XM/H\right).
+\]
+Summing gives $O_C(\sqrt{L/X}+\log(2X)(\sqrt{A/X}+XM/H))$. Thus the original selected-start mask can be replaced by the width-$L$ mask. This uses the mean square of the short increments even at the early stages, where the unsmoothed starting classes can be very sparse.
+
+\section{Grouping the lengths}
+Set $h_d(t)=L^{-1}\sum_{i=0}^{L-1}g_d(t+id)$ and $F_m(t)=\phi(h_d(t+md)-h_d(t))$. Replacing $\phi(Y_m)$ by $F_m$ in $\E_H Z_{m,L}\phi(Y_m)$ costs on average at most
+\[
+ \ll_C (1+\sqrt{A/L})\sqrt{L/X}+XM/H .
+\]
+Indeed the absolute difference is bounded by $|h_d-g_d|$ at the two ends. This height error has averaged squared norm $O_C(L/X)$ by~\eqref{walk} and Jensen. Use $|Z_{m,L}|\le1+W_{m,L}$, shift the second end back by $md$, and use~\eqref{allmask}.
+
+For each $d$ choose $\sigma_m$ so that $\sigma_m\E_H Z_{m,L} F_m$ is nonnegative. Divide the lengths into successive intervals $I_j$ of size $L$, with the last possibly shorter. For an initial segment of each interval put $U_j=\sum_m\sigma_m Z_{m,L}$ over that segment. By Cauchy--Schwarz over at most $2M/L$ intervals and~\eqref{mask},
+\[
+       \sum_j\E_H |U_j|
+                \ll \sqrt{M/L}\sqrt{B(M^2+ML\log(2L))/L}.
+\]
+Apply summation by parts in each interval separately. The bound just obtained controls all terminal terms up to a factor $C$. For each relative position it controls the terms with that prefix length up to $2C/L$ since $|F_{m+1}-F_m|\le2C/L$. At most $L$ such positions occur. Dividing by $M$ yields the last term of $E_L$, up to a constant. This proves~\eqref{fixed}. The linear interpolation argument on a mesh of $\lceil E_L^{-1/2}\rceil$ intervals in \cite[Section 4]{Linear} proves~\eqref{all}, with boundedness sufficient if $E_L\ge1$.
+
+\section{A shorter sufficient word length}
+The second part of Corollary~\ref{scales} remains true assuming
+\[
+                      H/(X^2\log^2(2X))\to\infty .
+\]
+For this it suffices to improve~\eqref{allmask} only for the sum with all lengths and all signs positive. We show
+\begin{equation}\label{pair}
+ \E_H\left(\frac1M\sum_{m\le M}W_{m,w}\right)^2
+       \ll 1+\frac{B+\log(2M)}w.
+\end{equation}
+
+Work in one residue row of length $T\ge H/(2X)\ge M$, with integer coordinate $j$, suppressing the row index. For a second length $n$ let $U=\max(1,\lfloor n/(2w)\rfloor)$. With $D_U$ the geometric sum used above, the mask $W_{n,w}$ is bounded by a constant times
+\[
+              U^{-1}|D_U((j-s_n)/n)|^2 .
+\]
+For $n\ge2w$, the support is $w$ consecutive classes starting at $s_n$. On them $U\|(j-s_n)/n\|\le1/2$, so the sine formula gives a lower bound of order $U\gg n/w$. For $n<2w$ the mask is at most three and $U=1$.
+
+Write $W_{m,w}$ as the average of $w$ translates of $m$ times one class modulo $m$. Each class in the row is a progression of at most $J=\lceil T/m\rceil$ terms. Sum the preceding nonnegative majorant over that progression by majorizing the first $J$ terms with twice the triangular weights $1-|i|/(2J)$ for $|i|<2J$. Expanding the majorant into frequencies $|h|<U$ with coefficients of modulus at most one, and using $\left|D_{2J}(hm/n)\right|^2/(2J)$ for the triangular sum, gives a row mean of the product bounded by
+\[
+ \ll 1+\sum_{h=1}^{U-1}\min\{1,(M/T)^2\|hm/n\|^{-2}\}.
+\]
+Here $mJ/T\le2$. The estimate is uniform in all initial classes.
+
+As $m$ ranges through $1,\ldots,M$, a full period has size $n/\gcd(h,n)\le M$. Summing the displayed minimum on this equally spaced grid and counting a partial period by a full one gives an average $O(M/T+\gcd(h,n)/n)$. For $U>1$ we have $U\le n/(2w)$ and $\sum_{h<U}\gcd(h,n)\le U\tau(n)$, where $\tau$ counts divisors. Averaging over $n$ gives~\eqref{pair}, since $M^2/T\le2B$ and the mean divisor count is $O(\log(2M))$.
+
+We may therefore use $B+\log(2M)$ instead of $A$ in $E_L$, as this quantity was used only for~\eqref{allmask}. For $M=KX$, take $L$ dyadic within a factor of two below $X/\sqrt{\log(2X)}$. The condition $B=o(X/\log^2(2X))$ now suffices for every term to tend to zero.
+
+\paragraph{Consequences and limitation.}
+The proof of Corollary 2 of \cite{Linear} now works for $H\ge L_0 X^2\log^2(2X)$, with $L_0$ sufficiently large depending on the cap and desired loss. Indeed for fixed $K$ the term involving $\log(2X)\sqrt{(B+\log(2M))/X}$ has limit superior at most $K/\sqrt{L_0}$, and all other terms vanish. First fix $L_0$ sufficiently large, then $X$. In the superlinear range the comparison transfers information about the distribution of sliding sums, but does not provide the growing lower bound for these sums that would contradict the cap.
+
+\begin{corollary}
+For each fixed $C$ there are $c>0$ and positive integers $K,L_0$ such that for all sufficiently large $X$ the following holds. If $H\ge L_0X^2\log^2(2X)$ and the word satisfies the cap through step $X$, then at least $cX$ steps $d\in[cX,X]$ each have at least $cd$ lengths $m\in[d,Kd]$ with this property. For every offset choice a fraction at least $c$ of the complete selected blocks have absolute sum greater than $1.2566\sqrt d$.
+\end{corollary}
+\begin{proof}
+Use the same deduction with the fourth-edition threshold $1.25661$ from \cite[Theorem 6]{Chords} and loss $0.00001$. The sum defining the empirical law is normalized by $\sqrt X$, so the gap in the test function is bounded below by $0.00001\sqrt{d/X}$, uniformly positive on the range supplied by that theorem.
+\end{proof}
+This conclusion requires the uniform cap on the finite word. It does not give a larger universal multiplier than Theorem 6 of \cite{Chords}.
+
+\begin{thebibliography}{2}
+\bibitem{Chords} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-discrepancy/v4/Chords.pdf}{A lower bound for arithmetic progression discrepancy at large steps}, fourth edition.
+\bibitem{Linear} Dev Pratap Singh, \href{Linear.pdf}{Arithmetic progressions with freely chosen block offsets}. Companion research note.
+\end{thebibliography}
+\end{document}

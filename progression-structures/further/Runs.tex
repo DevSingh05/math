@@ -1,0 +1,87 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.10in,bottom=1.08in,left=1.08in,right=1.08in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A finite choice of scales for every long word}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Finite runs of scales]{A finite choice of scales for every long word}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\begin{abstract}
+The earlier result about block offsets uses a sequence of horizons depending on a hypothetical infinite signing. Here the scales can be selected in advance for all sufficiently long finite words. A single probability on finitely many intervals of exponents gives high probability of success throughout an interval, with its length prescribed in advance as a function of its starting exponent. We also give a trace norm comparison with no bound on block length.
+\end{abstract}
+\maketitle
+
+\section{An experiment with a finite word}
+In a word of $H$ signs assume the absolute sum on every internal arithmetic progression of step $d$ is at most $C\sqrt d$, for one fixed $C$. Fix $R\ge2$ and $0<\varepsilon,\delta<1$. Write $p$ for the product of the primes through $R$.
+
+As in \cite{Offsets}, use a step $d$ and a block size $m$ to form consecutive disjoint $m$-term blocks independently in each residue class. In each row one may discard any initial segment of fewer than $m$ terms. Retain only complete blocks. A weight vector $v\in[0,\infty)^m$ of Euclidean norm one is common to all the blocks. The score is the mean over all retained blocks of the squared weighted sum of their signs. This includes the ordinary sum divided by $\sqrt m$ before squaring.
+
+\begin{theorem}\label{main}
+There is a $K=K(R,\varepsilon)$ with the following property. Prescribe any sequence $I_1,I_2,\ldots$ of nonempty disjoint finite intervals of positive integers, ordered from left to right. There is a rational probability on finitely many of these intervals and an $H_0$ such that every word as above with $H\ge H_0$ passes the following test with probability at least $1-\delta$.
+
+Choose an interval $I$ with the prescribed probability. For \emph{every} $n\in I$, some $1\le k\le K$ gives scores at least $1-\varepsilon$ for all steps $lkp^n$ and block sizes $m$, $1\le l,m\le R$, simultaneously over all offsets and weight vectors.
+\end{theorem}
+
+The probability and $H_0$ are chosen before seeing the word. The value of $k$ may depend on the word and exponent. The intervals can start arbitrarily far out and their lengths can grow arbitrarily fast. There is no effective upper bound here on the largest selected step or on $H_0$.
+
+\begin{proof}
+Use the compact space of two-sided sign sequences together with a compatible position modulo every integer, with the shift adding one to the position. Let $\mathcal P$ be the compact set of invariant probabilities with all the progression bounds holding almost surely. These are closed conditions since each failure at fixed indices is a cylinder. If $\mathcal P$ is empty, there are no arbitrarily long capped words by the empirical limit argument below, and the assertion is vacuous.
+
+For a starting event $A$ prescribed by the offsets at step $d$ and size $m$, put
+\[
+                 m\int\mathbf1_A
+              \left|\sum_{i=0}^{m-1}v_i x_{id}\right|^2\,d\nu
+\]
+as the score for any probability $\nu$. Under an invariant probability the phase is uniform and $\nu(A)=1/m$. Thus the expression is the conditional mean in \cite{Offsets}. It is continuous also on probabilities that need not be invariant. For each $n$ take the minimum score over $l,m$, offsets and unit weights at fixed $k$, then the maximum over $k\le K$. Denote it by $s_n(\nu)$. This is continuous because of the finite choices and compact weight sets, or directly by entrywise continuity of each of the finitely many matrices.
+
+For every $\nu\in\mathcal P$, the stationary part of the proof of Theorem 1 of \cite{Offsets} gives $s_n(\nu)\ge1-\varepsilon/2$ eventually, with $K$ independent of $\nu$. Indeed the spectral cutoff can depend on $\nu$, but the Ramsey bound uses only $R$ and $\varepsilon/2$. That proof uses invariance and the cap alone, and does not require ergodicity or a special empirical realization of the law.
+
+Let $f_j$ be the maximum over $n\in I_j$ of a continuous function of $s_n$ that is one below or at $1-3\varepsilon/4$, zero above or at $1-\varepsilon/2$, and linear between. Then $0\le f_j\le1$ and $f_j\to0$ pointwise on $\mathcal P$. These functions converge weakly to zero in the real space $C(\mathcal P)$ by the representation of continuous linear functionals as signed measures and bounded convergence. The closed convex hull of any tail contains zero. Otherwise strict separation from zero by a continuous linear functional would contradict weak convergence. A finite convex combination therefore has supremum less than $\delta/2$ on $\mathcal P$. Approximate its weights by nonnegative rational weights summing to one, keeping the supremum below $2\delta/3$.
+
+Extend a finite word arbitrarily in both directions, start with position zero and form the empirical law of the first $H$ shifts. Every weak limit along capped words with $H\to\infty$ belongs to $\mathcal P$, by telescoping and by ignoring end effects for fixed progression tests. Thus the rational combination has value below $\delta$ on every sufficiently long such word. Also each of the finitely many relevant empirical scores agrees with its complete-block version to within $\varepsilon/4$ when $H$ is sufficiently large. For fixed $d,m$ the fraction selected tends uniformly to $1/m$, at most $md$ sites are affected by the end, and each squared weighted sum is at most $m$. If any scale in the chosen interval fails for the actual word, its interval loss is one. This proves the assertion.
+\end{proof}
+
+\section{Quadratic information at unrestricted block lengths}
+There is another way to keep long blocks in the comparison. Here the loss is controlled after averaging over weight directions. Take $\nu\in\mathcal P$, use $f=x_0$ and $U$ for composition with the shift. For any positive $d,m$ form the vector $V=(U^{jd}f)_{0\le j<m}$. Let $G=\E VV^*$ and $G_A=\E(VV^*\mid A)$.
+
+\begin{theorem}
+Fix a finite nonempty set of primes $S$ and $\eta>0$. There is an $S$-supported $b$ such that for all $S$-supported $md$ with $\gcd(b,md)\mid d$ and all offsets,
+\[
+                      \|G_A-G\|_{\rm tr}\le4\eta m .
+\]
+Here the trace norm is the sum of the singular values.
+\end{theorem}
+\begin{proof}
+Use the spectral projection $h$ of Section 2 of \cite{Offsets}, supported on a finite family of translates of a single transversal with a common $S$-supported denominator $b$ and $\|f-h\|_2\le\eta$. For $W=(U^{jd}h)_{j<m}$, we have $\E(WW^*\mid A)=\E WW^*$ entry by entry, since each product of two translates has conditional expectation on the full $S$-phase depending only on the phase modulo $b$, and $A$ is independent of this last phase.
+
+The $m$ translates of $A$ by $0,d,\ldots,(m-1)d$ partition the phase space. Consequently
+\[
+ \E(\|V-W\|^2\mid A)=m\|f-h\|_2^2,\qquad
+ \E(\|V\|^2\mid A)=m,\qquad
+ \E(\|W\|^2\mid A)=m\|h\|_2^2\le m.
+\]
+The same estimates hold without conditioning. Expand $VV^*-WW^*=(V-W)V^*+W(V-W)^*$. The trace norm of a rank-one matrix $uv^*$ is $\|u\|\|v\|$. Cauchy--Schwarz bounds the trace norm of the conditional difference of second moments by $2m\eta$, and the unconditional difference by the same quantity. The two estimates prove the theorem.
+\end{proof}
+
+In any orthonormal basis of weight vectors, the sum of the absolute changes of the quadratic scores is at most this trace norm, by spectral decomposition of the self-adjoint difference. The estimate permits one particular direction, such as the constant vector, to have a much larger error than the average. The long-block comparison for ordinary sums in \cite{Near} uses a different argument.
+\begin{thebibliography}{2}
+\bibitem{Offsets} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Offsets.pdf}{Choosing the offsets cannot hide the mean square}.
+\bibitem{Near} Dev Pratap Singh, \href{Near.pdf}{A comparison up to nearly quadratic block lengths}.
+\end{thebibliography}
+\end{document}

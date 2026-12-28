@@ -1,51 +1,43 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reproducing the third edition · Dev Pratap Singh</title>
-<meta name="description" content="Imagine three running sums, each rescaled to lie between zero and one. If all three are within 0.02 of an endpoint, their sum must be within 0.06 of an integer. Section 10 uses this observation on three parts of the same progression. Each p"><link rel="canonical" href="https://devsingh05.github.io/math/results/progression-discrepancy/note/reproduce/">
-<meta property="og:title" content="Reproducing the third edition"><meta property="og:description" content="Imagine three running sums, each rescaled to lie between zero and one. If all three are within 0.02 of an endpoint, their sum must be within 0.06 of an integer. Section 10 uses this observation on three parts of the same progression. Each p">
+<title>Reproducing the fourth edition · Dev Pratap Singh</title>
+<meta name="description" content="Section 12 sharpens the estimate in two places. The same graph accepts a charge of 6.84825. On steps without a large sum, most points of the walk can be compared directly with its minimum. Imagine three running sums, each rescaled to lie be"><link rel="canonical" href="https://devsingh05.github.io/math/results/progression-discrepancy/note/reproduce/">
+<meta property="og:title" content="Reproducing the fourth edition"><meta property="og:description" content="Section 12 sharpens the estimate in two places. The same graph accepts a charge of 6.84825. On steps without a large sum, most points of the walk can be compared directly with its minimum. Imagine three running sums, each rescaled to lie be">
 <meta property="og:url" content="https://devsingh05.github.io/math/results/progression-discrepancy/note/reproduce/"><meta property="og:type" content="article">
 <link rel="icon" href="../../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../site.css"></head>
 <body><a class="skip" href="#content">Skip to content</a><header><a href="../../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a aria-current="page" href="../../../../catalogue/index.html">Index</a><a href="../../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../../experiments/index.html">Experiments</a><a href="../../../../history/index.html">Updates</a><a href="../../../../about/index.html">About</a><a href="https://github.com/DevSingh05/math">GitHub</a></nav></header>
-<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 64</p><a href="../../../../results/progression-discrepancy/index.html">Overview</a><a href="../../../../results/progression-discrepancy/read/index.html">Read online</a><a href="../../../../results/progression-discrepancy/read/index.html#pdf">Paper (PDF)</a><a href="../../../../results/progression-discrepancy/note/index.html">Research note</a><a aria-current="page" href="#content">Supplement 64.04</a><p>On this page</p><a href="#reading-order">Reading order</a><a href="#finite-comparisons">Finite comparisons</a><a href="#graphs">Graphs</a><a href="#lean">Lean</a><a href="#typesetting-and-integrity">Typesetting and integrity</a></div></nav><div class="mast"><a href="../../index.html">← 64 / Result overview</a> &nbsp; · &nbsp; <a href="../index.html">Main note</a></div><article class="reading"><div class="note-label">Supplement 64.04</div><h1 id="reproducing-the-third-edition">Reproducing the third edition</h1>
-<details class="contents sections"><summary>Sections in this note</summary><ul><li><a href="#reading-order">Reading order</a></li><li><a href="#finite-comparisons">Finite comparisons</a></li><li><a href="#graphs">Graphs</a></li><li><a href="#lean">Lean</a></li><li><a href="#typesetting-and-integrity">Typesetting and integrity</a></li></ul></details><p>Use a checkout of the math repository and run these commands from the v3 directory. Keep the parent directories with the earlier comparisons. All numerical programs below run locally and require no external data.</p>
-<h2 id="reading-order">Reading order</h2>
-<p>Sections 1 to 8 repeat the arguments for 1.25 and 1.2528. Their dependencies are in the <a href="https://github.com/DevSingh05/math/blob/0e101bcfd14c286937bf26499a66a2f2e2cd617d/progression-discrepancy/REPRODUCE.md">first guide</a> and the <a href="https://github.com/DevSingh05/math/blob/884e7beb8c9688adc1825ad2de9e71dedc42db24/progression-discrepancy/v2/REPRODUCE.md">second guide</a>. The two earlier rounding notes cover the <a href="../checks/chordsreverse/index.html">first graph</a> and the <a href="../checks/interlacedreverse/index.html">use of two different lags</a>.</p>
-<p>The new comparison uses <a href="https://github.com/DevSingh05/math/blob/3ad1db3f4d61e134f120657d0c1b683253209a70/progression-discrepancy/background/Counts.pdf">Counts</a> for the finite reductions and the strict exponent, <a href="https://github.com/DevSingh05/math/blob/3ad1db3f4d61e134f120657d0c1b683253209a70/progression-discrepancy/background/Six.pdf">Six</a> for the continued-fraction estimates and <a href="https://github.com/DevSingh05/math/blob/3ad1db3f4d61e134f120657d0c1b683253209a70/progression-discrepancy/background/Fork.pdf">Fork</a> for the four interleaved progressions. The <a href="../checks/frequency/index.html">new numerical note</a> explains the rounding for Section 9. The argument in Section 10 uses the same intervals on the three shared paths.</p>
-<h2 id="finite-comparisons">Finite comparisons</h2>
-<p>Use Python 3.10 or later with assertions enabled. These scripts need only the standard library.</p>
-<pre class="sh"><code>python3 -B ../checks/CheckFork.py
-PYTHONPATH=../checks python3 -B checks/CheckSeparate.py
-PYTHONPATH=../checks python3 -B checks/Plateau.py --separate
-python3 -B checks/CheckCoefficients.py
-python3 -B checks/CosineProof.py
-python3 -B checks/Geometry.py
-python3 -B checks/InspectAllocation.py</code></pre>
-<p>The second command checks the preliminary 35-row comparison. The third is essential for the 30 rows used in Theorem 5. It gives the <a href="https://github.com/DevSingh05/math/blob/3ad1db3f4d61e134f120657d0c1b683253209a70/progression-discrepancy/v3/reports/Plateau.log">exact numerical margin</a>. The alternative checks use Bernstein coefficients, a separate enumeration of strip vertices and a direct comparison of the variance and product coefficients. See the <a href="https://github.com/DevSingh05/math/blob/3ad1db3f4d61e134f120657d0c1b683253209a70/progression-discrepancy/v3/reports/Geometry.log">geometry</a> and <a href="https://github.com/DevSingh05/math/blob/3ad1db3f4d61e134f120657d0c1b683253209a70/progression-discrepancy/v3/reports/InspectAllocation.log">allocation</a> reports.</p>
-<h2 id="graphs">Graphs</h2>
-<p>Use a C++17 compiler with signed 128-bit integers and the count-leading-zeros intrinsic. Run the checks sequentially.</p>
+<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 64</p><a href="../../../../results/progression-discrepancy/index.html">Overview</a><a href="../../../../results/progression-discrepancy/read/index.html">Read online</a><a href="../../../../results/progression-discrepancy/read/index.html#pdf">Paper (PDF)</a><a href="../../../../results/progression-discrepancy/note/index.html">Research note</a><a aria-current="page" href="#content">Supplement 64.04</a><p>On this page</p><a href="#two-graph-calculations">Two graph calculations</a><a href="#formal-checks">Formal checks</a><a href="#earlier-numerical-notes">Earlier numerical notes</a></div></nav><div class="mast"><a href="../../index.html">← 64 / Result overview</a> &nbsp; · &nbsp; <a href="../index.html">Main note</a></div><article class="reading"><div class="note-label">Supplement 64.04</div><h1 id="reproducing-the-fourth-edition">Reproducing the fourth edition</h1>
+<details class="contents sections"><summary>Sections in this note</summary><ul><li><a href="#two-graph-calculations">Two graph calculations</a></li><li><a href="#formal-checks">Formal checks</a></li><li><a href="#earlier-numerical-notes">Earlier numerical notes</a></li></ul></details><p>The first eleven sections of <a href="https://github.com/DevSingh05/math/blob/ddacced7ed0aff56f23426e63f1710db985e470b/progression-discrepancy/v4/Chords.pdf">the paper</a> retain the earlier arguments. Use the <a href="https://github.com/DevSingh05/math/blob/3ad1db3f4d61e134f120657d0c1b683253209a70/progression-discrepancy/v3/REPRODUCE.md">third-edition guide</a> for their inputs, including the 30-row calculation. Section 12 keeps that upper comparison. It changes the graph charge, the good-step bound and the mass threshold.</p>
+<h2 id="two-graph-calculations">Two graph calculations</h2>
+<p>In this directory, with a C++17 compiler supporting signed 128-bit arithmetic, run</p>
 <pre class="sh"><code>build="$(mktemp -d)"
-c++ -std=c++17 -O3 -fsanitize=undefined -fno-sanitize-recover=all checks/TightForward.cpp -o "$build/forward"
-"$build/forward"
-c++ -std=c++17 -O3 -fsanitize=undefined -fno-sanitize-recover=all checks/FineReverse.cpp -o "$build/reverse"
-"$build/reverse"</code></pre>
-<p>The <a href="https://github.com/DevSingh05/math/blob/3ad1db3f4d61e134f120657d0c1b683253209a70/progression-discrepancy/v3/reports/TightForward.log">forward</a> and <a href="https://github.com/DevSingh05/math/blob/3ad1db3f4d61e134f120657d0c1b683253209a70/progression-discrepancy/v3/reports/FineReverse.log">backward</a> checks should both conclude with the line below. The implementations use the same partition, different numerical enclosures and opposite directions of propagation.</p>
-<pre class="text"><code>verified 6848/1000 vertices 4294296 edges 57625176</code></pre>
-<h2 id="lean">Lean</h2>
-<p>Use Lean 4.33.1 with Mathlib revision <code>0df444a360eaa60ab8c11dca51a86af692955474</code> already built as a dependency of a Lake project. The script builds in a new directory.</p>
-<pre class="sh"><code>MATHLIB_PROJECT=/absolute/path/to/project sh lean/verify.sh</code></pre>
-<p>The <a href="https://github.com/DevSingh05/math/blob/3ad1db3f4d61e134f120657d0c1b683253209a70/progression-discrepancy/v3/lean/ThirdAudit.lean">audit</a> prints dependencies for 74 declarations. It includes the distance inequalities, ternary bounds, averaging, the exact 30-row combination, estimates used in the strict exponent argument and a conditional deduction of the fourth-root count. The sparse-change files check the congruences, repeated residues, cancellation over whole stages, bounds on partial intervals, and scalar estimates used to prescribe the limsup.</p>
-<p>The graph programs, spectral estimates, geometric reduction to the tested vertices, full counting and density arguments, and infinite construction rely on computations or written proofs outside Lean.</p>
-<h2 id="typesetting-and-integrity">Typesetting and integrity</h2>
-<pre class="sh"><code>typeset_dir="$(mktemp -d)"
-for file in Chords.tex Editing.tex
-do
-  for pass in 1 2 3
-  do
-    pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$typeset_dir" "$file"
-  done
+for name in PhaseForward PhaseReverse; do
+  c++ -std=c++17 -O3 -fsanitize=undefined -fno-sanitize-recover=all "checks/$name.cpp" -o "$build/$name"
+  "$build/$name" &gt;"$build/$name.log"
+  diff "reports/$name.log" "$build/$name.log"
 done
-shasum -a 256 -c SHA256SUMS</code></pre>
-</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/3ad1db3f4d61e134f120657d0c1b683253209a70/progression-discrepancy/v3/REPRODUCE.md">Original Markdown at 3ad1db3</a></p><script>
+python3 checks/Margin.py</code></pre>
+<p>The <a href="https://github.com/DevSingh05/math/blob/ddacced7ed0aff56f23426e63f1710db985e470b/progression-discrepancy/v4/reports/PhaseForward.log">forward</a> and <a href="https://github.com/DevSingh05/math/blob/ddacced7ed0aff56f23426e63f1710db985e470b/progression-discrepancy/v4/reports/PhaseReverse.log">backward</a> scans use different enclosures. Both should finish with the same line.</p>
+<pre class="text"><code>verified 27393/4000 vertices 4294296 edges 57625176</code></pre>
+<p>The <a href="https://github.com/DevSingh05/math/blob/3ad1db3f4d61e134f120657d0c1b683253209a70/progression-discrepancy/v3/checks/Frequency.md">rounding arguments</a> still apply. The new numerator is 27393 with denominator 4000. In the forward computation, the terms in the two discounts divide exactly by four because the fixed scale is a multiple of four. The new denominator of the upward logarithmic rounding is 8000. In the reverse computation the logarithmic scale is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27393</mn><mo>⋅</mo><mn>250</mn><mi>M</mi><mi>D</mi><mo>=</mo><mn>3590455296000000000</mn></mrow><annotation encoding="application/x-tex">27393\cdot250MD=3590455296000000000</annotation></semantics></math> in the program's notation. It fits in the signed 64-bit storage used there. The larger products use signed 128-bit arithmetic.</p>
+<h2 id="formal-checks">Formal checks</h2>
+<p>Use a checkout with the original and third-edition Lean sources in their original directories. From a built Mathlib project using Lean 4.33.1 and Mathlib at <code>0df444a360eaa60ab8c11dca51a86af692955474</code>, run</p>
+<pre class="sh"><code>lake env sh /absolute/path/to/progression-discrepancy/v4/lean/verify.sh</code></pre>
+<ul>
+<li><a href="https://github.com/DevSingh05/math/blob/ddacced7ed0aff56f23426e63f1710db985e470b/progression-discrepancy/v4/reports/NewMargin.log">NewMargin</a> verifies the comparison margin and bounds from the given variance estimates.</li>
+<li><a href="https://github.com/DevSingh05/math/blob/ddacced7ed0aff56f23426e63f1710db985e470b/progression-discrepancy/v4/reports/NewCount.log">NewCount</a> deduces the fourth-root count assuming the two analytic estimates with the new constants. It includes a version using the individual row inequalities.</li>
+<li><a href="https://github.com/DevSingh05/math/blob/ddacced7ed0aff56f23426e63f1710db985e470b/progression-discrepancy/v4/reports/NewDigits.log">NewDigits</a> checks the numerical exponents, mass losses and the final contradiction conditional on the hit estimates.</li>
+</ul>
+<p>The construction of the spectral measure, continued-fraction bounds, interval enclosures, averaging and asymptotic estimates require the written argument. The comparison of the recorded dependency lists does not independently establish those inputs.</p>
+<p>Compile <a href="https://github.com/DevSingh05/math/blob/ddacced7ed0aff56f23426e63f1710db985e470b/progression-discrepancy/v4/Chords.tex">the source</a> with pdfLaTeX three times in a new directory. The <a href="https://github.com/DevSingh05/math/blob/ddacced7ed0aff56f23426e63f1710db985e470b/progression-discrepancy/v4/SHA256SUMS">hash manifest</a> covers this edition except for the manifest itself.</p>
+<h2 id="earlier-numerical-notes">Earlier numerical notes</h2>
+<p>These notes accompany the earlier calculations used in Sections 1 to 11. Their targets are the original ones for those sections.</p>
+<ul>
+<li><a href="../checks/chordsreverse/index.html">The first backward check</a></li>
+<li><a href="../checks/interlacedreverse/index.html">Interlaced lengths</a></li>
+<li><a href="../checks/frequency/index.html">The grid and enclosures in Section 9</a></li>
+</ul>
+</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/ddacced7ed0aff56f23426e63f1710db985e470b/progression-discrepancy/v4/REPRODUCE.md">Original Markdown at ddacced</a></p><script>
 (()=>{
  const links=[...document.querySelectorAll('.rail a[href^="#"]')];
  const heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));

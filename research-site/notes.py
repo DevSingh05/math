@@ -115,6 +115,9 @@ def render_note(r, source, rev, page, route):
         if not f.is_relative_to(source / source_root) or not f.is_file():
             raise ValueError(f'Invalid Markdown source {src}')
         doc = _convert(f)
+        if src == root and slug == 'progression-structures':
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Update.</strong> The <a href="further/README.md">four new notes</a> extend the results below to longer blocks and unequal eight-letter replacements. The <a href="https://devsingh05.github.io/math/progression-discrepancy/v4/Chords.pdf">fourth edition</a> now gives the general multiplier 1.25661. The original collection follows.</p>'))
         done.add(src)
         heading = doc.find('h1').text_content().strip()
 
@@ -140,6 +143,9 @@ def render_note(r, source, rev, page, route):
                 if not re.fullmatch('[A-Za-z0-9._/-]+', target):
                     raise ValueError(f'Unsupported Markdown path in {src}: {target}')
                 dest = main if target == root else main + path.relative_to(source_root).with_suffix('').as_posix().lower() + '/'
+                # Keep the original verification note's supplement number.
+                if target == 'progression-structures/further/README.md':
+                    dest = main + 'words/'
                 if routes.setdefault(dest, target) != target:
                     raise ValueError(f'Route collision for {dest}')
                 if target not in done:

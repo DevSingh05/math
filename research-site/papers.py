@@ -388,6 +388,7 @@ class Edition:
                         PROGRESSION: {
                             'v2': (11, 16, 4, 5, 11, 9),
                             'v3': (17, 25, 5, 5, 13, 9),
+                            'v4': (18, 29, 6, 5, 14, 9),
                         }.get(self.source.parent.name, (8, 9, 3, 4, 8, 9))}
             assert counts == expected[self.slug], (self.slug, counts)
             if self.slug in AMSART_PAPERS:

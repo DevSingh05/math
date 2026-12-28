@@ -1,0 +1,270 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.10in,bottom=1.08in,left=1.08in,right=1.08in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Arithmetic progressions with freely chosen block offsets}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Choosing the offsets]{Arithmetic progressions with freely chosen block offsets}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\ea}{\mathrm e}
+\begin{document}
+\begin{abstract}
+For a finite sign word satisfying a square-root progression bound, compare all sliding sums with sums on consecutive disjoint blocks. Every residue class may set its own offset after seeing the word. We show that for almost all pairs of step and length through scale $X$, the two distributions after division by $\sqrt X$ are close uniformly over all offsets. We allow lengths comparable to the step and prove a power saving for words of length at least $X^{5/2+\varepsilon}$. On longer words we can compare the laws over lengths through $X^{1+\delta}$ on average for any fixed $0<\delta<1/2$. The argument combines averaging of the heights of the walks with an elementary count of coincidences between the starting classes. We apply it to the positive-density part of the earlier large-step theorem.
+\end{abstract}
+\maketitle
+
+\section{A finite comparison at linear lengths}
+Let $X,H$ be positive integers and $x$ a sign word on $[0,H)$. Write
+\[
+ S_m(t,d)=\sum_{j=0}^{m-1}x_{t+jd}.
+\]
+Assume for a fixed $C\ge1$ that
+\begin{equation}\label{cap}
+          |S_m(t,d)|\le C\sqrt d
+\end{equation}
+for every internal progression with $1\le d\le X$. Fix an integer $K\ge1$. For $d\le X$ and $m\le KX$ let $P_{dm}$ be the empirical probability law of $S_m(t,d)/\sqrt X$ over all internal starts. Choose offsets $s_r\in\{0,\ldots,m-1\}$ separately for each $0\le r<d$. Let $Q_{dm,s}$ be the law over internal starts of the form
+\[
+                  t=r+(s_r+jm)d,\qquad j\ge0 .
+\]
+The selected blocks in each residue are consecutive and disjoint. The laws give equal weight to every included start. Write $P\phi$ for the integral of $\phi$ against $P$.
+
+\begin{theorem}\label{transfer}
+Put
+\[
+  A=(1+X^3/H)\log(2X),\qquad \xi=(A/\sqrt X)^{1/7}.
+\]
+For $H\ge X^{5/2}$ and $X$ sufficiently large in terms of $K$, every function $\phi:[-C,C]\to\mathbb R$ of Lipschitz constant at most one satisfies
+\begin{equation}\label{fixed}
+ \frac{1}{X^2}\sum_{d\le X}\sum_{m\le KX}
+      \max_s |P_{dm}\phi-Q_{dm,s}\phi|
+   \ll_{C,K}\xi.
+\end{equation}
+If the supremum over these functions is placed inside the sums as well, the same conclusion holds with $\sqrt\xi$ on the right. In particular, both errors tend to zero if $H/(X^{5/2}\log(2X))\to\infty$.
+\end{theorem}
+
+Thus the choice of all offsets may depend on the step, the length and the signs. This differs from the earlier argument in \cite{Offsets}, where one step works for a fixed list of short lengths. Here we pay for lengths on the scale of the step by allowing an exceptional set of pairs. The proof needs no hypothesis about the prime factors of the step or length and no spectral rigidity theorem. In particular the function $u\mapsto u^2/(2C)$ compares the two mean squares.
+
+\begin{corollary}\label{density}
+Fix $C\ge1$ and $\varepsilon>0$. There are constants $K,c,L_0>0$ such that for all sufficiently large $X$ and $H\ge L_0 X^{5/2}\log(2X)$, every word satisfying~\eqref{cap} has at least $cX$ steps $d\in[cX,X]$ each with at least $cd$ lengths $m\in[d,Kd]$ for which \emph{every} choice of offsets leaves at least a fraction $c$ of the complete blocks with
+\[
+                 |S_m(t,d)|>(1.2565-\varepsilon)\sqrt d.
+\]
+\end{corollary}
+\begin{proof}
+Take $B=1.2565$ and reduce $\varepsilon$ if necessary to have $0<\varepsilon<B$. By the positive-density conclusion of \cite[Theorem 5]{Chords}, for constants $K$ and $b>0$ at least $bX$ steps in $[bX,X]$ each admit at least $bd$ lengths $m\in[d,Kd]$ with at least $bH$ internal starts exceeding $B\sqrt d$ in absolute sum. On $[-C,C]$ take
+\[
+               \phi_d(u)=(|u|-(B-\varepsilon)\sqrt{d/X})_+.
+\]
+Then $P_{dm}\phi_d\ge b\varepsilon\sqrt b$ on these pairs. By the second assertion of Theorem~\ref{transfer}, the number of these pairs with any $Q_{dm,s}\phi_d$ below half this value is at most $b^3 X^2/8$ if $L_0$ and then $X$ are sufficiently large. Discard the steps that lose more than half of their indicated lengths. At most $bX/4$ steps are discarded. Since $0\le\phi_d\le C$, we obtain the result on decreasing $c$.
+\end{proof}
+
+\section{Smoothing the height functions}
+Extend $x$ by zero to the integers, using this extension in all sums below. Write $\E_H$ for the uniform average over $0\le t<H$. For each $d$ and $0\le r<d$ define
+\[
+ g_d(r+jd)=X^{-1/2}\sum_{i<j}x_{r+id}\qquad(j\in\Z).
+\]
+The extended sum has only finitely many nonzero terms. By~\eqref{cap}, $|g_d|\le C$ and
+$g_d(t+md)-g_d(t)=S_m(t,d)/\sqrt X$ even at the ends. For an integer $1\le L\le X$ let
+\[
+        h_d(t)=\frac1L\sum_{j=0}^{L-1}g_d(t+jd),
+        \qquad e_d(t)=|h_d(t)-g_d(t)|.
+\]
+Then $e_d\le 2C$ and $|h_d(t+d)-h_d(t)|\le 2C/L$. Differences of $h_d$ along the progression remain in $[-C,C]$ because they are averages of differences of $g_d$.
+
+\begin{lemma}\label{smooth}
+For $H\ge X^{5/2}$ one has
+\[
+          \frac1X\sum_{d\le X}\E_H e_d^2\ll_C L/X .
+\]
+\end{lemma}
+\begin{proof}
+Set $\ea(u)=\exp(2\pi i u)$, $D_j(\theta)=\sum_{i=0}^{j-1}\ea(i\theta)$ and use the probability
+\[
+        d\mu(\theta)=H^{-1}\left|\sum_{0\le t<H}x_t\ea(t\theta)\right|^2d\theta
+\]
+on $\T=\mathbb R/\Z$. For $j\le X^2$, Parseval and the cap, also valid on the partial progressions meeting the endpoints, give
+\begin{equation}\label{fourier}
+  \int |D_j(d\theta)|^2d\mu
+          =H^{-1}\sum_{t\in\Z} |S_j(t,d)|^2
+          \le C^2 d(1+jd/H).
+\end{equation}
+
+Write $\dist{u}$ for distance to the nearest integer and $Z(\theta)=\min_{d\le X}\dist{d\theta}$. For $8\le R\le X^2$, take $j=\lfloor R/4\rfloor$ in~\eqref{fourier}. When $\dist{d\theta}\le 1/R$, the geometric sum has modulus $\gg R$ by the sine formula. Summing the resulting probability estimates gives
+\[
+               \mu\{Z\le 1/R\}\ll_C X^2/R^2+X^3/(HR).
+\]
+Integrate this tail starting at $\max(8,X)$ and use the trivial estimate below that point to obtain
+\[
+               \int \min(X^2,Z^{-1})\,d\mu\ll_C X+(X^3/H)\log(2X)\ll_C X.
+\]
+
+For $1\le j\le L$, the points $d\theta$ are separated from each other and from zero by at least $Z$. Ordering by distance to zero gives
+\[
+    \sum_{d\le X}|D_j(d\theta)|^2
+        \ll\sum_{a\ge1}\min\{j^2,(a Z)^{-2}\}
+        \ll j/Z .
+\]
+At $Z=0$ use the trivial bound $Xj^2$, which always holds and is at most $jX^2$. Thus the integral of the sum is $O_C(jX)$. By Cauchy--Schwarz,
+\[
+ \frac1X\sum_{d\le X}\E_H e_d^2
+       \le\frac{1}{X^2 L}
+           \sum_{0\le j<L}\sum_{d\le X}\int |D_j(d\theta)|^2d\mu
+       \ll_C L/X.
+\]
+\end{proof}
+
+\section{The starting classes for different lengths}
+Fix $d$. At each $m\le KX$ allow an arbitrary vector of offsets $s_{m,r}$, and define functions on the integers by
+\[
+ A_m(r+jd)=m\,\mathbf1_{j\equiv s_{m,r}\bmod m},
+ \qquad W_m(t)=\frac1w\sum_{i=0}^{w-1}A_m(t-id),
+ \qquad M_m=W_m-1 ,
+\]
+where $1\le w\le X$. Smoothing the start by $w$ sites in each row will change the normalized sum by at most $2w/\sqrt X$.
+
+\begin{lemma}\label{masks}
+Uniformly in the choices of all offsets, for every subset $I\subseteq[1,KX]$ of integers,
+\[
+ \left(\E_H\left|\sum_{m\in I} M_m\right|^2\right)^{1/2}
+           \ll_K X \sqrt{A/w} .
+\]
+\end{lemma}
+\begin{proof}
+Work first on a single residue row $r$. For two lengths $m,n$ put $g=\gcd(m,n)$ and $P=mn/g$. On a period of $P$ row sites, the mean of $W_m W_n$ is
+\[
+          \frac{g}{w^2}
+             \#\{0\le i,j<w:\ s_{m,r}+i\equiv s_{n,r}+j\bmod g\}
+          \le 1+g/w .
+\]
+Indeed compatible classes intersect once per period and each $i$ has at most $w/g+1$ possible partners. The mean of each $W$ on the period is one. Thus the mean of $M_m M_n$ is at most $g/w$ and its mean absolute value is at most $4+g/w$.
+
+Consequently, for $F(j)=\sum_{m\in I}M_m(r+jd)$, the mean of $|F|^2$ over a common period is
+\[
+       \le w^{-1}\sum_{m,n\le KX}\gcd(m,n)
+       \le w^{-1}\sum_{g\le KX}g\lfloor KX/g\rfloor^2
+       \ll_K X^2\log(2X)/w .
+\]
+
+To pass to the actual row length $T\ge H/(2d)$, write $F(j)=\sum_\theta c_\theta\ea(j\theta)$, collecting its distinct frequencies. They have denominators at most $KX$, so are separated by $(KX)^{-2}$. The full-period mean just bounded is $\sum|c_\theta|^2$. For $0\le j<T$, we have $1-|j|/(2T)\ge1/2$. Using these triangular weights and the geometric sum gives
+\begin{align*}
+ \sum_{0\le j<T}|F(j)|^2
+ &\le 2\sum_{|j|<2T}(1-|j|/(2T))|F(j)|^2\\
+ &\le \sum_{\theta,\psi}|c_\theta||c_\psi|\,
+                    |D_{2T}(\theta-\psi)|^2/T
+ \ll_K (T+X^2)\sum_\theta|c_\theta|^2.
+\end{align*}
+Indeed, including the diagonal, each row sum of the kernel is at most a constant times
+$T+\sum_{a\ge1}\min(T,(KX)^4/(Ta^2))\ll_K T+X^2$ by spacing. Bound $2|c_\theta||c_\psi|$ by the sum of their squares. Dividing by $T$ costs a factor $O_K(1+X^3/H)$ relative to the full-period bound. Average over the residue rows to conclude.
+\end{proof}
+
+\section{Comparison of laws}
+\begin{proof}[Proof of Theorem~\ref{transfer}]
+Subtract a constant so that $\phi(0)=0$. For this proof write $Y_m(t)=S_m(t,d)/\sqrt X$. The estimates
+\[
+  P_{dm}\phi=\E_H\phi(Y_m)+O_C(md/H),\qquad
+  Q_{dm,s}\phi=\E_H A_m\phi(Y_m)+O_C(md/H)
+\]
+hold uniformly. Indeed at most $md$ sites are lost in restricting to internal starts, with at most $d$ selected starts amongst them. The mass $\E_H A_m$ differs from one by at most $md/H$ by the row period. Since $|\phi|\le C$, the same errors account for renormalization. More generally a bounded function times $A_m$ or $W_m$ has sum on any interval of length $l$ bounded by its supremum times $l+md$, since each mask is nonnegative and has mean one on a period of $md$.
+
+For each shift $id$ in $W_m$, change variables in the average and use $|Y_m(t+id)-Y_m(t)|\le 2i/\sqrt X$. By the preceding interval bound on the two end segments this gives
+\begin{equation}\label{replace}
+       |P_{dm}\phi-Q_{dm,s}\phi|
+       \le |\E_H M_m\phi(Y_m)|+
+             O_C(w/\sqrt X+(w+m)d/H).
+\end{equation}
+Choose offsets achieving the maximum separately for each $m$.
+
+Write $F_m(t)=\phi(h_d(t+md)-h_d(t))$. We have
+\[
+       |\phi(Y_m)-F_m|\le e_d(t)+e_d(t+md).
+\]
+Since $1+W_m$ is $md$-periodic, changing variables in the second error costs only $O_C(md/H)$ by the same interval bound. Hence the replacement of $\phi(Y_m)$ by $F_m$ in the right hand side of~\eqref{replace} costs at most
+\[
+        2\E_H(1+W_m)e_d+O_C(md/H).
+\]
+Put $\Delta=\sqrt{A/w}$. Averaging this cost over $m$ gives $O_{C,K}(\E_H e_d+\Delta+X^2/H)$ by Lemma~\ref{masks} with the full set, since $1+W_m=2+M_m$. This step uses the fact that both ends of the same block see the same starting class. It prevents a factor of $m$ in the error.
+
+Choose signs $\sigma_m$ so that $\sigma_m\E_H M_m F_m=|\E_H M_m F_m|$. For $V_j=\sum_{m\le j}\sigma_m M_m$, splitting by sign in Lemma~\ref{masks} gives $\E_H |V_j|\ll_K X\Delta$ uniformly in $j$. Since $|F_{m+1}-F_m|\le 2C/L$, summation by parts gives
+\[
+ \sum_{m\le KX}|\E_H M_m F_m|
+   =\E_H V_{KX}F_{KX}+
+      \sum_{j<KX}\E_H V_j(F_j-F_{j+1})
+   \ll_{C,K} X\Delta(1+X/L).
+\]
+Combine these inequalities and average over $d$, applying Lemma~\ref{smooth} and Cauchy--Schwarz. The left side of~\eqref{fixed} is
+\[
+   \ll_{C,K} w/\sqrt X+X^2/H+\sqrt{L/X}
+                     +(1+X/L)\sqrt{A/w}.
+\]
+If $\xi\ge 1$ the theorem is trivial by boundedness. Otherwise take $w=\lceil\sqrt X\,\xi\rceil$, $L=\lceil X\xi^2\rceil$. This gives~\eqref{fixed}.
+
+For the simultaneous Lipschitz assertion, use a mesh of $J$ equal intervals on $[-C,C]$ and interpolate linearly. The uniform error is $O_C(1/J)$. Each interpolant is a constant plus a combination of $J$ fixed functions of Lipschitz constant one, namely $u\mapsto\min\{b-a,\max(0,u-a)\}$ on mesh intervals $[a,b]$. The coefficients are the slopes, all bounded by one in absolute value. Sum the fixed-function bounds to obtain $O_{C,K}(1/J+J\xi)$, and take $J=\lceil\xi^{-1/2}\rceil$.
+\end{proof}
+
+
+\section{Lengths that grow faster than the step}
+The same comparison works over a longer interval of lengths. The next version keeps the normalization $\sqrt X$ unchanged even when the block length is much larger than $X$.
+
+\begin{theorem}\label{long}
+Let $M\ge X$ and $H\ge XM^2$. Assume~\eqref{cap} and put
+\[
+                 \xi_M=\left(\frac{M\log(2M)}{X^{3/2}}\right)^{1/5}.
+\]
+Then for every $1$-Lipschitz function on $[-C,C]$,
+\[
+ \frac{1}{XM}\sum_{d\le X}\sum_{m\le M}
+   \max_s |P_{dm}\phi-Q_{dm,s}\phi|\ll_C \xi_M.
+\]
+With the supremum over these functions inside the sums the bound is $O_C(\sqrt{\xi_M})$. In particular the comparison has vanishing error for $M=\lfloor X^{1+\delta}\rfloor$ and every fixed $0<\delta<1/2$.
+\end{theorem}
+
+\begin{proof}
+The smoothing estimate of Lemma~\ref{smooth} is unchanged. In Lemma~\ref{masks}, use period denominators through $M$ and spacing $M^{-2}$. The full-period mean square is $O(M^2\log(2M)/w)$ and the cost of restricting to a row is $O(1+M^2 X/H)=O(1)$. In fact, for any disjoint sets $I_i\subseteq[1,M]$ and any signs $\sigma_m$ we have
+\[
+  \sum_i\E_H\left|\sum_{m\in I_i}\sigma_m M_m\right|^2
+                     \ll M^2\log(2M)/w.
+\]
+Indeed split by sign and apply the proof to each set separately. Each full-period bound sums $\gcd(m,n)/w$ only over pairs in that set, so adding them counts each pair at most once. The row restriction factor is uniform.
+
+Partition $[1,M]$ into at most $2M/L$ consecutive intervals of size $L$, allowing a shorter last interval. Inside each interval perform the summation by parts of Section 4 separately. For the terminal signed sums the sum of the $L^1$ norms over the intervals is at most $O(\sqrt{M/L}\,M\sqrt{\log(2M)/w})$, by Cauchy--Schwarz and the disjoint-set estimate. The same bound holds at each of the at most $L$ relative positions inside the intervals, using their corresponding prefixes. Since the differences of $F_m$ cost at most $2C/L$ each, this also bounds the total summation-by-parts cost up to a factor depending on $C$.
+
+The end costs are $O_C(XM/H)$ since $w\le X\le M$, and the height error is treated using the full set of lengths as before. Thus the average error is
+\[
+       \ll_C w/\sqrt X + XM/H + \sqrt{L/X}
+                           +\sqrt{M/L}\sqrt{\log(2M)/w}.
+\]
+When $\xi_M<1$ take $w=\lceil\sqrt X\,\xi_M\rceil$ and $L=\lceil X\xi_M^2\rceil$. Then
+\[
+    \sqrt{\frac{M}{X\xi_M^2}}\sqrt{\frac{\log(2M)}{\sqrt X\,\xi_M}}
+                          =\xi_M .
+\]
+This proves the first estimate. Boundedness handles $\xi_M\ge1$, and interpolation gives the second estimate as before.
+\end{proof}
+
+For an infinite word obeying the cap one can let $H$ tend to infinity first along any common subsequence for the empirical laws. The comparisons persist on that subsequence. The estimate controls what is lost in choosing the most favourable offsets. At superlinear lengths, we lack a lower bound making the unconditioned mean square itself grow faster than the step. That missing estimate would contradict the cap.
+
+\paragraph{Scope.} The companion \href{Near.pdf}{comparison up to nearly quadratic lengths} gives a larger range by summing a series of changes of offset width. 
+The theorem compares distributions at almost every pair of parameters in the stated finite ranges. It does not force each individual step to work and gives no growing multiplier beyond the square-root scale. Corollary~\ref{density} uses the existing large-step theorem as input and allows every fixed positive loss in its multiplier.
+
+\begin{thebibliography}{2}
+\bibitem{Chords} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-discrepancy/v3/Chords.pdf}{A lower bound for arithmetic progression discrepancy at large steps}, third edition, Theorem 5 and the positive-density conclusion of Theorem 1.
+\bibitem{Offsets}\href{https://devsingh05.github.io/math/progression-structures/Offsets.pdf}{Choosing the offsets cannot hide the mean square}. Earlier research note.
+\end{thebibliography}
+\end{document}

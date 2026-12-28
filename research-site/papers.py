@@ -14,13 +14,15 @@ AUTO = 'automatic-progressions'
 STEINER = 'steiner-matching'
 NIEUWLAND = 'tetrahedron-nieuwland'
 INTERPOLATION = 'boolean-interpolation'
+JACOBI = 'jacobi-index'
 LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
-             INTERPOLATION: 'Interpolation.tex'}
-GLOBAL_NUMBERING = {BALLS, AUTO, INTERPOLATION}
+             INTERPOLATION: 'Interpolation.tex', JACOBI: 'Jacobi-Index.tex'}
+GLOBAL_NUMBERING = {BALLS, AUTO, INTERPOLATION, JACOBI}
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    JACOBI: ('63', 'A sharp index bound for signed Jacobi sums', '28 December 2026', 'Number theory'),
     INTERPOLATION: ('62', 'Boolean interpolation with arbitrary lower coefficients', '28 December 2026', 'Combinatorics'),
     NIEUWLAND: ('61', 'The minimum Nieuwland number among tetrahedra', '28 December 2026', 'Geometry'),
     STEINER: ('60', 'A sharp matching bound for the Steiner lengths of tetrahedral faces', '25 December 2026', 'Geometry'),
@@ -114,6 +116,11 @@ class Edition:
             kind, title = m['kind'], m['name']
             if '\\' in title or '$' in title:
                 raise ValueError(f'Typeset this new heading: {title}')
+            if kind.endswith('*'):
+                self.count['star'] += 1
+                page = self.pages['section*.' + str(self.count['star'])]
+                return self.heading(title.lower().replace(' ', '-'), title,
+                                    level=3 if kind=='subsection*' else 2, page=page)
             if kind=='subsection':
                 self.count[kind] += 1
                 number = self.head+'.'+str(self.count[kind])
@@ -214,6 +221,13 @@ class Edition:
             tex = tex.replace(r'\maketitle\enlargethispage{1\baselineskip}', '')
             tex = re.sub(r'\\lbl'+BRACED, lambda m:r'\textbf{'+m[1]+'.} ', tex)
             tex = tex.replace(r'\par}', '}')
+        elif self.slug == JACOBI:
+            keywords = re.search(r'\\keywords'+BRACED,preamble)[1]
+            msc = re.search(r'\\subjclass\[2020\]'+BRACED,preamble)[1]
+            tex = tex.replace(r'\maketitle', r'\emph{2020 Mathematics Subject Classification.} '
+                              + msc + '.\n\n' + r'\emph{Key words and phrases.} ' + keywords + '.')
+            for name, op in re.findall(r'\\DeclareMathOperator\{\\([A-Za-z]+)\}\{([A-Za-z]+)\}', preamble):
+                tex = re.sub(r'\\'+name+r'\b', r'\\operatorname{'+op+'}', tex)
         elif self.slug == INTERPOLATION:
             keywords = re.search(r'\\keywords'+BRACED,preamble)[1]
             tex = tex.replace(r'\maketitle', r'\emph{Key words and phrases.} '+keywords+'.')
@@ -256,8 +270,9 @@ class Edition:
         tex = re.sub(r'\\cmidrule\(lr\)\{[^}]*\}','',tex)
         tex = re.sub(r'\\(lead|paragraph)'+BRACED, lambda m:'\n\n'+r'\textbf{'+m[2]+('.' if m[1]=='lead' else '')+'} ',tex)
         thms = '|'.join(THEOREMS)
+        headings = r'(?:section|subsection)\*?' if self.slug == JACOBI else 'section|sect|subsection'
         tex = re.sub(
-            r'\\appendix|\\(?P<kind>section|sect|subsection)\{(?P<name>[^{}]+)\}(?:\\label\{(?P<hkey>[^}]+)\})?|'
+            r'\\appendix|\\(?P<kind>'+headings+r')\{(?P<name>[^{}]+)\}(?:\\label\{(?P<hkey>[^}]+)\})?|'
             r'\\begin\{(?P<thm>'+thms+r')\}(?:\[(?P<thmtitle>.*)\])?(?:\\label\{(?P<tkey>[^}]+)\})?|'
             r'\\end\{(?P<endthm>'+thms+r')\}|'
             r'\\begin\{(?P<equation>equation|align)\}(?P<content>[\s\S]*?)\\end\{(?P=equation)\}', self.structural,tex)
@@ -302,11 +317,15 @@ class Edition:
         assert self.count['picture'] == len(ILLUSTRATIONS.get(self.slug,[]))
         assert len(doc.xpath('.//table')) == tex.count(r'\begin{tabular}')
         assert len(doc.xpath('.//div[@class="proof"]')) == tex.count(r'\begin{proof}')
-        if self.slug == INTERPOLATION:
-            assert self.total == 11 and len(self.contents) == 18
-            assert len(doc.xpath('.//section[@class="statement"]')) == 7
-            assert len(doc.xpath('.//div[@class="numbers"]/a')) == 8
-            assert len(self.labels) == 24 and len(self.bib) == 21
+        if self.slug in (INTERPOLATION, JACOBI):
+            counts = (self.total, len(self.contents), len(doc.xpath('.//section[@class="statement"]')),
+                      len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
+            expected = {INTERPOLATION: (11, 18, 7, 8, 24, 21), JACOBI: (7, 13, 6, 4, 10, 11)}
+            assert counts == expected[self.slug], (self.slug, counts)
+            if self.slug == JACOBI:
+                assert doc.xpath('.//h2/@id | .//h3/@id') == [item[0] for item in self.contents]
+                assert doc.xpath('.//section[@class="statement"]/@id') == [f'statement-{i}' for i in range(1,7)]
+                assert doc.xpath('.//div[@class="numbers"]/a/@id') == [f'eq-{i}' for i in range(1,5)]
             assert set(self.bib) == {k[5:] for k in self.pages if k.startswith('cite.')}
             assert len(doc.xpath('.//math[@display="inline"]')) == tex.count('$') // 2
             assert len(doc.xpath('.//math[@display="block"]')) == tex.count(r'\[') + tex.count(r'\begin{align*}')
@@ -387,8 +406,8 @@ def make_page(slug, math, tensors, site, portfolio=False):
         BACK=back, BACKLABEL='Portfolio' if portfolio else 'Overview',
         BIB=local+'citation.bib', FILE=pdf.name,OVERVIEW=url if portfolio else '../index.html',
         SOURCE=source_url,NAV='\n        '.join(nav),BODY=body.replace('@@PDF@@',local+pdf.name), PDF=local+pdf.name)
-    if slug == STEINER:
-        # The manuscript predates its first public release.
+    if slug in (STEINER, JACOBI):
+        # Publication can postdate the manuscript.
         first = json.loads((ROOT/'edition-history.json').read_text())[slug][0]
         fields['PUBLISHED'] = first['date'].replace('-', '/')
     if slug in LOCAL_TEX:

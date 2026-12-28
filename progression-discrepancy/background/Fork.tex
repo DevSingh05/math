@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=1.03in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdfsubject={Erdos problem 177, Version 1},pdftitle={Four lanes in two successive splits}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad / \quad Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\noindent{\sffamily\footnotesize\color{teal} DEV PRATAP SINGH\quad / \quad BACKGROUND\quad / \quad VERSION 1\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Four lanes in two successive splits}\par
+\vspace{6pt}\noindent\textit{A multiplier of $1.223$ at large steps}\par\vspace{9pt}
+
+A split into two lanes lets us compare the variances of three walks. Two successive splits give seven walks. Keeping their values together improves the variance comparison, since the intermediate pair sums must satisfy an extra constraint on their total.
+
+\begin{thm}\label{main}
+There are absolute $K,L$ such that for all sufficiently large $X$, every sign word of length $N\ge LX^2$ admits more than $X^{1/4+10^{-14}}$ distinct positive steps $d\le X$ with an internal progression satisfying
+\[
+     d\le m\le Kd,\qquad
+     \left|\sum_{0\le j<m}x_{a+jd}\right|>1.223\sqrt d .
+\]
+If the word obeys the cap $C\sqrt d$ on all internal progressions of step $d\le X$ and $N\ge L_C X^2$, at least $c_C X$ steps in $[c_C X,X]$ each have at least $c_Cd$ such lengths with at least $c_CN$ such starts per length.
+\end{thm}
+
+This uses the kernel estimate and graph checks in \emph{A multiplier of 1.216 at large steps} (\emph{Six}), and the finite reductions and strict exponent in \emph{Counting large progression sums at every cutoff} (\emph{Counts}). We also obtain the one-sided conditional estimate of \emph{Counts}, Section 9, at $1.223$. These statements leave open the existence of an infinite signing with a larger finite constant.
+
+\sect{A simultaneous width constraint}
+Put $T=707107/10^6$, $H=1/2$. The width of a random variable is the length of its essential range interval. In particular $T>1/\sqrt2$.
+
+\begin{lem}\label{seven}
+Let $z_1,z_2,z_3,z_4$ be jointly distributed in $[0,1]$, and let $X=z_1+z_2$, $Y=z_3+z_4$. Suppose $X,Y$ each have width at most $T$ and $X+Y$ has width at most $H$. For every row in the following table,
+\[
+ \sum_{i=1}^4 \Var z_i+4\lambda(\Var X+\Var Y)+16\rho\Var(X+Y)\le M.
+\]
+\end{lem}
+
+\begin{center}
+\begin{tabular}{cccc}
+Row & $\lambda$ & $\rho$ & $M$\\\hline
+A& $3/5$& $3/25$& $1.347424$\\
+B& $1/2$& $1/10$& $1.254273$\\
+C& $5/2$& $4/5$& $3.487276$\\
+D& $5/2$& $1$& $3.656195$\\
+E& $13/5$& $41/5$& $10.777513$
+\end{tabular}
+\end{center}
+
+\sect{Reducing the four variables to two}
+For $z_1,z_2\in[0,1]$, the difference satisfies
+$|z_1-z_2|\le1-|X-1|$. Write $x=X-1-r$, where $r$ is the closest point to zero in the essential range interval of $X-1$. Then $|x|\le|X-1|$ and $x$ lies in some $[-a,T-a]$ with $0\le a\le T$. Use $y=Y-1-s$ and $[-b,T-b]$ for the second pair in the same way. Put
+\[
+ D(x)=|x|-x^2/2,\qquad
+ A=1/2+4\lambda,\qquad B_0=16\rho .
+\]
+For any constant $u$,
+\[
+ \sum_{i=1}^2\left(z_i-\frac{1+r+u}{2}\right)^2
+ =\frac{(z_1-z_2)^2}{2}+\frac{(x-u)^2}{2}
+ \le\frac12-D(x)+\frac{(x-u)^2}{2}.
+\]
+Apply the same inequality to the other pair with centre parameter $v$. Test the two intermediate sums about $1+r+u$, $1+s+v$ and the total about their sum. Since the means minimize squared error, it is enough to exhibit common $u,v$ for which the following cost is at most $M$ at every possible point,
+\begin{equation}\label{cost}
+ F(x,y,u,v)=1-D(x)-D(y)+A\big((x-u)^2+(y-v)^2\big)
+                       + B_0(x+y-u-v)^2 .
+\end{equation}
+
+Write $p=x+a$, $q=y+b$. The domain can be taken to be
+\begin{equation}\label{domain}
+ 0\le p,q\le T,\qquad c\le p+q\le c+H
+\end{equation}
+for some $-H\le c\le2T$. Split this polygon at $p=a$ and $q=b$. Within each resulting piece the signs of $x,y$ are fixed. Thus $F$ is jointly convex in $x,y,u,v$ there, being a sum of affine functions and nonnegative multiples of squares of affine functions. At fixed $a,b,c,u,v$ it suffices to check vertices in the following three lists, retaining only those satisfying \eqref{domain}. Set
+\[
+ P=\{0,a,T\},\qquad Q=\{0,b,T\},\qquad S=\{c,c+H\}.
+\]
+The lists are
+\[
+ (p,q)\in P\times Q,\qquad
+ (p,w-p)\quad(p\in P,w\in S),\qquad
+ (w-q,q)\quad(q\in Q,w\in S).
+\]
+Indeed the only bounding lines are vertical, horizontal, or of slope $-1$. These lists cover the vertices also for a segment or singleton.
+
+\sect{Fifty triples of strip parameters}
+Take the parameter box $[0,T]^2\times[-H,2T]$ for $(a,b,c)$. Cut it by the planes
+\[
+     w=p+q\qquad(w\in S,\ p\in P,\ q\in Q).
+\]
+Here $a,b,c$ vary, and the displayed sets use the affine expressions from Section 2. Include the box faces. For any given triple retain on every cut the closed side containing the triple, imposing equality whenever it lies on the cut. This gives a compact convex polytope containing the triple, possibly of lower dimension.
+
+Every listed point feasible at the given triple stays feasible throughout that polytope. Its coordinates remain affine and the signs of $p-a,q-b$ stay fixed in the weak sense. For instance, for the point $(w-q,q)$ the conditions on $w-q$ compare $w$ to $0+q$, $T+q$ and $a+q$. These are exactly among the cuts. The other lists have the same property.
+
+Every vertex of this polytope is the intersection of three independent planes from the arrangement. At each such triple, suppose we have a single pair of centres testing all its feasible listed points. Express the original triple as a convex combination of the polytope vertices, and take the same convex combination of their centres. For each feasible listed point this combines the four arguments of \eqref{cost} within a single closed sign region. Convexity proves the bound for that point. The planar argument now gives the bound everywhere in \eqref{domain}.
+
+\md{The finite calculation}
+The script \texttt{CheckFork.py} enumerates all independent triples of planes by determinants and retains all intersections in the box. There are $50$ distinct triples $(a,b,c)$ and $186$ feasible planar points counted over those triples. All arithmetic for the tests uses rational numbers. For each triple and each table row the script finds $u,v$ and checks \eqref{cost} directly at every feasible listed point. To obtain candidates it tries the points themselves, then equal costs at two points with centre on their joining line, then equal costs at three points. The differences of costs are affine in $u,v$. Completeness of this search for centres is unnecessary, since each success is checked against the entire finite list. The calculation succeeds for every row. This proves Lemma~\ref{seven} subject to that check. \hfill$\square$
+
+\sect{Returning to the walks}
+Use the notation of \emph{Counts}, Section 2, with $B=1223/1000$. At a common horizon, fix a start and a residue modulo $d$. The four heights at step $4d$ in that residue sum to the height at step $d$. Pair the residues $r,r+2d$ and $r+d,r+3d$ so the pair sums are the heights at step $2d$.
+
+On the retained times for all seven paths subtract each leaf minimum and divide by $B\sqrt{4d}$. The three required width bounds follow. Averaging the lemma over starts and parent residues gives
+\begin{equation}\label{fork}
+   v_{4d}+\lambda v_{2d}+\rho v_d\le M+\epsilon+
+   O\left(\sum_{q\in\{d,2d,4d\}\cap\mathcal E(X)}(1+R_q^2)\right).
+\end{equation}
+The four leaves give $4V_{4d}/(4B^2d)$. The two pair sums give $8\lambda V_{2d}/(4B^2d)$, and the root contributes $16\rho V_d/(4B^2d)$.
+
+For good steps the time exclusion in \emph{Counts}, Section 3, is now the union of seven sets. At horizon $T'\ge A'(4d)^2$ its relative size is at most $14/A'$. Restoring the times costs $O(1/A')$ by the crude range bound. Boundary starts cost $O(KX^2/N)$, and if any step fails we use the crude bound on all three steps. For the density statement apply the rare-violation argument in Section 9 to the same seven paths, removing the union of the seven exceptional sets. The error after $\epsilon$ becomes $O_C(P_d+P_{2d}+P_{4d})$. In the conditional version the two height decompositions both hold after conditioning, and the mean removed probability is at most $P_d^++2P_{2d}^++4P_{4d}^+$. This gives the analogous error and no $\epsilon$.
+
+\md{The weights}
+Keep the function $W$, the $35$ steps indexed by $t=2^i3^j$ with $0\le i<7$, $0\le j<5$, the anchors coprime to six and the common horizons from \emph{Six}. For each anchor $a$ use $d=at$ in \eqref{fork}. Add rows F and G from \emph{Counts}, Lemma 3, using $k=3$ and $w=63/8$ and $1$ respectively. Each has left side $v_{3d}+(w/9)v_d$ and bound
+\[
+  B_3(w)=8/9+\big((1+w)\,0.577351-2/3\big)^2/(3w+1).
+\]
+Use the following rows, each once at the displayed index, before multiplying by the positive weights.
+\begin{center}
+\begin{tabular}{ll}
+Index $t$ & Rows\\\hline
+$1$ & A, E, F\\
+$2$ & A, B\\
+$3$ & A, C, G\\
+$6,18,54,162$ & B\\
+$9,27$ & A, D, G\\
+$81$ & A, D\\
+Other indices with $4t$ in the list of $35$ & A
+\end{tabular}
+\end{center}
+
+Determine the $35$ multipliers by requiring coefficient $W(t)/t$ at each $v_{at}$. The script solves this linear system over the rationals, prints the multipliers and verifies positivity and each coefficient by substitution. The harmonic weight left for the singleton estimate is $59/7200$ as in \emph{Six}. With $y_i$ the printed multipliers and $M_i$ the row bounds, the calculation gives
+\[
+  \frac{59}{7200}+\frac13\sum_i y_i M_i
+   =\frac{386922348317685832250425327}{434878115625000000000000000}
+   <0.88973,\qquad
+  \frac{59}{7200}+\frac13\sum_i y_i\le1 .
+\]
+Use $\epsilon=10^{-6}$ and the upper coefficient $0.88974$ after errors. Thus the harmonic comparison at the end of \emph{Six} now gives
+\[
+ (1-10^{-5})G_*\le \frac{B^2}4\,0.88974\log(Y/U)+O(1+J(Y)/U).
+\]
+The lower coefficient $6.57/(2\pi^2)$ is unchanged. Even with the mass loss in Section 10 of \emph{Counts}, the difference is positive,
+\[
+ (1-10^{-5})\frac{6.57}{2\pi^2}\frac{2999}{3000}
+              -\frac{B^2}4\,0.88974>9\cdot10^{-6}.
+\]
+Here $\pi^2<9.87$ suffices. In the strict exponent argument the estimate on good steps still holds since $8B^2/(1-10^{-5})<13$.
+
+The deduction of $Y\ll1+J(Y)$, the padding argument and the density deductions in \emph{Six} therefore apply. For the strict exponent use the same groups as there. On groups containing a bad step, bound the terms directly against the restricted measure $\mu$ from Section 10 of \emph{Counts}. Good members cost $O(|\mathcal E(X)|/U)$ in total by the good-step bound. Bad members cost $o(Y)/U$ by the restricted-measure estimate in that section. Both costs tend to zero at fixed $Y/U$. Both numerical tests required for that deduction were checked above. This establishes Theorem~\ref{main} with the stated dependencies. \hfill$\square$
+
+\md{Checks and scope}
+Run \texttt{python3 -B checks/CheckFork.py} from the directory containing the reproduction guide. It checks the planar vertices, the weighted row combination and the numerical margins using rational arithmetic. The geometric reduction, the application to the progressions and the analytic deductions are written proofs. The threshold is fixed and leaves open the square-root question.
+\end{document}

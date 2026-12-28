@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.03in,bottom=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdfsubject={Erdos problem 177, Version 1},pdftitle={Accumulating gains in every order}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad / \quad Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal Z}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\noindent{\sffamily\footnotesize\color{teal} DEV PRATAP SINGH\quad / \quad BACKGROUND\quad / \quad VERSION 1\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Accumulating gains in every order}\par
+\vspace{6pt}\noindent\textit{Vector averages and simultaneous returns for several lists}\par\vspace{8pt}
+
+\noindent This extract retains the section numbers used in \emph{Exact}, \emph{Beyond} and \emph{Accumulation}. Let $T$ be an invertible ergodic transformation of a probability space with law $\mu$. Write $Uf=f\circ T$ and let $\F$ be the join of the finite-order Host--Kra factors.
+\setcounter{section}{2}
+\sect{Placing one row of a finite array}
+We record the averaging argument to explain why the separate factor sets suffice. For distinct vectors $w_j\in\Z^k$, bounded functions $f_j$ of modulus at most one and $\mathbf m\in[1,N]^k\cap\Z^k$, one has
+\begin{equation}\label{project}
+ \E_{\mathbf m}\left|\int\prod_{j=1}^r U^{w_j\cdot\mathbf m}f_j\,d\mu\right|
+      \longrightarrow 0\qquad\text{if some }\E(f_j\mid\F)=0 .
+\end{equation}
+This is the vector-parameter form of the estimate in \emph{Shared signs and simultaneous residues}. For completeness, choose an integer direction $z$ with all $w_j\cdot z$ distinct, avoiding a finite union of proper hyperplanes. The upper limit on the left is bounded by a constant depending on the vectors times $\|f_1\|_{U^r(T)}$, with the chosen function put first.
+
+Indeed the case $r=1$ is ergodicity and the definition of $U^1$. For the induction translate all vectors by $-w_r$, insert scalar weights of modulus one realizing the absolute values, and use Cauchy--Schwarz against $f_r$. The squared bound is now the squared $L^2$ norm of the weighted average of the first $r-1$ factors. Average translations $\mathbf m\mapsto\mathbf m+h z$ for $1\le h\le J$, with negligible boundary loss for fixed $J$. Apply Cauchy--Schwarz in $\mathbf m$ and expand in the two translations. The diagonal costs at most $1/J$. Group the other pairs by positive difference $h$, dropping the scalar weights under absolute values and translating the box back at negligible cost. By induction their total upper limit is bounded by
+\[
+        \frac{O_w(1)}J\sum_{h=1}^{J}
+                \|\overline f_1\, U^{\ell h} f_1\|_{U^{r-1}(T)},
+        \qquad \ell=(w_1-w_r)\cdot z\ne0.
+\]
+Take the power mean of order $2^{r-1}$ and dominate the subsum of powers by the full sum through $|\ell|J$. The seminorm recursion gives $O_w(\|f_1\|_{U^r}^2)$ as $J$ grows. This proves the claim, using the factor characterization in
+\href{https://annals.math.princeton.edu/2005/161-1/p08}{Host and Kra}. Replacing the indicators in any such correlation by their conditional probabilities now costs $o(1)$ in average absolute error, by changing one at a time.
+
+\md{A positive return mean} If $A$ has positive measure in any probability-preserving invertible system $(Y,R,\nu)$, and $V$ is a finite set of vectors with entries in $\{0,\dots,b\}$, then
+\[
+ \liminf_{N\to\infty}\E_{\mathbf m\in[1,N]^k}
+            \nu\left(\bigcap_{v\in V} R^{-v\cdot\mathbf m} A\right)>0 .
+\]
+
+To see this, enlarge to the full grid of coefficients. For a single parameter and any set $B$ of measure at least $\eta>0$, the mean of the return measures over $1\le m\le N$ is bounded below in terms of $b,\eta$ for all sufficiently large $N$. Choose a finite Szemer\'edi length $J$ for density $\eta/2$ and progressions of $b+1$ terms. At each spacing $1\le h\le N/J$, a random orbit segment of $J$ sites has that density of visits to $B$ with probability at least $\eta/2$. Sum over initial indices and positive differences $j<J$ and use invariance. Each $m=jh$ is counted at most $J^2$ times, proving the bound. Consequently a positive proportion of the choices of $m$ give an intersection of uniformly positive measure. Repeat this argument with that intersection as the new $B$ for each remaining coordinate. This gives the grid bound.
+
+\sect{All rows in independent windows}
+Let $P\in\F$ have positive measure. For each of finitely many rows $i$ and distinct vectors $v$ in a finite set $V\subset\Z^k$ containing zero, let $E_{i,v}$ be events. Assume that on some $A_i\subset P$ in $\F$ with $\mu(A_i)>0$ all conditional probabilities $\E(\ind_{E_{i,v}}\mid\F)$ in row $i$ are at least $\delta>0$. We may take the same $V$ in all rows by assigning the entire space at any unused vector. A common $\delta$ exists as soon as simultaneous positivity holds on a set of positive measure in each row, by taking a smaller such set.
+Set $Y_i(\mathbf m)=\prod_{v\in V}U^{v\cdot\mathbf m}\ind_{E_{i,v}}$, a function on the shift system. Let $\mu_P$ denote normalized restriction to $P$ and $p_i(\mathbf m)=\int Y_i(\mathbf m)\,d\mu_P$. We first show
+\begin{equation}\label{mean}
+ \liminf_{N\to\infty}\E_{\mathbf m\in[1,N]^k}\prod_i p_i(\mathbf m)>0 .
+\end{equation}
+In $\mu(P)p_i$ attach $\ind_P$ to the coefficient-zero factor and use~\eqref{project}. Since $P$ belongs to $\F$, the projected correlation is bounded below by
+\[
+     \delta^{|V|}\mu\left(\bigcap_{v\in V}T^{-v\cdot\mathbf m}A_i\right).
+\]
+The zero vector ensures membership in $P$. The errors cost $o(1)$ even in the finite product of probabilities. Apply the positive return mean on the product system with set $\prod_i A_i$. This proves~\eqref{mean} without requiring a single factor point good for every row.
+
+The return estimate applies also when some coefficients are negative. Subtract each coordinate minimum from every vector to put the set inside a finite nonnegative grid. Translation by a common iterate preserves the measure of the intersection. A positive lower mean in~\eqref{mean} yields arbitrarily large choices of the parameters for which every row has a positive intersection measure, since bounded values of any coordinate have density zero in growing cubes.
+\end{document}

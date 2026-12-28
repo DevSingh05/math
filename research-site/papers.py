@@ -14,14 +14,16 @@ AUTO = 'automatic-progressions'
 STEINER = 'steiner-matching'
 NIEUWLAND = 'tetrahedron-nieuwland'
 INTERPOLATION = 'boolean-interpolation'
+PROGRESSION = 'progression-discrepancy'
 JACOBI = 'jacobi-index'
 LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
-             INTERPOLATION: 'Interpolation.tex', JACOBI: 'Jacobi-Index.tex'}
-GLOBAL_NUMBERING = {BALLS, AUTO, INTERPOLATION, JACOBI}
+             INTERPOLATION: 'Interpolation.tex', JACOBI: 'Jacobi-Index.tex', PROGRESSION: 'Chords.tex'}
+GLOBAL_NUMBERING = {BALLS, AUTO, INTERPOLATION, JACOBI, PROGRESSION}
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    PROGRESSION: ('64', 'A five-quarters lower bound for arithmetic progression discrepancy', '28 December 2026', 'Combinatorics'),
     JACOBI: ('63', 'A sharp index bound for signed Jacobi sums', '28 December 2026', 'Number theory'),
     INTERPOLATION: ('62', 'Boolean interpolation with arbitrary lower coefficients', '28 December 2026', 'Combinatorics'),
     NIEUWLAND: ('61', 'The minimum Nieuwland number among tetrahedra', '28 December 2026', 'Geometry'),
@@ -228,6 +230,8 @@ class Edition:
                               + msc + '.\n\n' + r'\emph{Key words and phrases.} ' + keywords + '.')
             for name, op in re.findall(r'\\DeclareMathOperator\{\\([A-Za-z]+)\}\{([A-Za-z]+)\}', preamble):
                 tex = re.sub(r'\\'+name+r'\b', r'\\operatorname{'+op+'}', tex)
+        elif self.slug == PROGRESSION:
+            tex = tex.replace(r'\maketitle', '')
         elif self.slug == INTERPOLATION:
             keywords = re.search(r'\\keywords'+BRACED,preamble)[1]
             tex = tex.replace(r'\maketitle', r'\emph{Key words and phrases.} '+keywords+'.')
@@ -317,10 +321,11 @@ class Edition:
         assert self.count['picture'] == len(ILLUSTRATIONS.get(self.slug,[]))
         assert len(doc.xpath('.//table')) == tex.count(r'\begin{tabular}')
         assert len(doc.xpath('.//div[@class="proof"]')) == tex.count(r'\begin{proof}')
-        if self.slug in (INTERPOLATION, JACOBI):
+        if self.slug in (INTERPOLATION, JACOBI, PROGRESSION):
             counts = (self.total, len(self.contents), len(doc.xpath('.//section[@class="statement"]')),
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
-            expected = {INTERPOLATION: (11, 18, 7, 8, 24, 21), JACOBI: (7, 13, 6, 4, 10, 11)}
+            expected = {INTERPOLATION: (11, 18, 7, 8, 24, 21), JACOBI: (7, 13, 6, 4, 10, 11),
+                        PROGRESSION: (8, 9, 3, 4, 8, 9)}
             assert counts == expected[self.slug], (self.slug, counts)
             if self.slug == JACOBI:
                 assert doc.xpath('.//h2/@id | .//h3/@id') == [item[0] for item in self.contents]

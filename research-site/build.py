@@ -122,7 +122,7 @@ def record(r):
   actions=([dict(label='Research note' if r['pdf'] else 'Read the note',url='note/index.html')] if note else [])+r['links']
   if r['pdf'] and note:actions.insert(0,actions.pop(1))
   if r.get('lean_link') and not any('Lean' in a['label'] for a in actions):actions.append(dict(label='Lean source',url=r['lean_link']))
-  if n in ('mo-499047','prime-digits-151413'):actions.insert(1,dict(label='Try the experiment',url='#experiment'))
+  if n in ('mo-499047','prime-digits-151413',papers.PROGRESSION):actions.insert(1,dict(label='Try the experiment',url='#experiment'))
   src=r['source_html'];summary=f'<div class="body">{r.get("typeset_summary") or r["summary_html"]}</div>'
   if r['pdf']:
    # A paper page opens like a paper: author and date, then the abstract from its LaTeX source.
@@ -136,6 +136,11 @@ def record(r):
   {ed.evidence(r)}'''
  if n in ('mo-499047','prime-digits-151413'):
   body+=(root/'templates'/('walk.html' if n=='mo-499047' else 'prime.html')).read_text()
+ if n==papers.PROGRESSION:
+  # The example and the published verification script use the same sign word.
+  word=re.search(r'const y="([+-]+)"', (source/n/'Record.html').read_text())[1]
+  assert len(word)==9000
+  body+=(root/'templates/progression.html').read_text().replace('@@HALF_ROWS@@',word)
  body+=publication.history(r)
  body+=ed.related(r['related'],by_slug)
  body+='<p class="fine">'+btn('../../catalogue/index.html?topic='+quote(r['topic']), 'More in '+r['topic'].lower())+' &nbsp; · &nbsp; '+btn(math+'/issues/new?title='+quote('Review · '+n),'Flag an error or earlier work')+'</p>'

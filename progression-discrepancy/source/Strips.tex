@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.1in,right=1.1in,top=1.06in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdfsubject={Erdos problem 177, Version 1},pdftitle={Short returns and high sliding sums}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad / \quad Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{H_{*}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Sig}{\{-1,1\}}
+\newcommand{\Gram}{\mathcal E}
+\noindent{\sffamily\footnotesize\color{teal} DEV PRATAP SINGH\quad / \quad SUPPLEMENT\quad / \quad VERSION 1\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Short returns and high sliding sums}\par
+\vspace{6pt}\noindent\textit{Quantitative separation across nearby cuts with one fixed progression length}\par\vspace{8pt}
+
+Write $S(a,d,m)=\sum_{j<m}x_{a+jd}$ in a word of $N$ signs.
+Assume $|S(a,d,m)|\le C\sqrt d$ at all internal progressions with $d\le X$.
+A slide changes $a$ to $a+d$ and keeps $m$ fixed. Fix
+\[
+  0<\alpha<1/4,\qquad (2+4\alpha)/3<\beta\le1,\qquad
+  0<\gamma<\alpha,\qquad 0<\eta<\beta-\gamma.
+\]
+Put $J=\lfloor X^\alpha\rfloor$, $W=\lfloor c_0 X^\beta\rfloor$ for a sufficiently small fixed $c_0>0$. All implicit constants may depend on these parameters and $C$.
+
+\begin{thm}\label{main}
+Fix $0<B<1.25$. For all sufficiently large $X$ and $N\ge L_C X^2$, there are $\gg X$ steps $d\asymp X$ with $d\le X$, each admitting $\gg d$ lengths $d\le m\le Kd$ with the following property. For $\gg N/W$ disjoint intervals of $W$ consecutive starts one can choose an orientation $\epsilon=\pm1$, a set of offsets $T\subseteq[0,J)\cap\Z$ with $|T|\gg\log X$, and a single interval $I$ of width $X^{1/2-\gamma}$ lying above $B\sqrt d$.
+
+Every list $\sigma:T\to\Sig$ is realized by at least $W X^{-\gamma-\eta}$ starts $a$ in the chosen interval. With $s_a(j)=\epsilon S(a+jd,d,m)$,
+\[
+ \boxed{\quad s_a(j)\in I\quad(0\le j\le J),\qquad
+       s_a(t+1)-s_a(t)=2\sigma(t)\quad(t\in T).\quad}
+\]
+Even the initial starts for all the lists together can be required to have one common label under any assignment of at most $X^\gamma$ labels, in place of the narrow interval condition. In that version all heights still exceed $B\sqrt d$.
+\end{thm}
+
+\noindent The labels may depend on the step, length and the whole word. They are assigned before choosing $T$. For example $\alpha=1/5$, $\beta=1$, $\gamma=1/6$ confines all heights to a band of width $X^{1/3}$. Theorem~\ref{exact} gives an exact net gain of two and $\gg\sqrt J$ upward crossings of the same level in the same run. Theorem~\ref{long} raises the number of such crossings to $\gg d^{1/4-\kappa}$ for arbitrarily small fixed $\kappa>0$. Theorem~\ref{both} retains $\gg\sqrt d$ further crossings on each side within $d$ slides. Section 8 keeps a lower count at all shorter ranges simultaneously. These gains visit the same two levels.
+
+\sect{What a short return would require}
+Use a fixed $0<c<1$ and steps $cX\le d\le X$. Split the word into rows of $d$ consecutive signs, starting at zero. Partition the complete rows into groups of $J$ consecutive rows, omitting any remainder. In row coordinates, columns $0\le i<d$ label residues. For a row origin $r$ (a row number) and a column interval $A$ of length $W$ define
+\[
+  X_{j,i}=x_{(r+j)d+i}\qquad(0\le j<J,\ i\in A).
+\]
+We may take $c_0<c/2$. For $r$ in a group, allow the $J$ rows to continue into the next group, using only intervals inside the word.
+
+\begin{thm}\label{strips}
+Suppose $N\gg X^2$. For all but $o(X)$ of these steps, all but $o(N/(dJ))$ groups have the following property simultaneously for every $r$ in the group and every $A$ as above. For some $\delta>0$,
+\[
+  \sum_{0\le j<k<J}
+     \left|\frac1W\sum_{i\in A} X_{j,i}X_{k,i}\right|^2
+         \le X^{-\delta}.                                      \tag{1}
+\]
+In particular every two such rows disagree on $(1/2+O(X^{-\delta/2}))W$ columns. Every real linear combination satisfies
+\[
+   \frac1W\sum_{i\in A}\left(\sum_{j<J}b_j X_{j,i}\right)^2
+        =(1+O(X^{-\delta/2}))\sum_{j<J} b_j^2 .                 \tag{2}
+\]
+\end{thm}
+
+\md{Consequences}
+Returning to even an approximate copy of a frozen interval of signs at offsets $hd$, $1\le h<J$, is impossible in these groups. This comparison allows the cut and the interval to be selected after seeing the word. Also, if a subspace of $\mathbb R^W$ of dimension $p$ is used to approximate the rows, its total captured squared norm is at most $(1+o(1))pW$, by (2) and duality. Thus covering all the rows by Hamming balls of radius $\rho W$, $\rho<1/4$, requires at least $(1-4\rho-o(1))J$ centres. Project onto their span and compare the squared error to $4\rho JW$.
+
+\sect{A local sum over shifts}
+Here is the estimate behind (1). Write $x$ as zero outside the word, and set $R=2JX$. If $D$ is an interval of $u\le W$ sites inside the word, then
+\[
+  \sum_{1\le t\le R}\left|\sum_{n\in D}x_nx_{n+t}\right|^2
+                    \ll_C R u^{3/2}.                           \tag{3}
+\]
+For every $\theta$, the polynomial $P(\theta)=\sum_{n\in D}x_n\e(n\theta)$ has modulus $O_C(u^{3/4})$, where $\e(v)=\exp(2\pi i v)$. Indeed Dirichlet approximation gives $1\le b\le\sqrt u$ with $\dist{b\theta}\le1/\sqrt u$. Split into residue classes modulo $b$ and sum by parts on each. The bound is
+$C\sqrt b\,(b+2\pi u/\sqrt u)$.
+Restrict the second copy of $x$ to the interval spanning $D$ through $D+R$. Its polynomial has squared integral at most $R+u$. Parseval applied to its product with $\overline P$ gives (3). This is the short block Fourier bound used in D.~P.~Singh, \href{https://hexagonmath.org/pdf/2612.09297v1}{\emph{Sign sequences with square-root progression discrepancy}, Lemma 19.14}.
+
+\md{A maximal version}
+For each group let $E$ be the maximum left side of (1) over its admissible choices, or zero if there are none. We claim
+\[
+             \sum_d\sum_{\rm groups} E
+           \ll_C \frac{N R}{W^{3/2}}\tau_*(R)\log(2W),          \tag{4}
+\]
+where $\tau_*(R)$ is the largest divisor count up to $R$.
+For each group fix a maximizing pair $r,A$. For $j<k$ the first interval in the inner product is $(r+j)d+A$ and the shift is $t=(k-j)d$. Split the interval into maximal dyadic subintervals in the global site coordinates. There are at most two of each length $u=1,2,4,\dots\le W$, since the parent of a maximal interval must cross an endpoint. Cauchy--Schwarz bounds the squared inner product by $O(\log(2W))$ times the sum of the squared inner products over the pieces.
+
+Fix a nonempty dyadic piece $D$ and $t>0$. The step $d$ must divide $t$, and $k-j$ is then fixed. The row containing $D$ is fixed by $d$. Its row number lies in the group or the following one, so at most two groups can have contributed. In each such group the fixed $r$ determines $j$ and hence $k$. Thus the multiplicity is at most $2\tau_*(R)$. At length $u$ there are at most $N/u$ possible pieces. Apply (3), sum over dyadic $u$, and divide by $W^2$ to prove (4).
+
+There are $\asymp N/J$ groups across all steps and comparable counts at each step. Thus the average $E$ is at most
+\[
+            X^{1+2\alpha-3\beta/2+o(1)} .
+\]
+Here $\tau_*(R)=R^{o(1)}$ by the elementary divisor bound. Since the exponent is negative, Markov's inequality twice proves the exceptional set claim with any sufficiently small $\delta>0$. The diagonal entries of the row Gram matrix divided by $W$ equal one. The off-diagonal matrix has Frobenius norm at most $\sqrt{2}X^{-\delta/2}$, giving (2) and completing Theorem~\ref{strips}. \hfill$\square$
+
+\sect{A large window that can change on a slide}
+Use the density result of \emph{A five-quarters lower bound for arithmetic progression discrepancy} (Chords). For $\gg_C X$ steps $d\in[cX,X]$, there are $\gg_C dN$ pairs $(a,m)$ with $d\le m\le Kd$ and $|S(a,d,m)|>1.25\sqrt d$. Fix one orientation on a positive proportion, reversing the word's signs if needed. We can discard the exceptional steps of Theorem~\ref{strips}.
+
+Choose $B<B_1<1.25$ and let $b=\lceil B_1\sqrt d\rceil$. For fixed $a$ put $f(m)=S(a,d,m)$ in the chosen orientation. Restrict $m$ to $d\le m\le Kd$ with both the window and its next term internal. Set
+\[
+               w_m=\ind_{\{\min(f(m),f(m+1))\ge b\}}.
+\]
+All the high pairs count toward $w_m=1$ for sufficiently large $d$, apart from at most one terminal pair per $a$. Each increment $u_m=f(m+1)-f(m)=x_{a+md}$ is a sign.
+
+Thus
+\[
+           w_m u_m=(f(m+1)-b)_+-(f(m)-b)_+ .
+\]
+The sum of the right side over the allowed interval of $m$ is $O_C(\sqrt d)$. The sign $x_a$ stays fixed. The number of terms with $w_m=1$ and $u_m\ne x_a$ is
+\[
+        \tfrac12\sum_m w_m-\tfrac12 x_a\sum_m w_m u_m.
+\]
+Summing in $a$ gives $\gg_C dN$ such pairs. For each retained step a total of $\gg_C d$ lengths therefore have $\gg_C N$ starts with
+\[
+             S(a,d,m)\ge b,\qquad x_{a+md}\ne x_a.             \tag{5}
+\]
+The exact slide identity is
+$S(a+d,d,m)-S(a,d,m)=x_{a+md}-x_a$.
+
+\md{Keeping a short group of slides}
+Fix one of these lengths. Write starts as $a=nd+i$, $0\le i<d$. Partition columns into intervals of length $W$ and group the rows in $J$'s as before. If $W$ does not divide $d$, omit the last incomplete interval. This loses $O(NW/d+d)$ starts, sufficiently small by the choice of $c_0$. For a group starting at row $r$, discard it if either $r$ or $r+m$ belongs to an exceptional group, or if the required rows are not all internal. At most $o(N)$ relevant starts are lost, since the map $r\mapsto r+m$ is injective on group indices with spacing $J$, and the boundary loss among internal starts is $O(Jd)$.
+
+A total of $\gg N/(JW)$ remaining rectangles have a fixed positive fraction of entries satisfying (5). In each such rectangle write
+\[
+  U_{j,i}=x_{(r+j)d+i},\qquad V_{j,i}=x_{(r+m+j)d+i},
+   \qquad Z_{j,i}=(V_{j,i}-U_{j,i})/2 .
+\]
+Both $U,V$ satisfy (2). Let $A_0$ be the columns having at least $\rho J$ entries satisfying (5), where $\rho>0$ is sufficiently small. Then $|A_0|\gg W$. On every column in $A_0$ all $J+1$ heights exceed $B\sqrt d$, by the loss of at most $2J=o(\sqrt d)$ from any one of (5). Also $\sum_{j<J}|Z_{j,i}|\ge\rho J$ there.
+
+\sect{Choosing the offsets before choosing the directions}
+Inside $A_0$ keep a single set $A$ of $\gg W X^{-\gamma}$ columns with common label. For the band version, label by the initial height rounded down to multiples of $X^{1/2-\gamma}/2$. The number of labels is $O_C(X^\gamma)$ and all the heights at the selected columns lie in one interval of width $X^{1/2-\gamma}$. Indeed the initial width grows by at most $4J$, and $\alpha<1/2-\gamma$. The interval can be chosen above $B\sqrt d$.
+
+For every function $w:A\to[-1,1]$, extend by zero on the other columns. By (2), duality and Cauchy--Schwarz,
+\[
+ \sum_{j<J}\left|\sum_{i\in A} w_i Z_{j,i}\right|^2\ll W |A|,
+ \qquad
+ \E_{j<J}\left|\E_{i\in A} w_i Z_{j,i}\right|
+                 \ll X^{-(\alpha-\gamma)/2}.                 \tag{6}
+\]
+In the first bound apply (2) to $U,V$ separately, then take their half difference. The second bound uses $|A|\gg W X^{-\gamma}$.
+
+Sample $k=\lfloor c_1\log X\rfloor$ offsets $j_1,\dots,j_k$ independently and uniformly from $[0,J)\cap\Z$. Write
+\[
+ H=\E_{i\in A}\prod_{a=1}^k |Z_{j_a,i}|,\qquad
+ M_S=\E_{i\in A}\prod_{a\in S}Z_{j_a,i}
+                            \prod_{a\notin S}|Z_{j_a,i}| .
+\]
+The column count gives $\E H\ge\rho^k$. For each nonempty $S$ fix all samples except one indexed by $S$ and apply (6) to the product of the remaining factors. Thus
+\[
+       \E\sum_{S\ne\emptyset}|M_S|\ll 2^k X^{-(\alpha-\gamma)/2}
+                          =o(\rho^k)
+\]
+for sufficiently small $c_1>0$. Fix samples with $H-\sum_{S\ne\emptyset}|M_S|\ge\rho^k/2$.
+For any desired pattern $\sigma\in\Sig^k$ the fraction realizing it is exactly
+\[
+  \E_{i\in A}\prod_{a=1}^k
+    \frac{|Z_{j_a,i}|+\sigma_a Z_{j_a,i}}{2}
+                          \ge 2^{-k-1}\rho^k.
+\]
+
+This also proves that the offsets are distinct. Take $c_1$ small enough that $|A|2^{-k-1}\rho^k\ge W X^{-\gamma-\eta}$. The initial starts are $rd+i$ and the actual slides are $2Z_{j,i}$ in the chosen orientation.
+
+\md{Counting the intervals of starts}
+Repeat the rectangle argument with the groups beginning at each possible residue of $r$ modulo $J$. The exceptional groups used in (1) remain those of the original partition. For each fixed choice of the residue, the two maps sending a new group start to the original groups containing $r$ and $r+m$ respectively are injective wherever defined. The omitted first and last partial groups cost only $O(Jd)$ relevant starts per choice. Thus the lower bound $\gg N/(JW)$ holds for each choice. The intervals of initial starts are disjoint across choices because they lie in distinct rows. Summing gives $\gg N/W$ as asserted. \hfill$\square$
+
+\sect{An exact net gain across the prescribed slides}
+We keep the counts of steps, lengths and intervals of starts from Theorem~\ref{main}. Requiring two equal earlier heights costs a factor in the number of starts for each pattern.
+
+\begin{thm}\label{exact}
+Take $0<\gamma<\alpha/2$ and $0<\eta<\beta-\alpha/2-\gamma$. Theorem~\ref{main} holds with multiplicity $W X^{-\alpha/2-\gamma-\eta}$ per pattern, and with two additional offsets $0\le u<v<J$ fixed before choosing the pattern. We can require
+\[
+ v-u\gg\sqrt J,\qquad T\subset(u,v),\qquad
+ \boxed{s_a(u)=s_a(v),\qquad s_a(u+1)=s_a(v+1)=s_a(u)+2.}
+\]
+The interval from cut $u$ through cut $v+1$ gains exactly two, regardless of all the prescribed directions between its first and last slides. For each witnessing start $\gg\sqrt J$ intervening positions $u<j<v$ also satisfy $s_a(j)=s_a(u)$ and $s_a(j+1)=s_a(u)+2$. These positions may depend on the start. The labels option remains valid.
+\end{thm}
+
+\md{Many repeated levels}
+Use a rectangle from Section 3 and abbreviate $s_{rd+i}(j)$ to $s_i(j)$, so $s_i(j+1)-s_i(j)=2Z_{j,i}$. For the full set of $W$ columns, (2) gives
+\[
+       \sum_i |s_i(j)-s_i(0)|^2\ll W j\qquad(0\le j\le J).
+\]
+First use $j=J$. On all but $o(W)$ columns the net change has modulus less than $\rho J$. In $A_0$ this leaves at least $\rho J/4$ slides of $+2$ on each remaining column, since there are at least $\rho J$ nonzero slides.
+Next sum the display over $j<J$. At most $O(WJ/M^2)$ entries have $|s_i(j)-s_i(0)|>M\sqrt J$. Fix $M$ large enough that on $\gg W$ columns in $A_0$ at least $\rho J/8$ upward slides remain with initial heights in that band.
+
+\md{Ensuring changes in the interior}
+In each column just retained, remove any upward slide at $u$ if some integer $u<b\le J$ has fewer than $\rho(b-u)/16$ nonzero slides in $[u,b)$. This removes at most $\rho J/16$ upward slides. Indeed choose the earliest offending position, keep a witnessing interval, then continue with the earliest offending position outside the intervals already kept. These intervals are disjoint and cover all removed positions. Their total count of nonzero slides is at most $\rho J/16$.
+
+For each of these columns group the remaining $\gg J$ upward slides by initial height. There are $O(\sqrt J)$ integer heights. Cauchy--Schwarz gives $\gg J^{3/2}$ pairs $u<v$ of upward slides at the same height after discarding the diagonal and dividing by two. Discard pairs with fewer than $\lambda\sqrt J$ retained upward slides at that same height strictly between the two. This costs at most $J(1+\lambda\sqrt J)$ pairs, since for each $u$ only the first $1+\lambda\sqrt J$ later occurrences can be lost. Take $\lambda>0$ sufficiently small. For each surviving pair, $h=v-u\gg\sqrt J$ and there are at least $\rho h/16$ nonzero slides on $[u,v)$.
+
+\md{Selecting the common pair}
+Let $n(u,h)$ count the columns supplying a surviving pair. Since
+\[
+  WJ^{3/2}\ll\sum_{u,h} n(u,h)
+      \le J(1+\log J)\max_{u,h} h\,n(u,h),
+\]
+fix a pair with $h n(u,h)\gg W\sqrt J/\log(2J)$. In particular $n(u,h)\gg W/(\sqrt J\log(2J))$. Inside these columns take a largest label class $A$ as in Section 4. Then
+\[
+       \frac{h|A|}{W}\gg X^{\alpha/2-\gamma}/\log(2X).
+\]
+The submatrix on $u<j<v$ still satisfies the upper estimate of (2), by setting the other coefficients to zero. Each column of $A$ has at least $\rho h/32$ nonzero entries there for large $J$. In (6) the mean over this interval of offsets is therefore bounded by
+\[
+         O\left(\sqrt{W/(h|A|)}\right)
+             \ll X^{-(\alpha/2-\gamma)/2}\sqrt{\log(2X)} .
+\]
+The count of nonzero entries supplies the lower bound on $\E H$ in the sampling proof. Repeating that proof with sufficiently small $c_1$ absorbs the displayed error and the logarithmic loss in $|A|$, giving the claimed multiplicity. The two endpoint formulas hold identically on this whole class. \hfill$\square$
+
+\md{Exact cost}
+If every prescribed slide is positive, there are exactly $|T|+1$ more downward than upward slides among the unprescribed positions strictly between $u$ and $v$. This follows by subtracting the two endpoint gains and the $|T|$ prescribed ones from the net gain of two. The compensation identity alone does not determine their order.
+
+\sect{Nearly a fourth root of the step in repeated gains}
+The restriction $\alpha<1/4$ comes from near orthogonality. A weaker bound on the Gram matrix suffices for sampling if we estimate the typical variation of a sliding window separately.
+
+\begin{thm}\label{long}
+Set $\beta=1$ and take $1/4\le\alpha<1/2$. Theorem~\ref{exact} continues to hold for
+\[
+       0<\gamma<1/4-\alpha/2,\qquad
+       0<\eta<1-\alpha/2-\gamma.
+\]
+Consequently for any fixed $0<\kappa<1/8$ the same step and length can have $\gg d^{1/4-\kappa}$ upward slides from the same height above $B\sqrt d$ within $O(d^{1/2-2\kappa})$ slides, while the prescribed directions and the net gain of two are retained.
+\end{thm}
+
+\md{A second estimate from the same signs}
+For $j\le J$ and integer $d$ let $V_j(d)=\sum_{a\in\Z}|S(a,d,j)|^2$, using zero extension outside the word and the same sum formula for nonpositive steps. The two orders of summation in the triangular identity of D.~P.~Singh, \emph{How many progression steps exceed a fixed threshold?}, Section 2, give
+\[
+  X\sum_{1\le d\le X}V_j(d)
+  \le\sum_{u,v<2X} V_j(u-v)
+  =\sum_{i,k<j} V_{2X}(i-k)
+  \ll_C N(X^2 j+j^3).
+\]
+Indeed both expansions use $\sum_n x_nx_{n+(u-v)(i-k)}$. The diagonal on the right costs $4X^2jN$. Each other term costs at most $(N+2XJ)C^2 |i-k|$ by clipping. Thus
+\[
+       \sum_{d\le X,\ d\ge1}\sum_{j=1}^J V_j(d)\ll_C NX J^2,
+       \qquad \sum_{d\le X,\ d\ge1}V_J(d)\ll_C NXJ .
+\]
+For integer $X$, applying Markov to these two bounds gives both estimates after discarding an arbitrarily small fixed fraction of the steps, per retained step with the factor $X$ removed and larger constants. Choose this fraction sufficiently small compared to the density in \emph{Chords}.
+
+\md{The modified rectangle count}
+Estimate (4) is unchanged. For any fixed $\tau>0$, outside the two negligible exceptional sets of Theorem~\ref{strips} we now have $E\le X^{2\alpha-1/2+2\tau}$. Thus the upper bound in (2) holds with factor $O(X^{\alpha-1/4+\tau})$ in place of $1+o(1)$. The argument of Section 3 still gives $\gg N/W$ rectangles of high density when all residues of $r$ modulo $J$ are included as in Section 4. Their initial starts $a=rd+i$ are disjoint.
+
+For each fixed retained $d,m$ use
+\[
+       s_a(j)-s_a(0)=\epsilon\big(S(a+md,d,j)-S(a,d,j)\big).
+\]
+Sum squares over all initial starts of these rectangles. Both $a$ and $a+md$ run without repetition. Our triangular estimates give total $O(NJ^2)$ after summing over $j\le J$ and $O(NJ)$ at $j=J$ alone. On $\gg N/W$ rectangles the corresponding bounds are therefore $O(WJ^2)$ and $O(WJ)$. These are precisely the two variation estimates needed in Section 5. The automatic loss $2J$ is still $o(\sqrt d)$ and $o(X^{1/2-\gamma})$.
+
+Use those rectangles to select the delayed pair and the label class $A$ exactly as before. The new norm factor in the mean correlation estimate is square rooted. The resulting upper bound is
+\[
+ O\left(\sqrt{\frac{W X^{\alpha-1/4+\tau}}{h|A|}}\right)
+  \ll X^{(\alpha/2-1/4+\tau+\gamma)/2}\sqrt{\log(2X)}.
+\]
+Choose $0<\tau<1/4-\alpha/2-\gamma$. This still saves a power, so the sampling argument goes through. Taking $\alpha=1/2-2\kappa$ proves the consequence. \hfill$\square$
+
+\sect{Square-root many crossings on both sides}
+We now retain a longer history at the level selected by the common pair. Its cuts may depend on the start. Use the same formula for $s_a$ at any integer slide offset giving an internal window.
+
+\begin{thm}\label{both}
+In Theorems~\ref{exact} and~\ref{long} there is a constant $b_0>0$ such that for each witnessing start there are at least $b_0\sqrt d$ further upward slides from $s_a(u)$ to $s_a(u)+2$ on each side, at offsets in $[u-d,u)$ and $(v,v+d]$ respectively. All the corresponding windows are internal. No lower bound on the heights at other positions of this longer history is asserted.
+\end{thm}
+
+\md{Proof}
+Use the same retained steps, lengths and orientation. For fixed $d,m$, list the internal slides according to the residue of the starting site modulo $d$, partitioning each list into blocks of $d$ slides and a possible shorter last block. There are at most $N/d+d=O(N/d)$ blocks. In each block list the upward slides separately for every initial height. There are at most $2C\sqrt d+1$ heights. Mark the first and last $\lceil b_0\sqrt d\rceil$ entries of every list, or all entries for a shorter list. Thus the total number of marked sites is $O_C((b_0+d^{-1/2})N)$.
+
+In the rectangle count using all row residues modulo $J$, any one marked site is counted at most $J$ times. For a given slide number $j$ in the rectangle, its initial site determines the starting row and column interval. Hence on all but $O_C((b_0+d^{-1/2})N/W)$ rectangles at most a small fixed fraction of the $JW$ entries are marked. Here the implied constant depends on the chosen small fraction. Take that fraction small enough that on all but a small part of the $\gg W$ columns with $\rho J/8$ qualifying upward slides, fewer than $\rho J/32$ such slides are marked. Then take $b_0$ sufficiently small to retain $\gg N/W$ rectangles.
+
+In Section 5 omit the marked upward slides when choosing the pair. Even after also omitting the positions with sparse interiors, at least $\rho J/32$ remain per retained column. All estimates still apply with changed constants. The two selected slides are unmarked, so the block containing $u$ supplies the earlier slides and the block containing $v$ supplies the later ones. They need not be the same block. \hfill$\square$
+
+\sect{Keeping all shorter ranges at once}
+In fact the same pair $u,v$ in Theorem~\ref{both} can be required to have, for every integer $1\le H\le d$, at least
+\[
+         \left\lfloor \frac{b_1\sqrt H}{(1+\log(d/H))^{3t}}\right\rfloor
+\]
+such further upward crossings on each side within $H$ slides. Here $t>1/2$ is arbitrary and fixed, and $b_1>0$ may depend on $t$. We give the modification to the marking argument.
+
+Let $R_l=\lfloor c_2 X/2^l\rfloor$ for integers $l\ge0$, using only $R_l\ge1$, and set $p=l+1$. Choose the fixed $c_2$ small enough that $2R_0\le d$ at all retained steps, and every residue list from Section 7 has at least $R_0$ slides. Indeed the number of internal slides for the retained $d,m$ is $\gg N$ by (5), and they start in an interval, so the lengths of the lists differ by at most one.
+
+The triangular calculation of Section 6 with $J=2R_l$ works unchanged since $2R_l\le X$ and $N\gg X^2$. We may discard an arbitrarily small fixed fraction of steps and require the joint estimate
+\[
+                \sum_{l:R_l\ge1}\frac{1}{R_l^2(l+1)^{2t}}\sum_{j=1}^{2R_l} V_j(d)\ll N.
+\]
+Indeed the left side summed over $d$ is $O(NX\sum_{p\ge1} p^{-2t})=O_t(NX)$. Use Markov on the sum over scales. Fix a retained $d,m$ and set $R=R_l$. Partition each residue list into blocks with sizes between $R$ and $2R$, merging a last short remainder. Write $s(a)=\epsilon S(a,d,m)$ on the list, $\bar s_D$ for the mean in block $D$. Then
+\[
+  \sum_D\sum_{a\in D}|s(a)-\bar s_D|^2
+    =\sum_D\frac1{|D|}\sum_{a<b,\ a,b\in D}|s(a)-s(b)|^2
+    \le\frac4R\sum_{j=1}^{2R}V_j(d).
+\]
+For fixed $j$ use $b=a+jd$, the slide identity in Section 6 and disjointness of the blocks. Divide by $A^2 R p^{2t}$ and sum over $l$. Only $O(N/A^2)$ sites in total lie outside the bands of radius $A\sqrt R\,p^t$ about the block means.
+
+Mark those sites. At each integer height inside the band mark the first and last $\lfloor b_2\sqrt R/p^{3t}\rfloor$ upward slides from that height in the block. As there are $O(N/R)$ blocks and $O(A\sqrt R\,p^t)$ heights per band for $A\ge1$, this marks $O(A b_2 N/p^{2t})$ further sites. Sum over the scales. Taking $A$ large and then $b_2>0$ small makes the fraction of marked sites as small as required. Apply Section 7 with the union of these marks and its original marks.
+
+For $2\le H\le d$ take the first $l$ with $2R_l\le H$. Then $R_l\gg H$ and $p\ll 1+\log(d/H)$, with constants depending on $c_2$. An unmarked upward slide has the required number of neighbours in both directions from that block, with $b_1$ sufficiently small. At $H=1$ take $b_1<1$. This proves the assertion. \hfill$\square$
+
+\newpage
+\md{Where the argument stops}
+The many upward crossings return to one level. The intervening losses pay for them, so the net increase over the marked interval remains two. The quantitative return estimate for short groups concerns most groups at most steps. It allows rare groups selected by recurrence.
+
+\md{Inputs and checks}
+The density assertion of \emph{Chords} is a written input with numerical checks described there. Theorem~\ref{strips} is independent of that input. The sample expansion follows the method in \emph{Simultaneous large progression sums}, now applied to two aligned endpoint arrays in a short group of slides. The file \texttt{Strips.lean} verifies the slide and loss identities, the clipped edge and mismatch counts, a fourth-power Gram estimate, duality, the pair and delay inequalities and the compensation formula. The Fourier estimate, averaging over groups, selection, limiting counts and sampling are written arguments.
+\end{document}

@@ -1,0 +1,72 @@
+<section class="lab" id="experiment" data-lab="lead" aria-labelledby="lead-title">
+<style>
+[data-lab=lead]{background:#e5f4ed;color:#123e34;border-radius:22px;padding:clamp(16px,4vw,34px);margin:32px 0;font-variant-numeric:tabular-nums}
+[data-lab=lead] h2{font-size:clamp(23px,4vw,31px);margin:8px 0 14px}
+[data-lab=lead] p{font-size:15px;line-height:1.56;margin:10px 0 16px}
+[data-lab=lead] .lead-small{font-size:13px;line-height:1.55;color:#255e50}
+[data-lab=lead] .lead-choices{display:flex;gap:6px;margin:14px 0 18px;flex-wrap:wrap}
+[data-lab=lead] button{border:1px solid #7ea497;background:#fbfffc;color:#154f40;padding:10px 15px;border-radius:24px;font:600 14px system-ui,sans-serif;cursor:pointer}
+[data-lab=lead] button:hover{border-color:#003f32}
+[data-lab=lead] button:focus-visible{outline:3px solid #ad5721;outline-offset:2px}
+[data-lab=lead] button[aria-pressed=true]{border-color:#0e5140;background:#105e4b;color:white}
+[data-lab=lead] .lead-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;line-height:1.35}
+[data-lab=lead] .lead-stats b{display:block;font-size:25px;line-height:1.4;color:#113e31}
+[data-lab=lead] svg{display:block;width:100%;height:auto;margin:12px 0 8px;background:#fbfffc;border-radius:14px}
+@media(max-width:540px){[data-lab=lead] .lead-stats{grid-template-columns:repeat(2,1fr)}[data-lab=lead] button{font-size:13px;padding:9px 12px}}
+</style>
+<div class="lead-small">A periodic example · Step 2</div>
+<h2 id="lead-title">Can a lead of six grow to eleven?</h2>
+<p>Start at site four and read every other sign. After 5,230 terms the sum is six. Move the start back by one term and read one extra term at the far end. Both added signs are positive. Try doing it again.</p>
+<div class="lead-choices" role="group" aria-label="Extra terms at each end">
+<button type="button" aria-pressed="true">Original</button>
+<button type="button" aria-pressed="false">One each</button>
+<button type="button" aria-pressed="false">Two each</button>
+</div>
+<div class="lead-stats" aria-live="polite">
+<div>Start site<b id="lead-a">4</b></div><div>Terms read<b id="lead-m">5,230</b></div>
+<div>Sum<b id="lead-sum">+6</b></div><div>Next sign<b id="lead-next">+1</b></div>
+</div>
+<svg role="img" aria-label="Prefix sums around the selected cut" id="lead-plot"></svg>
+<div class="lead-small">Each dot is a running sum. The axis counts terms from the chosen start. Orange shows what happens after the cut.</div>
+<p id="lead-comment" aria-live="polite"></p>
+<p class="lead-small">The example repeats every 36,000 sites. At that step a single sign repeats forever. It shows where an extension can stop at step two. It cannot solve the infinite problem. <a href="https://devsingh05.github.io/math/progression-discrepancy/Sharp.pdf">Proof and construction (PDF)</a></p>
+<script>
+(()=>{
+ const part="@@HALF_ROWS@@".split("").flatMap(c=>c==="+"?[1,-1]:[-1,1]);
+ const x=part.concat(part.map(v=>-v)), panel=document.querySelector('[data-lab=lead]');
+ const set=(s,t)=>{panel.querySelector('#lead-'+s).textContent=t};
+ const svg=panel.querySelector('svg'),choices=Array.from(panel.querySelectorAll('button'));
+ const fmt=n=>n.toLocaleString('en-US');
+ let current=0;
+ function draw(i){
+   current=i;
+   choices.forEach((c,k)=>c.setAttribute('aria-pressed',String(i===k)));
+   const a=4-2*i,m=5230+2*i,H=[0];
+   for(let n=0;n<5256;n++)H.push(H[n]+x[a+2*n]);
+   set('a',a);set('m',fmt(m));set('sum','+'+H[m]);set('next',x[a+2*m]===1?'+1':'−1');
+   const width=Math.max(314,Math.floor(panel.clientWidth-38)),height=245;
+   svg.setAttribute('viewBox','0 0 '+width+' '+height);
+   svg.setAttribute('aria-label','Sum '+H[m]+' after '+fmt(m)+' terms. The sum returns to zero after '+fmt(5254)+' terms.');
+   const X=k=>30+(k-5204)*(width-50)/52,Y=v=>173-v*14;
+   const shade=k=>k<5206||k>5254?'#a3b7af':k<=m?'#09664d':'#b25119';
+   const label=(x,y,s,color='#325749')=>'<text font-family="system-ui,sans-serif" text-anchor="middle" font-size="12" fill="'+color+'" x="'+x+'" y="'+y+'">'+s+'</text>';
+   let art='';
+   for(let v=-2;v<=10;v+=2)art+='<path stroke="'+(v?'#deebe5':'#7a9c90')+'" d="M26 '+Y(v)+'H'+(width-16)+'"/>'+label(13,Y(v)+4,v);
+   [5206,m,5254].forEach(k=>{art+='<path d="M'+X(k)+' 29V209" stroke="#9fb1a9" stroke-dasharray="3 4"/>'+label(X(k),229,fmt(k))});
+   for(let k=5205;k<=5256;k++){
+     art+='<path stroke="'+shade(k-.5)+'" stroke-width="2" d="M'+X(k-1)+' '+Y(H[k-1])+'L'+X(k)+' '+Y(H[k])+'"/><circle fill="'+shade(k)+'" cx="'+X(k)+'" cy="'+Y(H[k])+'" r="2.4"/>';
+   }
+   for(const k of [5206,m,5254])art+='<circle fill="#fbfffc" stroke="'+shade(k)+'" stroke-width="2.8" cx="'+X(k)+'" cy="'+Y(H[k])+'" r="5"/>';
+   svg.innerHTML=art+label(X(m)-9,Y(H[m])-15,'+'+H[m],'#064934');
+   set('comment',[
+     'The next 24 terms sum to −6. Look at the first two of them. Both are positive, so the lead can still grow before it disappears.',
+     'The two extra terms raise the sum to eight. The next 22 terms now have to sum to −8.',
+     'Ten is the largest possible lead at step two anywhere in this word. The next sign is negative and the next 20 terms sum to −10.'
+   ][i]);
+ }
+ choices.forEach((button,i)=>button.addEventListener('click',()=>draw(i)));
+ draw(0);
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>draw(current)).observe(panel);
+})();
+</script>
+</section>

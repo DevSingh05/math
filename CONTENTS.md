@@ -67,3 +67,4 @@
 | 61 | [The minimum Nieuwland number among tetrahedra](https://devsingh05.github.io/math/results/tetrahedron-nieuwland/) | Geometry / Algebra | Proof | Lean 4 · stated result | Related prior work |
 | 62 | [Boolean interpolation with arbitrary lower coefficients](https://devsingh05.github.io/math/results/boolean-interpolation/) | Combinatorics / Algebra | Bounds | Argument and checks | Related prior work |
 | 63 | [A sharp index bound for signed Jacobi sums](https://devsingh05.github.io/math/results/jacobi-index/) | Number theory / Algebra | Bounds | Argument and checks | Related prior work |
+| 64 | [A five-quarters lower bound for progression discrepancy](https://devsingh05.github.io/math/results/progression-discrepancy/) | Combinatorics / Number theory / Analysis | Bounds | Lean 4 · selected steps | Related prior work |

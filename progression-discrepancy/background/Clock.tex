@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=1.03in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdfsubject={Erdos problem 177, Version 1},pdftitle={Two consecutive blocks on the same walk}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad / \quad Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\noindent{\sffamily\footnotesize\color{teal} DEV PRATAP SINGH\quad / \quad BACKGROUND\quad / \quad VERSION 1\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Two consecutive blocks on the same walk}\par
+\vspace{6pt}\noindent\textit{Equal-length products, finite boundaries and the cosine estimate}\par\vspace{8pt}
+
+Let $S(a,q,m)=\sum_{j<m}x_{a+jq}$ for a word of signs. For a walk with these increments, let $u,v,w$ be three successive heights separated by $h$ terms. The identity
+\[
+   2(v-u)(w-v)=(w-u)^2-(v-u)^2-(w-v)^2
+\]
+tests whether adjacent blocks of length $h$ help one another. For heights confined to two values the product is nonpositive. We show how to count the positive part against the unused allowance in a variance estimate for several walks, keeping the signed product in the final comparison.
+
+This extract provides the equal-length comparison used in \emph{Chords}. The numerical multiplier in that paper uses its own graph calculation. We keep the section numbers for the finite path estimates.
+\sect{The local cost of a second gain}
+Write $\Delta(a,b,c)=(b-a)(c-b)$. For a cost $U$ on height vectors at individual times, bounded above by $M_0$, we will need
+\begin{equation}\label{local}
+ U_0+2U_1+U_2+\gamma\Delta(s_0,s_1,s_2)\le4M_0
+\end{equation}
+for every ordered triple in the same allowed region. Here $s$ is the height of the parent walk and $\gamma$ is its squared-error coefficient in $U$.
+
+The key to checking this stronger inequality is that
+\[
+  x^2+2y^2+z^2+\Delta(x,y,z)
+      =\tfrac12\big((x+y)^2+(y+z)^2+(x-z)^2\big).
+\]
+Subtracting a common centre from $x,y,z$ preserves $\Delta$. Thus the parent contribution remains jointly convex, even in the centre.
+
+\md{Two successive splits} Use rows A and E of \emph{Fork}. In its notation $x,y$ are the two translated pair sums and $s=x+y$ up to translation. Set $\gamma=16\rho$ and $D(x)=|x|-x^2/2$. The cost after the reduction in that paper is
+\[
+ U=1-D(x)-D(y)+(1/2+4\lambda)((x-u)^2+(y-v)^2)+
+               \gamma(x+y-u-v)^2.
+\]
+For both rows the centres in \texttt{CheckChords.py} satisfy
+\[
+ U+\tfrac34\gamma(s-\ell)(r-s)\le M_0
+\]
+at every feasible planar vertex for each parameter vertex, where $[\ell,r]$ is the range of the sum there. Since $\Delta(s_0,s_1,s_2)\le(s_1-\ell)(r-s_1)$, the two copies of the middle cost alone have sufficient slack. This gives~\eqref{local} for those triples with $M_0=1.347424$ and $10.777513$ respectively.
+
+To see why this suffices, take each of the three planar points in a cell with fixed signs for its two coordinates. For fixed strip parameters and centres the left side of~\eqref{local} is convex on this product of cells, by the identity above. Hence products of their vertices suffice. As in Sections 2--3 of \emph{Fork}, for any such triple the three vertex formulas remain feasible and affine throughout the parameter polytope, with the same weak signs. Interpolate the centres using one convex combination of its parameter vertices. Joint convexity proves~\eqref{local}. The underlying squared errors are bounded by the reduced cost at each time, and the translated parent has the same $\Delta$.
+
+\md{Three lanes} Use row F of \emph{Fork}, coming from Lemma 3 of \emph{Counts}. Set $w=63/8$, $A_0=w+1/3$, $T_3=0.577351$. For three coordinates in $[0,1]$ with sum $s$ ranging in an interval of width at most $T_3$, use the cost
+\[
+ U=2/3-\tfrac23\{s\}(1-\{s\})+A_0(s-v)^2,\quad \gamma=w.
+\]
+It bounds the individual squared errors about $v/3$ plus $w(s-v)^2$ by the fixed-sum calculation of \emph{Counts}.
+
+On $[0,T_3]$ take $v=((1+w)T_3-2/3)/(2A_0)$. Both endpoints cost $M_0=2/3+A_0v^2$. At ordered triples of these two endpoints $\Delta\le0$, and convexity within the interval proves~\eqref{local}. The normalization $4/3$ gives the same row bound as before.
+
+By reflection and translation the result holds on every such interval abutting an integer. For an interval of length $T_3$ between consecutive integers, interpolate the left and right abutting intervals, including their centres. If an integer lies inside the interval, translate that integer to zero, write the interval as $[-a,T_3-a]$, and split at zero. It suffices to check triples chosen from $-a,0,T_3-a$ by convexity on each product of subintervals. Interpolate the corresponding triples and centres from $a=0$ and $a=T_3$, retaining weak signs. This proves~\eqref{local} in all cases, since shorter intervals can be enlarged.
+
+\sect{Summing the cost without an end correction}
+Use the finite heights $P_{q,r}(a,t)$, the averages $V_q(T)$ and the spectral measure $\nu$ of \emph{Counts}, Section 2, including zero extension of the word. In particular $P$ counts the signs before ambient time $t$ in residue $r\bmod q$ relative to $a$. Put
+\[
+ \eta=249/1000,\qquad h=\lfloor 5q/16\rfloor,\qquad d=hq,\qquad T\ge A q^2.
+\]
+Use $A\ge 500$. For $(q,6)=1$ replace $V_q(T)$ by
+\begin{equation}\label{replace}
+ V_q^*(T)=V_q(T)+
+ \frac{\eta}{Nq}\sum_{a\in\mathbb Z}\sum_{r<q}
+ \frac1{T-2d}\sum_{0\le t<T-2d}\Delta(P_t,P_{t+d},P_{t+2d}),
+\end{equation}
+where $P_t=P_{q,r}(a,t)$. For other steps leave $V_q$ unchanged. Write $B=1.24$ and $v_q^*=4V_q^*/(B^2 q)$.
+
+Use the same $35$ indices $2^i3^j$, $i<7,j<5$, at each anchor $a_0$ coprime to six, and the same common horizon $T=5184^2 A a_0^2$ as in \emph{Six}, so $K=5184^2 A$. All group steps $q$ divide $T$. Only the anchor itself changes. It occurs solely as parent in rows A, E and F at index one. All singleton steps are unchanged.
+
+For each of the three affected rows keep the times $I$ on which all the width bounds hold, as in \emph{Fork}. Use the centres of Section 1 on $I$. Put $L_t=M_0-U_t\ge0$ there. For triples of times $t,t+d,t+2d$ all in $I$, sum~\eqref{local} to obtain
+\[
+      \gamma\sum_{\rm retained\ triples}\Delta(s_t,s_{t+d},s_{t+2d})
+             \le 4\sum_{t\in I} L_t.
+\]
+Each time occurs at most once in each of the three positions. Since $\eta T/(T-2d)\le1/4$, the sum of the retained costs divided by $T$ plus the correction with denominator $T-2d$ is at most $M_0 |I|/T$. For $p=|I|/T$ the retained pairs contribute $p^2\operatorname{Var}_I\le p\operatorname{Var}_I$, bounded by the retained squared errors divided by $T$. If $I$ is empty the retained terms vanish. The normalization in each row is unchanged, since the squared parent error and $\Delta$ scale by the same factor.
+
+For a good group the fraction of missing times is $O(1/A)$, so restoring variances and products costs $O(1/A)$ by the crude bound in \emph{Counts}. There are at most three times as many missing triples as missing times. The boundary starts still cost $O(KX^2/N)$. A bad step is handled by the same crude estimate, because both factors in each product are sums at step $q$ of $h<q$ terms, with clipping allowed. Consequently all row estimates hold with $v^*$ in place of $v$ and the same error conventions, choosing $A,L$ sufficiently large.
+
+\md{Rare violations} For the density statement use the lower-quantile construction in \emph{Counts}, Section 9. On one normalized parent path let $e$ be the fraction of ordered time pairs at distance at least $q^2$ with absolute height difference above one, counted out of all $T^2$ pairs. In bounding the restored products we need a bound along a fixed lag. For $0\le t<T-d$,
+\[
+ \#\{t: |Z_t-Z_{t+d}|>2\}\le4eT,
+ \qquad Z_t=P_t/(B\sqrt q).
+\]
+Indeed at least half the third times are at distance at least $q^2$ from both entries. Each gives a violating pair with one endpoint. Each ordered pair with third time second is counted at most twice.
+
+Thus among the missing triples the products with a factor above two in modulus cost $O_C(e)$ after averaging. The rest cost at most four times the missing fraction up to an absolute factor. This preserves the original error $\epsilon+O_C(\sum P_q)$ with arbitrarily small absolute $\epsilon$, where $P_q$ now denotes the violation frequency of Section 9 of \emph{Counts}. In particular $A$ can still be chosen independently of $C$.
+
+\sect{A nonnegative spectral weight}
+Let $g_q=\min(M^2,(2\pi q\|q\theta\|)^{-2})$ be the original truncated kernel with the large fixed $M$ of \emph{Counts}. Define
+\[
+ H(c)=1+\eta\,2c(1-c),\quad \alpha=q\|q\theta\|,\qquad
+ g_q^*=g_q\begin{cases}
+       H(\cos(2\pi h\|q\theta\|)),&(q,6)=1,\\
+       1,&(q,6)>1 .
+       \end{cases}
+\]
+Here $1/250\le H(c)\le2249/2000$ on $[-1,1]$. The finite transfer becomes
+\begin{equation}\label{transfer}
+            V_q^*(T)\ \ge\ (1-10^{-5})q^2\int g_q^*\,d\nu.
+\end{equation}
+
+For $(q,6)=1$, write $z=\exp(2\pi i q\theta)$, $b=|1-z|$, $c=\Re z^h$, and $D_j=\sum_{i<j}z^i$. The two differences in~\eqref{replace} are consecutive blocks of $h$ terms at step $q$. By Parseval in $a$, each product contributes the integral of $c|D_h|^2$ after division by $N$, irrespective of $r,t$. For $b>0$ this is the integral with integrand $2c(1-c)/b^2$.
+
+Put $m=T/q$ and choose $A\ge 10^7(M+1)$. When $(Mq+1)b\ge1/32$, the variance part has integrand at least $(1-|D_m/m|^2)/b^2$ by \emph{Counts}, Section 2, with $|D_m/m|\le64/10^7$. Hence the combined integrand is at least $(1-10^{-5})H(c)/b^2$, which suffices. In the other case $\Re z^h\ge0$ since $|1-z^h|\le hb$. The original lower estimate on the variance applies, and the nonnegative addition for $b>0$ dominates $(H(c)-1)q^2g_q$. At a pole $H(c)=1$ and the addition is nonnegative. This proves~\eqref{transfer}.
+
+In the logarithmic lower estimate we may replace $h/q$ by $5/16$. In fact $|H'|\le3/2$, so the error in the corrected kernel is $O(\alpha g_q/q)\ll\sqrt{g_q}/q$. For a measure $\mu$ of mass at most one satisfying $q\int g_q\,d\mu\le H_0+e_q$ with nonnegative $H_0,e_q$, the error summed from $U$ to $V$ is
+\[
+ \ll\sum_{U\le q\le V}q^{-3/2}\sqrt{H_0+e_q}
+    \ll 1+H_0+U^{-1}\sum_{q\le V}e_q
+\]
+by Cauchy--Schwarz and $\sum_{q\ge U}q^{-3}\ll U^{-2}$.
+
+\sect{Checking the continued fractions}
+Let $R=1/(q|q\theta-p|)$ for the approximations in Sections 2--4 of \emph{Six}. To evaluate a trigonometric correction on an entire rectangle first enclose $R$ in $[L/D,U'/D]$ with $D=10^6$. For $b=0$ use $(a+u+w)/m^2$ at the two corners. For $b>0$ use
+\[
+ \frac1b\left(\frac1{m+bu}+\frac1{ab-m+bw}\right).
+\]
+Use the high corner for the lower bound and the low corner for the upper bound, rounding the reciprocals and final division outwards. The integer calculation checks positivity of all lower bounds.
+
+The following error bound holds on any grid of mesh $1/Q$. The equal-length calculation uses $Q=65536$. The main paper uses $Q=2^{18}$.
+\md{Table arithmetic} The table at $j/Q$ uses $P=10^9$, $x=\lfloor6283185307\min(j,Q-j)/Q\rfloor$ and $y=\lfloor x^2/P\rfloor$. The angle error of $x/P$ is below $2/P$, using $6.283185307<2\pi<6.283185308$. Start $z_0=P$, then set
+\[
+ z_k=\left\lfloor\frac{z_{k-1}y}{P(2k-1)2k}\right\rfloor,\qquad
+ C_*=\sum_{k=0}^{14}(-1)^k z_k.
+\]
+The true terms of the cosine series at $x/P$ are bounded by five in absolute value. Their errors in units of $1/P$ satisfy $e_0=0$, $e_k\le1+(10e_{k-1}+5)/((2k-1)2k)$. The first two bounds are $3.5$ and $13/3$, and all are at most five. The remainder is bounded by $\pi^{30}/30!<1/P$, giving total cosine error below $100/P$.
+
+\md{Use in a graph bound} Hold a nonnegative lower bound for the correction factor fixed throughout each rectangle. Multiply both the base contribution and the two supporting slopes of \emph{Six}, Section 3, by this bound for the relevant terms. Take the two slope minima only after summation. For the unequal lengths see \emph{Chords}, Section 5, including the treatment of the remaining digits.
+
+\newpage
+\sect{The comparison and count}
+For $2Y\le X$, $1\le U\le V=Y/5184$, sum the weighted row bounds over coprime anchors $a_0\in[U/5184,V]$ with weight $1/a_0$. As in Section 5 of \emph{Six}, each grouped step in $[U,V]$ occurs once with its prescribed coefficient, and no step exceeds $Y$. Use the singleton estimates for the remaining steps. Extra terms on the left are nonnegative by~\eqref{transfer}. If an anchor group contains an exceptional step, its error is bounded by a constant times the sum of $1+R_q^2$ over the exceptional members divided by $U$.
+
+For the restricted measure in \emph{Counts}, Section 10, keep this upper bound only on the all-good groups. On any other group estimate the spectral terms directly using $g_q^*\le (2249/2000)g_q$. At fixed $Y/U$ the good members cost $O(|\mathcal E(X)|/U)$ and the exceptional members cost $o(Y)/U$. For the different correction in \emph{Chords}, replace $2249/2000$ by $11/8$. The relevant graph target and upper coefficient are specified in that paper.
+\end{document}

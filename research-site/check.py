@@ -135,7 +135,13 @@ for slug, row in lookup.items():
     assert len(page.xpath('//*[@id]'))==len(set(page.xpath('//*[@id]/@id'))),slug
     if row['pdf']:
         assert page.xpath('//details[@id="statements"]//a')
-        assert page.xpath('//meta[@name="citation_pdf_url"]/@content')[0].endswith('/'+next(folder.glob('*.pdf')).name)
+        # A result may also keep an earlier edition at its original URL.
+        view = html.fromstring((folder/'read/index.html').read_text())
+        current = (folder/'read'/view.xpath('//a[@id="view"]/@href')[0]).resolve()
+        assert current.is_file() and current.parent == folder.resolve() and current.suffix == '.pdf'
+        assert page.xpath('//meta[@name="citation_pdf_url"]/@content')[0].endswith('/'+current.name)
+        if record.get('tracked_bound'):
+            assert versions[-1]['pdf'].endswith('/'+current.name)
     else:
         assert page.xpath('//h2[@id="statement"]')
     if row['credit']:

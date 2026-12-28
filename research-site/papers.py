@@ -262,6 +262,9 @@ class Edition:
             tex = re.sub(r'\\(supp|wt)\b', r'\\operatorname{\1}', tex)
             tex = re.sub(r'\}\s*\n\\label\{(sec:[^}]+)\}', r'}\\label{\1}', tex)
             if self.slug == INTERPOLATION:
+                # The v3 subsection title refers to the first numbered theorem.
+                tex = tex.replace(r'\subsection{Consequences of Theorem~\ref{pair}}',
+                                  r'\subsection{Consequences of Theorem 1}')
                 tex = re.sub(r'\\\[(.*?)\\\]', self.rank_display, tex, flags=re.S)
                 tex = re.sub(r'\((R\d+)\)', r'\\hyperlink{eq-\1}{(\1)}', tex)
         elif self.slug == NIEUWLAND:
@@ -369,8 +372,14 @@ class Edition:
             equations = sum(k.startswith('equation.') for k in self.pages)
             tagged = sum(k.startswith('AMS.') for k in self.pages)
             numbers = doc.xpath('.//div[@class="numbers"]/a/@id')
-            assert numbers == ([f'eq-{i}' for i in range(1, equations+1)] +
-                               [f'eq-R{i}' for i in range(1, tagged+1)])
+            ordinary = [f'eq-{i}' for i in range(1, equations+1)]
+            ranks = [f'eq-R{i}' for i in range(1, tagged+1)]
+            if self.slug == INTERPOLATION and self.source.parent.name == 'v3':
+                # Section 7 resumes the ordinary numbering after (R1) to (R8).
+                assert (equations, tagged) == (10, 8)
+                assert numbers == ordinary[:6] + ranks + ordinary[6:]
+            else:
+                assert numbers == ordinary + ranks
         if self.slug in REED_MULLER_PAPERS or self.slug in (JACOBI, PROGRESSION):
             assert set(self.bib) == {k[5:] for k in self.pages if k.startswith('cite.')}
             assert len(doc.xpath('.//math[@display="inline"]')) == tex.count('$') // 2 + tex.count(r'\(')

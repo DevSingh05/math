@@ -165,6 +165,17 @@ class Edition:
         page, x, y, w, h, alt = ILLUSTRATIONS[self.slug][n]
         self.count['picture'] += 1
         file = 'figure-'+str(n+1)
+        if self.slug == NIEUWLAND:
+            # The diagram comes from the checked TeX input, so moving it to
+            # another page does not change the image in the reader.
+            figure = self.source.with_name('shadows.pdf')
+            run(['pdftoppm','-singlefile','-png','-scale-to','2160',str(figure),str(self.folder/file)])
+            with (self.folder/(file+'.png')).open('rb') as image:
+                header = image.read(24)
+            width = int.from_bytes(header[16:20], 'big')
+            height = int.from_bytes(header[20:24], 'big')
+            assert width and height and header[12:16] == b'IHDR'
+            return self.block(f'<a class="diagram" href="{file}.png"><img loading="lazy" src="{file}.png" width="{width}" height="{height}" alt="{escape(alt)}"></a>')
         run(['pdftoppm','-singlefile','-png','-scale-to','3880','-f',str(page),'-l',str(page),
              '-x',str(x*4),'-y',str(y*4),'-W',str(w*4),'-H',str(h*4),str(self.pdf),str(self.folder/file)])
         return self.block(f'<a class="diagram" href="{file}.png"><img loading="lazy" src="{file}.png" width="{w*4}" height="{h*4}" alt="{escape(alt)}"></a>')
@@ -316,10 +327,10 @@ def paper_source(slug, math, tensors):
         revision = json.loads((ROOT/'records'/f'{slug}.json').read_text())['source_commit']
         return math/slug/'source'/'main.tex', f'https://github.com/DevSingh05/math/tree/{revision}/{slug}/source'
     if slug in LOCAL_TEX:
-        src = math/slug/LOCAL_TEX[slug]
         record = json.loads((ROOT/'records'/f'{slug}.json').read_text())
+        src = math/slug/record.get('source_subdir','')/LOCAL_TEX[slug]
         revision = record.get('source_commit','main')
-        source_url = f'https://github.com/DevSingh05/math/blob/{revision}/{slug}/{src.name}'
+        source_url = f'https://github.com/DevSingh05/math/blob/{revision}/{src.relative_to(math).as_posix()}'
     else:
         entry = next(t for t in lock['papers'] if t['slug']==slug)
         rel = Path(entry['path']).parent/'main.tex'

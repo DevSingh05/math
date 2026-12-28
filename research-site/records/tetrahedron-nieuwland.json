@@ -14,45 +14,58 @@
   "lean": "stated",
   "method": "formal",
   "result": "proof",
-  "extent": "Sharp minimum and equality case among all nondegenerate tetrahedra",
+  "extent": "Sharp minimum, equality case and stability with coefficient 1/20",
   "teaser": "Which tetrahedron allows the least enlargement when one copy slides through a straight tunnel in another? The regular one, uniquely up to similarity.",
-  "source_commit": "0b9e2ee6312817a14a1cdbd5e3232201f7e10f21",
+  "source_commit": "c247897f0c27691c15efa8ef834e488936dd2bef",
   "source_html": "Convex geometry · Dev Pratap Singh, 28 Dec 2026 · <a href=\"https://bence.io/research/first-hypernopert-and-sub-projects/#the-lowest-nieuwland-numbers-with-4-5-and-6-vertices\">Hervay’s four-vertex conjecture</a>",
-  "summary_html": "Cut a straight tunnel through a tetrahedron and slide a larger copy through it without turning. The Nieuwland number is the supremum of the scales that fit with clearance. The regular tetrahedron has the smallest limit. At that exact scale its shadows touch, while every other tetrahedron still allows passage. Theorem 1.1 bounds the gain from below in terms of the shortest and longest edges.",
+  "summary_html": "A regular tetrahedron allows the least enlargement when one copy slides through another without turning. Theorem 1.1 quantifies how much more room unequal edges guarantee. The Lean proof in v2 raises the stability coefficient from 1/3700 to 1/20, a 185-fold improvement.",
   "label": "Minimum Nieuwland number · Theorem 1.1",
   "value_html": "2√3 − √6",
   "note_html": "About 1.014612. Equality holds precisely for regular tetrahedra.",
   "overlap": "Bence Hervay proved the value for the regular solid and conjectured the minimum. Raj Gosain and Benjamin Grimmer gave the regular passage.",
   "evidence": [
-    "The proof constructs passages near regularity and checks a finite cover of the remaining shapes. The outer cover has 44,982 terminal regions.",
-    "A separate variance argument proves the regular upper bound by reducing the search to stochastic matrices with at most six positive entries."
+    "The proof constructs passages near regularity and for thin tetrahedra. The remaining shapes are covered by a finite certificate with 223,374 terminal regions.",
+    "A variance argument gives the upper bound for the regular tetrahedron.",
+    "A separate computer-assisted argument gives the sharp coefficient, approximately 0.0517301123186. The sharpness argument is outside the Lean formalization."
   ],
-  "lean_scope": "Lean checks the lower bound, sharp minimum and equality case over the reals, including the strict passage condition. The verification also compares the scale set with Hervay’s definitions.",
-  "lean_link": "https://github.com/DevSingh05/math/tree/0b9e2ee6312817a14a1cdbd5e3232201f7e10f21/tetrahedron-nieuwland/Lean",
+  "lean_scope": "Lean checks Theorem 1.1 with stability coefficient 1/20, the minimum, the equality case and the strict passage criterion.",
+  "lean_link": "https://github.com/DevSingh05/math/tree/c247897f0c27691c15efa8ef834e488936dd2bef/tetrahedron-nieuwland/v2/Lean",
   "links": [
     {
-      "label": "Hexagon 2612.10082v1",
-      "url": "https://hexagonmath.org/2612.10082v1"
+      "label": "Sharp coefficient (PDF)",
+      "url": "https://devsingh05.github.io/math/tetrahedron-nieuwland/v2/Sharp-stability.pdf"
+    },
+    {
+      "label": "Sharp coefficient checks (ZIP)",
+      "url": "https://devsingh05.github.io/math/tetrahedron-nieuwland/v2/Sharp-stability.zip"
     },
     {
       "label": "Standalone checks",
-      "url": "https://devsingh05.github.io/math/tetrahedron-nieuwland/Tetrahedron-checks.zip"
+      "url": "https://devsingh05.github.io/math/tetrahedron-nieuwland/v2/Tetrahedron-checks.zip"
     },
     {
-      "label": "Main theorems",
-      "url": "https://github.com/DevSingh05/math/blob/0b9e2ee6312817a14a1cdbd5e3232201f7e10f21/tetrahedron-nieuwland/Lean/Passage.lean"
+      "label": "Lean supplement",
+      "url": "https://devsingh05.github.io/math/tetrahedron-nieuwland/v2/Lean-supplement.zip"
+    },
+    {
+      "label": "Stability theorem",
+      "url": "https://github.com/DevSingh05/math/blob/c247897f0c27691c15efa8ef834e488936dd2bef/tetrahedron-nieuwland/v2/Lean/Lower.lean"
     },
     {
       "label": "Verification record",
-      "url": "https://github.com/DevSingh05/math/blob/0b9e2ee6312817a14a1cdbd5e3232201f7e10f21/tetrahedron-nieuwland/Lean/Verification.txt"
+      "url": "https://github.com/DevSingh05/math/blob/c247897f0c27691c15efa8ef834e488936dd2bef/tetrahedron-nieuwland/v2/Lean/Verification.txt"
     },
     {
       "label": "LaTeX",
-      "url": "https://github.com/DevSingh05/math/blob/0b9e2ee6312817a14a1cdbd5e3232201f7e10f21/tetrahedron-nieuwland/main.tex"
+      "url": "https://github.com/DevSingh05/math/blob/c247897f0c27691c15efa8ef834e488936dd2bef/tetrahedron-nieuwland/v2/main.tex"
     },
     {
       "label": "Source files",
-      "url": "https://github.com/DevSingh05/math/tree/0b9e2ee6312817a14a1cdbd5e3232201f7e10f21/tetrahedron-nieuwland"
+      "url": "https://github.com/DevSingh05/math/tree/c247897f0c27691c15efa8ef834e488936dd2bef/tetrahedron-nieuwland/v2"
+    },
+    {
+      "label": "Lean source",
+      "url": "https://github.com/DevSingh05/math/tree/c247897f0c27691c15efa8ef834e488936dd2bef/tetrahedron-nieuwland/v2/Lean"
     }
   ],
   "history": [],
@@ -71,6 +84,7 @@
     "symbol": "c",
     "direction": "lower",
     "formula": "\\nu(T)\\ge 2\\sqrt{3}-\\sqrt{6}+c(1-\\ell/d)",
-    "explanation": "Here ℓ and d are the shortest and longest edge lengths. A larger c gives a stronger bound for every nonregular tetrahedron. Theorem 1.1 leaves the best possible coefficient undetermined."
-  }
+    "explanation": "Here ℓ and d are the shortest and longest edges. This history tracks the coefficient proved in Lean. The computer-assisted sharp value is reported separately below."
+  },
+  "source_subdir": "v2"
 }

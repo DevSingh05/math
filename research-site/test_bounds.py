@@ -68,6 +68,24 @@ class EditionTest(unittest.TestCase):
         with self.assertRaises(ValueError):bounds.prepare(dict(self.row,source_commit='a'*40),self.events)
         with self.assertRaises(ValueError):bounds.prepare(self.row,self.events+[dict(date='2027-01-06',kind='paper')])
 
+    def test_nested_edition(self):
+        self.events[-1]['url'] = self.events[-1]['url'].replace('/example/paper.pdf','/example/v2/paper.pdf')
+        self.row['source_subdir'] = 'v2'
+        with self.assertRaises(ValueError):
+            bounds.prepare(self.row,self.events)
+        item = self.events[-1]['bound']
+        item['proof'] = 'v2/Lean/Lower.lean'
+        item['checks'] = 'v2/Lean/Verification.txt'
+        bounds.prepare(self.row,self.events)
+        current = self.row['bound_versions'][-1]
+        self.assertTrue(current['links']['Lean proof'].endswith('/example/v2/Lean/Lower.lean'))
+        self.assertTrue(current['links']['Verification'].endswith('/example/v2/Lean/Verification.txt'))
+        with self.assertRaises(ValueError):
+            bounds.prepare(dict(self.row,source_subdir='v1'),self.events)
+        item['checks'] = 'Lean/Verification.txt'
+        with self.assertRaises(ValueError):
+            bounds.prepare(self.row,self.events)
+
     def test_site_update_does_not_change_mathematics(self):
         note=dict(kind='catalogue',date='2027-02-15',detail='Link maintenance.',
                   url='https://github.com/DevSingh05/math/commit/'+'c'*40)

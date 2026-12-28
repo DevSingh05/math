@@ -116,7 +116,7 @@ def record(r):
   if n in EXTERNAL:render_external(r,page,route)
   elif note:r['supplements']=render_note(r,source,r.get('source_commit',rev),page,route)-1
   if r.get('local_pdf'):
-   file=source/n/r['local_pdf']
+   file=source/n/r.get('source_subdir','')/r['local_pdf']
    shutil.copyfile(file,site/route(r)/file.name)
    r['links'].insert(0,dict(label='Read the paper (PDF)',url=file.name))
   actions=([dict(label='Research note' if r['pdf'] else 'Read the note',url='note/index.html')] if note else [])+r['links']

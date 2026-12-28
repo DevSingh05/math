@@ -57,6 +57,9 @@ def prepare(record, history):
                 change = 'Bound unchanged'
             else:
                 change = 'Improved bound'
+        # A nested edition keeps its proof and its checks in the same
+        # directory as the PDF. An old root-level file must not be reused.
+        paper_dir = PurePosixPath(event['url'].split('/'+record['slug']+'/',1)[1]).parent
         links = {}
         for field, label in [('proof','Proof'), ('checks','Verification')]:
             if field not in b:
@@ -66,6 +69,8 @@ def prepare(record, history):
             path = PurePosixPath(b[field])
             if path.is_absolute() or '..' in path.parts or not path.parts:
                 raise ValueError('Expected a path relative to this result')
+            if not path.is_relative_to(paper_dir):
+                raise ValueError('The proof and checks must belong to the PDF edition')
             if field=='proof' and path.suffix=='.lean':
                 label='Lean proof'
             links[label] = event['url'].split('/'+record['slug']+'/',1)[0]+'/'+record['slug']+'/'+quote(str(path))
@@ -81,6 +86,10 @@ def prepare(record, history):
     if not series or series[-1]['pin'] != record['source_commit']:
         raise ValueError('The latest bound and the current proof source must agree')
     latest = series[-1]
+    subdir = record.get('source_subdir','')
+    if subdir and (not re.fullmatch(r'v[1-9]\d*',subdir) or subdir != latest['edition']
+                   or '/'+record['slug']+'/'+subdir+'/' not in latest['pdf']):
+        raise ValueError('The latest PDF must agree with the current source directory')
     if record.get('lean_link') and '/'+latest['pin']+'/' not in record['lean_link']:
         raise ValueError('The Lean source link is stale')
     if any(('/'+record['slug']+'/' in link['url']

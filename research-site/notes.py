@@ -99,7 +99,8 @@ def render_note(r, source, rev, page, route):
     if not re.fullmatch('[a-z0-9][a-z0-9.-]*', slug) or not re.fullmatch('[0-9a-f]{40}', rev):
         raise ValueError('Invalid research slug or source revision')
     source = Path(source).resolve()
-    root = f'{slug}/README.md'
+    source_root = PurePosixPath(slug) / r.get('source_subdir', '')
+    root = (source_root/'README.md').as_posix()
     main = route(r) + 'note/'
     pending = {root: main}
     routes = {main: root}
@@ -111,7 +112,7 @@ def render_note(r, source, rev, page, route):
         if src in done:
             continue
         f = (source / src).resolve()
-        if not f.is_relative_to(source / slug) or not f.is_file():
+        if not f.is_relative_to(source / source_root) or not f.is_file():
             raise ValueError(f'Invalid Markdown source {src}')
         doc = _convert(f)
         done.add(src)
@@ -138,7 +139,7 @@ def render_note(r, source, rev, page, route):
             if target.endswith('.md') and path.parts[0] == slug:
                 if not re.fullmatch('[A-Za-z0-9._/-]+', target):
                     raise ValueError(f'Unsupported Markdown path in {src}: {target}')
-                dest = main if target == root else main + path.relative_to(slug).with_suffix('').as_posix().lower() + '/'
+                dest = main if target == root else main + path.relative_to(source_root).with_suffix('').as_posix().lower() + '/'
                 if routes.setdefault(dest, target) != target:
                     raise ValueError(f'Route collision for {dest}')
                 if target not in done:

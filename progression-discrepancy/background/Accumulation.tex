@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.1in,right=1.1in,top=1.06in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdfsubject={Erdos problem 177, Version 1},pdftitle={When every block gets longer}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad / \quad Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{H_{*}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\noindent{\sffamily\footnotesize\color{teal} DEV PRATAP SINGH\quad / \quad BACKGROUND\quad / \quad VERSION 1\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}When every block gets longer}\par
+\vspace{6pt}\noindent\textit{Stationary heights and placement of finitely many prescribed events}\par\vspace{8pt}
+
+\noindent This extract gives the placement argument used in \emph{Beyond the last marked height} and retains its original section numbers. Suppose an infinite sign word satisfies the bound
+\[
+ \left|\sum_{i=0}^{m-1}x_{a+id}\right|\le C\sqrt d \qquad (a\ge0,\ d,m\ge1).
+\]
+\setcounter{section}{1}
+\sect{Selecting the heights}
+Take the closed shift-invariant space of two-sided words all of whose finite subwords occur arbitrarily late in the given word. It is nonempty by taking a subsequential limit about centres tending to infinity. Orbit averages have a shift-invariant weak limit on this space, and we choose an ergodic component $\mu$. The bound passes to the whole space, and every sign cylinder of positive measure occurs arbitrarily late in the original word. Write $f$ for the sign at zero and $T$ for the shift. The bounded integer height
+\[
+ H_d=-\limsup_{m\to\infty}\sum_{i<m}f\circ T^{id}
+ \qquad\text{satisfies}\qquad H_d\circ T^d-H_d=f.
+\]
+Let $\F$ be the join of the finite-order Host--Kra factors. The spectral estimate of \emph{Shared signs and simultaneous residues}, Section 2, gives $\E(f\mid\F)=0$. Briefly, the cap gives $\int\dist{q\theta}^{-2}\dd\nu\ll_C q$ for the spectral measure of $f$. Dirichlet approximation excludes atoms, and the events $\dist{q\theta}<1/(q\log q)$ have summable masses but Lebesgue-almost-everywhere recurrence by Khintchine's theorem. Thus $\nu$ is singular continuous. The \href{https://annals.math.princeton.edu/2005/161-1/p08}{Host--Kra structure theorem} and the spectral decomposition of nilsystems by \href{https://arxiv.org/abs/2307.07213}{Ackelsberg, Richter and Shalom} give the stated orthogonality.
+
+The factor contains all eigenfunctions. In particular each $T^d$-invariant function belongs to it by the finite Fourier decomposition of its translates. Each eigenspace is at most one-dimensional by ergodicity, so there are at most $d$ ergodic components for $T^d$.
+\newpage
+\sect{Making the array occur in one word}
+\md{Placement} For a finite set of distinct integer vectors $v$ with events $E_v$ of simultaneous positive conditional probability, the nonnegative correlations
+\[
+                    \mu\left(\bigcap_v T^{-v\cdot n}E_v\right)
+\]
+have positive lower mean on growing cubes of positive parameters. Here $n=(m_1,\ldots,m_p,\ell)$ and simultaneous positivity holds over a common factor set of positive measure.
+
+Indeed replace each indicator by its conditional expectation using the vector average estimate proved in \emph{Accumulating gains in every order}, Section 3. That argument takes a direction separating all the vectors and applies repeated Cauchy--Schwarz and the Host--Kra seminorm recursion. The projected product dominates a fixed positive multiple of the corresponding returns to one factor set where all probabilities exceed a common positive constant. Filling in a finite grid and applying finite Szemer\'edi recurrence once in each coordinate gives a positive lower mean, as detailed there.
+
+For each $v$ the maps $n\mapsto T^{v\cdot n}$ form a measure preserving action of the same integer group. They commute. By \href{https://arxiv.org/pdf/0805.0320}{Tim Austin, Theorem 1.1}, the averages converge with the same limit on arbitrary translated boxes whose minimum side tends to infinity. Hence all sufficiently large boxes have mean bounded below by a common positive constant. Since the integrand is bounded by one, a positive proportion of tuples have positive intersection measure. Taking $\ell$ in one fixed interval of $H$ integers and all $m_i$ in $[b,b+H-1]$, choose $H$ sufficiently large. By the pigeonhole principle some fixed $\ell$ works for arbitrarily large $b$.
+\end{document}

@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=1.03in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdfsubject={Erdos problem 177, Version 1},pdftitle={Beyond the last marked height}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad / \quad Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathbb T}
+\begin{document}
+\noindent{\sffamily\footnotesize\color{teal} DEV PRATAP SINGH\quad / \quad SUPPLEMENT\quad / \quad VERSION 1\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Beyond the last marked height}\par
+\vspace{6pt}\noindent\textit{Adding actual signs at both ends of a rise while keeping the earlier blocks}\par\vspace{8pt}
+
+\noindent For an infinite word of signs put
+\[
+ S(a,d,n)=\sum_{i<n}x_{a+id},\qquad D(d)=\sup_{a,n}|S(a,d,n)|.
+\]
+Suppose $D(d)\le C\sqrt d$ for all $d\ge1$. We construct $R$ consecutive unit gains. Skipping any nonempty set of length increases gives a total of zero. At the last three comparison cuts the heights are $0,R,0$. Keeping all $R$ gains, we can continue strictly higher on the same progression, one sign at a time.
+
+\begin{thm}\label{main}
+Fix a positive integer $K$. For every sufficiently large $X$ there are at least $c_C X$ steps $d$ in $[c_C X,X]$, each with an even integer
+\[
+                              R>1.24\sqrt d .
+\]
+For such a step fix any finite set $F$ of positive steps excluding $d$ and integer $W\ge0$. There are positive integers $n_1,\ldots,n_R,\ell$, with $\ell>2K$, and arbitrarily late starts $a$. Put
+\[
+        N_j=\sum_{i=1}^j n_i,\qquad M=N_R+R\ell .
+\]
+Then the following assertions hold simultaneously.
+\begin{enumerate}
+\item For $1\le j<R$ and $0\le t\le R+1$ we have $S(a,d,N_j+t\ell)=j$. At the last row,
+\[
+             S(a,d,N_R+t\ell)=R\one_{\{t=R\}}
+                         \quad(0\le t\le R+1).
+\]
+\item The $K$ signs just before the start at step $d$ and the $K$ signs just after the last fully lengthened block are all $+1$. In particular
+\[
+          \boxed{S(a,d,M+i)=R+i\qquad(0\le i\le K).}
+\]
+\item For $e\in F$, $-Kd\le w\le W$ and every $j,t$ above,
+$S(a+w,e,N_j+t\ell)=S(a+w,e,N_j)$.
+\end{enumerate}
+\end{thm}
+
+\sect{Cancellation after extending the progression}
+The positive fraction $c_C$ can be fixed independently of $K$. The threshold on $X$ can depend on $K$ and the word. The lengths and starts can depend on the remaining choices. The result selects the configuration together with its continuation. It does not claim that a previously fixed maximizer can always be extended.
+
+There is a stronger simultaneous conclusion at the last row. We can make the $K$ signs just before \emph{every} off-diagonal endpoint $a+(N_R+t\ell)d$, $t\ne R$, positive too. Thus for $0\le i\le K$, with $b_i=a-id$,
+\begin{align*}
+ S(b_i,d,M-\ell)&=0,\\
+ S(b_i,d,M+2i)&=R+2i,\\
+ S(b_i,d,M+\ell)&=0.
+\end{align*}
+Indeed moving an old zero interval $i$ places to the left inserts and removes $i$ positive signs. At the high cut we extend on both sides. Consequently, on the interval beginning at $b_i+(M-\ell)d$ the two successive lengths and gains are
+\[
+              \begin{array}{c|cc}
+                 &\text{first}&\text{second}\\\hline
+                 \text{length}&\ell+2i&\ell-2i\\
+                 \text{sum}&R+2i&-R-2i .
+              \end{array}
+\]
+The sum on the original middle block has not been reused in the added $2i$. Those units are separate signs. The shorter interval gives the necessary spacing $\ell\ge R+4K$, since it must carry a sum of modulus $R+2K$ in $\ell-2K$ terms.
+
+\md{The fixed left endpoint} Reading only the fully edited lengths $n_j+\ell$ from $a$ gives $R$ consecutive unit gains. Thereafter the next $K$ individual terms give $K$ more. The following $\ell-K$ terms sum to $-R-K$. So $D(d)\ge R+K$ even without moving the left endpoint. The two-sided version gives $D(d)\ge R+2K$.
+
+\md{Why another input is needed} Conditional support alone suffices to produce an array of marked heights. The existence of a very high conditional value does not imply that a sample drawn at that value can move up even once. We will first put positive probability on pairs of high separation. We can then impose local sign conditions while keeping their two exact heights.
+
+\sect{Two actual samples at the same factor point}
+Use the ergodic stationary system in Section 1 of \emph{Keeping both endpoint heights fixed} (Exact), with shift $T$, sign $f$, height $H_q$ and factor $\F$. Let $\lambda$ be the relatively independent joining over $\F$. That is, choose a common factor point and then two independent samples $x,y$ of its conditional law. Write $B=1.24$ and
+\[
+         p_q=\lambda\{H_q(y)-H_q(x)>B\sqrt q\}.
+\]
+
+\begin{lem}\label{two}
+There is $\delta_C>0$ such that
+$\sum_{\delta_C X\le q\le X}p_q\ge\delta_C X$
+for all sufficiently large $X$.
+\end{lem}
+\begin{proof}
+In each conditional law write $p$ for its probability of the ordered pair violation. If $p>0$, choose a support value $b$ with
+\[
+       \Pr(H_q>b)<\sqrt p,\qquad \Pr(H_q\ge b)\ge\sqrt p .
+\]
+This is possible by descending from the top. By independence, $\Pr(H_q<b-B\sqrt q)\le\sqrt p$. Thus an interval of width $B\sqrt q$ retains all but $2\sqrt p$ of the law. If $p=0$ take its full support interval. These choices are measurable because the heights have finite range. The mean discarded fraction is at most $2\sqrt{p_q}$ by Cauchy--Schwarz.
+
+Use this interval in place of the top interval in \emph{A conditional multiplier of 1.24} (Conditional). In its moving-midpoint argument subtract this interval's midpoint after the same centering and scaling. The midpoint remains factor measurable, uniformly bounded in terms of $C$, and orthogonal to every translated centred height. The pointwise bound when all entries are retained is unchanged. A bounded union of exceptional sets now costs $O_C(\sqrt{p_q})$. In each row of the static lane estimates of \emph{Heights in moving intervals} (Moving), intersect the retained sets for all coordinates. The variance lost by restriction is at most the squared diameter times the discarded fraction, by testing about the retained mean. This uses no position assumption on the retained intervals.
+
+Therefore the comparison in the last section of \emph{Conditional} applies with the same constants and $\sqrt{p_q}$ in place of $P_q^+$. The spectral lower estimate is unchanged since the heights used there were never truncated.
+
+In detail, with the weighted integral $G$ of that note, one obtains
+\[
+\begin{aligned}
+  G&\le\frac{B^2}4\,0.896\log(V/U)
+     +O_C\left(1+\sum_{U\le q\le5184V}\sqrt{p_q}/q\right),\\
+ 2\pi^2G&\ge6.8052\log(V/U)-O_C(1).
+\end{aligned}
+\]
+Since $6.8052/(2\pi^2)-B^2\cdot0.896/4>0.00031$, use $V=X/5184$ and $U=V/D$ for sufficiently large fixed $D=D(C)$. This yields $\sum_{U\le q\le X}\sqrt{p_q}\gg_C X$, hence the lemma after squaring and applying Cauchy--Schwarz.
+\end{proof}
+
+\md{Prescribing the two outside words} Record $d$, the $T^d$ component, the two heights $u=H_d(x),v=H_d(y)$ and the agreement list
+\[
+               \beta_i=f(T^{id}x)f(T^{id}y),\qquad -K\le i<K .
+\]
+Almost surely both samples belong to the same component, since the $T^d$-invariants belong to $\F$. There are at most $d$ components. Use Theorem 2 of \emph{Exact}. Except on a set of records of probability $o(1)$ averaged over $d\le X$, every assignment of the $2K$ first signs is possible with positive probability at that very record. In particular any prescribed $K$ signs just before the lower cut on $x$ and any $K$ signs just after the higher cut on $y$ work together. At negative indices choose the first sign directly, and at nonnegative indices choose it equal to the prescribed second sign times $\beta_i$.
+
+By Lemma~\ref{two}, for a positive fraction of steps this gives positive mass of such records with $v-u>B\sqrt d$. We may fix one record for each step. Parity of $H_d$ is $T^{2d}$-invariant and thus fixed by $\F$. Hence $R=v-u$ is even.
+
+Use the outside signs all positive. We have produced a component $P$ and a positive-measure set of factor points inside it on which the two events
+\[
+\begin{array}{ll}
+ E^-:&H_d=u,\quad f(T^{id}x)=1\quad(-K\le i<0),\\
+ E^+:&H_d=v,\quad f(T^{id}x)=1\quad(0\le i<K)
+\end{array}
+\]
+have simultaneous positive conditional probabilities. This follows directly from the definition of the joining, using the letter $x$ for a single point in either event.
+
+\sect{The ascent and its continuation}
+Choose the initial point in $P\cap E^-$, and require a future visit under $T^d$ to $E^+$ above the factor set just obtained. Both events have positive probability in the component. By ergodicity on $P$ almost every initial point has such a visit. Between them the integer height takes unit steps, so it meets all the intermediate levels. Choose by countability times
+\[
+              0=s_0<s_1<\cdots<s_R,\qquad
+              H_d\circ T^{s_jd}=u+j
+\]
+on a positive-measure event $A$ with both requirements, taking the specified visit for the last time. It may come after an earlier visit at the same height.
+
+On the factor set where $A$ has positive conditional probability, the separate event $A'=T^{-s_Rd}E^-$ also has positive conditional probability. Indeed $A$ requires the terminal factor point to lie in the simultaneous support set. Invariance of the factor gives the assertion after translation. Refine $A$ by fixing $H_e$ at all offsets $w+s_j e$ for $e\in F$, $-Kd\le w\le W$ and $1\le j\le R$. Some refinement preserves the simultaneous positivity, since there are finitely many values.
+
+\md{Placing the cuts} Write $P_0=R+1$, $L=RP_0+1$. Use parameter pair $(n,\ell)$. At zero request $A$. For each $q\in F\cup\{d\}$, $1\le j\le R$, $0\le t\le P_0$, request a copy at the vector
+\[
+                         (qj,\ q(L+t)).
+\]
+The event there is $A'$ just when $q=d$, $j=R$ and $t\ne R$, and is $A$ otherwise. The vectors are distinct. Equality gives $qj=q'j'$ and $(j-j')L=j't-jt'$, hence $j=j'$ by the size of $L$, and then $q=q'$ and $t=t'$.
+
+The placement lemma in \emph{When every block gets longer}, Section 3, gives a positive-measure intersection of these requests at their indicated translates for arbitrarily large positive $n,\ell$. It applies since $A,A'$ have simultaneous positive conditional probabilities over $\F$. Only a finite list is used, with $R$ fixed before choosing $n,\ell$.
+
+Put
+\[
+         n_1=n+L\ell+s_1,\qquad n_j=n+s_j-s_{j-1}\quad(j>1).
+\]
+Then $N_j=jn+L\ell+s_j$. At the endpoint $N_j+t\ell$ on step $q$ the local offset from the requested translate is $q s_j$. For $q=d$ the $A$ request yields oriented height $u+j$. At the terminal $A'$ requests it is $u$. The signs just before those low endpoints and just after the upper endpoint are precisely the outside signs prescribed above. At each $e\in F$ the recorded $H_e$ agrees across all $t$ at offset $w+s_j e$. Subtracting heights proves every claimed identity. Transfer the finite sign cylinder arbitrarily late to the original word. This proves Theorem~\ref{main} and its two-sided strengthening. \hfill$\square$
+
+\md{Bounded changes of length as the base grows} By the translated-box form of the same placement lemma one may take $\ell$ fixed, larger than $2K$, and the $n_j$ each of the form $n+b_j$ with fixed $b_j$, for arbitrarily large $n$. Choose $\ell$ from one sufficiently large fixed interval and pass to a repeated choice. This statement gives no upper bound for that interval in terms of $d$.
+
+\sect{Many copies with the same step and length}
+There is also a version in which the reference excursion itself is a single block of length $m$. For every step and record selected in Section 2 and every prescribed integer $H\ge1$, some $m>2K$ has the following properties. One can find separate starts for \emph{all} $2^{2K}$ pairs of outside words of length $K$, in one residue class modulo $d$. In each copy the heights measured from its start at cuts $jm$, $0\le j\le 2H$, are
+\[
+                             0,R,0,R,\ldots,R,0 .
+\]
+The first outside word occurs just before each even cut and the second just after each odd cut.
+
+To see this, use the two events $E^-,E^+$ for each prescribed pair, with that choice of signs. Include membership of $P$. For each pair they have simultaneous positive conditional probabilities, possibly on different factor sets. At coefficients $jd$ request the two events alternately. We need one $m$ for all the lists, but their origins can differ.
+
+Average the product of the individual intersection measures over $m$. As in \emph{Accumulating gains in every order}, Section 4, each measure can be replaced by its factor version at vanishing cost in mean absolute error. Each projected measure dominates a positive constant times the return measure for one common set for its own list. The product of the latter measures has positive lower mean by multiple recurrence on the product system. Thus all intersections are positive for a common arbitrarily large $m$. They are subsets of $P$ because of the request at zero. Ergodicity of $T^d$ there lets a single orbit visit them all in any finite prescribed order, with disjoint intervals. Transfer the resulting finite pattern.
+
+\md{An exact sequence of new records at the marked cuts} Take $H=K+1$ and use the two all-positive outside words. At the same start $b$, for $i=0,\ldots,K$ read the $m$ terms between cuts $2im+i$ and $(2i+1)m+i$. Write $F(t)=S(b,d,t)$. Then
+\[
+       F((2i+1)m+i)=R+i,\qquad F(2im+i)\le i .
+\]
+Each of these disjoint equal-length blocks contributes at least $R$. Including every intervening term, the successive indicated terminal sums are $R,R+1,\ldots,R+K$. At each earlier high cut the next $K$ individual signs can also be read immediately to gain $K$ units. The same $m$ works for alternative prescribed outside words, including all negative ones, at other starts.
+
+\md{The remaining limit} These are records at the specified cuts. There is no assertion that the first height $v$ is the maximum over all the intervening signs. In fact the top of the $T^d$ component is at least $v+K$ and its bottom is at most $u-K$. They already bound the heights used in the construction. The theorem exceeds the previously marked range and retains the original terms. It cannot exceed the actual supremum by extending a block known to attain it.
+
+The new addition $2K$ can tend to infinity along a diagonal sequence by taking the step scale sufficiently large after $K$. No comparison of $K$ with $\sqrt d$ is obtained. Proving $D(d)/\sqrt d$ unbounded still requires a growing normalized gain.
+
+\md{Verification} \texttt{Surpass} checks the extensions, translations of zero sums, exact repayment and the two-sided bracket. \texttt{Quantiles} checks the retained-width and averaging inequalities. The computations underlying the numerical threshold are described in \emph{Chords} and \emph{Conditional}. The selection, stationarity and joint recurrence arguments remain written proofs.
+\end{document}

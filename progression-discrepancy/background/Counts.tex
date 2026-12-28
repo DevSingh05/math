@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.1in,right=1.1in,top=1.06in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdfsubject={Erdos problem 177, Version 1},pdftitle={Counting large progression sums at every cutoff}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad / \quad Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{H_{*}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\newcommand{\Var}{\operatorname{Var}}\newcommand{\E}{\mathbb E}
+\newcommand{\Bad}{\mathcal E}\newcommand{\calD}{\mathcal D}
+\noindent{\sffamily\footnotesize\color{teal} DEV PRATAP SINGH\quad / \quad BACKGROUND\quad / \quad VERSION 1\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Counting large progression sums at every cutoff}\par
+\vspace{6pt}\noindent\textit{Height variances, counting by products and the strict exponent}\par\vspace{8pt}
+
+\noindent Let $x_0,\ldots,x_{N-1}$ be signs. Call a progression internal if it is contained in this word. For positive integers $q,m$ write
+\[
+ S(a,q,m)=\sum_{i=0}^{m-1}x_{a+iq},\qquad B\in\{1.216,\,1.223,\,5/4\}.
+\]
+For an integer $K$ to be fixed absolutely, count steps by
+\[
+ \Bad(X)=\{1\le q\le X:\text{some internal progression has }
+           q\le m\le Kq,\ |S(a,q,m)|>B\sqrt q\}.
+\]
+\begin{thm}\label{main}
+There exist absolute $K,L,c>0$ such that for every sufficiently large integer $X$ and every sign word with $N\ge LX^2$,
+\[
+ \boxed{\qquad |\Bad(X)|\ \ge\ c X^{1/4}.\qquad}
+\]
+In particular the same lower bound holds at every sufficiently large cutoff in every infinite sign word.
+\end{thm}
+
+\noindent These conclusions use the comparison for the chosen $B$ in Section 1. Section 10 gives a strict improvement in the exponent of the count. The square-root scale for each individual sum is unchanged.
+\begin{thm}\label{dense}
+For fixed $C\ge1$, suppose all internal progression sums of step $q\le X$ have modulus at most $C\sqrt q$. If $N\ge L_C X^2$ and $X$ is sufficiently large, at least $c_C X$ steps $q\in[c_C X,X]$ each admit at least $c_C q$ lengths $m\in[q,Kq]$ for which at least $c_C N$ starts give $|S(a,q,m)|>B\sqrt q$. Here $c_C>0$.
+\end{thm}
+
+\md{Scope} This extract collects the reductions shared by \emph{Six}, \emph{Fork} and \emph{Chords}. Each supplies its own numerical comparison. The section numbers are retained for cross-reference. Sections 4--6 of the earlier lattice approach are superseded here by the continued-fraction estimates in those papers.
+\sect{The comparison to prove}
+For $q\le X$ define $R_q$ as the maximum of $|S(a,q,m)|/\sqrt q$ over internal progressions with $q\le m\le Kq$. Take $N\ge LX^2$ with $L\ge4K$. For $1\le U\le Y$, $2Y\le X$, define
+\[
+ J(Y)=\sum_{q\in\Bad(2Y)}(1+R_q^2).
+\]
+The comparison needed for Theorem 1 is
+\begin{equation}\label{log}
+ \log(Y/U)\ll 1+J(Y)/U.
+\end{equation}
+All logarithms are natural. The notation $O(1)$ allows dependence on the fixed absolute constants only. Putting $U=1+J(Y)$ when this is at most $Y$ gives $Y\ll1+J(Y)$. If $U>Y$ the same conclusion is immediate. This linear estimate will be important for a result at every cutoff.
+
+\md{Spectral notation} Write $\ee(t)=\exp(2\pi i t)$ and $\dist t$ for distance to the nearest integer. Extend $x$ by zero off the word, and on $[0,1)$ put
+\[
+ \dd\nu(\theta)=N^{-1}\left|\sum_{n=0}^{N-1}x_n\ee(n\theta)\right|^2\dd\theta,\quad
+ g_q(\theta)=\min\left(M^2,\frac{1}{4\pi^2q^2\dist{q\theta}^2}\right).
+\]
+The measure has mass one. At poles set $g_q=M^2$. We take $H=200$, $\rho=10^{-10}$, $\delta=\rho^2/(8H)$, $M=\delta^{-2}$. Define
+\[
+ w_q=\frac{4q}{B^2}\int g_q\,\dd\nu .
+\]
+
+\md{Comparison inputs} Take $V=Y/5184$. For $U\le V$ use the weighted sum $G_\nu$ of the indicated paper, replacing $g_q$ by its corrected version only for \emph{Chords}. The lower and upper estimates needed here are
+\begin{align*}
+ 2\pi^2G_\nu&\ge c_0\log(Y/U)-O(1+J(Y)/U),\\
+ (1-10^{-5})G_\nu&\le (B^2/4)c_1\log(Y/U)+O(1+J(Y)/U).
+\end{align*}
+The values, including room for the upper error in the rows, are
+\[
+ \begin{array}{l|ccc}
+ &B&c_0&c_1\\\hline
+ \textit{Six},\ \text{Section 5}&1.216&6.57&0.89994\\
+ \textit{Fork},\ \text{Section 4}&1.223&6.57&0.88974\\
+ \textit{Chords},\ \text{Section 6}&5/4&6.864&0.88985
+ \end{array}
+\]
+Each comparison uses the finite reductions below. In each row
+\[
+ (1-10^{-5})\frac{2999}{3000}\frac{c_0}{2\pi^2}>\frac{B^2}4c_1
+\]
+by $\pi^2<9.87$. This implies~\eqref{log}, which also holds when $U>V$ since the logarithm is then bounded. The factor $2999/3000$ is reserved for Section 10.
+\sect{Finite height variances}
+Choose an integer $A\ge100000(M+1)$, to be enlarged by absolute amounts, and take $K=5184^2 A$. A common horizon $T$ will be used for related steps $q$, with $T/q$ integral and $Aq^2\le T\le Kq^2$. For integer $0\le t<T$ and $0\le r<q$ put
+\[
+ P_{q,r}(a,t)=\sum_{\substack{0\le n<t\\n\equiv r\bmod q}}x_{a+n},
+ \qquad V_q(T)=\frac{1}{Nq}\sum_{a\in\Z}\sum_{r=0}^{q-1}
+             \Var_t P_{q,r}(a,t).
+\]
+Variance uses uniform times, including $t=0$. We claim
+\begin{equation}\label{transfer}
+ (1-10^{-5})w_q\le v_q(T):=\frac{4V_q(T)}{B^2q}.
+\end{equation}
+
+Indeed write $D_i(u)=\sum_{j=0}^{i-1}\ee(ju)$. For fixed $r$ the sum of variances divided by $N$ is
+\[
+ \int\Var_t D_{n_r(t)}(q\theta)\,\dd\nu(\theta),
+ \qquad n_r(t)=\#\{0\le n<t:n\equiv r\bmod q\}.
+\]
+This follows by writing variance as half the mean squared difference of two copies and applying Parseval in $a$. A common unit phase disappears. Conditional on $t\bmod q$, the counts range uniformly over either $0,\ldots,T/q-1$ or $1,\ldots,T/q$. Both give the same variance since $D_{j+1}=1+\ee(u)D_j$.
+
+\md{Finite geometric walk} Put $m=T/q$, $D_i=D_i(q\theta)$, $z=\ee(q\theta)$ and $b=|z-1|$. Set $h=q^2g_q(\theta)$, $M'=Mq$. Then $b^2h\le1$, $h\le(M')^2$ and $m\ge100000(M'+1)$. If $(M'+1)b\ge1/32$, the bound $|D_m|\le 2/b\le m/1000$ gives
+\[
+ b^2\Var_{i<m}D_i=1-|D_m/m|^2\ge1-10^{-6}.
+\]
+Otherwise take $k=8\lceil M'\rceil\le m/2$. Since $kb\le1/4$, the bound $|z^j-1|\le jb$ gives $|D_k|\ge k/2\ge4M'$. Sum
+$|D_k|^2\le2|D_{i+k}-D_j|^2+2|D_i-D_j|^2$ over $0\le i<m-k$, $0\le j<m$ to get $8m^2\Var D_i\ge(m-k)m|D_k|^2$. Thus the variance is at least $(1-10^{-5})h$ in both cases, including $z=1$. Conditional variance proves~\eqref{transfer}.
+
+\md{Crude bound} Any internal interval at step $q$ shorter than $q$ terms can be extended by $q$ terms at one end, by $N\ge4KX^2$. Its sum is bounded by $2R_q\sqrt q$. This also bounds clipped sums up to $Kq$ terms. At most $N+T\le2N$ starts contribute, so $V_q(T)\le8q R_q^2$. In particular $q\int g_q\dd\nu\le9 R_q^2$, using $T=Aq^2$ if necessary.
+
+\sect{A common centre for interleaved walks}
+For $k=2,3$ set
+\[
+ t_2=0.707107,\qquad t_3=0.577351,\qquad
+ c_2=1,\quad c_3=2/3,\qquad b_2=1/2,\quad b_3=2/3.
+\]
+Both $t_k$ are rounded upwards from $1/\sqrt k$. For $w\ge1$ put
+\[
+ B_2(w)=1+\frac{((1+w)t_2-1)^2}{2w+1},\qquad
+ B_3(w)=\frac89+\frac{((1+w)t_3-2/3)^2}{3w+1}.
+\]
+\begin{lem}\label{lane}
+For random variables $Y_1,\ldots,Y_k\in[0,1]$, if $S=\sum_iY_i$ has range of width at most $t_k$, then
+\[
+ \frac4k\left(\sum_i\Var Y_i+w\Var S\right)\le B_k(w).
+\]
+\end{lem}
+\noindent For a sample $y$ with sum $s$ put
+\[
+ D(y)=b_k-\sum_i y_i^2+s^2/k.
+\]
+For two samples of sums $s,s'$ let $r=|s-s'|\le t_k$. We claim $D\ge0$ and
+\begin{equation}\label{dist}
+ D(y)+D(y')\ge c_k r-(1-1/k)r^2.
+\end{equation}
+For $k=2$, $D=(1-(y_1-y_2)^2)/2\ge u-u^2/2$ for $u=|s-1|\le1$. If $s,s'$ are on the same side of one, $r$ is the difference in their $u$ values in absolute value. Otherwise it is their sum. Monotonicity on $[0,1]$ and subadditivity of $u-u^2/2$ there suffice.
+
+For $k=3$ the greatest possible $\sum_i y_i^2$ at fixed sum $s$ is $\lfloor s\rfloor+\{s\}^2$, by moving two fractional coordinates apart until one is integral. Hence $D(y)\ge(2/3)\{s\}(1-\{s\})$, by checking the three unit intervals. For $0\le b\le a\le1$, writing $\phi(x)=x(1-x)$, one has $\phi(a)+\phi(b)-\phi(a-b)=2b(1-a)\ge0$. Also $\phi(1-x)=\phi(x)$. Applying this to the two fractional parts proves~\eqref{dist}.
+
+\noindent Put $A'=w+1/k$ and $h=((1+w)t_k-c_k)/(2A')\ge0$. By~\eqref{dist},
+\[
+ A'r^2-2A'hr\le D(y)+D(y').
+\]
+Thus the closed intervals of centres $s$ and radii $\sqrt{D(y)/A'+h^2}$ intersect pairwise. Indeed, for $a,b\ge0$,
+\[
+ r\le h+\sqrt{a+b+h^2}\le \sqrt{a+h^2}+\sqrt{b+h^2},
+ \quad a=D(y)/A',\ b=D(y')/A' .
+\]
+The second inequality follows by squaring. The intervals have a common point $v$ because they lie on the real line. Therefore
+\[
+ \sum_i(y_i-v/k)^2+w(s-v)^2
+ = b_k-D(y)+A'(s-v)^2\le b_k+A'h^2.
+\]
+Take expectations and minimize squared errors at the means to obtain Lemma~\ref{lane}. \hfill$\square$
+
+\md{Back to progressions} For $p$ and $kp$ with $kp\le X$ and a common horizon, the $k$ heights at $kp$ of residues $r+jp$ sum exactly to the height at $p$ of residue $r$. Call a step good if $R_q\le B$. At a full start $0\le a\le N-T$, delete the times at distance less than $q^2$ from a minimizing time of each of the $k+1$ heights, where $q$ is that height's step. On the complement of the union, each good height has width at most $B\sqrt q$, since differences over such separations have between $q$ and $Kq$ terms. The discarded fraction is $O(1/A)$.
+
+When both steps are good subtract the child minima and divide by $B\sqrt{kp}$. Their sum has width at most $1/\sqrt k$. Apply the lemma on the retained times. Restoring the times changes the normalized variances by $O(1/A)$ by the crude range bound. Boundary starts cost $O(KX^2/N)$. On averaging over $a,r$, the children cover each residue at $kp$ once. The resulting inequality is
+\begin{equation}\label{edge}
+ v_{kp}(T)+\frac w{k^2}v_p(T)\le B_k(w)+\epsilon
+      +O\left(\sum_{q\in\{p,kp\}\cap\Bad(X)}(1+R_q^2)\right).
+\end{equation}
+The error handles any bad step by the crude bound. Fix $\epsilon=10^{-6}$, and choose $A$ and then $L$ sufficiently large for the finitely many weights used in the chosen comparison.
+
+\setcounter{section}{6}
+\sect{Recovering the short denominators}
+Only the following covering argument from this section is needed for Section 10. At a scale $R\ge 2H+1$ suppose that there are integers $1\le q<\delta R$ and $p$ with $|q\theta-p|\le H/R$. For $z=\sqrt{qR/(8H)}$ this gives
+\[
+ \sum_{z\le d\le 2z}d\,g_d(\theta)\ge\frac R{16H\pi^2}.
+\]
+Indeed $q/z<\rho$, so at least $z/(2q)$ multiples $d$ of $q$ lie in $[z,2z]$. Every one has $d\dist{d\theta}\le d^2H/(qR)\le1/2$, hence $g_d\ge1/\pi^2$. If $q$ is restricted further by $q<Q_0$ we may enlarge the sum to all $d\le 2\sqrt{Q_0R/(8H)}$ to obtain a bound independent of the witness.
+\sect{From excess to many distinct steps}
+As in Section 1, $Y\ll 1+J(Y)$. Put $F=|\Bad(X)|$, $Y=X/(2(F+1))$. If $Y<1$ the required count follows directly. Every $q\in\Bad(2Y)$ has a first good multiple $iq$ with $i\le F+1$ since all these multiples lie below or at $X$. Splitting into $i$ subprogressions at this step, and padding any shorter than $iq$, gives
+\[
+ R_q\le 2 B i^{3/2}.
+\]
+Write $r_q=i-1$. For a finite set $S$ of $n$ positive integers and an integer $h\ge1$, the set of products $jd$, $1\le j\le h$, $d\in S$, has size at least $h\sqrt n/2$. For fixed $d,e$ the collision count is at most $h\gcd(d,e)/\max(d,e)$. For fixed $d$ at most $s^2$ distinct $e$ have this ratio of gcd to maximum at least $1/s$, by reducing $e/d$. Thus the sum over $e$ is at most $2h\sqrt n$ by ordering the ratios. Cauchy--Schwarz proves the product estimate.
+
+Apply it to the steps with $r_q\ge h$. Their products all belong to $\Bad(X)$, so at most $4F^2/h^2$ such steps exist. Summing $(r_q+1)^3$ by its successive differences, which are $O(h^2)$ for $1\le h\le F$, gives
+\[
+ J(Y)\ll\sum_{q\in\Bad(2Y)}(r_q+1)^3\ll F^3.
+\]
+Therefore $X\ll (F+1)^4$, proving Theorem~\ref{main}. The formal check permits the weaker product constant $1/4$, with the same exponent. \hfill$\square$
+
+\sect{Positive density and conditional heights}\label{strong}
+For Theorem~\ref{dense} take $Y=X/2$. Under the cap $q\int g_q\,\dd\nu\ll_C1$ for all $q\le X$. The lower comparisons of \emph{Six} and \emph{Chords} therefore have error $O_C(1)$, with the same absolute $M$.
+\md{The upper estimate with rare violations} Write $P_q$ for the number of internal pairs $(a,m)$ with $q\le m\le Kq$ and $|S(a,q,m)|>B\sqrt q$, divided by $NKq$. We may replace the exceptional error in~\eqref{edge} by $O_C(P_p+P_{kp})$. We give details because the same absolute $K$ is to work for all $C$.
+
+At full starts normalize the heights $P_{q,r}(a,t)$ by $B\sqrt q$ and denote the results by $Z_t$. On each path let $e$ be the probability, for independent uniform times $t,t'$, of $|Z_t-Z_{t'}|>1$ and $|t-t'|\ge q^2$. Its mean over starts and residues is at most $4K q^2P_q/T\ll P_q$. Indeed, for a violating progression, choose an order, an earlier time and a residue, fixing the base start. The later time then has at most $q$ choices. Divide by $(N-T+1)qT^2$.
+
+Choose $\xi>0$ small absolutely and then take $A$ large enough that $2q^2/T\le\xi/2$. Take a lower $\xi$-quantile $b$ on the path. Removing values outside $[b,b+1]$ costs at most $\xi+2e/\xi$ of the times. Each upper outlier sees a fraction at least $\xi/2$ of lower values at distance at least $q^2$. Also
+$\Pr\{|Z_t-Z_{t'}|>2\}\le4e$ since a third time at distance at least $q^2$ from both endpoints has probability at least $1/2$ and creates a violating pair with at least one.
+
+Remove the union of the discarded times in all $k+1$ paths. In the two-copy formula for variance, pairs wholly in the retained set contribute the retained variance times the square of the retained fraction, or zero if it is empty. Pairs touching a discarded time with height difference at most two cost $O(\xi+\sum e/\xi)$, and larger differences cost $O_C(\sum e)$. Thus~\eqref{edge} holds as asserted, using first a sufficiently small absolute $\xi$, then an absolute $A$, then sufficiently large $L_C$ for the boundary terms.
+
+The weighted summation in the chosen comparison therefore gives
+\[
+ \sum_{U/5184\le q\le Y}P_q/q\gg_C \log(Y/U)-O_C(1)
+\]
+in the sense that the right side can be taken as $c_C'\log(Y/U)-C_C'$ with $c_C'>0$. Fix $Y/U$ sufficiently large depending on $C$. The sum is then bounded below by a positive constant. Since $0\le P_q\le1$, averaging over steps and then lengths proves Theorem~\ref{dense}. \hfill$\square$
+\md{The conditional form used for gaps} Consider an ergodic invertible system with a sign coordinate $f$ and the square-root cap almost surely. Let $\mathcal Z$ be an invariant factor containing all eigenfunctions, with $\E(f\mid\mathcal Z)=0$. Suppose bounded integer heights satisfy $H_q\circ T^q-H_q=f$. Write $A_q$ for the conditional support of $H_q$ given $\mathcal Z$, and put
+\[
+ h_q=H_q-\E(H_q\mid\mathcal Z),\quad
+ P_q^+=\Pr\{\max A_q-H_q>B\sqrt q\}.
+\]
+For $B=1.216$ or $1.223$, the uncorrected comparisons in \emph{Six} and \emph{Fork} give, for some $c_C>0$ and all large $X$,
+\begin{equation}\label{upward}
+ \sum_{c_C X\le q\le X} P_q^+ \ge c_C X .
+\end{equation}
+To see this, the subtracted mean is $T^q$-invariant. Both $h_q$ and $\sum_{i<k} h_{kq}\circ T^{iq}$ have the same difference under $T^q$ and are orthogonal to the $T^q$-invariant functions. Hence they agree. The essential height range on each $T^q$ orbit is at most $C\sqrt q$, and the countable orbit extrema are $T^q$-invariant. Such invariants belong to $\mathcal Z$ by finite Fourier decomposition. Thus the conditional support also has this diameter bound.
+
+For the spectral probability $\nu$ of $f$ the spectral theorem gives
+\[
+ V_q:=\E h_q^2=\int|1-\ee(q\theta)|^{-2}\dd\nu(\theta).
+\]
+Orthogonality to the $T^q$-invariants excludes components at poles. It follows that $4V_q/(B^2 q)\ge w_q$, and $\nu\{\dist{q\theta}\le u\}\ll_C qu^2$.
+
+Condition the height identity on $\mathcal Z$. For each coordinate at step $b$ keep the top interval of width $B\sqrt b$. The mean discarded probability is bounded by $P_q^++kP_{kq}^+$ by stationarity. For a variable of conditional diameter $C\sqrt q$, restricting to an event of conditional probability $1-e$ costs at most $C^2 q e$ in an upper bound on variance, by testing about the retained mean. If nothing remains, use the trivial bound. Lemma~\ref{lane} and integration therefore give~\eqref{edge} with $v_q=4V_q/(B^2q)$, error $O_C(P_q^++P_{kq}^+)$ and no $\epsilon$. The same summation and the lower estimate of \emph{Six} give~\eqref{upward}.
+
+The corrected finite comparison at $B=5/4$ uses the same centre throughout a path. In the conditional problem that centre may change at every time. See \emph{Moving} and \emph{Conditional} for the corresponding bound at $1.24$.
+\sect{A strict improvement on the fourth root}
+The estimates above yield a further conclusion. For some absolute $\eta>0$, every sufficiently large cutoff satisfies
+\[
+ |\Bad(X)|>X^{1/4+\eta}.
+\]
+We can take $\eta=10^{-14}$. The gain is theoretical. The argument smooths a restricted spectral measure and compares its rational approximations against those of a typical real number.
+
+\md{Few large maxima} Suppose $F=|\Bad(X)|\le X^{1/4+\eta}$. Fix
+\[
+ s=2\cdot10^{-13},\qquad
+ Y=X^{3/4-s},\quad P=X^{3/4-2s},\quad D=X^{3/4-6s}.
+\]
+In particular $\eta<s/12$. For $q\in\Bad(2Y)$ define $r_q$ as in the fourth-root argument. This applies since $2Y(F+1)\le X$ for large $X$. Counting the products $iq$ with $1\le i\le r_q$ gives
+\[
+ \sum_{q\in\Bad(2Y)}r_q\le\sum_{n\in\Bad(X)}\tau(n)\le F X^{o(1)}.
+\]
+Here $\tau$ counts positive divisors. For any $\xi>0$, $b+1\le p^{b\xi}$ for all $b\ge0$ at every prime $p\ge 2^{1/\xi}$. The finitely many smaller primes cost a constant in the product bound $\tau(n)\ll_\xi n^\xi$.
+
+Let $\mathcal H=\{q\in\Bad(2Y):R_q^2>P\}$. Since $R_q^2\ll r_q^3$, for all sufficiently large $X$,
+\begin{align*}
+ |\mathcal H|&\ll FX^{o(1)} P^{-1/3}\le X^s,\\
+ \sum_{q\in\Bad(2Y)\setminus\mathcal H}(1+R_q^2)
+     &\ll FX^{o(1)}P^{2/3}=o(Y).
+\end{align*}
+The second bound uses $\min(r_q^3,P)\le r_qP^{2/3}$. Each $d\in\mathcal H$ exceeds $P/K^2$, by the number of summands.
+
+\md{A positive mass at each scale}
+Define
+\[
+ A_s=\bigcup_{d\in\mathcal H}\{\theta:\dist{d\theta}\le X^s/d\},
+ \qquad \mu=\nu|_{[0,1)\setminus A_s}.
+\]
+On the remaining angles $g_d\le(4\pi^2 X^{2s})^{-1}$ for each $d\in\mathcal H$. Consequently
+\[
+ \sum_{d\in\Bad(2Y)}\left(1+d\int g_d\,\dd\mu\right)
+  \ll o(Y)+YX^sX^{-2s}=o(Y).
+\]
+This also follows for the lower maxima by the crude bound of Section 2, since $\mu\le\nu$.
+
+Take $U=Y/W$ for a sufficiently large fixed $W>5184$. Replace $\nu$ by $\mu$ in the weighted sum of Section 1. The restricted versions of the two estimates give
+\begin{align*}
+ 2\pi^2 G_\mu&\ge c_0\mu([0,1))\log W-O(1)-o_W(1),\\
+ (1-10^{-5})G_\mu&\le (B^2/4)c_1\log W+O(1)+o_W(1).
+\end{align*}
+For the lower bound, use $H_0=100$ and $e_q=q\int g_q\,\dd\mu$ at exceptional steps, zero elsewhere, in the kernel estimate of \emph{Six} or \emph{Chords}. We just proved $\sum_{q\le V}e_q=o(Y)$. The change from $\log(V/U)$ to $\log W$ costs an absolute constant. For the upper bound apply the variance comparison only on groups with all steps good, counting each singleton as a group. Restriction decreases the spectral terms by nonnegativity. On groups containing an exceptional step estimate the terms directly, using $g_q^*\le(11/8)g_q$ for \emph{Chords}. There are at most $F$ such groups of bounded size. Their good steps cost $O(F/U)=o_W(1)$ and their exceptional steps cost $o(Y)/U=o_W(1)$. The bounded errors are independent of $W$.
+
+If $\nu(A_s)\le 1/3000$, then $\mu([0,1))\ge2999/3000$. The margin in Section 1 gives a contradiction by fixing $W$ large enough and then taking $X$ sufficiently large. Thus $\nu(A_s)>1/3000$.
+\md{Distinct rational centres} In $A_s$ retain only arcs about fractions $p/d$ whose reduced denominator exceeds $D$, obtaining $A'_s$. The omitted angles belong to
+\[
+ \{\theta:\dist{q\theta}\le H/Y\text{ for some }1\le q\le D\}.
+\]
+Indeed $q|\theta-p/d|\le D X^s K^4/P^2=K^4 X^{-3/4-s}\le H/Y$. This set has $\nu$-mass $o(1)$. To see this, use the pointwise covering argument of Section 7 at $R=Y$ with cutoff $2D$ instead of $\delta Y$, possible since $2D\le\delta Y$ eventually. It uses only
+\[
+ d\le 2\sqrt{2DY/(8H)}\ll X^{3/4-7s/2}=o(P).
+\]
+All these steps have $R_d^2\le K^2 d<P$. The total $\sum d\int g_d\,\dd\nu$ over this range is $o(Y)$ by the crude bound, the number of good steps in the range, and the lower-maxima estimate above.
+
+Thus $\nu(A'_s)>1/4000$ for all sufficiently large $X$. We will smooth a substantial part of this mass. A bound on the resulting density will allow us to count good rational approximations by continued fractions.
+
+\md{Assigning a denominator to each arc}
+Put $Q=\lfloor X^{3/4-7s}\rfloor<D$. Each retained arc about $p/d$, $0\le p<d$, has radius at most
+\[
+ K^4X^s/P^2=K^4X^{-3/2+5s}=o(Q^{-2}).
+\]
+At its centre, put the fractional parts of $jp/d$, $0\le j\le Q$, in $Q$ equal bins. Two in one bin give a choice of $1\le q\le Q$ with $\dist{qp/d}\le 1/Q$. Fix one such $q$ per arc. The reduced denominator exceeds $D$, so $qp/d$ is not an integer. The entire arc lies in
+$W_q=\{\theta:\dist{q\theta}\le 2/Q\}$.
+Recall that every good $b\le X$ satisfies $b\int g_b\,\dd\nu\le8B^2/(1-10^{-5})<13$.
+
+\md{Arcs assigned a bad step}
+For fixed $d,q$, the integer $qp-bd$ for a nearest integer $b$ to $qp/d$ has absolute value between $1$ and $d/Q$. It is divisible by $r=\gcd(q,d)$. There are at most $2d/(Qr)$ such integers, each admitting at most $r$ choices of $p$ by reduction modulo $d/r$. Thus the number of arcs assigned a bad step is
+\[
+ \ll |\mathcal H|FY/Q\ll X^{1/4+\eta+7s}.
+\]
+Each has mass less than $X^{-0.26}$. Indeed, otherwise put the fractional parts of $j\theta_0$, $0\le j\le X^{0.89}$, for its centre $\theta_0$, into $\lceil X^{0.59}\rceil$ equal bins. Subtracting the least index in a fullest bin from the others gives $\gg X^{0.30}$ distinct steps $b\le X^{0.89}$ with $\dist{b\theta_0}\le X^{-0.59}$. Discard $b<X^{0.28}$. The radius is at most $X^{-1.49}$, so $\dist{b\theta}\le2X^{-0.59}$ on the arc. Hence
+\[
+ b\int g_b\,\dd\nu\ge X^{-0.26}
+     \min\left(M^2b,\frac{X^{1.18}}{16\pi^2 b}\right)\gg X^{0.02}.
+\]
+All these steps would be bad, contradicting the bound on $F$. The union of the arcs assigned a bad step therefore has mass $o(1)$.
+
+\md{Arcs assigned a small good step}
+For good $q\le QX^{-s}$ put $J_q=\sqrt{Q/q}$ and $b_q=\#\{j\ge1:jq\in\Bad(X)\}$. Every integer $j\in[J_q,2J_q]$ has $jq\le2Q\le X$ and $(jq)\dist{jq\theta}\le 2j^2q/Q\le8$ on $W_q$. If one such multiple is good, then $g_{jq}\ge1/(256\pi^2)$ there, giving $\nu(W_q)\ll 1/\sqrt{Qq}$.
+
+\noindent Otherwise $b_q\ge J_q/2$ and the estimate at $q$ itself gives $\nu(W_q)\ll 1/q\ll b_q/\sqrt{Qq}$. Using $\sum_q b_q\le FX^{o(1)}$ by the divisor bound, we obtain
+\[
+ \sum_{\substack{q\le QX^{-s}\\q\text{ good}}}\nu(W_q)
+ \ll X^{-s/2}+FX^{o(1)}/\sqrt Q=o(1).
+\]
+
+\md{Smoothing}
+Restrict $\nu$ to the union of the remaining arcs, obtaining a measure $\sigma$ of mass greater than $1/5000$. Each such arc has mass $\ll1/q\ll X^s/Q$ by its assigned good step. Convolve $\sigma$ on the circle with uniform probability on $[0,1/Q]$, giving $\xi$. Each interval of length $1/Q$ meets $O(1+d/Q)$ arcs per denominator $d$ by the spacing of their centres. Even counting overlaps, the density satisfies
+\[
+ \left\|\frac{\dd\xi}{\dd t}\right\|_\infty
+ \ll Q\,|\mathcal H|(1+2Y/Q)X^s/Q\ll X^{8s}.
+\]
+
+\md{A continued-fraction estimate}
+Put $A_0=10^9$, $n=\lfloor0.01\log X\rfloor$ and
+\[
+ Z(t)=\#\{X^{0.28}\le q\le X^{0.34}:\dist{qt}\le 1/(A_0q)\}.
+\]
+We show that outside a set of Lebesgue measure $O(X^{-2.5\cdot10^{-12}})$ one has $Z(t)\ge n/(4A_0)$.
+
+For irrational $t\in(0,1)$ write $t=[0;a_1,a_2,\ldots]$, with convergents $p_i/q_i$. Start with $(p_{-1},q_{-1})=(1,0)$, $(p_0,q_0)=(0,1)$ and use
+$(p_i,q_i)=a_i(p_{i-1},q_{i-1})+(p_{i-2},q_{i-2})$ for $i\ge1$. The determinant of consecutive pairs has absolute value one by induction. Substitution of $z=[0;a_{i+1},\ldots]\in(0,1)$ gives
+\[
+ t=\frac{p_i+zp_{i-1}}{q_i+zq_{i-1}},\qquad
+ |q_i t-p_i|=\frac{z}{q_i+zq_{i-1}}<\frac{1}{q_{i+1}},
+\]
+where the last inequality uses $1/z>a_{i+1}$. For each fixed prefix of $i$ digits this fractional linear map parametrizes its interval, up to rational points. Its absolute derivative is $(q_i+zq_{i-1})^{-2}$.
+Thus, under Lebesgue measure conditional on the prefix, for $r=q_{i-1}/q_i$ and integers $h\ge1$,
+\[
+ \Pr(a_{i+1}\ge h\mid a_1,\ldots,a_i)
+ =\frac{\int_0^{1/h}(1+rz)^{-2}\dd z}{\int_0^1(1+rz)^{-2}\dd z}
+ =\frac{1+r}{h+r}\in[1/h,2/h].
+\]
+Since $\sqrt{1+h}-\sqrt h\le1/(2\sqrt h)$, the upper tail bound gives
+\[
+ \E(\sqrt{1+a_{i+1}}\mid a_1,\ldots,a_i)\le 1+\sum_{h\ge1}h^{-3/2}\le4 .
+\]
+
+\md{Counting the large digits}
+Stop at the first $i$ with $q_i\ge X^{0.28}$. Since $q_{j+2}\ge2q_j$, this takes $O(\log X)$ digits. Overshooting $X^{0.29}$ requires $a_i+1>X^{0.01}$, an event of probability $O(X^{-0.01}\log X)$ by the union bound. Condition on any stopping prefix with $q_i\le X^{0.29}$. The tail bounds still apply since stopping is determined by that prefix. Iterating the square-root estimate, using $q_{j+1}\le(1+a_{j+1})q_j$, gives
+\[
+ \Pr(q_{i+n}>X^{0.34}\mid\text{prefix})
+ \le X^{-0.025}\E\big(\sqrt{q_{i+n}/q_i}\mid\text{prefix}\big)
+ \le 4^n X^{-0.025}.
+\]
+For $i\le j<i+n$ put $I_j=\mathbf1_{a_{j+1}\ge A_0}$ and $S=\sum_{j=i}^{i+n-1} I_j$. The lower tail bound on the digit gives
+$\E(\exp(-I_j)\mid a_1,\ldots,a_j)\le 1-(1-\exp(-1))/A_0$.
+Iterating and applying Markov's inequality gives
+\[
+ \Pr(S<n/(4A_0)\mid\text{prefix})
+ \le \exp\left(\frac{n}{4A_0}-\frac{(1-\exp(-1))n}{A_0}\right)
+ \le \exp(-n/(4A_0)).
+\]
+Outside the three exceptional events, each counted $a_{j+1}$ gives a hit at $q_j$ since $q_{j+1}\ge A_0q_j$. These denominators are distinct. As $4^nX^{-0.025}\le X^{-0.011}$ and $\exp(-n/(4A_0))\ll X^{-2.5\cdot10^{-12}}$, this proves the stated estimate.
+
+\md{Contradiction}
+Since $8s=1.6\cdot10^{-12}$, the exceptional set has $\xi$-mass $o(1)$, and $\int Z\,\dd\xi\ge n/(24000A_0)$. The bad steps contribute at most $O(X^{8s}F/(A_0X^{0.28}))=o(1)$, since each hit set has Lebesgue measure $2/(A_0q)$. For a good step, a hit after smoothing requires $\dist{q\theta}\le2/(A_0q)$ before smoothing, since $A_0 q^2=o(Q)$. There $g_q\ge A_0^2/(16\pi^2)$ by the choice of $M$. Since $\sigma\le\nu$, the good steps contribute at most
+\[
+ \frac{13\cdot16\pi^2}{A_0^2}\sum_{X^{0.28}\le q\le X^{0.34}}\frac1q
+ \le \frac{130\log X}{A_0^2}.
+\]
+The lower bound exceeds $400(\log X)/A_0^2$ for all sufficiently large $X$. This proves the strict improvement.\hfill$\square$
+
+\md{Why smoothing helps} If too few steps are exceptional, a substantial part of the spectral mass has to sit near a few rational grids. The good steps put a bound on the mass of each arc. At a coarser resolution this gives enough control on the density to apply the continued-fraction estimate. The resulting large digits would cost more spectral mass than the good steps permit.
+
+\md{Verification status} Section 10 is a written argument. Its strict exponent improvement is separate from the fourth-root proof. The small gain is not expected to yield useful numerical bounds. No part of this argument forces an unbounded multiplier.
+
+\md{Checks} The Lean sources include the scalar lane estimates and the reduction from the analytic inequalities to the fourth-root bound, including padding and the product count. The spectral and density arguments and the strict improvement above are written proofs.
+\end{document}

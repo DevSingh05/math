@@ -1,0 +1,295 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A five-quarters lower bound for arithmetic progression discrepancy},pdfauthor={Dev Pratap Singh}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Progression discrepancy at large steps]{A five-quarters lower bound for arithmetic progression discrepancy}
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+\begin{document}
+\begin{abstract}
+Every infinite sequence of signs has arbitrarily large steps $q$ for which some arithmetic progression of step $q$ has sum greater than $(5/4)\sqrt q$ in absolute value. The length can be chosen between $q$ and $Kq$ for an absolute constant $K$. We prove a finite counting version by comparing adjacent blocks of sixteen pairs of lengths. A single nonnegative trigonometric polynomial makes the resulting quadratic form convex on the entire path of partial sums. Two integer computations check the continued-fraction estimate. We also prove a sharp limitation on this class of quadratic comparisons.
+\end{abstract}
+\maketitle
+
+Colour the nonnegative integers red and blue. Start anywhere, take every $q$th integer, and stop after $m$ terms. How large a lead can one colour have over the other? Encode the two colours by $+1$ and $-1$, and write
+\[
+  S(a,q,m)=\sum_{j=0}^{m-1}x_{a+jq},\qquad
+  D(q)=\sup_{a\ge0,\ m\ge1}|S(a,q,m)|.
+\]
+Erd\H{o}s problem 177 asks how small one can make these discrepancies simultaneously \cite{Bloom}. The question at the square-root scale is whether a single infinite colouring can satisfy $D(q)\le C\sqrt q$ for some finite $C$ and every $q$.
+
+Roth's theorem \cite{Roth} supplies the square-root scale. Finding a large ratio at a small step and finding it for arbitrarily large steps are different requirements. For instance, the finite result of Ivaj1 \cite{Finite} forces a ratio of at least three at some step through eleven in every word of length 211. Here we require many distinct steps at every sufficiently large cutoff. We also bound the number of terms relative to the step.
+
+In a word $x_0,\ldots,x_{N-1}$, call a progression internal if all its indices lie in the word.
+\begin{theorem}\label{main}
+There are absolute integers $K,L$ such that, for all sufficiently large $X$, every word of length $N\ge LX^2$ has more than $X^{1/4+10^{-14}}$ distinct steps $q\le X$ with an internal progression satisfying
+\[
+                  q\le m\le Kq,\qquad |S(a,q,m)|>\tfrac54\sqrt q .
+\]
+For fixed $C\ge1$, if $|S(a,q,m)|\le C\sqrt q$ for every internal progression with $q\le X$ and $N\ge L_CX^2$, at least $c_C X$ steps in $[c_C X,X]$ each have at least $c_C q$ such lengths, each with at least $c_C N$ such starts.
+\end{theorem}
+
+For an infinite word, apply Theorem~\ref{main} to prefixes with $X$ tending to infinity. A bounded set of steps cannot supply the required number of witnesses. Consequently
+\[
+              \limsup_{q\to\infty}\frac{D(q)}{\sqrt q}\ge\frac54 .
+\]
+The argument leaves open whether this limsup must be infinite.
+
+\paragraph{Why compare neighbouring blocks?}
+If the partial sum is $y$ at the join and the endpoint heights are $x$ and $z$, the product $(y-x)(z-y)$ measures how the two blocks combine. For two positive increments this product is positive. But if all three heights lie in an interval $[\ell,r]$, the product cannot exceed $(y-\ell)(r-y)$. Near an extreme there is very little room for a second gain.
+
+The equal-length comparison in \emph{Clock} \cite{Clock} uses one pair of successive blocks. The difficulty in combining several such tests is that they all use the same heights. We choose their weights together and prove convexity for a whole path. This permits the use of sixteen pairs while retaining the variance bounds for the interleaved progressions.
+
+\paragraph{Guide to the proof.}
+The finite reductions in \emph{Counts} \cite{Counts}, the continued-fraction estimates in \emph{Six} \cite{Six} and the geometric inequalities in \emph{Fork} \cite{Fork} are included with this paper. Sections 1 and 2 prove the new path inequality. Sections 3 and 4 put it into the finite counting argument. Section 5 gives the computational certificate and Section 6 compares the bounds. The final section shows why increasing the number of lengths alone has a limit. The related counting problem for words and the vector version of the problem are treated separately in \cite{Endpoint}. Cinna Davis's work on entropy and the spectral criterion \cite{Davis} gives related background.
+\section{The correction on a cyclic path}
+Write $\Delta(x,y,z)=(y-x)(z-y)$ and $C_k(v)=\cos(2\pi kv)$. For coefficients $c_{ij}\ge0$ put
+\[
+ H(v)=1+\sum_{i,j} c_{ij}F_{ij}(v),\qquad
+ F_{ij}=C_i+C_j-1-C_{i+j}.
+\]
+
+Use the following nonzero coefficients. Each ordered pair appears once.
+\[
+\begin{array}{c|rrrrrrrr}
+(i,j)&(1,1)&(1,9)&(2,3)&(2,8)&(2,11)&(3,3)&(3,14)&(4,4)\\
+10^4c_{ij}&579&62&1467&112&1038&96&148&90\\
+(i,j)&(4,8)&(4,11)&(4,13)&(5,5)&(5,10)&(7,7)&(8,8)&(8,9)\\
+10^4c_{ij}&425&147&588&962&747&575&18&407
+\end{array}
+\]
+Thus $\sum c_{ij}=0.7461<3/4$ and $i+j\le17$. We will check $H\ge1/200$ in Section~\ref{checks}. Also $H\le 11/8$, since $F_{ij}=2r(s-r)\le s^2/2$ with $r=\cos(\pi(i+j)v)$ and $s=\cos(\pi(i-j)v)$. For $|v|\le1/48$ each term
+\[
+   F_{ij}(v)=4\sin(\pi i v)\sin(\pi j v)\cos(\pi(i+j)v)
+\]
+is nonnegative.
+
+\begin{lemma}\label{cyclic}
+For any integer $d$ and length $T\ge1$ the following is a convex function of the entire real vector $z$, with indices read modulo $T$,
+\[
+ Q(z)=\frac1T\sum_t\left(z_t^2+\sum_{i,j}c_{ij}
+                      \Delta(z_{t-id},z_t,z_{t+jd})\right).
+\]
+For a vector with entries in $[\ell,r]$, the correction at $t$ is at most
+$\frac34(z_t-\ell)(r-z_t)$.
+\end{lemma}
+\begin{proof}
+Normalize the Fourier coefficients by $1/T$. Then
+$Q(z)=\sum_{k=0}^{T-1}H(kd/T)|\widehat z(k)|^2$. Indeed the three cross terms in the product have lags $id,jd,(i+j)d$ and the remaining term is $-z_t^2$. Positivity of $H$ gives convexity. For the second assertion the product is positive only if the other entries are on opposite sides of $z_t$, in which case it is at most $(z_t-\ell)(r-z_t)$. Sum with the stated coefficients.
+\end{proof}
+
+\section{Retaining the same lane inequalities}
+On the cyclic path let $U_t$ be the reduced cost of a lane inequality at time $t$, with parent height $s_t$ and parent coefficient $\gamma$. We claim for the three affected rows that
+\begin{equation}\label{whole}
+ \frac1T\sum_t\left(U_t+\gamma\sum_{i,j} c_{ij}
+             \Delta(s_{t-id},s_t,s_{t+jd})\right)\le M_0 ,
+\end{equation}
+where $M_0$ is the original bound. The centres are fixed for the entire path.
+
+\paragraph{Rows A and E.} Use the translated pair sums $x,y$, the parameters $\lambda,\rho,M_0$ of the row in \emph{Fork}, $s=x+y$ and $\gamma=16\rho$. The cost with centres $u,v$ is
+\[
+ U=1-|x|-|y|+\tfrac12(x^2+y^2)
+  +(\tfrac12+4\lambda)((x-u)^2+(y-v)^2)+\gamma(s-u-v)^2 .
+\]
+Here the row parameters $(\lambda,\rho,M_0)$ are $(3/5,3/25,1.347424)$ and $(13/5,41/5,10.777513)$ respectively. The four underlying coordinates are the four residue classes at step $4q$ inside a progression of step $q$. Pairing them according to parity gives the two progressions of step $2q$ and adding the pairs gives the original one. The parent contribution in~\eqref{whole} is $\gamma Q((s_t-u-v)_t)$, since translating every height preserves the product. On each product of cells with the signs of $x_t,y_t$ fixed separately at each time, the whole expression is jointly convex in the coordinates and the common centres.
+
+At each of the 50 strip parameter vertices in \emph{Fork}, let $\ell,r$ be the minimum and maximum of $x+y$ among its feasible planar vertices. The rational check \texttt{CheckChords.py} takes the original centres for that parameter vertex and verifies at every feasible planar vertex
+\begin{equation}\label{slack}
+       U+\tfrac34\gamma(s-\ell)(r-s)\le M_0.
+\end{equation}
+There are 186 checks for each of A and E. By Lemma~\ref{cyclic} these bounds prove~\eqref{whole} for every path through the listed vertices, with repetitions allowed. This avoids enumerating paths.
+
+For any fixed strip parameters, first consider a path of planar vertices. As in \emph{Fork}, Sections 2--3, every vertex formula on this path stays feasible and affine with fixed weak signs throughout the same parameter polytope. Interpolate all the formulas and the centres with one convex combination of its parameter vertices. Joint convexity gives~\eqref{whole} for the path. For arbitrary points, apply convexity on the product of their planar cells with the same centres. Thus~\eqref{slack} is needed only at the parameter vertices.
+
+\paragraph{Row F.} Here $s$ is the sum of three coordinates in $[0,1]$, of width at most $b=0.577351$. As in \emph{Clock} take $\gamma=63/8$, $A=\gamma+1/3$ and
+\[
+ U=\tfrac23-\tfrac23\{s\}(1-\{s\})+A(s-v)^2,\qquad
+ v_0=\frac{(1+\gamma)b-2/3}{2A},\qquad M_0=\tfrac23+A v_0^2 .
+\]
+Within any fixed closed unit interval with integer endpoints the fractional part term extends continuously as a convex quadratic. Splitting off $\gamma Q((s_t-v)_t)$ gives joint convexity on each product of such intervals. For $[0,b]$ use $v=v_0$. The two endpoints cost $M_0$ and all products on paths through them are nonpositive. Convexity proves the estimate on the full interval.
+
+Translate by integers and reflect to obtain the other intervals abutting an integer. For an interval within a unit cell interpolate the two abutting intervals and the centres. If it straddles an integer, translate it to $[-a,b-a]$ and split at zero. It suffices to consider paths through $-a,0,b-a$. Interpolate the corresponding paths and centres at $a=0$ and $a=b$, using fixed weak signs. Shorter intervals can be enlarged. This proves~\eqref{whole} with the same normalization of row F as in \emph{Clock}.
+
+\section{From cyclic paths to finite words}
+Use $B=5/4$ and the heights $P_{q,r}(a,t)$ of \emph{Counts}, Section 2. They count the signs with index before $a+t$ and at least $a$ in residue $a+r\bmod q$, with zero extension. More explicitly, for $0\le t<T$ and $0\le r<q$, put
+\[
+  P_{q,r}(a,t)=\sum_{\substack{0\le n<t\\ n\equiv r\bmod q}}x_{a+n},
+  \qquad V_q(T)=\frac{1}{Nq}\sum_{a\in\mathbb Z}\sum_{r=0}^{q-1}
+        \operatorname{Var}_t P_{q,r}(a,t),
+\]
+with uniform $t$. For each anchor $a_0$ coprime to six, use the steps $q=a_0\,2^i3^j$ with $0\le i<7$, $0\le j<5$ and common horizon $T=5184^2 A_0 a_0^2$ for a large integer $A_0$. Each $q$ divides $T$. Set
+\[
+   h=\lfloor q/24\rfloor,\qquad d=hq,\qquad T\ge A_0 q^2 .
+\]
+For $(q,6)=1$ add to $V_q(T)$ the following quantity, with $P_t=P_{q,r}(a,t)$,
+\begin{equation}\label{corr}
+ \frac1{Nq}\sum_{a\in\mathbb Z}\sum_{r<q}
+ \sum_{i,j}\frac{c_{ij}}{T-(i+j)d}
+ \sum_{t=id}^{T-jd-1}\Delta(P_{t-id},P_t,P_{t+jd}).
+\end{equation}
+Denote the result by $V_q^*(T)$ and set $v_q^*=4V_q^*(T)/(B^2q)$. Leave all other steps unchanged. Take $K=5184^2 A_0$. Only the anchor changes in a group, and it appears solely as parent in rows A, E and F at index one.
+
+Call $q$ exceptional if $R_q>B$, where $R_q$ is the maximum of $|S(a,q,m)|/\sqrt q$ on internal progressions with $q\le m\le Kq$. All other steps are called good.
+
+Take the common set $I$ of retained times for a row as in \emph{Fork}. If it is nonempty, replace the entire vector at each missing time by any one retained vector. If it is empty, use zero heights everywhere. Apply~\eqref{whole} to this completed cyclic path. Variances on the completed path are bounded by the corresponding squared errors about the chosen centres. The normalization of the correction is exactly that of the squared parent error.
+
+For good steps, the missing fraction is $O(1/A_0)$ and all normalized heights have bounded range by the crude bound in \emph{Counts}. Completing the path thus changes each variance by $O(1/A_0)$, by the variance formula using pairs. A modified time touches at most three triples per pair $(i,j)$.
+
+The cyclic average differs from the average over the internal triples of~\eqref{corr} by $O(1/A_0)$ since $(i+j)d/T\le17/(24A_0)$. These errors, the boundary starts and the treatment of groups with an exceptional step are as in \emph{Clock}. In particular $ih,jh<q$, so the crude range bound for clipped sums applies to both factors. The row error can be taken as $10^{-6}$ plus the exceptional contribution by choosing $A_0$ and then $L$ sufficiently large.
+
+For the density claim use the lower-quantile construction of \emph{Counts}, Section 9. Under the cap every normalized range is $O_C(1)$. The averaging error at the cyclic boundary of the \emph{completed} paths is absolute, since every completed range has width at most one in the normalization for its step. For the original paths, charge the missing internal triples as in \emph{Clock}, Section 2. In detail, write $eT^2$ for the number of ordered pairs separated by at least $q^2$ whose normalized height difference exceeds one in absolute value. For a fixed lag, at most $4eT$ internal pairs have difference above two. For any such pair at least half the third times are sufficiently far from both endpoints. Each gives a violation, and a violating ordered pair with that third time last is used at most twice. Apply this to each of $id,jd$. The products with either factor above two in modulus cost $O_C(e)$, and all remaining missing triples cost an absolute constant times the missing fraction. The same argument with pairs handles the original variances. Hence the small absolute error remains independent of $C$ and the rest is bounded by the violation frequencies times $O_C(1)$ as required.
+
+\section{Spectral transfer}
+Write $\norm{u}$ for distance to the nearest integer. Use the probability measure
+\[
+ d\nu(\theta)=\frac1N\left|\sum_{n=0}^{N-1}x_n e^{2\pi i n\theta}\right|^2 d\theta
+ \qquad(0\le\theta<1)
+\]
+and the fixed truncation $M=(1600\cdot10^{20})^2$ of \emph{Counts}. With $\alpha=q\norm{q\theta}$ and $g_q=\min(M^2,(2\pi\alpha)^{-2})$, set $g_q^*=g_q H(h\norm{q\theta})$ at the anchors, and $g_q^*=g_q$ otherwise. Then
+\[
+               V_q^*(T)\ge(1-10^{-5})q^2\int g_q^*\,d\nu .
+\]
+Indeed put $z=\exp(2\pi i q\theta)$ and $b=|1-z|$. The two blocks in~\eqref{corr} have lengths $ih,jh$ at step $q$, independently of the residue and time. By Parseval in $a$ and the identity $2xy=(x+y)^2-x^2-y^2$, their product contributes the integral of $F_{ij}(h\norm{q\theta})/b^2$ for $b>0$. At $b=0$ it contributes $ijh^2\ge0$.
+
+When $(Mq+1)b\ge1/32$, the original variance integrand is at least $(1-4\cdot10^{-8})/b^2$ by the estimate in \emph{Clock}, Section 3, taking $A_0\ge10^7(M+1)$. This suffices since $H\ge1/200$ and $q^2g_q\le b^{-2}$. Otherwise $h\norm{q\theta}\le hb/4<1/48$, so $H\ge1$. The old lower bound plus the nonnegative correction then suffices, including at a pole. For the logarithmic estimate we may replace $h\norm{q\theta}$ by $\alpha/24$. The change is $O(\alpha g_q/q)$ since $H$ has bounded derivative. Under the hypothesis $q\int g_q\,d\mu\le H_0+e_q$ of \emph{Clock} the integrated sum from $U$ to $V$ is therefore
+\[
+ \ll\sum_{U\le q\le V}q^{-3/2}\sqrt{H_0+e_q}
+ \ll 1+H_0+\frac1U\sum_{q\le V}e_q.
+\]
+
+\section{The frequency and continued-fraction checks}\label{checks}
+Use $1000W(q)=399,1474,772,1109,772,1474$ for $q=0,1,\ldots,5\bmod6$, respectively. These weights have mean one. For a measure $\mu$ of mass at most one under the preceding hypothesis, the claimed estimate is
+\begin{equation}\label{lower}
+ 2\pi^2\sum_{U\le q\le V}W(q)\int g_q^*\,d\mu
+ \ge 6.864\,\mu(\mathbb T)\log(V/U)
+       -O\left(1+H_0+\frac1U\sum_{q\le V}e_q\right).
+\end{equation}
+There are two finite checks in \texttt{Chords.cpp}. All numerical bounds below are subject to those checks.
+
+\paragraph{An interval table.} Put $Q_*=2^{18}$, $P=10^9$, $D=10^6$. At $j/Q_*$ compute an integer approximating $P C_1(j/Q_*)$ with absolute error below $100$ by the cosine recurrence in \emph{Clock}, Section 4. The only change is $Q_*$. Specifically, reduce by reflection and take
+\[
+ x=\left\lfloor6283185307\,\frac{\min(j,Q_*-j)}{Q_*}\right\rfloor,
+ \quad y=\lfloor x^2/P\rfloor,\quad
+ z_0=P,\quad z_k=\left\lfloor\frac{z_{k-1}y}{P(2k-1)2k}\right\rfloor.
+\]
+Use $\sum_{k=0}^{14}(-1)^kz_k$. The angle error is below $2/P$, and rounding each series term costs at most $5/P$ as in \emph{Clock}.
+
+Use the table at multiples of $j$ modulo $Q_*$ to evaluate $H(j/Q_*)$. The resulting error is below $3\cdot10^{-7}$. The linear interpolation error between two adjacent exact samples is at most
+\[
+ \frac{\|H''\|_\infty}{8 Q_*^2}
+ \le \frac{40\cdot(3/4)\cdot2\cdot17^2}{8 Q_*^2}<10^{-7}.
+\]
+Round down the computed values in units of $1/D$ and subtract four more units. The minimum stored integer is $9528$. Taking the smaller of two neighboring stored values thus bounds $H$ from below throughout their interval after division by $D$. This proves the positivity used above.
+
+For $0<L/D\le R\le U'/D$, use all grid points from $\lfloor DQ_* /(24U')\rfloor$ through $\lceil DQ_* /(24L)\rceil$ inclusive to bound $H(1/(24R))$. The program stores minima over cyclic blocks of lengths $2^k$, obtained from two halves. For an interval of $n$ grid points truncate $n$ to $Q_*$ if needed. The first and last $2^{\lfloor\log_2 n\rfloor}$ points cover it.
+
+\paragraph{Continued fractions.} Use the transitions, notation and twelve residue states of \emph{Six}, Sections 2--4, with $J=311$ intervals on each axis. At a digit $1\le a\le11$ use $1\le m\le18$ for $b=0$ and $1\le b\le18,\ 1\le m<ab$ otherwise. Now $q_n\le q\le216q_n$ and $|q\theta-p|\le18/q_n$, so take $U_0=\max(U,250)$ and $V_0=V/250$. In particular the nearest numerator and distinctness arguments of \emph{Six} apply. The contribution of a pair is
+\[
+ \tfrac12 W(q)R^2
+  \begin{cases}
+    H(1/(24R)),&(q,6)=1,\\
+    1,&(q,6)>1 ,
+  \end{cases}
+ \qquad R=\frac1{q|q\theta-p|}.
+\]
+Use the same outward rounding as in \emph{Clock} to enclose $R$ within $[L/D,U'/D]$. For $b=0$ evaluate $(a+u+w)/m^2$ at both corners. For $b>0$ evaluate
+\[
+ \frac1b\left(\frac1{m+bu}+\frac1{b(a+w)-m}\right)
+\]
+at the upper and lower corners, rounding the reciprocals and division outwards. Hold the resulting lower factor for $H$ fixed on the rectangle.
+
+Multiply the base contribution and both supporting slopes of \emph{Six}, Section 3, by this lower factor for an anchor. Keep the other terms unchanged. Subtract $3.432(\log(a+u)+\log(a+w))$ using the same upper bounds and slope corrections as in \emph{Six}. Take the two separate slope minima only after summation. The program checks a potential in $[-6,0]$ whose change across each edge is at most the resulting lower bound. The run verified $1{,}160{,}652$ vertices and $15{,}228{,}960$ edges. With fewer than $1900$ pairs, the products for the decreasing slopes even before division after multiplying by the rectangle width are bounded by
+\[
+ 1900\cdot1474\cdot(1.5D)\cdot4D^4<2\cdot10^{37},
+\]
+within signed 128-bit range. The other sums and products use the bounds of \emph{Six}, Section 3, with the increased pair count and the additional factor at most $1.5D$.
+
+The second implementation \texttt{ChordsReverse.cpp} uses $J=321$, direct ratios, another cosine calculation and backward propagation. It verified the same target on $1{,}236{,}492$ vertices and $16{,}231{,}248$ edges. See the accompanying file \texttt{ChordsReverse.md} for its bounds. Both runs used undefined-behaviour sanitization.
+
+The potential including the logarithmic correction has oscillation at most $6+3.432\log2<8.38$. When $a\ge12$, use $m=1$ and $1\le m\le\sqrt{T_*/2}$ without duplication as in \emph{Six}. Here $T_*=\min(a+u,V_0/q_n)$. All these terms have $R\ge2$ and hence $H(1/(24R))\ge1$. Through $a=100$ the leading contribution is at least
+\[
+     0.1995 a^2>6.864\log(a+1)+8.38 .
+\]
+For $a>100$ the leading bound $0.1995\cdot100^2$ suffices when $T_*\le10^6$. Beyond that the multiples give at least $0.798\lfloor\sqrt{T_*/2}\rfloor>6.864\log T_*+8.38$. The first and last strict inequalities follow at the initial endpoint and then by comparing derivatives, replacing the floor by its argument minus one. Telescope and use the original initial-loss estimate of \emph{Six} with the uncorrected kernels. The rounding bound of Section 4 gives~\eqref{lower}.
+
+\section{The comparison}
+Use the same rows at the same 35 indices as in \emph{Fork}. Requiring coefficient $W(t)/t$ at index $t$ determines positive row multipliers $y_i$. With $M_i$ the normalized row bounds, the rational check gives
+\[
+ L_0=\frac{31687}{3888000},\qquad
+ L_0+\frac13\sum_i y_i M_i
+  =\frac{13197639750301403064507791509}{14831632575000000000000000000}<0.88984 ,
+\]
+where $L_0$ is the remaining singleton weight, and $L_0+\frac13\sum_i y_i\le1$.
+
+Let $1\le U\le Y$, $2Y\le X$, and $V=Y/5184$. For $U\le V$ put $G=\sum_{U\le q\le V} W(q)\int g_q^*\,d\nu$. The anchor summation in \emph{Clock}, using the transfer, positivity, the row error and~\eqref{lower}, gives
+\begin{align*}
+ (1-10^{-5})G&\le \tfrac{B^2}4\,0.88985\log(Y/U)+O(1+J(Y)/U),\\
+ 2\pi^2G&\ge 6.864\log(Y/U)-O(1+J(Y)/U).
+\end{align*}
+Here $J(Y)$ is the sum of $1+R_q^2$ over exceptional steps up to $2Y$. For $U>V$ the logarithm is bounded. Even allowing the mass loss in \emph{Counts}, Section 10, one has by $\pi^2<9.87$
+\[
+ (1-10^{-5})\frac{6.864}{2\pi^2}\frac{2999}{3000}
+     -\frac{(5/4)^2}4\,0.88985 > 3\cdot10^{-6}.
+\]
+The positive gap gives $\log(Y/U)\ll1+J(Y)/U$. Set $U=1+J(Y)$ when this is at most $Y$. We obtain $Y\ll1+J(Y)$ in either case, implying the fourth-root count by the padding and product argument of \emph{Counts}. Its density argument applies with the rare-violation bounds in Section 3.
+
+For the strict exponent the original good-step bound remains $q\int g_q\,d\nu\le8B^2/(1-10^{-5})<13$. As in \emph{Clock}, positivity gives the upper estimate for the restricted measure in all-good groups. For the other groups the estimate $g_q^*\le(11/8)g_q$ makes their restricted sum $o(1)$ at fixed $Y/U$ by the uncorrected argument in \emph{Counts}, Section 10. The remaining smoothing estimates are unchanged. This proves Theorem~\ref{main} with the stated dependencies.
+
+\paragraph{Verification scope.} The modules \texttt{Chords}, \texttt{ChordsWeights} and \texttt{ChordsCount} check the scalar product bound, charging a family of products, convexity assuming positivity of the quadratic form, scalar transfer identities, the weighted row assembly, numerical margins and the fourth-root count assuming the analytic comparisons. The vertex check and the continued-fraction computation run separately. The Fourier, geometric and counting reductions and the next theorem are written arguments.
+
+\section{A sharp ceiling for scalar quadratic tests}
+The correction used above is a nonnegative spectral multiplier on one path of heights. Even allowing arbitrary finite collections of lags, a scalar quadratic comparison bounded on every binary path has a strict limit on how much it can amplify a frequency.
+
+\begin{theorem}\label{ceiling}
+Let $P$ be continuous, even and nonnegative on $\mathbb R/\mathbb Z$. Suppose for every cyclic sign word $x$ of every period $n$ that
+\[
+ \sum_{k=0}^{n-1}P(k/n)|\widehat x(k)|^2\le1,\qquad
+ \widehat x(k)=\frac1n\sum_{t=0}^{n-1}x_t e^{-2\pi i kt/n}.
+\]
+Then $P(v)\le\pi^2/8$ for every $v$. This constant is sharp even for trigonometric polynomials with $P(0)=1$.
+\end{theorem}
+\begin{proof}
+For $k\not\equiv-k\bmod n$, choose a phase $\phi$ with
+$\frac1n\sum_t|\cos(2\pi kt/n+\phi)|\ge2/\pi$ by averaging in $\phi$. Take the signs of these cosines, choosing either sign at a zero. Projection gives $|\widehat x(k)|\ge2/\pi$. The two terms at $k,-k$ give $1\ge(8/\pi^2)P(k/n)$. Use continuity.
+
+For sharpness let $m\ge3$, put $D_m(v)=m^{-1}\sum_{t=0}^{m-1}e^{2\pi i tv}$ and $c_m=(m\sin(\pi/m)/2)^2$. Take
+\[
+ P_m(v)=|D_m(v)|^2+\frac{c_m}{2}
+       \big(|D_m(v-1/m)|^2+|D_m(v+1/m)|^2\big).
+\]
+By Parseval its test is the average over cyclic windows $y$ of length $m$, allowing repetitions, of
+\[
+  \left|\frac1m\sum_{t<m}y_t\right|^2+
+      c_m\left|\frac1m\sum_{t<m}y_t e^{2\pi i t/m}\right|^2 .
+\]
+For $p$ positive signs the corresponding roots have sum of modulus at most $\sin(\pi p/m)/\sin(\pi/m)$. For a nonzero sum, project on its direction and choose the $p$ largest projections, which can be taken consecutive. The geometric series gives the bound. Since all $m$ roots sum to zero, the display is at most
+\[
+ (2p/m-1)^2+\sin^2(\pi p/m)\le1
+\]
+by $\sin(\pi u/2)\ge u$ on $[0,1]$ with $u=|2p/m-1|$. Now $P_m(0)=1$ and $P_m(1/m)=c_m/2\to\pi^2/8$.
+\end{proof}
+Thus iterating scalar tests subject to this same binary normalization cannot give unbounded pointwise gain. This leaves open comparisons using extra constraints on several paths or on which binary patterns can actually occur.
+
+\begin{thebibliography}{10}
+\bibitem{Bloom} Thomas F. Bloom, \href{https://www.erdosproblems.com/177}{Erd\H{o}s problem 177}.
+\bibitem{Roth} K. F. Roth, \href{https://doi.org/10.4064/AA-9-3-257-260}{Remark concerning integer sequences}, Acta Arithmetica 9 (1964), 257--260.
+\bibitem{Finite} Ivaj1, \href{https://github.com/Ivaj1/erdos-177-discrepancy/blob/main/docs/finite.md}{Sharp finite thresholds and the constant 3}, technical note, 2026.
+\bibitem{Davis} Cinna Davis, \href{https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/entropy/}{Entropy for progression discrepancy}, 2026.
+\bibitem{Endpoint} Dev Pratap Singh, \href{https://hexagonmath.org/2612.09297v1}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Hexagon 2612.09297v1 (2026).
+\bibitem{Counts} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-discrepancy/background/Counts.pdf}{Counting large progression sums at every cutoff}, supporting note, 2026.
+\bibitem{Six} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-discrepancy/background/Six.pdf}{A multiplier of 1.216 at large steps}, supporting note, 2026.
+\bibitem{Fork} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-discrepancy/background/Fork.pdf}{Four lanes in two successive splits}, supporting note, 2026.
+\bibitem{Clock} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-discrepancy/background/Clock.pdf}{Two consecutive blocks on the same walk}, supporting note, 2026.
+\end{thebibliography}
+\end{document}

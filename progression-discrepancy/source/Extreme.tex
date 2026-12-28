@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.1in,right=1.1in,top=1.06in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdfsubject={Erdos problem 177, Version 1},pdftitle={Area at an extreme height}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad / \quad Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\noindent{\sffamily\footnotesize\color{teal} DEV PRATAP SINGH\quad / \quad SUPPLEMENT\quad / \quad VERSION 1\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Area at an extreme height}\par
+\vspace{6pt}\noindent\textit{A common physical endpoint, one residue per step and a test for bounded higher sums}\par\vspace{8pt}
+
+For an infinite sign word $x$ let $D_x(d)$ bound the absolute sum on every progression of step $d$. Assume only that each $D_x(d)$ is finite. Fix a step $d$. Start its walk at a minimum. Even if the height never leaves a small interval, the sum of its heights must grow. The integer signs let us read this growth modulo many integers from one weighted residue at each of the steps $qd$.
+
+There are two versions. Using sums from the original cut gives an unconditional exponential delay before weighted cancellation can recur. Using heights defined locally in a minimal system removes the dependence on the original cut. At the highest level of the $d$-walk, either exponentially many different tuples occur or the height has a rational mean with uniformly bounded cumulative error. Section 4 prescribes arbitrary zero and nonzero patterns of first moments at large prime multiples over adjacent full excursions. Section 5 gives the local test at every fixed order.
+
+\sect{An area that cannot return quickly}
+Write $y_i=x_{a+id}$, $h(n)=\sum_{i<n}y_i$. Choose $a$ so that $0\le h(n)\le D$ for all $n\ge0$, with $D$ the discrepancy bound at step $d$. Indeed on any fixed infinite lane the bounded integer prefix sums attain a minimum. Set
+\[
+ A(n)=\sum_{s=1}^n h(s),\qquad
+ g_q(t)=\sum_{\substack{0\le i<t\\ i\equiv t\pmod q}}y_i,\qquad
+ B_q(n)=\sum_{j<q}j\,g_q(n+j).
+\]
+Every term in $g_q(n+j)$ lies strictly before the same cut $n$ for $0\le j<q$. Thus $B_q(n)$ uses only the $q$ lane sums in the first $n$ signs, in cyclic order starting with the next lane to be read.
+
+\begin{thm}\label{prefix}
+Let $F$ be a nonempty finite set of positive integers and $L=\operatorname{lcm}(F)$. For $0\le m\le n$,
+\[
+ B_q(n)\equiv-A(n)\pmod q\quad(q\in F),\qquad
+ \lfloor (n-m)/2\rfloor\le A(n)-A(m)\le D(n-m).
+\]
+Equality of all the residues at two cuts of distance at least two requires $n-m\ge L/D$. On $0\le n\le 2L$, every target $b\in\Z$ is attained in the sense
+\[
+                 B_q(n)\equiv b-e\pmod q\quad(q\in F)
+                 \qquad\text{with a single integer }0\le e<D.
+\]
+\end{thm}
+
+\begin{proof}
+Each pair of consecutive nonnegative heights has sum at least one since the signs are units. Also $A(n)=\sum_{i<n}(n-i)y_i$. The coefficient in $B_q(n)$ is the representative of $i-n$ modulo $q$. This proves both estimates and the separation assertion. Cross the least nonnegative representative of $-b$ modulo $L$ for the first time using $A$. The overshoot is less than $D$.
+\end{proof}
+
+For example, taking $F=\{1,\dots,Q\}$, one weighted congruence per step forces a delay of order at least $2^Q/(D(Q+1))$. Indeed each $\binom{Q}{i}$ divides $\operatorname{lcm}(1,\dots,Q)$, since each prime power through $Q$ contributes at most one to its prime valuation by the factorial formula. This example requires neither the vanishing of individual lane sums nor a common multiple of all the steps as the duration. If both cuts also satisfy $h(n)=h(m)=0$, then the weighted congruences can use the fixed lane order since rotating it adds a multiple of the total modulo $q$.
+
+\md{The limitation of this calculation} The previous totals include the entire history from $a$. Even a bounded periodic walk can have increasing area. To test whether the current sign configuration itself carries many different values, the next result normalizes the heights locally, without using $a$.
+
+\sect{At the top of a walk}
+Work in a two-sided minimal system $(Y,U)$ of signs of the $d$-walk, where $U$ advances by one site of that walk and $f(y)=y_0$. Such a system is obtained by taking the limiting language along a lane of step $d$ and choosing a minimal nonempty compact invariant subsystem. Every finite sign pattern in it appears arbitrarily late on that lane. Let $D$ bound the absolute sums at step one of this walk. For each $q$ define
+\[
+ H_q(y)=-\min_{n\in\Z} S_q(y,n),\qquad
+ S_q(y,0)=0,\quad S_q(y,n+1)-S_q(y,n)=f(U^{qn}y).
+\]
+All these minima exist by the individual bounds at steps $qd$. Reindexing gives $H_q\circ U^q-H_q=f$. Each $H_q$ is locally constant. Indeed $U^q$ has finitely many clopen minimal components, by taking the first $q$ translates of one minimal set for $U^q$ and using minimality of $U$. On each component $H_q$ is lower semicontinuous, integer valued and bounded. Its maximum set there is nonempty and open. Local constancy propagates from this set by the identity and minimality.
+
+Write $H=H_1$, $0\le H\le D$, and let $E$ be its maximum set. One may equally well use any nonempty clopen subset of any level, including a specified local sign pattern there. Let $G$ be an integer bounding the gaps between visits to $E$ on every orbit, which exists by compactness and minimality.
+For $y\in E$ record
+\[
+       b_q(y)=\sum_{j<q} j H_q(U^jy)\pmod q,\qquad
+       V_F=\#\{(b_q(y))_{q\in F}:y\in E\}.
+\]
+\begin{thm}\label{area}
+Either there are $\mu\in\Q$ and a locally constant rational-valued function $v$ on $Y$ with
+\[
+                        H-\mu=v\circ U-v,
+\]
+or for every finite nonempty $F$,
+\[
+             \boxed{\qquad V_F\ \ge\ \frac{\sqrt{\operatorname{lcm}(F)}}{G\sqrt{2D}}.\qquad}
+\]
+\end{thm}
+The first alternative implies every sum of $m$ heights equals $m\mu+O(1)$ uniformly, including on all translated intervals. If two invariant measures have different means for $H$, or even one has irrational mean, the lower bound follows.
+
+\sect{Why a small number of tuples forces bounded area error}
+For each $q$ the continuous integer function $\sum_{j<q}H_q\circ U^j-H$ is invariant under $U$, hence constant, say $c_q$. Shifting by one gives
+\[
+ b_q(Uy)-b_q(y)\equiv-H(Uy)-c_q\pmod q.
+\]
+Here the defining expression for $b_q$ is extended to all of $Y$. In fact the shift of the integer weighted sum is $q H_q(U^q y)-\sum_{j<q}H_q(U^{j+1}y)$.
+
+Use the $V_F$ tuples as vertices. Draw directed edges for actual first returns from $E$ to $E$, marked by duration $m\le G$, sign word and area $A=\sum_{j=1}^m H(U^j y)$. This finite graph is strongly connected by minimality and local constancy. Concatenated edges need not occur successively on an actual orbit. The congruences still add along every directed path.
+
+On any loop the duration $m$ and area $A$ satisfy $A+m c_q\equiv0\pmod q$. Thus for two loops with data $(m,A),(n,B)$,
+\[
+                     L\mid nA-mB,\qquad L=\operatorname{lcm}(F).
+\]
+For simple cycles both lengths are at most $G V_F$. If the displayed lower bound in Theorem~\ref{area} fails, $|nA-mB|\le2D(GV_F)^2<L$. Hence all simple cycles have the same rational mean area $\mu$. Removing simple cycles gives this conclusion on every nonempty closed walk.
+
+The edge weights $A-m\mu$ are differences of a rational vertex function. Indeed sum them on any path from a fixed base vertex. Closing two such paths with the same path back proves independence. Define $v$ on $E$ by this vertex function, and extend it inside each return interval by adding $H(U^j y)-\mu$ at time $j$, for $1\le j\le m$. The assigned values agree at the next visit. They are locally constant since the gaps are bounded and the defining data are locally constant. This gives $v\circ U-v=H\circ U-\mu$, so replacing $v$ by $v\circ U^{-1}$ proves Theorem~\ref{area}. \hfill$\square$
+
+\md{A finite observation in the original signs} For any finite $F$, every minimum defining the finitely many local heights can be read using $|n|\le N$ for one $N$. Indeed the clopen sets where a given $n$ attains the minimum cover $Y$. Compactness supplies a finite subcover. Hence the different tuples can be witnessed by finite blocks arbitrarily late in the original lane, using those fixed truncated minima. No upper bound on $N$ is asserted.
+
+\sect{Every prescribed list on adjacent complete excursions}
+There is an exact form of the first theorem in which the common error disappears. An excursion here is allowed to touch the minimum inside the interval. For an interval $I$ of indices on a fixed $d$-walk define
+\[
+ C_q(I)=\sum_{s=0}^{q-1}s\sum_{\substack{i\in I\\i\equiv s\pmod q}}y_i.
+\]
+When the sign sum is zero, $C_q(I)$ modulo $q$ is unchanged by translating the indices. It is the first moment of the actual $qd$ lane sums, with one physical start and end for all $q$.
+
+\begin{thm}\label{adjacent}
+Fix $d$, the minimal system $Y$, an integer $r\ge1$ and any finite set $P$ of ambient steps to protect. There is a constant $K$ depending on these data and the discrepancy bounds on $P$. For any finite nonempty $F$ and any $r$ integer targets $t_1,\dots,t_r$, there are $r$ adjacent nonempty intervals $I_1,\dots,I_r$ on the $d$-walk and a single integer $1\le k\le K$ satisfying
+\[
+                C_q(I_j)\equiv k t_j\pmod q
+                    \qquad(q\in F,\ 1\le j\le r).
+\]
+Each interval has sign sum zero, every prefix has nonnegative sum and every interval reaches the full height $\max H$. Each length lies between $L$ and $KL$, where $L=\operatorname{lcm}(F)$. The configuration occurs arbitrarily late in the original lane. In each corresponding ambient interval, every residue sum for every $e\in P$ vanishes.
+\end{thm}
+
+Thus at distinct primes $q>K$ one may prescribe separate residues for every step and block, up to the same invertible multiplier by the Chinese remainder theorem. For example, target $1$ on an arbitrary subset of the pairs $(q,j)$ and $0$ elsewhere. The moment is nonzero exactly on that subset. The choice of $K$ precedes $F$. A nonzero moment ensures that the lane totals are not all zero. A zero moment need not mean that they all vanish.
+
+\md{Proof} The minimum of $H$ is zero by its definition and the transfer identity. Start a sample at this minimum. Choose $G'$ bounding the gaps to visits to either prescribed extreme, including the initial wait. Along this sample $h(n)=H(U^n y)$. For $s\ge0$ integral take the first cut $n(s)$ at or after the first crossing $A(n)\ge s$ where $h$ is zero. Then
+\[
+              s\le A(n(s))<s+C,\qquad C=D(G'+1).
+\]
+Here we take $D$ integral. For two zero cuts $a<b$, direct expansion gives $C_q([a,b))\equiv A(a)-A(b)\pmod q$.
+
+Choose positive integers $w_i\equiv-t_i\pmod L$ with
+\[
+ (2C+2D)L\le w_i<(2C+2D+1)L,
+              \qquad W_j=\sum_{i=1}^j w_i.
+\]
+Choose $N$ for the finite grid lemma with $r$ dimensions and
+$C\prod_{e\in P}(2\lfloor D_x(e)\rfloor+1)^e$ colours. Copy a long enough initial segment of the sample to a late start $a$ on the original lane, through every cut used below. Colour $u\in\{0,\ldots,N\}^r$ by the overshoot $A(n(s))-s$ for $s=u\cdot W$ and, for each $e\in P$, the $e$ sums in fixed residues modulo $e$ in $[a,a+dn(s))$. The indicated colour bound follows from the individual discrepancies. Take $u$ and $k\in[1,N]$ with $u,u+k e_1,\ldots,u+k e_r$ all of one colour. Use the successive cuts at arguments $s,s+kW_1,\ldots,s+kW_r$. The exact area increases are $kw_i$. The cuts are therefore strictly increasing. By Theorem~\ref{prefix}, each duration is between $kw_i/D$ and $2kw_i+1$, so each exceeds $G'$ and includes the maximum. All protected sums vanish by subtraction on successive ambient intervals $[a+dn,a+dn')$ between cuts. Repeat on infinitely many late copies and retain one fixed pair $(u,k)$ by finiteness. This proves the claims for a suitable $K$. \hfill$\square$
+
+\begin{lem}[Finite grid lemma]
+For any positive integers $r,C$, some $N$ works in the preceding argument for every colouring of the grid by $C$ colours.
+\end{lem}
+\begin{proof}
+For $r=1$ use pigeonholing. Assume the result in dimension $r-1$. In a grid containing no required configuration call $a>0$ a choice at $p$ when the $r$ points
+\[
+       p-a e_r,\qquad p-a e_r+a e_i\quad(1\le i<r)
+\]
+are in the grid and have one common colour. This colour differs from the colour at $p$.
+
+Inductively, in a sufficiently large grid without the configuration one can find $p$ with $m$ choices having distinct colours. Start with $m=0$. Given side bound $B$ for $m$, colour each point of an $(r-1)$-dimensional grid by the whole colour pattern on a translate of $\{0,\ldots,B\}^r$ based there, at last coordinate zero. There are at most $C^{(B+1)^r}$ patterns. By dimension induction the patterns agree at bases $v,v+A e_i$ for $1\le i<r$ with some $A>0$. The larger ambient side bound can be $B$ plus the side bound used for this application.
+
+In the first block find the point $p$ with $m$ choices. At $p+A e_r$ each old choice $a$ gives a choice $a+A$ of its old colour, by using the matching translates. The additional choice $A$ has the colour of $p$, distinct from the old ones. This proves the induction. Taking $m=C$ leaves no colour for the point itself.
+\end{proof}
+
+\sect{Higher sums from a fixed number of residues per step}
+Write $\Delta w=w\circ U-w$. Let $k\ge1$, $Q\ge k$, $L_i=\operatorname{lcm}(1,\ldots,i)$. For each prime $p\le Q$ take $q=p^a$ its largest power through $Q$. Put $b=\lfloor\log_p k\rfloor$ and $M_q=p^{a-b}$. Ignore terms with $M_q=1$. At a visit to $E$ record the coefficients of degrees $1$ through $k$ in
+\[
+       J_q(y)=\sum_{j<q}(1+t)^j H_q(U^j y)
+                  \quad\text{in }(\Z/M_q\Z)[t]/(t^{k+1}).
+\]
+Its constant term is $H(y)+c_q$, fixed on $E$. Let $V$ count the distinct joint records on $E$.
+
+\begin{thm}\label{higher}
+If
+\[
+                  2D(4GV)^{k+1}<L_Q/L_k,
+\]
+then $f=\Delta^{k+1} w$ for a locally constant rational-valued function $w$. In particular, if along some sequence of $Q$ the joint records have $\log V=o(Q)$ at every fixed order, then the sign has locally constant rational primitives of every order.
+\end{thm}
+
+For fixed $k$ the modulus product is exponential by the binomial argument in Section 1. At $k=1$ Theorem~\ref{area} gives a better constant.
+
+\md{A spectral test} If for some invariant probability the spectral measure $\nu_f$ satisfies
+\[
+                 \int |e^{2\pi i t}-1|^{-2k-2}\,d\nu_f(t)=\infty,
+\]
+then $V\ge (L_Q/(2DL_k))^{1/(k+1)}/(4G)$ for every $Q\ge k$. Indeed the proposed difference representation would give $d\nu_f=|e^{2\pi it}-1|^{2k+2}\,d\nu_w$ by expanding the correlations, with $\nu_w$ finite.
+
+\begin{proof}
+Write $z=1+t$. For $1\le i\le k$, the identity $i\binom qi=q\binom{q-1}{i-1}$ gives $M_q\mid\binom qi$. Thus $z^q=1$ in the indicated ring and
+\[
+                       zJ_q(Uy)=J_q(y)+f(y).
+\]
+Use the return graph of Section 3, now with vertices the joint records. For a path with concatenated sign word $u$ of length $m$, write $P_u=\sum_{i<m}u_i z^i$. Then $z^mJ_q(\mathrm{end})=J_q(\mathrm{start})+P_u$. Each edge has total sign sum zero because both ends are on the same level. The prefix sums of every path are bounded by $D$ in absolute value, including for paths formed by joining unrelated occurrences.
+
+Choose a base vertex. If $u,v$ are loops there of lengths $m,n$, then
+\[
+                  (z^n-1)P_u-(z^m-1)P_v
+\]
+has every coefficient through degree $k+1$ in $t$ divisible by $M_q$. The extra degree follows from multiplication by $z^n-1$ or $z^m-1$, each divisible by $t$, after using the path identity through degree $k$. The moduli are coprime and their product is $L_Q/L_k$.
+
+For $m,n\le 2GV$ these coefficients vanish as integers. Indeed $P_u$ is $(1-z)$ times the polynomial of its successive prefix sums, since its total is zero. The coefficient of degree $j\ge1$ in $P_u$ has absolute value at most $D\binom mj$ by summing the binomial coefficients. Thus the coefficient of degree $j$ in the difference has absolute value at most $2D\binom{m+n}j$ for $1\le j\le k+1$. The assumed inequality suffices.
+
+All nonempty such loops therefore have the same rational Taylor coefficients of $P_u/(z^m-1)$ through degree $k-1$, since dividing the difference by the product of the two denominators removes two powers of $t$. At least one such loop exists, by taking an outgoing edge and returning by a shortest path. At the base vertex put these common coefficients into a polynomial $W$ and set its degree-$k$ coefficient to zero. Work now in $\Q[t]/(t^{k+1})$. Transport $W$ along any path $u$ by $W\mapsto z^{-m}(W+P_u)$. Every based loop of length at most $2GV$ fixes $W$, since the unused coefficient is multiplied by $z^m-1$.
+
+Choose paths from the base to every vertex and back, each of at most $V-1$ edges. Transport along the outward paths. The resulting assignment respects every edge. Indeed compare the chosen path to its head with the path to its tail followed by that edge. Close both by the chosen path back, giving loops of length at most $2GV$. The return transport is invertible. Extend the vertex assignment inside the actual return intervals as in Section 3. The resulting locally constant polynomial $W(y)=\sum_{j=0}^k w_j(y)t^j$ satisfies $zW(Uy)=W(y)+f(y)$. Hence $\Delta w_0=f$ and $\Delta w_j=-w_{j-1}\circ U$ for $j\ge1$. This proves the claim with $w=(-1)^k w_k\circ U^{-k}$.
+\end{proof}
+
+\md{Scope} The area can grow during a succession of exactly cancelling sign excursions. The modular lower bound concerns the number of tuples across many steps. It gives no lower bound exceeding $C\sqrt d$ for any single sign sum. The file \texttt{Extreme.lean} checks the first-order shift, path and determinant identities, the short-loop bound and the subtraction of path weights. The file \texttt{Adjacent.lean} checks the equal overshoot, moment, delay and grid identities. The dynamical arguments, grid induction and higher-order comparison are written proofs.
+\end{document}

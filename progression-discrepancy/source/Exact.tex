@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=1.03in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdfsubject={Erdos problem 177, Version 1},pdftitle={Keeping both endpoint heights fixed}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad / \quad Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathbb T}
+\begin{document}
+\noindent{\sffamily\footnotesize\color{teal} DEV PRATAP SINGH\quad / \quad SUPPLEMENT\quad / \quad VERSION 1\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Keeping both endpoint heights fixed}\par
+\vspace{6pt}\noindent\textit{Two coordinates, arbitrary height tests and a uniform return estimate}\par\vspace{8pt}
+
+\noindent Let $x$ be a word of signs and put $S(a,d,m)=\sum_{j<m}x_{a+jd}$. Suppose $|S(a,d,m)|\le C\sqrt d$ on all internal progressions. Write
+\[
+                   H_d(b+d)-H_d(b)=x_b
+\]
+for integer heights, with an arbitrary initial height on each residue. For an infinite word we use also a stationary version, stated below. We study the signs near \emph{both} ends after fixing their exact integer heights. This allows tests varying from one height to the very next, even when the number of height values grows.
+
+\begin{thm}\label{finite}
+Take $a,d,m$ uniformly and independently in integer intervals of lengths at least $cX^2,cX,cX$ respectively. Suppose $1\le d,m\le KX$. Allow $O_{L,K}(X)$ boundary losses in $a$ for the fixed shifts below. All other named positions must be in the word. For fixed $L$ put
+\[
+ A=(H_d(a),H_d(a+md)),\qquad
+ P=\big((x_{a+id},x_{a+(m+i)d})\big)_{-L\le i<L}.
+\]
+Record $d,m$, the residue $a\bmod d$ and $A$. One may also record a variable $Z$ of arbitrary finite range, possibly depending on the entire word, provided $\Pr(Z(a+d,d,m)\ne Z(a,d,m))=o(1)$.
+Then the joint law of all these records and $P$ differs by $o(1)$ in total variation from the same records with $4L$ independent fair signs.
+\end{thm}
+
+The conclusion is averaged over records with their actual probabilities. It yields all patterns for almost every sampled record. A record selected for its rarity can behave differently. The assertion includes arbitrary tests of the two heights jointly, beyond fixed residues or individual thresholds.
+
+\md{Application at five quarters} Use the density statement of \emph{A five-quarters lower bound for arithmetic progression discrepancy} (Chords). For all sufficiently large $X$ a capped word of length at least $L_C X^2$ has a positive proportion of triples on these scales with
+\[
+                  |S(a,d,m)|>\tfrac54\sqrt d.
+\]
+Here and below the proportion may depend on $C$.
+
+Indeed use the enclosing intervals $1\le d\le X$, $1\le m\le KX$ and the whole range of starts, leaving margins $O_K(X^2)$ for the endpoints. If needed, first obtain the density in the middle half of the word and then enlarge the start interval to include the relevant triples, increasing $L_C$ for the margins. For fixed $L$ all but $o(1)$ of the high triples as a proportion of high triples admit the following conclusion.
+
+Keep the step, length, residue and both endpoint heights exactly fixed. At a suitable occurrence of the record write $G$ for the original sum oriented positively. With $b$ the new start and $\epsilon$ the orientation, one can require
+\[
+ \epsilon x_{b+id}=-1,\qquad \epsilon x_{b+(m+i)d}=1
+                         \quad(0\le i<L).
+\]
+Consequently
+\[
+ \epsilon S(b+td,d,m)=G+2t,\qquad
+ \epsilon S(b,d,m+t)=G+t \quad(0\le t\le L).
+\]
+One can also prescribe $L$ incoming positive signs before $b$, obtaining $G+2L$ by an extension containing the whole middle block. All those claims concern one occurrence. They do not require the initially sampled occurrence itself to have any particular next sign.
+
+\sect{Two sign histories with a common factor}
+Consider the system used in \emph{When every block gets longer} (Accumulation). Take an ergodic shift probability $\mu$ on the two-sided limiting language of an infinite capped word. All sign cylinders of positive measure occur arbitrarily late in the original word. Write $f$ for the sign at zero and $T$ for the shift. Use bounded heights $H_d=-\limsup_m\sum_{i<m}f\circ T^{id}$, and the join $\F$ of the finite-order Host--Kra factors.
+
+In fact take \emph{any} stationary joining $\lambda$ of two copies of $\mu$. Denote the points by $x,y$, the shift by $V=T\times T$ and the two signs at time $id$ by $X_i,Y_i$. Let
+\[
+ A=(H_d(x),H_d(y)),\quad B_i=X_iY_i,\quad
+ B=(B_i)_{-L\le i<L},\quad P=(X_i)_{-L\le i<L}.
+\]
+The list $B$ records where the two signs agree. The full list of pairs is recovered from $B,P$.
+
+\begin{thm}\label{join}
+Sample $d$ uniformly on $[1,X]$, independently of the joining. Record $d,A,B$ and any finite-valued variable $Z_d$ invariant under $V^d$. The law of all these records and $P$ differs by $o(1)$ in total variation from the law obtained by keeping the records and replacing $P$ by independent fair signs. One may also use an extra record changing with probability $o(1)$ under $V^d$.
+\end{thm}
+
+In particular $Z_d$ may label the $T^d$ components of both samples. No control on the number of values of $Z_d$ is needed. The signs on the two histories need not be independent. The theorem retains their agreement at each position. The law of those agreements is unrestricted in the walk estimate below.
+
+\md{The local inputs} For Theorem~\ref{finite}, before conditioning, the two lists in any fixed enlarged window have asymptotically independent fair signs. This is the local sampling lemma of \emph{Shared signs and simultaneous residues}, Section 2. Indeed the near and far lists have different coefficients of $md$, and positions in each list have different coefficients of $d$. The lemma applies in finite words with a cap and with the stated boundary allowance. Equivalently in the limit we can choose the entire agreement list and then use independent fair signs for the first list.
+
+For Theorem~\ref{join}, before recording the heights and components, the sign list at any fixed distinct times $id$ is asymptotically fair conditional on the agreement list, in total variation averaged over that list. To see this, expand a prescribed event at each index using the factors
+\[
+       \frac{(1+\beta X_i Y_i)(1+\sigma X_i)}4
+       =\frac{1+\beta X_iY_i+\sigma X_i+\beta\sigma Y_i}4 .
+\]
+The desired replacement discards exactly those product terms containing an isolated $X_i$ or $Y_i$ at some index. They have vanishing mean as $X\to\infty$.
+
+Indeed the marginals on almost every ergodic component of the joining equal $\mu$, by ergodicity of $\mu$. There each single sign has the original singular continuous spectral measure and hence is orthogonal to every finite-order nilfactor of the component. This follows from the spectral argument of \emph{Accumulation}, Section 2, using the \href{https://annals.math.princeton.edu/2005/161-1/p08}{Host--Kra structure theorem} and \href{https://arxiv.org/abs/2307.07213}{Ackelsberg, Richter and Shalom, Theorem 1.4}.
+
+Apply the distinct-coefficient multiple-average estimate of \emph{Accumulating gains in every order}, Section 3, on the ergodic component with that sign first. Integrate by bounded convergence. This proves the stated local input, including negative indices. The argument does not require a rational spectral separation hypothesis. It does not assert that the agreements themselves are fair.
+
+\sect{A bound uniform over agreement lists}
+Take $J=2^n$ and an arbitrary deterministic list of signs $\beta_i$. Consider a walk with increments $(\xi_i,\beta_i\xi_i)$, where the $\xi_i$ are independent fair signs. Write $S_i$ for the position at time $i$ starting at zero, and $D_J$ for the number of distinct positions among $S_0,\dots,S_{J-1}$.
+\begin{lem}\label{walk}
+For every choice of the list,
+\[
+                       \E D_J\le 32 J/(n+1).
+\]
+\end{lem}
+
+\begin{proof}
+Use new coordinates given by the half-sum and half-difference. Each step is a fair unit move on one axis selected before the signs are sampled. Give time $i$ one of four colours, the parities of the two numbers of moves made so far. Write $h_{ij}=\Pr(S_i=S_j)$. If $i,j$ have the same colour and there are $2a,2b$ moves on the respective axes between them, then
+\[
+ h_{ij}=4^{-a-b}\binom{2a}a\binom{2b}b
+ \ge\frac1{\sqrt{(4a+1)(4b+1)}}\ge\frac1{1+|i-j|}.
+\]
+The first inequality follows by induction using the quotient of successive central binomial coefficients.
+
+Let $p_j$ be the probability that $j$ is the last visit to its own site. By independence of increments before and after $j$, the unique last visit to the site at $i$ gives
+\[
+    \sum_{j\ge i}h_{ij}p_j=1,\qquad
+    \sum_{i,j}h_{ij}p_i p_j\le2\sum_i p_i,\qquad
+    \E D_J=\sum_jp_j .
+\]
+The middle bound follows by multiplying the first identity by $p_i$, summing in $i$ and using symmetry. The notation restricts both indices to $0,\ldots,J-1$.
+
+At scale $r=0,\ldots,n$ group the times by aligned intervals of length $2^r$ and by their four colours. Write $i\sim_r j$ for membership in the same group. There are at most $4J/2^r$ groups, so by Cauchy--Schwarz
+\[
+             \Big(\sum_i p_i\Big)^2
+            \le 4J\,2^{-r}\sum_{i\sim_r j}p_i p_j .
+\]
+For a pair of the same colour the sum of $2^{-r}$ over contributing scales is at most $2/(1+|i-j|)$, by the geometric progression starting at the first $2^r\ge1+|i-j|$. For different colours it is zero. Summing gives $(n+1)(\sum p_i)^2\le16J\sum p_i$, which suffices.
+\end{proof}
+
+\sect{How an unknown starting height is removed}
+First consider the joining case. Fix a pattern of signs and agreements at offsets $[-L,L)$. We want to subtract its probability after the fair-sign replacement. Conditional on the entire deterministic agreement list, split the difference of the two sign indicators from their product mean by
+\[
+           I_- I_+ -2^{-2L}=I_-(I_+-2^{-L})
+                                +2^{-L}(I_--2^{-L}),
+\]
+where $I_-$ uses the $L$ signs strictly before the cut and $I_+$ uses the next $L$ signs. Both terms are multiplied by the required agreement indicator at the cut.
+
+For the first term let $D_i$ be this signed contribution at time $i$. At a site $v$ sum all contributions,
+\[
+                  M_v=\sum_{0\le i<J}\one_{\{S_i=v\}}D_i .
+\]
+Then $\E\sum_v M_v^2\le (2L+1)J$. In fact for $j\ge i+L$ the indicator $S_i=S_j$ and the earlier contribution are measurable before sign $j$ is read. The later contribution has conditional mean zero. The remaining ordered pairs cost at most one each.
+
+For the second term the same bound follows in reverse order. In the square expansion for $i+L\le j$ the equality $S_i=S_j$ uses only increments from $i$ to $j-1$, and the later contribution uses none before $i$. The centred past indicator at $i$ is independent of all of these. This explains the choice of a split at the cut itself.
+
+\md{The finite case} Here the local input is the independent law of the full pairs. Let $I_-,I_+$ prescribe both signs at each position in their half-windows. Use
+\[
+ I_- I_+ -4^{-2L}= I_-(I_+-4^{-L}) +4^{-L}(I_--4^{-L}).
+\]
+Compute the two second moments under the independent pair law, with no agreement indicator. The same past and future independence arguments apply to these pairs. For the range estimate alone, condition on the agreement list, apply Lemma~\ref{walk} and then average. This distinction is needed to keep the agreements themselves independent of the exact heights in Theorem~\ref{finite}.
+
+The estimate is uniform over every way of assigning real weights of modulus at most one to the sites, even after seeing the entire walk. Indeed
+\[
+ \E\sup_{|w|\le1}\frac1J\left|\sum_{i<J}w(S_i)D_i\right|
+ \le\frac1J\E\sum_v|M_v|
+ \le\frac1J\sqrt{\E D_J\cdot\E\sum_v M_v^2}
+ \ll_L(n+1)^{-1/2}.
+\]
+The same reasoning applies to the second term. In the joining case the estimate is uniform over agreement lists.
+
+\newpage
+\md{Transfer to the sampled records} For one fixed target pattern test the joint law against any function of the other records bounded by one. In the joining case include the specified local agreement indicator in the two contributions. In the finite case average translations $a\mapsto a+id$, $0\le i<J$. This costs $O_K(J/X)$ for fixed $J$ plus the allowed boundary and extra-record errors. In the joining case use stationarity under $V^d$ at fixed $d$. The shift-invariant labels are unchanged, and a label changing with probability $o(1)$ can be held fixed at cost $o_J(1)$ by telescoping.
+
+The height record is now the unknown initial pair plus the walk position $S_i$. The test at any repeated site therefore has the same weight. Taking the supremum over site weights removes all dependence on the unknown initial heights, on the labels and on $d,m$. The resulting upper bound is a function only of a fixed enlarged window of signs for fixed $J,L$. Use the local inputs on that window, using the appropriate replacement law in each case. Take $X\to\infty$ first and then $n\to\infty$. The bound tends to zero uniformly in the test.
+
+Summing over the finitely many target patterns proves both theorems. In particular, for a prescribed sign pattern absent at some records, the total probability of those records times its fair probability is bounded by the total variation error. A union bound gives the simultaneous support conclusion for all patterns. \hfill$\square$
+
+\md{Checks} \texttt{Visits} verifies the binomial estimate and multiscale bound from the class and kernel inequalities. \texttt{Ledger} checks the last-visit budget from the return identity and the adaptive Cauchy--Schwarz estimate. \texttt{Surpass} checks the arithmetic of the slides and extensions. The probabilistic independence, limiting sign estimates and total variation passage are written proofs. No rate in $X$ at the square-root scale follows here.
+\end{document}

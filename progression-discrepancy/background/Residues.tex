@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.1in,right=1.1in,top=1.06in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdfsubject={Erdos problem 177, Version 1},pdftitle={Shared signs and simultaneous residues}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad / \quad Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{H_{*}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ind}{\mathbf1}
+\noindent{\sffamily\footnotesize\color{teal} DEV PRATAP SINGH\quad / \quad BACKGROUND\quad / \quad VERSION 1\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Shared signs and simultaneous residues}\par
+\vspace{6pt}\noindent\textit{The local sampling estimate for the endpoint heights}\par\vspace{8pt}
+
+\sect{Setting}
+\noindent Let $x$ be a word of signs, $S(a,q,n)=\sum_{i<n} x_{a+iq}$, and assume for fixed $C$ that every internal progression satisfies
+\begin{equation}\label{cap}
+                              |S(a,q,n)|\le C\sqrt q .
+\end{equation}
+Take $a,d,m$ independently uniform on integer intervals. The starting interval has length at least $cX^2$. The other two intervals have lengths at least $cX$ in $[1,KX]$ for fixed $c,K>0$. All named positions must be in the word. We allow infinite words and also finite words varying with $X$.
+
+This extract gives the local input for \emph{Keeping both endpoint heights fixed}. It also records the spectral argument used in \emph{When every block gets longer}.
+\sect{A local sampling lemma for one word}\label{local}
+Use a parameter vector $\mathbf d$ of one or two independent integer coordinates, each uniform on an interval of length $\gg X$ in $[1,KX]$. A site has position
+\begin{equation}\label{site}
+        a+\mathbf v\cdot\mathbf d+c'
+                +m(\mathbf w\cdot\mathbf d+b')
+\end{equation}
+with fixed integer coefficients. Its index is $(\mathbf w,\mathbf v,b')$. Take a fixed finite product of signs at such sites. If at least one factor has an index occurring just once, the average of the product is $o(1)$. In particular if all indices are distinct their signs have limiting joint law that of independent fair signs. We may allow negligible boundary losses of $O(X)$ positions at the ends of the interval of starts.
+
+\md{Linear averages} First omit the bilinear term or treat $m$ as another linear parameter. Combine factors with equal coefficient vectors into a fixed local function. For distinct coefficient vectors $\mathbf v_i$, the average vanishes if one local function is a translated single sign. We give the uniformity argument including the finite-word passage.
+
+Extend the word to a two-sided sign word. Pass to a subsequence on which the empirical laws $\mu_X$ of shifts by $a$ converge weakly to $\mu$. This law is shift invariant and supported on words satisfying~\eqref{cap}, since the boundary fraction for any fixed local test tends to zero. Write $T$ for the shift, $U$ for composition with $T$, and $f$ for the sign at zero. On each ergodic component satisfying the cap the spectral measure $\nu$ of $f$ obeys
+\[
+             \int\dist{q\theta}^{-2}\dd\nu(\theta)\le 2\pi^2 C^2 q.
+\]
+This follows by averaging squared geometric sums in the length and applying Fatou. The limit integrand is $2/|1-\e^{2\pi i q\theta}|^2$ off the poles and infinite on them.
+
+There are no rational atoms. An irrational atom contradicts the estimate at its Dirichlet approximants. The events $\dist{q\theta}<1/(q\log q)$ have summable $\nu$-masses for $q\ge2$ but their limsup has full Lebesgue measure by Khintchine's theorem. Thus $\nu$ is singular continuous. By the \href{https://annals.math.princeton.edu/2005/161-1/p08}{Host--Kra structure theorem} and \href{https://arxiv.org/abs/2307.07213}{Ackelsberg, Richter and Shalom, Theorem 1.4}, $f$ is orthogonal to every finite-order nilfactor. Indeed ergodic nilsystems have only discrete and absolutely continuous spectrum. Invariant projections preserve spectral domination, and one passes through inverse limits. Every finite-order Host--Kra seminorm of $f$ and every fixed translate therefore vanishes.
+
+\noindent Here is the multiple-average estimate for the empirical laws. For $l$ continuous real functions of modulus at most one,
+\[
+ \limsup_X \E_{\mathbf d}\left|
+   \int\prod_{i=1}^l U^{\mathbf v_i\cdot\mathbf d} F_i\,\dd\mu_X\right|
+ \ll_{\mathbf v}
+ \left(\int\|F_1\|_{U^l(\mu_\xi)}^{2^l}\dd\tau(\xi)\right)^{1/2^l},
+\]
+where $\mu_\xi$ with law $\tau$ are the ergodic components of $\mu$. For one function this follows by invariance in the limit and Cauchy--Schwarz. Otherwise use scalar signs attaining the absolute values and translate by $-\mathbf v_l\cdot\mathbf d$ at cost $O(X/|I|)$, where $I$ is the starting interval. Apply Cauchy--Schwarz against $F_l$. Choose an integer vector $z$ with the numbers $\mathbf v_i\cdot z$ distinct. Average the remaining product in $L^2(\mu_X)$ over parameter shifts by $hz$ with $1\le h\le H$, at negligible boundary cost for fixed $H$. Here $\mathbf d$ may include $m$.
+
+Expanding the squared norm after Cauchy--Schwarz, diagonal terms cost $1/H$. The rest are bounded by a constant times the mean over $1\le j\le H$ of the preceding-order estimates with functions
+\[
+                   F_i U^{j(\mathbf v_i-\mathbf v_l)\cdot z} F_i
+                        \qquad (1\le i<l).
+\]
+The arbitrary scalar weights have modulus one and disappear under the absolute values. The power mean inequality brings the $2^{l-1}$ power inside the mean. Enlarge the nonnegative sum along multiples to the sum up to $H|(\mathbf v_1-\mathbf v_l)\cdot z|$, using shift invariance for negative increments. The seminorm recursion and bounded convergence over the components give the claimed estimate after taking $H\to\infty$. Reorder the list to put the single sign first and use compactness. The same argument works for a fixed ergodic law, replacing $\mu_X$ by that law. Complex bounded functions in other positions follow by expansion.
+
+\md{Removing a common bilinear term} If all factors have the same $\mathbf w$, translate the starting interval by $m\mathbf w\cdot\mathbf d$. For finite words this translation must be accounted for. Partition each parameter interval into a bounded number of subintervals of lengths comparable to $\delta X$ for small fixed $\delta>0$. On each box freeze the displacement at its value at one point. The actual displacement varies by $O_K(\delta X^2)$ with the coefficients fixed, so the error in the mean is $O(\delta)$ by comparing the two translated intervals.
+
+\noindent The frozen start interval lies within $O(X)$ of the word since one of the physical sites at the representative point lies in the word and the remaining linear terms are $O(X)$. Drop that negligible edge or extend the signs arbitrarily there. Apply the linear estimate on each box with the enlarged coefficient vector $(\mathbf v,b')$. Let $\delta$ tend to zero.
+
+\newpage
+\md{Removing other groups} Distinguish a singleton index with first entry $\mathbf w_0$. If some $\mathbf w_*\ne\mathbf w_0$ remains, choose one of its $b_*$ groups. Average over changes
+\[
+          m\mapsto m+h,\qquad
+          a\mapsto a-h(\mathbf w_*\cdot\mathbf d+b_*),\qquad 1\le h\le H.
+\]
+The cost tends to zero at fixed $H$. The factors with $(\mathbf w_*,b_*)$ are unchanged. Remove them by Cauchy--Schwarz and expand the square. Each remaining site now has two copies with new linear coefficients
+\[
+       \mathbf v+h(\mathbf w-\mathbf w_*),\qquad
+       \mathbf v+h'(\mathbf w-\mathbf w_*).
+\]
+The change of its constant term is immaterial. Within the distinguished $(\mathbf w_0,b'_0)$ group the distinguished index stays unique in either copy except for $O(H)$ pairs $h,h'$, since each coincidence fixes $h-h'$. The number of other $(\mathbf w,b')$ groups has dropped. Induct and let $H\to\infty$. This proves the sampling lemma, even with repeated indices away from the distinguished one.
+
+\md{Application} The sites $a+id$ and $a+(m+i)d$ used in \emph{Exact} have respective indices $(0,i,0)$ and $(1,i,0)$. Inside any fixed window their indices are distinct. The conclusion follows for every fixed window size, without a rate as the size grows.
+\end{document}

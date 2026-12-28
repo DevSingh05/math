@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.1in,right=1.1in,top=1.06in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdfsubject={Erdos problem 177, Version 1},pdftitle={A multiplier of 1.216 at large steps}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad / \quad Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{H_{*}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\newcommand{\Var}{\operatorname{Var}}\newcommand{\E}{\mathbb E}
+\newcommand{\Bad}{\mathcal E}\newcommand{\calD}{\mathcal D}
+\noindent{\sffamily\footnotesize\color{teal} DEV PRATAP SINGH\quad / \quad BACKGROUND\quad / \quad VERSION 1\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}A multiplier of 1.216 at large steps}\par
+\vspace{6pt}\noindent\textit{A continued-fraction estimate for thirty-five interleaved walks}\par\vspace{6pt}
+\sect{A larger multiplier from residue classes modulo six}
+We use the reductions in \emph{Counting large progression sums at every cutoff}, here called \emph{Counts}. All references to numbered sections of that paper use its original numbering. The finite inputs are an integer calculation on a directed graph and a rational table of variance inequalities.
+
+\begin{thm}\label{parity:main}
+Theorems 1 and 2 of \emph{Counts}, the one-sided conditional estimate of its Section 9 and the exponent $1/4+10^{-14}$ of its Section 10 hold with
+\[
+                         B=152/125=1.216 .
+\]
+In particular, for some absolute $K,L$, in every word of $N\ge LX^2$ signs more than $X^{1/4+10^{-14}}$ distinct steps $d\le X$ admit one internal progression of length $d\le m\le Kd$ with $|S(a,d,m)|>B\sqrt d$, for all sufficiently large $X$. Under a uniform bound there is more. For each sufficiently large $X$ at least $c_C X$ steps $d\in[c_C X,X]$ have at least $c_C d$ lengths $d\le m\le Kd$ with at least $c_C N$ starts giving $|S(a,d,m)|>1.216\sqrt d$ in any word of length $N\ge L_C X^2$ satisfying the cap $|S(a,d,m)|\le C\sqrt d$ on all internal progressions with $d\le X$.
+\end{thm}
+
+Use the finite measure $\nu$, maxima $R_q$, exceptional steps $\Bad(X)$, $J(Y)$ and truncation $M$ of \emph{Counts}, Sections 1--2, with the new $B$ and $K$. The key change is to weight the denominators by
+\[
+   1000 W(q)=
+ \begin{cases}
+    1482 &(q,6)=1,\\
+    784 &(q,6)=2,\\
+    1044 &(q,6)=3,\\
+    424 &(q,6)=6.
+ \end{cases}
+\]
+The mean weight is one. The different residue classes play different roles both in the interleaving of walks and in the successive denominators of a continued fraction. We use the same weights in both estimates.
+
+\begin{lem}\label{parity:kernel}
+Set $g_q(\theta)=\min(M^2,(2\pi q\dist{q\theta})^{-2})$, with pole value $M^2$, for any $M\ge100$. Let $1\le U\le V$ and let $\mu$ be a positive measure on the circle of mass $m_0\le1$. Suppose for $q\le V$ that $q\int g_q\,\dd\mu\le H+e_q$, with $H,e_q\ge0$. Then
+\[
+  2\pi^2\sum_{U\le q\le V} W(q)\int g_q\,\dd\mu
+  \ \ge\ 6.57 m_0\log(V/U)
+        -O\left(1+H+\frac1U\sum_{q\le V}e_q\right).
+\]
+The implied constant is absolute.
+\end{lem}
+
+\noindent It suffices to prove the lemma when $\mu$ gives no mass to the rationals. Indeed the finitely many kernels are continuous, so convolution with a shrinking uniform interval permits passage to general measures with an arbitrarily small additional error in each $e_q$.
+
+\sect{Assigning rational approximations to transitions}
+For irrational $\theta=[0;a_1,a_2,\ldots]$ let $p_n/q_n$ be its convergents, starting at $(p_{-1},q_{-1})=(1,0)$ and $(p_0,q_0)=(0,1)$. At the transition $n\to n+1$ write
+\[
+ a=a_{n+1},\quad u=q_{n-1}/q_n,\quad \beta=[0;a_{n+1},\ldots],
+ \quad w=1/\beta-a,\quad u'=1/(a+u).
+\]
+The state $(u,\beta)$ advances to $(u',w)$, and $q_{n+1}/q_n=a+u$. We use the integer pairs
+\begin{equation}\label{parity:pairs}
+ (q,p)=m(q_n,p_n)+b(q_{n-1},p_{n-1}),\quad
+ m\ge1,\qquad b=0\ \text{or}\ (b\ge1,\ m<ab).
+\end{equation}
+These pairs are distinct within each transition by the determinant identity for convergents. They are also distinct between transitions. Indeed the coefficients move forward by $(m,b)\mapsto (b,m-ab)$, and backward by $(m,b)\mapsto (a m+b,m)$ with the digit of the earlier transition. Each backward step produces two positive entries, the first at least the digit times the second. Thus an earlier transition could not have qualified.
+
+For $R=1/(q|q\theta-p|)$ the continued-fraction formula gives
+\begin{equation}\label{parity:ratio}
+ R=\begin{cases}
+ (a+u+w)/m^2,&b=0,\\[3pt]
+ \displaystyle\frac1b\left(\frac1{m+bu}+\frac1{b(a+w)-m}\right),&b>0.
+ \end{cases}
+\end{equation}
+Indeed $q=q_n(m+bu)$ and $|q\theta-p|=|m-b(a+w)|/(q_n(a+u+w))$ by substituting $\theta=(p_n+\beta p_{n-1})/(q_n+\beta q_{n-1})$.
+
+\md{Small digits} When $q_n\ge200$ and $1\le a\le11$, retain $1\le m\le14$ for $b=0$, and all $1\le b\le14$, $1\le m<ab$ for $b>0$. Every retained pair satisfies $q_n\le q\le168q_n$ and $|q\theta-p|\le14/q_n<1/2$. In particular $p$ is uniquely determined by $q$, so these denominators are distinct. Formula~\eqref{parity:ratio} gives $R\le13$ and hence
+\[
+             2\pi^2 W(q)g_q(\theta)=\tfrac12 W(q)R^2 .
+\]
+For this range of digits the finite calculation below gives a lower bound on the total of these terms. The incoming and outgoing states both appear in the bound, so the errors telescope across successive digits.
+
+\sect{A graph bound with separate slope corrections}
+Write $(p_*,q_*)=(q_{n-1},q_n)\bmod 6$. There are 24 possible primitive ordered pairs modulo six, since the two entries cannot have a common factor with six. They advance to $(q_*,p_*+aq_*)$. The residue of the denominator in~\eqref{parity:pairs} is $m q_*+b p_*$. Simultaneous negation of the state preserves all weights and commutes with the transition, so one can also use 12 states.
+
+Divide each axis of the unit square for $(u,\beta)$ into $J$ equal closed intervals. A vertex $P$ records the residue state and the two interval indices. Use consistent choices where intervals meet. Write $P'$ for the next vertex.
+\begin{lem}[Computer-assisted]\label{graph}
+For $J=172$ and the 12 residue states, there is a function $h$ with values in $[-6,0]$ on the vertices such that at every transition with $1\le a\le11$,
+\[
+  \sum_{\rm retained}\tfrac12 W(q)R^2
+  -3.285\big(\log(a+u)+\log(a+w)\big)\ge h(P')-h(P).
+\]
+A separate verification works at $J=192$ with 24 residue states.
+\end{lem}
+
+\md{Which edges to test} For the index $i$ of $x$ and the index $j$ of $1/(a+x)$, the closed range of $x$ is
+\[
+  [i/J,(i+1)/J]\ \cap\
+       [J/(j+1)-a,\ J/j-a]
+\]
+with no upper constraint from $j$ when $j=0$. Use two such ranges, independently for $u,w$. They fix the edge since $\beta=1/(a+w)$ and $u'=1/(a+u)$. It is safe to use enlarged ranges. Include every nonempty intersection.
+
+\md{A lower bound on a whole rectangle} For either coordinate $x$ let the enclosing interval be $[l,H]$. For $b=0$ take a lower bound $y$ for $R$ at the two lower endpoints. Then $R^2$ is at least $y^2$ plus the contributions $2y(x-l)/m^2$ from both coordinates. This follows by squaring the lower bound for $R$. All lower bounds for nonnegative factors here are taken nonnegative.
+
+For $b>0$ use lower bounds $r,s$ for the two reciprocals in~\eqref{parity:ratio} at the upper endpoints and $0\le y\le(r+s)/b$.
+
+\noindent For $u$ the first reciprocal is bounded below by $r+b r^2(H-u)$, by the tangent inequality for $1/x$. The same argument applies to $w$ and $s$. Consequently $R^2$ is at least $y^2$ plus the contributions
+\[
+                     2y r^2(H_u-u),\qquad 2y s^2(H_w-w).
+\]
+For the negative logarithm use the tangent
+\[
+               -\log(a+x)\ge-\log(a+H)+\frac{H-x}{a+H}.
+\]
+
+After weighting and summing, the two kinds of correction for one coordinate are $A(x-l)+B(H-x)$, with $A,B\ge0$. The first comes from $b=0$, the second from $b>0$ and the logarithm. Use the smaller of $A(H-l)$ and $B(H-l)$, since their convex combination with the relative position of $x$ is exactly the required linear expression. Take this minimum separately for the two coordinates. One must first sum the slopes within each kind. Ignoring the increasing terms' contribution would lose accuracy.
+
+\md{First verification} The program \emph{ModSix.cpp} uses fixed-point denominator $D=10^6$. Intersect the rational intervals exactly and round their endpoints outwards to multiples of $1/D$. For $b=0$ it rounds down $Dy$ using the sum of the lower endpoints and the digit, and rounds down $D(H-l)/m^2$ for the corrections. For $b>0$ round down the two scaled reciprocals $Dr,Ds$, add, then divide by $b$ rounding down. The program accumulates the squares with weights $1000W(q)$ before dividing by $2000D$ to express the energy in units of $1/D$. The full-width decreasing corrections to the squares are computed with the scaled cubics and rounded down. The logarithmic correction $(H-l)/(a+H)$ is also rounded down in these units.
+
+To upper bound $\log z$, $1\le z\le12$, round $D(z-1)/(z+1)$ upwards. Generate upper bounds on the scaled odd powers by multiplying by the square of this scaled argument and dividing by $D^2$ with upward rounding. For odd exponents $j=1,3,\ldots,127$ add the scaled power times $2/j$, rounded up. Add one extra unit for the tail since
+\[
+            2D(0.847)^{129}/(129(1-0.847^2))<1.
+\]
+This uses the power series of $\log((1+t)/(1-t))$. The final negative logarithm contribution is subtracted with its magnitude rounded up.
+
+\md{Independent calculation} The program \emph{Verify.cpp} rounds the two original grid intervals outwards first and encloses their intersection with the inverse branch, now with $D=10^7$. It computes the reciprocal sum for $b>0$ directly as the single quotient
+\[
+                   \frac{a+u+w}{(m+bu)(b(a+w)-m)} .
+\]
+It evaluates this at the high corner, rounding down. The first derivatives of the reciprocal bound use the exact rational denominators at that corner. This gives the same supporting inequalities without having to round each reciprocal first. Energy and the two slopes are grouped by $(m,b)$ modulo six before weighting. The scaled slopes are rounded down, then multiplied by their interval widths.
+
+For the logarithm it searches for $z$ with $\exp(z/D)\ge a+H$. Each accepted upper bound is justified using a lower bound for the exponential. Starting with $c_0=S=10^{13}$, take $c_j=\lfloor c_{j-1}z/(jD)\rfloor$ through $j=32$. The sum of these terms divided by $S$ is at most the exponential. The search accepts only when that lower bound suffices. No claim that the resulting bound is sharp is needed.
+
+\md{Arithmetic sizes} In the first program the scaled base ratio is at most $13D$, and the reciprocal floors are at most $D$. Even allowing $H-l\le1$, the products for the increasing correction are at most $2\cdot1482\cdot13D^2$. The logarithm powers use at most $D^3$ before rounding. These fit in signed 64 bits. Both programs use signed 128-bit arithmetic for the large sums and products. There are fewer than 1,200 terms per transition, weights at most $1482$ in integer units, and $D\le10^7$. The cubic and width products, including those preceding division, are bounded by $1200\cdot 2\cdot1482\cdot13 D^4<10^{36}$. The second program uses $z\le3D$ and $c_j\le 27S$ for the exponential. All these quantities fit. Both runs also used undefined-behaviour sanitization.
+
+\md{The final test} For each edge write $c(P,P')$ for the computed lower bound on the left side of Lemma~\ref{graph}, in integer units. The first program starts the vertex values at zero and decreases the destination values. It tests
+\[
+               -6D\le h_*(P)\le0,\qquad
+               h_*(P')-h_*(P)\le c(P,P')
+\]
+on all vertices and edges, giving $h=h_*/D$.
+
+\noindent The second program propagates costs backwards. It verifies $-6D\le f(P)\le0$ and $f(P)\le c(P,P')+f(P')$ on every edge. This gives $h(P)=-6-f(P)/D$ in the same required range. The two computations give
+\[
+ \begin{array}{l|r|r|r}
+   &J&\text{vertices}&\text{edges}\\\hline
+   \text{forward}&172&355008&4669032\\
+   \text{backward}&192&884736&11716992
+ \end{array}
+\]
+Both completed all tests. This proves Lemma~\ref{graph} subject to the finite computations. \hfill$\square$
+
+\sect{Converting the bound to logarithmic length}
+Since $(a+w)(1+u\beta)=(a+u)(1+u'w)$,
+\[
+ \log(a+w)-\log(a+u)=\log(1+u'w)-\log(1+u\beta).
+\]
+Put $F=h(P)+3.285\log(1+u\beta)$ and write $\Delta F$ for its change. Lemma~\ref{graph} gives
+\[
+    \sum_{\rm retained}2\pi^2 W(q)g_q(\theta)
+         \ge 6.57\log(q_{n+1}/q_n)+\Delta F .
+\]
+The potential has oscillation at most $6+3.285\log 2<8.278$.
+
+Put $U_0=\max(U,200)$ and $V_0=V/200$. For $V_0<U_0$ the kernel lemma follows with a bounded error. Otherwise use transitions with $U_0\le q_n\le V_0$, counting each only for $T_*=\min(a+u,V_0/q_n)$. The small digit inequality remains valid replacing $a+u$ by $T_*$ in the final logarithm. Its retained denominators lie in $[U,V]$.
+
+\md{Digits at least twelve} Retain $b=0$, $m=1$ and all $1\le m\le\sqrt{T_*/2}$ without duplication. Then $m\le T_*$, so all denominators are allowed, and $|q\theta-p|<1/2$ since $m\le\sqrt a$. The weighted contribution of $m=1$ is at least $0.212a^2$ when $12\le a\le100$, even with truncation. This exceeds $6.57\log(a+1)+8.278$ at twelve and the difference is increasing.
+
+\noindent For $a>100$ and $T_*\le10^6$, the leading term is at least $0.212\cdot100^2$, which suffices. Otherwise each $m\le\sqrt{T_*/2}$ has $R\ge2$, so the total is at least
+\[
+                0.848\lfloor\sqrt{T_*/2}\rfloor
+                  >6.57\log T_*+8.278\qquad(T_*>10^6)
+\]
+by bounding the floor from below by $\sqrt{T_*/2}-1$ and comparing derivatives. This gives $6.57\log T_*+\Delta F$ across every digit.
+
+\md{Initial loss} Let $\ell(\theta)$ be the logarithmic length of the $R'\in[U_0,V_0]$ below the first convergent denominator at least $U_0$. Summing over the transitions telescopes and gives the pointwise lower bound
+\[
+ 2\pi^2\sum_{U\le q\le V}W(q)g_q(\theta)
+ \ \ge\ 6.57\big(\log(V_0/U_0)-\ell(\theta)\big)-O(1).
+\]
+This also holds if no transition is included. For each lost $R'$ the preceding convergent supplies $1\le q<U_0$ with $\dist{q\theta}<1/R'$. If $R'\ge16U_0$ put $z=\sqrt{qR'}$. At least $z/(4q)$ multiples $d$ of $q$ lie in $[z/2,z]$. Each satisfies $d\dist{d\theta}\le d^2/(qR')\le1$. Thus
+\begin{equation}\label{parity:short}
+ \sum_{d\le\sqrt{U_0R'}}d\,g_d(\theta)\ge R'/(32\pi^2).
+\end{equation}
+The mass of angles with such a loss at $R'$ is at most
+$32\pi^2(H\sqrt{U_0/R'}+\sum_{q\le V}e_q/R')$ by integration. Integrating again with $\dd R'/R'$ bounds $\int\ell\,\dd\mu$ by $O(1+H+\sum e_q/U)$. The replacement of $\log(V_0/U_0)$ by $\log(V/U)$ costs an absolute constant. This proves Lemma~\ref{parity:kernel}. \hfill$\square$
+
+\sect{The upper comparison on 35 steps}
+Use the transfer from Section 2 and Lemma 3 on the interleaved walks in Section 3 of \emph{Counts}, with the following parameters. Set
+\[
+   \mathcal D_*=\{2^i3^j:0\le i<7,\ 0\le j<5\},\qquad
+   T_0=5184=2^6 3^4,\qquad K=T_0^2 A .
+\]
+For each anchor $a$ coprime to six, use the steps $at$ for $t\in\mathcal D_*$ at the common horizon $T_0^2 A a^2$. It lies in $[A(at)^2,K(at)^2]$ and is divisible by every step. Since $W(at)=W(t)$ at every anchor, the same table works without a change in weights. The remaining steps, divisible by $128$ or $243$, use the single horizon $Aq^2$.
+
+\md{The table} Each row below multiplies the estimate
+\[
+                 v_{kat}+(w/k^2)v_{at}\le B_k(w)+\eps
+                                    +\text{exceptional error}
+\]
+of \emph{Counts}, Section 3. The rounding in $B_k$ is unchanged. At singleton steps use $v_q\le1+\eps$ plus the same exceptional error. Indeed retained heights of width one have variance at most $1/4$, and restoration and boundary errors are unchanged. Take $A$ sufficiently large for this fixed list and set $\eps=10^{-6}$.
+\begin{center}
+\small
+\begin{tabular}{rrrl}
+ $t$&$k$&$w$&multiplier $y_{t,k,w}$\\\hline
+1&2&14&118786705987913/990677827584000\\
+1&2&57/4&44658588350963/198135565516800\\
+2&2&5/4&3917599/26214400\\
+3&2&7/4&19453703/335544320\\
+4&2&9/4&678013/8192000\\
+6&2&7/4&45622453/1572864000\\
+8&2&3/2&41601/1024000\\
+9&2&2&19453703/1006632960\\
+12&2&7/4&56869/3932160\\
+16&2&7/4&49/2560\\
+18&2&7/4&45622453/4718592000\\
+24&2&7/4&14999/2048000\\
+27&2&2&19453703/3019898880\\
+32&2&7/4&49/4000\\
+36&2&7/4&56869/11796480\\
+48&2&7/4&53/15360\\
+54&2&7/4&45622453/14155776000\\
+72&2&7/4&14999/6144000\\
+81&2&2&19453703/9059696640\\
+96&2&7/4&53/24000\\
+108&2&7/4&56869/35389440\\
+144&2&7/4&53/46080\\
+162&2&7/4&45622453/42467328000\\
+216&2&7/4&14999/18432000\\
+288&2&7/4&53/72000\\
+324&2&7/4&56869/106168320\\
+432&2&7/4&53/138240\\
+648&2&7/4&14999/55296000\\
+864&2&7/4&53/216000\\
+1296&2&7/4&53/414720\\
+2592&2&7/4&53/648000\\
+1&3&15/2&164447977292969/528361508044800\\
+3&3&1&3762546400879/36691771392000\\
+9&3&1&69577671709/2038431744000\\
+27&3&1&5352128593/452984832000\\
+\end{tabular}
+\end{center}
+\noindent The resulting coefficient at each $v_{at}$ is $W(t)/t$. The script \texttt{checks/six/Table.py} verifies these rational identities. There is a positive multiplier for every row.
+
+\md{Harmonic weights} For $2Y\le X$ and $1\le U\le Y$ use $V=Y/T_0$. Divide the combined inequality by $a$ and sum over the anchors $U/T_0\le a\le Y/T_0$. Add singleton bounds with weights $W(q)/q$ on $[U,V]$. This covers the desired terms with overlap one on that interval, and introduces no step above $Y$. All extra terms on the left are nonnegative.
+
+The anchors have harmonic density $1/3$. The remaining weight is determined by subtracting the harmonic contribution of the anchors and their steps from the full density of one. More precisely this uses the same count on the exact intervals $U/t\le a\le V/t$, whose harmonic sums differ from the preceding enlarged ones by $O(1)$. Thus
+\[
+   1-\frac13\sum_{t\in\mathcal D_*}\frac{W(t)}t=\frac{59}{7200}.
+\]
+The weighted upper coefficient before errors is
+\[
+    \frac{59}{7200}+\frac13\sum_{t,k,w} y_{t,k,w}B_k(w)
+                    =0.8999237809\ldots <0.89993 .
+\]
+The multipliers sum to at most the sum of the resulting left coefficients. Thus $0.89994$ absorbs all $\eps$ terms. For $U>V$ the desired logarithm is bounded.
+\md{The finite count} Put $G_*=\sum_{U\le q\le V}W(q)\int g_q\,\dd\nu$. By the variance transfer in \emph{Counts}, Section 2, and the sum just obtained,
+\[
+ (1-10^{-5})G_*
+ \ \le\ \tfrac{B^2}4\,0.89994\log(Y/U)+O(1+J(Y)/U).
+\]
+Every exceptional coefficient costs at most a constant times $(1+R_q^2)/U$, as each step belongs to just one group. For the lower bound, the crude estimate $q\int g_q\,\dd\nu\le9R_q^2$ allows $H=100$ and $\sum e_q\le100J(Y)$ in Lemma~\ref{parity:kernel}. Thus
+\[
+ G_*\ \ge\ \frac{6.57}{2\pi^2}\log(Y/U)-O(1+J(Y)/U).
+\]
+Even allowing the loss of mass used below, $\pi^2<9.87$ implies
+\[
+ (1-10^{-5})\frac{6.57}{2\pi^2}\frac{2999}{3000}
+             -\tfrac{B^2}4\,0.89994>0.000037 .
+\]
+Therefore $\log(Y/U)\ll1+J(Y)/U$. Taking $U=1+J(Y)$ when possible yields $Y\ll1+J(Y)$ in all cases. The padding and product argument of \emph{Counts}, Section 8, now gives $|\Bad(X)|\gg X^{1/4}$.
+
+\md{Density and conditional heights} Under the uniform cap of \emph{Counts}, Section 9, take $H\ll_C1$ and $e_q=0$ in Lemma~\ref{parity:kernel}. For finite words this follows from the crude estimate, and for conditional heights from $g_q\le q^{-2}|1-\ee(q\theta)|^{-2}$ and the height variance bound. Thus the lower error is $O_C(1)$ with the original absolute $M$. In the finite upper bound use the rare-violation estimates of that section. For the individual steps use the same retained interval and the variance bound $1/4$ there. In the conditional version retain the top interval as in that section. The total exceptional error in each case is
+\[
+                   O_C\left(\sum_{U/5184\le q\le Y}P_q/q\right)
+\]
+with $P_q$ replaced by $P_q^+$ for conditional heights. This follows from the bounded ratios within each group. Setting $Y=X/2$ and fixing $Y/U$ sufficiently large in terms of $C$ makes the sum bounded below by a positive constant. The same averaging as in \emph{Counts}, Section 9, gives the finite density conclusion and
+\[
+         \sum_{c_C X\le q\le X}\Pr\{\max A_q-H_q>B\sqrt q\}\ge c_C X
+\]
+for its conditional supports $A_q$ and integer heights $H_q$.
+
+\md{The strict exponent} In Section 10 of \emph{Counts} keep its exponents, truncation $M$ and restricted measure $\mu$. Its estimate for the total cost at exceptional steps gives $\sum_{q\le V}e_q=o(Y)$ for $H=100$ in Lemma~\ref{parity:kernel}. Use the upper transfer on each group of good steps only. For a group containing any bad step, use the direct spectral estimate, treating an individual step as a singleton group. The good members of such groups cost $O(|\Bad(X)|/U)$ and the bad members $o(Y)/U$, since $W$ is bounded. The displayed margin therefore forces the same mass loss exceeding $1/3000$ for sufficiently large fixed $Y/U$. The short-denominator argument of that section follows also from~\eqref{parity:short}, with $R'=Y/200$ and $U_0=2D$ in its notation. Finally for good steps use the explicit crude bound from Section 2,
+\[
+            q\int g_q\,\dd\nu\le 8R_q^2/(1-10^{-5})<13,
+\]
+which keeps its numerical estimates valid. The continued-fraction smoothing argument of Section 10 now gives $|\Bad(X)|>X^{1/4+10^{-14}}$ for all sufficiently large $X$. This completes the proof of Theorem~\ref{parity:main}. \hfill$\square$
+
+\md{Verification} The two integer graph checks and the rational calculation are in \texttt{checks/six}. The numerical inputs to the comparison are verified separately from the analytic deductions. The spectral argument, the application of the finite estimates and the strict exponent gain remain written proofs.
+\end{document}

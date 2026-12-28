@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=1.03in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Dev Pratap Singh},pdfsubject={Erdos problem 177, Version 1},pdftitle={Where the next unit can fail}}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize\sffamily\color{ink} DISCREPANCY ON ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily\color{teal} ERD\H OS 177}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad / \quad Version 1}\rfoot{\footnotesize\sffamily\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=5000
+\clubpenalty=5000
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathbb T}
+\begin{document}
+\noindent{\sffamily\footnotesize\color{teal} DEV PRATAP SINGH\quad / \quad SUPPLEMENT\quad / \quad VERSION 1\quad / \quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Where the next unit can fail}\par
+\vspace{6pt}\noindent\textit{An exact example and a family with bounded sums at every other tested step}\par\vspace{8pt}
+
+\noindent Write $S(a,d,m)=\sum_{j<m}x_{a+jd}$ and $D(d)=\sup_{a,m}|S(a,d,m)|$. The companion note \emph{Beyond the last marked height} gives a rise of $R$, with $K$ positive signs available on each side. How much more can one force from those exact relations alone?
+
+\begin{thm}\label{sharp}
+Let $d\ge2$ be a power of two, $E=2d-1$ and $W\ge0$ an integer. For any positive even integers $R,K$ there exists a periodic sign word with
+\[
+         D(d)=R+2K,\qquad
+         D(e)\le 200e+4d/e+4\quad(1\le e\le E,\ e\ne d).
+\]
+At arbitrarily late starts the word satisfies all the block and sign requirements of Theorem 1 of \emph{Beyond}, including the incoming $K$ signs at every terminal zero, with the given $R,K$ and all the other steps through $E$ protected. This applies in particular when $R>1.24\sqrt d$.
+\end{thm}
+
+The steps in this theorem are a finite list. In fact at a period of the word the discrepancy is infinite. The bound on other tested steps is independent of both the size of the rise and the number of added signs. It is not a uniform square-root estimate as $d$ varies.
+
+\md{An example with a true record} Take $d=2$, $R=6$, $K=2$. The construction in Section 5 gives a word of period $36,000$ with $D(1)=2$, $D(2)=10$ and $D(3)=10$. At step two, starting at site zero, the full running sum never exceeds eight through term $5,232$. It then reaches nine and ten in two successive terms. The following table gives the heights on the same word.
+\[
+ \begin{array}{c|c|ccc}
+    \text{start}&\text{three lengths}&\text{left}&\text{peak}&\text{right}\\\hline
+  4&5206,\ 5230,\ 5254&0&6&0\\
+  2&5206,\ 5232,\ 5254&0&8&0\\
+  0&5206,\ 5234,\ 5254&0&10&0
+ \end{array}
+\]
+The ten is the maximum over every start and length at this step. The example is checked independently by direct summation and in part in Lean.
+
+\sect{A row of signs above each time}
+Use the length-$d$ row $\psi$ with the first half positive and second half negative. Given a sequence of signs $y_t$, define
+\[
+                     x_{dt+r}=\psi_r y_t\qquad(0\le r<d).
+\]
+Every walk at step $d$ is a tail of $y$ or its negative. We specify the first half of one period of $y$, then take the negative of that half and repeat. This keeps its entire height range under exact control.
+
+Let $Q$ be the least common multiple of the odd positive integers through $E$. Choose $L$ divisible by $dQ$, with $L\ge3K$ and $2L\ge R+4K$. Set $\ell=2L$. Choose
+\[
+ \begin{aligned}
+       n&\equiv1\pmod{2Q},\qquad n>(R+1)\ell+R+2K,\\
+       Z&=Rn+(R+1)\ell,\qquad B>W+dK+E Z
+                                  \quad (B\text{ even}).
+ \end{aligned}
+\]
+Put $a=Kd$ and $N_j=B+jn$ for $1\le j\le R$. Thus the plain lengths are $B+n,n,\ldots,n$. We describe the word using $+$ and $-$ for single signs, juxtaposition for concatenation, and exponents for repetitions. Measure row time from the cut at $t=K$ and call the height there zero.
+
+\md{Initial segment} Begin with $+^K$, followed by $(-+)^{B/2}$. Then use $R-1$ copies of
+\[
+                              (-+)^{(n-1)/2}+ .
+\]
+Each adds one. At relative time $N_j$ we therefore have height $j$ for $j<R$. At every $N_j+t\ell$, $0\le t\le R+1$, this height is unchanged, provided we also begin the final plain block with a sufficiently long alternation.
+
+\md{Returning to zero} For the final plain length $n$ begin with $(-+)^{(R+1)L}$, then take $-^{R-1}$. Fill the remaining space with $(+-)$ pairs followed by $-^K+^K$. The space for the pairs is nonnegative and even by the conditions on $n$. This gives height zero at $N_R$, with $K$ positive signs immediately before it.
+
+\sect{A single exceptional cut}
+For the next $R-1$ pieces of length $\ell$, use the same word $P\overline P$, where the bar negates every sign and
+\[
+             P=-^K+^K(-+)^{(L-3K)/2}-^K.
+\]
+This has the required length since $K,L$ are even. The path on $P$ is in $[-K,0]$ and ends at $-K$. The second half returns it to zero in that same interval. It ends with $K$ positive signs. We now have height zero at $N_R+t\ell$ for $0\le t\le R-1$.
+
+To reach the high cut use
+\[
+                         (-+)^{(\ell-R)/2}+^R .
+\]
+This gives $R$ at $M=N_R+R\ell$. Follow it by
+\[
+              +^K-^{R+2K}(+-)^{(\ell-R-4K)/2}+^K .
+\]
+This word of length $\ell$ reaches $R+K$, drops to $-K$ and returns to zero, ending with $K$ positive signs. This completes all the specified target cuts.
+
+\md{Completing the period} Extend by alternating pairs $(-+)$ for as long as needed and finish the first half with a run $+^{R+K}$. Choose its total length $T$ in rows to be even and sufficiently large that every protected endpoint in the next section is reached before this final run. Such a choice is possible since the length used through the last zero and the final run length are even. Take the negated copy for the next $T$ rows, then repeat this word of $2T$ rows.
+
+Measured from the beginning of the word, the first half stays in $[0,R+2K]$ and ends at $R+2K$. Negation reflects its heights in the midpoint of that interval. Hence the full word has that exact range at step $d$. Until the high cut at absolute row $K+M$, the maximum is $R+K$. The next $K$ positive signs set successive new records on this walk.
+
+\sect{Protection from all the other tested steps}
+For a tested $e$ and $-Kd\le w\le W$, compare lengths $N_j$ and $N_j+t\ell$ from $a+w$. The part to be added lies between ambient cuts
+\[
+          a+w+e(B+jn),\qquad a+w+e(B+jn+t\ell).
+\]
+
+If $e<d$, these lie in the initial alternating rows from $K$ through $K+B-1$, allowing the right cut at the end. Indeed $B>W+EZ$ puts the second cut before $d(K+B)$ and the first is at least $B$. If $e>d$, the first cut is at least $(d+1)B>d(K+B+Z)$, and we chose $T$ large enough to keep the second cut inside the concluding alternation.
+
+In an alternating segment $x$ changes sign on shifting by $d$, and repeats at $2d$. Write $g=(e,d)$. Then $e/g$ is odd, so the shift by $(d/g)e$ negates the sign. Every $2d/g$ terms cancel. This divides $\ell$, proving all the protection identities. The full configuration repeats after every period.
+
+\sect{Bounding the discrepancy between the cuts}
+Consider any progression of step $e\le E$, $e\ne d$. A complete row $t$ contributes $y_t C(t)$ to the sum in its chosen residue $b$ modulo $e$, where
+\[
+              C(t)=\sum_{\substack{0\le r<d\\td+r\equiv b\bmod e}}\psi_r .
+\]
+The counts in the two half-rows differ by at most one, so $|C|\le1$. This sequence has odd period $h=e/g$. Its sum over a period is the sum of $\psi_r$ for $r\equiv b\bmod g$, which vanishes since $g$ divides $d/2$. For the assertion about the sum, each such $r$ selects exactly one $t$ modulo $h$.
+
+The product $y_t C(t)$ sums to at most $2h$ in modulus on any part of a constant or alternating run, since every $2h$ consecutive terms within it cancel. The two long repeated portions have bounds independent of the repetition counts.
+\begin{itemize}
+\item In each length-$n$ copy, the first $n-1$ terms cancel as $2h\mid n-1$. The lone last signs sample consecutive phases of $C$ since $n\equiv1\pmod h$. Complete copies therefore cost at most $h$. Two partial copies cost at most $8h$ more.
+\item Each complete $P\overline P$ contributes zero since $h\mid L$. Two partial copies use at most sixteen constant or alternating pieces, costing at most $32h$.
+\end{itemize}
+
+All other portions together use at most fifteen constant or alternating pieces. Thus any subinterval of a half costs at most $71h$. Take $T$ divisible by $2Q$ as well as sufficiently large. Since $h\mid T$, the product $y_t C(t)$ changes sign after $T$ and has zero sum over $2T$. Remove complete periods. For the remaining cyclic interval choose it or its complement, whichever is shorter. Their sums are opposite. The shorter one has length at most $T$, so it meets at most two halves. Thus the complete rows cost at most $142h$. The at most two end rows contribute at most $2(d/e+1)$. This proves the claimed bound. \hfill$\square$
+
+\sect{A concrete word and its verification}
+For the example following Theorem 1 set
+\[
+ \begin{aligned}
+   &d=2,\quad E=3,\quad W=1,\quad R=6,\quad K=2,\quad Q=3,\\
+   &L=12,\quad \ell=24,\quad n=181,\quad B=4000,\quad T=9000.
+ \end{aligned}
+\]
+The last protected cut is at most $5+3(4000+1254)=15767$, before the last positive run starting at site $2(9000-8)=17984$. Each row consists of $(y_t,-y_t)$. The initial $R$ fully edited blocks at the target step have lengths $4205,205,205,205,205,205$. Each gains one. The six plain lengths are $4181,181,181,181,181,181$. Every choice using at least one plain length finishes at sum zero.
+
+\md{Checks} The direct construction in \texttt{Example.py} reads all 64 schedules and all 576 protected comparisons. It computes the exact global discrepancies at all three steps using one full period in each residue. The Lean file \texttt{Witness} uses four bits per exceptional height and explicit formulas elsewhere. It checks every sign and the height bounds for the infinite periodic word. \texttt{Example} proves the summation identity at step two, the global cap of ten, its attainment and the displayed comparisons. \texttt{Controls} checks the old maximum through term $5232$ and the invariance of the sums at steps one and three. The argument for arbitrary parameters is written.
+
+\md{What the example rules out} The displayed relations cannot by themselves require discrepancy larger than $R+2K$ at the same step, even if the tested steps extend right up to $2d-1$ and the configuration repeats forever. The first excluded step $2d$ is significant. The elementary even and odd split gives $D(2d)\ge D(d)/2$. This construction imposes no bound there independent of $R,K$.
+\end{document}

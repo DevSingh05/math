@@ -86,6 +86,85 @@ class EditionTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             bounds.prepare(self.row,self.events)
 
+    def algebraic_case(self):
+        item=self.events[-1]
+        item['url']=item['url'].replace('/example/paper.pdf','/example/v2/paper.pdf')
+        self.row['source_subdir']='v2'
+        self.events[0]['bound']['value']='1/20'
+        item['bound'].update(value='c*',proof='v2/proof.lean',checks='v2/checks.txt',
+            algebraic=dict(lower='0.05173011231861822684',upper='0.05173011231861822685',
+                           formula='v2/formula.lean',enclosure='v2/enclosure.lean',digits=15))
+        return item['bound']
+
+    def test_algebraic_edition(self):
+        self.algebraic_case()
+        bounds.prepare(self.row,self.events)
+        old,new=self.row['bound_versions']
+        self.assertEqual('Improved bound',new['change'])
+        self.assertEqual('Example coefficient c = 1/20',bounds.label(self.row,old))
+        self.assertEqual('Example coefficient c* ≈ 0.051730112318618…',bounds.label(self.row,new))
+        url=self.events[-1]['url'].rsplit('/',1)[0]
+        self.assertEqual(url+'/formula.lean',new['links']['Exact formula'])
+        self.assertEqual(url+'/enclosure.lean',new['links']['Enclosure proof'])
+        self.assertIn('0.05173011231861822684',bounds.keywords(self.row))
+        self.assertIn('0.05173011231861822685',bounds.keywords(self.row))
+        self.assertIn('previously 1/20',bounds.update(self.row,self.events[-1])[1])
+        with patch.dict(publication.HISTORY,example=self.events):
+            doc=html.fragment_fromstring(publication.history(self.row),create_parent='div')
+            self.assertIn('c* ≈ 0.051730112318618…',doc.text_content())
+            self.assertIn('c*',publication.edition_citation(self.row,new))
+
+    def test_compare_without_rounding(self):
+        item=self.algebraic_case()
+        # These values have indistinguishable binary64 approximations.
+        self.assertEqual(1,bounds.compare(item,dict(value='0.05173011231861822684')))
+        self.assertEqual(-1,bounds.compare(item,dict(value='0.05173011231861822685')))
+        with self.assertRaises(ValueError):
+            bounds.compare(item,dict(value='0.051730112318618226845'))
+        other=deepcopy(item)
+        other['algebraic']['lower']='0.05173011231861822685'
+        other['algebraic']['upper']='0.05173011231861822686'
+        self.assertEqual(bounds.decimal_prefix(item),bounds.decimal_prefix(other))
+        self.assertEqual(-1,bounds.compare(item,other))
+        self.row['tracked_bound']['direction']='upper'
+        with self.assertRaises(ValueError):
+            bounds.prepare(self.row,self.events)
+        self.events[0]['bound']['value']='0.06'
+        bounds.prepare(self.row,self.events)
+        self.assertEqual('Improved bound',self.row['bound_versions'][-1]['change'])
+
+    def test_algebraic_headline_and_archive(self):
+        bound=self.algebraic_case()
+        bound['algebraic'].update(label='Sharp stability coefficient',statement='1.1')
+        self.row['tracked_bound'].update(formula=r'\nu(T)\ge 2\sqrt{3}-\sqrt{6}+c_*(1-\ell/d)',
+                                         explanation='A certified coefficient.')
+        self.row['edition_files']={'v1':[dict(label='Earlier source',file='supplement.pdf')]}
+        bounds.prepare(self.row,self.events)
+        old,new=self.row['bound_versions']
+        panel=html.fragment_fromstring(bounds.overview(self.row))
+        self.assertIn('Sharp stability coefficient c* ≈ 0.051730112318618…',panel.text_content())
+        self.assertIn('Example coefficient c = 1/20',bounds.label(self.row,old))
+        self.assertEqual(panel.xpath('.//a[text()="Theorem 1.1"]/@href'),['read/index.html#statement-1-1'])
+        for key in ['Exact formula','Enclosure proof']:
+            self.assertIn(new['links'][key],panel.xpath('.//a/@href'))
+        self.assertEqual(panel.xpath('.//nav//strong/text()'),['c* ≈ 0.051730112318618…','1/20'])
+        historical=bounds.revision(self.row,self.events[0])[1]
+        self.assertIn('/blob/'+'a'*40+'/example/supplement.pdf',historical)
+        self.assertNotIn('supplement.pdf',bounds.revision(self.row,self.events[-1])[1])
+
+    def test_reject_bad_intervals(self):
+        item=self.algebraic_case()
+        for bad in (dict(lower=0.05),dict(lower='0.08'),dict(upper='0.055'),
+                    dict(formula='old.lean'),dict(enclosure='v2/../old.lean'),
+                    dict(digits=21),dict(digits=0),dict(formula='')):
+            events=deepcopy(self.events)
+            events[-1]['bound']['algebraic'].update(bad)
+            with self.assertRaises(ValueError):
+                bounds.prepare(self.row,events)
+        item['value']='0.05173'
+        with self.assertRaises(ValueError):
+            bounds.prepare(self.row,self.events)
+
     def test_site_update_does_not_change_mathematics(self):
         note=dict(kind='catalogue',date='2027-02-15',detail='Link maintenance.',
                   url='https://github.com/DevSingh05/math/commit/'+'c'*40)

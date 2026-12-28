@@ -1,4 +1,4 @@
-"""Versioned, comparable rational estimates for a single statement."""
+"""Versioned estimates, with exact fractions or certified open intervals."""
 from datetime import date
 from fractions import Fraction
 from html import escape
@@ -10,6 +10,55 @@ from typeset import render
 # The paper, proof and checks in one edition must use the same immutable source.
 PAPER = re.compile(r'https://github\.com/DevSingh05/math/blob/([0-9a-f]{40})/([\w.-]+)/[^?#]+\.pdf')
 HEX = re.compile(r'\d{4}\.\d{5}v[1-9]\d*')
+
+
+def interval(bound):
+    """A rational denotes a point. The endpoints for an algebraic value are open."""
+    if 'algebraic' not in bound:
+        point = Fraction(bound['value'])
+        return point,point
+    data = bound['algebraic']
+    if (not isinstance(data,dict) or not all(isinstance(data.get(k),str) and data[k].strip()
+            for k in ('lower','upper','formula','enclosure'))):
+        raise ValueError('Supply exact endpoint strings, a formula and its enclosure proof')
+    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*\*?',bound['value']):
+        raise ValueError('Use a symbol for the exact algebraic value')
+    if 'statement' in data and not re.fullmatch(r'\d+(?:\.\d+)*',data['statement']):
+        raise ValueError('Use the numbered theorem in the reader')
+    lo, hi = Fraction(data['lower']), Fraction(data['upper'])
+    if not lo < hi:
+        raise ValueError('The enclosure must have increasing endpoints')
+    return lo,hi
+
+
+def decimal_prefix(bound):
+    """Prove that the entire open interval has the displayed decimal prefix."""
+    digits = bound['algebraic'].get('digits')
+    if type(digits) is not int or not 1 <= digits <= 30:
+        raise ValueError('Select 1 to 30 decimal places for the approximation')
+    lo,hi = interval(bound)
+    sign = ''
+    if hi <= 0:
+        lo,hi,sign = -hi,-lo,'−'
+    factor = 10**digits
+    prefix = lo*factor//1
+    if lo < 0 or hi*factor > prefix+1:
+        raise ValueError('The enclosure does not certify the displayed digits')
+    whole,part = divmod(prefix,factor)
+    return f'{sign}{whole}.{part:0{digits}d}…'
+
+
+def compare(left,right):
+    """Compare only separated enclosures or rational points, never rounded text."""
+    a,b = interval(left)
+    c,d = interval(right)
+    if a == b == c == d:
+        return 0
+    if a >= d:
+        return 1
+    if b <= c:
+        return -1
+    raise ValueError('Overlapping enclosures do not establish an ordering')
 
 
 def prepare(record, history):
@@ -34,7 +83,10 @@ def prepare(record, history):
         b = event['bound']
         if not isinstance(b['value'],str) or not b['title'].strip():
             raise ValueError('Every edition needs a title and an exact value in text form')
-        num = Fraction(b['value'])
+        interval(b)
+        algebraic = 'algebraic' in b
+        extra = (dict(algebraic=dict(b['algebraic']), approximation=decimal_prefix(b))
+                 if algebraic else {})
         if any(x['pin'][:12] == sha[:12] for x in series):
             raise ValueError('Each revision needs a distinct source snapshot')
         if any(x['edition'] == b['edition'] for x in series):
@@ -46,7 +98,7 @@ def prepare(record, history):
         prior = series[-1]['value'] if series else None
         change = 'First bound'
         if prior is not None:
-            delta = num - Fraction(prior)
+            delta = compare(b,series[-1])
             if direction == 'upper':
                 delta = -delta
             if b.get('correction'):
@@ -61,12 +113,16 @@ def prepare(record, history):
         # directory as the PDF. An old root-level file must not be reused.
         paper_dir = PurePosixPath(event['url'].split('/'+record['slug']+'/',1)[1]).parent
         links = {}
-        for field, label in [('proof','Proof'), ('checks','Verification')]:
-            if field not in b:
+        resources = [(b,'proof','Proof'), (b,'checks','Verification')]
+        if algebraic:
+            resources += [(b['algebraic'],'formula','Exact formula'),
+                          (b['algebraic'],'enclosure','Enclosure proof')]
+        for source,field,label in resources:
+            if field not in source:
                 if field == 'proof':
                     raise ValueError('Missing proof path')
                 continue
-            path = PurePosixPath(b[field])
+            path = PurePosixPath(source[field])
             if path.is_absolute() or '..' in path.parts or not path.parts:
                 raise ValueError('Expected a path relative to this result')
             if not path.is_relative_to(paper_dir):
@@ -82,7 +138,7 @@ def prepare(record, history):
             links['Hexagon'] = 'https://hexagonmath.org/'+b['hexagon']
         series.append(dict(edition=b['edition'], date=event['date'], pin=sha,
                            value=b['value'], previous=prior, change=change,
-                           pdf=event['url'], detail=event['detail'], links=links))
+                           pdf=event['url'], detail=event['detail'], links=links, **extra))
     if not series or series[-1]['pin'] != record['source_commit']:
         raise ValueError('The latest bound and the current proof source must agree')
     latest = series[-1]
@@ -106,14 +162,22 @@ def by_pin(record, url):
     return next((v for v in record.get('bound_versions', []) if v['pdf'] == url), None)
 
 
+def quantity(record,v):
+    if 'algebraic' in v:
+        return f"{v['value']} ≈ {v['approximation']}"
+    return f"{record['tracked_bound']['symbol']} = {v['value']}"
+
+
 def label(record, v):
-    return f"{record['tracked_bound']['label']} {record['tracked_bound']['symbol']} = {v['value']}"
+    name = v.get('algebraic',{}).get('label',record['tracked_bound']['label'])
+    return f"{name} {quantity(record,v)}"
 
 
 def keywords(record):
     return ' '.join(' '.join([label(record,v),v['edition'],v['date'],v['detail'],
                     date.fromisoformat(v['date']).strftime('%d %b %Y'),
-                    v['links'].get('Hexagon','').split('/')[-1]])
+                    v['links'].get('Hexagon','').split('/')[-1]] +
+                    ([v['algebraic']['lower'],v['algebraic']['upper']] if 'algebraic' in v else []))
                     for v in record.get('bound_versions', []))
 
 
@@ -125,8 +189,9 @@ def edition_index(record):
     rows=[]
     for v in reversed(versions):
         pin=v['pin'][:12]
+        display = quantity(record,v) if 'algebraic' in v else v['value']
         rows.append(f'<li><a class="edition-link" href="#rev-{pin}">'
-                    f'<span>{escape(v["edition"])}</span> <strong>{escape(v["value"])}</strong></a>'
+                    f'<span>{escape(v["edition"])}</span> <strong>{escape(display)}</strong></a>'
                     f'<a href="{escape(v["pdf"])}">PDF</a>'
                     f'<a href="editions/{pin}.bib" download>BibTeX</a></li>')
     return ('<nav class="edition-index" aria-label="Compare editions">'
@@ -141,23 +206,44 @@ def overview(record):
     formula, = render(['$'+config['formula']+'$'])
     if not formula.startswith('<p><math') or formula.count('<math') != 1:
         raise ValueError('The bound must have a typeset formula')
+    exact = ''
+    if 'algebraic' in v:
+        data = v['algebraic']
+        lo,hi = escape(data['lower']),escape(data['upper'])
+        statement = data.get('statement')
+        theorem = (f'<a href="read/index.html#statement-{statement.replace(".","-")}">Theorem {statement}</a> · '
+                   if statement else '')
+        exact = (f'<p class="fine">{theorem}<a href="{escape(v["links"]["Exact formula"])}">Exact formula</a>'
+                 f' · <a href="{escape(v["links"]["Enclosure proof"])}">Enclosure proof</a></p>'
+                 f'<p class="fine">{lo} &lt; {escape(v["value"])} &lt; {hi}</p>')
     return (f'<div class="tracked-bound" id="bound"><div class="over">'
             f'{escape(label(record,v))} <a href="#rev-{v["pin"][:12]}">{v["edition"]}</a></div>'
-            f'{formula}<p class="fine">{escape(config["explanation"])}</p>{edition_index(record)}</div>')
+            f'{formula}<p class="fine">{escape(config["explanation"])}</p>{exact}{edition_index(record)}</div>')
 
 
 def revision(record, event):
     v = by_pin(record, event['url'])
     if not v:
         return '', ''
-    change = v['value']
+    change = quantity(record,v)
     if v['previous'] and v['previous'] != v['value']:
         change += f' (previously {v["previous"]})'
     heading = (f'<div class="bound-revision"><strong>{v["edition"]}</strong>'
-               f' · {v["change"]} · {escape(record["tracked_bound"]["symbol"])} = {escape(change)}</div>')
+               f' · {v["change"]} · {escape(change)}</div>')
     links = {**v['links'], 'BibTeX':f'editions/{v["pin"][:12]}.bib', 'Permalink':'#rev-'+v['pin'][:12]}
     nav = ' '.join(f'<a href="{escape(url)}">{key}</a>' for key,url in links.items())
-    return heading, f'<div class="bound-links">{nav}</div>'
+    archived = record.get('edition_files',{}).get(v['edition'],[])
+    supplement = ''
+    if archived:
+        parts = []
+        for item in archived:
+            path = PurePosixPath(item['file'])
+            if path.is_absolute() or '..' in path.parts or path.parent != PurePosixPath('.'):
+                raise ValueError('Expected the name of an archived supplement')
+            url = v['pdf'].rsplit('/',1)[0]+'/'+quote(str(path))
+            parts.append(f'<a href="{escape(url)}">{escape(item["label"])}</a>')
+        supplement = '<p class="fine">'+' · '.join(parts)+'</p>'
+    return heading, f'<div class="bound-links">{nav}</div>'+supplement
 
 
 def update(record,event):

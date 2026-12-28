@@ -124,9 +124,12 @@ def edition_citation(r, v):
     title = item['bound']['title']
     record = v['links'].get('Hexagon')
     key = 'Singh'+day[:4]+''.join(x.title() for x in r['slug'].split('-'))+v['edition']
+    label = bounds.label(r,v)
+    if 'algebraic' in v:
+        label = label.replace(' ≈ ', ' approximately ').replace('…', '')
     fields = dict(author='Singh, Dev Pratap', title='{'+tex(title)+'}', year=day[:4],
                   howpublished='Hexagon preprint '+record.split('/')[-1] if record else 'Preprint',
                   url=record or v['pdf'], version=v['edition'], relatedurl=v['pdf'],
-                  note=tex(bounds.label(r,v)+'. Source revision '+v['pin']+'.'))
+                  note=tex(label+'. Source revision '+v['pin']+'.'))
     return '@misc{'+key+',\n'+',\n'.join(
         f'  {name} = {{{value}}}' for name,value in fields.items())+'\n}\n'

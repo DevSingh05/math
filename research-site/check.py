@@ -103,6 +103,17 @@ for slug, row in lookup.items():
         assert b['value'] in item.get('data-key') and event['date'] in item.get('data-key')
         expected=['https://github.com/DevSingh05/math/blob/'+pin+'/'+slug+'/'+b[key]
                   for key in ('proof','checks') if key in b]
+        if 'algebraic' in b:
+            import bounds
+            approx=bounds.decimal_prefix(b)
+            expected.extend('https://github.com/DevSingh05/math/blob/'+pin+'/'+slug+'/'+b['algebraic'][key]
+                            for key in ('formula','enclosure'))
+            assert approx in node.text_content() and approx in item.get('data-key')
+            if event==events[-1]:
+                panel=page.get_element_by_id('bound')
+                assert approx in panel.text_content() and approx in item.text_content()
+                assert all(b['algebraic'][name] in panel.text_content() for name in ('lower','upper'))
+                assert all(url in panel.xpath('.//a/@href') for url in expected[-2:])
         if b.get('hexagon'):
             expected.append('https://hexagonmath.org/'+b['hexagon'])
         citation='editions/'+pin[:12]+'.bib'

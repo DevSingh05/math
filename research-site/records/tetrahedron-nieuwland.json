@@ -14,58 +14,49 @@
   "lean": "stated",
   "method": "formal",
   "result": "proof",
-  "extent": "Sharp minimum, equality case and stability with coefficient 1/20",
+  "extent": "Sharp minimum, optimal stability coefficient and both equality cases",
   "teaser": "Which tetrahedron allows the least enlargement when one copy slides through a straight tunnel in another? The regular one, uniquely up to similarity.",
-  "source_commit": "c247897f0c27691c15efa8ef834e488936dd2bef",
+  "source_commit": "0737de5419be7e9c1d364bf2957efb1781c9c384",
   "source_html": "Convex geometry · Dev Pratap Singh, 28 Dec 2026 · <a href=\"https://bence.io/research/first-hypernopert-and-sub-projects/#the-lowest-nieuwland-numbers-with-4-5-and-6-vertices\">Hervay’s four-vertex conjecture</a>",
-  "summary_html": "A regular tetrahedron allows the least enlargement when one copy slides through another without turning. Theorem 1.1 quantifies how much more room unequal edges guarantee. The Lean proof in v2 raises the stability coefficient from 1/3700 to 1/20, a 185-fold improvement.",
+  "summary_html": "The regular tetrahedron allows the least enlargement. For other shapes, the ratio of the shortest edge to the longest determines a guaranteed gain. Theorem 1.1 gives the best possible coefficient for that gain. Exactly one nonregular shape up to similarity attains the bound. It is a pyramid with an equilateral base and its apex over the centroid.",
   "label": "Minimum Nieuwland number · Theorem 1.1",
   "value_html": "2√3 − √6",
-  "note_html": "About 1.014612. Equality holds precisely for regular tetrahedra.",
+  "note_html": "About 1.014612. Only the regular tetrahedron attains this minimum.",
   "overlap": "Bence Hervay proved the value for the regular solid and conjectured the minimum. Raj Gosain and Benjamin Grimmer gave the regular passage.",
   "evidence": [
-    "The proof constructs passages near regularity and for thin tetrahedra. The remaining shapes are covered by a finite certificate with 223,374 terminal regions.",
-    "A variance argument gives the upper bound for the regular tetrahedron.",
-    "A separate computer-assisted argument gives the sharp coefficient, approximately 0.0517301123186. The sharpness argument is outside the Lean formalization."
+    "The proof combines a finite cover in squared edge lengths with explicit projections near each equality shape.",
+    "The upper bound for the extremal pyramid uses a reduction to sparse stochastic matrices."
   ],
-  "lean_scope": "Lean checks Theorem 1.1 with stability coefficient 1/20, the minimum, the equality case and the strict passage criterion.",
-  "lean_link": "https://github.com/DevSingh05/math/tree/c247897f0c27691c15efa8ef834e488936dd2bef/tetrahedron-nieuwland/v2/Lean",
+  "lean_scope": "Lean checks the sharp stability inequality, the exact coefficient and both equality cases up to similarity.",
+  "lean_link": "https://github.com/DevSingh05/math/tree/0737de5419be7e9c1d364bf2957efb1781c9c384/tetrahedron-nieuwland/v3/Lean",
   "links": [
     {
-      "label": "Sharp coefficient (PDF)",
-      "url": "https://devsingh05.github.io/math/tetrahedron-nieuwland/v2/Sharp-stability.pdf"
-    },
-    {
-      "label": "Sharp coefficient checks (ZIP)",
-      "url": "https://devsingh05.github.io/math/tetrahedron-nieuwland/v2/Sharp-stability.zip"
-    },
-    {
-      "label": "Standalone checks",
-      "url": "https://devsingh05.github.io/math/tetrahedron-nieuwland/v2/Tetrahedron-checks.zip"
+      "label": "Sharp stability in Lean",
+      "url": "https://github.com/DevSingh05/math/blob/0737de5419be7e9c1d364bf2957efb1781c9c384/tetrahedron-nieuwland/v3/Lean/SharpStability.lean"
     },
     {
       "label": "Lean supplement",
-      "url": "https://devsingh05.github.io/math/tetrahedron-nieuwland/v2/Lean-supplement.zip"
+      "url": "https://devsingh05.github.io/math/tetrahedron-nieuwland/v3/Lean-supplement.zip"
     },
     {
-      "label": "Stability theorem",
-      "url": "https://github.com/DevSingh05/math/blob/c247897f0c27691c15efa8ef834e488936dd2bef/tetrahedron-nieuwland/v2/Lean/Lower.lean"
+      "label": "Standalone checks",
+      "url": "https://devsingh05.github.io/math/tetrahedron-nieuwland/v3/Tetrahedron-checks.zip"
     },
     {
       "label": "Verification record",
-      "url": "https://github.com/DevSingh05/math/blob/c247897f0c27691c15efa8ef834e488936dd2bef/tetrahedron-nieuwland/v2/Lean/Verification.txt"
+      "url": "https://github.com/DevSingh05/math/blob/0737de5419be7e9c1d364bf2957efb1781c9c384/tetrahedron-nieuwland/v3/Lean/Verification.txt"
     },
     {
       "label": "LaTeX",
-      "url": "https://github.com/DevSingh05/math/blob/c247897f0c27691c15efa8ef834e488936dd2bef/tetrahedron-nieuwland/v2/main.tex"
+      "url": "https://github.com/DevSingh05/math/blob/0737de5419be7e9c1d364bf2957efb1781c9c384/tetrahedron-nieuwland/v3/main.tex"
     },
     {
       "label": "Source files",
-      "url": "https://github.com/DevSingh05/math/tree/c247897f0c27691c15efa8ef834e488936dd2bef/tetrahedron-nieuwland/v2"
+      "url": "https://github.com/DevSingh05/math/tree/0737de5419be7e9c1d364bf2957efb1781c9c384/tetrahedron-nieuwland/v3"
     },
     {
       "label": "Lean source",
-      "url": "https://github.com/DevSingh05/math/tree/c247897f0c27691c15efa8ef834e488936dd2bef/tetrahedron-nieuwland/v2/Lean"
+      "url": "https://github.com/DevSingh05/math/tree/0737de5419be7e9c1d364bf2957efb1781c9c384/tetrahedron-nieuwland/v3/Lean"
     }
   ],
   "history": [],
@@ -83,8 +74,20 @@
     "label": "Stability coefficient",
     "symbol": "c",
     "direction": "lower",
-    "formula": "\\nu(T)\\ge 2\\sqrt{3}-\\sqrt{6}+c(1-\\ell/d)",
-    "explanation": "Here ℓ and d are the shortest and longest edges. This history tracks the coefficient proved in Lean. The computer-assisted sharp value is reported separately below."
+    "formula": "\\nu(T)\\ge 2\\sqrt{3}-\\sqrt{6}+c_*(1-\\ell/d)",
+    "explanation": "Here ℓ and d are the shortest and longest edge lengths. Any larger coefficient would fail for the pyramid in Theorem 1.1."
   },
-  "source_subdir": "v2"
+  "source_subdir": "v3",
+  "edition_files": {
+    "v2": [
+      {
+        "label": "Computer-assisted supplement (PDF)",
+        "file": "Sharp-stability.pdf"
+      },
+      {
+        "label": "Supplement checks (ZIP)",
+        "file": "Sharp-stability.zip"
+      }
+    ]
+  }
 }

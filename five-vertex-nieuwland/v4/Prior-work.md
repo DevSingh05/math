@@ -1,0 +1,17 @@
+# Prior work and scope
+
+Review date 28 December 2026. Searches covered the original statements and proof repositories, arXiv abstracts and full text, mathematical reference entries, GitHub and Hexagon. I used variants of “five vertices”, “triangular bipyramid”, “minimum Nieuwland number”, “uniform enlargement”, “capped tetrahedron”, “oblique square pyramid”, “generic perturbation”, and the numerical candidate. I did not locate an earlier proof of the full five-vertex comparison or the exact capped interval in the material checked. Search coverage and indexing are incomplete.
+
+## What is already established
+
+- [Bence Hervay’s statement of the problem](https://bence.io/research/first-hypernopert-and-sub-projects/#the-lowest-nieuwland-numbers-with-4-5-and-6-vertices) distinguishes the evaluated solid from the minimization over all shapes. His [fixed-solid proof](https://github.com/bence-hervay/nopert-nieuwland-lean/blob/6e5b9fbf5f24845b10e50ae981332e99f04acc06/Polyhedra/Other/LowestNuTriangularBipyramid/Result.lean) is the source of the target. The [explorer](https://bence.io/nieuwland-explorer/constraints/lowest-nu-triangular-bipyramid) documents the two limiting poses. The present work uses his height parameter and exact pose data.
+- [Tom Murphy VII and contributors](https://github.com/tom7/noperts/blob/df575cc1ba80616d9adc09bfce7f7c2aaedfc0c6/proof/Minimality/FewVertices.lean) establish Rupertness for full-dimensional hulls of at most five points. Their result supplies the pointwise input for the uniform theorem in the inherited project. Their [minimality account](https://github.com/tom7/noperts/blob/df575cc1ba80616d9adc09bfce7f7c2aaedfc0c6/minimality.md) also describes the six-point case.
+- [Dev Pratap Singh’s tetrahedron paper, v3](https://devsingh05.github.io/math/results/tetrahedron-nieuwland/#rev-0737de5419be) gives the sharp four-vertex stability inequality. The five-point comparison reuses the tetrahedral obstruction and the near-degenerate and close-to-candidate results in the previous Passage project.
+
+## Nearby methods
+
+Jakob Steininger and Sergey Yurkevich developed [an algorithmic approach to the Rupert problem](https://arxiv.org/abs/2112.13754). Albin Fredriksson investigated [nonlinear optimization for the Rupert property](https://arxiv.org/abs/2210.00601). Raj Gosain and Benjamin Grimmer studied [highly optimized polyhedral passages](https://arxiv.org/abs/2509.08190), including the regular tetrahedron pose used here. Kavin Satheeskumar and Liam Benoit studied [quadratic feasibility and polar duality](https://arxiv.org/abs/2608.14912). General projection search, nonlinear optimization, finite covering and the regular pose are established tools.
+
+## What this project adds to its previous version
+
+The main additions are the compact attainment proof for five genuinely extreme vertices, the matching obstruction and passage for an inclusion interval around the regular tetrahedron, the complete square-base family at arbitrary slant, a larger local certificate, and the reduction of the original comparison to growing blocks of generic integer data. The specific thresholds, proof files and tests are recorded in the archive. No claim of first discovery follows from these searches.

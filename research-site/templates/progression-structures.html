@@ -1,5 +1,9 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<p><strong>The three-letter proof now covers every common replacement length that is a power of two.</strong> The coding strings can have different lengths. Separate proofs treat rules that change at every round and sign sequences read from Gaussian processes. These results apply without assuming positive entropy.</p>
+<div class="row"><a href="note/words/zero/index.html">Can one signing keep every progression balanced?</a><span>Eight proofs</span></div>
+<div class="row"><a href="#tile-walk">Build a word and follow its largest lead</a><span>Try changing the rule</span></div>
+<div class="row"><a href="note/words/zero/verification/index.html">Verification for individual signings</a><span>53 Lean checks</span></div>
 <p><strong>The last logarithm is gone for two neighbouring steps at positive entropy.</strong> Pick any list of indices. A family with exponentially many different words can keep the square-root bound at every index and its successor exactly when the reciprocals of the indices have finite sum.</p>
 <div class="row"><a href="note/words/walk/index.html">The exact threshold and the polynomial classification</a><span>New proof</span></div>
 <div class="row"><a href="#joint-choice">Pick a side in each of six rows</a><span>Try the graph</span></div>
@@ -117,6 +121,107 @@
 })();
 </script>
 </section>
+<section class="pairing-lab" id="tile-walk">
+<style>
+#tile-walk .moves{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+#tile-walk button[aria-pressed=true]{background:#88103f;color:#fff;border-color:#88103f}
+#tile-walk .small{font:14px/1.45 var(--sans);color:#704454}
+#tile-walk .tile-form{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:20px 0}
+#tile-walk input{width:100%;padding:0;min-width:0;accent-color:#8b1042;background:transparent;margin:8px 0 0}
+#tile-walk label{font:600 16px var(--sans);min-width:0}
+#tile-walk label b{float:right;color:#8b1042;font:600 16px var(--mono)}
+#tile-walk .plot{background:white;border:1px solid #e2d1d6;border-radius:12px;padding:10px 12px 5px}
+#tile-walk canvas{width:100%;height:160px;display:block}
+#tile-walk .numbers b{font-size:clamp(18px,4vw,24px)}
+</style>
+<div class="over">One word at a time</div>
+<h2>Changing the order changes the lead</h2>
+<p>Start with two balanced strings of signs, A and B. In each round the new A uses three copies of A and one of B. The new B uses one A and three B’s. Choose how to arrange them.</p>
+<div class="moves switches" role="group" aria-label="Order of the pieces">
+<button type="button" aria-pressed="true">Alternate</button>
+<button type="button" aria-pressed="false">Grouped</button>
+<button type="button" aria-pressed="false">Interleaved</button>
+</div>
+<p class="small" id="tile-rule"></p>
+<div class="tile-form">
+<label>Rounds <b id="tile-n">4</b><input aria-label="Rounds" type="range" id="tile-level" min="1" max="5" value="4"></label>
+<label>Step <b id="tile-d">7</b><input aria-label="Step" type="range" min="1" max="30" id="tile-step" value="7"></label>
+</div>
+<div class="numbers" aria-live="polite">
+<div>Signs in A<b id="tile-size"></b></div><div>Largest lead<b id="tile-lead"></b></div><div>Lead / √step<b id="tile-ratio"></b></div>
+</div>
+<p id="tile-example"></p>
+<div class="plot">
+<canvas id="tile-plot" role="img" aria-label="Running sum on a progression achieving the largest lead"></canvas>
+<p class="small">Each move is one sign. The line tracks the running sum on this progression.</p>
+</div>
+<div class="moves"><button type="button" id="tile-search">Best ratio through step 30</button><button type="button" id="tile-default">Reset</button></div>
+<p class="small">A begins as +−−+ +−−+ −++− and B as −++−. The calculation tests every start and length inside the current A. The infinite theorem uses a separate argument.</p>
+<p><a href="note/words/zero/index.html">What the proof rules out</a> · <a href="https://devsingh05.github.io/math/progression-structures/individual/Flexible.pdf">Changing rules (PDF)</a></p>
+<script>
+(()=>{
+ const box=document.getElementById('tile-walk'),get=s=>box.querySelector('#tile-'+s);
+ const btns=Array.from(box.querySelectorAll('.switches button')),level=get('level'),step=get('step');
+ let mode=0,curve=[0];
+ function word(){
+  let a='+--++--+-++-',b='-++-';
+  for(let j=1;j<=Number(level.value);j++){
+   if(mode===1||(mode===0&&j%2===1)) [a,b]=[a+a+a+b,a+b+b+b];
+   else [a,b]=[a+b+a+a,b+b+a+b];
+  }
+  return a;
+ }
+ function best(w,d){
+  let lead=0,start=0,count=0,sum=0;
+  for(let r=0;r<d&&r<w.length;r++){
+   let low=0,high=0,lo=r,hi=r,v=0;
+   for(let k=r;k<w.length;k+=d){
+    v+=w[k]==='+'?1:-1;
+    if(v-low>lead){lead=v-low;start=lo;count=(k-lo)/d+1;sum=lead}
+    if(high-v>lead){lead=high-v;start=hi;count=(k-hi)/d+1;sum=-lead}
+    if(v<low){low=v;lo=k+d}
+    if(v>high){high=v;hi=k+d}
+   }
+  }
+  return {lead,start,count,sum};
+ }
+ function plot(){
+  const c=get('plot'),w=c.clientWidth,h=c.clientHeight;
+  if(w<2)return;
+  const r=window.devicePixelRatio||1;
+  c.width=Math.round(r*w);c.height=Math.round(r*h);
+  const ctx=c.getContext('2d');ctx.scale(r,r);
+  const low=Math.min(...curve),high=Math.max(...curve);
+  const y=t=>14+(high-t)/(high-low||1)*(h-28),x=j=>24+j*(w-63)/(curve.length-1);
+  ctx.strokeStyle='#d6c6ce';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(24,y(0));ctx.lineTo(w-33,y(0));ctx.stroke();
+  ctx.strokeStyle='#8b1042';ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();
+  curve.forEach((v,j)=>j?ctx.lineTo(x(j),y(v)):ctx.moveTo(x(j),y(v)));ctx.stroke();
+  ctx.fillStyle='#751235';ctx.font='600 13px sans-serif';ctx.textBaseline='middle';ctx.fillText('0',6,y(0));
+  ctx.textAlign='right';ctx.fillText(String(curve.at(-1)),w-1,y(curve.at(-1)));
+ }
+ function draw(){
+  const d=Number(step.value),n=Number(level.value),w=word(),ans=best(w,d);
+  btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(mode===j)));
+  get('rule').textContent=['Odd rounds use AAAB and ABBB. Even rounds use ABAA and BBAB.','Every round uses AAAB and ABBB.','Every round uses ABAA and BBAB.'][mode];
+  get('n').textContent=n;get('d').textContent=d;get('size').textContent=w.length;get('lead').textContent=ans.lead;
+  get('ratio').textContent=(ans.lead/Math.sqrt(d)).toFixed(2);
+  get('example').textContent='Start at position '+(ans.start+1)+' and read '+ans.count+(ans.count===1?' sign':' signs')+' at step '+d+'. The '+(ans.sum>0?'plus':'minus')+' signs finish '+ans.lead+' ahead.';
+  curve=[0];for(let j=0;j<ans.count;j++)curve.push(curve.at(-1)+(w[ans.start+j*d]==='+'?1:-1));
+  plot();
+ }
+ level.addEventListener('input',draw);step.addEventListener('input',draw);
+ btns.forEach((b,j)=>b.addEventListener('click',()=>{mode=j;draw()}));
+ get('default').addEventListener('click',()=>{mode=0;level.value=4;step.value=7;draw()});
+ get('search').addEventListener('click',()=>{
+  let w=word(),a=1,l=best(w,1).lead;
+  for(let d=2;d<=30;d++){let b=best(w,d).lead;if(b*b*a>l*l*d){a=d;l=b}}
+  step.value=a;draw();
+ });
+ new ResizeObserver(plot).observe(get('plot'));draw();
+})();
+</script>
+</section>
+
 <section id="joint-choice" class="pairing-lab">
 <style>
 #joint-choice .jc-rows{display:grid;grid-template-columns:minmax(42px,.48fr) 1fr 1fr;gap:10px 12px;margin:18px 0 14px;font:600 15px/1.35 var(--sans);text-align:center;align-items:center}

@@ -126,6 +126,11 @@ def render_note(r, source, rev, page, route):
                 '<p><strong>Two further results.</strong> <a href="equal-eight/README.md">Eight letters in every replacement</a> completes the three-letter case through length eight. <a href="adjacent/README.md">Neighbouring steps</a> bounds how often two consecutive steps can both have small discrepancy under a positive entropy assumption.</p>'))
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>Exact threshold.</strong> <a href="joint/README.md">Two neighbouring steps</a> removes the previous iterated logarithm at positive entropy. <a href="joint/Zero.md">Three new tests</a> address signings with zero entropy.</p>'))
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Individual signings.</strong> <a href="individual/README.md">New proofs without a positive entropy assumption</a> cover every common power-of-two length on three letters, changing rules and Gaussian sign codings.</p>'))
+        if src in ('progression-structures/equal-eight/README.md','progression-structures/joint/Zero.md'):
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Further results.</strong> <a href="../individual/README.md">Individual signings</a> treats every power-of-two replacement length on three letters and adds two independent tests of the square-root bound.</p>'))
         if src == 'progression-structures/adjacent/README.md':
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>Update.</strong> The <a href="../joint/README.md">new two-step proof</a> removes the remaining loss in this earlier estimate. The argument below explains the limit of the previous choice of sides.</p>'))
@@ -173,6 +178,10 @@ def render_note(r, source, rev, page, route):
                     dest = main + 'words/walk/zero/'
                 if target == 'progression-structures/joint/Checks.md':
                     dest = main + 'words/walk/verification/'
+                if target == 'progression-structures/individual/README.md':
+                    dest = main + 'words/zero/'
+                if target == 'progression-structures/individual/Checks.md':
+                    dest = main + 'words/zero/verification/'
                 if routes.setdefault(dest, target) != target:
                     raise ValueError(f'Route collision for {dest}')
                 if target not in done:

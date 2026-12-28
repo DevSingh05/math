@@ -32,7 +32,7 @@ GLOBAL_NUMBERING = {BALLS, AUTO, PROGRESSION} | REED_MULLER_PAPERS | AMSART_PAPE
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
-    'sharp-inner-area': ('72', 'Sharp inner areas and Cheeger contact transitions at fixed diameter and circumradius', '28 December 2026', 'Geometry'),
+    'sharp-inner-area': ('72', 'The sharp equilateral cutoff for inner areas at fixed diameter and circumradius', '28 December 2026', 'Geometry'),
     JACOBI_TOWERS: ('71', 'Signed Jacobi indices in prime-power cyclotomic towers', '28 December 2026', 'Number theory'),
     PAIRED_SHA: ('70', 'Prescribing the full p-primary Tate–Shafarevich group in cyclic extensions', '28 December 2026', 'Number theory'),
     'square-boundary-partitions': ('69', 'A sharp aspect ratio for square partitions with bounded boundary complexity', '28 December 2026', 'Geometry'),

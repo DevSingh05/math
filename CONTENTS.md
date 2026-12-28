@@ -75,3 +75,4 @@
 | 69 | [A sharp aspect ratio for square partitions with bounded boundary complexity](https://devsingh05.github.io/math/results/square-boundary-partitions/) | Geometry / Combinatorics | Proof | Exact certificates | Related prior work |
 | 70 | [Prescribing the full p-primary Tate–Shafarevich group](https://devsingh05.github.io/math/results/paired-sha/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
 | 71 | [Signed Jacobi indices in prime-power towers](https://devsingh05.github.io/math/results/jacobi-towers/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
+| 72 | [Sharp inner areas at fixed diameter and circumradius near the disk](https://devsingh05.github.io/math/results/sharp-inner-area/) | Geometry / Analysis | Proof | Lean 4 · selected steps | Related prior work |

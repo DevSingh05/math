@@ -1,0 +1,349 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=26mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+\usepackage{tikz}
+\definecolor{ochre}{HTML}{F6DFB7}
+\definecolor{jade}{HTML}{AFDCD3}
+\definecolor{ice}{HTML}{DBEBF6}
+\hypersetup{pdftitle={A sharp aspect ratio for square partitions with bounded boundary complexity}}
+\title[Circularity of square partitions]{A sharp aspect ratio for square partitions with bounded boundary complexity}
+\subjclass[2020]{Primary 52C20, Secondary 52A40, 68U05}
+\keywords{convex partition, square, aspect ratio, bicentric hexagon, Poncelet porism}
+\begin{document}
+\begin{abstract}
+Consider partitions of a square into finitely many convex polygons. Each side may meet at most six pieces in intervals of positive length, and each such piece may have at most six edges. We determine the minimum possible maximum ratio of enclosing radius to inradius. It lies between $1.29832127879608$ and $1.29832127879609$ and is attained by a partition into 92 pieces. A displacement inequality for the centers of two nested disks with a hexagon between them gives two linear bounds on the half-angle cotangents of a boundary piece. Propagating these bounds from both ends of a square side proves optimality. The equality construction joins two types of bicentric hexagons to a corner pentagon.
+\end{abstract}
+\maketitle
+
+\section{The boundary restrictions}
+For a compact convex polygon $P$ of positive area let $\gamma(P)$ be the radius of its smallest enclosing disk divided by the radius of its largest inscribed disk. A partition of a square is a finite family of such polygons with disjoint interiors and union the square. We minimize the largest $\gamma(P)$ among its pieces. A vertex of one piece may lie inside an edge of another.
+
+A \emph{boundary piece} meets some square side in a segment of positive length. On each square side we count the pieces meeting it in such segments, including the corner pieces. An edge of a polygon is a maximal straight segment in its boundary.
+
+\begin{theorem}\label{thm:main}
+Suppose that each square side meets at most six pieces in segments of positive length and that each boundary piece has at most six edges. The minimum of the largest aspect ratio is the number $R$ defined in Proposition~\ref{prop:root}, with
+\[
+  1.29832127879608 < R < 1.29832127879609 .
+\]
+A partition into 92 pieces attains this minimum. The lower bound imposes no limit on the number of interior pieces or their numbers of edges.
+\end{theorem}
+
+Damian and O'Rourke \cite[Section 5.2, Fig.~16]{DO} exhibited a 92-piece layout with four corner pentagons and four hexagons between the corners on each side. They reported $1.29950$ and separately stated, without proof, a lower bound of $1.29625$ for a hexagonal boundary with no specified limit on the number of pieces per side. Obermaier and Wagner \cite[Section III.B]{OW} explored the layout by evolutionary search.
+
+Kriebel \cite[first construction]{Kriebel} optimized this layout and certified a rational partition with ratio below $649161/500000=1.298322$. The numerical objective reported there, $1.2983212787961154$, already predicts our value to high precision. Our contribution is to prove the exact minimum over the entire class of Theorem~\ref{thm:main} and to attain it. Our lower bound requires neither symmetry nor any prescribed incidences in the interior.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=4.25cm,y=4.25cm,line width=0.38pt,line join=round]
+\filldraw[draw=link,fill=ochre] (0.6078684,1.0000000) -- (0.5518151,0.6885239) -- (0.6885239,0.5518151) -- (1.0000000,0.6078684) -- (1.0000000,1.0000000) -- cycle;
+\filldraw[draw=link,fill=ochre] (0.6078684,-1.0000000) -- (0.5518151,-0.6885239) -- (0.6885239,-0.5518151) -- (1.0000000,-0.6078684) -- (1.0000000,-1.0000000) -- cycle;
+\filldraw[draw=link,fill=ochre] (-0.6078684,1.0000000) -- (-0.5518151,0.6885239) -- (-0.6885239,0.5518151) -- (-1.0000000,0.6078684) -- (-1.0000000,1.0000000) -- cycle;
+\filldraw[draw=link,fill=ochre] (-0.6078684,-1.0000000) -- (-0.5518151,-0.6885239) -- (-0.6885239,-0.5518151) -- (-1.0000000,-0.6078684) -- (-1.0000000,-1.0000000) -- cycle;
+\filldraw[draw=link,fill=jade] (0.6078684,1.0000000) -- (0.2626365,1.0000000) -- (0.2354652,0.7883798) -- (0.2990430,0.7027414) -- (0.3826277,0.6608698) -- (0.5518151,0.6885239) -- cycle;
+\filldraw[draw=link,fill=jade] (0.6078684,-1.0000000) -- (0.2626365,-1.0000000) -- (0.2354652,-0.7883798) -- (0.2990430,-0.7027414) -- (0.3826277,-0.6608698) -- (0.5518151,-0.6885239) -- cycle;
+\filldraw[draw=link,fill=jade] (-0.6078684,1.0000000) -- (-0.2626365,1.0000000) -- (-0.2354652,0.7883798) -- (-0.2990430,0.7027414) -- (-0.3826277,0.6608698) -- (-0.5518151,0.6885239) -- cycle;
+\filldraw[draw=link,fill=jade] (-0.6078684,-1.0000000) -- (-0.2626365,-1.0000000) -- (-0.2354652,-0.7883798) -- (-0.2990430,-0.7027414) -- (-0.3826277,-0.6608698) -- (-0.5518151,-0.6885239) -- cycle;
+\filldraw[draw=link,fill=jade] (1.0000000,0.6078684) -- (1.0000000,0.2626365) -- (0.7883798,0.2354652) -- (0.7027414,0.2990430) -- (0.6608698,0.3826277) -- (0.6885239,0.5518151) -- cycle;
+\filldraw[draw=link,fill=jade] (1.0000000,-0.6078684) -- (1.0000000,-0.2626365) -- (0.7883798,-0.2354652) -- (0.7027414,-0.2990430) -- (0.6608698,-0.3826277) -- (0.6885239,-0.5518151) -- cycle;
+\filldraw[draw=link,fill=jade] (-1.0000000,0.6078684) -- (-1.0000000,0.2626365) -- (-0.7883798,0.2354652) -- (-0.7027414,0.2990430) -- (-0.6608698,0.3826277) -- (-0.6885239,0.5518151) -- cycle;
+\filldraw[draw=link,fill=jade] (-1.0000000,-0.6078684) -- (-1.0000000,-0.2626365) -- (-0.7883798,-0.2354652) -- (-0.7027414,-0.2990430) -- (-0.6608698,-0.3826277) -- (-0.6885239,-0.5518151) -- cycle;
+\filldraw[draw=link,fill=white] (0.6885239,0.5518151) -- (0.5518151,0.6885239) -- (0.3826277,0.6608698) -- (0.3511250,0.5598050) -- (0.3649720,0.4406140) -- (0.4406140,0.3649720) -- (0.5598050,0.3511250) -- (0.6608698,0.3826277) -- cycle;
+\filldraw[draw=link,fill=white] (0.6885239,-0.5518151) -- (0.5518151,-0.6885239) -- (0.3826277,-0.6608698) -- (0.3511250,-0.5598050) -- (0.3649720,-0.4406140) -- (0.4406140,-0.3649720) -- (0.5598050,-0.3511250) -- (0.6608698,-0.3826277) -- cycle;
+\filldraw[draw=link,fill=white] (-0.6885239,0.5518151) -- (-0.5518151,0.6885239) -- (-0.3826277,0.6608698) -- (-0.3511250,0.5598050) -- (-0.3649720,0.4406140) -- (-0.4406140,0.3649720) -- (-0.5598050,0.3511250) -- (-0.6608698,0.3826277) -- cycle;
+\filldraw[draw=link,fill=white] (-0.6885239,-0.5518151) -- (-0.5518151,-0.6885239) -- (-0.3826277,-0.6608698) -- (-0.3511250,-0.5598050) -- (-0.3649720,-0.4406140) -- (-0.4406140,-0.3649720) -- (-0.5598050,-0.3511250) -- (-0.6608698,-0.3826277) -- cycle;
+\filldraw[draw=link,fill=white] (0.2990430,0.7027414) -- (0.2354652,0.7883798) -- (0.1338993,0.7497346) -- (0.1316420,0.6821540) -- (0.1698700,0.6377020) -- (0.2369790,0.6371460) -- cycle;
+\filldraw[draw=link,fill=white] (0.2990430,-0.7027414) -- (0.2354652,-0.7883798) -- (0.1338993,-0.7497346) -- (0.1316420,-0.6821540) -- (0.1698700,-0.6377020) -- (0.2369790,-0.6371460) -- cycle;
+\filldraw[draw=link,fill=white] (-0.2990430,0.7027414) -- (-0.2354652,0.7883798) -- (-0.1338993,0.7497346) -- (-0.1316420,0.6821540) -- (-0.1698700,0.6377020) -- (-0.2369790,0.6371460) -- cycle;
+\filldraw[draw=link,fill=white] (-0.2990430,-0.7027414) -- (-0.2354652,-0.7883798) -- (-0.1338993,-0.7497346) -- (-0.1316420,-0.6821540) -- (-0.1698700,-0.6377020) -- (-0.2369790,-0.6371460) -- cycle;
+\filldraw[draw=link,fill=white] (0.7027414,0.2990430) -- (0.7883798,0.2354652) -- (0.7497346,0.1338993) -- (0.6821540,0.1316420) -- (0.6377020,0.1698700) -- (0.6371460,0.2369790) -- cycle;
+\filldraw[draw=link,fill=white] (0.7027414,-0.2990430) -- (0.7883798,-0.2354652) -- (0.7497346,-0.1338993) -- (0.6821540,-0.1316420) -- (0.6377020,-0.1698700) -- (0.6371460,-0.2369790) -- cycle;
+\filldraw[draw=link,fill=white] (-0.7027414,0.2990430) -- (-0.7883798,0.2354652) -- (-0.7497346,0.1338993) -- (-0.6821540,0.1316420) -- (-0.6377020,0.1698700) -- (-0.6371460,0.2369790) -- cycle;
+\filldraw[draw=link,fill=white] (-0.7027414,-0.2990430) -- (-0.7883798,-0.2354652) -- (-0.7497346,-0.1338993) -- (-0.6821540,-0.1316420) -- (-0.6377020,-0.1698700) -- (-0.6371460,-0.2369790) -- cycle;
+\filldraw[draw=link,fill=white] (0.2990430,0.7027414) -- (0.2369790,0.6371460) -- (0.2621860,0.5693970) -- (0.3511250,0.5598050) -- (0.3826277,0.6608698) -- cycle;
+\filldraw[draw=link,fill=white] (0.2990430,-0.7027414) -- (0.2369790,-0.6371460) -- (0.2621860,-0.5693970) -- (0.3511250,-0.5598050) -- (0.3826277,-0.6608698) -- cycle;
+\filldraw[draw=link,fill=white] (-0.2990430,0.7027414) -- (-0.2369790,0.6371460) -- (-0.2621860,0.5693970) -- (-0.3511250,0.5598050) -- (-0.3826277,0.6608698) -- cycle;
+\filldraw[draw=link,fill=white] (-0.2990430,-0.7027414) -- (-0.2369790,-0.6371460) -- (-0.2621860,-0.5693970) -- (-0.3511250,-0.5598050) -- (-0.3826277,-0.6608698) -- cycle;
+\filldraw[draw=link,fill=white] (0.7027414,0.2990430) -- (0.6371460,0.2369790) -- (0.5693970,0.2621860) -- (0.5598050,0.3511250) -- (0.6608698,0.3826277) -- cycle;
+\filldraw[draw=link,fill=white] (0.7027414,-0.2990430) -- (0.6371460,-0.2369790) -- (0.5693970,-0.2621860) -- (0.5598050,-0.3511250) -- (0.6608698,-0.3826277) -- cycle;
+\filldraw[draw=link,fill=white] (-0.7027414,0.2990430) -- (-0.6371460,0.2369790) -- (-0.5693970,0.2621860) -- (-0.5598050,0.3511250) -- (-0.6608698,0.3826277) -- cycle;
+\filldraw[draw=link,fill=white] (-0.7027414,-0.2990430) -- (-0.6371460,-0.2369790) -- (-0.5693970,-0.2621860) -- (-0.5598050,-0.3511250) -- (-0.6608698,-0.3826277) -- cycle;
+\filldraw[draw=link,fill=ice] (0.2354652,0.7883798) -- (0.2626365,1.0000000) -- (0.0000000,1.0000000) -- (0.0000000,0.8186128) -- (0.0692610,0.7622734) -- (0.1338993,0.7497346) -- cycle;
+\filldraw[draw=link,fill=ice] (0.2354652,-0.7883798) -- (0.2626365,-1.0000000) -- (0.0000000,-1.0000000) -- (0.0000000,-0.8186128) -- (0.0692610,-0.7622734) -- (0.1338993,-0.7497346) -- cycle;
+\filldraw[draw=link,fill=ice] (-0.2354652,0.7883798) -- (-0.2626365,1.0000000) -- (-0.0000000,1.0000000) -- (-0.0000000,0.8186128) -- (-0.0692610,0.7622734) -- (-0.1338993,0.7497346) -- cycle;
+\filldraw[draw=link,fill=ice] (-0.2354652,-0.7883798) -- (-0.2626365,-1.0000000) -- (-0.0000000,-1.0000000) -- (-0.0000000,-0.8186128) -- (-0.0692610,-0.7622734) -- (-0.1338993,-0.7497346) -- cycle;
+\filldraw[draw=link,fill=ice] (0.7883798,0.2354652) -- (1.0000000,0.2626365) -- (1.0000000,0.0000000) -- (0.8186128,0.0000000) -- (0.7622734,0.0692610) -- (0.7497346,0.1338993) -- cycle;
+\filldraw[draw=link,fill=ice] (0.7883798,-0.2354652) -- (1.0000000,-0.2626365) -- (1.0000000,-0.0000000) -- (0.8186128,-0.0000000) -- (0.7622734,-0.0692610) -- (0.7497346,-0.1338993) -- cycle;
+\filldraw[draw=link,fill=ice] (-0.7883798,0.2354652) -- (-1.0000000,0.2626365) -- (-1.0000000,0.0000000) -- (-0.8186128,0.0000000) -- (-0.7622734,0.0692610) -- (-0.7497346,0.1338993) -- cycle;
+\filldraw[draw=link,fill=ice] (-0.7883798,-0.2354652) -- (-1.0000000,-0.2626365) -- (-1.0000000,-0.0000000) -- (-0.8186128,-0.0000000) -- (-0.7622734,-0.0692610) -- (-0.7497346,-0.1338993) -- cycle;
+\filldraw[draw=link,fill=white] (-0.0692610,0.7622734) -- (-0.0446240,0.7031190) -- (0.0000000,0.6809270) -- (0.0446240,0.7031190) -- (0.0692610,0.7622734) -- (0.0000000,0.8186128) -- cycle;
+\filldraw[draw=link,fill=white] (-0.0692610,-0.7622734) -- (-0.0446240,-0.7031190) -- (0.0000000,-0.6809270) -- (0.0446240,-0.7031190) -- (0.0692610,-0.7622734) -- (0.0000000,-0.8186128) -- cycle;
+\filldraw[draw=link,fill=white] (0.7622734,-0.0692610) -- (0.7031190,-0.0446240) -- (0.6809270,0.0000000) -- (0.7031190,0.0446240) -- (0.7622734,0.0692610) -- (0.8186128,0.0000000) -- cycle;
+\filldraw[draw=link,fill=white] (-0.7622734,-0.0692610) -- (-0.7031190,-0.0446240) -- (-0.6809270,0.0000000) -- (-0.7031190,0.0446240) -- (-0.7622734,0.0692610) -- (-0.8186128,0.0000000) -- cycle;
+\filldraw[draw=link,fill=white] (0.0692610,0.7622734) -- (0.0446240,0.7031190) -- (0.0813170,0.6692970) -- (0.1316420,0.6821540) -- (0.1338993,0.7497346) -- cycle;
+\filldraw[draw=link,fill=white] (0.0692610,-0.7622734) -- (0.0446240,-0.7031190) -- (0.0813170,-0.6692970) -- (0.1316420,-0.6821540) -- (0.1338993,-0.7497346) -- cycle;
+\filldraw[draw=link,fill=white] (-0.0692610,0.7622734) -- (-0.0446240,0.7031190) -- (-0.0813170,0.6692970) -- (-0.1316420,0.6821540) -- (-0.1338993,0.7497346) -- cycle;
+\filldraw[draw=link,fill=white] (-0.0692610,-0.7622734) -- (-0.0446240,-0.7031190) -- (-0.0813170,-0.6692970) -- (-0.1316420,-0.6821540) -- (-0.1338993,-0.7497346) -- cycle;
+\filldraw[draw=link,fill=white] (0.7622734,0.0692610) -- (0.7031190,0.0446240) -- (0.6692970,0.0813170) -- (0.6821540,0.1316420) -- (0.7497346,0.1338993) -- cycle;
+\filldraw[draw=link,fill=white] (0.7622734,-0.0692610) -- (0.7031190,-0.0446240) -- (0.6692970,-0.0813170) -- (0.6821540,-0.1316420) -- (0.7497346,-0.1338993) -- cycle;
+\filldraw[draw=link,fill=white] (-0.7622734,0.0692610) -- (-0.7031190,0.0446240) -- (-0.6692970,0.0813170) -- (-0.6821540,0.1316420) -- (-0.7497346,0.1338993) -- cycle;
+\filldraw[draw=link,fill=white] (-0.7622734,-0.0692610) -- (-0.7031190,-0.0446240) -- (-0.6692970,-0.0813170) -- (-0.6821540,-0.1316420) -- (-0.7497346,-0.1338993) -- cycle;
+\filldraw[draw=link,fill=white] (0.2369790,0.6371460) -- (0.1698700,0.6377020) -- (0.1312480,0.5733340) -- (0.2010140,0.5122180) -- (0.2621860,0.5693970) -- cycle;
+\filldraw[draw=link,fill=white] (0.2369790,-0.6371460) -- (0.1698700,-0.6377020) -- (0.1312480,-0.5733340) -- (0.2010140,-0.5122180) -- (0.2621860,-0.5693970) -- cycle;
+\filldraw[draw=link,fill=white] (-0.2369790,0.6371460) -- (-0.1698700,0.6377020) -- (-0.1312480,0.5733340) -- (-0.2010140,0.5122180) -- (-0.2621860,0.5693970) -- cycle;
+\filldraw[draw=link,fill=white] (-0.2369790,-0.6371460) -- (-0.1698700,-0.6377020) -- (-0.1312480,-0.5733340) -- (-0.2010140,-0.5122180) -- (-0.2621860,-0.5693970) -- cycle;
+\filldraw[draw=link,fill=white] (0.6371460,0.2369790) -- (0.6377020,0.1698700) -- (0.5733340,0.1312480) -- (0.5122180,0.2010140) -- (0.5693970,0.2621860) -- cycle;
+\filldraw[draw=link,fill=white] (0.6371460,-0.2369790) -- (0.6377020,-0.1698700) -- (0.5733340,-0.1312480) -- (0.5122180,-0.2010140) -- (0.5693970,-0.2621860) -- cycle;
+\filldraw[draw=link,fill=white] (-0.6371460,0.2369790) -- (-0.6377020,0.1698700) -- (-0.5733340,0.1312480) -- (-0.5122180,0.2010140) -- (-0.5693970,0.2621860) -- cycle;
+\filldraw[draw=link,fill=white] (-0.6371460,-0.2369790) -- (-0.6377020,-0.1698700) -- (-0.5733340,-0.1312480) -- (-0.5122180,-0.2010140) -- (-0.5693970,-0.2621860) -- cycle;
+\filldraw[draw=link,fill=white] (0.2621860,0.5693970) -- (0.2010140,0.5122180) -- (0.2464600,0.4122140) -- (0.3649720,0.4406140) -- (0.3511250,0.5598050) -- cycle;
+\filldraw[draw=link,fill=white] (0.2621860,-0.5693970) -- (0.2010140,-0.5122180) -- (0.2464600,-0.4122140) -- (0.3649720,-0.4406140) -- (0.3511250,-0.5598050) -- cycle;
+\filldraw[draw=link,fill=white] (-0.2621860,0.5693970) -- (-0.2010140,0.5122180) -- (-0.2464600,0.4122140) -- (-0.3649720,0.4406140) -- (-0.3511250,0.5598050) -- cycle;
+\filldraw[draw=link,fill=white] (-0.2621860,-0.5693970) -- (-0.2010140,-0.5122180) -- (-0.2464600,-0.4122140) -- (-0.3649720,-0.4406140) -- (-0.3511250,-0.5598050) -- cycle;
+\filldraw[draw=link,fill=white] (0.5693970,0.2621860) -- (0.5122180,0.2010140) -- (0.4122140,0.2464600) -- (0.4406140,0.3649720) -- (0.5598050,0.3511250) -- cycle;
+\filldraw[draw=link,fill=white] (0.5693970,-0.2621860) -- (0.5122180,-0.2010140) -- (0.4122140,-0.2464600) -- (0.4406140,-0.3649720) -- (0.5598050,-0.3511250) -- cycle;
+\filldraw[draw=link,fill=white] (-0.5693970,0.2621860) -- (-0.5122180,0.2010140) -- (-0.4122140,0.2464600) -- (-0.4406140,0.3649720) -- (-0.5598050,0.3511250) -- cycle;
+\filldraw[draw=link,fill=white] (-0.5693970,-0.2621860) -- (-0.5122180,-0.2010140) -- (-0.4122140,-0.2464600) -- (-0.4406140,-0.3649720) -- (-0.5598050,-0.3511250) -- cycle;
+\filldraw[draw=link,fill=white] (0.0446240,0.7031190) -- (0.0000000,0.6809270) -- (0.0000000,0.6259750) -- (0.0647430,0.6129630) -- (0.0813170,0.6692970) -- cycle;
+\filldraw[draw=link,fill=white] (0.0446240,-0.7031190) -- (0.0000000,-0.6809270) -- (0.0000000,-0.6259750) -- (0.0647430,-0.6129630) -- (0.0813170,-0.6692970) -- cycle;
+\filldraw[draw=link,fill=white] (-0.0446240,0.7031190) -- (-0.0000000,0.6809270) -- (-0.0000000,0.6259750) -- (-0.0647430,0.6129630) -- (-0.0813170,0.6692970) -- cycle;
+\filldraw[draw=link,fill=white] (-0.0446240,-0.7031190) -- (-0.0000000,-0.6809270) -- (-0.0000000,-0.6259750) -- (-0.0647430,-0.6129630) -- (-0.0813170,-0.6692970) -- cycle;
+\filldraw[draw=link,fill=white] (0.7031190,0.0446240) -- (0.6809270,0.0000000) -- (0.6259750,0.0000000) -- (0.6129630,0.0647430) -- (0.6692970,0.0813170) -- cycle;
+\filldraw[draw=link,fill=white] (0.7031190,-0.0446240) -- (0.6809270,-0.0000000) -- (0.6259750,-0.0000000) -- (0.6129630,-0.0647430) -- (0.6692970,-0.0813170) -- cycle;
+\filldraw[draw=link,fill=white] (-0.7031190,0.0446240) -- (-0.6809270,0.0000000) -- (-0.6259750,0.0000000) -- (-0.6129630,0.0647430) -- (-0.6692970,0.0813170) -- cycle;
+\filldraw[draw=link,fill=white] (-0.7031190,-0.0446240) -- (-0.6809270,-0.0000000) -- (-0.6259750,-0.0000000) -- (-0.6129630,-0.0647430) -- (-0.6692970,-0.0813170) -- cycle;
+\filldraw[draw=link,fill=white] (0.0813170,0.6692970) -- (0.0647430,0.6129630) -- (0.1312480,0.5733340) -- (0.1698700,0.6377020) -- (0.1316420,0.6821540) -- cycle;
+\filldraw[draw=link,fill=white] (0.0813170,-0.6692970) -- (0.0647430,-0.6129630) -- (0.1312480,-0.5733340) -- (0.1698700,-0.6377020) -- (0.1316420,-0.6821540) -- cycle;
+\filldraw[draw=link,fill=white] (-0.0813170,0.6692970) -- (-0.0647430,0.6129630) -- (-0.1312480,0.5733340) -- (-0.1698700,0.6377020) -- (-0.1316420,0.6821540) -- cycle;
+\filldraw[draw=link,fill=white] (-0.0813170,-0.6692970) -- (-0.0647430,-0.6129630) -- (-0.1312480,-0.5733340) -- (-0.1698700,-0.6377020) -- (-0.1316420,-0.6821540) -- cycle;
+\filldraw[draw=link,fill=white] (0.6692970,0.0813170) -- (0.6129630,0.0647430) -- (0.5733340,0.1312480) -- (0.6377020,0.1698700) -- (0.6821540,0.1316420) -- cycle;
+\filldraw[draw=link,fill=white] (0.6692970,-0.0813170) -- (0.6129630,-0.0647430) -- (0.5733340,-0.1312480) -- (0.6377020,-0.1698700) -- (0.6821540,-0.1316420) -- cycle;
+\filldraw[draw=link,fill=white] (-0.6692970,0.0813170) -- (-0.6129630,0.0647430) -- (-0.5733340,0.1312480) -- (-0.6377020,0.1698700) -- (-0.6821540,0.1316420) -- cycle;
+\filldraw[draw=link,fill=white] (-0.6692970,-0.0813170) -- (-0.6129630,-0.0647430) -- (-0.5733340,-0.1312480) -- (-0.6377020,-0.1698700) -- (-0.6821540,-0.1316420) -- cycle;
+\filldraw[draw=link,fill=white] (0.4406140,0.3649720) -- (0.3649720,0.4406140) -- (0.2464600,0.4122140) -- (0.2465000,0.2465000) -- (0.4122140,0.2464600) -- cycle;
+\filldraw[draw=link,fill=white] (0.4406140,-0.3649720) -- (0.3649720,-0.4406140) -- (0.2464600,-0.4122140) -- (0.2465000,-0.2465000) -- (0.4122140,-0.2464600) -- cycle;
+\filldraw[draw=link,fill=white] (-0.4406140,0.3649720) -- (-0.3649720,0.4406140) -- (-0.2464600,0.4122140) -- (-0.2465000,0.2465000) -- (-0.4122140,0.2464600) -- cycle;
+\filldraw[draw=link,fill=white] (-0.4406140,-0.3649720) -- (-0.3649720,-0.4406140) -- (-0.2464600,-0.4122140) -- (-0.2465000,-0.2465000) -- (-0.4122140,-0.2464600) -- cycle;
+\filldraw[draw=link,fill=white] (0.0647430,0.6129630) -- (0.0000000,0.6259750) -- (-0.0647430,0.6129630) -- (-0.1312480,0.5733340) -- (-0.2010140,0.5122180) -- (-0.2464600,0.4122140) -- (-0.2465000,0.2465000) -- (0.0000000,0.0000000) -- (0.2465000,0.2465000) -- (0.2464600,0.4122140) -- (0.2010140,0.5122180) -- (0.1312480,0.5733340) -- cycle;
+\filldraw[draw=link,fill=white] (0.0647430,-0.6129630) -- (0.0000000,-0.6259750) -- (-0.0647430,-0.6129630) -- (-0.1312480,-0.5733340) -- (-0.2010140,-0.5122180) -- (-0.2464600,-0.4122140) -- (-0.2465000,-0.2465000) -- (0.0000000,-0.0000000) -- (0.2465000,-0.2465000) -- (0.2464600,-0.4122140) -- (0.2010140,-0.5122180) -- (0.1312480,-0.5733340) -- cycle;
+\filldraw[draw=link,fill=white] (0.6129630,0.0647430) -- (0.6259750,0.0000000) -- (0.6129630,-0.0647430) -- (0.5733340,-0.1312480) -- (0.5122180,-0.2010140) -- (0.4122140,-0.2464600) -- (0.2465000,-0.2465000) -- (0.0000000,0.0000000) -- (0.2465000,0.2465000) -- (0.4122140,0.2464600) -- (0.5122180,0.2010140) -- (0.5733340,0.1312480) -- cycle;
+\filldraw[draw=link,fill=white] (-0.6129630,0.0647430) -- (-0.6259750,0.0000000) -- (-0.6129630,-0.0647430) -- (-0.5733340,-0.1312480) -- (-0.5122180,-0.2010140) -- (-0.4122140,-0.2464600) -- (-0.2465000,-0.2465000) -- (-0.0000000,0.0000000) -- (-0.2465000,0.2465000) -- (-0.4122140,0.2464600) -- (-0.5122180,0.2010140) -- (-0.5733340,0.1312480) -- cycle;
+\draw[draw=link,line width=0.75pt] (-1,-1) rectangle (1,1);
+\node[text=link] at (0.787,0.793) {$A$};
+\node[text=link] at (0.413,0.832) {$B$};
+\node[text=link] at (0.125,0.88) {$C$};
+\end{tikzpicture}
+\caption{An attaining partition. From the upper right corner to the midpoint, the boundary pieces are a pentagon $A$ and two bicentric hexagons $B,C$. The 72 unshaded pieces have ratios below $1.29$.}\label{fig:square}
+\end{figure}
+
+The restrictions matter even for 92 pieces. Kish \cite[Theorem 2]{Kish} gives a 92-piece partition of ratio at most $1.295724179$. Its certificate \cite{KishData} has, on each side, two pentagons, two hexagons and two octagons. In the unrestricted problem \cite{TOPP}, Kish \cite[Theorem 1]{Kish} proves that the infimum is $1.28868446\ldots$ and is unattained. Theorem~\ref{thm:main} concerns the more restrictive class above.
+
+Our argument starts from the boundary angles studied in \cite[Section 5.3]{DO}. Kriebel \cite[first theory report, Section 2]{Kriebel} treats corner pieces without assuming that an inscribed disk touches the square side. His second report uses the edge count to bound the displacement of the two disk centers, and his third gives a supporting inequality for unequal endpoint angles \cite{KriebelFurther}. Kish \cite[Lemmas 4 and 5]{Kish} uses supporting lines and a weighted sum of disk inequalities. Here we incorporate the edge bound through a sharp constraint on the distance between the disk centers. Two different choices of supporting directions then suffice for all chains of the allowed lengths.
+
+\section{A displacement bound for six edges}
+The equality case below is the classical bicentric hexagon relation of Fuss together with Poncelet's closure theorem \cite[Section 1, equation (1.2)]{Radic}. We give a direct proof that includes the inequality for polygons with at most six edges. Set $f(x)=\sqrt{1-x^{-2}}$ for $x>1$.
+
+\begin{lemma}\label{lem:displacement}
+Let a disk of radius one lie inside a disk of radius $\rho$, where $1.29<\rho<1.30$. Write $D$ for the distance between their centers. If a convex polygon of at most six edges contains the first disk and lies in the second, then $D<\rho-1$ and
+\[
+ f(\rho-D)+f(\rho+D)\ge 1 .
+\]
+Conversely, if $D<\rho-1$ and the displayed sum equals one, then from every point of the outer circle six successive counterclockwise chords tangent to the inner disk form a closed convex hexagon.
+\end{lemma}
+\begin{proof}
+If the disks touched internally, an edge through their contact point would have to follow the common tangent, impossible inside the outer disk. Take the centers of the outer and inner disks to be $0$ and $(D,0)$. The origin is interior to the inner disk. Extend the polygon vertices radially to the outer circle. Their rays still surround the origin, so the new convex hull contains the origin and therefore every old vertex. The successive angular gaps are less than $\pi$.
+
+For a starting angle $x$ let $y=T(x)$ be the angle of the tangent endpoint with $x<y<x+\pi$ and the inner disk to the left of the oriented chord. From a fixed starting point the chord direction turns monotonically as its endpoint advances. The disk subtends a single interval of directions, so the permitted steps end precisely at this tangent. Put $m=(x+y)/2$ and $z=(y-x)/2$. The tangent equation is
+\[
+ \rho\cos z-D\cos m=1 .
+\]
+The distances to the tangency point from the two endpoints are $\rho\sin z-D\sin m$ and $\rho\sin z+D\sin m$, respectively. Both are positive. Differentiation gives
+\[
+ T'(x)=\frac{\rho\sin z+D\sin m}{\rho\sin z-D\sin m}
+       =\frac{w(y)}{w(x)},\qquad
+ w(x)=\sqrt{\rho^2+D^2-2\rho D\cos x-1}.
+\]
+Consequently the integral of $1/w$ from $x$ to $T(x)$ is a positive constant $J$. Each permitted chord accounts for an integral at most $J$. When the polygon exists the integral around the circle is at most $6J$, and reflection gives at most $3J$ on the upper half.
+
+Take a forward tangent from angle $0$ to $2b$ and a backward tangent from $\pi$ to $\pi-2c$. Their equations give
+\[
+ b=\arccos\frac{1}{\rho-D},\qquad c=\arccos\frac{1}{\rho+D}.
+\]
+Concavity of $x\mapsto\arccos(1/x)$ for $x>1$ gives $b+c\le 2\arccos(1/\rho)<\pi/2$. The remaining arc between these two steps has integral at most $J$, so its chord is permitted. Its signed distance from the inner center is
+\[
+ \rho\sin(b+c)+D\sin(b-c)=\sin b+\sin c=f(\rho-D)+f(\rho+D).
+\]
+This proves the inequality. Conversely, when the sum equals one, the intervening chord is tangent. The upper half has integral exactly $3J$ and the full circle $6J$. Hence six tangent steps from any starting point travel exactly once around the circle. Their chords bound the desired hexagon.
+\end{proof}
+
+\section{The constant and its two support inequalities}
+For $u,v>0$ with $(u+v)/2<R$ write
+\[
+ p=\sqrt{2}R-1,\qquad s=\frac{u+v}{2},\qquad Y=\sqrt{R^2-s^2},
+ \qquad F(R,d,u,v)=\frac{(u-v)^2}{4}+(1-Y)^2-d^2 .
+\]
+Geometrically, $F=0$ means that a unit disk centered at $(u,1)$ and a disk of radius $R$ centered at $(s,Y)$ have center distance $d$. The segment from $(0,0)$ to $(u+v,0)$ touches the first disk and has both endpoints on the second circle.
+
+\begin{proposition}\label{prop:root}
+The system
+\[
+ f(R-d)+f(R+d)=1,\qquad F(R,d,1/t,1)=0,\qquad F(R,d,1/p,t)=0
+\]
+has a unique solution in the box
+\[
+\begin{aligned}
+ 1.29832127879608 &< R < 1.29832127879609,\\
+ 0.27093848750490 &< d < 0.27093848750493,\\
+ 0.87981248844470 &< t < 0.87981248844490 .
+\end{aligned}
+\]
+For this value of $R$, the center distance in Lemma~\ref{lem:displacement} with $\rho=R$ is at most $d$ whenever the polygon exists.
+\end{proposition}
+\begin{proof}
+The sum in the first equation decreases strictly with $d>0$ by strict concavity of $f$, and increases with $R$. Thus the first root $d(R)$ is continuous and increasing. The displacement assertion follows at once from the lemma. For the two pairs $(u,v)$ in the system the box gives $0<Y<1$ and
+\[
+ F_u=s/Y-v>0,\qquad F_v=s/Y-u>0,\qquad
+ F_R=-2R(1-Y)/Y<0,\qquad F_d=-2d<0 .
+\]
+The second root $t(R)$ is therefore continuous and decreasing. Since $p$ increases, the last left side decreases strictly with $R$.
+
+For existence, the routine \texttt{isolate()} of the accompanying \texttt{Check.py} verifies the following endpoint signs by integer interval arithmetic. The first left side minus one is positive at the lower $d$ endpoint and negative at the upper, uniformly in $R$. The second left side has the same sign pattern at the $t$ endpoints uniformly in $R,d$. At each $R$ endpoint the routine narrows the first two root intervals to widths $10^{-20}$ and $2\cdot10^{-19}$ by the same sign tests. The final left side is positive at the lower $R$ endpoint and negative at the upper. This proves the required crossings. All interval endpoints are multiples of $10^{-36}$, with outward rounding using integer division and integer square root. The same routine checks the derivative signs above.
+\end{proof}
+
+From now on use these $R,d,t$ and suppose the partition satisfies both restrictions of Theorem~\ref{thm:main} and has cost at most $R$. We normalize each piece separately to inradius one. If $A$ is one of its angles, the distance from a corresponding vertex to an incenter lies between $\csc(A/2)$ and $2R-1$ by disk inclusion \cite[Lemma 2]{DO}. Since $2R-1<1.598$, we have $\tan(A/2)>4/5$. Thus a square corner is incident to a single piece. At a junction on the interior of a square side exactly two pieces meet, since three such angles exceed $\pi$. The two angles are supplementary and satisfy $|\cot A|<1/4$.
+
+At an endpoint of a base segment let $\ell$ be the signed distance along the base toward the other endpoint to the projection of the incenter, and let $h\ge 1$ be its height. The adjacent support line gives $\ell\sin A-h\cos A\ge 1$, so
+\[
+ \ell\ge\cot(A/2)+(h-1)\cot A\ge\cot(A/2)-(h-1)/4 .
+\]
+We will use this estimate also for obtuse angles.
+
+No piece can cover a full square side. Otherwise take that side as the base and let its length in the piece's normalization be $W$. Then $2\le W\le 2R$. The piece cannot contain opposite square corners since $\sqrt{2}W>2R$. The nearer vertical side is at distance $x\le W/2$ from the incenter. If the incenter has height $h$ and the piece extends a distance $L$ up this vertical side, the endpoint bound at its upper junction yields
+\[
+ L\ge h+4/5-(x-1)/4\ge 1+4/5-(W/2-1)/4>1.72 .
+\]
+The diameter is then at least $\sqrt{W^2+L^2}>2R$.
+
+Orient a square side. At each junction assign the parameter $z=\cot(A/2)$ using the angle of the preceding piece. The following piece has half-angle cotangent $1/z$. Reversing the orientation reverses the list and reciprocates its entries.
+
+\begin{lemma}\label{lem:corner}
+There is a square side on which the first parameters read from its two ends have mean at most $p$.
+\end{lemma}
+\begin{proof}
+At a corner denote the first parameters read outwards by $a,b$. Let the corner piece have boundary lengths $L,H$ and incenter $(x,y)$ measured from that corner. Then $x,y\ge1$ and the endpoint bound gives
+\[
+ L\ge x+a-(y-1)/4,\qquad H\ge y+b-(x-1)/4 .
+\]
+Thus $2+a+b\le L+H\le\sqrt{2}\sqrt{L^2+H^2}\le 2\sqrt{2}R$, so $a+b\le 2p$. Sum over the four corners and group by square side.
+\end{proof}
+
+\begin{lemma}\label{lem:step}
+For either $(u,v)=(1/p,t)$ or $(1/t,1)$ take $s,Y$ as above and define
+\[
+ \lambda+\mu=1,\qquad \lambda-\mu=\frac{Y(u-v)}{2s(1-Y)} .
+\]
+Both weights are positive. For each piece between the two corner pieces on an oriented square side, let $U,V$ be its half-angle cotangents at its first and second base endpoints. Then
+\[
+ \lambda U+\mu V\le\lambda u+\mu v .
+\]
+The inequality is strict if the piece has aspect ratio less than $R$.
+\end{lemma}
+\begin{proof}
+The box in Proposition~\ref{prop:root} gives $0<\lambda-\mu<1$ and $Y/s>0.6$, also checked in \texttt{isolate()}. Put the incenter at the origin and write the base endpoints as $(-a,-h),(b,-h)$. The endpoint bounds give $a\ge U-(h-1)/4$ and $b\ge V-(h-1)/4$.
+
+Let $(X,Z)$ be the center of a smallest enclosing disk. Enlarging its radius to $R$ and applying Proposition~\ref{prop:root} gives $X^2+Z^2\le d^2$, since the piece has at most six edges. Take the scalar products of the two endpoint vectors from $(X,Z)$ with $(-s,-Y)$ and $(s,-Y)$ respectively, each of length $R$. Combining with the two weights gives
+\[
+\begin{aligned}
+ s(\lambda a+\mu b)+Yh
+ &\le R^2-s(\lambda-\mu)X-YZ\\
+ &\le R^2+d\sqrt{s^2(\lambda-\mu)^2+Y^2}
+ =s(\lambda u+\mu v)+Y .
+\end{aligned}
+\]
+For the last identity both estimates are equalities at $a=u$, $b=v$, $h=1$ and $(X,Z)=((v-u)/2,Y-1)$. Indeed $F=0$ makes this vector of length $d$ and it is a negative multiple of $(s(\lambda-\mu),Y)$. The lower bounds on $a,b$ leave a nonnegative excess $(Y-s/4)(h-1)$ on the left. This proves the claim. A smaller enclosing radius makes the first estimate strict.
+\end{proof}
+
+\section{Propagation from both ends}
+\begin{proof}[Lower bound in Theorem~\ref{thm:main}]
+On the side supplied by Lemma~\ref{lem:corner} write $k$ for the number of pieces between the two corner pieces. Thus $0\le k\le4$. Advance simultaneously from the two ends of the side. Each step across one piece changes the junction parameter from $x$ to $y$ with
+\[
+ \lambda/x+\mu y\le\lambda u+\mu v
+\]
+by Lemma~\ref{lem:step}. If the two starting values of $x$ have mean at most $1/u$, their reciprocals have mean at least $u$. The mean of the two new parameters is then at most $v$, strictly so if the partition cost is less than $R$.
+
+The initial mean is at most $p$. The first choice of $(u,v)$ gives mean at most $t$ after one step and the second gives mean at most one after two steps, whenever the indicated steps are taken. If $k=0,2,4$, stop after $k/2$ steps. The two parameters are now reciprocal, so their mean is at least one. Since $p<t<1$, this excludes $k=0,2$ and excludes a cost below $R$ when $k=4$.
+
+If $k=1$ or $3$, stop with a single central piece. The mean of its two half-angle cotangents is at least $1/t$, by taking reciprocals of the incoming parameters. Apply Lemma~\ref{lem:step} to this piece in both directions with $(u,v)=(1/t,1)$. Averaging gives an upper bound $\lambda/t+\mu<1/t$ for the same mean, a contradiction.
+\end{proof}
+
+\section{An attaining partition}
+\begin{proof}[Construction for Theorem~\ref{thm:main}]
+Use the square $[-1,1]^2$ and work from $(1,1)$ toward $(0,1)$ as in Figure~\ref{fig:square}. In local coordinates pointing left and down, take a hexagon $H(u,v)$ with first vertices $(0,0),(u+v,0)$, unit incircle centered at $(u,1)$ and outer circle of radius $R$ centered at $(s,Y)$. For either pair in Lemma~\ref{lem:step} the first edge is tangent to the incircle, both endpoints lie on the outer circle and the center distance is $d$. In particular $d<R-1$. Lemma~\ref{lem:displacement} gives the remaining four vertices by successive tangent chords. Since the incircle touches the base at distance $u$ from the first vertex and $v$ from the second, their half-angle cotangents are $u$ and $v$.
+
+Write $B=H(1/p,t)$ and $C=H(1/t,1)$. Denote the lengths of the two edges adjoining the base by subscripts $\ell$ and $r$ in order from the first endpoint to the second. At the corner take a symmetric pentagon $A$ with a unit disk centered at distance one from both square sides. Give it boundary lengths $L=1+p$ and place the outer center at distance $L/2$ from both sides. Its three boundary vertices lie on the circle of radius $L/\sqrt{2}=R$.
+
+From the end of the top boundary segment draw a ray in global direction $(-\cos\theta,-\sin\theta)$ with $\theta=2\arctan p$. It supports the unit disk because $p\sin\theta+\cos\theta=1$. Its second intersection with the outer circle is at distance
+\[
+ a=L(\sin\theta-\cos\theta)>0 .
+\]
+Reflect this edge in the diagonal and join the two inner endpoints. The last edge has supporting distance greater than one from the unit disk center, verified by the determinant test in \texttt{boundary()} below.
+
+Set
+\[
+ k=\frac{a}{B_\ell},\qquad h=\frac{kB_r}{C_\ell},\qquad
+ r=\frac{1}{L+k(1/p+t)+h(1/t+1)} .
+\]
+Scale $A,B,C$ by $r,kr,hr$ respectively and place their bases consecutively along the top from the corner. The first junction has half-angle cotangents $p$ and $1/p$, the next $t$ and $1/t$. Thus the angles are supplementary at each junction and the adjoining edges lie on the same ray. Their lengths agree by the definitions of $k,h$, so their other endpoints coincide exactly. The final base endpoint is $(0,1)$ and the last adjoining edge lies on the symmetry axis since $v=1$ there. Apply all eight square symmetries to obtain four copies of $A$ and eight each of $B$ and $C$. The disks constructed above give ratio at most $R$ for all twenty pieces.
+
+The remaining 72 pieces come from eleven representatives in the accompanying certificate. We detail the verification to distinguish the exact joins from the strict inequalities tested by intervals. The script \texttt{Check.py} uses the Python standard library. Running \texttt{python3 -B Check.py} with Python 3.10 or later and assertions enabled checks the following data and inequalities.
+
+The labels $0$ through $10$ denote the boundary construction vertices. With $w$ denoting exchange of coordinates, the cycles in \texttt{FACES} for $A,B,C$ are, up to cyclic shift,
+\[
+ (0,2,w2,w0,1),\qquad (0,5,4,3,6,2),\qquad (5,9,8,7,10,4).
+\]
+Labels $1$ and $9$ stand for $(1,1)$ and $(0,1)$. The exact matching above allows reuse of the labels on common edges and fixes the first coordinate of vertex $8$ at zero. In \texttt{hexagon()}, if $z$ is the vector from the incenter to a vertex $P$ and $n$ is the preceding outward unit normal, the next normal is $2z/|z|^2-n$ by reflection in the radial line. For outer center $O$ and forward unit tangent $T$ the next chord length is $-2(P-O)\cdot T$. These formulas enclose the new vertices using integer intervals.
+
+The array \texttt{INTERIOR} gives the remaining coordinates in millionths. For each interior representative, \texttt{DISKS} gives an inner center $I$, an outer center $O$ and an inner radius $q>0$, also in millionths. For each directed edge $P$ to $Q$ the tests include
+\[
+ \det(Q-P,I-P)>q|Q-P|,\qquad |P-O|^2<(1.29q)^2 .
+\]
+The first inequality also checks the closing edge of the corner pentagon with its own disk. For every face each nonincident vertex lies strictly to the left of every directed edge. Thus each face is convex, counterclockwise, with all interior angles strictly below $\pi$. The disk tests imply that each interior piece has ratio below $1.29$.
+
+Finally the script forms the square symmetry orbits, correcting orientation under reflections and identifying cyclic shifts. The vertex representatives lie in $0\le x\le y$ and distinct representatives have disjoint intervals in at least one coordinate. The exact axis and diagonal coordinates account for the stabilizers. Thus matching coordinate intervals as labels identifies precisely the repeated vertices. The check finds 92 faces, 185 vertices and 276 edges. Each oriented edge cancels with its opposite except for the counterclockwise square boundary, subdivided into six intervals on each side.
+
+At a point off all the edges, summing the winding numbers of the face boundaries therefore gives the indicator of the square. Each face contributes its own interior indicator, so the interiors are disjoint and coverage is exact away from the edges. Closedness gives coverage of the whole square, and each polygon is the closure of its interior, hence contained in the square. This partition meets both boundary restrictions. The lower bound now forces its cost to equal $R$.
+\end{proof}
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{9}
+\bibitem{DO}
+M.~Damian and J.~O'Rourke, \emph{Partitioning regular polygons into circular pieces I: Convex partitions}, Proc. 15th Canadian Conference on Computational Geometry (2003), 43--46. Extended version, \href{https://arxiv.org/abs/cs/0304023v2}{arXiv:cs/0304023v2}, 2026.
+\bibitem{TOPP}
+E.~D.~Demaine, J.~S.~B.~Mitchell and J.~O'Rourke (eds.), \emph{Most circular partition of a square}, \href{https://topp.openproblem.net/p59}{The Open Problems Project, Problem 59}.
+\bibitem{Kish}
+Kish, \emph{The optimal aspect ratio of convex partitions of a square}, preprint, 2026, \href{https://hexagonmath.org/2612.06099v1}{Hexagon 2612.06099v1}.
+\bibitem{KishData}
+Kish, \emph{Certificate for the 92-piece partition}, \href{https://github.com/kishworlds/round-pieces-square/blob/c89060e20d881da111b62569798464f4ab188e30/partitions/cert_92.json}{supplementary data}, 2026.
+\bibitem{Kriebel}
+A.~Kriebel, \emph{Audited circular-square bounds and finite-complexity results}, \href{https://github.com/AlecKriebel/Math/pull/1325}{draft pull request 1325}, 13 October 2026, commit \href{https://github.com/AlecKriebel/Math/tree/b7e471a5c4e819178e9bf9d7951d4c21d78be93b/unsolved_math_prioritization/attempts/5500059_circular_square_first_20261013}{b7e471a5}.
+\bibitem{KriebelFurther}
+A.~Kriebel, \href{https://github.com/AlecKriebel/Math/blob/b7e471a5c4e819178e9bf9d7951d4c21d78be93b/unsolved_math_prioritization/attempts/5500059_circular_square_second_20261013/QUANTITATIVE_COMPLETION_OBSTRUCTION.md}{An explicit finite-complexity obstruction for circular square partitions}, Sections 1--2, and \href{https://github.com/AlecKriebel/Math/blob/b7e471a5c4e819178e9bf9d7951d4c21d78be93b/unsolved_math_prioritization/attempts/5500059_circular_square_third_20261013/UNEQUAL_ANGLE_BOUNDARY_CLOSURE.md}{Unequal-angle envelopes and complete boundary closure near the square lower bound}, Section 1, 13 October 2026.
+\bibitem{OW}
+C.~Obermaier and M.~Wagner, \emph{Towards an evolved lower bound for the most circular partition of a square}, IEEE Congress on Evolutionary Computation (2009), 1463--1469, \href{https://doi.org/10.1109/CEC.2009.4983115}{doi:10.1109/CEC.2009.4983115}.
+\bibitem{Radic}
+M.~Radi\'c, \emph{Certain inequalities concerning bicentric quadrilaterals, hexagons and octagons}, J. Inequal. Pure Appl. Math. \textbf{6} (2005), no.~1, \href{https://emis.de/ft/20412}{Article 1}.
+\end{thebibliography}
+\end{document}

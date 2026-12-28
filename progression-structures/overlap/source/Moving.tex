@@ -1,0 +1,1073 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,top=1.08in,bottom=1.08in,left=1.10in,right=1.10in,headheight=16pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Progression discrepancy below the square root on sets of divergent harmonic sum}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,dt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\DeclareMathOperator{\dist}{dist}
+\newtheorem{corollary}[thm]{Corollary}
+\hypersetup{allcolors=ink,pdftitle={Moving every step by one},pdfauthor={Dev Pratap Singh}}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Moving every step by one]{Moving every step by one can destroy positive entropy in progression discrepancy}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+We construct a set $S$ of steps whose reciprocals have divergent sum.
+There are exponentially many sign words with discrepancy below the
+square root on $S$, by any fixed power less than one of $\log\log\log d$.
+Power one is impossible at positive entropy on any such set.
+Moving every step forward by one changes the answer. On $S+1$ even
+a constant times the square root allows only subexponentially many
+words. For the square-root bound at positive entropy the largest possible growth exponent of the harmonic sum up to $X$, as a power of $\log\log\log X$, is two. A single signing realizes the optimal growth exponents simultaneously. The change can also occur between lists whose corresponding
+steps and totient ratios are asymptotically equal. The mechanism is
+the reuse of a rational number by different denominators. We give an
+exact criterion for the absolutely continuous spectral obstruction at
+arbitrary steps, and convert it to a signing bound with a logarithmic
+loss in the reciprocal totient ratio.
+\end{abstract}
+\maketitle
+
+\section{A set of steps and its neighbour}
+
+For a two-sided sign sequence $x$ let
+\[
+ D_x(d)=\sup_{a\in\Z,\ m\ge1}
+ \left|\sum_{i=0}^{m-1}x_{a+id}\right|,\qquad
+ L(t)=\max\{2,\log\log\log(\max\{t,16\})\}.
+\]
+All logarithms are natural. A closed shift-invariant family $X$ has
+positive entropy if the number of distinct words of length $N$ appearing
+in $X$ is at least $\exp(cN)$ for some $c>0$ and all $N$.
+
+\begin{thm}\label{main}
+Let $h:\N\to(0,\infty)$ satisfy $\sum_d h(d)^{-2}<\infty$. Let
+$\omega:[2,\infty)\to[1,\infty)$ be nondecreasing and tend to infinity.
+There exist $S\subset\N$ with $\sum_{d\in S}1/d=\infty$ and a
+closed shift-invariant family of positive entropy satisfying, uniformly,
+\[
+ D_x(d)\ll h(d)\quad(d\ge1),\qquad
+ D_x(d)\ll \frac{\sqrt{d\log L(d)}}{L(d)}\,\omega(L(d))
+       \quad(d\in S).
+\]
+Conversely, for every set $S$ of divergent harmonic sum, a family satisfying
+$D_x(d)\ll\sqrt d/L(d)$ on $S$ has zero entropy. In fact the number of
+words of length $N$ satisfying those bounds internally is $\exp(o(N))$
+or smaller.
+\end{thm}
+
+How much harmonic mass can the steps with a prescribed saving carry?
+Write $H_S(X)=\sum_{d\le X,\,d\in S}1/d$.
+
+\begin{thm}\label{profile}
+Fix $0\le\gamma<1$. If a positive-entropy family obeys
+$D_x(d)\ll\sqrt d/L(d)^\gamma$ on $S$, then
+\[
+ \sum_{d\in S}\frac{1}{d L(d)^{2-2\gamma}}<\infty,
+ \qquad H_S(X)=o\big(L(X)^{2-2\gamma}\big).
+\]
+Conversely, for each $h$ as in Theorem~\ref{main} one can choose a
+positive-entropy family with $D_x(d)\ll h(d)$ for all $d$ and
+$D_x(d)\ll\sqrt d/L(d)^\gamma$ on a set $S$ satisfying, for all
+sufficiently large $X$,
+\[
+ H_S(X)\gg_\gamma
+ \frac{L(X)^{2-2\gamma}}{(\log L(X))^2(\log\log L(X))^2}.
+\]
+\end{thm}
+
+For example, in Theorem~\ref{main} take $h(d)=\sqrt{d}\,(\log(2d))^{1/2+\varepsilon}$
+and $\omega(t)=\log(2t)$. The resulting family then has
+$D_x(d)\ll_\gamma\sqrt d/L(d)^\gamma$ on $S$ for every $\gamma<1$.
+Thus even after imposing an almost square-root global bound,
+one can impose a genuine saving on infinitely much harmonic mass.
+The sets here are very sparse. The construction gives no
+$O(\sqrt d)$ bound at all steps, and the converse leaves open what
+one individual signing with zero entropy can do.
+
+In fact the construction in Theorem~\ref{profile} can also make
+$D_x(d)=o(\sqrt d/L(d)^\gamma)$ as $d\to\infty$ along $S$,
+uniformly in $x$. In particular the growth exponent two at $\gamma=0$
+is sharp even with a strict saving.
+The theorem does not determine the optimal smaller logarithmic factors.
+
+For a nondecreasing envelope $g$, Davis \cite{davis} proved that
+$\{x:D_x(d)\le Cg(d)\ \forall d\}$ has positive entropy for some $C$
+exactly when $\sum_d g(d)^{-2}<\infty$. The sufficient condition uses
+Korsky \cite{korsky} and holds for arbitrary $g$. Theorem~\ref{main}
+shows that necessity fails for arbitrary $g$, even when $g(d)=o(\sqrt d)$
+along a set of divergent harmonic sum. The set $S$ has an additional property. At steps
+$d+1$ for $d\in S$, even a fixed multiple of $\sqrt{d+1}$ forces
+zero entropy. See Theorem~\ref{translate} for the stronger conclusion. Corollary~\ref{toggle} gives an exact test when only some steps are moved.
+The key is that $1/3$, $2/6$ and $4/12$ are a single point of the circle.
+A construction which pays separately at every occurrence can overcount
+its cost without bound. Theorem~\ref{criterion} specifies exactly
+when a single absolutely continuous spectral measure can serve all steps.
+Section~\ref{pairs} bounds simultaneous savings at $d$ and $d+1$ for
+any positive-entropy family. In particular, if both steps have the square-root
+bound and one saves any positive power of $L(d)$, the corresponding $d$
+have finite harmonic sum. We first prove a weighted replacement for necessity.
+
+\section{A necessary condition without monotonicity}
+
+\begin{thm}\label{lower}
+Suppose that for unbounded $N$ there are at least $\exp(cN)$
+words of length $N$ obeying $D_x(d)\le Cg(d)$ internally for $d\in S$,
+where $c>0$ and $C$ are fixed. Then
+\[
+ \sum_{d\in S}\frac{1}{g(d)^2}
+       \left(\frac{\varphi(d)}{d}\right)^2<\infty .
+\]
+\end{thm}
+
+\begin{proof}
+We recall the stationarization argument of \cite{davis}, also used below.
+Choose a uniform admissible word, pad it on both sides with ones and choose
+the origin uniformly among its $N$ positions. A subsequential weak limit
+is stationary and supported on sequences obeying every prescribed bound.
+Indeed, the shift changes the law by $O(1/N)$ in total variation and any
+fixed progression is eventually inside the word with probability tending
+to one. For fixed $k$, split the original word into disjoint $k$-blocks
+at each of the $k$ offsets. By subadditivity and concavity of entropy
+the $k$-block entropy at the random origin is at least
+$kc-2k^2\log(2)/N$. Thus the limit has entropy rate at least $c$.
+
+For its coordinate process $X_n$, the spectral measure $\mu$ of $X_0$
+has nonzero absolutely continuous part. To see this, the positive
+entropy rate implies that $X_0$ is not measurable with respect to the
+strict past. The innovations
+$X_n-\E(X_n\mid X_i,\ i<n)$, normalized to variance one, form an
+orthonormal shift orbit. The projection of $X_0$ onto their closed
+linear span is nonzero by its inner product with the innovation at $0$.
+On that span the shift is the bilateral shift, so this projection has
+absolutely continuous spectral measure, dominated by $\mu$.
+
+Write $e(t)=\exp(2\pi i t)$ on $\T=\mathbb R/\Z$ and let $\|t\|$ denote
+distance to the nearest integer. For every $d\in S$,
+\[
+ \int_\T \left|\sum_{j<m}e(jdt)\right|^2d\mu(t)\le C^2g(d)^2 .
+\]
+Averaging over $1\le m\le M$ and using Fatou gives
+$\int_\T\|dt\|^{-2}d\mu(t)\le K g(d)^2$ with absolute multiple
+$K$ of $C^2$. Indeed the averaged integrand tends to
+$2/|1-e(dt)|^2$ off the poles and diverges at the poles.
+
+Suppose the series in the claim diverges. For small fixed $\eta>0$ put
+$u_d=\eta\,\varphi(d)/(dg(d)^2)$ on $S$ and zero elsewhere.
+We have $Cg(d)\ge1$ on $S$, hence $u_d\le1/2$. Let $E_d$ consist of
+open arcs of radius $u_d/d$ about the reduced fractions of denominator $d$.
+For normalized Lebesgue measure $\lambda$,
+\[
+ \lambda(E_d)=2u_d\varphi(d)/d,\qquad
+ \mu(E_d)\le K g(d)^2u_d^2=(K\eta/2)\lambda(E_d)
+ \quad(d\in S).
+\]
+Now $\sum\lambda(E_d)=\infty$. The counting theorem of Koukoulopoulos, Maynard and Yang \cite{kmy} gives
+$\sum_{d\le Q}\mathbf 1_{E_d}/\sum_{d\le Q}\lambda(E_d)\to1$
+Lebesgue almost everywhere. Fatou against the absolutely continuous
+part of $\mu$ bounds its mass by $K\eta/2$. Letting $\eta$ decrease to
+zero contradicts its positive mass.
+\end{proof}
+
+For the converse in Theorem~\ref{main} we need
+\begin{equation}\label{rare}
+ \frac{d}{\varphi(d)}\ll L(d)
+ \quad\text{outside a set of finite harmonic sum}.
+\end{equation}
+For $2^k\le d<2^{k+1}$ and $k$ large let $y=(\log k)^2$.
+The primes up to $y$ contribute $O(\log y)=O(L(d))$ to the product
+$d/\varphi(d)$ by Mertens' product theorem. If the remaining product
+exceeds two then $A(d)=\sum_{p\mid d,\ p>y}1/p>(\log 2)/2$.
+For any $X$, expanding over squarefree divisors gives
+\[
+ \frac1X\sum_{d\le X}e^{yA(d)}
+ \le\prod_{y<p\le X}\left(1+\frac{e^{y/p}-1}{p}\right)
+ \le \exp\left(2y\sum_{n>y}n^{-2}\right)\ll1.
+\]
+The exceptional harmonic mass in this block is therefore $O(\exp(-y(\log 2)/2))$, summable in $k$. This proves
+\eqref{rare}. With $g(d)=\sqrt d/L(d)$ the series in
+Theorem~\ref{lower} therefore diverges for every $S$ in
+Theorem~\ref{main}. For $g(d)=\sqrt d/L(d)^\gamma$ with $0\le\gamma<1$,
+\eqref{rare} gives the convergence in Theorem~\ref{profile}, since
+the exceptional set contributes a finite sum even with weight $1/d$.
+To get the little-oh estimate, split this convergent series at a fixed
+cutoff. After division by $L(X)^{2-2\gamma}$, the initial contribution
+to $H_S(X)$ tends to zero and the remaining contribution is bounded by
+the tail of the series.
+
+\section{One analytic multiplier for many steps}
+
+We state the construction with a countable list of tests indexed by $i$,
+each specifying a step $d_i\ge1$. Each step occurs finitely often.
+For $d=d_i$, assign widths $0<\alpha_{ia}\le1$ to $0\le a<d$,
+symmetric under $a\mapsto -a\bmod d$. Put
+\[
+ M(t)=\max\left\{1,\sup_{i,a}
+        \frac{\alpha_{ia}}{d_i\|t-a/d_i\|}\right\},
+ \qquad B_i=\frac1{d_i}\sum_{a<d_i}\alpha_{ia}^{-1}.
+\]
+
+\begin{lemma}\label{analytic}
+Suppose $\int_\T\log M(t)\dd<\infty$ and $R_i\ge1$ satisfy
+$\sum_i B_i^{-1}\exp(-R_i^2)<\infty$.
+Then there is a positive-entropy family satisfying
+$D_x(d_i)\ll R_i\sqrt{B_i}$ simultaneously for all $i$.
+The implied constant is uniform in $i$.
+\end{lemma}
+
+\begin{proof}
+We use the following exponential form of Korsky's rounding lemma
+\cite[Lemma 2.1 and its proof on p.~5]{korsky}, as in \cite{davis}.
+There are absolute $c_0,\delta>0$ such that for strictly lower triangular
+$P$ and a finite list of nonzero rows $b\in\mathbb R^N$, if every column
+$j$ satisfies
+\[
+ \sum_n P_{nj}^2+\sum_b b_j^2\exp(-c_0/\|b\|_2^2)\le\delta ,
+\]
+there is an $x\in\mathbb R^N$ with $(I-P)x\in\{-1,1\}^N$
+and $|b\cdot x|\le1$ for all rows. To obtain this form, retain the
+Gaussian exponential before the polynomial relaxation in that proof.
+Explicitly, set the Gaussian scale there to $100$, the coordinate box
+size to $1000$, $c_0=1/80000$ and $\delta=10^{-6}$. Equation~(5)
+of \cite{korsky} and the ensuing estimate for each cutoff give, for
+the density $p$ in that argument,
+\[
+ 4\|\partial_j\sqrt p\|_2^2
+ \le 10^{-4}+2\pi^2(16\delta+10^{-6})<1/324.
+\]
+Here the rows of $4P$ cost at most $16\sum_n P_{nj}^2$,
+and the coordinate box costs at most $10^{-6}$ per column.
+Thus $\|\partial_j\sqrt p\|_2\le1/36$ as needed for the translation
+and mesh argument on p.~6 of \cite{korsky}.
+
+Multiply all widths by the same small constant. This changes all $B_i$
+by a common factor and makes $\Gamma=\int\log M$ arbitrarily small by
+dominated convergence. In what follows $M,\alpha,B$ denote the rescaled
+quantities. The analytic function
+\[
+ H(z)=\exp\left(\Gamma-\int_\T\frac{e(t)+z}{e(t)-z}\log M(t)\dd\right),
+ \qquad |z|<1,
+\]
+has real coefficients by symmetry, constant coefficient one and
+$\|H\|_\infty\le e^\Gamma<2$. For every test $i$ it satisfies
+\begin{equation}\label{impulse}
+ \left\|\frac{H(z)}{1-z^{d_i}}\right\|_{H^2}^2
+ \le e^{2\Gamma}\int_\T\frac{\dd}{M(t)^2|1-e(d_i t)|^2}
+ \ll B_i .
+\end{equation}
+Indeed $\log|1-z^d|$ is the Poisson integral of
+$\log|1-e(dt)|$, by factoring into linear factors or by Fourier series.
+Apply Jensen's inequality to the Poisson average of the logarithm of
+the squared modulus of the quotient, then integrate on each circle
+$|z|=r<1$. On the cell nearest $a/d_i$ the integrand on the right
+is bounded by a constant times
+$\max(\alpha_{ia},\|d_i t\|)^{-2}$.
+Its integral on that cell is $O((d_i\alpha_{ia})^{-1})$.
+
+Let $T$ be causal convolution by the coefficients of $H$.
+Its $\ell^2$ operator norm is at most two by Parseval.
+On the first $N$ coordinates $T_N=I-P$ with
+$\sum_nP_{nj}^2\le e^{2\Gamma}-1$, which we take below $\delta/4$.
+Use input $x$ zero outside $0,\ldots,N-1$ and keep the full output
+$y=Tx$ when defining the following rows.
+
+We detail the scale estimates from Korsky's block argument since the
+exponential cost is useful here. Fix $i$ with $d=d_i\le N$ and let
+$F$ be a power of two with $B_i\le F<2B_i$.
+Write $p_n=\sum_{k\ge0}y_{n-kd}$, with negative coordinates zero.
+For each residue class modulo $d$ take consecutive blocks of size $F$
+starting from its first nonnegative member. Use all full blocks meeting
+$[0,N)$, including their tails. For each such block take the mean of $p$,
+a row at scale $s=F$. Recursively split each block into halves and
+take half the difference of the right and left means at each split.
+At scale $s<F$ this row is the mean over the right half of size $s$
+of $(p_n-p_{n-sd})/2$.
+
+Each scale consists of means over disjoint sets of $s$ indices of a
+convolution whose response to an impulse has squared norm $O(s)$.
+At the root this follows from \eqref{impulse}. Otherwise the response is
+$T$ applied to half the sum of $s$ distinct coordinate vectors.
+Hence the unnormalized rows $A$ satisfy
+$\|A\|_2^2\ll s$ by convexity, and $\sum_A A_j^2\ll1$ for each
+column at this scale by Cauchy--Schwarz and disjointness.
+Omit zero rows. Use rows $b=A/(U R_i(sF)^{1/4})$ for a large common constant $U$.
+Their total column cost at scale $s$ is
+\[
+ \ll\frac{\sqrt{F/s}}{U^2R_i^2F}
+       \exp\left(-c_1 U^2R_i^2\sqrt{F/s}\right)
+\]
+for an absolute $c_1>0$. Summing over $s=F,F/2,\ldots,1$ gives
+$O(U^{-2} B_i^{-1}\exp(-R_i^2))$ for sufficiently large $U$.
+By hypothesis the total cost can be made below $\delta/4$.
+Recovering any $p_n$ with $0\le n<N$ uses one signed row per scale,
+so $|p_n|\ll U R_i\sqrt F$.
+Differences of prefixes give the desired progression bounds.
+Steps $d>N$ have only singleton progressions inside this word.
+
+Finally, as in \cite{davis}, exclude any list of at most $\exp(cN)$
+prescribed sign words $v$ by adding the rows $2T_N^{\mathsf T}v/N$.
+Each has norm at most $4/\sqrt N$, so for small $c>0$ and large $N$
+the total additional cost lies below $\delta/4$.
+The rounding lemma therefore produces a sign word outside any such list.
+The stationarization argument of Theorem~\ref{lower} gives a law of
+positive entropy supported on the stated closed family.
+\end{proof}
+
+\section{Prime exchanges at a fixed rational centre}
+
+We construct finite sets in stages indexed by sufficiently large integers
+$J$. Choose a target mass $1\le m\le J^2$ at each stage. The harmonic
+mass of the stage lies between $m$ and $m+1$ and all steps satisfy
+$J/2<L(d)<2J$. The crucial feature is the following
+simultaneous estimate for any $1\le A\le J^2$. We can assign the widths
+of Lemma~\ref{analytic} on the stage so that
+\begin{equation}\label{stagegoal}
+ B_d\asymp d/A,\qquad
+ \int_\T\log M_J(t)\dd\ll mA/J^2 ,
+\end{equation}
+where $M_J$ uses only the tests in this stage and all constants are
+absolute. The two powers of $J$ come from the small fraction of
+unshared centres and the small widths we can give those centres.
+
+Let $Y=2^J$, $P=\prod_{p\le Y}p$. In each band
+$\mathcal P_\ell=\{p\text{ prime}:2^{\ell-1}<p\le2^\ell\}$
+for $1\le\ell\le J$ omit exactly
+$\min\{\ell^6,|\mathcal P_\ell|\}$ primes. Let $\mathcal K$ consist of
+all products $k$ of the retained primes, over all choices of omissions.
+For integers $t$ starting at $\lceil\exp(P^2)\rceil$, include the full layer
+\[
+ d=qk,\qquad q=tP^3+1,\qquad k\in\mathcal K .
+\]
+The steps are distinct since $\gcd(d,P)=k$.
+Each layer has mass $(\sum_k 1/k)/q$, which is at most
+$(1+\log P)/q$ and at least $1/(2tP^4)$.
+Stop at the first layer bringing the total harmonic mass to at least $m$.
+This occurs by $t=\lceil\exp(5mP^4)\rceil$, by summing the lower bound
+over $t$. Each layer has mass below one.
+Call the resulting finite set $S_J$. Chebyshev's prime estimates give
+$\log P\asymp Y$. Since $P^2\le\log d\le 6J^2P^4$ throughout the stage,
+we have $L(d)=J\log 2+O(1)$, as required.
+
+For $d=qk$ classify each numerator $0\le a<d$ by the highest band
+$\ell$ containing a prime dividing $\gcd(a,k)$. Put $\ell=0$ if
+$\gcd(a,k)=1$. For a uniform numerator write $\rho_{d,\ell}$ for the
+probability of class $\ell$. Then
+\begin{equation}\label{rho}
+ \rho_{d,\ell}\le\prod_{\substack{p\mid k\\p>2^\ell}}(1-1/p)
+ \ll (\ell+1)/J,\qquad
+ \rho_{d,0}\gg 1/J .
+\end{equation}
+Indeed the upper bound is the probability of no retained prime factor
+from higher bands. By Mertens' product theorem the product over all
+primes in those bands has the stated order. Omissions alter it by at
+most a constant since $\sum_{\ell\ge1}\ell^6 2^{1-\ell}<\infty$.
+For class zero the first inequality is equality.
+
+For a numerator of class $\ell$ choose
+\[
+ b_\ell=(\ell+1)^3,\qquad
+ \alpha_{da}=\frac{A b_\ell}{Jd}.
+\]
+These widths are symmetric and at most one. By \eqref{rho},
+\[
+ B_d=\frac{Jd}{A}\sum_{\ell=0}^J\frac{\rho_{d,\ell}}{b_\ell}
+ \asymp d/A .
+\]
+
+Fix $u\ge0$. The set $\{\log M_J>u\}$ is a union of open arcs of radii
+$e^{-u}A b_\ell/(Jd^2)$ about $a/d$. For $\ell>0$ choose a retained
+prime $p$ in that band dividing $a$ and $k$. For every one of the
+$\ell^6$ omitted primes $p'$ in the same band replace
+\[
+ (a,d,k)\longmapsto (ap'/p,\,dp'/p,\,kp'/p).
+\]
+The new pair is in the same layer and has the same centre. Its class
+is still $\ell$ because $p'$ now divides both numerator and retained
+product, and no higher band has changed. The $\ell^6$ resulting pairs
+are distinct and the new denominators are at most $2d$.
+
+Consequently each point of the class-$\ell$ union belongs to at least
+$1+\ell^6$ class-$\ell$ arcs when their radii are multiplied by four,
+counting the original pair as well. This also holds for $\ell=0$.
+Integrating this multiplicity bound, the measure of that union is
+\[
+ \ll\frac{e^{-u} A b_\ell}{J(1+\ell^6)}
+    \sum_{d\in S_J}\frac{\rho_{d,\ell}}{d}
+ \ll\frac{e^{-u} m A}{J^2(\ell+1)^2}.
+\]
+Sum over $\ell$ and integrate over $u\ge0$ to prove \eqref{stagegoal}.
+
+\section{Assembly}
+
+First take $m=1$ throughout.
+Choose $J_j$ inductively so large that the stage sets are disjoint,
+$J_j\ge 2^j$, and
+\[
+ W_j=\min\{\omega(J_j/2),\sqrt{J_j}\}\ge j.
+\]
+Take $A_j=J_j^2/W_j^2$ and use the preceding widths on the union
+$S=\bigcup_j S_{J_j}$. Its harmonic sum diverges. The logarithmic
+integral for the combined tests is at most the sum of the integrals
+in \eqref{stagegoal}, hence finite. For each step in stage $j$ take
+$R_d=2\sqrt{\log J_j}$. The contribution of this stage to the series
+in Lemma~\ref{analytic} is $O(A_j J_j^{-4})$, summable in $j$.
+The resulting bound on the stage is
+\[
+ R_d\sqrt{B_d}\ll \sqrt{d\log J_j}\,\frac{W_j}{J_j}
+ \ll \frac{\sqrt{d\log L(d)}}{L(d)}\,\omega(L(d)).
+\]
+
+Finally add, for every step $d$, a further test with constant width
+$\min\{1,h(d)^{-2}\}$ at all its centres and with $R=1$.
+For this test the integral of the logarithm is at most twice the width,
+by a union bound over the $d$ arcs at each threshold $u$ and integration
+in $u$. These extra tests preserve both summability conditions and give
+$D_x(d)\ll\max\{1,h(d)\}\ll_h h(d)$, since the hypothesis on $h$
+bounds it away from zero. This completes the proof of
+Theorem~\ref{main}.
+
+For Theorem~\ref{profile}, use $J=4^j$ for every sufficiently
+large integer $j$ and set
+\[
+ A=J^{2\gamma}(\log J)\sqrt{\log\log J},\qquad
+ m=\frac{J^{2-2\gamma}}{(\log J)^2(\log\log J)^2}.
+\]
+For large $j$ these lie in $[1,J^2]$. The stages are disjoint by the
+strict bounds on $L(d)$. With $R_d=2\sqrt{\log J}$ as before, the
+logarithmic integral and the exponential series cost at most a constant
+times $mA/J^2$ and $mA/J^4$, respectively, per stage. Both sums converge,
+since $mA/J^2=1/((\log J)(\log\log J)^{3/2})$. The step bound is now
+$O(\sqrt d/(J^\gamma(\log\log J)^{1/4}))$. Add the same global tests for $h$. For each
+sufficiently large $X$ take the largest $J=4^j$ with $2J\le L(X)$.
+Every step of that stage lies below $X$ and $J>L(X)/8$. Its mass $m$
+alone proves the asserted lower bound.
+
+
+\section{One word at every saving exponent}\label{simultaneous}
+
+The same construction gives a simultaneous statement for a single
+signing. For $c>0$ let
+\[
+ S_x(\gamma,c)=\{d\ge1:D_x(d)\le c\sqrt d/L(d)^\gamma\}.
+\]
+The next result counts \emph{all} such steps for the chosen word.
+
+\begin{thm}
+Given $h,\omega$ as in Theorem~\ref{main}, there exists a signing $x$
+satisfying both bounds of that theorem for a suitable set $S$.
+Its orbit closure has positive entropy, and for every $c>0$ and every
+$0\le\gamma<1$,
+\[
+ \lim_{X\to\infty}\frac{\log H_{S_x(\gamma,c)}(X)}{\log L(X)}
+       =2-2\gamma .
+\]
+For $\gamma=1$ the set $S_x(1,c)$ has finite harmonic sum for each $c>0$.
+\end{thm}
+
+\begin{proof}
+Keep all tests of Theorem~\ref{main}. For $J=4^j$, $j$ sufficiently
+large, add a stage for each $b\in\{0,1/j,\ldots,(j-1)/j\}$ with
+\[
+ A=J^{2b}(\log J)\sqrt{\log\log J},\qquad
+ m=\frac{J^{2-2b}}{(\log J)^3(\log\log J)^2},
+\]
+omitting choices outside $1\le A,m\le J^2$. Again use
+$R=2\sqrt{\log J}$. Each step is tested finitely often because the
+ranges of $L(d)$ for different $j$ are disjoint. Within one $j$ the
+stages may overlap. The total cost for that $j$ in each summability
+condition of Lemma~\ref{analytic} is
+\[
+ \ll j\,mA/J^2=\frac{j}{(\log J)^2(\log\log J)^{3/2}}.
+\]
+This is summable in $j$. The lemma gives a family supporting a
+stationary law of positive entropy rate $h_0$, by its proof.
+
+Fix $\gamma<1$ with $\gamma\ge0$. For all large $j$ the choice
+$b=\lceil j\gamma\rceil/j$ is included and $1\le J^{b-\gamma}\le4$.
+Uniformly throughout that stage, every member $x$ of the family obeys
+\[
+ D_x(d)\ll \frac{\sqrt d}{J^b(\log\log J)^{1/4}}
+       =o\left(\sqrt d/L(d)^\gamma\right).
+\]
+Thus the entire stage eventually belongs to $S_x(\gamma,c)$ for any
+fixed $c>0$. Taking the largest $J=4^j$ with $2J\le L(X)$ gives
+\[
+ H_{S_x(\gamma,c)}(X)\gg_\gamma
+ \frac{L(X)^{2-2\gamma}}{(\log L(X))^3(\log\log L(X))^2}.
+\]
+
+We explain why some $x$ in the family has an orbit closure of positive
+entropy. Put $a=h_0/2$. If every orbit closure has zero entropy, each
+$x$ uses at most $\exp(ak)$ distinct $k$-blocks for some $k$, by
+subadditivity. For any $\varepsilon>0$ choose $K$ so this holds with
+$k\le K$ on a set of probability at least $1-\varepsilon$. There are
+only finitely many possible dictionaries of $k$-blocks with $k\le K$.
+Splitting a word into disjoint blocks from its dictionary and a final
+remainder shows that the number of possible $N$-blocks on this set
+is $O_K(\exp(aN))$. Conditioning on membership in the set gives
+$N$-block entropy at most $aN+\varepsilon N\log2+O_K(1)$, contrary
+to the entropy rate $h_0$ for small $\varepsilon$.
+
+For this $x$ every step bound passes to its orbit closure, since each
+finite progression inequality is closed and the definition of $D_x$
+allows all translates. Consequently the upper bounds in
+Theorems~\ref{main} and~\ref{profile} apply with $S=S_x(\gamma,c)$.
+Together with the preceding lower bound they prove the claims.
+\end{proof}
+
+\section{Several steps at once}\label{patterns}
+
+The obstruction strengthens when several related steps must obey
+bounds together. Fix $k$ affine forms
+$n_i(d)=a_i d+b_i$ with integer coefficients, $a_i>0$, and
+$a_i b_j-a_j b_i\ne0$ whenever $i\ne j$. Let $\gamma_i\ge0$ and
+$G=\sum_{i=1}^k\gamma_i$.
+
+\begin{thm}\label{pattern}
+Suppose a positive-entropy family satisfies, uniformly for $d\in T$
+and $1\le i\le k$,
+\[
+   D_x(n_i(d))\ll \frac{\sqrt{n_i(d)}}{L(n_i(d))^{\gamma_i}},
+\]
+where the steps are positive. Then
+\[
+ \sum_{d\in T}\frac{1}{d\,L(d)^{\max\{0,\,2(1-G)/k\}}}<\infty .
+\]
+In particular, if the savings exponents add to at least one, $T$
+has finite harmonic sum.
+\end{thm}
+
+\begin{proof}
+Put $\delta_i(d)=\varphi(n_i(d))/n_i(d)$. The argument for
+\eqref{rare} gives the stronger joint estimate
+\[
+ \prod_{i=1}^k\delta_i(d)\gg 1/L(d)
+ \quad\text{outside a set of finite harmonic sum}.
+\]
+Indeed for $2^r\le d<2^{r+1}$ take $y=(\log r)^2$.
+The product of inverse local factors at primes $p\le y$ is $O(\log y)$
+by Mertens' theorem. A prime can occur for two forms only when it
+divides a fixed nonzero determinant $a_i b_j-a_j b_i$, so all
+repetitions cost a bounded factor. For $p>y$, use the exponential
+moment estimate from \eqref{rare} separately on each $n_i(d)$.
+Its values are distinct and bounded by $O(2^r)$, so their exceptional
+proportion in the block is $O(\exp(-y(\log 2)/2))$. A finite union
+preserves summability.
+
+Theorem~\ref{lower} applied to each image of $T$ gives
+\[
+ \sum_{d\in T}\frac1d \sum_{i=1}^k
+              L(d)^{2\gamma_i}\delta_i(d)^2<\infty,
+\]
+since $n_i(d)\asymp d$ and $L(n_i(d))\asymp L(d)$.
+Off the exceptional set, the inner sum is at least a positive constant
+times $L(d)^{2(G-1)/k}$ by the arithmetic--geometric mean inequality.
+The exceptional set already has finite harmonic sum.
+\end{proof}
+
+For a single signing with positive-entropy orbit closure, take
+$T$ to consist of all indices obeying the indicated bounds with a
+fixed constant. All these bounds pass to the orbit closure. For
+example, the steps at which \emph{both} $d$ and $d+1$ save a factor
+$\sqrt{L(d)}$ over the square root have finite harmonic sum. At the
+square root itself the harmonic sum of those pairs up to $X$ is
+$o(L(X))$, compared with $o(L(X)^2)$ for individual steps. Section~\ref{pairs} will sharpen these two-form consequences.
+
+\section{An exact test for the spectral obstruction}\label{test}
+
+The weighted sum in Theorem~\ref{lower} uses only reduced fractions
+of denominator $d$. If $d=12$, for instance, $5/12$ occurs for the
+first time at $12$, whereas $4/12$ already occurred at $3$. We now
+account for every reduced denominator. This will distinguish two sets
+of steps for which even the weighted sum gives the same answer.
+
+Fix a nonempty set $E$ of positive integers and $g(d)\ge1$ on $E$.
+A constant rescaling allows this normalization for any feasible bound.
+Let $Q$ consist of all divisors of members of $E$. Put
+\[
+ a_{qd}=\frac{\varphi(q)}{d g(d)}\mathbf1_{q\mid d},\qquad
+ \Lambda=\sup_{\lambda}\left(\sum_{q\in Q}
+       \sqrt{\sum_{d\in E}\lambda_d a_{qd}^2}\right)^2 ,
+\]
+where $\lambda$ ranges over finitely supported probability distributions
+on $E$. This is a test on finite lists using only divisibility and the
+proposed bounds. The companion note \emph{A finite word count from
+the divisor criterion} gives a quantitative estimate in terms of
+$\Lambda$ for the number of admissible words.
+
+\begin{thm}\label{criterion}
+The following are equivalent.
+\begin{enumerate}
+\item $\Lambda<\infty$.
+\item There exist positive numbers $\beta_q$ with $\sum_{q\in Q}\beta_q<\infty$
+and
+\begin{equation}\label{cost}
+         \sum_{q\mid d}\frac{\varphi(q)^2}{d^2\beta_q}
+                        \le g(d)^2\qquad(d\in E).
+\end{equation}
+\item Some nonzero absolutely continuous finite measure $\nu$ on the
+circle satisfies
+\[
+             \int\|dt\|^{-2}\,d\nu(t)\ll g(d)^2\qquad(d\in E).
+\]
+\end{enumerate}
+The minimum total in the second condition is $\Lambda$ when finite.
+The measure in the third may then be chosen with positive density
+almost everywhere and integrable logarithm of the density.
+
+Positive entropy at $O(g(d))$ on $E$ requires these conditions. Conversely
+the conditions suffice for positive entropy at
+\begin{equation}\label{gap}
+               O\left(g(d)\sqrt{1+\log(d/\varphi(d))}\right)
+                       \qquad(d\in E).
+\end{equation}
+\end{thm}
+
+The equivalence is exact for the absolutely continuous spectral test.
+The factor in~\eqref{gap} leaves a gap for signings. Taking all steps
+and $g(d)=\sqrt d$ fails the test, as already follows from
+\cite{davis}. A single signing need not give positive entropy.
+
+\begin{proof}
+\emph{The finite optimization.}
+For a feasible $\beta$, Cauchy--Schwarz gives
+\[
+ \left(\sum_q\sqrt{\sum_d\lambda_d a_{qd}^2}\right)^2
+ \le \left(\sum_q\beta_q\right)
+        \sum_d\lambda_d\sum_q a_{qd}^2/\beta_q\le\sum_q\beta_q .
+\]
+Conversely restrict to a finite nonempty list of steps and its divisors.
+Choose a maximizer by compactness. Write
+$s_q=\sqrt{\sum_d\lambda_d a_{qd}^2}$ and $T=\sum_qs_q$.
+Every $s_q$ is positive. If one vanished, moving mass by replacing
+$\lambda$ with $(1-t)\lambda+t\delta_d$ for some $d$ divisible by $q$
+would gain at least $a_{qd}\sqrt t$ there, losing at most
+$(1-\sqrt{1-t})T$ elsewhere. At the maximum, the right derivative
+along each segment to a point mass is nonpositive, so
+\[
+       0\ge\frac12\sum_q\frac{a_{qd}^2-s_q^2}{s_q},
+       \qquad \sum_q\frac{a_{qd}^2}{T s_q}\le1 .
+\]
+Take $\beta_q=T s_q$. The sum is $T^2$. For infinite $E$ with
+$\Lambda<\infty$, exhaust $E$ by finite lists, extending the vectors
+by zeros. Take a coordinatewise convergent subsequence in $[0,\Lambda]^Q$.
+Every divisor $q$ has an eventual positive lower bound $a_{qd}^2$ from
+any fixed multiple $d\in E$. Each constraint passes to the limit, as
+does the bound on every finite partial sum.
+
+\emph{From a density to the numbers $\beta_q$.}
+By truncation use $d\nu=w\,dt$ with $0\le w\le1$ and $\int w>0$.
+Write $U_q$ for the reduced residues, including $0$ at $q=1$. Put
+\[
+ h_q=1+\frac1{q\varphi(q)}
+   \sum_{a\in U_q}\int_{\|t-a/q\|\le1/(2q)}
+             \frac{w(t)}{\|t-a/q\|^2}\dd .
+\]
+For each $q\mid d$, split the cells at radius $1/(2d)$. Together all
+the inner cells partition the circle up to endpoints. On them
+$\|dt\|=d\|t-a/q\|$. Each outer integral is at most $4d$.
+Using $\sum_{q\mid d}\varphi(q)=d$ gives
+\[
+ \sum_{q\mid d}q\varphi(q) h_q
+ \le 5d^2+d^2\int\|dt\|^{-2}w(t)\dd\ll d^2g(d)^2 .
+\]
+In particular all these $h_q$ are finite.
+
+We claim $\sum_{q\in Q}\varphi(q)/(q h_q)<\infty$. Otherwise choose
+$0<\eta<\min(1/2,\int w)$ and take the reduced arcs $E_q$ of radius
+$\eta/(qh_q)$, with empty events for $q\notin Q$. Their lengths sum
+to infinity. Yet
+\[
+ \int_{E_q}w\dd\le\frac{\eta^2\varphi(q)}{q h_q}
+                    =\frac{\eta}{2}|E_q|\quad(q\in Q).
+\]
+As in Theorem~\ref{lower}, apply \cite[Theorem 1]{kmy} and Fatou to
+the normalized counts to get $\int w\le\eta/2$, a contradiction.
+Taking $\beta_q$ to be a sufficiently large fixed multiple of
+$\varphi(q)/(qh_q)$ proves~\eqref{cost}. The entropy implication
+follows from the stationary process and the spectral estimate in the
+proof of Theorem~\ref{lower}.
+
+\emph{From the numbers to a density and to signs.}
+Set
+\[
+ M_*(t)=\max\left\{1,\sup_{q\in Q,\ a\in U_q}
+           \frac{\beta_q}{\varphi(q)\|t-a/q\|}\right\}.
+\]
+Integration of the union bound at heights $e^u$ gives
+$\int\log M_*\le2\sum_q\beta_q$. Thus $w=M_*^{-2}$ is positive
+almost everywhere with integrable logarithm. In the cell about $a/q$
+of radius $1/(2d)$, for $q\mid d$, the integral of $w/\|dt\|^2$
+is bounded by
+\[
+   \frac2{d^2}\int_0^\infty
+        \min\{r^{-2},(\varphi(q)/\beta_q)^2\}\,dr
+         =\frac{4\varphi(q)}{d^2\beta_q}.
+\]
+Summing gives the third condition.
+
+To apply Lemma~\ref{analytic}, at $b/d$ of reduced denominator $q$
+use $\alpha_{db}=\min(1,d\beta_q/\varphi(q))$. The resulting $M$ is
+at most $M_*$ and
+\[
+     \frac{\varphi(d)^2}{d^2\beta_d}
+           \le B_d\le 1+g(d)^2.
+\]
+With $R_d^2=1+2\log(d/\varphi(d))$ the summand $B_d^{-1}e^{-R_d^2}$
+is at most $\beta_d$. This proves~\eqref{gap}.
+\end{proof}
+
+\begin{corollary}\label{separate}
+Suppose for each $d\in E$ one can mark divisors $Q_d$ with
+$\sum_{q\in Q_d}\varphi(q)\ge c d$, where $c>0$, so that no divisor
+is marked twice. Then positive entropy at $O(g(d))$ on $E$ is possible
+exactly when $\sum_{d\in E}g(d)^{-2}<\infty$.
+\end{corollary}
+\begin{proof}
+By Cauchy--Schwarz and~\eqref{cost},
+$c^2/g(d)^2\le\sum_{q\in Q_d}\beta_q$. Sum over the disjoint sets.
+Conversely extend $g$ by $d$ on the other steps and apply the convergent
+half of \cite{davis}, or Lemma~\ref{analytic} with uniform widths
+$1/g(d)^2$ on $E$ and $R_d=1$.
+\end{proof}
+
+
+\section{What changes when a step moves by one?}\label{shift}
+
+\begin{thm}\label{translate}
+In Theorem~\ref{main} and the construction of Theorem~\ref{profile}, $S$ can be chosen so that each of the
+following sets $E$ admits a positive-entropy family at $O(g(d))$ on
+$E$ exactly when $\sum_{d\in E} g(d)^{-2}<\infty$.
+\begin{enumerate}
+\item Take $E=(aS+b)\cap\N$ for any fixed integers $a\ge1$,
+$b\ne0$. In particular this holds for $S+1$.
+\item Write $S=\{d_1<d_2<\cdots\}$. There is a second set
+$E=\{e_1<e_2<\cdots\}$ with
+\[
+ 0<e_i-d_i\le\log d_i,\qquad
+ \frac{\varphi(e_i)}{e_i}\sim\frac{\varphi(d_i)}{d_i}
+             \asymp\frac1{L(d_i)} .
+\]
+\end{enumerate}
+In both cases the harmonic sum diverges. In particular, no fixed
+constant times $\sqrt d$ on $E$ permits positive entropy, even if
+all other steps are left unrestricted.
+\end{thm}
+
+In the second case $\sum_i(\varphi(e_i)/e_i)^2/e_i$ converges,
+since the contribution per stage is $O(m/J^2)$, summable in either construction. Thus even after weighting by squared totient
+ratios, a test which sees each step on its own can miss the obstruction.
+
+\begin{proof}
+Use the stages of either construction. In one stage with parameters
+$J,P,Y,\mathcal K$, choose distinct residues
+$1<r_k<P$ coprime to $P$, strictly increasing with $k\in\mathcal K$.
+There is room since
+\[
+ \log|\mathcal K|\le \sum_{\ell\le J}\ell^6\log(2^\ell)=O(J^8),
+ \qquad \varphi(P)\gg P/J,\qquad\log P\asymp 2^J.
+\]
+Match the original step to a second one by
+\[
+ d=(tP^3+1)k,\qquad e=(tP^3+r_k)k.
+\]
+Their difference is positive and at most $P^2\le\log d$. Both lists
+are ordered first by $tk$ and then by $k$, since the remainder is
+less than $P^3$. In the first construction choose successive stages so far apart that even
+the next $t$ exceeds every earlier $e$. In the second this holds automatically, since the next $J$ is $4J$ and hence its primorial is larger than every fixed power of the preceding one for large $J$.
+
+We thin the original list after construction. For each $k$, keep
+only those $t$ for which
+\[
+      \sum_{p\mid n,\ p>Y}\frac1p\le\frac1J
+\]
+simultaneously for $n=tP^3+1,\ tP^3+r_k$ and for all $n=ad+b$
+with $1\le a\le J,\ 1\le |b|\le J$. Here and below $p$ runs over primes.
+This costs $o(m)$ in harmonic mass per stage. Indeed on any full block
+$T\le t<2T$ starting at or beyond the initial $t$, each expression
+is at most $T^3$ for large $J$, and its leading coefficient is coprime
+to each $p>Y$. There are at most $T/p+1$ hits. The block average of
+the displayed sum is therefore
+\[
+ \le\sum_{u>Y}u^{-2}+T^{-1}\sum_{u\le T^3}u^{-1}
+             \ll 1/Y+(\log T)/T .
+\]
+Markov's inequality and the union bound cost $O(J^3/Y)$ of the
+block, uniformly in $k$. The weights $1/d$ vary by at most a factor
+two for fixed $k$. Complete the last dyadic block if needed. Its
+entire harmonic mass is $O((1+\log P)/P^3)$. Summing proves the claim.
+The old signing bounds still hold on the retained steps, and each stage retains at least half its mass for large $J$.
+
+For fixed $a,b$ as in part 1, all sufficiently late stages now have
+$\varphi(ad+b)/(ad+b)\gg_b1$. Indeed all small primes dividing
+$ad+b$ either divide $b$ or were omitted from $k$. The omitted
+reciprocals sum to at most $\sum_{\ell\ge1}\ell^6 2^{1-\ell}$.
+The larger primes were controlled by thinning. Apply
+Corollary~\ref{separate} marking only the step itself, adjusting the
+constant for any finite initial segment.
+
+For part 2, the two factors outside $k$ are coprime to $P$ and both
+have totient ratio $1+O(1/J)$ by thinning. Also
+$\varphi(k)/k\asymp 1/J$ by~\eqref{rho}. For $e=v k$ with
+$v=tP^3+r_k$, mark \emph{every} divisor $v s$ with $s\mid k$. The
+sum of their totients is $\varphi(v)k\ge e/2$ for large $J$.
+Within the stage one recovers $v$ by removing all factors of $P$
+from a marked divisor. Then $v$ determines $t$ and $k$ by quotient
+and remainder. Across stages the marked ranges are disjoint by
+construction. Corollary~\ref{separate} applies again.
+\end{proof}
+
+
+\begin{corollary}\label{toggle}
+Use either construction of $S$, choosing $\omega(u)=\log(2u)$
+in Theorem~\ref{main}. At each $d_i\in S$, independently choose one
+of the three steps
+\[
+                 d_i,\qquad d_i+1,\qquad e_i .
+\]
+A positive-entropy family can obey a constant times the square root
+at all the chosen steps if and only if
+\[
+                  \sum_{i:\ \text{the step was changed}}\frac1{d_i}<\infty .
+\]
+\end{corollary}
+\begin{proof}
+If the sum diverges, one of the two kinds of change has divergent
+harmonic sum. Use the marks in the proof of Theorem~\ref{translate}
+on just those steps. Conversely, let $V$ be the set of changed
+destinations. Then $\sum_{v\in V}1/v<\infty$. Choose the global
+bound $h(v)=\sqrt v$ there and $h(d)=d$ elsewhere. In this application
+$S$ is fixed before $h$ is chosen, since neither the stage construction
+nor the thinning depends on $h$. The original steps already
+have the square-root bound.
+\end{proof}
+
+\subsection*{A consequence for individual words}
+Take $\omega(u)=\log(2u)$. There is a single signing $x$ satisfying
+the global and improved bounds of Theorem~\ref{main} for which,
+simultaneously for every $E$ in Theorem~\ref{translate},
+\[
+                  \sum_{d\in E}\frac1{D_x(d)^2}<\infty .
+\]
+Indeed the stationary law constructed above has an ergodic component
+of positive entropy by the entropy decomposition theorem. In this
+component each finite $D_x(d)$ is almost surely a constant, since it
+is shift-invariant. These countably many bounds hold together and
+pass to the support, being closed conditions. Apply
+Theorem~\ref{translate} to that support, whose topological entropy
+is positive. In particular on $S$ the ratio $D_x(d)/\sqrt d$ tends
+to zero, while for every fixed $B$ the steps in $S+1$ where
+$D_x(d)/\sqrt d\le B$ have finite harmonic sum. This asserts the
+existence of such a signing. It leaves open the behaviour of signings
+whose orbit closures have zero entropy.
+
+
+
+\section{A sharper obstruction for two neighbouring steps}\label{pairs}
+
+For two forms one can do considerably better than the product of
+the two totient ratios. Put
+\[
+     U(d)=\max(2,\log L(d)),\qquad V(d)=\max(1,\log U(d)).
+\]
+The next theorem uses the full divisor test. It applies, in particular,
+to $d$ and $d+1$.
+
+\begin{thm}\label{pairthm}
+Fix $n_i(d)=a_i d+b_i$ for $i=1,2$, with integer coefficients,
+$a_i>0$ and $\Delta=a_1b_2-a_2b_1\ne0$. If a positive-entropy
+family satisfies
+\[
+       D_x(n_i(d))\ll\sqrt{n_i(d)}\qquad(i=1,2,\ d\in T)
+\]
+at positive steps, then
+\[
+       \sum_{d\in T}\frac{1}{d\,V(d)^2}<\infty,\qquad
+       H_T(X)=o\big(V(X)^2\big).
+\]
+If both bounds improve by a factor $V(d)$, then $T$ has
+finite harmonic sum. The same conclusion holds if just one bound improves
+by $L(d)^\epsilon$ for any fixed $\epsilon>0$, leaving the other bound
+unchanged.
+\end{thm}
+
+\begin{proof}
+Write $g_i(d)$ for the proposed envelopes at the two images, omitting
+the constant. Apply Theorem~\ref{criterion} to each image separately,
+with budgets $\beta_{iq}$ of finite total sum. In particular, for any
+divisors $Q_i(d)$ of $n_i(d)$,
+\begin{equation}\label{bill}
+ \frac{1}{g_i(d)^2}
+   \left(\sum_{q\in Q_i(d)}\frac{\varphi(q)}{n_i(d)}\right)^2
+                       \le\sum_{q\in Q_i(d)}\beta_{iq}.
+\end{equation}
+We can ignore finitely many $d$. Write $L=L(d)$, $U=U(d)$, $V=V(d)$,
+$Y=\exp(2L)$ and $Z=L^4$. Outside a set of finite harmonic sum we have
+$\sum_{p\mid n_i(d),\,p>Y}1/p\le 1$ for both forms. This follows from
+the exponential moment proof of~\eqref{rare}, taking the minimum of
+$Y$ on each dyadic block, which is comparable to $(\log k)^2$ on
+$[2^k,2^{k+1})$. Each form takes distinct values bounded by $O(2^k)$
+there.
+
+We record a useful estimate. If $n\ge1$, $R\ge2$ and
+$\sum_{p\mid n,\,p>R}1/p\le B$, then
+\begin{equation}\label{cofactor}
+              \sum_{q\mid n,\ n/q\le R}\frac{\varphi(q)}n
+                           \gg e^{-2B}.
+\end{equation}
+To see this, choose $a$ uniformly modulo $n$ and put $r=(a,n)$.
+The probability of $r=n/q$ is $\varphi(q)/n$. For small fixed $\delta>0$,
+the chance that $r$ avoids every prime above $R^\delta$ is at least a
+constant times $e^{-2B}$, by the Chinese remainder theorem, Mertens'
+product theorem between $R^\delta$ and $R$, and
+$\log(1-1/p)\ge-2/p$. Independently, the logarithm contributed by
+the other prime powers has mean at most
+$\sum_{p\le R^\delta}(\log p)/(p-1)\ll\delta\log R$, by Chebyshev's
+estimate and partial summation. Take $\delta$ small enough that with
+probability at least half that contribution is at most $\log R$.
+This proves~\eqref{cofactor}.
+
+\emph{Selecting the divisors for the first two conclusions.} Write
+$g_i(d)=\sqrt{n_i(d)}/F(d)$ with either $F=1$ or $F=V$.
+If the primes up to $Y$ dividing one form have reciprocal sum below
+one, use that form's self-mark. Its totient ratio is bounded below,
+giving finite harmonic sum. Otherwise let $R=R(d)$ be the largest
+prime up to $Y$ for which the primes in $[R,Y]$ on each form have
+reciprocal sum at least one. Choose a side $i$ with mass less than
+one in $(R,Y]$, fixing a rule for ties. Then the reciprocal sum over
+all primes above $R$ on side $i$ is at most two. The other side $j$
+supplies witnesses of total reciprocal mass at least one in $[R,Y]$.
+We may suppose $R$ exceeds any fixed constant, since bounded $R$
+allows a self-mark of bounded cost.
+
+For a large fixed $C$ put $B=C U(d)$. On side $i$ consider
+$q=n_i(d)/r$, where $r$ is a divisor of $n_i(d)$ satisfying
+\[
+ r\le R^{1/8},\qquad p\mid r\ \Longrightarrow\ B<p\le R^\delta
+\]
+with small fixed $\delta<1/8$. For each fixed side $i$, divisor $q$
+and dyadic range $[2^h,2^{h+1})$ of $r$, keep just one occurrence
+maximizing $R$, breaking ties arbitrarily. Each list is finite since
+the cofactor lies in a bounded interval.
+
+Fix $d$ and consider all its discarded occurrences. For each one take
+the winning index $d'$ and write
+\[
+ \frac{n_i(d')}{n_i(d)}=\frac{r'}r=\frac ab
+\]
+in lowest terms. Then $1/2<a/b<2$, $a,b\le 2R^{1/8}$, and
+$b>1$ since $d'\ne d$. In particular $b\mid r$ and $b>B$.
+Each distinct ratio determines a unique $d'$. We claim that there
+are at most $C_0 U(d)$ such ratios, with $C_0$ independent of $C$.
+
+Indeed, the witnesses for $d'$ lie above or at $R(d')\ge R(d)$,
+and $Y(d')\le\exp(3L(d))$ since $d'\asymp d$. Put
+$D=a_i b_j-a_j b_i$. For each witnessing prime $p$,
+\[
+        a_j n_i(d)a+D b\equiv0\pmod p .
+\]
+Two distinct reduced ratios $a/b$ and $s/t$ cannot share a witness,
+since this would imply $p\mid D(bs-at)$ whereas
+$0<|D(bs-at)|\le 8|D|R^{1/4}<R$.
+The claimed count follows by Mertens' theorem on summing all the
+disjoint witness masses.
+
+Let $r$ be the gcd of a uniform residue with $n_i(d)$. The probability
+that every prime factor of $r$ lies in $(B,R^\delta]$ is at least
+a constant times $1/\log B$, by the two tail bounds and Mertens'
+theorem as in~\eqref{cofactor}. Conditional on this event, the
+valuations at allowed primes retain their original independent laws.
+For $\delta$ sufficiently small, $r>R^{1/8}$ has conditional probability
+at most $1/4$, by the same logarithmic expectation argument. For
+each of the possible denominators $b$ above, the conditional
+probability of $b\mid r$ is $1/b$. Thus all discarded occurrences
+together cost at most $C_0 U(d)/B\le1/4$ in conditional probability,
+choosing $C$ large. Consequently the retained divisors $Q(d)$ satisfy
+\begin{equation}\label{savedmass}
+          \sum_{q\in Q(d)}\varphi(q)/n_i(d)\gg 1/V(d).
+\end{equation}
+
+It remains to combine dyadic ranges without losing their number.
+Work on any finite set $I$ of indices assigned to side $i$.
+Write $n=n_i(d)$ and
+$z_d=F(d)/(V(d)\sqrt n)$. For each fixed $q$, the terms
+$z_d\varphi(q)/(n g_i(d))$ over $d\in I$ with $q\in Q(d)$ are
+\[
+         \frac{\varphi(q)}{n^2}\frac{F(d)^2}{V(d)}.
+\]
+They have sum bounded by a constant times their Euclidean norm.
+Indeed $q\ge n/Y$, hence $V(d)\asymp V(q)$ uniformly for large
+indices. At most one cofactor occurs in each dyadic range, so the
+sum of $1/n^2$ is at most a constant times its largest term.
+By~\eqref{savedmass} followed by this estimate and Cauchy--Schwarz,
+\[
+ \sum_{d\in I}z_d^2
+ \ll \sum_{q}\left(\sum_{\substack{d\in I\\q\in Q(d)}}
+                   \frac{z_d^2\varphi(q)^2}{n_i(d)^2g_i(d)^2}
+                \right)^{1/2}
+ \le\left(\sum_q\beta_{iq}\right)^{1/2}
+        \left(\sum_{d\in I}z_d^2\right)^{1/2},
+\]
+where the last step uses~\eqref{cost} on each image step.
+This is uniform in $I$. Summing over both sides proves the claims,
+with the tail argument of Theorem~\ref{profile} for the little-oh estimate.
+
+\emph{A saving on just one side.}
+Now let form $j$ alone save $L^\epsilon$. Put
+$A_j(d)=\sum_{p\mid n_j(d),\,Z<p\le Y}1/p$.
+If $A_j(d)<\epsilon U/4$, Mertens' theorem up to $Z$ gives
+\[
+   n_j(d)/\varphi(n_j(d))\ll (\log Z)e^{2A_j(d)}
+                         \ll U L^{\epsilon/2}.
+\]
+Theorem~\ref{lower} forces finite harmonic sum on these indices.
+On the rest, use the other index $i$ and mark every $q\mid n_i(d)$
+with $r=n_i(d)/q\le Y$. Their normalized totients sum to $\gg1$
+by~\eqref{cofactor}.
+
+We show that each fixed $q$ occurs at most $O_\epsilon(1)$ times.
+Since $q\ge n_i(d)/Y$, we have $L(d)=L(q)+o(1)$ uniformly.
+Write $l=L(q)$. The prime sets counted by the $A_j(d)$ lie in
+$(l^3,\exp(3l)]$, of total reciprocal mass $O(\log l)$ by Mertens'
+theorem. Two different occurrences give distinct $r,r'$. A prime
+common to the two sets divides $\Delta(r-r')$, since
+$a_i n_j(d)=a_j qr+(a_i b_j-a_j b_i)$.
+Their common mass is $O(l^{-2})$, as the nonzero integer
+$\Delta(r-r')$ has logarithmic size $O(l)$ and each prime exceeds $l^3$.
+If there were at least $B_0$ occurrences, take that many. Their union
+would have mass at least
+$B_0\epsilon(\log l)/8-O(B_0^2/l^2)$ by subtracting pair intersections.
+This is impossible for large fixed $B_0$ and large $l$.
+Summing~\eqref{bill} with this bounded multiplicity finishes the proof.
+\end{proof}
+
+For a single signing with positive-entropy orbit closure, take $T$
+to be all indices satisfying the proposed inequalities for fixed
+constants. The bounds pass to the orbit closure. Thus the estimate
+concerns actual simultaneous occurrences as well as prescribed sets.
+
+
+\begin{thebibliography}{9}
+\bibitem{davis} Cinna Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/entropy/}{The entropy threshold for progression discrepancy},
+online research note.
+\bibitem{korsky} Samuel Korsky,
+\href{https://hexagonmath.org/pdf/2612.00414v1}{The Sharp Exponent for Arithmetic Progression Discrepancy},
+preprint, \S\S2--3.
+\bibitem{kmy} Dimitris Koukoulopoulos, James Maynard and Daodao Yang,
+\href{https://arxiv.org/abs/2404.14628}{An almost sharp quantitative version of the Duffin--Schaeffer conjecture},
+arXiv:2404.14628.
+\end{thebibliography}
+\end{document}

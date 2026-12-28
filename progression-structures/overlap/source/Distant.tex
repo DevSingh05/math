@@ -1,0 +1,253 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Recovering a sign from distant products}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Distant products]{Recovering a sign from distant products}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Suppose a signing satisfies the square-root bound for arithmetic progressions. We give one explicit linear rule which works for every such signing in mean square. All coefficients are nonpositive. Every site used is at a distance that factors into two large integers. Combining the rule at disjoint scales allows independent erasures with retention probability tending to zero, even in the presence of independent sign flips. A finite form only requires bounds at steps up to a prescribed cutoff.
+\end{abstract}
+\maketitle
+
+\section{A test at any chosen distance}
+Take integers $K\ge 2$, $J\ge 2K$, set $L=2^{K-1}J$, and let $C\ge1$.
+Suppose a word of $H\ge 16JL$ signs satisfies
+\begin{equation}\label{cap}
+ \left|\sum_{i=0}^{m-1}x_{a+ih}\right|\le C\sqrt h
+       \quad(1\le h\le4J)
+\end{equation}
+on every progression internal to the word. Read sites cyclically, with
+$t$ uniform modulo $H$. Alternatively take a stationary process on
+$\Z$ satisfying~\eqref{cap} almost surely and set $t=0$.
+Use $\|\cdot\|_2$ for the resulting root mean square.
+
+\begin{theorem}\label{predict}
+There are explicit coefficients $b_n\ge0$, depending only on $J,K$,
+such that
+\[
+ \left\|x_t+\sum_{n} b_n x_{t+n}\right\|_2\ll \frac{C}{K},
+ \qquad
+ \sum_n b_n^2\ll 2^K\log(2J).
+\]
+They are supported on
+\[
+ n=jd,\qquad J<j<3J,\qquad
+                  \lfloor J/K\rfloor<|d|<2L .
+\]
+The constants are absolute.
+\end{theorem}
+
+Thus each prediction uses only distances between $J^2/K$ and $6JL$.
+The prediction is the \emph{negative} of the indicated weighted sum.
+Taking its sign, with any tie rule, has error probability $O(C^2/K^2)$.
+This is an average over sites or a stationary law. There is no assertion
+about an individual exceptional site.
+
+\section{Two estimates for a trigonometric sum}
+
+Write $\ee(y)=\exp(2\pi i y)$ and $\|y\|$ for distance to the nearest
+integer. Let $\mu$ be the probability measure on $\T=\mathbb R/\Z$
+with Fourier coefficients $\E x_t x_{t+n}$. It exists by the spectral
+theorem, or by the discrete Fourier transform in the finite case.
+For $A\le 4J$ and $J\le B\le L$ define
+\[
+ W(A,B;\theta)=\max_{1\le q\le A}
+          \min\left(\|q\theta\|^{-1}, AB/q\right).
+\]
+We interpret the inverse of zero as infinity. We have
+\begin{equation}\label{budget}
+                     \|W(A,B;\cdot)\|_{L^2(\mu)}\ll CA.
+\end{equation}
+Indeed, for $N=\lceil AB/q\rceil$, average the squared progression
+sums of step $q$ over lengths $1$ through $N$. Since $qN\le AB+q<H$,
+a cyclic progression wraps at most once. Thus the average integral of
+$|\sum_{i<m}\ee(iq\theta)|^2$ is at most $4C^2q$. The averaged integrand
+dominates a constant times $\min(N^2,\|q\theta\|^{-2})$. To see this
+write $u=\|q\theta\|$. If $Nu\le1$ use the lengths $m\le N/2$, for
+which the sum has modulus at least $2m/\pi$, treating $N=1$ separately.
+If $Nu>1$, the geometric sum bound gives
+$\sum_{m\le N}\sin^2(\pi mu)\ge N/2-1/(4u)>N/4$.
+Summing the integral bound over $q\le A$ proves~\eqref{budget}.
+
+Put $a_M(n)=(1-|n|/M)_+$ for integers $M\ge1$. The Fej\'er kernel
+\[
+ F_M(y)=\sum_n a_M(n)\ee(ny)
+   =\frac1M\left|\sum_{k=0}^{M-1}\ee(ky)\right|^2
+   \le \min\{M,1/(4M\|y\|^2)\}
+\]
+will be used in both variables.
+
+\begin{lemma}\label{dyadic}
+For every $\theta$,
+\begin{align}
+ \sum_{j=1}^A F_J(j\theta)&\ll W(A,J;\theta)\qquad(1\le A\le J),
+                                                  \label{short}\\
+ \sum_{J<j<3J}\sum_{\ell=0}^{K}F_{2^\ell J}(j\theta)
+                       &\ll W(4J,L;\theta).        \label{long}
+\end{align}
+\end{lemma}
+\begin{proof}
+In each case take $q\le A$ minimizing $z=\|q\theta\|$, using $A=4J$
+in~\eqref{long}. First suppose $z\ge1/(4A)$. The first $A$ multiples
+are separated from each other and zero by at least $z$. Thus the
+$r$th closest to zero has distance at least $rz/2$. The sum of their
+inverse squared distances is $O(A^2)$. The kernel bound gives $O(A^2/J)$
+in either estimate, since the inverse lengths sum to at most $2/J$.
+Dirichlet's pigeonhole bound $z\le1/A$ gives $W\ge\min(A,B)\ge A/4$
+here and below, with $B$ the second argument of the corresponding $W$.
+
+Otherwise write $\theta=a/q+v$ with $|v|=z/q$, choosing the smallest
+minimizer, so $(a,q)=1$. For nonmultiples of $q$, the distance
+$\|j\theta\|$ is at least $3\|ja/q\|/4$, as $|jv|\le1/(4q)$.
+Each residue occurs at most $2A/q$ times and the sum of inverse
+squared distances over nonzero residues is $O(q^2)$. Hence the
+nonmultiples contribute $O(Aq/J)=O(A)$.
+
+For $j=kq$ the distance is $kz$. In~\eqref{short}, the sum is at most
+$AJ/q$ and also $O(1/z)$, by summing
+$\min(J,1/(J k^2 z^2))$ and splitting at $1/(Jz)$ when $z>0$.
+In~\eqref{long} a geometric sum over the dyadic lengths, split at
+$1/(kz)$, is $O(\min(L,1/(kz)))$. Here $k>J/q$ and there are at
+most $3J/q$ such $k$, giving $O(\min(JL/q,1/z))$ in total.
+These are exactly the required bounds, including $z=0$ by using
+the length bounds alone.
+\end{proof}
+
+\section{Constructing the coefficients}
+Let $v_M(d)=2a_{2M}(d)-a_M(d)$, equal to one for $|d|\le M$ and
+decreasing linearly to zero at $|d|=2M$. Write $V_M=2F_{2M}-F_M$,
+$u(j)=a_J(j-2J)$ and
+\[
+ H_M(\theta)=J^{-1}\sum_j u(j)V_M(j\theta).
+\]
+The sum of the $u(j)$ is $J$. Take $m=\lfloor J/K\rfloor$. On expanding
+in $d$ the zero term of $H_m$ is one. For $d\ne0$,
+$\sum_j u(j)\ee(jd\theta)=\ee(2Jd\theta)F_J(d\theta)$. Consequently
+\[
+ |H_m-1|\le\frac2J\sum_{d=1}^{2m}F_J(d\theta),
+ \qquad
+ \sum_{\ell=0}^{K-1}|H_{2^\ell J}|
+   \le\frac3J\sum_{J<j<3J}\sum_{\ell=0}^K F_{2^\ell J}(j\theta).
+\]
+By Lemma~\ref{dyadic} and~\eqref{budget} the right sides have
+$L^2(\mu)$ norms $O(Cm/J)$ and $O(C)$ respectively. The use of $j>J$
+in the second bound eliminates a possible harmonic sum over the
+small multiples of $q$.
+
+\begin{proof}[Proof of Theorem~\ref{predict}]
+Define
+\[
+ w(d)=\frac1K\sum_{\ell=0}^{K-1}v_{2^\ell J}(d)-v_m(d),
+ \qquad b_n=J^{-1}\sum_{jd=n}u(j)w(d).
+\]
+Then $0\le w\le1$ and the support is as asserted.
+The error multiplier is
+\[
+ 1+\sum_n b_n\ee(n\theta)=
+                 1-H_m+\frac1K\sum_{\ell=0}^{K-1} H_{2^\ell J}.
+\]
+Its $L^2(\mu)$ norm is $O(C/K)$ by the preceding estimates, which
+proves the first claim by expansion of the square.
+
+For the second, count equal products $jd=j'd'$ on the support.
+With $j=g a,j'=g b$ and $(a,b)=1$ we have $d=bv,d'=av$.
+For $r=\max(a,b)$ there are at most $2r$ choices of $a,b$, at most
+$3J/r$ choices of $g$ and at most $4L/r$ choices of nonzero $v$.
+The total is $O(JL\log(2J))$. Dividing by $J^2$ gives the stated bound.
+\end{proof}
+
+\section{Even when most observations go missing}
+
+Suppose now the process is stationary and satisfies~\eqref{cap} at
+every step. Independently at each integer $s$, and independently of
+the word, retain the sign with probability
+\[
+                  p_s=\frac1{1+\log\log(10+|s|)}.
+\]
+When retained, flip it independently with fixed probability
+$0\le \delta<1/2$. Write $Y_s$ for the result, zero at an erasure.
+The observed set has density zero almost surely, by the strong law
+for independent bounded variables and the convergence $p_s\to0$.
+
+\begin{corollary}\label{erase}
+A single sequence of finite linear rules, independent of $C$ and of
+the stationary law, recovers every $x_t$ almost surely in the limit.
+Each rule uses only nonpositive coefficients and eventually ignores
+any prescribed finite set of observations.
+\end{corollary}
+\begin{proof}
+Set $Z_s=Y_s/(p_s(1-2\delta))$. Given the word these are independent
+with mean $x_s$ and variance at most $1/(p_s(1-2\delta)^2)$.
+
+For each $K$ use the predictions of Theorem~\ref{predict} at
+$J_r=2^{(K+3)r}$, $r\ge K$. The supports in distance are pairwise
+disjoint since $2^{2(K+3)}/K>6\cdot2^{K-1}$. For $|t|\le K$ and
+any site $s$ used in rule $r$, we have
+$1/p_s\ll\log(2r)$ since $|s|\le K+6\cdot2^{K-1}J_r^2$.
+Substitution of $Z$ for $x$ in each rule adds a conditionally centered
+error with conditional variance at most
+\[
+                   O_\delta(K2^K r\log(2r)).
+\]
+These added errors are conditionally independent across $r$.
+
+Average the rules from $K$ to $R$ with weights proportional to
+$1/(r\log(2r))$. Write $A$ for the sum of the unnormalized weights.
+The mean squared error is
+\[
+           O(C^2/K^2)+O_\delta(K2^K/A).
+\]
+The first bound uses the triangle inequality on the noiseless errors,
+with no independence assumption. The second uses conditional variance.
+Take the first $R$ for which $A\ge K^3 2^K$, possible by divergence of
+the series. As $K$ increases the error bounds are summable for each
+fixed $t$. Almost sure convergence follows simultaneously for every
+$t$ by Chebyshev's inequality and Borel--Cantelli.
+\end{proof}
+
+The distances needed by this proof are extremely large. The quantitative
+point of the first theorem is different. It prescribes an interval
+of distances for a noiseless test and works for finite words.
+
+\paragraph{Why the entire set of steps matters.}
+No stationary sign law of positive entropy has the remote recovery
+property of Corollary~\ref{erase}, even for $\delta=0$. Otherwise,
+for any fixed $0<p<1$, first retain sites independently with probability
+$p$. At all sufficiently distant sites this sample can be thinned again
+to the displayed probabilities using independent randomness. Recovery
+ignores the omitted finite region. Hence the original word is measurable
+with respect to the constant-rate sample alone. Indeed, conditional
+on this sample, the extra randomness is independent of the word and
+cannot change its conditional law. Shifting a decoder for the origin
+recovers the word as a stationary factor of the sample. Its entropy
+rate is at most the one-site sample entropy
+$-p\log p-(1-p)\log(1-p)+p\log 2$, tending to zero.
+The companion paper \emph{Moving every step by one} constructs a
+positive-entropy family with a saving over $\sqrt d$ on a set of
+divergent harmonic sum. Thus such a set of steps alone cannot force
+the recovery property.
+
+\paragraph{Scope.}
+The proof of Theorem~\ref{predict} uses only second moments and
+unit mean square. The same inequalities apply to stationary unit
+vectors with the corresponding norm bounds. Passing from a real
+estimate to a sign decision uses the size of one sign. These arguments
+give a necessary condition and leave the unrestricted discrepancy
+problem open.
+\end{document}

@@ -1,0 +1,92 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A finite word count from the divisor criterion}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[A finite word count]{A finite word count from the divisor criterion}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+We give a quantitative finite-word consequence of the divisor criterion for arbitrary step lists. The maximum in the criterion produces reduced rational arcs with a large average covering count. An admissible word has small Fourier energy on frequencies covered many times. The variance bound of Koukoulopoulos, Maynard and Yang controls the remaining frequencies.
+\end{abstract}
+\maketitle
+
+Let $E\subseteq\{1,\ldots,D\}$ be nonempty and $g(d)\ge1$ on $E$. Take the parameter of the divisor criterion in \cite{moving},
+\[
+ T=\sqrt{\Lambda}=
+ \max_{\lambda}\sum_{q=1}^D s_q,\qquad
+ s_q=\varphi(q)\sqrt{\sum_{\substack{d\in E\\q\mid d}}
+           \frac{\lambda_d}{d^2g(d)^2}},
+\]
+where $\lambda$ is a probability vector on $E$ and $\varphi$ is Euler's function. Let $\mathcal A_N$ be the words of $N$ signs in which every internal progression of step $d\in E$ has absolute sum $\le g(d)$.
+
+\begin{theorem}
+If $N\ge D$ and $NT\ge4D^2$, then for every $\varepsilon>0$
+\[
+ \frac{\log\max\{1,|\mathcal A_N|\}}{N}
+ \ll_\varepsilon (1+\Lambda)^{-1/2+\varepsilon}.
+\]
+In particular the same conclusion holds for $N\ge D^2$ without the condition on $NT$.
+\end{theorem}
+
+For an infinite list with $\Lambda=\infty$ this immediately rules out positive entropy by taking finite sublists with $T$ arbitrarily large. The point is the absence of a monotonicity assumption on $g$ and the use of every divisor. For the full list with $g(d)=C\sqrt d$ the estimates of \cite{count} are much stronger.
+
+\begin{proof}
+Assume $T$ is large, since otherwise the assertion is trivial. Choose a maximizing probability vector. Let $r_q=s_q/(2\varphi(q))\le1/(2q)$, keeping only the $q$ with $r_q\ge1/N$. About each reduced fraction of a kept denominator $q$, take the open arc of radius $r_q$ on $\T=\mathbb R/\mathbb Z$. Include zero for denominator one. Write $A(t)$ for the number of these arcs covering $t$. The mean $M$ satisfies
+\[
+ T\ge M\ge T-\frac2N\sum_{q\le D}\varphi(q)\ge T/2.
+\]
+Use \cite[Theorem 2]{kmy} with approximation function $q r_q$ at kept denominators and zero for the rest up to $D$. Extend it beyond $D$ by $1/2$ to meet the divergence convention, which has no effect on the finite estimate. For $0<\delta<1/2$, their variance bound gives
+\[
+ \int_\T (A-M)^2\,dt\ll_\delta M^{1+\delta},\qquad
+ |U|\ll_\delta T^{-1+\delta},\quad U=\{t:A(t)<M/2\}.
+\]
+
+For $x\in\mathcal A_N$ let
+$P_x(t)=\sum_{j=0}^{N-1} x_j\ee^{2\pi i jt}$ and write $\dist u$ for distance to the nearest integer.
+For $d\in E$ put $L_d=\lfloor N/d\rfloor$. The progression cap implies
+\begin{equation}\label{fourier}
+ \int_\T\min\{(N/d)^2,\dist{dt}^{-2}\}|P_x(t)|^2\,dt
+ \ll N g(d)^2 .
+\end{equation}
+Indeed multiply $P_x$ by $\sum_{j=0}^{m-1}\ee^{2\pi i jdt}$ for $1\le m\le L_d$. Every coefficient is an internal sum or zero, and there are at most $2N$ coefficients. Parseval and averaging over $m$ give \eqref{fourier}. For clarity, if $v=\dist{dt}\le1/L_d$, the terms with $1\le m\le L_d/2$ have geometric sums of modulus at least $2m/\pi$, giving a mean square $\gg L_d^2$ when $L_d\ge2$. For $v>1/L_d$, the average of $\cos(2\pi m dt)$ is at most $1/(2L_d v)<1/2$ by the geometric sum formula, giving a mean square $\gg v^{-2}$. The case $L_d=1$ is immediate.
+
+For any $r\ge1/N$ one has
+$\mathbf 1_{\{\dist{u}<r\}}\le r^2\min\{N^2,\dist u^{-2}\}$.
+Inserting the definition of $r_q^2$ and then including omitted denominators gives
+\begin{align*}
+ A(t)
+ &\le \frac14\sum_{d\in E}\frac{\lambda_d}{d^2g(d)^2}
+       \sum_{a=0}^{d-1}\min\{N^2,\dist{t-a/d}^{-2}\}\\
+ &\ll\sum_{d\in E}\frac{\lambda_d}{g(d)^2}
+                \min\{(N/d)^2,\dist{dt}^{-2}\}.
+\end{align*}
+In the first line each reduced centre with denominator dividing $d$ occurs once on the $d$-grid. In the second, keep the closest grid point and bound the rest by $O(d^2\sum_{j\ge1}j^{-2})$. Equation~\eqref{fourier} now gives
+\[
+          \int_{\T\setminus U}|P_x|^2\,dt
+              \le \frac2M\int_\T A|P_x|^2\,dt\ll N/T .
+\]
+
+To finish, we use the elementary projection argument as in \cite{count}. The symmetric set $U$ defines a real symmetric matrix
+$R_{ij}=\int_U\ee^{2\pi i(i-j)t}\,dt$ for $0\le i,j<N$. We have $0\le R\le I$, $\operatorname{tr}R=N|U|$ and $\langle (I-R)x,x\rangle\ll N/T$. The sum of the eigenspaces of $R$ with eigenvalue at least $1/2$ has dimension $b\le2N|U|$, and each $x$ lies within distance $O(\sqrt{N/T})$ of its projection there.
+
+Cover the projected ball of radius $\sqrt N$ by at most $(1+2\sqrt T)^b$ balls of radius $\sqrt{N/T}$ using a maximal separated set and volume comparison. Words whose projections fall in the same ball differ in at most $O(N/T)$ coordinates. For $T$ large the number per ball is therefore at most $\exp(O((N/T)\log T))$ by the standard binomial sum bound. The logarithm of the total count is $O_\delta(NT^{-1+\delta}\log T)$. Choosing $\delta<\min(1/2,2\varepsilon)$ finishes the proof.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{moving} Dev Pratap Singh, \emph{Moving every step by one can destroy positive entropy in progression discrepancy}, research draft.
+\bibitem{count} Dev Pratap Singh, \href{https://hexagonmath.org/2612.09297v1}{Sign sequences with square-root progression discrepancy: counts, local laws and a vector solution}, preprint.
+\bibitem{kmy} Dimitris Koukoulopoulos, James Maynard and Daodao Yang, \href{https://arxiv.org/abs/2404.14628}{An almost sharp quantitative version of the Duffin--Schaeffer conjecture}, arXiv:2404.14628.
+\end{thebibliography}
+\end{document}

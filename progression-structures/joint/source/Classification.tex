@@ -1,0 +1,177 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Which polynomial lists force the entropy threshold?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Polynomial lists]{Which polynomial lists force the entropy threshold?}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+For neighbouring arithmetic steps we remove the last iterated
+logarithm from the positive-entropy obstruction. Together with a
+single-polynomial argument this classifies the finite polynomial lists
+which force the reciprocal-square criterion on every subset of the
+indices. The only exceptions are multiples of a single affine form.
+We give the construction for these exceptions, including arbitrary
+congruence classes. A single infinite signing may have zero entropy.
+\end{abstract}
+\maketitle
+
+\section{The classification}
+
+For a signing $x\in\{-1,1\}^{\Z}$ write $D_x(n)$ for the supremum of
+absolute sums over all finite progressions of step $n$.
+The entropy of a nonempty closed shift-invariant family is the limit
+of $N^{-1}\log p(N)$, where $p(N)$ counts its different length-$N$
+words. Use natural logarithms.
+
+Fix a finite nonempty list $P_1,\dots,P_s$ of nonconstant integer
+polynomials with positive leading coefficients. Throughout, indices
+are positive integers on which every step is positive.
+For an index set $T$ and a positive nondecreasing function $g$
+on $\N$ consider the simultaneous bounds
+\begin{equation}\label{cap}
+        D_x(P_i(d))\le C g(d)\qquad (1\le i\le s,\ d\in T).
+\end{equation}
+The constant is common to all indices and all members of the family.
+
+\begin{theorem}\label{class}
+Fix any entropy rate $0<\rho<\log 2$. The following are equivalent.
+\begin{enumerate}
+\item For every $T$ and $g$ as above, a family of entropy at least
+$\rho$ satisfying~\eqref{cap} for some $C<\infty$ exists exactly when
+$\sum_{d\in T}g(d)^{-2}<\infty$.
+\item Either a polynomial in the list has degree at least two, or
+two of its affine forms are not proportional.
+\end{enumerate}
+When the second condition fails, there are a set $T$ of divergent
+harmonic sum and a family of entropy at least $\rho$ with
+\[
+        \sup_x\max_{i\le s} D_x(P_i(d))/\sqrt d\longrightarrow0
+                              \qquad(d\in T,\ d\to\infty).
+\]
+\end{theorem}
+
+Thus $d$ and $d+1$ force the criterion together whereas $d$ and $2d$
+do not. A single step $d^2$ forces it on its own. For the first pair
+a signing whose orbit closure has positive entropy can have both
+square-root bounds with fixed constant only on a set of finite
+harmonic sum. Indeed its bounds pass by continuity to its orbit closure.
+
+\section{Proof}
+
+If the reciprocal squares are summable, give each step $n=P_i(d)$
+the smallest envelope $g(d)$ proposed for it. Their reciprocal squares
+sum to at most $s$ times the original sum. Apply the high-entropy
+rounding theorem \cite{high}. This direction needs no monotonicity.
+It builds on the work of Samuel Korsky \cite{korsky} and Cinna Davis
+\cite{davis}.
+
+If one of the polynomials is nonlinear, necessity follows by applying
+\cite{single} to that polynomial. Otherwise use a nonproportional
+pair. The joint divisor theorem \cite{joint} gives a lower bound of
+order $D|I|$ for the sum of totients on its two divisor unions for
+every $I\subseteq[D,2D)$. The weighted argument of \cite{poly},
+applied in degree one, gives necessity. Monotonicity concerns $g$
+on the indices. The set of tested steps can have arbitrarily large holes.
+
+\subsection*{The exceptional lists}
+Write each polynomial as $m_i(Ad+B)$ with $A>0$, $\gcd(A,B)=1$
+and $m_i$ positive integers. This representation follows by dividing
+one affine form by the gcd of its coefficients. Set $M=\operatorname{lcm}_i m_i$.
+
+Use the list $S$ in the construction of \cite[Sections 4--5]{moving},
+with stage mass one and $\omega(t)=\log(2t)$. Its harmonic sum diverges.
+For every fixed prime $p$, all sufficiently late $n\in S$
+have $p$-adic valuation at most one. Indeed the constructed steps
+are $(tP^3+1)k$ where $P$ is a growing primorial and $k\mid P$.
+
+The width tests of that construction give $D_x(n)=o(\sqrt n)$
+uniformly on $S$. They remain feasible after any fixed finite number
+of simultaneous dilations of the step list. To see this, a test at
+$n$ assigns positive widths $\alpha_{n,b}\le1$ symmetrically to
+the grid points $b/n$ for $0\le b<n$. Its majorant on the circle is
+\[
+             M_n(t)=\max\left(1,\max_{b<n}
+             \frac{\alpha_{n,b}}{n\|t-b/n\|}\right).
+\]
+The required logarithmic integral is that of $\log\sup_n M_n$.
+For a fixed integer $l\ge1$ transfer the width at $b/n$ to each of
+its $l$ inverse images under $t\mapsto lt$ on the grid of step $ln$.
+The new majorant is exactly $M_n(lt)$ because the minimum distance
+to these inverse images is $\|lt-b/n\|/l$. The integral is unchanged
+by invariance of Haar measure. The mean of the reciprocal widths
+and the parameter $R_n$ in the rounding lemma are also unchanged.
+Thus finitely many dilations have finite combined logarithmic integral
+and finite combined exponential series, using a sum to bound the
+maximum. The strengthened rounding argument of \cite{high} applies
+to this version of the width lemma as well.
+
+In particular obtain a single family at entropy at least $\rho$
+with $D_x(Mln)=o(\sqrt n)$ on $S$ for every $1\le l\le A$.
+After discarding finitely many terms write $n=k_n u_n$ with
+$k_n=\gcd(n,A)$ and $(u_n,A)=1$, by the valuation property.
+Choose $1\le l_n\le A$ with $l_n u_n\equiv B\pmod A$.
+Then $d=(l_nu_n-B)/A$ is a positive integer for large $n$ and
+$d\asymp n$. Each such $d$ has boundedly many preimages, since
+$k_n,l_n$ each have finitely many possibilities. Thus these indices
+form a set $T$ of divergent harmonic sum. Finally
+\[
+ M l_n n = (M/m_i) k_n P_i(d).
+\]
+Splitting a progression into its residue classes gives
+$D_x(v)\le rD_x(rv)$ for all positive integers $r,v$.
+The factors $(M/m_i)k_n$ are bounded, which proves the required
+uniform saving. This completes the proof of Theorem~\ref{class}.
+
+\section{Two refinements}
+
+\paragraph{A finite price.}
+When condition 2 holds and $T$ is a finite nonempty list in a
+sufficiently large tail, the infimum of $C$ at rate $\rho$ is
+comparable to $(\sum_{d\in T}g(d)^{-2})^{1/2}$. Constants depend
+on the polynomials and $\rho$. For the upper bound use the first
+paragraph of the proof. For the lower bound use the final section
+of \cite{poly} on a nonproportional affine pair or on a single
+nonlinear polynomial, using the allocation of \cite{single}.
+For example at steps $d,d+1$ through $X$, with $g(d)=\sqrt d$,
+the price grows as $\sqrt{\log(2X)}$.
+
+\paragraph{An arbitrary envelope for a pure power.}
+If $P(X)=a(X-c)^m$ with $m\ge2$, the single-polynomial result
+also works without monotonicity. Indeed $c$ is rational.
+On the increasing tail keep each divisor of $P(d)$ whose cofactor
+is squarefree. These divisors carry a fixed positive fraction of
+the totient mass by \cite{single}. For $e<d$ on the tail the
+reduced denominator of $P(e)/P(d)$ is a perfect $m$th power
+greater than one. It cannot divide a squarefree cofactor, so
+no retained divisor of $P(d)$ divides $P(e)$. The allocations
+are therefore disjoint even across different blocks.
+Use the disjoint-divisor corollary of \cite[Section 8]{moving}.
+
+\begin{thebibliography}{9}
+\bibitem{joint} \href{Joint.pdf}{A joint divisor bound for two affine forms}, companion note.
+\bibitem{single} \href{Single.pdf}{One nonlinear polynomial is enough}, companion note.
+\bibitem{poly} \href{Polynomial.pdf}{Two polynomial steps without a common root}, companion note.
+\bibitem{high} \href{HighEntropy.pdf}{Rounding with entropy arbitrarily near the maximum}, companion note.
+\bibitem{moving} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/overlap/Moving.pdf}{Moving every step by one can destroy positive entropy in progression discrepancy}, Section 8 and earlier.
+\bibitem{davis} Cinna Davis, \href{https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/entropy/}{The entropy threshold for progression discrepancy}.
+\bibitem{korsky} Samuel Korsky, \href{https://hexagonmath.org/pdf/2612.00414v1}{The Sharp Exponent for Arithmetic Progression Discrepancy}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,259 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A joint divisor bound for two affine forms}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Two affine forms]{A joint divisor bound for two affine forms and the exact entropy threshold for neighbouring steps}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Given a finite set of positive integers, form the union of their divisor sets and separately the union for their successors. The two sums of Euler's totient function over these unions control the sum of the original integers on any block of bounded ratio. This holds also for two nonproportional affine forms. We deduce that a positive-entropy family of signings can have square-root discrepancy simultaneously at both steps exactly when the indices have finite harmonic sum. The proof keeps both choices of form available. A graph of rational dilations controls short paths, while random gaps between prime ranges allow an estimate for all independent sets in each divisor class.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Fix integer affine forms
+\[
+ n_i(d)=a_i d+b_i,\qquad a_i>0,\qquad
+ c_i=-b_i/a_i,\qquad c_1\ne c_2,\qquad i=1,2.
+\]
+Constants can depend on the forms. For a finite set $I$ of indices where both forms are positive, put
+\[
+    \D_i(I)=\{q\in\N:q\mid n_i(d)\text{ for some } d\in I\}.
+\]
+\begin{theorem}\label{joint}
+For every sufficiently large $D$ and every set $I$ of integers in $[D,3D/2)$,
+\[
+          \sum_{i=1}^2\sum_{q\in\D_i(I)}\varphi(q)\gg D|I|.
+\]
+\end{theorem}
+
+The estimate is sharp up to a constant, since the contribution of a single index with multiplicity is $n_1(d)+n_2(d)$. Splitting a larger block of any fixed ratio into boundedly many pieces gives the same result there.
+
+For $x\in\{-1,1\}^{\Z}$ define $D_x(n)$ to be the supremum of the absolute sign sum over finite arithmetic progressions of step $n$. Positive entropy for a closed shift-invariant family means at least $\exp(cN)$ distinct contiguous words of length $N$ for some $c>0$ and all $N$.
+\begin{corollary}\label{entropy}
+Let $T\subseteq\N$ be any set on which the forms are positive. There is a family of positive entropy satisfying
+\[
+              D_x(n_i(d))\le C\sqrt{n_i(d)}
+                      \qquad(i=1,2,\ d\in T)
+\]
+for a common constant $C$ if and only if $\sum_{d\in T}1/d<\infty$.
+\end{corollary}
+
+This removes the iterated logarithm in \cite{steps}. In particular, for any signing with positive-entropy orbit closure, the indices where both $d$ and $d+1$ satisfy a given square-root bound have finite harmonic sum. This still leaves the question of individual signings with zero entropy open.
+
+\begin{proof}[Derivation of Corollary~\ref{entropy} from Theorem~\ref{joint}]
+Sufficiency follows from the convergent direction in \cite{moving}, using the envelope $\sqrt n$ on the two images of $T$ and $n$ elsewhere. For necessity use the divisor criterion of \cite[Section 8]{moving} for each image. There are summable budgets $\beta_{iq}>0$ for the relevant divisors with
+\begin{equation}\label{cost}
+          \sum_{q\mid n_i(d)}
+           \frac{\varphi(q)^2}{n_i(d)^3\beta_{iq}}\le 1
+                   \qquad (d\in T,\ i=1,2).
+\end{equation}
+Take a finite union $J$ of the intersections of $T$ with consecutive sufficiently large blocks $[(3/2)^m,(3/2)^{m+1})$. For each $i,q$ in each block choose one index $d$ with $q\mid n_i(d)$ whenever possible. Write $Q_i(d)$ for the divisors assigned to $d$. Summing the theorem after division by $D^2$ in each block gives
+\[
+        S:=\sum_{d\in J}1/d
+            \ll\sum_{i,q}\sum_{\substack{d\in J\\ q\in Q_i(d)}}
+                          \varphi(q)/n_i(d)^2 .
+\]
+For fixed $i,q$ the inner sum is at most a constant times its Euclidean norm, by geometric decrease from its first occupied block. Cauchy--Schwarz and~\eqref{cost} therefore give
+\[
+ S\ll
+  \left(\sum_{i,q}\beta_{iq}\right)^{1/2}
+  \left(\sum_{i=1}^2\sum_{d\in J}\sum_{q\mid n_i(d)}
+      \frac{\varphi(q)^2}{\beta_{iq} n_i(d)^4}\right)^{1/2}
+  \ll \left(\sum_{i,q}\beta_{iq}\right)^{1/2}\sqrt S .
+\]
+Here $i$ runs over the two forms. The uniform bound on $S$ proves necessity.
+\end{proof}
+
+\paragraph{Companion arguments.}
+A \href{Discrete.pdf}{one-page variation} replaces all random gaps by
+one choice among eight schedules. The \href{Polynomial.pdf}{walk argument
+for polynomial steps} extends the envelope and gives a quantitative
+finite-list estimate. The single nonlinear case also has a
+\href{Single.pdf}{shorter proof}.
+
+\section{A graph with two centres}
+The main point is that a certain graph must have a vertex missing at least one of the two colours. Edges are undirected, with a colour $i\in\{1,2\}$ and a level $0\le h<H$. An oriented traversal $u\to v$ of an edge of colour $i$ acts on $\Q$ by
+\begin{equation}\label{motion}
+        x\longmapsto c_i+\frac{n_i(v)}{n_i(u)}(x-c_i).
+\end{equation}
+The action sends $u$ to $v$ and its inverse is the reverse traversal. Write $P$ also for the affine map of a walk $P$, with traversals composed in their order of application. The empty walk acts by the identity. Put $R_h=2^{H-h}-1$, so $R_H=0$ and $R_h=2R_{h+1}+1$.
+
+\begin{lemma}\label{graph}
+Let a finite nonempty graph on indices have the following properties for every edge $u\to v$ at level $h$, with centre $c_i$. Require them in both orientations.
+\begin{enumerate}
+\item[(A)] If a walk $P$ from $v$ using only levels $>h$, of length at most $R_{h+1}$, ends at a vertex incident to an edge at level $h$ of colour $j$, then $P(c_i)=c_j$.
+\item[(B)] For any walks $P$ from $u$ and $Q$ from $v$ using only levels $>h$, each of length at most $R_{h+1}$, let $x=P^{-1}(c_k)$ and $y=Q^{-1}(c_l)$ for any $k,l\in\{1,2\}$. If the traversal $u\to v$ sends $x$ to $y$, then $x=y=c_i$.
+\end{enumerate}
+Some vertex is missing a colour. The same conclusion holds on every nonempty induced subgraph.
+\end{lemma}
+
+\begin{proof}
+Assume both colours occur at every vertex. At stage $h$ remove all edges of levels $<h$, retaining at each vertex a mark of each colour it lost from these edges, even if another edge of that colour remains. We shall find a vertex $z$ at which the following condition holds. For every walk $L$ from $z$ in the remaining graph of length at most $R_h$, and every mark of colour $j$ at its end, all the values $L^{-1}(c_j)$ are equal. An empty set of values is allowed. It holds vacuously at stage zero.
+
+At stage $h<H$, look for a walk $S$ from $z$ of length at most $R_{h+1}$ using only levels $>h$ to an endpoint $u$ of a level $h$ edge. If there is none, keep $z$ for stage $h+1$. No new mark is in range. Otherwise choose such a walk and call the edge $u\to v$ and its map $F$. At each of $u,v$, all the new marks reachable by walks of length at most $R_{h+1}$ using only levels $>h$ pull back to the edge centre $c_i$ by (A).
+
+If either endpoint sees no old mark in this smaller range, take that endpoint for the next stage. Otherwise take arbitrary such walks $P$ from $u$ and $Q$ from $v$ to old marks $k,l$. The two walks from $z$, first $S$ and then $P$, or first $S$, then $F$ and then $Q$, have length at most $2R_{h+1}+1=R_h$. Hence
+\[
+       S^{-1}P^{-1}(c_k)=S^{-1}F^{-1}Q^{-1}(c_l).
+\]
+By (B) both $P^{-1}(c_k)$ and $Q^{-1}(c_l)$ equal $c_i$. Since the walks and old marks were arbitrary, either endpoint works for stage $h+1$. This completes the induction. At stage $H$ both distinct centres are marks at every vertex, contradicting the condition even for the empty walk. Passing to induced subgraphs preserves the two hypotheses.
+\end{proof}
+
+\section{Prime ranges and gaps}
+Take a large constant $U_*$ to be fixed at the end and put $Y_*=\exp(\exp U_*)$. Start with $Y_0=(\log D)^2$, assuming $D$ large enough that $Y_0>Y_*$. At an active level $h$ put $U_h=\log\log Y_h$ and $V_h=\log U_h$. Choose
+\[
+      \tfrac14 V_h\le V_{h+1}\le\tfrac12 V_h,\qquad
+      U_{h+1}=\exp(V_{h+1}),\qquad
+      Y_{h+1}=\exp(\exp U_{h+1}).
+\]
+Stop at the first $H$ with $U_H\le U_*$. All choices are allowed for now. For $h<H$ put
+\[
+    Z_h=\exp((\log Y_{h+1})^4),\qquad
+    M_h=\exp((\log Y_h)^2),\qquad
+    L_h=\exp((\log Y_{h+1})^3),
+\]
+and use $M_H=\exp((\log Y_H)^2)$ as well. The primes in $(Z_h,Y_h]$ are active at level $h$. The primes in $(Y_{h+1},Z_h]$ form a gap. Indeed $4U_{h+1}< U_h$ for large $U_h$. Some useful uniform bounds are
+\begin{equation}\label{sizes}
+ \sum_{h<H}\frac1{V_h}\le\frac2{\log U_*},\qquad
+ R_{h+1}\le V_h,\qquad
+ U_h^{1/4}\le U_{h+1}\le U_h^{1/2}.
+\end{equation}
+These follow from at least halving $V_h$ at every step and $V_{H-1}>\log U_*$.
+
+To describe the effect of the gaps, now choose $V_{h+1}$ uniformly in the indicated interval conditionally on the preceding choices. For any fixed prime $p$, the probability that it lies in \emph{any} gap is at most
+\begin{equation}\label{gap}
+          \sum_{h\ge0}\E\left[\mathbf 1_{h<H}\frac{4\log 4}{V_h}\right]
+            \le \frac{8\log4}{\log U_*}.
+\end{equation}
+Primes below $3$ never occur in a gap. At stage $h$ the event is possible only when $\log\log\log p$ lies between $V_{h+1}$ and $V_{h+1}+\log4$. The sum is over stages reached, with the summand interpreted as zero after stopping. This estimate for a single prime will suffice. Requiring a cofactor to avoid every gap would cost too much.
+
+\section{The incidence graph}
+Fix $I$ in the block of Theorem~\ref{joint}. At each $d\in I$ and each colour $i$ consider all incidences $q\mid n=n_i(d)$, with cofactor $r=n/q$ and weight $\varphi(q)/n$. Equivalently $r$ is the gcd of $n$ with a uniform residue modulo $n$. Its prime valuations are independent, and $\PP(b\mid r)=1/b$ for $b\mid n$.
+
+The \emph{base} incidences require all prime factors of $r$ to be in $(Y_*,Y_0]$, independently of the random choices. Let $m_{iq}$ be their count at fixed $i,q$, and $B_{di}$ their total weight at $d,i$. Uniformly,
+\begin{equation}\label{mass}
+           1\ge B_{di} \gg 1/\log Y_* .
+\end{equation}
+Indeed Mertens' product theorem controls primes up to $Y_*$, and the sum of reciprocals of prime divisors of $n$ above $Y_0$ is $O(\log D/Y_0)=o(1)$. We will retain at least half the base weight at each $d,i$ for each choice of ranges. Denote the retained incidences by good incidences.
+
+For two good incidences of the same colour $i$ and divisor $q$ at distinct vertices $d,e$, write
+\[
+   \frac{n_i(e)}{n_i(d)}=\frac{a}{b}
+   \quad\text{in lowest terms},\qquad
+   a\mid r(e),\quad b\mid r(d).
+\]
+Here $r(e),r(d)$ denote the two cofactors. All ratios lie strictly between $1/2$ and $2$ for large $D$. Let $p$ be the largest prime factor of $ab$. Equivalently it is the largest prime where these cofactors have different valuations. Join $d$ and $e$ by an edge of colour $i$ at level $h$ if $p$ is active at that level. If $p$ is in a gap there is no edge from this pair of incidences. Since $Y_H\le Y_*$ these cases exhaust the possibilities.
+
+We first describe two tests to retain an incidence, followed by a third test to enforce (A). Write $r_{\le Y}$ for the part of $r$ supported on primes up to $Y$, with full powers. For every $h<H$ require
+\begin{enumerate}
+\item $r_{\le Y_h}\le M_h$.
+\item If $\sum_{Z_h<p\le Y_h,\ p\mid n}1/p<1/U_h$, no prime in this active range divides $r$.
+\end{enumerate}
+Here and below $p$ denotes a prime. Given the base event, each probability of divisibility by an integer $b$ is at most $1/b$. The expected logarithm of $r_{\le Y_h}$ is at most
+$\sum_{p\le Y_h}\log(p)/(p-1)\ll\log Y_h$, by partial summation of Chebyshev's estimate. Thus these two tests cost conditional probability at most
+\[
+           O\left(\sum_{h<H} (1/\log Y_h+1/U_h)\right)=o_{U_*\to\infty}(1).
+\]
+
+For any edge at level $h$ satisfying the first two tests,
+\begin{equation}\label{edge}
+             Z_h/2<a,b\le M_h.
+\end{equation}
+For the upper bound all prime factors of $ab$ are at most $Y_h$. For the lower bound at least one of $a,b$ contains a prime above $Z_h$, and their ratio is between $1/2$ and $2$. Moreover at \emph{both} endpoints the corresponding form has prime divisors in $(Z_h,Y_h]$ of total reciprocal mass at least $1/(2U_h)$. Indeed at the endpoint whose cofactor contains the largest differing prime the second test gives mass at least $1/U_h$. The primes of this range lost when passing to the other endpoint divide $a$ or $b$ and so have reciprocal sum $O(\log M_h/Z_h)=o(1/U_h)$ by~\eqref{sizes}. This proves the claim for both endpoints.
+
+\section{Preserving the two centres along walks}
+A walk using only levels $>h$ has traversal ratios of height at most $M_{h+1}$, where rational height means the larger of the absolute numerator and positive denominator in lowest terms. For a walk of length at most $R_{h+1}$, a product of two-by-two matrices for the affine maps and their inverses gives coefficients with common denominator and absolute numerators bounded by
+\begin{equation}\label{height}
+     (C_1 M_{h+1})^{R_{h+1}+1}.
+\end{equation}
+Here $C_1$ depends on the two forms. Indeed each traversal and each inverse has a matrix of the form $\bigl(\begin{smallmatrix}A&B\\0&C\end{smallmatrix}\bigr)/C$ with integer entries before division, of size at most $C_1 M_{h+1}/2$. This proves the bound by multiplication. Any fixed power of~\eqref{height}, multiplied by any fixed constant, is at most $L_h$ for large $U_*$, uniformly. This is because $R_{h+1}\le V_h$ and $\log Y_{h+1}=\exp(U_{h+1})\ge \exp(U_h^{1/4})$.
+
+This proves (B) for the graph. If $x\ne c_i$ and the traversal sends $x$ to $y$, its ratio is $(y-c_i)/(x-c_i)$, of height at most $L_h$ by~\eqref{height}, contradicting~\eqref{edge}. If $x=c_i$, necessarily $y=c_i$.
+
+For (A) we give the counting argument. Fix $d,i,h$ and nonzero integers $c,f$ of absolute value at most $L_h$. Consider all $e\in I$ with reduced ratio $n_i(e)/n_i(d)=a/b$ satisfying~\eqref{edge}, for which
+\[
+             c n_i(d)a+f b\ne0
+\]
+has prime divisors in $(Z_h,Y_h]$ of total reciprocal mass at least $1/(2U_h)$. There are $O(U_h^2)$ such $e$. For two distinct ratios $a/b,s/t$, shared primes divide the nonzero integer $f(bs-at)$ of absolute value at most $2 L_h M_h^2$. Their total reciprocal sum is
+\[
+       O\left(\frac{\log L_h+\log M_h}{Z_h}\right)=o(U_h^{-5})
+\]
+uniformly by~\eqref{sizes}. If we had $\lceil C_2 U_h^2\rceil$ indices, the sum of the masses minus all pair intersections would be at least $C_2 U_h/2-o(1)$, impossible for sufficiently large fixed $C_2$ by Mertens' theorem up to $Y_h$.
+
+The third test at $d,i$ rejects every cofactor $r$ divisible by any such $b$, for any of these $c,f,h$. Since $b>Z_h/2$, this costs at most
+\[
+            O\left(\sum_{h<H}U_h^2 L_h^2/Z_h\right)
+                    =o_{U_*\to\infty}(1)
+\]
+in conditional probability, by~\eqref{sizes}. Together all three tests retain at least half the base weight for large $U_*$.
+
+Now take an edge from $d$ to $e$ of colour $i$ at level $h$ and a walk $P$ from $e$ to $w$ of length at most $R_{h+1}$ using only levels $>h$, with $w$ incident to an edge at level $h$ of colour $j$. The identity $w=P(e)$ and~\eqref{height} give
+\[
+             \ell n_j(P(x))=c n_i(x)+f
+\]
+as an identity of affine functions, with $\ell$ a positive integer, $c\ne0$ an integer, and $c,f$ of absolute value at most $L_h$. If $P(c_i)\ne c_j$ then $f\ne0$. But $b\ell n_j(w)=c n_i(d)a+f b$ has the required prime mass from the incident edge at $w$. Since $b\mid r(d)$, the third test would have rejected the starting incidence. This proves (A).
+
+\section{Charging an independent set}
+We now exploit the random gaps. Fix $i,q$ and take any fixed subset $S$ of its base incidences. Their cofactors are all distinct. For this paragraph ignore the three tests. Let $\alpha(S)$ be the largest size of a subset in which for every pair the largest prime with differing valuations lies in a gap. We claim
+\begin{equation}\label{tree}
+        \E\alpha(S)\le 1+\delta |S|,\qquad
+                     \delta=8\log4/\log U_*.
+\end{equation}
+For nonempty $S$ form a rooted tree. At each node containing at least two cofactors, take the largest prime $p$ at which their valuations are not all the same, and split into children according to this valuation. The leaves are individual cofactors. The tree is fixed before choosing the gaps. Across different children of a node, the largest differing prime is exactly its splitting prime $p$. Thus any subset counted by $\alpha(S)$ may use only one child at this node unless $p$ lies in a gap. Inducting from the leaves gives
+\[
+      \alpha(S)\le1+\sum_{v} (b_v-1)
+        \mathbf1_{\{p_v\text{ lies in a gap}\}},
+\]
+where the sum runs over internal nodes with $b_v$ children and splitting prime $p_v$. Since $\sum_v(b_v-1)=|S|-1$,~\eqref{gap} proves~\eqref{tree} without any independence between nodes.
+
+For nonnegative fixed weights $w_d$ on the full set $S$ of base incidences at $i,q$, let $\alpha_w(S)$ be the analogous maximum weight. Applying~\eqref{tree} to $\{d\in S:w_d\ge t\}$ and integrating for $0<t\le\max w_d$ yields
+\begin{equation}\label{weighted}
+          \E\alpha_w(S)\le\max_{d\in S}w_d+\delta\sum_{d\in S}w_d .
+\end{equation}
+The estimate holds for the empty set with maximum taken as zero. In particular it bounds the expected weight of any subset of good incidences chosen after seeing the ranges, provided the chosen incidences have no edges of colour $i$ between them.
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+Normalize the base weights separately at each vertex and colour, using the fixed weights
+\[
+         w_{diq}=\frac{\varphi(q)}{n_i(d)B_{di}}
+\]
+at its base incidences. Their sum over $q$ is one. For each realization of the gaps, apply Lemma~\ref{graph} repeatedly. At each removal choose a vertex $d$ missing some colour $i$ in the graph induced by the remaining vertices. Charge all its good incidences of this colour. Their normalized weight is at least $1/2$. For fixed $i,q$ the charged vertices have no edges of colour $i$ between them, since the first of any two vertices removed would have seen that edge. The largest differing prime for every such pair must therefore lie in a gap.
+
+Now sum~\eqref{weighted} over all $i,q$. The expected total charge is at least $|I|/2$. The maximum weight for each pair of indices is, by~\eqref{mass}, $O(\varphi(q)\log(Y_*)/D)$. Consequently
+\[
+     |I|/2 \ \le\
+       O\left(\frac{\log Y_*}{D}
+               \sum_{i=1}^2\sum_{q\in\D_i(I)}\varphi(q)\right)
+                        +2\delta|I|.
+\]
+Choose $U_*$ large enough for all previous estimates and $2\delta\le1/4$. This is a fixed choice depending at most on the forms. Absorbing the last term proves the theorem.
+\end{proof}
+
+\paragraph{Role of the two colours.}
+The earlier stopping rule committed to one side before comparing divisors. Here the graph retains both options until the instant a vertex is removed. The proof uses the fact that the two centres are distinct precisely in reaching a contradiction at the end of the graph induction. For a single centre the induction would have no such contradiction.
+
+\begin{thebibliography}{9}
+\bibitem{moving}
+Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/overlap/Moving.pdf}{Moving every step by one can destroy positive entropy in progression discrepancy}, research draft, Section 8 and the convergent construction.
+\bibitem{steps}
+Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/adjacent/Steps.pdf}{How often can neighbouring steps both have small discrepancy?}, research draft.
+\end{thebibliography}
+\end{document}

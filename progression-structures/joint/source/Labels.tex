@@ -1,0 +1,460 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A recurrence obstruction for permuted Fourier coordinates}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\K}{\mathcal K}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Permuted Fourier coordinates]{A recurrence obstruction for permuted Fourier coordinates}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+An arbitrary measurable family of affine automorphisms of a compact
+group can be driven by a finite-prime odometer. We show that
+almost every path of every measurable sign coding in the product Haar
+law has Hamming distance $N/2+o(N)$ from every length-$N$ word obeying
+the square-root progression bound. This includes arbitrary
+integer shears of a torus over the dyadic integers. More generally the
+Fourier coordinates can be finite-dimensional spaces permuted by a
+unitary cocycle. The proof uses a distinction between wandering and
+returning coordinates. One return on a sufficiently uniform part of
+the clock forces a whole subgroup of returns.
+\end{abstract}
+\maketitle
+
+\section{The setting}
+
+Write $\T=\mathbb R/\Z$ and $\ee(t)=\exp(2\pi i t)$.
+Let $K$ be the inverse limit of finite cyclic groups of orders
+$Q_j\mid Q_{j+1}$, with translation by one and Haar probability.
+We allow a finite cyclic group or the trivial group. Suppose a
+fixed nonempty finite set of primes $S$ contains every prime
+divisor of the $Q_j$. Let $G$ be a compact metrizable
+group. At each point $z\in K$ choose an affine automorphism
+$g\mapsto b_z A_z(g)$ of $G$, with measurable dependence on $z$.
+Use product Haar measure and the transformation
+\begin{equation}\label{skew}
+              R(z,g)=(z+1,b_z A_z(g)).
+\end{equation}
+For $C\ge1$ let $\A_N(C)$ consist of all words of $N$ signs obeying
+\[
+             \left|\sum_{j=0}^{l-1}a_{u+jd}\right|\le C\sqrt d
+\]
+on every internal arithmetic progression of positive step $d$.
+
+\begin{theorem}\label{app}
+For every fixed bounded measurable complex function $b$ on
+\eqref{skew}, almost surely in $\omega=(z,g)$ one has, for every
+$C\ge1$,
+\[
+    \lim_{N\to\infty}
+    \sup_{a\in\A_N(C)}
+         \left|\frac1N\sum_{n=0}^{N-1} a_n b(R^n\omega)\right|
+                          =0 .
+\]
+An empty supremum is zero. No ergodicity of the skew product is
+required. If product Haar measure is ergodic, a further supremum
+over multipliers $\ee(nt)$, $t\in\T$, is allowed. If in addition
+$G$ is connected and abelian, the same holds for multipliers $\ee(P(n))$
+with any fixed bound on the degree of the real polynomial $P$.
+\end{theorem}
+
+For sign-valued $b$, take no additional multiplier. The Hamming distance to every
+competitor is $N/2+o(N)$ uniformly. In particular almost surely
+the coded signing has unbounded progression discrepancy divided
+by the square root of the step, even on arbitrarily large steps.
+Indeed a bound on large steps also bounds every fixed step by
+splitting its progressions. This is a statement under product Haar
+measure. It does not exclude a specially chosen exceptional orbit.
+
+For instance take $K$ the dyadic integers, $G=\T^2$, and
+\[
+     (z,x,y)\longmapsto
+     (z+1,x+\alpha,y+m(z)x+\gamma(z)).
+\]
+Here the integer-valued $m$ and the circle-valued $\gamma$ may be
+arbitrary measurable functions. There is no assumption on the
+growth, drift or recurrence of the accumulated shear. This example
+is built by successive isometric extensions. The proof below
+also covers non-isometric fibre maps such as arbitrary measurable
+choices of unimodular integer matrices on a torus.
+
+\section{A spectral statement}
+
+Set $\D=\Z[1/(\prod_{p\in S}p)]/\Z$. Call a Borel set $E\subseteq\T$
+a transversal if it meets each coset of $\D$ at most once.
+A transversal has Haar measure zero because its translates by
+$\D$ are pairwise disjoint. We prove a statement about an arbitrary
+unitary cocycle, with no sign or discrepancy hypothesis.
+
+Let $\Hh=\bigoplus_{j\in J} H_j$ be a countable Hilbert direct sum of
+finite-dimensional spaces. Let $B_z$ be a measurable family of unitaries
+on $\Hh$, each carrying these spaces onto one another by a permutation.
+On $L^2(K;\Hh)$ define
+\[
+               (U v)(z)= B_z v(z+1).
+\]
+Use $\pi_{n,z}$ for the permutation from labels at $z$ to labels at
+$z+n$ induced by the \emph{inverse} of the unitary product in $U^n$,
+so $\pi_{n+m,z}=\pi_{m,z+n}\pi_{n,z}$. Use $P_j$ for the projection
+onto $H_j$.
+
+\begin{theorem}\label{spectral}
+The restriction of every spectral measure of $U$ to a countable
+union of transversals is purely atomic.
+\end{theorem}
+
+Suppose otherwise. By spectral projection we may take a unit vector
+$h$ with atomless spectral measure carried by a single transversal
+$E$. Let $V$ denote $U$ restricted to the closed cyclic span $H_0$
+of $h$, using both positive and negative powers. Here $H_0$ is a
+separate notation for this cyclic space, not one of the summands.
+
+\begin{lemma}\label{iso}
+There are isometries $\Phi_z:H_0\to\Hh$ for almost every $z$ such
+that $\Phi_z w=w(z)$ for every fixed $w\in H_0$ almost everywhere.
+They satisfy
+\[
+            \Phi_z V^n w=B_{n,z}\Phi_{z+n}w
+\]
+on a common conull set for all $n\in\Z$ and $w\in H_0$, with
+$B_{n,z}$ the unitary in $U^n$. Furthermore
+\[
+       A_j(z)=\Phi_z^*P_j\Phi_z
+\]
+are measurable positive finite-rank operators in the operator norm,
+with $\sum_j A_j(z)=I$ strongly, and
+\begin{equation}\label{transport}
+       V^{-n} A_j(z)V^n=A_{\pi_{n,z}(j)}(z+n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every $w\in H_0$ has spectral support in $E$. For a nonconstant
+character $\chi$ of $K$ the spectral support of $\chi w$ is translated
+by a nonzero element of $\D$. Consequently
+$\int \chi(z)\|w(z)\|^2\,dz=0$. By Fourier uniqueness the norm
+squared is constant almost everywhere. Apply this to a countable
+dense rational complex vector subspace generated by the translates
+of $h$, then extend point evaluation by continuity in the Hilbert
+norm. This gives the isometries and the intertwining identity.
+Taking matrix entries gives weak measurability of $A_j$.
+Compressions to the first $m$ basis vectors converge in operator norm
+at every good $z$, since $H_j$ is finite dimensional. Thus $A_j$ is
+norm measurable and ranges in the separable space of compact
+operators. The sum follows from the direct sum decomposition and
+\eqref{transport} from the intertwining identity.
+\end{proof}
+
+\section{One return gives a subgroup}
+
+\begin{proof}[Proof of Theorem~\ref{spectral}]
+Choose $j$ with $A_j(z)\ne0$ on a positive-measure set. Group
+together labels $k$ with $A_k(z)=A_j(z)$. This class is finite where
+$A_j(z)\ne0$, since for any unit $w$,
+$\sum_k\langle A_k(z)w,w\rangle=1$. Thus we can restrict to a
+positive-measure set on which the class is a fixed nonempty finite
+set $J_0$.
+
+For each $z$ there the distance from $A_j(z)$ to all the other
+operators $A_k(z)$ with $k\notin J_0$ is bounded below by a positive
+number. Indeed, take $w$ with $\langle A_j(z)w,w\rangle>0$.
+All but finitely many of the other quadratic forms take a value at
+$w$ less than half as large. Handle the remaining finitely many by
+operator norm distance. The same proof separates $A_j(z)$ from zero.
+
+By countability and norm measurability there is a measurable set
+$G_0$ of positive measure and a number $\eta>0$ on which the
+following hold:
+\begin{enumerate}
+\item The fixed class is $J_0$, $\|A_j(z)\|>10\eta$, and every
+$A_k(z)$ outside this class has distance more than $10\eta$ from
+$A_j(z)$.
+\item The diameter of $\{A_j(z):z\in G_0\}$ in operator norm is
+at most $\eta$.
+\end{enumerate}
+By convergence of conditional expectations on the finite cyclic
+factors, there is a class $C$ modulo some $q=Q_l$ in which $G_0$
+has relative measure greater than $2/3$. Put $G_1=G_0\cap C$.
+
+Fix $n\in q\Z$. For $z,z+n\in G_1$, the value
+\[
+             \|V^{-n}A_j(z)V^n-A_j(z+n)\|
+\]
+is zero if $\pi_{n,z}(j)\in J_0$ and exceeds $10\eta$ otherwise.
+But this value varies by at most $2\eta$ among all such pairs,
+by the triangle inequality and unitarity. Thus either every such
+pair returns to the class or none does, up to null sets.
+Returning a single label returns the entire class bijectively,
+by~\eqref{transport}.
+
+Write $\Gamma$ for the set of $n\in q\Z$ giving a return on these
+pairs. Every pair intersection has positive measure. For $n,m\in\Gamma$
+the three sets $G_1,G_1-n,G_1-n-m$ have a common point outside the
+exceptional null set, by the relative measure bound in $C$. The
+permutation composition law gives $n+m\in\Gamma$. The inverse
+permutation gives $-n\in\Gamma$, and $0\in\Gamma$. Thus $\Gamma$
+is a subgroup.
+
+Fix $z_*\in G_1$ where all the stated properties hold and put
+$A=A_j(z_*)$. For every $n\in\Gamma$ the existence of a returning
+pair in $G_1$ gives
+\begin{equation}\label{return}
+                   \|V^{-n} A V^n-A\|\le 2\eta .
+\end{equation}
+If $\Gamma$ contained a nonzero $m$, choose a unit $w$ with
+$\langle Aw,w\rangle>8\eta$. Then
+$\langle A V^{km}w,V^{km}w\rangle>6\eta$ for every $k\ge1$.
+This is impossible for a finite-rank operator and an atomless
+spectral type. Indeed for every $u$ the averages of
+$|\langle V^{km}w,u\rangle|^2$ tend to zero by integrating the
+geometric sum against the complex spectral measure and its
+conjugate. Their product total variation gives zero mass to
+$m(t-t')=0$ modulo one. Thus $\Gamma=\{0\}$.
+
+Now consider the subspace of sections supported on $G_1$ and
+taking values in $H_j$. Its translates by distinct powers of
+$U^q$ are mutually orthogonal. An overlap would require a pair
+$z,z+n\in G_1$ with $n\in q\Z$ nonzero and $\pi_{n,z}(j)=j$.
+Consequently every such section has Haar spectral measure up to
+a scalar under $U^q$. Every vector of $H_0$ has singular measure
+under $U^q$, since it is carried by $qE$. The two subspaces are
+orthogonal. This forces $P_j\Phi_z w=0$ for almost all $z\in G_1$
+for each $w\in H_0$, by testing with that projected section.
+Using a countable dense set gives $A_j(z)=0$ there, a contradiction.
+\end{proof}
+
+\section{Application to signs}
+
+In the product Haar law, the shift on \eqref{skew} has precisely
+the form of Theorem~\ref{spectral}. By Peter--Weyl, the irreducible
+unitary representations of $G$ index an orthogonal decomposition
+of $L^2(G)$ into finite-dimensional spaces of matrix coefficients.
+Precomposition with $g\mapsto b_z A_z(g)$ permutes these spaces,
+since translation preserves each space and an automorphism takes
+irreducibles to irreducibles.
+
+For abelian $G$ these spaces are indexed by characters. The same
+conclusion then holds for the shift by any positive power $L$, multiplied
+by an arbitrary measurable function
+\[
+             \xi(z)\chi_z(g),\qquad |\xi|=1,\quad
+                     \chi_z\in\widehat G .
+\]
+We call this a monomial. For the power statement split the odometer
+into the finitely many ergodic components of translation by $L$.
+They are cosets of the closure of $L\Z$, and in each the translation
+is an odometer with the same prime restriction. This also follows
+by taking the finite cyclic factors, where $\gcd(L,Q_j)$ stabilizes.
+
+In any stationary system carrying a sign at zero $f$ with
+the progression bounds at all steps almost surely, its spectral
+probability $\mu$ obeys
+\[
+         \int_{\T}\norm{dt}^{-2}\,d\mu(t)\le 2\pi^2 C^2d
+                        \quad(d\ge1).
+\]
+Here $\norm{u}$ denotes distance to an integer. Average the squared
+geometric sums over lengths and apply Fatou, as in \cite{fibre}.
+This implies atomlessness by taking $1\le d\le N$ with
+$\norm{dt}\le1/N$ for any candidate atom $t$. By the finite-prime
+theorem of \cite[Theorem 19.1]{count}, including the earlier work
+of Cinna Davis, $\mu$ is carried by countably many transversals.
+For any positive power $L$, the measure under that power satisfies
+the same conditions with $C$ replaced by $C\sqrt L$.
+
+Consequently in any stationary joining of the sign system and the
+product Haar system, $\langle f,b\rangle=0$ for each $b$ on the
+Haar system by Theorem~\ref{spectral} and spectral orthogonality.
+This argument does not require ergodicity.
+
+\subsection*{The almost sure assertion without phases}
+We explain why a product Haar marginal suffices even in the absence
+of ergodicity. It suffices to take integer $C$. Record the full
+two-sided orbit in sequence space with coordinates $z,g,b$, taking a closed disk for the bounded
+coding. The recorded law is a stationary factor of the original
+system and is supported on the stated measurable orbit relations.
+
+For $M\ge1$, at each point choose a length $N\ge M$ and a capped
+word whose absolute normalized correlation comes within $1/M$ of
+the supremum over these choices. If admissible words have bounded
+length the conclusion already holds. Otherwise the choice is
+measurable by taking the first successful pair in a countable list.
+Absorb the argument of the correlation in a scalar $\xi$ of modulus
+one chosen so the resulting correlation is real and nonnegative.
+Append the tested signs extended arbitrarily to both sides and a
+constant sequence of value $\xi$. Form the joint empirical measure
+along $[0,N)$ and then average this probability over the initial
+point with product Haar law.
+
+A weak subsequential limit as $M\to\infty$ is stationary, by telescoping.
+Every fixed progression inequality passes to the sign marginal since
+the lost boundary proportion is $O(1/M)$ for that test. The recorded
+marginal is the original law, by the pointwise ergodic theorem and
+dominated convergence for each continuous test, since the chosen
+lengths tend to infinity at every point. The integral of the
+recorded correlation tends to the expectation of the pointwise
+limsup of the absolute normalized correlations. But multiplication
+of the sign at zero by the invariant $\xi$ or its conjugate leaves its
+spectral measure unchanged. Spectral orthogonality just proved makes
+the limiting correlation zero. The limsup is nonnegative, so it
+vanishes almost surely.
+
+\section{Polynomial phases for connected fibres}
+
+For the rest of the proof assume that the Haar system is ergodic.
+Then for almost every starting point its recorded empirical measure
+converges to the recorded law, simultaneously for a countable dense
+family of continuous tests. If the conclusion with a phase supremum
+fails along that orbit, take a subsequential weak limit of the
+joint empirical measures of the record, the tested signs and the
+phase sequence. This gives a stationary joining with nonzero
+correlation. The degree condition passes to the limit since it means
+the multiplicative difference of order $s+1$ is identically one
+for the given degree bound $s$. Almost every ergodic component has
+the same Haar marginal by ergodicity, and the sign constraints hold
+on almost every component. It remains to prove orthogonality on each
+such component. For linear phases this is immediate: multiplying by
+an eigenfunction shifts the spectrum by a constant, and any
+translate of a transversal is a transversal. We now suppose $G$
+connected and abelian for the higher degrees.
+
+Write $U$ for the shift on the ergodic joining and $\mathcal B$ for
+the Haar factor. Let $Z_0$ denote the complex phase at zero and set
+$Z_{j+1}=UZ_j/Z_j$. We have $Z_{s+1}=1$. For $n\ge1$,
+\[
+          U^n Z_j=Z_j\prod_{k=j+1}^s Z_k^{\binom n{k-j}} .
+\]
+We seek $\langle f,bZ_0\rangle=0$.
+
+\subsection*{Preliminary observations}
+If a bounded function $u$ on the Haar factor satisfies
+$U^L u=a u$ with $a$ a monomial, its Fourier support in $g$ is
+almost surely finite in each fibre. In fact the multisets of
+absolute values of the Fourier coefficients at $z$ and $z+L$
+agree, by permutation and scalar multiplication. For fixed
+$\delta>0$ the truncation retaining all coefficients of modulus
+at least $\delta$ is finite fibrewise and still solves the equation.
+If $u$ takes values of modulus one on its support, and that support
+is a union of odometer classes, the following argument shows that
+$u$ is a monomial there. First, on an ergodic component of the
+odometer translation by $L$, discard any components with $u=0$.
+If that component is also ergodic for $R^L$, the finite truncation
+divided by $u$ is invariant and hence constant. A nonzero truncation
+is therefore a multiple of $u$. A unimodular trigonometric polynomial
+on a connected compact abelian group is a constant times a character.
+Indeed the subgroup of the dual generated by its finite support is
+free abelian. Order it lexicographically. In the squared modulus,
+the difference between the largest and smallest frequencies has
+a unique contribution and cannot be nonzero.
+
+To justify the ergodicity detail, first apply the truncation argument
+at $L=1$ to any eigenfunction of $R$, normalized to have modulus one
+by ergodicity. It is a monomial. For any eigenvalue of finite order
+the eigenfunction raised to that order is constant, so its character
+on $G$ is trivial by torsion-freeness. Hence every eigenfunction of
+finite order is measurable on the odometer. Since the $R^L$-invariant
+subspace is spanned by eigenfunctions of order dividing $L$, it is
+precisely the invariant subspace on the odometer. This justifies the
+component argument for general $L$. It also shows that all supports
+and moduli of solutions of the displayed equation are measurable on
+the odometer. For clarity, finiteness of the support follows from
+ergodicity and the nonzero truncation, not from square summability
+alone.
+
+We may at any stage adjoin the entire $U^L$-invariant factor of
+the joining to $\mathcal B$. This is just a finite cyclic phase.
+Its character powers have conditional expectations on $\mathcal B$
+which are either zero or the character powers themselves, by
+ergodicity of the joining and simplicity of eigenvalues. In the
+latter case they are measurable on the odometer by the preceding
+paragraph. Thus the conditional law of the finite phase given
+$\mathcal B$ depends only on $z$, and the enlarged factor still has
+product Haar law with $G$ over a finite-prime odometer. The enlarged
+odometer is the orbit closure of translation by one on the product
+of the old clock and a finite cyclic phase, on an appropriate coset.
+The affine rule on $G$ is unchanged.
+
+\subsection*{Descending through the differences}
+The highest difference $Z_s$ is constant. Descend until the phase
+of order one is reached. At a step $1\le j<s$, suppose a common
+positive power $m$ of every $Z_k$, $k>j$, is a monomial on the
+current factor $\mathcal B$. Take $L$ divisible by $m s!$. Then
+$U^L Z_j/Z_j$ is a monomial on $\mathcal B$ by the binomial formula.
+
+If $u=\E[Z_j^r\mid\mathcal B]$ is nonzero for some positive $r$,
+it satisfies a monomial equation under $U^L$. On its support
+$u/|u|$ is a monomial, and $Z_j^r/(u/|u|)$ is $U^L$-invariant
+there. Adjoin the finite phase just described, so that $Z_j^r$
+is a monomial on this support in the enlarged factor. Raising the
+power to $rm$ propagates the property to all of its translates
+by the binomial formula, since the higher $m$th powers are
+monomials. These translates cover almost every point by ergodicity.
+The supports are clock sets, hence $Z_j^{rm}$ is a monomial
+globally. Continue the descent.
+
+Otherwise $Z_j$ has conditional Haar law given $\mathcal B$.
+We claim that $Z_1,\ldots,Z_j$ then have joint product Haar law
+independent of $\mathcal B$. Proceed downwards. Suppose $Z_{l+1},
+\ldots,Z_j$ have this property with $1\le l<j$. Condition $Z_l^r$,
+$r\ne0$, on $\mathcal B$ and these higher coordinates. This factor
+is invariant in both directions under $U^L$. Its action in the
+coordinate $Z_{l+1}$ is multiplication by a function of the other
+coordinates and $\mathcal B$, and those other coordinates evolve
+without $Z_{l+1}$. The conditional expectation $W$ satisfies
+\[
+            U^L W=W Z_{l+1}^{rL} H ,
+\]
+where $H$ has unit modulus and is independent of $Z_{l+1}$
+as a function of the product coordinates. Taking Fourier series in
+$Z_{l+1}$, the left side preserves the $L^2$ norm of each Fourier
+coefficient and the right side shifts its index by $rL$.
+Square summability forces every coefficient to vanish. This proves
+the claim. For every $n\ge1$, $U^{Ln} Z_0/Z_0$ contains the factor
+$Z_1^{Ln}$ with the remaining factors measurable on $\mathcal B$
+and $Z_2,\dots,Z_j$. Thus the nonzero-lag correlations of $bZ_0$
+under $U^L$ vanish and it is orthogonal to $f$.
+
+If the descent finishes with a common power of all positive
+differences monomial, take $L$ divisible by that power times $s!$.
+Then $U^L Z_0/Z_0$ is monomial. Multiplication by $Z_0$ identifies
+the weighted shift on $\mathcal B$ with $U^L$ on $Z_0 L^2(\mathcal B)$.
+By Theorem~\ref{spectral} this latter space is orthogonal to $f$,
+using the finite-prime theorem for the enlarged prime set and power.
+This completes the proof of Theorem~\ref{app}.
+
+If the transformation and the coding are continuous and product
+Haar is the unique invariant probability, the same argument gives
+uniformity over all initial points. Indeed every subsequential limit
+of the recorded empirical measures has the stated marginal even if
+the initial point changes at each length.
+
+\begin{thebibliography}{9}
+\bibitem{fibre} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}{How much of a sign word remains unknown after one is told the entire dyadic phase?},
+research draft, Section 2.
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy},
+Hexagon 2612.09297v1, Section 19, including the finite-prime approach of Cinna Davis.
+\end{thebibliography}
+\end{document}

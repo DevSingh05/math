@@ -1,0 +1,58 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Eight choices for the gaps}]{hyperref}
+\newtheorem{lemma}{Lemma}
+\title[Eight choices]{Eight choices for the gaps between prime ranges}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\maketitle
+In the proof of the \href{Joint.pdf}{joint divisor bound}, Section~3
+uses fresh randomness at each prime range. A single uniform choice
+among eight schedules suffices for the same proof. This gives a
+finite probability space for the tree estimate and the charge calculation.
+
+Recall the parameters $U_h=\log\log Y_h$, $V_h=\log U_h$,
+$Z_h=\exp((\log Y_{h+1})^4)$. Level $h$ is reached if $U_h>U_*$
+and its gap in primes is $(Y_{h+1},Z_h]$. We may assume
+$\log U_*>96\log4$.
+
+\begin{lemma}
+Choose an integer $j$ uniformly from $0,\ldots,7$ and use
+\[
+      V_1=\frac{32+j}{96}V_0,\qquad V_{h+1}=V_h/2\quad(h\ge1).
+\]
+Each fixed prime lies in a gap with probability at most $1/8$.
+\end{lemma}
+\begin{proof}
+The choices satisfy $V_h/4\le V_{h+1}\le V_h/2$ throughout.
+A prime $p$ lying in the gap at an active pair $(h,j)$ must have
+$\log\log\log p$ in
+\[
+ \left[(32+j)x_h,(32+j)x_h+\log4\right],
+        \qquad x_h=\frac{V_0}{96\cdot 2^h}.
+\]
+These intervals are disjoint. Indeed
+$V_0/2^h\ge V_h>\log U_*$, so $x_h>\log4$ and consecutive
+indices at the same level give separated intervals. Every start at
+a later level is at most $39x_h/2$, whereas every start at the
+current level is at least $32x_h$. This proves the assertion.
+\end{proof}
+
+Use this finite distribution instead of the continuous choices in the
+joint divisor proof, and take $\delta=1/8$ in Section~6. The range
+estimates hold for each schedule separately. The tree estimate still
+holds because it uses only the marginal probability for a single
+splitting prime. The term to absorb is then $2\delta |I|=|I|/4$,
+as required. The same modification works for the polynomial variant.
+
+\paragraph{Verification.}
+The file \texttt{Discrete.lean} checks disjointness of the displayed
+intervals given $x_h>\log 4$ at each active pair, and the resulting
+one-eighth bound for any fixed point. The relation of the intervals
+to the prime ranges is the logarithm calculation above.
+\end{document}

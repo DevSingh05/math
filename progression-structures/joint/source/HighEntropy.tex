@@ -1,0 +1,270 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Rounding with entropy arbitrarily near the maximum}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[High entropy]{Rounding with entropy arbitrarily near the maximum}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+We strengthen the entropy conclusion in the summable direction of
+progression discrepancy. Every fixed entropy rate strictly less than
+$\log 2$ is possible with a constant depending only on the rate.
+A block form of the convex splitting argument gives exponentially many
+choices. The proof compares two Gaussian projections at once, so
+that any loss of freedom occurs in at most one direction per block.
+\end{abstract}
+\maketitle
+
+\begin{theorem}
+For every $0<\rho<\log 2$ there is $C_\rho<\infty$ with the following
+property. For any nonempty set $E\subseteq\N$ and positive $g$ on $E$
+with $S=\sum_{d\in E} g(d)^{-2}<\infty$, some closed shift-invariant
+family of signings of entropy at least $\rho$ satisfies
+\[
+                  D_x(d)\le C_\rho\sqrt S\,g(d)\qquad(d\in E).
+\]
+Here $D_x(d)$ is the supremum of absolute sums on finite progressions
+of step $d$. Entropy is the exponential growth rate of the number of
+words, using natural logarithms.
+\end{theorem}
+
+We adapt the splitting argument of Korsky \cite[Lemma 3.1]{korsky}
+and the entropy construction in \cite{moving}. Work in fixed dimension
+$m$, later the size of a block of signs. All norms in this argument
+are Euclidean.
+
+\section{A simultaneous projection estimate}
+
+For a standard normal vector $X\in\R^m$, unit vectors $t,u$, and
+real $a,b$, one has
+\[
+ \PP(t\cdot X\le a,\ u\cdot X\le b)
+       \le \PP\left(\max(t\cdot X,u\cdot X)\le(a+b)/2\right).
+\]
+To see this write $A=(t+u)\cdot X/2$, $B=(t-u)\cdot X/2$.
+These are independent, allowing constants. The event on the left
+is $A+|B-(a-b)/2|\le(a+b)/2$. For fixed $A$, centering the interval
+in $B$ can only increase the probability by Gaussian symmetry and
+unimodality. Also
+\[
+            \E\max(t\cdot X,u\cdot X)
+                 =\E|B|=\|t-u\|/\sqrt{2\pi}.
+\]
+
+For every $\epsilon>0$ choose a finite symmetric list $s_1,\dots,s_J$
+of rational vectors, with repetitions allowed, all of norm at most
+$R$ and admitting a coupling $Y=s_I$ to $X$ with $I$ uniform on
+$\{1,\ldots,J\}$ and
+\[
+  \PP(\|X-Y\|>\epsilon)\le\eta,\qquad R\eta+\sqrt{m\eta}\le\epsilon.
+\]
+To do this, take $R$ large, setting $Y$ initially to zero outside
+the ball of radius $R/2$ and rounding within it to a symmetric
+rational grid of mesh small enough to give error at most $\epsilon$.
+Approximate the finitely many masses by symmetric rational probabilities
+with total variation error at most the Gaussian tail beyond $R/2$.
+Use a maximal coupling between the discrete laws before and after
+this adjustment. Thus $\eta$ can be twice the Gaussian tail
+probability, which suffices for large $R$. Repeat points to realize the rational masses.
+
+Let $S_j$ be any subset of at least $j$ indices and set
+$h_j(t)=\max_{i\in S_j} t\cdot s_i$. Then
+\begin{equation}\label{pair}
+     \frac1J\sum_{j=1}^J(h_j(t)+h_j(u))
+                \ge \frac{2}{\sqrt{2\pi}}\|t-u\|-4\epsilon.
+\end{equation}
+Indeed take $a=h_j(t)+\epsilon$, $b=h_j(u)+\epsilon$.
+The joint event on the left of the Gaussian comparison has
+probability at least $j/J-\eta$. For $j/J>\eta$ the average
+$(a+b)/2$ is thus at least the quantile at $j/J-\eta$ of
+$Z=\max(t\cdot X,u\cdot X)$. Summing these quantiles with weights
+$1/J$ gives at least the integral of the quantile function from
+zero to $1-\eta$, by right endpoints, except for a possible first
+partial interval. On that first interval the excess weight is at
+most $\eta$. More precisely one can weight that term by just
+the length of the partial interval and use $h_j\ge-R$ for
+all leftover weights, which total $\eta$. The omitted top tail
+of the integral costs at most $\sqrt{m\eta}$ by Cauchy--Schwarz
+and $|Z|\le\|X\|$. This gives~\eqref{pair}.
+
+Fix an integer $\lambda\ge 10\sqrt m$ and take $\epsilon,\delta>0$
+so small that $\lambda(4\epsilon+4R\delta)\le1/10$, choosing
+$\epsilon$ before the list and $\delta$ after. Suppose a compact
+convex set $C\subseteq\R^m$ has support function $H$ given by
+a weighted sum of support functions of sets
+$\lambda\operatorname{conv}\{s_i:i\in S_j\}$,
+allowing several such sets per $j$, where the total weights
+$\beta_j$ form a probability distribution within total variation
+$\delta$ of uniform. Apply~\eqref{pair} after independently choosing
+a set at each $j$ according to its conditional weights, filling
+any zero-weight level arbitrarily. Taking expectations yields
+\[
+ H(t)+H(u)\ge (2\lambda/\sqrt{2\pi})\|t-u\|-1/10.
+\]
+Choose a unit vector $u$ minimizing $H$. Since $H(t)\ge H(u)$,
+\[
+             H(t)\ge (\lambda/\sqrt{2\pi})\|t-u\|-1/20.
+\]
+Thus $C$ contains every $w$ with $\|w\|\le2\sqrt m$ and
+$u\cdot w\le-1/10$. Indeed $t\cdot w\le-1/10+2\sqrt m\|t-u\|$
+for every unit $t$, so separation proves the claim.
+
+In particular at least $2^m/24$ sign vectors $v$ have the property
+that $v+q$ lies in $C$ for every vector $q$ with
+$\|q\|_\infty\le1/(4\sqrt m)$. For a uniform sign vector,
+$u\cdot v$ has second moment one and fourth moment at most three,
+so by Cauchy--Schwarz and symmetry it is at most $-1/\sqrt2$
+with probability at least $1/24$. These vectors work.
+
+\section{Splitting a block}
+
+Let $N$ be a multiple of $m$. Prescribe shifts $q_j$ of magnitude
+at most $1/(4\sqrt m)$ depending arbitrarily on the preceding signs.
+Let $F$ be a finitely supported probability in a finite-dimensional
+real vector space of mean $\mu$ and $u_1,\ldots,u_N$ any directions.
+For each consecutive block of size $m$, let $A$ be the linear map
+taking standard basis vectors to the directions in that block.
+Suppose $F$ changes in total variation by at most $\delta$ under
+each translation $\lambda A(s_i-s_j)$, for each block and all
+$i,j$. We claim at least $(2^m/24)^{N/m}$ sign strings satisfy
+\[
+                 \mu+\sum_{j=1}^N(q_j+v_j)u_j
+                      \in\operatorname{conv}\operatorname{supp} F.
+\]
+
+Induct on the number of blocks, the empty case being immediate.
+For the last block at each point $z$ sort the $J$ masses
+$F(z+\lambda A s_i)$ in descending order and put their $j$th
+largest value divided by $J$ at $(z,e_j)$ in the enlarged
+space, where $e_j$ is a standard basis vector of $\R^J$.
+This distribution has mean $(\mu,\beta)$ by symmetry of the
+list, where $\beta$ is the distribution of its last coordinate.
+Sorting contracts the sum of absolute differences, by uncrossing
+pairs, so the hypotheses on all earlier blocks persist using
+directions $(u_j,0)$. Also $\beta$ is within total variation
+$\delta$ of uniform, by comparing at each $z$ with the constant
+list of masses $F(z+\lambda A s_1)$, dividing by $J$ and summing.
+
+Apply induction to obtain the claimed number for the earlier blocks.
+For each such string the associated point $(w,\beta)$ is a convex
+combination of enlarged support points. For each point $(z,e_j)$
+used, at least $j$ original support points counted by indices
+$S_j$ are of the form $z+\lambda A s_i$. Thus $w+A C$ is in
+the original convex hull, where $C$ is the weighted Minkowski sum
+of the corresponding sets $\lambda\operatorname{conv}\{s_i:i\in S_j\}$
+with the very same convex coefficients. The conclusion of Section 1
+now supplies at least $2^m/24$ choices for the last block, regardless
+of the shifts within that block. This proves the induction.
+
+\section{From the splitting to signs}
+
+\begin{proof}[Proof of the theorem]
+Choose $m$ such that $\log 2-(\log24)/m>\rho$.
+We explain the changes to the proof of \cite[Section 3]{moving},
+which in turn uses \cite[Lemma 2.1]{korsky}. For a strictly lower
+triangular matrix $P$ and a finite list of nonzero rows $b$, replace
+the column condition there by
+\[
+     \sum_i P_{ij}^2+
+     \sum_b b_j^2\exp(-c_m/\|b\|^2)\le\delta_m\qquad(1\le j\le N),
+\]
+where $c_m,\delta_m>0$ are sufficiently small constants depending
+only on $m$. We obtain at least $(2^m/24)^{N/m}$ distinct outputs
+$(I-P)x\in\{-1,1\}^N$ with $|b\cdot x|\le1$ for every row.
+
+Indeed put $\gamma=1/(4\sqrt m)$. Use the same compact convex body
+and smoothed Gaussian law as in \cite{korsky}, replacing the rows
+$4P$ by $P/\gamma$ and allowing a larger Gaussian scale $R_0$ and
+a larger coordinate box bound $B_0$. For the density $p$ there,
+the bound after equation (5) in that paper gives, taking
+$c_m=1/(8R_0^2)$,
+\[
+ 4\|\partial_j\sqrt p\|_2^2
+   \le R_0^{-2}+2\pi^2\big((1+\gamma^{-2})\delta_m+B_0^{-2}\big).
+\]
+Take $R_0,B_0$ large and $\delta_m$ small so that
+$\|\partial_j\sqrt p\|_2\le\delta/(2\lambda R\sqrt m)$.
+The total variation bound for a translation $v$ is
+$\sum_j|v_j|\|\partial_j\sqrt p\|_2$ by Cauchy--Schwarz and
+successive coordinate translations, as in that proof.
+Every shift $\lambda A(s_i-s_j)$ for standard coordinate blocks
+has one-norm at most $2\lambda R\sqrt m$. Round the law to a
+symmetric mesh of width tending to zero whose reciprocal is a
+multiple of all denominators of the fixed rational shifts.
+Rounding commutes almost surely with those translations, the
+rounded distribution has mean zero, and it satisfies the block
+hypothesis.
+
+Apply the splitting result to standard basis directions, taking
+$q_j$ to be $(Px)_j$ clipped to $[-\gamma,\gamma]$, where
+$x_j=q_j+v_j$ recursively. The convex hull of the rounded support
+lies within the mesh error of the original body. There are only
+finitely many strings, hence some subset of at least the stated
+size recurs along infinitely many meshes. Each string determines
+the same $x$ on every such mesh. Closedness gives membership in the
+body, so $| (Px)_j|\le\gamma$ and no clipping is needed. This proves
+the strengthened rounding assertion.
+
+Finally use the analytic multiplier construction in
+\cite[Section 3]{moving} with uniform widths
+$\alpha_d=\epsilon_m/(Sg(d)^2)$ at every grid of step $d\in E$
+and $R_d=1$ in the notation of that paper. The widths sum to
+$\epsilon_m$, so the logarithmic integral there is at most
+$2\epsilon_m$ by a union bound and integration. Hence the
+column cost for $P$ is at most $\exp(4\epsilon_m)-1$,
+which we take below $\delta_m/2$. The scale estimates in that
+proof apply with $B_d=1/\alpha_d$ and the new exponential constant
+$c_m$. Increasing the common row bound by a factor depending
+only on $m$ makes the total remaining column cost at most
+$\delta_m/2$, since $\sum_d B_d^{-1}\le1$. The discrepancy bound
+is $O_m(\sqrt{B_d})=O_m(\sqrt S\,g(d))$. For arbitrarily large
+multiples $N$ of $m$ the strengthened assertion gives at least
+$\exp(\rho N)$ distinct internally admissible words. The
+stationarization argument of \cite[Section 2]{moving} gives a
+stationary law of entropy at least $\rho$ supported on the
+required closed family. This completes the proof.
+\end{proof}
+
+The same change to the rounding step gives entropy at least any
+fixed $\rho<\log 2$ throughout the sufficient condition of
+\cite[Section 3]{moving}. Indeed the column cost of the triangular
+part can again be made as small as needed by common rescaling.
+The exponential-series condition survives common rescaling of
+the widths. The constants in the resulting bounds may now also
+depend on $\rho$.
+
+In particular the finite-list multiplier comparison in
+\href{Polynomial.pdf}{Two polynomial steps without a common root} thus holds at
+every fixed $0<\rho<\log2$. The constants can deteriorate as
+$\rho$ tends to $\log2$. This concerns the entropy asked for
+in a family of signings. The unrestricted existence of a single
+signing at the square-root endpoint remains open.
+
+\paragraph{Verification.}
+The file \texttt{Splitting.lean} checks the finite reweighting
+estimate and three real inequalities in the separation and
+fourth-moment arguments. It does not formalize the Gaussian
+comparison, the induction on blocks or the rounding theorem.
+
+\begin{thebibliography}{9}
+\bibitem{korsky} Samuel Korsky,
+\href{https://hexagonmath.org/pdf/2612.00414v1}{The Sharp Exponent for Arithmetic Progression Discrepancy}, preprint, Section 3.
+\bibitem{moving} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/overlap/Moving.pdf}{Moving every step by one can destroy positive entropy in progression discrepancy}, research draft.
+\end{thebibliography}
+\end{document}

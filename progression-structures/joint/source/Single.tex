@@ -1,0 +1,181 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={One nonlinear polynomial is enough}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\D}{\mathcal D}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[One nonlinear polynomial]{One nonlinear polynomial is enough}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Fix an integer polynomial $P$ of degree at least two with positive leading coefficient. On any list of indices $d$ where $P(d)>0$, a positive-entropy family of signings can have discrepancy $O(g(d))$ at steps $P(d)$ exactly when the reciprocal squares $g(d)^{-2}$ are summable on the list, for any nondecreasing $g$. A single nonlinear polynomial suffices, with no condition on its roots. The key observation is that in a short multiplicative interval a fixed nontrivial ratio $P(e)/P(d)$ occurs only a bounded number of times unless the polynomial is a power of a linear form. Three nearby lattice points on the ratio curve must be collinear.
+\end{abstract}
+\maketitle
+
+Fix $P\in\Z[X]$ of degree $m\ge2$ with positive leading coefficient $A$. Write $D_x(n)$ for the supremum of the absolute sum of signs in a finite arithmetic progression of step $n$ in a two-sided signing $x$. A closed shift-invariant family has positive entropy if for some fixed $c>0$ it contains at least $\exp(cN)$ different words of length $N$ for every $N$.
+
+\begin{theorem}\label{entropy}
+Let $T$ be an arbitrary subset of the positive integers on which $P$ takes positive values. For any nondecreasing $g:\N\to(0,\infty)$, the following are equivalent.
+\begin{enumerate}
+\item A family of positive entropy can satisfy $D_x(P(d))\le Cg(d)$ uniformly over all its members and all $d\in T$ for some fixed $C$.
+\item $\sum_{d\in T}1/g(d)^2<\infty$.
+\end{enumerate}
+\end{theorem}
+
+For instance the steps $d^2$, $d(d+1)$ and $d^2+1$ each give this conclusion on their own. With $g(d)=\sqrt d$ the threshold concerns the harmonic sum of the indices. The theorem concerns families of exponential word growth. It does not exclude any particular signing whose orbit closure has zero entropy.
+
+\section{A bounded multiplicity estimate}
+Choose a small fixed $\eta>0$ depending only on $P$ so that $P$ is strictly increasing on sufficiently large blocks $[D,(1+\eta)D)$, and every ratio $P(e)/P(d)$ within a block lies strictly between $1/2$ and $2$. This is possible since $P(x)\sim Ax^m$.
+
+\begin{lemma}\label{multiplicity}
+Suppose $P$ is not of the form $A(X-c)^m$. For every real $r>0$, $r\ne1$, the number of ordered pairs of integers $d,e$ in a common given block with $P(e)=rP(d)$ is $O_P(1)$, uniformly in $r,D$.
+\end{lemma}
+
+\begin{proof}
+Choose $c$ to kill the term of degree $m-1$ in $P(X+c)$. Thus
+\[
+       P(x)=A(x-c)^m+O_P(x^{m-2})
+\]
+for large positive $x$. Write $\lambda=r^{1/m}>0$. Each pair gives
+\[
+   |(e-c)^m-\lambda^m(d-c)^m|\ll_P D^{m-2},
+   \qquad |e-c-\lambda(d-c)|\le C_P/D .
+\]
+In the first estimate we used $1/2<r<2$. The second follows by
+factoring a difference of powers, since both bases are positive and
+comparable to $D$.
+
+Partition the interval for $d$ into $O_P(1)$ subintervals of length at
+most $D/(8(C_P+1))$. For any three points $(d_j,e_j)$ above one such
+subinterval, the integer
+\[
+       (d_2-d_1)(e_3-e_1)-(d_3-d_1)(e_2-e_1)
+\]
+has absolute value less than one. Indeed one may subtract
+$\lambda(d_j-d_1)$ from each $e_j-e_1$ before bounding, leaving
+errors at most $2C_P/D$. Hence the points lie on a common line if
+there are at least two. It has positive slope since $P$ is increasing
+and $r>0$.
+
+If more than $m$ points occur, the line $e=ud+v$ gives a polynomial
+identity $P(uX+v)=rP(X)$. Comparing the first two coefficients gives
+$u=\lambda$ and $v=c(1-u)$. Thus, writing $R(X)=P(X+c)$, we have
+$R(uX)=u^m R(X)$. Since $u>0$ and $u\ne1$, every coefficient below
+degree $m$ must vanish, contrary to hypothesis.
+\end{proof}
+
+\section{Allocating the divisors}
+\begin{theorem}\label{allocation}
+For every sufficiently large block and each finite list $I$ in the
+block, there exist pairwise disjoint sets $Q(d)$ of divisors of $P(d)$,
+one for each $d\in I$, such that
+\[
+            \sum_{q\in Q(d)}\varphi(q)/P(d)\gg_P 1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $N=|I|$, and suppose $N>0$. For distinct indices $d,e$ let
+$a/b=P(e)/P(d)$ in lowest terms, so $b>1$. Write $b(d,e)=b$.
+For $n=P(d)$ and a uniform residue $v$ modulo $n$, put $s=(n,v)$
+and $q=n/s$. Then
+\[
+    \Pr(q=q_0)=\varphi(q_0)/n\quad(q_0\mid n),\qquad
+    q\mid P(e)\ \Longleftrightarrow\ b(d,e)\mid s .
+\]
+If $P(X)=A(X-c)^m$, then $c$ is rational and $b(d,e)$ is a perfect
+$m$th power. For every $d$, a squarefree $s$ automatically gives a
+private divisor $q$. This event has probability at least
+$1-\sum_{k\ge2}1/k^2>0$ by the union bound over prime squares.
+
+Otherwise use Lemma~\ref{multiplicity}. For each $b\le N$ there are
+at most $2b$ possible numerators, each contributing $O_P(1)$ pairs.
+The other denominators cost at most $1/N$ per pair. Hence
+\[
+            \sum_{d\in I}\sum_{e\in I\setminus\{d\}}
+                      \frac1{b(d,e)}\ll_P N.
+\]
+Select $d$ whose inner sum is $O_P(1)$. The prime valuations of $s$
+are independent by the Chinese remainder theorem. The events
+$b(d,e)\nmid s$ are decreasing in these valuations, so they are
+positively correlated. For completeness, two decreasing functions of
+one random variable have nonnegative covariance by averaging the product
+of their differences over two independent copies. Conditioning on one
+coordinate at a time proves the same for any finite product law, and
+iteration applies to an intersection of events. Consequently
+\[
+  \Pr(q\text{ divides no }P(e),\ e\in I\setminus\{d\})
+   \ \ge\prod_{e\ne d}(1-1/b(d,e))
+   \ \ge\exp\left(-2\sum_{e\ne d}1/b(d,e)\right)\gg_P1 .
+\]
+Give all these private divisors to $d$, remove $d$ from the list and
+repeat. The estimate was uniform over sublists, and each assigned
+divisor was unavailable to all remaining indices.
+\end{proof}
+
+\section{The entropy criterion}
+
+\begin{proof}[Proof of Theorem~\ref{entropy}]
+In the convergent case assign the requested envelope $g(d)$ to step
+$P(d)$ for each $d\in T$, taking the minimum at repetitions. At
+untested steps $n$ use the envelope $n$. Its reciprocal squares
+are summable, so the convergent construction of \cite{moving} applies.
+
+For necessity discard finitely many initial indices to ensure that
+$P$ is strictly increasing, and rescale $g$ to be at least one.
+Write $w_d=g(d)^{-2}$. The divisor criterion of \cite[Section 8]{moving}
+gives positive summable numbers $\beta_q$ on the relevant divisors
+with
+\begin{equation}\label{cost}
+          \sum_{q\mid P(d)}
+             \frac{\varphi(q)^2 w_d}{P(d)^2\beta_q}\le1 .
+\end{equation}
+Take a finite sublist $J$ of the tail and apply
+Theorem~\ref{allocation} separately on blocks $D=(1+\eta)^j$. Then
+\[
+        \sum_{d\in J} w_d \ll_P
+           \sum_q \sum_{\substack{d\in J\\q\in Q(d)}}
+                         \frac{\varphi(q) w_d}{P(d)} .
+\]
+For fixed $q$ there is at most one term per block. Relative to the
+first occupied block, the term $h$ blocks later is at most
+$O_P((1+\eta)^{-hm})$ times the first term, since $w_d$ is
+nonincreasing. The inner sum is thus bounded by a constant times its
+Euclidean norm. Cauchy--Schwarz gives
+\[
+ \sum_{d\in J} w_d\ll_P
+       \left(\sum_q\beta_q\right)^{1/2}
+       \left(\sum_{d\in J} w_d\sum_{q\mid P(d)}
+                \frac{\varphi(q)^2w_d}{P(d)^2\beta_q}\right)^{1/2}.
+\]
+Now~\eqref{cost} bounds the left side uniformly in $J$.
+\end{proof}
+
+\paragraph{Why degree one is different.}
+For $P(X)=X$ a fixed ratio may recur on a positive proportion of an
+interval. The power argument also fails since the denominator may
+be a single prime. In fact \cite{moving} constructs a list of divergent
+harmonic sum allowing the square-root bound at positive entropy for
+this polynomial. For a pair of nonproportional affine forms, the
+two-centre argument of \cite{joint} restores the harmonic threshold.
+
+\begin{thebibliography}{9}
+\bibitem{moving} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/overlap/Moving.pdf}
+{Moving every step by one can destroy positive entropy in progression discrepancy}, research draft.
+\bibitem{joint} Dev Pratap Singh, \href{Joint.pdf}{A joint divisor bound for two affine forms and the exact entropy threshold for neighbouring steps}, companion research draft.
+\end{thebibliography}
+\end{document}

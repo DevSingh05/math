@@ -1,0 +1,415 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Sign codings over a clock and a circle}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\K}{\mathcal K}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Sign codings over a clock and a circle]{Sign codings over a clock and a circle}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+We rule out a class of zero-entropy constructions for square-root progression discrepancy. These combine compact group extensions of an odometer with skew rotations of the two-torus. The group cocycle over the odometer can be arbitrary measurable. On the circle we allow any irrational rotation and any winding number, with an absolutely continuous periodic perturbation whose derivative has bounded variation. Almost every path of any measurable sign coding stays at Hamming distance $N/2+o(N)$ from every capped word of length $N$. The corresponding correlation estimate allows arbitrary polynomial phases of bounded degree. The argument approximates a block of length comparable to $q^2$ using $o(q)$ dimensions conditional on the entire odometer, for suitable denominators $q$.
+\end{abstract}
+\maketitle
+
+\section{The systems and the test}
+
+Write $\T=\mathbb R/\Z$ and $\ee(u)=\exp(2\pi i u)$. Let $K$ be
+an odometer, an inverse limit of the cyclic groups of orders
+$Q_j\mid Q_{j+1}$ with addition of one. We require that only
+finitely many primes divide the $Q_j$. The trivial group is allowed.
+Let $G$ be any compact metrizable group and $A:K\to G$ a Borel map.
+On $K\times G\times\T^2$ use the transformation
+\begin{equation}\label{system}
+ R(z,g,x,y)=(z+1,A(z)g,x+\alpha,y+m x+\phi(x)).
+\end{equation}
+Here $\alpha$ is irrational, $m\in\Z$, and $\phi$ is a real,
+absolutely continuous periodic function whose derivative has a
+representative of bounded variation. Continuous piecewise linear
+functions are examples. These are successive isometric extensions
+of a rotation. Take any invariant probability, for example product Haar
+measure. We need no independence of the two fibre coordinates.
+One can omit either part by taking a coding independent of its
+coordinates.
+
+For $C\ge1$ let $\A_N(C)$ consist of all words $a_0,\ldots,a_{N-1}$
+of signs satisfying
+\[
+         \left|\sum_{j=0}^{l-1}a_{v+jd}\right|\le C\sqrt d
+\]
+on every internal arithmetic progression of positive step $d$.
+Let $D_a(d)$ be the supremum of the absolute sums at step $d$
+for an infinite word.
+
+\begin{theorem}\label{main}
+For any fixed bounded measurable complex function $b$ on the system,
+for almost every initial point $\omega$, simultaneously for every
+$C\ge1$ and every degree bound $s\ge0$,
+\[
+ \lim_{N\to\infty}
+ \sup_{\substack{a\in\A_N(C)\\P\in\mathbb R[t],\,\deg P\le s}}
+ \left|\,\frac1N\sum_{n<N}a_n b(R^n\omega)\ee(P(n))\,\right|=0.
+\]
+Use zero for an empty supremum. For continuous $A,b$ the assertion
+holds uniformly over all initial points.
+\end{theorem}
+
+Thus for a sign-valued $b$ and almost every $\omega$, the Hamming
+distance to \emph{every} competing word is $N/2+o(N)$ uniformly.
+In particular the coding $a_n=b(R^n\omega)$ satisfies
+$\limsup_{d\to\infty}D_a(d)/\sqrt d=\infty$.
+Indeed a bound at all large steps would bound each remaining step
+by splitting its progressions into a fixed number of progressions of
+a larger step. For measurable codings the exceptional set may depend
+on $b$. On one prescribed orbit an arbitrary null-set modification
+could code any sequence.
+
+The odometer need not have only finitely many states, and the fibre
+over it need not be countable. The earlier conditional list theorem
+\cite{fibre} excludes countable fibres. Here we use its conditional
+Gram estimate for a different purpose. The circle part also matters.
+Even without a winding term, smooth skew rotations need not be
+replaced in the proof by finite-period clocks, and no bound on the
+continued-fraction digits of $\alpha$ will be used.
+
+\section{A conditional dimension estimate}
+
+Let $U$ denote composition with an invertible ergodic
+probability-preserving transformation on a standard probability
+space. Suppose a function $f$ has unit $L^2$ norm and
+\begin{equation}\label{cap}
+        \left\|\sum_{j<l}U^{jd}f\right\|_2^2\le C^2 d
+                 \qquad(d,l\ge1).
+\end{equation}
+Write $\mu$ for its spectral probability under $U$. Averaging the
+geometric-sum squares over $l$ and using Fatou gives
+$\int \norm{dt}^{-2}\,d\mu(t)\le 2\pi^2 C^2 d$,
+where $\norm{u}$ denotes distance to an integer. The integrands
+diverge on poles after averaging, and elsewhere their limit is
+$2/|1-\ee(dt)|^2$. By \cite[Theorem 19.1]{count}, for every fixed
+nonempty finite set of primes $S$ the measure is carried on
+countably many Borel sets $E_j$ each meeting every coset of
+\[
+             \Z[1/(\textstyle\prod_{p\in S}p)]/\Z
+\]
+in at most one point. Take them disjoint. In particular $\mu$ is
+singular, since one such set has disjoint translates by a countably
+infinite group and hence zero Haar measure.
+
+Let $\K$ be the factor generated by eigenfunctions with eigenvalues
+whose orders have prime factors only in $S$. Let $L\ge1$ be fixed.
+We recall and adapt the estimate of \cite[Section 2]{fibre}.
+
+\begin{lemma}\label{dim}
+Suppose for arbitrarily long lengths $N$ the vector
+$V_N=(U^{Lh}v)_{0\le h<N}$ admits approximation in a subspace
+depending measurably only on $\K$. More precisely, for each $\eta>0$
+there are a sequence $N\to\infty$ and $\K$-measurable orthogonal
+projections $\Pi_N$ on $\mathbb C^N$ of ranks at most
+$r_N=o(\sqrt N)$ such that
+\[
+                   \E\norm{(I-\Pi_N)V_N}^2\le\eta^2 N.
+\]
+Then $\langle f,v\rangle=0$.
+\end{lemma}
+
+\begin{proof}
+Let $f_j$ be the spectral projection of $f$ onto $E_j$.
+For $P(t)=\sum_{h<N}c_h\ee(ht)$,
+\[
+ \E\left(\left|\sum_{h<N}c_h U^{Lh} f_j\right|^2\,\middle|\,\K\right)
+   =\int_{E_j}|P(Lt)|^2\,d\mu(t)
+   \ll_{C,L}\sqrt N\sum_{h<N}|c_h|^2.
+\]
+Indeed multiplication by a nonconstant eigenfunction from the
+defining list translates spectral support off $E_j$. These
+eigenfunctions together with constants span $L^2(\K)$, since
+products and conjugates have the same form. The pushforward of
+$\mu$ by multiplication by $L$ gives every arc of length $1/N$
+mass $O_{C,L}(N^{-1/2})$. To see this take $d\le\sqrt N$
+with $\norm{du}\ll1/\sqrt N$ at one point $u$ of the arc by
+Dirichlet approximation. The same upper bound holds throughout
+the arc and we can use the moment bound at $Ld$.
+On the $N$ equal arcs the sum of the suprema of $|P|^2$ is at
+most $N\|P\|_2^2+2\|P\|_2\|P'\|_2$ in Haar norms, by integrating
+the derivative. This proves the estimate.
+
+The conditional covariance bound holds simultaneously for all
+vectors by first taking rational complex coefficients.
+Consequently $F_{j,N}=(U^{Lh} f_j)_{h<N}$ satisfies
+$\E\norm{\Pi_NF_{j,N}}^2\ll_{C,L}r_N\sqrt N$ by taking a trace.
+By invariance, projection onto the two complementary subspaces
+and Cauchy--Schwarz,
+\[
+ |\langle f_j,v\rangle|
+ \le N^{-1}\left|\E\langle \Pi_NF_{j,N},V_N\rangle\right|
+      +\eta\norm{f_j}_2
+ \ll_{C,L}\norm v_2\sqrt{r_N/\sqrt N}+\eta\norm{f_j}_2.
+\]
+Take the two limits and sum the orthogonal expansion of $f$.
+\end{proof}
+
+\section{One matrix equation}
+
+Assume this ergodic system contains a coordinate $x$ with $Ux=x+\alpha$
+modulo one. Then $x$ is uniform and independent of $\K$ by testing
+characters, since $\alpha$ is irrational. Let $v$ be a bounded column
+of $r$ complex-valued functions satisfying
+\begin{equation}\label{weight}
+           U^L v=B\,\ee(M x+\psi(x))v ,
+\end{equation}
+where $B$ is a $\K$-measurable unitary $r$ by $r$ matrix,
+$M\in\Z$, and $\psi$ has the same regularity as $\phi$ in
+\eqref{system}. We prove that every entry of $v$ is orthogonal to
+$f$. Put $\theta=L\alpha$ and
+$\psi_h(x)=\sum_{j<h}\psi(x+j\theta)$. Iteration uses a unitary
+product $B_h$ of the shifted $B$'s, still measurable over $\K$.
+
+\subsection*{Zero winding}
+Suppose $M=0$. For all sufficiently large continued-fraction
+denominators $q$ of $\theta$, the points $k\theta$ for $k$ in
+any $q$ consecutive integers are separated by at least $1/(2q)$,
+by the best-approximation property at the preceding denominator.
+Write $\psi=\psi^{<q}+\psi^{\ge q}$ by cutting at $|k|=q$ in its
+Fourier series. From bounded variation of the derivative we have
+$|\widehat\psi(k)|\ll_\psi 1/k^2$ for $k\ne0$, by two integrations
+by parts, the second in the Stieltjes sense.
+
+For any $h\le N$ the high part of $\psi_h$ has squared $L^2$ norm
+\begin{equation}\label{high}
+ \ll_\psi\sum_{|k|\ge q} k^{-4}
+        \min(N^2,\norm{k\theta}^{-2})
+ \ll_\psi \frac{N^2+q^2}{q^4}.
+\end{equation}
+Indeed in the positive block $bq\le k<(b+1)q$, $b\ge1$,
+the closest term to zero costs $N^2$ before the factor $k^{-4}$.
+The $j$th other term in order of distance has distance at least
+$j/(4q)$. Sum the inverse squares, multiply by $(bq)^{-4}$,
+sum over $b$, and double. For the low part,
+\begin{equation}\label{low}
+ \sup_h\left\|(\psi^{<q}_h)'\right\|_2^2
+ \ll \sum_{0<|k|<q} k^2|\widehat\psi(k)|^2\norm{k\theta}^{-2}
+   =o(q^2).
+\end{equation}
+After division by $q^2$ the summands are dominated by a summable
+sequence by separation from zero, and each tends to zero.
+
+Take $N=\lfloor\delta q^2\rfloor$, with $\delta>0$ fixed.
+The functions $\ee(\psi_h)$ for $h<N$ are approximated in $L^2$,
+uniformly in $h$, by trigonometric polynomials $P_h$ of degree
+$R_q=o(q)$, with error $O_\psi(\delta)+o(1)$.
+First replace $\psi_h$ by its low part using~\eqref{high}.
+Then the derivatives of the exponentials of the low parts have
+norms $o(q)$ by~\eqref{low}. Take $R_q$ tending to infinity,
+$o(q)$, with those norms $o(R_q)$, and truncate by Parseval.
+
+A fixed entry $i$ of $U^{Lh}v$ is therefore approximated by
+\[
+       \sum_{a=1}^r\sum_{|k|\le R_q}
+              (B_h)_{ia}\widehat P_h(k)\, \ee(kx)v_a .
+\]
+This block lies in the span of $r(2R_q+1)=o(\sqrt N)$ columns
+depending only on $\K$, since $\ee(kx)v_a$ are scalar coefficients
+common to all $h$. Its mean squared error divided by $N$ can be
+made arbitrarily small by first choosing $\delta$ small and then
+$q$ large. Here we used only uniformity of $x$, boundedness of
+$v$ and unitarity of $B_h$. The projection onto the span is
+measurable by Gram--Schmidt, skipping zero residuals.
+Apply Lemma~\ref{dim}.
+
+\subsection*{Nonzero winding}
+Suppose $M\ne0$. The scalar unitary
+$Vb(x)=\ee(Mx+\psi(x))b(x+\theta)$ on Haar $L^2(\T)$
+has absolutely continuous spectrum. Indeed the autocorrelation
+of a character at a positive lag $h$ has modulus
+\[
+          \left|\int_{\T}\ee(Mh x+\psi_h(x))\,dx\right|
+                    =O(1/h).
+\]
+The derivative $g=\psi'$ has bounded variation and mean zero,
+so $h^{-1}\sum_{j<h}g(x+j\theta)\to0$ uniformly in $x$.
+This follows from uniform distribution for an irrational rotation
+by squeezing the Riemann-integrable function between step functions,
+using uniform discrepancy on intervals. The phase derivative is
+thus bounded away from zero by $|M|h/2$ for large $h$, and has
+variation $O(h)$. Integration by parts against its reciprocal
+gives the estimate, as this reciprocal has sup norm and variation
+$O(1/h)$. The autocorrelations are square summable, giving absolute
+continuity by the Fourier isometry. Characters span a dense subspace.
+
+On row-valued $L^2(\K)$ the map $a\mapsto (U^L a)B$ is unitary.
+Its tensor product with $V$ has absolutely continuous spectrum
+by convolution on elementary tensors and closure. By independence
+of $\K$ and $x$, the map $a\otimes b\mapsto b(x)a v$ is bounded
+on the tensor product, and~\eqref{weight} makes it intertwine the
+two unitaries with $U^L$. Thus entries of $v$ have absolutely
+continuous spectrum under $U^L$. The spectral measure of $f$
+under this power is singular since multiplication by $L$ preserves
+Haar-null sets. This completes the proof of orthogonality in both cases.
+
+\section{Polynomial modulation in an arbitrary joining}
+
+We now allow an additional factor $Z$ with values in the complex
+unit circle such that along each orbit $U^n Z$ has the form
+$\ee(P(n))$ with $\deg P\le s$. The coefficients can depend on the
+point. We claim
+\begin{equation}\label{goal}
+                  \langle f,Zv_i\rangle=0
+\end{equation}
+for every bounded column satisfying~\eqref{weight} with $L=1$.
+No independence of $Z$ is assumed. We can always enlarge $S$ by any
+fixed finite set of primes, keeping the same arguments.
+
+Here are details of reducing the phase, in order to handle rational
+resonances. Write
+\[
+             U^n Z=\ee\left(\sum_{j=0}^s\binom nj z_j\right),
+               \qquad z_j\in\T .
+\]
+The coefficients are measurable from the first $s+1$ values by
+finite differences. They obey $U z_j=z_j+z_{j+1}$ with $z_{s+1}=0$.
+Thus $z_s$ is constant almost surely. If it is rational, the coordinate
+below it ranges over a coset of a finite subgroup of the circle by ergodicity. The translating point may be irrational.
+More generally, if all higher coordinates lie on a fixed rational
+grid of order $D$, then $D z_j$ is invariant and hence constant.
+Descending inductively, either all positive-index coordinates lie
+in one fixed rational grid, or there is a highest irrational one
+$z_r$, $r\ge1$, with constant value modulo that grid.
+
+Choose a positive integer $Q$ divisible by $s!D$, taking $D=1$
+if the grid is trivial. Then $D$ divides $\binom{Qn}j$ for
+$1\le j\le s$, so along the times $Qn$ the rational terms disappear.
+If all coordinates of positive index were rational we have
+$U^Q Z=Z$. Otherwise write
+\[
+       U^{Qn} Z=\ee\left(\sum_{j=0}^r\binom nj \zeta_j\right).
+\]
+Here $\zeta_r=Q^r z_r$ is a constant irrational $\beta$, and
+$U^Q\zeta_j=\zeta_j+\zeta_{j+1}$ for $j<r$.
+
+If $r\ge3$, then $\zeta_1$ is uniform and independent of
+$\K,x,\zeta_2,\ldots,\zeta_r$. To check this test a product of
+characters with nonzero frequency on $\zeta_1$ and average under
+$U^Q$. The exponent has degree $r-1\ge2$ with irrational leading
+coefficient, so Weyl's theorem gives zero. When $r=2$, the same
+conclusion holds unless $\beta\in\Q Q\alpha+\Q$ (here and below
+using real representatives). Indeed a nonzero frequency on
+$\zeta_1$ then gives a nonintegral linear coefficient even after
+adding integral multiples of $Q\alpha$ and rational frequencies.
+
+In both independence cases the autocorrelation sequence of $Zv_i$
+under $U^Q$ is square summable. For $h\ge1$ expand the correlation
+using the matrix product from~\eqref{weight}. It is a sum over $a$
+of integrals of the form
+\[
+        \int v_a\overline{v_i}\,\ee(h\zeta_1)
+                  H_{h,a}(\K,x,\zeta_2,\ldots,\zeta_r),
+               \qquad |H_{h,a}|\le1 .
+\]
+For fixed $a$ the factors following $v_a\overline{v_i}$ form an
+orthogonal sequence of norms at most one. Use Bessel's inequality
+and sum over finitely many $a$. Singularity for $f$ under $U^Q$
+therefore proves~\eqref{goal}.
+
+In the remaining quadratic case choose $b\ge1$ and $p\in\Z$
+with $b\beta=pQ\alpha$ modulo one. The function
+$\ee(b\zeta_1-px)$ is $U^Q$-invariant and belongs to the enlarged
+$\K$ upon including the primes of $Q$, by the finite Fourier
+decomposition of a $Q$-periodic orbit. Thus $U^{Qb}Z/Z$ is
+$\ee(px)$ times a unit factor measurable over $\K$. For degree one
+or less the same holds with $b=1,p=0$. In all these cases, $Zv$
+obeys another equation of form~\eqref{weight}, at $L=Qb$, with
+winding $LM+p$, a finite sum of translates of $\psi$, and a new
+unitary matrix over $\K$. The previous section proves~\eqref{goal}.
+
+\section{From invariant laws to individual tests}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First consider an ergodic stationary joining of a signing satisfying
+the cap, a system~\eqref{system}, and a polynomial phase process of
+degree at most $s$. The sign at zero is our $f$. Use for $S$ the
+primes of the odometer, adding $2$ if necessary. The odometer
+coordinate $z$ is measurable over $\K$ by its finite cyclic factors.
+By the Peter--Weyl theorem and density of continuous functions,
+it suffices to test functions on the model of the form
+\[
+          \chi(z)\,\pi(g)_{ij}\,\ee(kx+\ell y),
+\]
+where $\pi$ is a finite-dimensional unitary representation,
+$\chi$ is a character of a finite cyclic factor, and $k,\ell$ are
+integers. Indeed these functions span a uniformly dense subspace
+of continuous functions, hence are dense in $L^2$ for the actual
+marginal law. With $j$ fixed the column satisfies~\eqref{weight}
+for $L=1$, $M=\ell m$, $\psi=\ell\phi$ and the matrix $\pi(A(z))$
+times a constant unit scalar. Thus~\eqref{goal} proves zero correlation
+for every such joining. The same holds without ergodicity by
+decomposition, since the equations and the cap hold on almost every
+component. We used no regularity of the odometer cocycle.
+
+For measurable inputs, record the full orbit in the compact product
+space of sequences with coordinates $(z,g,x,y,A(z),b)$, using a closed
+complex disk for bounded $b$. For almost every starting point the
+empirical distributions of the recorded sequence converge to a
+stationary law satisfying the original equations, with the last
+two labels equal to their specified measurable functions almost
+surely. To see this, apply the ergodic theorem to a countable dense
+set of continuous tests on the product. The limiting measures
+average to the recorded law, and hence give full mass to its
+measurable graph conditions almost surely.
+
+If the asserted uniform test fails for such a point, pass to
+lengths tending to infinity with choices of words and phases giving
+a correlation bounded away from zero. Extend each word to a two-sided
+sequence arbitrarily and append it and the entire phase sequence to
+the record. Take a subsequential weak limit of the joint empirical
+measures along the length of the word. This measure is stationary by
+telescoping. Every fixed internal cap inequality passes to the limit,
+since the lost boundary proportion tends to zero. The degree condition
+is closed by the vanishing of the $(s+1)$st difference in $\T$.
+The recorded marginal has the specified graph properties. The
+nonzero correlation passes by continuity of the recorded coordinate,
+contradicting the joining result. Integer $C,s$ suffice, giving the
+simultaneous statement. If $A,b$ are continuous, every limiting
+record satisfies the same closed graph and dynamical conditions,
+even with the initial point chosen anew at each length.
+\end{proof}
+
+\paragraph{Scope.}
+The proof also permits any finite or countable list of additional
+compact group coordinates with cocycles over the same odometer,
+and any finite or countable list of circle fibres $y$ driven by
+the same irrational rotation $x$. Just take products of finitely
+many of the displayed test functions. The windings add and so do
+the periodic perturbations. The joining proof uses only the
+second-moment bound~\eqref{cap} on the ergodic components.
+It does not imply that every zero-entropy system has this form.
+
+\begin{thebibliography}{9}
+\bibitem{fibre} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}{How much of a sign word remains unknown after one is told the entire dyadic phase?},
+research draft, Section 2.
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy},
+Hexagon 2612.09297v1, Section 19, including the finite-prime approach of Cinna Davis.
+\end{thebibliography}
+\end{document}

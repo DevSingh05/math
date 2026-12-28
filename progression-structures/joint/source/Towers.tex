@@ -1,0 +1,659 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Integrating signs at every order}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Integrating signs]{Integrating signs at every order}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Suppose every arithmetic step separately has bounded sign sums.
+We obtain a dichotomy at each step. Either the signs admit local
+primitives of every order or a group of integer functions modulo
+differences and periodic functions contains the additive rationals.
+In the second alternative, if some primitive is missing, the local
+heights at prime multiples have a severe restriction on their reading
+radii. For a primitive substitution on any finite alphabet with any
+nonempty sign-word coding, the first conclusion always holds. Every
+coordinate spectral measure of such a signing must have mass at most
+$\exp(-c\log^2(1/u))$ within distance $u$ of each fixed rational.
+The proof uses integer divisibility and finite graphs. It assumes no
+lower bound on entropy and gives no solution of the unrestricted
+square-root problem.
+\end{abstract}
+\maketitle
+
+\section{Main results}
+
+Let $Y$ be a minimal two-sided subshift of signs, $T$ its left shift,
+$f(y)=y_0$ and $Ug=g\circ T$. Minimality means every orbit is dense.
+Suppose that for each $d\ge 1$
+\begin{equation}\label{finite}
+  D(d)=\sup_{y\in Y,\,m\ge1}
+        \left|\sum_{j=0}^{m-1}f(T^{jd}y)\right|<\infty.
+\end{equation}
+In particular $Y$ is aperiodic, since a periodic point violates the
+bound at its period. Any one-sided solution of the square-root
+discrepancy problem would give such a $Y$ by taking a minimal subshift
+in the limits of translates, keeping all the bounds.
+Write $p_Y(n)$ for the number of occurring words of length $n$.
+
+A local function depends on a fixed finite window. Write $\mathcal C$
+for the additive group of local integer-valued functions on $Y$
+and $\mathcal P$ for its subgroup of periodic functions, meaning
+$U^m g=g$ for some positive integer $m$. Put
+\[
+                  G_d=\mathcal C/(\mathcal P+(U^d-1)\mathcal C).
+\]
+A local primitive of order $k$ at step $d$ is a local rational-valued
+function $g$ with $f=(U^d-1)^k g$.
+
+\begin{theorem}\label{main}
+Under~\eqref{finite}, if $G_d$ contains no subgroup isomorphic to
+$(\Q,+)$ then there are local primitives of every order at step $d$.
+If a local primitive of order $k$ is missing then the following
+restriction also holds. For $n$ large let $A_d(n)$ consist of the
+positive integers $m$ with $md\le n$ for which
+\[
+    f=(U^{md}-1)H\quad\text{for some integer-valued }H
+        \text{ determined by }y_{[-n,n]} .
+\]
+Then
+\begin{equation}\label{cost}
+                \operatorname{lcm} A_d(n)
+                 \le \big(4p_Y(6n+1)\big)^{k+1}.
+\end{equation}
+\end{theorem}
+
+For example, if $p_Y(n)\ll n^a$ and an order is missing at $d$,
+then for any fixed $B>0$ there are only $O_{a,B,d,k}(1)$ primes
+$p\in[P,2P)$ at which a height at step $pd$ can be read with
+radius at most $p^B$. Indeed use $n=\lceil(2P)^B+2Pd\rceil$
+in~\eqref{cost}. More generally, for each fixed function
+$b(t)=o(t)$ the primes whose radius is at most $\exp(b(p))$
+have relative density zero among the primes. Use the maximum of
+these proposed radii and $2Pd$ per dyadic block, then apply the
+prime number theorem and sum the dyadic estimates.
+
+Write $\mu$ for the coordinate spectral measure associated with
+any invariant probability $\nu$ on $Y$. It is characterized by
+\[
+   \int_{\T}\ee^{2\pi i jt}\,d\mu(t)
+                       =\int_Y f(y)f(T^j y)\,d\nu(y).
+\]
+Here $\T=\mathbb R/\Z$ and $\|x\|$ is distance to the nearest integer.
+If there is a primitive $g$ of order $k$ at $d$, the spectral theorem
+gives
+\begin{equation}\label{moment}
+ \int_\T \|dt\|^{-2k}\,d\mu(t)\le (2\pi)^{2k}\|g\|_{L^2(\nu)}^2 .
+\end{equation}
+Indeed the spectrum of $f$ is the spectrum of $g$ multiplied by
+$|\ee^{2\pi i dt}-1|^{2k}$, so there is no mass at the poles.
+Divergence of any of these moments therefore forces both a copy of
+$\Q$ in $G_d$ and~\eqref{cost}.
+
+\begin{theorem}\label{sub}
+Let $Y$ be obtained from a growing primitive substitution on any
+finite alphabet by coding each letter by a nonempty sign word.
+Assume~\eqref{finite}. For every $d$ the group $G_d$ contains no
+copy of $\Q$. Moreover, for fixed $d$ there is a finite $C_d$ such
+that for all $k\ge1$
+\begin{equation}\label{estimate}
+                \int_{\T}\|dt\|^{-2k}\,d\mu(t)\le\exp(C_d k^2).
+\end{equation}
+Consequently at every fixed rational $a/d$,
+\[
+  \mu\{t:\|t-a/d\|\le u\}\le
+        \exp(-c_d\log^2(1/u))\quad \text{for sufficiently small }u>0 .
+\]
+\end{theorem}
+
+The assertion applies to the minimal language of the substitution
+after coding. If merely a tail of a signing can be tiled by the
+coded words at each level, all coded legal factors occur there
+by primitivity, so its discrepancy bounds pass to this language.
+The two conclusions give tests on proposed constructions. Neither
+one shows that the required spectral decay is impossible.
+
+\section{Integer differences}
+
+We first recall why integer heights exist. For $S=T^h$, the
+space $Y$ is a disjoint union of finitely many clopen minimal
+$S$-components. Indeed choose a minimal $S$-component by compactness.
+Its first $h$ translates under $T$ cover $Y$, and two of these translates
+are either equal or disjoint. If the sums of a local integer-valued
+function $A$ under $S$ are uniformly bounded, define $S_0=0$ and
+$S_{j+1}(y)-S_j(y)=A(S^j y)$ on all integers. Then $H=-\min_j S_j$
+is integer-valued, lower semicontinuous and bounded, with
+$H\circ S-H=A$. In each component the maximum set is nonempty
+and open in the component. Local constancy there propagates to all
+points by minimality and the difference equation. Compactness now
+makes $H$ local. This is the same height argument as in the
+earlier notes on the dyadic phase and exceptional lengths
+\cite{phase,orbit}.
+
+Put $M=\mathcal C/\mathcal P$. For fixed $d$ write $V=U^d$
+on $M$. The group $M$ is torsion free. Every $V^m-1$, $m\ge1$,
+is injective on $M$. In fact if $H\circ T^{md}-H$ is periodic,
+telescoping over a period shows that a multiple shift changes
+$H$ by a periodic increment fixed by that shift. Boundedness
+forces this increment to vanish.
+
+The group $M/(V-1)M=G_d$ is torsion free too. If
+$mA=(V-1)B+P$ in $\mathcal C$ with $P$ periodic, choose $l\ge1$
+with $V^l P=P$. Telescoping modulo $m$ over $ml$ iterates gives
+$V^{ml}B=B\bmod m$. Choose the representative $B_0$ of $B\bmod m$
+taking values in $\{0,\ldots,m-1\}$. It is periodic. Subtract $B_0$
+from $B$ and divide the identity by $m$, absorbing the remaining
+periodic term. This gives $[A]=0$ in $G_d$.
+
+In a torsion-free abelian group the presence of a nonzero element
+divisible by every positive integer is equivalent to containing
+a copy of $\Q$. The quotients of that element are unique and
+therefore compatible, giving the embedding.
+
+\begin{proof}[Proof of the first assertion of Theorem~\ref{main}]
+Say that $x\in M$ has the property that for every $a\ge1$ it can
+be written $x=(V^a-1)y_a$. This holds for the class of $f$ by
+the height argument. For each $a,m\ge1$ injectivity gives
+\[
+          y_a=\sum_{j=0}^{m-1}V^{aj} y_{am}.
+\]
+In $G_d$ this becomes $[y_a]=m[y_{am}]$. Thus $y_a=(V-1)z_a$
+for all $a$, by the hypothesis on $G_d$. Cancelling $V-1$ yields
+$y_1=(V^a-1)z_a$ for every $a$. Hence $y_1$ has the same property,
+and iteration gives $f=(V-1)^k g+P$ in $\mathcal C$ for a local
+integer-valued $g$ and a periodic $P$.
+
+The periodic error can be removed. Average along each $T^d$-orbit.
+The two terms $f$ and $(V-1)^k g$ both have zero average by bounded
+sums, so $P$ does also. If $V^mP=P$, set
+$R(P)=m^{-1}\sum_{j=0}^{m-1} j V^j P$. Then $(V-1)R(P)=P$,
+and $R(P)$ still has zero average on each cycle. Iterate this
+formula to absorb $P$ into a rational-valued local primitive.
+\end{proof}
+
+\section{Comparing two short paths}
+
+Consider a finite directed graph with $v$ vertices, every edge
+belonging to a directed cycle. Label each edge by a nonempty word
+of signs of length at most $b$. Concatenate these labels on paths.
+For a path $A$ write $l(A)$ for the total label length, and
+$P_A(X)=\sum_{j=0}^{l(A)-1} a_j X^j$ for its sign polynomial.
+Use the following notation for a Taylor expansion
+\[
+             \mathcal R_k=\Q[X]/((X-1)^k).
+\]
+An assignment $J$ to vertices in this ring is a potential if
+\begin{equation}\label{jet}
+     P_e(X)=X^{l(e)}J(\operatorname{head}e)-J(\operatorname{tail}e)
+                       \quad\text{in }\mathcal R_k .
+\end{equation}
+The identity extends by telescoping to all paths.
+
+\begin{lemma}\label{paths}
+Suppose that each closed path has label sum zero and that for all
+closed paths $A,B$ at a common vertex having at most $2v$ edges each,
+\[
+   (X^{l(B)}-1)P_A-(X^{l(A)}-1)P_B
+                               \equiv0\pmod{(X-1)^{k+1}} .
+\]
+Then a potential exists. On any bi-infinite path it extends to every
+cut, including those inside the labels, with Taylor coefficients of
+absolute value at most $(100vb)^{k}$.
+\end{lemma}
+\begin{proof}
+In a component with edges choose a base vertex $o$, a nonempty
+cycle $A$ there of at most $v$ edges, and paths $B_i:o\to i$,
+$C_i:i\to o$ each of at most $v-1$ edges, using empty paths at $o$.
+All edges lie within strongly connected components.
+The rational function $P_A/(X^{l(A)}-1)$ is regular at one
+by zero label sum. Let $J(o)$ be its class in $\mathcal R_k$.
+For any closed path $B$ through $o$ of at most $2v$ edges, division
+by $X^{l(A)}-1$ gives
+$P_B=(X^{l(B)}-1)J(o)$ in $\mathcal R_k$.
+Thus put $J(i)=X^{-l(B_i)}(J(o)+P_{B_i})$. For an edge
+$e:i\to j$, use the two loops $B_i e C_j$ and $B_j C_j$ to
+obtain~\eqref{jet}. Empty loops give the same identity trivially.
+The same formula for $J(i)$ with a partial edge appended determines
+every interior cut.
+
+For the coefficient bound write $Y'=X-1$ and $L=2vb$. The polynomial
+$(X^{l(A)}-1)/(l(A)Y')$ has constant coefficient one and coefficients
+at degree $j$ bounded by $L^j$. Its formal inverse has coefficients
+bounded by $(2L)^j$ by induction. The polynomial $P_A/(l(A)Y')$
+has coefficient of degree $j$ bounded by $L^{j+1}$.
+The coefficients of $X^{-a}$ with $0\le a\le L$ have absolute
+value at degree $j$ at most $L^j$ for $j\ge1$ by counting weakly
+increasing lists. Those of a path polynomial of length at most $L$
+are bounded by $L^{j+1}$ at degree $j$. In the formula for the cuts
+these products have at most $(k+1)^2$ summands per coefficient and
+each summand is bounded by $2^kL^k$. This proves the claimed estimate.
+\end{proof}
+
+Conversely, the existence of any potential in $\mathcal R_k$
+implies both hypotheses, since in the commutator each error is
+multiplied by a factor vanishing at one.
+Along consecutive cuts of any such path write $g_r$ for the
+coefficient of $(X-1)^r$ of the potential and $S$ for shift by
+one sign. Then
+\begin{equation}\label{chain}
+        (S-1)g_0=f,\qquad (S-1)g_r=-Sg_{r-1}\quad(1\le r<k).
+\end{equation}
+In particular $(-S)^{1-k}g_{k-1}$ is a primitive of order $k$.
+Here $f$ denotes the sign at the cut. With labels of length one,
+any presentation by a local rule thus gives a local primitive.
+
+\begin{proof}[Proof of~\eqref{cost}]
+Take $n$ large enough that $1\in A_d(n)$ and $n\ge d$.
+Use as vertices the $v=p_Y(6n+1)$ possible words in the window
+$[-3n,3n]$, joining two by an edge if a shift by $d$ realizes them
+in turn. Label the edge by the single sign at the origin of the
+first word. Every edge belongs to a cycle by minimality on the
+$T^d$-component of an occurrence. The local height at $d$ gives
+zero label sum on every closed path.
+
+For $m\in A_d(n)$, let $H$ be the corresponding decoder and write
+\[
+               J_m(y)=\sum_{a<m}X^a H(T^{ad}y).
+\]
+It is determined by the vertex window and satisfies
+$X J_m(T^d y)-J_m(y)=f(y)$ modulo $X^m-1$ over the integers.
+Indeed the left side telescopes to $X^m H(T^{md}y)-H(y)$.
+Since the relation holds on every edge it holds after concatenation
+even on paths that need not be legal words of $Y$. At the same
+vertex, any two loops $A,B$ therefore have commutator
+\[
+           K(X)=(X^{l(B)}-1)P_A-(X^{l(A)}-1)P_B
+\]
+divisible by $X^m-1$. This is simultaneous for all $m\in A_d(n)$.
+
+If order $k$ is missing, Lemma~\ref{paths} and~\eqref{chain}
+with $S=U^d$ give loops of at most $2v$ edges each for which
+$K$ has first nonzero Taylor coefficient at degree $j\le k$.
+It is a nonzero integer divisible by every $m\in A_d(n)$, since
+$X^m-1$ has first nonzero coefficient $m$ at degree one.
+On the other hand $K=P_{BA}-P_{AB}$, of degree less than $4v$
+and coefficients bounded in absolute value by two. The degree-$j$
+Taylor coefficient has magnitude at most
+$2\binom{4v}{j+1}\le(4v)^{k+1}$, using $j\ge1$.
+This proves~\eqref{cost}.
+\end{proof}
+
+\section{Substitutions and their local sums}
+
+Write the substitution as $\tau$ with alphabet $\mathcal A$,
+and let $W_{n,i}$ be the sign word obtained by coding $\tau^n(i)$.
+Write $\ell_{n,i}=|W_{n,i}|$. Growth means the shortest length
+tends to infinity. The language on letters consists of the factors
+occurring in iterates. Its two-sided subshift is minimal since any
+fixed legal word occurs in every sufficiently high iterate of
+every letter by primitivity. It is nonempty by growth, and every
+legal word occurs there by the same argument. The coded subshift
+$Y$ consists of shifts of concatenations of the coded letters
+from this subshift. The same description holds using level-$n$
+tiles in place of coded letters. Indeed these concatenations
+have only legal factors, and their shifts give a nonempty compact
+invariant subset of the minimal coded system. No uniqueness of
+tilings is required.
+
+Fix $d$. Use legal adjacent pairs $(a,i)$ with a residue
+$r\bmod d$ as vertices. A legal triple $(a,i,b)$ and a residue
+$r\bmod d$ give an edge
+\[
+         (a,i,r)\longrightarrow (i,b,r-\ell_{n,i}).
+\]
+Its label is the sample of $W_{n,i}$ at positions congruent to
+$r\bmod d$ with positions starting at zero. Take $n$ large
+so that all these labels are nonempty. Every edge belongs to
+a cycle. In fact the skew product of the letter shift with the
+update $r\mapsto r-\ell_{n,i}$ is a homeomorphism. A minimal
+component projects onto the letter shift, so its finitely many
+translates in the residue coordinate cover the product and are
+equal or disjoint. Every triple and residue recur in their component.
+
+For $A\in\mathcal C$, define $v_n(A)$ on the edges as the sums of
+$A$ over the corresponding sampled sites. This is defined when every
+tile length exceeds the radius of $A$. The neighbouring tiles suffice
+to determine all the summands. If $A=(U^d-1)B$ with $B\in\mathcal C$,
+then for sufficiently large $n$, $v_n(A)$ is an endpoint difference
+on the graph. Indeed start and end values of $B$ are determined by
+the corresponding pair and the offset $0\le r<d$ inside the right
+tile, since the tiles exceed the radius of $B$ plus $d$.
+
+Let $E_n$ be the rational subspace of endpoint differences and
+let $L_n$ send a column of edge values at level $n$ to that at
+level $n+1$ by summing on each prescribed path of child edges.
+The path is fixed by the parent triple and residue. An upper vertex
+maps to the vertex given by the last and first letters of the two
+images and the same residue. Hence $L_n E_n\subseteq E_{n+1}$ and
+\begin{equation}\label{transition}
+                   v_{n+1}(A)=L_n v_n(A).
+\end{equation}
+The graphs and these integer matrices are eventually periodic in
+$n$, since they use only the fixed substitution and the lengths
+modulo $d$, which evolve deterministically on a finite set.
+
+\begin{proof}[First assertion of Theorem~\ref{sub}]
+Let $B_1,\ldots,B_h$ be indicators of the clopen minimal
+$T^d$-components. Any periodic integer function, averaged over a
+period of $T^d$ on the function, becomes a rational linear combination
+of the $B_i$. Its difference from that average is a rational local
+$T^d$-coboundary by the finite-cycle formula above.
+
+Take $A\in\mathcal C$ with nonzero class in $G_d$.
+At every sufficiently high level the columns
+$v_n(A),v_n(B_1),\ldots,v_n(B_h)$ are independent modulo $E_n$.
+In fact if any integer combination lies in $E_n$, the corresponding
+function has bounded sums at step $d$, by telescoping across every
+whole sampled tile and bounding the two partial tiles at the ends
+by a constant at this fixed level. It is thus an integer coboundary.
+A nonzero coefficient of $A$ would contradict torsion freeness in
+$G_d$. A combination of the $B_i$ alone can have bounded sums only
+if it is zero.
+
+Pass to one fixed phase of the eventual matrix period. Let $\pi$
+be a rational quotient map by the now fixed $E_n$, taking integer
+columns to integer columns. This can be done by clearing denominators.
+Each of the projected columns evolves from one visit to the next
+by the same rational matrix $L$, by~\eqref{transition}. After
+sufficiently many visits these columns belong to the stable image
+of $L$ on which it is invertible. Fix such a visit. For every prime
+$p$ outside a fixed finite set, all these projected columns are
+independent modulo $p$ at every subsequent visit. To see this,
+use a fixed rational basis of the stable image extended to a basis
+of the whole space. Exclude primes dividing denominators of the
+basis change, its inverse, the restricted matrix and its inverse,
+and the numerator or denominator of one nonzero minor of the
+columns in that basis at the fixed visit.
+
+If $[A]$ were divisible by such a prime $p$, write
+$A=pA'+(U^d-1)B+P$ with $P$ periodic. At a sufficiently late visit
+we get
+\[
+ \pi v_n(A)-p\pi v_n(A')
+             \in\operatorname{span}_{\Q}\{\pi v_n(B_i):1\le i\le h\}.
+\]
+Wedge with the $h$ projected indicator columns. All coordinates of
+the resulting wedge for $A$ must be divisible by $p$, contradicting
+the independence modulo $p$. This proves the first assertion.
+\end{proof}
+
+\section{How many levels suffice?}
+
+Here is a quantitative passage from the arbitrarily high local
+primitives of Theorem~\ref{main} to~\eqref{estimate}.
+
+At level $n$ write $P_n(X)$ for the column of sampled label polynomials.
+The transition $L_n(X)$ is defined as $L_n$ was, but with each summand
+multiplied by $X$ raised to the preceding length in the path of
+sampled labels. Thus $P_{n+1}=L_n(X)P_n$ and $L_n(1)=L_n$.
+Let $E_n(X)$ denote the image of the map in~\eqref{jet}, over
+whatever Taylor ring $\mathcal R_k$ is in use. Telescoping gives
+$L_n(X)E_n(X)\subseteq E_{n+1}(X)$.
+
+For every fixed $k$ we have $P_n\in E_n(X)$ in $\mathcal R_k$ at
+every sufficiently high level. Indeed a local primitive $g$ of order
+$k$ gives the functions $g_j=(-U^d)^j(U^d-1)^{k-1-j}g$ satisfying
+\eqref{chain}. The functions $\sum_{j<k}(X-1)^j g_j$ at the ends of
+sampled tiles are determined by the vertices for high enough $n$.
+Equation~\eqref{jet} follows by adding the single-sign identities.
+
+To get a bound linear in $k$, note the following point about the
+map of vertex potentials to edge values. Its kernel at order zero
+consists precisely of functions constant on each component.
+In $\mathcal R_k$ the kernel consists of $(X-1)^{k-1}$ times these
+functions, on components with edges. Indeed propagation around
+one cycle of length $a>0$ gives the equation $(X^a-1)J=0$ and
+$X^a-1$ has a simple zero at one. Isolated vertices may be omitted.
+
+Consequently the obstruction to lifting a potential from
+$\mathcal R_j$ to $\mathcal R_{j+1}$, $j\ge1$, lies in the edge
+space modulo $E_n$ \emph{and the columns of label lengths on each
+component separately}. To see this, extend the given potential by
+a zero coefficient and take the discrepancy at degree $j$ in~\eqref{jet}.
+A change in the new vertex coefficient subtracts an endpoint difference.
+Changing the lift of the original solution at degree $j-1$ by a
+constant on each component subtracts precisely the length column
+on each such component times that constant. This accounts for
+all freedom. At the very first order, to obtain a solution in
+$\mathcal R_1$, only the quotient by $E_n$ is needed.
+
+Let $B_n'$ denote the subspace spanned by $E_n$ and these separate
+length columns. It satisfies $L_n B_n'\subseteq B_{n+1}'$, since
+each parent component maps into one child component and lengths add.
+To avoid any need for periodicity of the subspaces $B_n'$, we give
+the following elementary observation. Suppose the lifting obstruction
+at level $n$ is represented by a column $w$. At later levels it is
+represented by successive ordinary images of $w$ under the $L_i$,
+since the error starts at degree $j$. The subspace of length columns
+at any level has dimension exactly the number of graph components
+modulo $E_n$, by taking cycle sums. The map on components from
+the higher level onto the lower one is surjective. Indeed every
+lower edge occurs in an expansion of some higher edge: a legal
+triple occurs in a substituted bi-infinite word after a shift by
+minimality, and the upper residue may be chosen to attain any
+prescribed lower residue. Thus on the periodic graph tail the
+numbers of components agree and the component map is bijective.
+It follows that $L_n$ maps the separate length columns onto the
+corresponding length columns at level $n+1$.
+
+Take one fixed phase of the graph period, and work modulo endpoint
+differences. The period map is the fixed finite-dimensional operator
+$L$ from the preceding section. The subspace spanned by the length
+columns at visit $m+r$ is the image under $L^r$ of that subspace
+at visit $m$. If $L^r w$ belongs to that image for some $r$,
+it does so for $r=\dim L$, by stabilization of the kernels of powers
+of $L$. Here $\dim L$ denotes the dimension of its domain. The same
+argument applies at the first order with the zero subspace.
+Since eventual lifting at every order is known, induction gives a
+level $n=O_d(k+1)$ at which $P_n$ admits a potential in
+$\mathcal R_k$.
+
+By Lemma~\ref{paths}, a solution exists with all cut values bounded,
+coefficient by coefficient, by $\exp(O_d(k^2))$. Here the number
+of vertices is fixed at fixed $d$, and tile lengths are at most
+exponential in $n$. These cut values need not descend to local
+functions of the signs alone. To pass to the spectrum, use the
+compact space of marked level-$n$ tilings of $Y$, retaining a
+choice of tile labels and the offset of the origin. This is a finite
+tower over the letter subshift. The shift moves the offset by one,
+advancing the label sequence at a tile end. Any invariant law on
+$Y$ lifts to an invariant law on this space. For instance approximate
+it by finitely supported measures, choose any preimage at each atom,
+pass to a weak limit and take Ces\`aro averages of shifts of that
+lift.
+
+At a site in such a tiling read the residue of the offset modulo $d$.
+This selects the sampled path and the cut immediately before that site.
+Moving by $d$ advances the selected path by one sign. The coefficient
+functions of the cut potentials thus give~\eqref{chain} with the
+lifted $d$-step shift. Their bound and~\eqref{moment} on the lift
+prove~\eqref{estimate}, since the sign correlations are unchanged.
+Finally bound the mass of the arc by
+$(du)^{2k}\exp(C_d k^2)$ and choose $k$ within one of
+$\log(1/(du))/C_d$. This proves Theorem~\ref{sub}.
+
+\section{Uniformity in the step}
+Write $e$ for the number of letters and $b$ for the largest image
+length in letters. One may take $C_d=O(d^{e+1})$ in~\eqref{estimate}.
+Indeed the length orbit modulo $d$ has preperiod plus period at most
+$d^e$. Because a fixed power of the substitution has every image of
+length at least two, all sampled labels are nonempty after
+$O(\log(2d))$ levels. The graph has at most $de^3$ edges. Thus after
+$O(d^{e+1}k)$ levels, a potential exists at order $k$. The coefficient
+bound from Lemma~\ref{paths} gives the estimate.
+
+If $d$ divides all lengths at level $n_0$, a stronger estimate holds.
+Put $b_0=\max_i\ell_{n_0,i}/d$. Then
+\begin{equation}\label{common}
+            \int_\T\|dt\|^{-2k}\,d\mu(t)
+                        \le b_0^{2k}\exp(C k^2)
+\end{equation}
+with $C$ independent of $n_0,d,k$. Beyond $n_0$ the graph splits
+into $d$ identical copies of the pair and triple graph, one per
+residue. The transitions respect the copies, and their ordinary
+matrices are equal at every level since every child length is
+a multiple of $d$. The lifting argument takes at most $e^3$ levels
+per order in each copy simultaneously. Apply Lemma~\ref{paths}
+separately in each copy with at most $e^2$ vertices and sampled
+lengths at most $b_0 b^{e^3 k}$. This proves~\eqref{common} by the
+same lift to marked tilings.
+
+These estimates can also bound sums on very long rows without
+computing the first decoder. In the common-divisor case $k=1$
+gives $D(d)\ll b_0$ by telescoping the potential on the lifted
+path. In general $D(d)\le\exp(O(d^{e+1}))$. These bounds are conditional
+on finiteness and the construction, and are not competitive
+with an assumed square-root bound. The higher moments in
+\eqref{common}, in contrast, give the uniform limitation
+\[
+    \mu\{t:b_0\|dt\|\le e^{-s}\}\le e^{-c s^2}
+                 \quad(s\text{ sufficiently large}).
+\]
+
+\section{Finite tests and an example}
+
+The first-order lifting argument decides each fixed step, assuming
+only the growing primitive substitution and the coding. No bound at
+other steps is needed. Start at a level $n_0$ with all lengths at
+least $d$, where the vector of lengths modulo $d$ is already on a
+cycle of period $p$. Write $r$ for the number of edges in the graph.
+Then
+\begin{equation}\label{decision}
+   D(d)<\infty\quad\Longleftrightarrow\quad
+                   v_{n_0+rp}(f)\in E_{n_0}.
+\end{equation}
+Indeed finite discrepancy gives an integer height at $d$, hence
+eventual membership, and the kernel stabilization argument applies
+on the quotient by endpoint differences. Conversely a potential on
+the graph suffices by telescoping on marked tilings. It is enough
+to check that every directed cycle has total zero at this one level.
+
+For a fixed substitution and coding this test takes polynomial time
+in $d$. Legal triples can be found once by successive closure of all
+letters under substitution and extraction of factors of at most
+three letters. Images are nonempty, so three letters of input suffice.
+The number of levels is $O(d^{e+1})$. At each level store the lengths
+and sums on all residues modulo $d$ in each word. Concatenation only
+shifts the residues and adds the entries. The integers have bit
+length at most linear in the number of levels. To check the endpoint
+differences assign potential values along a spanning forest and
+verify all edges.
+
+Higher-order tests differ in scope. At level $n_0+krp$ the
+commutator of every pair of loops through the same vertex must vanish
+through degree $k$ at $X=1$ if all discrepancies are finite.
+The polynomials can be calculated by the weighted concatenation
+rule modulo $(X-1)^{k+1}$ over the integers. A nonzero coefficient
+even after reduction modulo a prime refutes simultaneous finiteness.
+The reduction here is only a test for failure of integer equalities.
+It does not assume that all rational potentials admit reduction
+modulo that prime.
+
+Here is a three-letter illustration with unequal image sizes. Take
+\[
+  \tau(A)=AAAABCC,\quad \tau(B)=AAABBBCC,\quad
+  \tau(C)=AAABBCCCC ,
+\]
+with coding $A\mapsto +-$, $B\mapsto -+$, $C\mapsto +-$.
+The first-step bound is at most two because code pairs cancel.
+In the level graph at $d=1$, the loops based on $(C,A)$
+reading the label strings $\tau(A)$ and $\tau(B)$ exist.
+Indeed each image begins in $A$ and ends in $C$, so repeating
+one image gives legal triples provided each boundary triple occurs
+across a legal adjacency. The only such triples needed are $CCA$
+and $CAA$, both of which occur. The sums on the level-$n$ tiles
+are zero, hence the columns of lengths and first derivatives of
+their polynomials are
+\[
+ M^n(2,2,2)^\top,\qquad M^n(-1,1,-1)^\top
+\]
+where $M$ is the count matrix. This uses the vanishing of all
+terms from differentiating prefix monomials. The three loops reading
+$\tau(A),\tau(B),\tau(C)$ give these same columns with $n+1$ in
+place of $n$. The original columns are independent modulo seven
+and $\det M=20$ is nonzero modulo seven. They stay independent at
+every level, so two of the three loops give a nonzero commutator
+coefficient of degree two modulo seven. In particular there is no
+second local primitive at step one, and some step has infinite
+discrepancy. In this example the conclusion is also accessible by
+other elementary means. The calculation illustrates the use of a
+fixed Taylor degree and a fixed prime regardless of the level.
+
+\section{A lower bound on the cost of integration}
+
+\begin{theorem}
+Under~\eqref{finite}, for an absolute $c>0$, any continuous
+primitive $g$ of order $k\ge1$ at any step $d$ satisfies
+\[
+                          \|g\|_\infty\ge (ck)^k .
+\]
+\end{theorem}
+\begin{proof}
+There are two points $x,y\in Y$ agreeing at every negative position
+but differing at zero. Otherwise compactness would make the sign at
+zero a function of a fixed finite past, so all words in the shift
+would be periodic by the finite-state deterministic rule and
+minimality. Put $a_j=(x_{jd}-y_{jd})/2$,
+$b_j=(g(T^{jd}x)-g(T^{jd}y))/2$ for $j\in\Z$. Thus
+$a_j=0$ at negative $j$, $|a_0|=1$ and $(S-1)^k b=a$.
+By continuity $b_j\to0$ as $j\to-\infty$. On $j<k$ the sequence
+$b_j$ agrees with a polynomial of degree less than $k$, since the
+$k$th differences vanish for negative starting indices. Thus $b_j=0$
+for all $j<k$.
+
+The analytic function $A(z)=\sum_{j\ge0}a_j z^j$ on the unit disc
+therefore satisfies
+\[
+       A(z)=(1-z)^k\sum_{j\ge0} b_{j+k} z^j,\qquad
+       |A(z)|\le\frac{\min(1,\|g\|_\infty|1-z|^k)}{1-|z|}.
+\]
+Use circles of centre $1/4$ and radius $r$ tending to $3/4$ from
+below. We have $|A(1/4)|\ge 2/3$. The average of
+$\log(1/(1-|z|))$ on these circles is bounded by an absolute constant,
+since $1-|1/4+r\ee^{i\theta}|\gg\theta^2$ for $1/2\le r<3/4$ and
+$-\pi\le\theta\le\pi$. By the submean inequality for $\log|A|$,
+the integral of
+$(-\log\|g\|_\infty-k\log|1-z|)_+$ is uniformly bounded.
+Apply Fatou at $r=3/4$. On the limiting circle
+$|1-z|\le|\theta|$. Writing $a=\|g\|_\infty^{-1/k}$, integration
+over $|\theta|\le\min(a,1)$ gives $k\min(a,1)\ll1$.
+This proves the claim for large $k$ and for bounded $k$ use
+$1\le2^k\|g\|_\infty$.
+\end{proof}
+
+\section*{Scope of verification}
+The file \texttt{Transfer.lean} verifies the algebraic iteration in
+$M$, given injectivity of the differences and the no-divisibility
+property in the quotient. The file \texttt{Jets.lean} checks the
+commutator divisibility, its consequence for the first nonzero Taylor
+coefficient, and stabilization of the error with a moving target
+subspace under a common linear map. The file \texttt{Example.lean} checks the determinant and persistence of linear independence modulo seven in the illustration. The arguments furnishing those inputs and
+the analytical and dynamical conclusions are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{phase} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}
+{How much of a sign word remains unknown after one is told the entire
+dyadic phase?} Research note.
+\bibitem{orbit} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Orbits.pdf}
+{Exceptional seed lengths for substitutions on three letters}. Research note.
+\end{thebibliography}
+\end{document}

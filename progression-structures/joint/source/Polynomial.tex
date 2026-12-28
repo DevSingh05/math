@@ -1,0 +1,428 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Two polynomial steps without a common root}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathcal D}
+\DeclareMathOperator{\Res}{Res}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Two polynomial steps]{Two polynomial steps without a common root}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Let $P,Q$ be nonconstant integer polynomials with positive leading
+coefficients and no common complex zero. On any prescribed list of
+indices $d$ with positive values, a positive-entropy family of signs
+can have discrepancy $O(\sqrt d)$ simultaneously at steps $P(d)$
+and $Q(d)$ if and only if the indices have finite harmonic sum.
+The bound uses the square root of the index even when the steps have
+different degrees. We replace affine transports by polynomial
+correspondences. A short walk must connect some pair of roots, but
+choices on different walks need not agree. A new graph argument avoids
+having to choose inverse branches.
+\end{abstract}
+\maketitle
+
+\section{The two assertions}
+
+Let $P_1,P_2\in\Z[X]$ be of positive degrees $m_1,m_2$, with
+positive leading coefficients. Suppose they are relatively prime in
+$\Q[X]$. For example one can take $d$ and $d^2+1$, or $d^2$ and
+$(d+1)^2$. Constants below may depend on the two polynomials.
+
+\begin{theorem}\label{arith}
+For all sufficiently large $D$ and all $I\subseteq [D,2D)\cap\N$,
+put $\D_i(I)=\{q\ge1:q\mid P_i(d)\text{ for some }d\in I\}$.
+Then
+\[
+           \sum_{i=1}^2 D^{-m_i}\sum_{q\in\D_i(I)}\varphi(q)
+                          \gg |I| .
+\]
+\end{theorem}
+The reverse upper bound is immediate from
+$\sum_{q\mid n}\varphi(q)=n$. The left side counts distinct points
+of the grids $a/P_i(d)$ in $[0,1)$, separately for the two polynomials,
+with the indicated normalization.
+
+\begin{theorem}\label{signs}
+Let $T$ be any set of positive integers where both values are positive.
+Let $g(d)>0$ be nondecreasing. There is a closed shift-invariant family
+of signs of positive entropy satisfying, with a uniform constant,
+\[
+                 D_x(P_i(d))\le C g(d)
+                 \qquad(d\in T,\ i=1,2)
+\]
+if and only if $\sum_{d\in T}g(d)^{-2}<\infty$.
+\end{theorem}
+
+Here $D_x(n)$ is the supremum of the absolute sign sum on all finite
+progressions of step $n$. Positive entropy requires exponentially many
+different words of every length. In particular the threshold for
+$g(d)=\sqrt d$ is exactly harmonic summability of the \emph{indices}.
+This does not address the existence of one signing with zero entropy.
+
+We use the graph construction and random prime ranges of the companion
+paper \cite{joint}. The following modification is important even for
+squares. Taking a square root to traverse an edge in reverse would
+give two possible answers. The graph argument below uses only existence
+of a solution along each individual walk.
+
+\section{Walking between sets of roots}
+
+Take a finite nonempty undirected graph with edges of colours $1,2$
+and levels $0,\dots,H-1$. An oriented edge $u\to v$ of colour $i$
+carries a positive rational ratio $r$, inverted on reversal. A lift of a
+walk is a list of complex numbers, one at each visit, with consecutive
+values satisfying
+\[
+                         P_i(y)=rP_i(x)
+\]
+at that traversal. Even repeated visits may use different numbers.
+A walk connects colours $j,k$ if it admits a lift starting at a root
+of $P_j$ and ending at a root of $P_k$. This is reversible.
+
+Set $R_H=0$ and $R_h=4R_{h+1}+2$. In the next two conditions, shorter
+walks use only levels strictly greater than $h$, and may be empty.
+\begin{enumerate}
+\item[(A)] Every such walk of length at most $R_{h+1}$ between
+endpoints of level $h$ edges of colours $i,j$ connects $i,j$.
+\item[(B)] Consider a level $h$ edge of colour $i$, preceded and
+followed by such walks of lengths at most $2R_{h+1}$ each.
+In any lift starting and ending at roots of either polynomial,
+the two values immediately at this edge are both roots of $P_i$.
+\end{enumerate}
+
+\begin{lemma}\label{graph}
+Under (A) and (B), some vertex is missing a colour. This holds on
+every nonempty induced subgraph.
+\end{lemma}
+\begin{proof}
+At stage $h$ retain just levels at least $h$. Mark each vertex by
+the colours of its incident removed edges. We will find a vertex
+$z$ at each stage with this property. Every retained walk of length
+at most $R_h$ with both ends within graph distance $R_h$ of $z$ connects
+any two marks at its respective ends. Distances here are in the
+retained graph. The property is vacuous at stage zero.
+
+Put $r=R_{h+1}$ and try to keep $z$ at stage $h+1$. If it fails,
+there is a bad walk of length at most $r$ with both ends within distance
+$r$ of $z$ in the smaller graph. Two old marks cannot be the problem
+by the property at stage $h$, and two new ones are covered by (A).
+Reverse the walk if necessary to get a walk from an endpoint $u$
+of a removed level $h$ edge of colour $i$ to an old mark for which
+the required connection fails. The distance from $z$ to $u$ is at
+most $2r$.
+
+Let $v$ be the other endpoint of this edge. In the smaller graph
+there can be no old mark within distance $2r$ of $v$. Otherwise
+walk from the old mark of the bad walk back to $u$, cross the edge
+to $v$, and proceed to that other old mark. Both ends are within
+$4r+1$ of $z$ in the stage $h$ graph and the length is at most
+$3r+1\le R_h$. The stage $h$ property supplies a lift joining the
+old marks. By (B) its value at $u$ is a root of $P_i$, contrary
+to the bad walk. Hence $v$ has only new marks in its ball of
+radius $2r$, and (A) proves the property there for stage $h+1$.
+
+At stage $H$ the empty walk at the resulting vertex cannot connect
+the two colours, as there is no common root. Thus at least one colour
+is missing. Both hypotheses pass to an induced subgraph.
+\end{proof}
+
+\section{The arithmetic of a short walk}
+
+Use the parameters of \cite[Section 3]{joint}. For clarity at level
+$h$ abbreviate $Y=Y_h$, $Y'=Y_{h+1}$, $U=\log\log Y$, $V=\log U$.
+We have
+\[
+     U^{1/4}\le\log\log Y'\le U^{1/2},\qquad
+     M_h=\exp((\log Y)^2),\qquad Z_h=\exp((\log Y')^4).
+\]
+As before $Y_0=(\log D)^2$, and $H$ is the first index where
+$\log\log Y_H\le U_*$ for a sufficiently large fixed $U_*$.
+Since $V$ at least halves in each step, the new $R_{h+1}$ is
+$O(V^2)$. Write $M=M_h$, $Z=Z_h$, $L=\exp((\log Y')^3)$, and
+$B=\exp(U^{1/8})$. Uniformly as $U_*$ increases,
+\[
+ B\log L=o(\log Z),\quad
+ B^2(\log M+\log L)/Z=o(U^{-10}),\quad
+ L<Z/2,\qquad L=o(D).
+\]
+For the last bound use $\log Y'=\exp(O(\sqrt U))$ and
+$\log Y\le 2\log\log D$.
+
+At each edge $d\to e$ of colour $i$ take $r=P_i(e)/P_i(d)$.
+On our block each $P_i$ is positive, strictly increasing and
+comparable to $D^{m_i}$. Ratios and their inverses are bounded
+by a fixed constant $K$. We use only edges of level $h$ whose
+ratios $a/b$ in lowest terms satisfy
+\begin{equation}\label{range}
+                    Z_h/K<a,b\le M_h .
+\end{equation}
+Height of an integer polynomial below means its largest absolute
+coefficient.
+
+\begin{lemma}\label{roots}
+Consider a walk of length at most $2R_{h+1}$ using levels $>h$ and
+a specified terminal colour $j$. For either $i$ there is a nonconstant
+$F\in\Z[T]$ of degree at most $B$ and height at most $L$ whose roots
+are precisely the values $P_i(x)$ at the beginning of lifts ending
+at a root of $P_j$. Moreover if the actual walk goes from $e$ to $w$,
+every prime dividing $P_j(w)$ divides $F(P_i(e))$.
+\end{lemma}
+\begin{proof}
+Start at the end with $G(X)=P_j(X)$. For each traversal of colour
+$k$ and ratio $s/t$ in reverse order, replace $G$ by
+\[
+                 \Res_X\big(G(X),\,t P_k(X)-sP_k(W)\big)
+\]
+as a polynomial in $W$. The ratio here is that of the original
+forward traversal. By the product formula for resultants, the new
+polynomial is nonconstant and its roots are exactly the possible
+preceding values. The prime divisibility is preserved, since for the
+actual traversal a common root modulo the prime makes the Sylvester
+determinant zero modulo that prime, even if degrees drop. Finish by
+taking $\Res_X(G(X),P_i(X)-T)$. This also proves the assertion for
+the empty walk.
+
+Here are details on size. At each step the degree multiplies by at
+most $m=\max(m_1,m_2)$, or by one in the final elimination. The
+matrix has size at most $\deg G+m$. A determinant term has at most
+$m$ entries from $G$ and at most $\deg G$ entries with coefficient
+sum $O(M_{h+1})$ in absolute value. Therefore, writing $s(G)$
+for the logarithm of twice the height,
+\[
+ s(G_{\rm new})\le m s(G)+
+ O\big((\deg G+1)(\log(2+\deg G)+\log M_{h+1})\big).
+\]
+After $l$ steps both the degree and $s(G)/(1+\log M_{h+1})$
+are at most $C^{l+1}$ for a fixed $C$, by iteration.
+Since $l=O(V^2+1)$, this gives degree at most $B$ and logarithmic
+height at most $\log L$ for large $U_*$.
+\end{proof}
+
+Condition (B) now follows. Use the lemma backwards on the walk before
+the edge and forwards on the walk after it. If the two values of
+$P_i$ at the edge are nonzero they are roots $x,y$ of two such
+polynomials $F,G$ with $y=(a/b)x$. Remove powers of $T$ at zero.
+The nonzero polynomial $\Res_T(F(T),G(WT))$ has the ratio $a/b$
+as a root. It is nonzero by evaluating at $W=0$. Its height is at
+most $(2B)!L^{2B}$ with the factorial interpreted using $\lceil2B\rceil$,
+by the determinant. The rational root theorem, after removal of
+any factor at zero, gives $a,b<Z/K$, a contradiction. If either
+value vanishes, so does the other.
+
+\section{The exceptional ratios}
+
+Fix a starting index $d$, colour $i$, level $h$ and integer polynomial
+$F$ of degree between one and $B$, height at most $L$, with $F(0)\ne0$.
+Call $e$ exceptional if its ratio $a/b$ satisfies~\eqref{range}
+and
+\[
+           F(P_i(e))\quad\text{has prime divisors in }(Z,Y]
+              \text{ of reciprocal sum at least }1/(2U).
+\]
+This integer does not vanish, by the root bound $1+L$ and
+$P_i(e)\gg D$.
+
+There are $O(B^2 U^2)$ such $e$. To see this, for each ratio $r=a/b$
+write $F_r(T)=b^{\deg F}F(aT/b)$. At each selection of a ratio
+discard all others whose polynomial shares a complex root with
+$F_r$. This removes at most $B^2$ ratios including the selected one,
+since their relative ratios must be quotients of two nonzero roots
+of $F$. Distinct indices give distinct ratios. For two selected
+ratios, any shared prime divides the nonzero integer resultant of
+their polynomials, using the common argument $P_i(d)$ modulo that
+prime. The logarithm of the absolute resultant is
+$O(B\log(2B)+B\log L+B^2\log M)$, again by the determinant.
+The reciprocal mass of shared primes above $Z$ is $o(U^{-5})$.
+Hence at most $O(U^2)$ ratios can be selected, by summing their
+prime masses and subtracting pair intersections as in
+\cite[Section 5]{joint}. Indeed $C_0 U^2$ selected ratios would
+give mass at least $C_0 U/2-o(1)$ against the Mertens bound $O(U)$.
+
+There are at most $(2\lfloor L\rfloor+1)^{\lfloor B\rfloor+1}$
+possible polynomials. Reject at $d,i$ any cofactor divisible by
+a denominator $b$ of any exceptional ratio. Conditional on the
+base restrictions of \cite{joint} the cost at this level is
+\[
+ \ll (2\lfloor L\rfloor+1)^{\lfloor B\rfloor+1} B^2 U^2 K/Z
+                          \ll 1/U^2 .
+\]
+Its sum over levels tends to zero uniformly as $U_*$ increases.
+
+\section{Completion of the proofs}
+
+\begin{proof}[Proof of Theorem~\ref{arith}]
+Use the base incidences and first two tests of \cite[Section 4]{joint}
+with $n_i(d)=P_i(d)$. Only $\log n_i(d)=O(\log D)$ is needed for
+the base probability. For the new third test use the exceptional
+ratios just described. At least half the base mass survives
+at each vertex on each side. As in that paper, join two survivors
+sharing a divisor on side $i$ if the largest prime at which their
+cofactors differ in valuation lies in an active range $(Z_h,Y_h]$.
+Then~\eqref{range} holds, since the ratio and its inverse are
+at most $K$. The prime divisors in this range of the corresponding
+step at \emph{each} endpoint have reciprocal sum at least $1/(2U)$.
+Indeed the endpoint with the largest differing prime in its cofactor
+must have mass at least $1/U$ by the second test. Lost primes divide
+$a$ or $b$ and cost $O((\log M)/Z)$.
+
+To check (A), take an edge $d\to e$ at level $h$ of colour $i$,
+followed by a short walk to $w$ incident to an edge at level $h$
+of colour $j$. If the walk did not connect $i,j$, Lemma~\ref{roots}
+would give $F(0)\ne0$. The same lemma transfers all the prime
+divisors of $P_j(w)$ to $F(P_i(e))$. The starting cofactor is
+divisible by the reduced denominator of $P_i(e)/P_i(d)$, so the
+third test would have rejected it. This proves (A). Condition
+(B) was established above.
+
+Use Lemma~\ref{graph} to remove vertices successively, charging
+all good incidences of a missing colour. The weighted tree estimate
+in \cite[Section 6]{joint} applies unchanged since cofactors at
+a fixed divisor and colour are distinct. The largest normalized
+weight on side $i$ for a divisor $q$ is now
+$O(\log(Y_*)\varphi(q)/D^{m_i})$. Thus
+\[
+     |I|/2\le O\left(\log(Y_*)\sum_i D^{-m_i}
+                              \sum_{q\in\D_i(I)}\varphi(q)\right)
+                 +2\delta |I|,\qquad
+         \delta=8\log 4/\log U_*.
+\]
+Take a sufficiently large fixed $U_*$ and absorb the last term.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{signs}]
+If the series converges, use the convergent construction in
+\cite{moving} with envelope $g(d)$ at each image step, taking
+the minimum at repetitions and using $n$ at untested steps $n$.
+The reciprocal-square sum is finite.
+
+Conversely ignore a finite initial segment to ensure each polynomial
+is injective there and multiply $g$ by a constant to make it at least
+one. Apply \cite[Section 8]{moving} to each image list separately to
+obtain positive summable budgets $\beta_{iq}$ such that
+\[
+           \sum_{q\mid P_i(d)}
+             \frac{\varphi(q)^2}{P_i(d)^2 g(d)^2\beta_{iq}}\le1 .
+\]
+Write $w_d=g(d)^{-2}$. For any finite sublist $J$ in the tail,
+apply Theorem~\ref{arith} in each dyadic block to the sets where
+$w_d\ge t$, and integrate over $t>0$. This gives
+\[
+ \sum_{d\in J}w_d\ll
+ \sum_{i,q}\sum_{D=2^j}
+ \frac{1}{D^{m_i}}\max_{\substack{d\in J\cap[D,2D)\\q\mid P_i(d)}}
+                \varphi(q)w_d ,
+\]
+where an empty maximum is zero. For fixed $i,q$ the first occupied
+block controls this sum by geometric decrease, since $w$ is
+nonincreasing. Hence, using the Euclidean norm to dominate a single
+term and then Cauchy--Schwarz,
+\begin{align*}
+ \sum_{d\in J}w_d
+   &\ll\sum_{i,q}\left(\sum_{\substack{d\in J\\q\mid P_i(d)}}
+              \frac{\varphi(q)^2 w_d^2}{P_i(d)^2}\right)^{1/2}\\
+   &\le\left(\sum_{i,q}\beta_{iq}\right)^{1/2}
+        \left(\sum_{d\in J}\sum_i w_d
+        \sum_{q\mid P_i(d)}
+               \frac{\varphi(q)^2 w_d}{P_i(d)^2\beta_{iq}}\right)^{1/2}.
+\end{align*}
+The right side is $O((\sum_{d\in J}w_d)^{1/2})$. This proves the
+uniform bound on finite partial sums.
+\end{proof}
+
+In fact, if either polynomial has degree at least two then
+the arithmetic lower bound follows from that polynomial alone
+by a shorter argument in \cite{one}. That argument does not
+require the condition on roots. It also gives the finite comparison
+above for a single nonlinear polynomial, by the same integration
+over $t$. The walk proof here is independent of this simplification.
+
+For two linear polynomials the assumption on common roots matters. If both polynomials equal
+$X$ the equivalence fails for general index lists even at
+$g(d)=\sqrt d$, by the construction of \cite{moving}.
+
+
+\section{The finite price of a prescribed list}
+
+Let $g$ be positive and nondecreasing as in Theorem~\ref{signs}. For a nonempty finite list $T$ in the increasing tails of the two
+polynomials, let $S=\sum_{d\in T}g(d)^{-2}$,
+$E=\{P_i(d):i=1,2,\ d\in T\}$, $M=\max E$, and
+$G(n)=\min_{P_i(d)=n,\ d\in T}g(d)$. We can take the tails far
+enough that the arithmetic theorem applies throughout.
+Let $\mathcal A_N(C)$ be the sign words of length $N$ satisfying
+every proposed bound $C G(n)$ on progressions internal to the word.
+
+\begin{corollary}\label{price}
+For $N\ge M^2$, $C>0$ and $0<\epsilon<1/2$,
+\[
+ \frac{\log\max(1,|\mathcal A_N(C)|)}{N}
+       \ll_\epsilon (1+S/C^2)^{-1/2+\epsilon}.
+\]
+For every fixed $0<\rho<\log 2$ the infimum multiplier $C$ admitting a
+family of entropy at least $\rho$ is comparable to $\sqrt S$,
+with constants depending only on the polynomials and $\rho$.
+\end{corollary}
+
+Thus for the steps $d,d+1$ with $1\le d\le X$, and $g(d)=\sqrt d$,
+the cost at fixed small positive entropy is of order
+$\sqrt{\log(2X)}$. Finitely many small indices are harmless in
+this example. No conclusion about the cost for one word follows
+from a prescribed positive entropy.
+
+\begin{proof}
+Recall the finite divisor score
+\[
+ \sqrt{\Lambda}=\max_{\lambda}
+   \sum_{q\le M}\varphi(q)
+      \left(\sum_{n\in E:\ q\mid n}\frac{\lambda_n}{n^2 C^2 G(n)^2}\right)^{1/2},
+\]
+maximized over probability vectors on $E$. In fact
+$\Lambda\asymp S/C^2$. For the lower bound take
+$\lambda_n=\sum_{P_i(d)=n,\ d\in T} w_d/(2S)$, with $w_d=g(d)^{-2}$
+as before. The root for each $q$ then dominates
+\[
+     \frac1{C\sqrt{2S}}
+      \left(\sum_i\sum_{\substack{d\in T\\q\mid P_i(d)}}
+                \frac{w_d^2}{P_i(d)^2}\right)^{1/2}.
+\]
+Here we refer to the square root inside the sum, before multiplying
+by $\varphi(q)$. The last proof, through the Euclidean norm comparison
+with $J=T$, gives the lower bound, using
+$\sqrt{u}+\sqrt{v}\le\sqrt{2(u+v)}$.
+For the upper bound use the sum of the square roots in place of
+the root of a sum, sum $\varphi(q)$ over divisors of each $n$,
+and use Cauchy--Schwarz with $\sum_{n\in E}G(n)^{-2}\le2S$.
+
+If some $C G(n)<1$ the word count is zero. Otherwise apply
+\cite[Theorem 1]{lists} to get the displayed estimate. This proves
+the necessary lower bound on $C$ at any fixed entropy $\rho>0$.
+For sufficiency apply the block rounding theorem of \cite{high}
+on $E$ with envelope $G$. Since $\sum_{n\in E}G(n)^{-2}\le2S$,
+it gives entropy at least $\rho$ and
+$D_x(n)\ll_\rho\sqrt S G(n)$ as claimed.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{lists} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/overlap/FiniteLists.pdf}{A finite word count from the divisor criterion}, research draft.
+\bibitem{one} Dev Pratap Singh, \href{Single.pdf}{One nonlinear polynomial is enough}, companion research draft.
+\bibitem{high} Dev Pratap Singh, \href{HighEntropy.pdf}{Rounding with entropy arbitrarily near the maximum}, companion research draft.
+\bibitem{joint} Dev Pratap Singh, \href{Joint.pdf}{A joint divisor bound for two affine forms and the exact entropy threshold for neighbouring steps}, companion research draft.
+\bibitem{moving} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/overlap/Moving.pdf}{Moving every step by one can destroy positive entropy in progression discrepancy}, research draft.
+\end{thebibliography}
+\end{document}

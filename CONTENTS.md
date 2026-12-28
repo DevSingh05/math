@@ -75,5 +75,5 @@
 | 69 | [A sharp aspect ratio for square partitions with bounded boundary complexity](https://devsingh05.github.io/math/results/square-boundary-partitions/) | Geometry / Combinatorics | Proof | Exact certificates | Related prior work |
 | 70 | [Prescribing the full p-primary Tate–Shafarevich group](https://devsingh05.github.io/math/results/paired-sha/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
 | 71 | [Signed Jacobi indices in prime-power towers](https://devsingh05.github.io/math/results/jacobi-towers/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
-| 72 | [Contact transitions for the planar Cheeger minimum at fixed diameter and circumradius](https://devsingh05.github.io/math/results/sharp-inner-area/) | Geometry / Analysis | Proof | Lean 4 · selected steps | Related prior work |
+| 72 | [Sharp inner areas and Cheeger contact transitions at fixed diameter and circumradius](https://devsingh05.github.io/math/results/sharp-inner-area/) | Geometry / Analysis | Proof | Lean 4 · selected steps | Related prior work |
 | 73 | [Pairing signs and building words by substitution](https://devsingh05.github.io/math/results/progression-structures/) | Combinatorics / Number theory / Analysis / Probability | Partial result | Lean 4 · selected steps | Related prior work |

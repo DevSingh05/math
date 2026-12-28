@@ -375,7 +375,7 @@ class Edition:
         tex = re.sub(r'\\(ref|eqref)\{([^}]+)\}',self.reference,tex)
         tex = re.sub(r'\\cite(?:\[([^\]]*)\])?\{([^}]+)\}',self.cite,tex)
         tex = re.sub(r'\{\\rm\s+([^{}]+)\}',r'{\\mathrm{\1}}',tex)
-        if self.slug == INTERPOLATION and self.source.parent.name in ('v13', 'v14', 'v15', 'v16', 'v17'):
+        if self.slug == INTERPOLATION and self.source.parent.name in ('v13', 'v14', 'v15', 'v16', 'v17', 'v18'):
             # The extra TeX column spacing has no MathML equivalent here.
             tex = tex.replace(r'{c|rr@{\qquad}c|rr}', '{c|rrc|rr}')
         result = pandoc(macros+'\n\n'+tex)
@@ -422,7 +422,7 @@ class Edition:
             numbers = doc.xpath('.//div[@class="numbers"]/a/@id')
             ordinary = [f'eq-{i}' for i in range(1, equations+1)]
             ranks = [f'eq-R{i}' for i in range(1, tagged+1)]
-            if self.slug == INTERPOLATION and self.source.parent.name in ('v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17'):
+            if self.slug == INTERPOLATION and self.source.parent.name in ('v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18'):
                 # Section 7 resumes the ordinary numbering after (R1) to (R8).
                 assert (equations, tagged) == (10, 8)
                 assert numbers == ordinary[:6] + ranks + ordinary[6:]

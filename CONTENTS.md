@@ -79,3 +79,5 @@
 | 73 | [Pairing signs and building words by substitution](https://devsingh05.github.io/math/results/progression-structures/) | Combinatorics / Number theory / Analysis / Probability | Partial result | Lean 4 · selected steps | Related prior work |
 | 74 | [The five-vertex minimum is attained](https://devsingh05.github.io/math/results/five-vertex-nieuwland/) | Geometry / Analysis | Partial result | Lean 4 · stated result | Related prior work |
 | 75 | [The perimeter, diameter and inradius diagram for planar convex bodies](https://devsingh05.github.io/math/results/perimeter-diagram/) | Geometry / Analysis | Proof | Lean 4 · selected steps | Related prior work |
+| 76 | [Prescribing cyclic Selmer growth](https://devsingh05.github.io/math/results/selmer-prescription/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
+| 77 | [Minimal ramification for prescribed groups](https://devsingh05.github.io/math/results/sharp-support/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |

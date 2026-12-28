@@ -278,6 +278,89 @@ fraction is allowed to tend to zero. It remains open here whether
 $\sum_{d\in T}1/d$ must converge when $F=1$.
 
 
+
+\section{A necessary local crowding condition}
+
+The remaining loss in the proof need only occur where the testing set
+has many close multiplicative relations. The following statement
+quantifies this without using the prime ranges in its formulation.
+Suppose $F=1$. For $d\in T$ and $i=1,2$ consider all $e\ne d$ in $T$
+with $2d/3<e<3d/2$ and
+\[
+   n_i(e)/n_i(d)=a/b\quad\text{in lowest terms},\qquad
+   1<b\le K(1+\log^*d),
+\]
+where $K$ is a sufficiently large fixed constant. Let $B_i(d)$
+be the set of resulting denominators. Put
+\[
+ u_i(d)=\Pr\{b\nmid v\text{ for every }b\in B_i(d)\},
+ \qquad u(d)=\min\{u_1(d),u_2(d)\},
+\]
+where $v$ is uniform modulo $n_i(d)$. Every listed denominator divides
+$n_i(d)$, so the probabilities are well defined and positive.
+
+\begin{corollary}\label{crowding}
+For every $\epsilon>0$ one has
+\[
+                      \sum_{d\in T}\frac{u(d)^{2+\epsilon}}d<\infty .
+\]
+For every fixed $M$ the indices with
+$\max_i\sum_{b\in B_i(d)}1/b\le M$ have finite harmonic sum.
+In particular this applies when the number of distinct neighbouring
+denominators is bounded on each side.
+\end{corollary}
+
+\begin{proof}
+Repeat Lemma~\ref{allocate} with $P_*=Y_*$ and require in addition
+that the gcd $r$ avoid divisibility by every $b$ in $B_k(d)$ on the
+assigned side $k$. The probability of the combined avoidance is
+$\gg u_k(d)$. Indeed the gcd valuations are independent and both
+avoidance events are decreasing in them. Decreasing events in a
+product of independent ordered variables are positively correlated.
+For one variable this follows by averaging the product of two
+differences over two independent copies, and the general case follows
+by conditioning on one variable and induction. The same argument
+shows that conditioning on any decreasing event can only reduce the
+probability of each increasing failure event.
+
+Thus the size and large-denominator failures cost at most as much as
+before. Among the at most $H$ remaining small competing denominators,
+each either belongs to $B_k(d)$ or has conditional cost below
+$1/(K(1+\log^*d))$. Since $H\ll1+\log^*d$, the latter costs sum to
+less than $1/8$ for $K$ sufficiently large. The same uniqueness proof
+gives marks with normalized totient mass $\gg u(d)$.
+
+Take a finite set $I$ of indices assigned to side $i$, write
+$n=n_i(d)$, and put $v_d=u(d)^{1+\epsilon/2}$.
+The mass estimate gives
+\[
+ \sum_{d\in I}\frac{v_d^2}{n_i(d)}
+ \ll \sum_q\sum_{\substack{d\in I\\q\in Q(d)}}
+          \frac{\varphi(q) v_d\,u(d)^{\epsilon/2}}{n_i(d)^2}.
+\]
+For each $q$ split the inner list by $2^{-j-1}<u(d)\le2^{-j}$,
+$j\ge0$. Within such a group the terms
+$\varphi(q)v_d/n_i(d)^2$ decay geometrically up to a fixed factor,
+since there is at most one per block and $v_d$ varies by a bounded
+factor. Their sum is at most a constant times their Euclidean norm.
+Sum these bounds over $j$ by Cauchy--Schwarz with the extra factor
+$2^{-j\epsilon/2}$. Thus the inner sum is
+\[
+ \ll_\epsilon\left(\sum_{\substack{d\in I\\q\in Q(d)}}
+                      \frac{\varphi(q)^2v_d^2}{n_i(d)^4}\right)^{1/2}.
+\]
+Using~\eqref{cost} as in the main proof now bounds the original
+left side uniformly in $I$.
+
+Finally positive correlation of the individual avoidance events gives
+\[
+ u_i(d)\ge\prod_{b\in B_i(d)}(1-1/b)
+ \ge\exp\left(-2\sum_{b\in B_i(d)}1/b\right).
+\]
+This proves the last assertion.
+\end{proof}
+
+
 \section{Why the small denominators are costly}\label{barrier}
 
 One might try to keep the choice of sides in Lemma~\ref{allocate} and improve
@@ -288,12 +371,16 @@ optimal. Here the choice of sides matters.
 Take $n_1(d)=d$ and $n_2(d)=d+1$. For every $0<\epsilon<1$ there
 are arbitrarily large blocks $[D,3D/2)$ and nonempty finite lists
 $I$ in them on which the preceding stopping rule assigns side $1$
-everywhere. For every choice of mutually disjoint sets $Q(d)$ of
-divisors of $d$,
+everywhere. In fact
 \[
-    \min_{d\in I}\sum_{q\in Q(d)}\frac{\varphi(q)}d
+    \frac1{|I|}\sum_{q\ge1}
+    \left(\sum_{\substack{d\in I\\q\mid d}}
+          \left(\frac{\varphi(q)}d\right)^2\right)^{1/2}
                  \ll_\epsilon W(D)^{-1+\epsilon}.
 \]
+Consequently every choice of mutually disjoint sets $Q(d)$ of
+divisors of $d$ gives an average normalized totient mass
+$|I|^{-1}\sum_{d\in I}\sum_{q\in Q(d)}\varphi(q)/d$ at most this large.
 On these same lists one can assign disjoint sets on side $2$ with
 mass at least $1/2$ at every index.
 \end{theorem}
@@ -318,7 +405,10 @@ by Chebyshev's estimate and partial summation. For a large absolute
 constant $C_1$, the list $\mathcal K$ with $P/k\le\exp(C_1cJ)$
 has probability at least $1/2$ and size at most $\exp(C_1cJ)$.
 Split it into bins $[K,4K/3)$ with $K$ running through powers of
-$4/3$. There are $O(cJ)$ nonempty bins.
+$4/3$, further grouping by the exact value of $\omega(P/k)$.
+There are $O((cJ)^2)$ nonempty bins, since both $\log(P/k)$
+and $\omega(P/k)$ are $O(cJ)$. Within a bin the weights $w(k)$
+differ by a factor at most $4/3$.
 
 For $v\mid P$ put $m=P/v$ and write $k=vb$ when $v\mid k$. Then
 \[
@@ -337,27 +427,34 @@ the primes of $m$ occur independently with probabilities $c/(p+c-1)$.
 
 For each bin $\mathcal B$ put
 \[
-  C(\mathcal B)=\sum_{v\mid P}\ \max_{\substack{k\in\mathcal B\\ v\mid k}}
-                   w(k)\frac{\varphi(v)}{k},
+  C(\mathcal B)=\sum_{v\mid P}
+           \left(\sum_{\substack{k\in\mathcal B\\ v\mid k}}
+               \left(w(k)\frac{\varphi(v)}{k}\right)^2\right)^{1/2},
 \]
-where the maximum over the empty set is zero and the bins include
-only the retained $k$. This is the largest weighted total obtainable
-by assigning every divisor to at most one member of the bin.
+using only the retained $k$.
 For fixed $v$ the sum of its contributions over all bins is at most
 \[
- L_v\left(O(cJ)c^{-s}+\sum_{j=0}^{s-1}
+ L_v\left(O(cJ)\left(\sum_{\substack{b\mid m\\\omega(b)\ge s}}
+                    c^{-2\omega(b)}\right)^{1/2}+\sum_{j=0}^{s-1}
              \binom{\omega(m)}j c^{-j}\right)
 \]
-for any positive integer $s$. Indeed a maximizing $b$ with at least
-$s$ prime factors costs at most $c^{-s}$ in each bin. All remaining
+for any positive integer $s$. Indeed apply Cauchy--Schwarz over
+the bins for the contributions with $\omega(b)\ge s$. All remaining
 $b$ may be summed individually, since $vb$ belongs to only one bin.
 With the normalized weights $L_v$, the expectation of the $j$th
-summand is at most
+summand in the second term is at most
 \[
   \frac1{j!}\left(\sum_{p\le Z}\frac1{p+c-1}\right)^j
         \ll_j (\log J)^j .
 \]
-Choose a fixed integer $s>1+1/\eta$. By~\eqref{Ltotal},
+Likewise the expected sum under the square root is at most
+\[
+   \sum_{j\ge s}\frac{1}{j!}
+      \left(\frac1c\sum_{p\le Z}\frac1{p+c-1}\right)^j
+            \ll_s ((\log J)/c)^s .
+\]
+Choose a fixed integer $s>2+2/\eta$. The expected first term in
+parentheses is then $o(1)$ by Cauchy--Schwarz. By~\eqref{Ltotal},
 $\sum_{\mathcal B} C(\mathcal B)\ll_\eta(\log J)^s/J$.
 Thus there is a nonempty bin $\mathcal B\subseteq[K,4K/3)$ with
 \begin{equation}\label{binbound}
@@ -368,9 +465,9 @@ Thus there is a nonempty bin $\mathcal B\subseteq[K,4K/3)$ with
 The bound holds also for the list $Qk$, $k\in\mathcal B$, whenever
 $(Q,P)=1$. Every divisor is uniquely $uv$ with $u\mid Q$, $v\mid k$,
 and its mass factors as
-$(\varphi(u)/Q)(\varphi(v)/k)$. For each $u$ the maximum weighted
-total is therefore at most $(\varphi(u)/Q)C(\mathcal B)$, and these
-bounds sum to $C(\mathcal B)$.
+$(\varphi(u)/Q)(\varphi(v)/k)$. For each $u$ the weighted
+sum of Euclidean norms is therefore $(\varphi(u)/Q)C(\mathcal B)$,
+and these quantities sum to $C(\mathcal B)$.
 
 It remains to force the choice of sides. Put
 $N=\lceil\exp(C_1 cJ)\rceil$. Use a block whose number of levels
@@ -414,8 +511,9 @@ Mertens' theorem. The first high occurrence of $Qk$ is at $h(k)$
 on form $2$, and no other active index is high there. It stops
 immediately on side $1$.
 
-Now~\eqref{binbound} bounds the minimum assigned mass on side $1$
-by $O_\eta((\log J)^s/J)$. Take, for example, $\eta=\epsilon/2$.
+Now~\eqref{binbound} and comparability of the weights within
+the bin give the claimed unweighted estimate on side $1$
+with bound $O_\eta((\log J)^s/J)$. Take $\eta=\epsilon/2$.
 Then $(1+\eta)(1-\epsilon)<1$ and $W(D)\ll J^{1+\eta}$ gives
 the stated estimate. On side $2$, choose for each $k$ one prime
 $p$ of its assigned band and keep all divisors of $Qk+1$ containing
@@ -423,9 +521,26 @@ $p$. These sets are disjoint, and the normalized totient mass
 retained is at least $1-1/p$. This proves the last assertion.
 \end{proof}
 
-In particular the example tests the rule for choosing a side. It
-does not show that the loss is necessary for the original discrepancy
-problem.
+The divisor criterion on the selected side gives a similar obstruction.
+For $d\in I$ write
+\[
+ u_q=\left(\sum_{\substack{e\in I\\q\mid e}}(\varphi(q)/e)^2\right)^{1/2},
+ \qquad T=\sum_q u_q,\qquad
+ p_d=\sum_{q\mid d}(\varphi(q)/d)^2/u_q.
+\]
+Since $\sum_d p_d=T$,
+the sublist $I'$ with $p_d\le2T/|I|$ contains at least half the
+indices. They still stop on side $1$, one at each of their original
+levels. Set $\beta_q=2T u_q/(D|I|)$ on the divisors used by $I'$.
+Then for $d\in I'$,
+\[
+ \sum_{q\mid d}\frac{\varphi(q)^2}{d^3\beta_q}
+      =\frac{D|I|p_d}{2Td}\le1,\qquad
+ \sum_q\beta_q\le\frac{2T^2}{D|I|}
+       \ll_\epsilon W(D)^{-2+2\epsilon}\sum_{d\in I'}\frac1d .
+\]
+The example tests the rule for choosing a side. It leaves open
+whether a different use of both forms could remove the loss.
 
 
 \begin{thebibliography}{9}

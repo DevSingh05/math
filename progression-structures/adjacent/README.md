@@ -35,18 +35,21 @@ The earlier paper splits the relevant primes once. Its loss involves five logari
 
 The difficult case is a pair of competing steps whose ratio has a small denominator. The proof uses a competitor's primes to get information about the other side of the pair. After this comparison, at most one small denominator per level still needs to be avoided for any given index. Paying for those exceptions gives the factor $W$.
 
+A further result identifies where any remaining difficulty must occur. For every fixed number of neighbours, the indices with at most that many nearby ratios of small denominator on both sides have finite harmonic sum.
+
 The last section tests the method against a deliberately chosen list. For that list the rule picks the first step of every pair, and almost the entire loss is unavoidable once that choice is made. Switching to the second step retains at least half the mass in every case. This shows exactly which decision needs a new idea.
 
 The proof does not show that the ordinary sum of reciprocals converges under just the two square-root bounds. More importantly, the entire argument requires positive entropy. A hypothetical signing with the square-root bound at every step would have zero entropy by [Cinna Davis's theorem](https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/entropy/). The unrestricted question remains open.
 
 ## Checks
 
-[Allocation.lean](lean/Allocation.lean) checks the transfer identity, the small-ratio comparison and descent through arbitrarily many levels given the size tests and rejection rules. The [log](logs/Allocation.log) records the axiom checks. The probability estimates, spectral input, prime counting and full proof are written arguments. No external peer review.
+[Allocation.lean](lean/Allocation.lean) checks the transfer identity, the small-ratio comparison and descent through arbitrarily many levels given the size tests and rejection rules. The [log](logs/Allocation.log) records the axiom checks. [Terminal.lean](lean/Terminal.lean) and its [log](logs/Terminal.log) cover two finite sums in the final example. The probability estimates, spectral input, prime counting and full proof are written arguments. No external peer review.
 
 Run the following from a built Mathlib project with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`.
 
 ~~~sh
 lake env lean -DwarningAsError=true /absolute/path/to/lean/Allocation.lean
+lake env lean -DwarningAsError=true /absolute/path/to/lean/Terminal.lean
 ~~~
 
 Compile [the source](source/Steps.tex) three times with pdfLaTeX. The [checksums](SHA256SUMS) cover the distributed files.

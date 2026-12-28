@@ -1,0 +1,459 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Changing the rule at every scale}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Changing rules]{Changing the rule at every scale\\ in the critical length problem}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+We allow the alphabet, the replacements and their growth rates to
+change at every level. If the number of different tiles stays bounded
+and their lengths are bounded integer combinations of $q^2$ and $q$,
+where the positive scales $q$ tend to infinity with successive ratios bounded above, the square-root bound on progression sums fails.
+The tilings at different levels need not be chosen consistently.
+We require only the dictionary at the next level to be made by
+concatenation. Neither primitivity nor any frequencies are assumed.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let $b\ge2$ be an integer. Let $q_n=b^{a_n}$ with nonnegative
+integers $a_n$ strictly increasing and $a_{n+1}-a_n$ bounded.
+At each level $n$ let a dictionary consist of at most $r$ nonempty
+sign words $W_{n,i}$. Suppose every word at level $n+1$ is a
+concatenation of words from level $n$. Write $\ell_{n,i}=|W_{n,i}|$.
+Suppose for a fixed positive integer $H$ that
+\[
+          H\ell_{n,i}=q_n^2 w_{n,i}+q_n v_{n,i}
+\]
+with $w_{n,i},v_{n,i}$ integers, $w_{n,i}>0$ and both uniformly
+bounded in absolute value.
+
+\begin{theorem}\label{main}
+If for every $n$ some tail of a signing $x$ can be tiled by the
+level-$n$ dictionary, then
+\[
+       \limsup_{d\to\infty}D_x(d)/\sqrt d=\infty.
+\]
+Here $D_x(d)$ is the supremum of absolute sums over all finite
+arithmetic progressions of step $d$.
+\end{theorem}
+
+Sections 5 and 6 remove the common-base assumption. In particular
+the same conclusion holds for arbitrary positive real scales tending
+to infinity with bounded ratios $q_{n+1}/q_n$. The integer columns
+and their uniform bounds are still required.
+
+The proof uses the fixed-substitution argument of \cite{critical},
+with a new issue. Different levels can have completely different
+measures of returns. We retain all the data of the levels in the
+limiting probability space, and condition on their full record.
+Taking just an average of the measures could lose the finite
+dimension in the last part of that argument.
+
+\section{Setting up one coherent sequence of records}
+
+Suppose to the contrary $D_x(d)\le C\sqrt d$ for all $d$,
+increasing $C$ for finitely many small steps by splitting progressions.
+Choose once and for all a prescribed expansion for each parent word.
+Discard a finite initial segment of the levels so the lengths are
+uniformly comparable to $q_n^2$. Hence the number of children is
+bounded. With $m_n=q_{n+1}/q_n$, length addition gives
+\[
+        \sum_{\rm children}w_{n,i}=m_n^2 w_{n+1,j},
+        \qquad \sum_{\rm children}v_{n,i}=m_n v_{n+1,j}
+\]
+for every parent $j$ at all sufficiently high levels. Indeed
+$q_n$ times the error in the first identity cancels the bounded
+error in the second. We work on this tail.
+
+Take one arbitrarily high word occurring in $x$ at each of a
+sequence of levels tending to infinity. Expand downwards through
+the chosen rules. At each fixed level pass to limiting frequencies
+of all finite strings of child labels, along one common subsequence.
+This is possible by diagonal compactness and the diverging number of
+labels at each fixed level. The sign words themselves have a common
+limiting spectral probability $\mu$ obtained from squared Fourier
+polynomials divided by length. This limit exists after a subsequence
+and satisfies the inverse-square moment estimate of \cite{critical},
+since each word is a factor of $x$. At each level discard letters
+of limiting frequency zero. Every child of a positive-frequency
+parent has positive frequency, and vice versa each retained letter
+occurs in some retained parent. All retained tiles are factors of
+$x$. Deleting the zero-frequency occurrences in a finite row affects
+only a vanishing proportion of its fixed windows. This observation
+is for computing limits only. The original rows, including such
+occurrences, may be used for all Fourier identities. In particular
+a coordinate of frequency zero has zero limiting squared norm after
+the Fourier normalization, and its cross terms disappear by
+Cauchy--Schwarz. We pad the retained matrices by zeroes to size $r$.
+
+Let $\lambda_n$ be the limiting mean of $w_{n,i}$ at a random letter.
+It is bounded above and below away from zero. Following \cite{critical},
+use the row $R$ whose $i$th entry sums $\ee(sA+tB)$ over occurrences
+of letter $i$, where $(A,B)$ is the sum of the two integer columns
+in the preceding letters and $\ee(u)=\exp(2\pi i u)$. Define
+$\Sigma_n$ to be the weak limit of $R^*R$ against Haar measure on
+$\T^2$, divided by the number of letters in the row times $\lambda_n$.
+Fixed Fourier coefficients use only bounded lags, by strict positivity
+of the horizontal weights, so the limits exist. Put
+$\sigma_n=\tr\Sigma_n$, of total mass $1/\lambda_n$.
+
+Write $T_n(s,t)=(m_n^2s,m_nt)$. Let $B_{n,k}$ be the matrix
+whose rows are the prefix sums just defined inside the expansion
+from level $n+k$ to $n$. Put $L=q_{n+k}/q_n$. The arguments of
+\cite[Sections 2--3]{critical} now give
+\begin{align}
+  \Sigma_n&=L^{-2}B_{n,k}^*(T_{n,k}^*\Sigma_{n+k})B_{n,k},
+             \qquad T_{n,k}(s,t)=(L^2s,Lt),\label{ref}\\
+  \deg_t B_{n,k}&\ll L,\qquad
+  \int_{\T^2}\norm{B_{n,k}}^2\ll L^2 .\label{energy}
+\end{align}
+Here the star on a map denotes the uniform lift over its preimages
+and the matrix norm is Frobenius. The normalization in~\eqref{ref}
+follows directly by counting total horizontal weight in the two
+rows, whose ratio is exactly $L^2$. Vertical prefixes use boundedly
+many whole tiles per lower level and the geometric sum of the
+successive vertical scales is $O(L)$. Horizontally each prefix
+position occurs at most once per parent, giving the integral bound.
+
+
+\section{The limiting law}
+
+Lift $\mu$ uniformly through multiplication by $H$ to
+$\widetilde\mu$. Fix a compact set $F$ of positive mass on which
+all multiplications by powers of $b$ are injective, using the
+finite-prime theorem of \cite[Section 19]{count} as in \cite{critical}.
+Write $\xi$ for normalized restriction to $F$. Put
+\[
+  P_{n,i}(t)=\sum_{j<\ell_{n,i}}(W_{n,i})_j\,\ee(jHt)
+\]
+on retained coordinates, and zero on the others.
+Use $\tau_n$ for the scalar limit defining $\sigma_n$ but on the
+circle with row $R(q_nt,t)$ in place of $R(s,t)$. The gaps after
+this substitution are $q_n w_{n,i}+v_{n,i}\gg q_n$.
+Consequently
+\[
+ \tau_n-\lambda_n^{-1}\,dt\longrightarrow0,\qquad
+  (t\mapsto(q_nt,t))_*\tau_n-\sigma_n\longrightarrow0
+\]
+weakly. Indeed for each fixed $k,l$ the coefficient at $q_n k+l$
+can use only a bounded number of intervening letters. Thus exactly
+the differences $(k,l)$ contribute once $n$ is large.
+
+The argument of \cite[Section 4]{critical} gives
+\begin{equation}\label{dom}
+   \norm{P_n}_\infty\ll q_n^{3/2},\qquad
+   (\times q_n)_*\xi\le C_1\tau_n,\qquad
+   \xi\{\norm{P_n}<\delta q_n^{3/2}\}\ll\delta^2
+\end{equation}
+with constants independent of $n$. The first estimate is summation
+by parts in progressions at a Dirichlet approximant of denominator
+at most the square root of the word length. In the original long
+sign word, expansion at level $n$ factors its Fourier polynomial at
+$Ht$ as $R(q_n^2t,q_nt)P_n(t)$, up to zero-frequency letters whose
+integrated error vanishes in the limit. Indeed for fixed $n$
+their polynomials are bounded and the omitted row coordinates have
+normalized squared integrals tending to zero since the prefix
+exponents are distinct integers. The sign length is comparable to
+$q_n^2$ times the number of labels. Integrate the resulting bound
+on an open neighbourhood of $F$ where multiplication by $q_n$ is
+injective. The change of variables cancels the factor $q_n$ left
+from the squared supremum bound. Using continuous cutoffs there,
+or there intersected with the open event in~\eqref{dom}, proves
+the two measure bounds by inner regularity.
+
+For each $n$ take as record $e_n$ the entire sequence of retained
+alphabets, rules, multipliers, integer columns, weights $\lambda_j$
+and matrix measures $\Sigma_j$, with level $n$ at zero.
+Fill unused negative indices arbitrarily so that $e_{n+1}$
+is the shift $S e_n$. The record space is compact metrizable
+by finite alphabets and weak compactness of bounded matrix measures.
+At every limit of records with $n\to\infty$ the identities
+involving fixed finite strings of rules and the matrix measures
+hold, by continuity. Write $\Sigma_e,\sigma_e$ for the entries at
+zero and $B_{e,k},T_{e,k}$ for the corresponding matrices and maps.
+
+Choose a weak limit $\nu$ of Ces\`aro averages of
+\[
+      \delta_{e_n}\otimes (t\mapsto(q_n^2t,q_nt))_*\xi .
+\]
+It is invariant under $(e,z)\mapsto(Se,T_{e,1}z)$. Write $\pi$
+for the marginal on records. We have
+\[
+              \nu(de,dz)\le C_1\pi(de)\sigma_e(dz).
+\]
+This follows by~\eqref{dom} and the two weak comparisons for
+$\tau_n$, first testing with products of record functions and
+trigonometric polynomials, then using uniform approximation.
+Both coordinate marginals, even conditionally on $e$, have uniformly
+bounded densities. For the vertical coordinate use~\eqref{dom}
+directly. For the horizontal one, take the least $j$ with
+$q_j\ge q_n^2$. Then $q_j/q_n^2$ is a power of $b$ from a fixed
+finite list. For a nonnegative continuous test $g$, majorize
+$g(q_n^2t)$ by $\sum_{lu=q_jt}g(u)$ for that integer $l=q_j/q_n^2$.
+The new test has Haar integral $l\int g$ and the preceding estimates
+at $j$ apply uniformly over the list. Testing also against any
+nonnegative continuous function of $e_n$ gives the conditional claim.
+
+At fixed $k$, $P_{n+k}(t)=B_{e_n,k}(q_n^2t,q_nt)P_n(t)$.
+Hence~\eqref{dom} and the open-set limit inequality give
+\[
+                  \nu\{\norm{B_{e,k}}<\delta L^{3/2}\}\ll\delta^2 ,
+       \qquad L=L(e,k)=\prod_{j<k}m(S^j e),
+\]
+where $m(e)$ is the current multiplier. For each $e,s$ mark
+the vertical intervals of the partition into $L$ equal parts where
+the supremum is at least $\delta L^{3/2}$. By~\eqref{energy}
+and the variation estimate of \cite[Section 4]{critical} the expected
+number marked is $O(\delta^{-2})$ under the joint law of $e,s$.
+As $L\ge2^k$, the nonatomic part of each conditional law on $t$
+gives vanishing mass to any bounded number of such intervals.
+Truncating at $A$ intervals bounds its integrated mass by
+$O(\delta^2+\delta^{-2}/A)$. Thus the conditional law of $t$ given
+$e,s$ is purely atomic for $\nu$-almost every $(e,s)$.
+
+
+\section{The conditional finite-dimensional argument}
+
+Start with the finite measure $\pi(de)\sigma_e(dz)$ and average its
+first $N$ forward images under the skew product. Since $\nu$ is
+invariant, these averages still dominate $\nu/C_1$. Each forward
+image has the form
+\[
+                  \pi(de)\tr\big(C_{e,k}(z)\Sigma_e(dz)\big),
+\]
+where $C_{e,k}$ is obtained by averaging
+$B_{S^{-k}e,k}B_{S^{-k}e,k}^*/L(S^{-k}e,k)^2$ over the inverse
+branches back to record $S^{-k}e$, by~\eqref{ref}. As in
+\cite[Section 3]{critical}, the degrees and coefficients of these
+trigonometric polynomials are bounded independently of both $e,k$.
+A difference between horizontal prefixes has size $O(L^2)$ and a
+vertical difference has size $O(L)$. Averaging divides the surviving
+frequencies by precisely these two scales. Each coefficient counts
+$O(L^2)$ pairs since the first horizontal prefix determines the
+second.
+
+Pass to a subsequence along which the finitely many coefficient
+functions of the averages converge weak-star in $L^\infty(\pi)$.
+The resulting stationary measure $\omega$ has the form
+$\pi(de)\tr(C_e(z)\Sigma_e(dz))$ with bounded measurable coefficients
+of uniformly bounded degree. Indeed testing with continuous functions
+of the full state reduces to weak-star convergence against bounded
+measurable functions of the record. Invariance follows by telescoping,
+and $\nu\le C_1\omega$. Normalize $\omega$ to a probability, adjusting
+the constant.
+
+In the stationary two-sided extension of $\omega$ condition on the
+record and the entire horizontal history $\underline s$, including
+the present. For almost every such pair, the conditional vertical
+probability has the form
+\[
+        p_{e,\underline s}(dt)
+                =\tr\big(A_{e,\underline s}(t)\Sigma_{e,s}(dt)\big)
+\]
+for some matrix trigonometric polynomial $A_{e,\underline s}$ of
+uniformly bounded degree, say at most $B$. Here $\Sigma_{e,s}$ is
+the matrix disintegration against the horizontal marginal of
+$\sigma_e$. Indeed conditioning on the record and $s_{-k}$ fixes
+the record at every time and a horizontal inverse branch.
+The formula for $C_{e,k}$ now has the additional middle matrix
+$C_{S^{-k}e}$ at the inverse image and a horizontal branch indicator.
+The vertical inverse branches are still averaged uniformly. The
+vertical degree stays bounded, since the middle degree is bounded
+and the two outer degrees are $O(L)$. Conditioning at the present
+horizontal coordinate requires only scalar normalization. As $k$
+increases these conditionings generate the stated history. The
+martingale convergence theorem applied to continuous tests gives
+the result because, at fixed record and present coordinate, the span
+of $\ee(lt)(\Sigma_{e,s})_{ij}$ for $|l|\le B$ is finite-dimensional
+and weakly closed. This is the argument of
+\cite[Section 5]{critical} with the entire rule sequence retained.
+
+The conditional laws push forward by vertical multiplication by the
+current multiplier when the history advances, by invertibility on
+records and histories. Thus the mass at the actual vertical point is
+nondecreasing along the orbit, and so is constant almost surely by
+stationarity. At any such atom there is no mass at the other points
+$t+j/L(e,k)$, $1\le j<L(e,k)$. The stationary two-sided extension
+of $\nu$ is dominated by a constant times the extension of $\omega$
+by testing finite windows. The set of atoms for the $\nu$-conditional
+laws given $e,s$ has countable vertical sections. For $\omega$ almost
+every visit to this set the point is also an atom given the full
+history, since a nonatomic measure gives zero mass to a countable
+section. Therefore the positive atom and zero translated masses
+hold on almost every $\nu$ history.
+
+Finally the projection of $\nu$ to the two circles gives zero mass
+to every nonzero Laurent polynomial zero set. The proof in
+\cite[Section 6]{critical} works without a fixed multiplier. For a
+nonconstant irreducible curve with both coordinates nonconstant,
+a return lies in its intersection with the inverse image under
+$(X,Y)\mapsto(X^{L^2},Y^L)$ for some integer $L\ge2$.
+Every such intersection is finite, since otherwise the two
+function-field degrees would be $L^2$ and $L$ simultaneously.
+Recurrence for the skew product and the countable union over $L$
+suffice. Components with a constant coordinate are excluded by the
+bounded marginal densities.
+
+Choose $k$ with $2^k>(2B+1)r^4$. For each fixed string of $k$
+rules the $L$ vectors
+\[
+     \left(\ee(lt)\overline{(B_{e,k})_{ia}(s,t)}
+                         (B_{e,k})_{jc}(s,t)\right)_{|l|\le B,i,j,a,c}
+\]
+evaluated at $t+j'/L$, $0\le j'<L$, are dependent over the Laurent
+rational function field. The automorphism rotating the second
+indeterminate by $\ee(1/L)$ ensures a dependence with nonzero
+coefficient at $j'=0$. Clearing denominators, the preceding
+zero-set conclusion allows specialization on almost every $\nu$
+history. There are only finitely many strings to consider.
+By~\eqref{ref}, the conditional atom masses at those points are the
+values of a single linear functional on the listed vectors, exactly
+as in \cite[Section 6]{critical}. Indeed the uniform lift of
+$\sigma_{S^k e}$ and its matrix density before multiplication by
+$B_{e,k}$ are invariant under those vertical translations, also on
+disintegration over the horizontal coordinate. The normalization of
+the horizontal marginal does not depend on $j'$. The resulting
+linear dependence forbids one positive mass and all other masses
+zero. This contradiction proves the theorem.
+
+
+\section{Changing the prime factors as well}
+
+The common-base restriction can be dropped. Assume instead that $q_0$
+is any positive integer and
+\[
+             q_{n+1}=m_n q_n,\qquad 2\le m_n\le M,
+             \qquad m_n\in\N.
+\]
+There is no restriction on the order of these multipliers. In
+particular, long runs of doubling and tripling may alternate
+in any pattern.
+
+Use the finite-prime theorem with all primes dividing $q_0$
+or at most $M$. This gives injectivity on $F$ at every $q_n$.
+The issue is the horizontal marginal at scale $q_n^2$. Being within a bounded ratio of a later scale need not give divisibility in either direction, even when the multipliers are two or three. The following observation takes its place.
+
+Fix $N$, put $k=\lfloor\sqrt N\rfloor$ and consider $0\le n<N$.
+Then outside $O(k\log(2N))$ indices,
+\begin{equation}\label{later}
+             q_{n+k}\mid q_n^2 .
+\end{equation}
+Indeed for each of the finitely many primes, let $v(n)$ be its
+valuation in $q_n$. Along each residue class modulo $k$ this
+nondecreasing function has at most one transition from zero to a
+positive value, and it can more than double from a positive value
+only $O(\log(2N))$ times, since $v(N+k)=O(N+1)$. Sum over classes
+and primes.
+
+At the good indices take $j=n+k$, $b=q_n^2/q_j$. Then
+\[
+              b/q_j=(q_n/q_j)^2\le4^{-k}.
+\]
+The measure dominating the projection of the transversal to
+the vertical coordinate at level $j$ has zero Fourier coefficients at
+all nonzero frequencies of magnitude less than $c q_j$, by the
+lower bound on the gaps $q_j w_{j,i}+v_{j,i}$. Therefore multiplying
+this majorant by $b$ still gives a measure whose every fixed
+nonzero Fourier coefficient eventually vanishes, uniformly in
+the good indices. The total masses remain bounded. The horizontal
+projection at level $n$ is the image of the actual vertical projection
+at level $j$ by this multiplication. For a fixed nonnegative
+trigonometric polynomial its integral is thus bounded above by
+a constant times its Haar integral, uniformly on good indices
+for large $N$. The same bound holds in the limiting average,
+even after multiplication by a nonnegative continuous function
+of the level record, since the discarded indices have density
+tending to zero. Approximation gives the required bounded density,
+also conditionally on the level record.
+
+All remaining degree and energy estimates use only the bounds on
+$m_n$, with $L=\prod_{h=n}^{n+k-1}m_h$ as before. For recurrence
+on algebraic curves, a return after any positive number of steps
+uses a map $(s,t)\mapsto(L^2s,Lt)$ for some integer $L\ge2$.
+There are countably many possibilities and each gives the same
+finite-intersection argument. At any fixed depth there are only
+finitely many lists of multipliers, so the last rank argument
+continues to apply. This proves the stated extension.
+
+
+\section{Scales without any divisibility assumption}
+
+The scales $q_n$ can even be arbitrary positive real numbers tending
+to infinity with $q_{n+1}/q_n$ bounded above. By taking successive
+first passages above twice the previous selected scale, we may
+assume $2\le q_{n+1}/q_n\le M$ for a constant $M$. The dictionary
+concatenations persist. Write $w_n,v_n$ for the two bounded
+integer columns. At sufficiently large levels the number of children
+per parent is bounded, by the size of the tiles.
+
+Suppose first that $v_n$ is proportional to $w_n$ at an arbitrarily
+large level. The gcd $g_n$ of all level lengths then satisfies
+$g_n\gg q_n^2$, since the integral lengths are multiples of a common
+integer times the bounded primitive column in that direction.
+This gcd divides every length at level $n+1$, hence divides
+\[
+           \ell_{n+1,i}w_{n+1,j}-\ell_{n+1,j}w_{n+1,i}=O(q_{n+1}).
+\]
+This expression must vanish. Thus proportionality propagates forever.
+The successive gcds are nested with bounded integer ratios. Their prime divisors belong to
+a fixed finite set and every length is a bounded multiple of its
+level gcd. This contradicts the dictionary bound of
+\href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}
+{How much of a sign word remains unknown after one is told the entire
+dyadic phase?}, since the dictionary has bounded size and
+$\sum_i\sqrt{\ell_{n,i}}=O(\sqrt{g_n})=o(g_n)$.
+
+Otherwise assume independence at every remaining level. The two
+length equations for an independent pair of letters show that
+$q_n$ is rational with denominator bounded by a fixed constant.
+Write $A_n$ for the corresponding child-count matrix. From
+\[
+ q_n^2 A_n w_n+q_n A_n v_n
+                =q_{n+1}^2 w_{n+1}+q_{n+1} v_{n+1},
+\]
+solve at two independent parent entries for $q_{n+1}$.
+The answer is $c_n q_n^2+d_n q_n$ where the rational coefficients
+belong to a fixed finite set, since all entries are bounded.
+The upper bound on the ratios forces $c_n=0$ eventually.
+Thus $m_n=q_{n+1}/q_n$ takes only finitely many rational values,
+and comparison in the same identity gives
+$A_n w_n=m_n^2 w_{n+1}$ and $A_n v_n=m_n v_{n+1}$ exactly
+for large $n$.
+
+Put $h_n=\gcd_i |v_{n,i}|$, a bounded positive integer.
+Since $h_n$ divides every entry of $A_n v_n$, the number
+$m_n h_{n+1}/h_n$ is an integer by B\'ezout. Hence the scales
+$Q_n=B h_n q_n$ for a fixed common denominator $B$ are positive
+integers with bounded integer ratios. Taking every $k$th level
+for fixed $2^k>\sup h_n$ makes all retained ratios at least two.
+The new weight columns are $w_n/(Bh_n)^2$ and $v_n/(Bh_n)$,
+whose denominators are uniformly bounded. Multiply both and $H$
+by a fixed common multiple of those denominators.
+The preceding finite-prime extension now applies to the retained
+levels and proves the claim.
+
+\begin{thebibliography}{9}
+\bibitem{critical} Dev Pratap Singh, \href{Critical.pdf}{The critical length argument for substitutions}, companion research draft.
+\bibitem{count} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, Section 19.
+\end{thebibliography}
+\end{document}

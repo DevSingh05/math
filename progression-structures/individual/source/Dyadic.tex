@@ -1,0 +1,1112 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Three letters at every dyadic image length}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Three letters at dyadic image lengths]{Three letters at every dyadic image length}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+We exclude the square-root bound on arithmetic progression sums
+for every primitive three-letter substitution of constant image
+length a power of two. The three letters can encode arbitrary
+nonempty strings of signs. The proof uses no enumeration.
+We study a quotient of the word polynomials. When the leading
+coefficient of a perturbation propagates without delay, a Hankel
+rank argument gives a rational function in two variables. With
+delay, the lowest group of determinant terms must reduce to a
+single monomial. The remaining resonance introduces a third
+variable, whose dynamics are affine. In both lifting arguments
+the multiplier governing dyadic translates depends on only the
+two original variables.
+\end{abstract}
+\maketitle
+
+\section{Statement and reductions}
+
+Let $D_x(d)$ be the supremum over all finite arithmetic progressions
+of step $d$ of the absolute sum of the signs of $x$. A substitution
+on three letters replaces each letter by a fixed nonempty word.
+The level-$n$ tiles result from applying the substitution $n$ times
+to each letter, then replacing each letter by a fixed nonempty
+string of signs. Primitivity means that at some common level each
+of the three iterates contains all three letters.
+
+\begin{theorem}\label{main}
+Suppose a primitive substitution has constant image length
+$\ell=2^a$ with $a\ge1$. Choose any three nonempty sign strings.
+Suppose at every level a tail of $x$ is tiled by the level tiles.
+Then
+\[
+                 \limsup_{d\to\infty}D_x(d)/\sqrt d=\infty.
+\]
+\end{theorem}
+
+The earlier methods for constant length eight \cite{uniform}
+reduced the last few cases to a single persisting coefficient.
+Here we let entire groups of close exponents enter the calculation.
+For example this handles all common lengths $16,32,64,128$ and all larger powers of two. The question for unrestricted signings remains open.
+
+\subsection*{Inputs}
+Suppose the conclusion fails. Splitting a progression into its residue
+classes shows that $D_x(d)\le C\sqrt d$ for all $d$. Write $M$ for
+the count matrix, images as rows, $L_n=M^nL_0$ for the column of
+tile lengths and $g_n$ for their greatest common divisor. Retain the
+following inputs from the companion notes.
+\begin{enumerate}
+\item By \cite{three,torsion,seven}, we can assume
+$\rank M=\rank M^2=2$. We have $2g_n\mid g_{n+1}$.
+At spacing $g_n$ the three tile sums on each residue form
+an odd multiple of the primitive integer kernel vector $K$.
+For any $q\mid g_n$, form one polynomial per tile in each residue modulo
+$q$, using exponents starting at zero in each sample. These columns
+and $(1-Z^{L_{n,t}/q})_t$ have rank two over $\Q(Z)$.
+\item The eigenvalues are $\ell,\beta,0$ with $\beta=\pm2^b$
+for some $1\le b<a$. Indeed they are integers by the common row
+sum, rank and trace. Perron simplicity and primitivity give
+$0<|\beta|<\ell$, and the two-prime theorem of \cite{seven}
+gives the prime factors of $\beta$. We have
+\begin{equation}\label{lengths}
+              L_{n,t}=c\ell^n+v_t\beta^n,\qquad n\ge1,
+\end{equation}
+with $c>0$ rational and a nonconstant rational eigenvector $v$.
+The case of equal lengths is excluded by the aligned-block theorem
+as in \cite{perm}. No two tiles of the same level $n\ge1$ can coincide.
+In fact for equal lengths we have $v_i=v_j$, so the image plane
+$\langle {\bf1},v\rangle$ is the plane of equality of these two
+coordinates. The kernel is transverse to that plane and the residue
+sums distinguish the tiles.
+\item We have
+\begin{equation}\label{gap}
+                         |\beta|^2<\ell .
+\end{equation}
+Indeed by clearing denominators a dyadic divisor of $g_n$ is
+$\gg |\beta|^n$. The width bound of \cite{seven} gives
+$|\beta|\le\sqrt\ell$. Equality is excluded by the final paragraph
+of \cite{boundary}, using a letter at which the nonconstant
+three-entry column $v$ takes a unique value.
+\item By \cite{perm}, a permutation of the three first letters
+is impossible. There is a uniform constant $C_0$ such that no
+factor of any tile of length at least $C_0 p$ has period $p$.
+The latter assertion follows from linear recurrence and aperiodicity
+as in the powers lemma of that paper.
+\end{enumerate}
+
+The reductions apply also after moving a common first letter of the
+three images to the end in all three, or after reversal of all tiles.
+For the first operation use the common prefix conjugacy of
+\cite{uniform}. For reversal take a two-sided limit of interiors
+of high reversed tiles with induced tilings at every lower level.
+All finite factors still satisfy the assumed bounds. A positive half
+then has the required tail tilings. Thus in each orientation we may
+choose the origin of the images by moving common first letters until
+the first-letter map $f$ is nonconstant. The images cannot be all
+identical, by rank. Neither operation changes $M$.
+
+\section{First disagreements}
+
+The image of $f$ has two letters. Write $i,j$ for the letters with
+$f(i)=f(j)$ and $l$ for the other letter. The classes are
+$\{i,j\}$ and $\{l\}$. Call the map stable if $f$ induces a
+permutation of the two classes, and collapsing otherwise.
+In the latter case its two values are $i,j$ and $f^2$ is constant.
+Let $p$ be the number of common initial letters of the images of
+$i,j$. They are different words, so $1\le p\le\ell-1$. Write
+$s_n$ for the length of this prefix in level-$n$ tiles.
+The first differing letters of these two images either belong to
+different classes or are $i,j$ in some order. In the latter case
+$p\le\ell-2$, because $p=\ell-1$ would give a left eigenvector
+of eigenvalue $1$ or $-1$ by subtracting the rows of $M$.
+
+\begin{lemma}\label{inside}
+At every sufficiently large level $n$ the first difference between
+the tile of $l$ and either tied tile occurs at the same position
+$h_n$. The first difference of the tied tiles occurs at a later
+position $e_n$. These differences are inside both words being compared.
+Use positions starting at zero. Then $z_n=e_n-h_n$ satisfies
+\begin{equation}\label{shift}
+ z_{n+1}=s_n+qz_n,\qquad
+\begin{array}{c|cc}
+&\text{different classes}&\text{same class}\\\hline
+\text{stable}&0&1\\
+\text{collapsing}&-1&0
+\end{array}
+\end{equation}
+and $g_n\mid z_n$.
+\end{lemma}
+\begin{proof}
+Write $m_n=\min_t L_{n,t}\sim c\ell^n$. A displacement between
+corresponding child starts has size $O(|\beta|^n)=o(m_n)$.
+If two tiles agree up to the end of the shorter one, their
+corresponding children therefore agree over their interiors with
+these displacements. In particular, restricting to the first
+grandchildren or the first great-grandchildren preserves the
+displacement on overlaps of length $\gg m_n$ for fixed $\ell$.
+
+In the stable case there is a permuted pair of letters in the two
+classes, namely the two values of $f$. They must have an inside
+difference at some level. Otherwise their lengths differ and their
+second children agree with a nonzero displacement $o(m_n)$ at
+arbitrarily high levels. Restricting to the first children of these
+second children gives the same shifted agreement of two members
+of the permuted pair, possibly the same member twice. Their words
+agree without a shift throughout the shorter length, giving a forbidden
+period. Hence a first inside difference between the permuted letters
+persists and yields the fixed $h_n=h$ on a tail. Comparing different
+classes after the common prefix now gives $e_{n+1}=s_n+h$.
+
+Suppose instead that the first differing letters are $i,j$.
+Once an inside difference occurs it persists with
+$e_{n+1}=s_n+e_n$. If none occurs on a tail, the two lengths differ.
+At child position $p+1$, which exists by $p\le\ell-2$, the
+displacement has magnitude $|v_i-v_j||\beta|^n$ at the comparison
+of level $n+1$. The shifted agreement of those children restricts to
+their first children at level $n-1$. Those letters must be from
+different classes, since within one class the two first children
+are identical and a forbidden period results. Thus we have a shifted
+agreement of the permuted pair at level $n-1$. We also have one at
+level $n-2$ by starting one level lower. Restrict the former to
+the first children once more. At level $n-2$ the resulting two
+agreements involve the same permuted pair, on common interiors of
+length $\gg m_{n-2}$, and their shifts have different absolute values
+since $|\beta|>1$. Orient with one fixed letter on the left.
+Subtracting the shifts gives a forbidden period as in \cite{perm}.
+
+In the collapsing case, first note that the tile of $l$ differs
+inside from each of the two others at every sufficiently high level.
+If $v_i=v_j$ this follows by comparing their first children, which
+are distinct equal-length tiles. Otherwise if either comparison
+lacks an inside difference, the second children agree with nonzero
+shift of magnitude $|v_i-v_j||\beta|^{n-1}$ through their interiors.
+Restricting to their first grandchildren gives two copies of the
+same letter by constancy of $f^2$, a forbidden period.
+If the first differing letters after the common prefix are of different
+classes, we immediately get an inside difference for the tied tiles
+too, one level higher. If they are $i,j$, their lengths either agree
+and the conclusion is automatic, or differ and a comparison without
+an inside difference gives a displacement at position $p+1$, which
+is impossible by the same restriction to first grandchildren.
+Consequently from sufficiently high levels on, $h_{n+1}=e_n$ by
+the first children. The tied tiles agree at least through their common
+first child, so $h_{n+1}<e_{n+1}$. Comparing just after the prefix
+gives $e_{n+1}=s_n+h_n$ or $s_n+e_n$ according to the two cases.
+This proves the recurrences.
+
+Write $P_{n,t}$ for the sign polynomial of a tile with positions as
+exponents in $X$, and $Z_{n,t}=1-X^{L_{n,t}}$. Put
+\begin{equation}\label{V}
+ V_n=\frac{P_{n,j}Z_{n,i}-P_{n,i}Z_{n,j}}
+            {P_{n,l}Z_{n,i}-P_{n,i}Z_{n,l}} .
+\end{equation}
+Its order at zero is $z_n$, with leading coefficient $\pm1$.
+Also $V_n\in\Q(X^{g_n})$. Indeed $P_n$ is the linear combination
+of the sample columns at $Z=X^{g_n}$ with coefficients the residue
+monomials. Both linear forms kill the length column. The rank-two
+input then puts their quotient in the smaller field. Thus $g_n\mid z_n$.
+\end{proof}
+
+In particular the shifts have the form
+\begin{equation}\label{ztwo}
+              z_n=\alpha c\ell^n+w\beta^n,\qquad
+              \alpha=p/(\ell-q)\in(0,1),\quad w\in\Q .
+\end{equation}
+Indeed substitute this form in~\eqref{shift} to find a rational
+particular solution, using $\ell,\beta\ne q$. For $q=0$ it holds
+immediately on a tail. For $q=\pm1$ any other solution differs
+by a fixed signed rational number up to alternating signs.
+The particular solution tends to zero two-adically, as does $z_n$
+by divisibility. Thus that difference vanishes.
+
+\section{The fractional linear update}
+
+At level $n$ put $B_n$ for the $3$ by $3$ prefix matrix whose
+entry $(u,t)$ is the sum of $X^s$ over occurrences of $t$ in
+the image of $u$, where $s$ is the preceding physical length
+at level $n$. Then $B_n P_n=P_{n+1}$ and $B_n Z_n=Z_{n+1}$.
+Put $\Delta_n=\det B_n$. It is nonzero by \cite{torsion}.
+It is a fixed Laurent polynomial evaluated at two powers
+\[
+             x_n=X^{c\ell^n},\qquad y_n=X^{\beta^n/H}
+\]
+where the fixed positive integer $H$ clears the denominators of the
+$v_t$ and $w$. Here and below rational exponents are permitted by
+substituting a fixed root of $X$, or by the rescaling specified below.
+Each term of $\Delta_n$ has exponent
+$A c\ell^n+B\beta^n/H$, with $A$ an integer in $[0,3(\ell-1)]$.
+Group identical pairs and let $d$ be the minimum $A$ surviving.
+For large $n$ distinct pairs are distinct exponents. Write
+$D(Y)$ for the nonzero Laurent polynomial at this first $A=d$.
+
+Modulo the line $Z_n$, replace $P_n$ by the vector
+$(0,V_n,1)^\top$ in order $i,j,l$, up to a nonzero scaling.
+Apply $B_n$ to this vector, obtaining $p_i,p_j,p_l$.
+As in \cite{uniform}, the next quotient is
+\begin{equation}\label{T}
+ T_n(V_n)=\frac{p_j Z_{n+1,i}-p_i Z_{n+1,j}}
+                {p_l Z_{n+1,i}-p_i Z_{n+1,l}}
+         =\frac{A_n+B'_n V_n}{C_n+D'_n V_n}.
+\end{equation}
+The determinant of the displayed fractional linear map is
+$Z_{n,i}Z_{n+1,i}\Delta_n$ up to a fixed sign. To see this take
+the three columns consisting of the $j,l$ coordinate vectors and $Z_n$.
+Their determinant is $Z_{n,i}$ up to sign. Applying $B_n$ takes
+the last column to $Z_{n+1}$. Subtract multiples of that column
+and read off the first two columns in the quotient coordinates.
+
+Put $U_n=X^{-z_n}V_n$, a power series with constant term $\pm1$.
+In the following comparisons the degree of a monomial at level $n$
+means the coefficient of $c\ell^n$ in its exponent, the remaining
+part being a fixed rational multiple of $\beta^n$. Thus every child
+has degree one. The degree of $X^{z_n}$ is $\alpha$.
+For stable $f$, $C_n$ has constant term $\pm1$ and $D'_n$
+has degree at least zero. For collapsing $f$, $D'_n$ has
+constant term $\pm1$ and $C_n$ has degree at least one.
+All other terms of these denominator polynomials have degree at
+least one. The corrections from the parent $Z$ have degree at
+least $\ell$. The numerator in~\eqref{T} starts as follows.
+\begin{itemize}
+\item If the first different letters after the prefix are $i,j$,
+the contribution is $\pm X^{s_n}V_n$. All remaining terms have
+degree at least $p+1$ after substitution.
+\item For different classes, the contribution is
+$\pm X^{s_n}(1-\eta V_n)$ for some $\eta\in\{0,1\}$.
+The remaining terms have degree at least $p+1$.
+\end{itemize}
+Here a power series $U_n$ in such comparisons is treated as a unit
+of degree zero. These claims follow simply by reading the vector
+$(0,V_n,1)^\top$ at the child positions.
+
+After removing the shifts by~\eqref{shift} this gives
+\begin{equation}\label{unit}
+       U_{n+1}=\Phi_n(U_n)=
+       \frac{a_n+b_n U_n^\epsilon}{c_n+d_n U_n^\epsilon},
+        \qquad
+        \epsilon=\begin{cases}1&\text{stable},\\-1&\text{collapsing}.
+        \end{cases}
+\end{equation}
+Here all coefficients are fixed finite sums of monomials of
+nonnegative degree. The terms of degree zero are actual constants,
+and $c_n$ has constant term $\pm1$, $d_n$ constant term zero.
+For $q=\pm1$ the map at degree zero is $\sigma U^\epsilon$
+with fixed $\sigma=\pm1$. For $q=0$ it is the constant $\sigma$,
+and
+\begin{equation}\label{baseline}
+     W_{n+1}=a_n/c_n
+\end{equation}
+is a unit with that same constant term. In this latter case both
+$a_n,c_n$ have only integer degrees. Indeed they come from
+$A_n X^{-s_n},C_n$ in the stable case and from
+$B'_n X^{-s_n},D'_n$ in the collapsing case.
+In the stable case the terms of $d_n$ have degree at least $\alpha$,
+in the collapsing case at least $1-\alpha$.
+
+All statements about positive degrees have their literal meaning
+for power series at zero for sufficiently high $n$. In particular
+any fixed finite set of positive-degree monomials has each exponent
+at least $\eta_0 c\ell^n$ there, for a suitable fixed $\eta_0>0$.
+
+\section{No delay in the normalized update}
+
+We first treat $q=\pm1$. We show that the normalized quotients come
+from fixed rational functions in two variables, one for each parity
+of the level. For this proof choose a new common scale $J$ so that
+\[
+       A=Jc,\quad A\alpha,\quad Jv_t,\quad Jw
+\]
+are all integers. In expressions with $X$ replaced by $X^J$ use
+variables $x=X^{\ell^n}$ and $y=X^{\beta^n}$. All coefficients of
+$\Phi_n$ then come by specialization from fixed polynomials in $x$
+with coefficients in $\Q[y,y^{-1}]$. Their terms other than constants
+have strictly positive $x$-degree.
+
+\begin{lemma}\label{lift}
+For $q=\pm1$ there exist rational functions
+$R_0,R_1\in\Q(x,y)$ such that for all sufficiently large $n$
+\[
+            U_n(X^J)=R_{n\bmod2}(X^{\ell^n},X^{\beta^n}).
+\]
+\end{lemma}
+\begin{proof}
+Write $u_n=U_n(0)$. We have $u_n=\pm1$ and
+$u_{n+1}=\sigma u_n^\epsilon=\sigma u_n$, a periodic rule.
+The inverse map in~\eqref{unit} is a fractional linear map
+$\Psi(x,y,\cdot)$ whose denominator is a unit when the input has
+constant term $u_{n+1}$. Indeed at $x=0$ it inverts
+$U\mapsto\sigma U^\epsilon$ at $\pm1$. For each parity, start
+with $u_{n+r}$ at level $n+r$ and apply the $r$ inverse maps
+successively, the $k$th level above $n$ using variables
+$x^{\ell^k},y^{\beta^k}$. The resulting formal series
+has Laurent polynomial coefficients in $y$. Its coefficients below
+degree $\ell^r$ in $x$ stabilize, since an additional inverse map
+at height $r$ changes the input only in degrees at least $\ell^r$
+and the earlier denominators are units. Denote the limiting series
+by $H(x,y)=\sum_{j\ge0}h_j(y)x^j$, for the chosen parity.
+
+Here is the precision after specialization. For any fixed integer
+$B>0$ and all sufficiently large $n$ of this parity, the coefficients
+of $U_n(X^J)$ through exponent $B\ell^n$ are obtained from
+\[
+                 \sum_{j=0}^{B+1} h_j(X^{\beta^n})X^{j\ell^n}
+\]
+by simply dropping higher exponents. Indeed for every sufficiently large $l$ we have
+$U_l(X^J)=u_l+O(X^{\eta\ell^l})$ for some fixed $\eta>0$.
+Choose $\eta$ so that all nonconstant terms of the coefficients in
+$\Phi_l$ at $X^J$ have exponent at least $\eta\ell^l$.
+If the first change from $u_l$ occurred at an earlier exponent $s>0$,
+the rule $U\mapsto\sigma U^\epsilon$ modulo these higher powers would
+preserve the first change at $s$ in every subsequent level, since
+inversion of a unit preserves the first nonconstant exponent. But
+$U_j(X^J)$ has only exponents divisible by $Jg_j$, with $g_j\to\infty$.
+This proves the precision at $l=n+r$. Inverting preserves this precision. Choose $r$ fixed
+so large that $\ell^r>B+2$ and $\eta\ell^{r-1}>B+2$. The resulting
+finite formal approximation is rational with denominator a unit
+after specialization, since it is a finite composition. The
+difference from the displayed truncation has numerator of $x$-order
+at least $B+2$ over a Laurent polynomial denominator with nonzero
+constant at $x=0$ independent of $y$. Thus its specialization has
+order above $B\ell^n$, as $|\beta|<\ell$. This proves the precision
+claim without substituting in an infinite formal series.
+
+Now use the bounded degrees of the original word polynomials.
+The numerator and denominator degrees of $U_n(X^J)$ are at most
+$C\ell^n$ after cancelling powers of $X$, with a fixed $C$.
+The ordinary Hankel matrix $(u_{r+s}^{(n)})_{r,s\ge0}$ of its
+coefficients therefore has rank at most $C\ell^n+1$, by the
+recursion from its denominator. We claim the infinite matrix
+$(h_{i+j+1})_{i,j\ge0}$ has finite rank over $\Q(y)$.
+
+Suppose a $k$ by $k$ minor $H_0(y)$ with row indices $i$ and column
+indices $j$ is invertible. In the ordinary Hankel matrix take rows
+and columns at
+\[
+       i\ell^n+t,\qquad (j+1)\ell^n-s,\qquad
+       0\le t,s< m=\lfloor \ell^n/3\rfloor.
+\]
+The entries of each of the $k^2$ blocks are exactly the coefficients
+at $X^{t-s}$ of $h_{i+j+1}(X^{\beta^n})$ by the precision claim,
+since the finitely many other Laurent coefficients have displacements
+$O(|\beta|^n)=o(\ell^n)$. This block matrix is multiplication by
+$H_0(X^{\beta^n})$, restricted to vector polynomials supported on
+$[0,m)$ and with output truncated to the same interval.
+All its Laurent exponents have magnitude at most $C_k|\beta|^n$
+for a constant depending on the selected minor. Restrict the input
+further by omitting that many sites at both ends. No output is
+then lost, and the map is injective since the determinant is
+nonzero. Thus the ordinary rank is at least $k(m-O_k(|\beta|^n))$.
+Letting $n$ tend to infinity gives $k\le3C$, proving the claim.
+
+Finite Hankel rank gives a linear recursion over $\Q(y)$ by a
+dependence of consecutive columns, hence $H=R\in\Q(x,y)$.
+This is an exact rational identity of formal series at $x=0$.
+Clear denominators to write $R=N/D$ with polynomial coefficients
+in $x$ and Laurent polynomial coefficients in $y$, $D(0,y)\ne0$.
+We finish the specialization carefully. Both $N(X^{\ell^n},X^{\beta^n})$
+and $D(X^{\ell^n},X^{\beta^n})$ have exponents of absolute value
+at most $C'\ell^n$. The precision claim implies that
+\[
+        D(X^{\ell^n},X^{\beta^n})U_n(X^J)
+                  -N(X^{\ell^n},X^{\beta^n})
+\]
+vanishes through any fixed $B\ell^n$ for all sufficiently large $n$,
+using the claim with a larger cutoff and the formal identity.
+Take $B>C+C'+2$ and clear the original denominator, regular and
+nonzero at zero. Its resulting Laurent polynomial has no possible
+nonzero coefficient. This proves the lemma.
+\end{proof}
+
+\subsection*{A scalar factor on the torus}
+Use $S_n=P_n\times Z_n$, the column cross product.
+By~\eqref{V} and Lemma~\ref{lift} there is a fixed vector $H_j$
+of Laurent polynomials for each parity, with no nonconstant common
+factor other than units, such that
+\[
+        S_n(X^J)=D_n(X)H_{n\bmod2}(X^{\ell^n},X^{\beta^n})
+\]
+for some nonzero rational function $D_n$. Indeed $P_n$ is a linear
+combination of $Z_n$ and $(0,V_n,1)^\top$ in the indicated order.
+The cross product of the latter with $Z_n$ is known over
+$\Q(x,y)$, so clearing denominators and removing the gcd gives $H_j$.
+
+Write $\mathcal B(x,y)$ for the prefix matrix in these variables.
+Cross products transform by the transpose of the adjugate. Thus
+\[
+       \operatorname{adj}(\mathcal B)^\top H_j(x,y)
+                    =F_j(x,y) H_{1-j}(x^\ell,y^\beta)
+\]
+for some nonzero Laurent polynomial $F_j$. Indeed proportionality
+holds after every sufficiently high specialization of the given
+parity, hence identically, since distinct Laurent monomials specialize
+to distinct powers at large levels. The right hand vector before
+multiplication is primitive. The original entries, regarded as a list of Laurent polynomials
+in two variables, have only finitely many common zeroes in the
+complex torus. Indeed a common complex curve would give a common
+factor over the rationals by taking the product over conjugate
+irreducible factors of a primitive representative. Otherwise the
+intersection bound on distinct curves gives finiteness. The same holds after taking inverse images by the
+finite monomial map. Thus no common polynomial divisor can remain
+after substitution, proving that the proportionality factor is a
+Laurent polynomial. We obtain
+\begin{equation}\label{scalar}
+          D_{n+1}(X)=F_{n\bmod2}(X^{\ell^n},X^{\beta^n})D_n(X).
+\end{equation}
+
+\begin{proof}[Contradiction for $q=\pm1$]
+Take weak limits $\mu$ of the squared sign polynomials of prefixes
+divided by prefix length against circle measure. As in \cite{scalar}
+the cap gives $\mu(I)\ll |I|^{1/2}$ and a compact positive-mass
+dyadic transversal $E$ by \cite[Theorem 19.1]{singh}.
+Equivalently the translates of $E$ by distinct dyadic rationals
+modulo one are disjoint. Use representatives $\theta\in[0,1)$
+and put $t=\theta/J$. At a shift $t\mapsto t+h/2^N$, the two
+arguments of $H_{N\bmod2}$ are unchanged. The length column at
+$\theta$ is unchanged too since $2^N\mid g_N$.
+Consequently the full sign-polynomial column at the shifted
+frequency is $D_N(\e(t+h/2^N))/D_N(\e(t))$ times the original
+column, modulo the length column.
+
+The multiplier descends to a rational function of
+$\e(\theta)$ by taking the ratio of any nonzero corresponding components
+of $S_N$ at the two frequencies. Concatenating complete level-$N$
+tiles the multiplier remains the same, while the length term
+telescopes to a bounded term away from the finitely many poles.
+The discarded prefix and suffix of a long segment have bounded
+length for fixed $N$. Comparing the normalized squared polynomials
+by Cauchy--Schwarz as in \cite[Section 5]{scalar}, and using
+atomlessness to discard poles, gives
+\[
+ \int_E\left|D_N(\e(t+h/2^N))/D_N(\e(t))\right|^2\,d\mu(\theta)
+                      =\mu(E+Jh/2^N).
+\]
+For each fixed positive odd $h$ the right sides are summable in $N$
+on a tail by disjointness. Thus the ratios tend to zero almost surely
+for every such $h$ simultaneously.
+
+In~\eqref{scalar}, group consecutive pairs of factors beginning at a
+sufficiently large even level $2k_0$. Each pair has fixed mask
+$F_0(x,y)F_1(x^\ell,y^\beta)$ evaluated along the two rates
+$\ell^{2k},\beta^{2k}$, both positive powers of two. None vanishes
+identically after specialization. The initial rational factor contributes
+a ratio tending to one almost surely. For fixed $N$ all factors
+starting at $bk\ge N$ (with $k$ the original level) are unchanged,
+so we may cut the paired product exactly as in the two-rate theorem
+of \cite[Theorem 2]{scalar}. The law of $t$ from normalized $\mu|_E$
+still has the arc estimate. That theorem forbids the almost sure
+vanishing of the ratios just obtained.
+\end{proof}
+
+\section{When changes are delayed}
+
+We turn to $q=0$. Put $C_n^*=c\ell^n$ throughout this section.
+Now $\alpha=p/\ell$. Consider the determinant
+\[
+             d_n^*=b_n c_n-a_n d_n
+\]
+of the map in~\eqref{unit} acting on $U_n^\epsilon$.
+By~\eqref{T} and the scalings it is
+\begin{equation}\label{newdet}
+            \pm X^{-s_n+\epsilon z_n} Z_{n,i}Z_{n+1,i}\Delta_n.
+\end{equation}
+For collapsing $f$, to see the negative sign of $z_n$ in the
+exponent, divide the numerator and denominator of~\eqref{T}
+after $V_n=X^{z_n}U_n$ by $X^{z_n}U_n$ and use $U_n^{-1}$
+as input. All terms of $d_n^*$ have positive degree.
+Its group of terms of minimum degree has degree
+\[
+                  H_0=d-p+\epsilon p/\ell>0.
+\]
+It is the product of $D(y_n)$ with a monomial of that degree
+and a fixed nonzero sign. In particular $d\ge p$ in the stable
+case and $d\ge p+1$ in the collapsing case. Write $t_n=\ord d_n^*$.
+We have $t_n=H_0 C_n^*+O(|\beta|^n)$.
+
+Set $F_n(W)=(a_n+b_n W)/(c_n+d_n W)$, so
+$\Phi_n(U)=F_n(U^\epsilon)$ and $W_{n+1}=F_n(0)$.
+Every true unit $U_n$ and baseline $W_n$ has constant term
+$\sigma=\pm1$ for sufficiently large $n$. For units $U,V$
+with that constant term the exact difference formulae are
+\begin{align}
+ \Phi_n(U)-W_{n+1}
+       &=d_n^*\frac{U^\epsilon}{c_n(c_n+d_n U^\epsilon)},\label{first}\\
+ \Phi_n(U)-\Phi_n(V)
+       &=d_n^*\frac{(U-V) B_\epsilon(U,V)}
+           {(c_n+d_n U^\epsilon)(c_n+d_n V^\epsilon)},\label{next}\\
+ B_1(U,V)&=1,\qquad B_{-1}(U,V)=-1/(UV).\notag
+\end{align}
+In particular the first difference has order exactly $t_n$,
+and a nonzero input difference gains exactly $t_n$ in order.
+
+\begin{lemma}\label{mono}
+The Laurent polynomial $D$ at degree $d$ is a monomial.
+\end{lemma}
+\begin{proof}
+Fix $k\ge1$ and write $N=n+k$. In the computation of $U_N$
+replace $U_{n+1}$ by $W_{n+1}$ and then apply the remaining
+updates. In the difference between the true and replaced outputs,
+the terms at exponents
+\[
+          H_0\sum_{j=n}^{N-1} C_j^*+O_k(|\beta|^n)
+\]
+are exactly a nonzero constant times the product of the
+minimum-degree groups of $d_j^*$, taking the interval large
+enough to contain all such product terms. Indeed~\eqref{first}
+and~\eqref{next} express the difference as the full product
+times a unit. In this unit every nonconstant term has exponent
+$\gg_k C_n^*$, since this holds for the coefficients after their
+constant terms and for $U_n-\sigma$ by~\eqref{first}
+one level earlier and~\eqref{baseline}. Higher-degree groups
+also cost $\gg C_n^*$ more than the first. This proves the assertion.
+
+The replaced output has no term in this interval for sufficiently
+large $n$ at fixed $k$. Up to any fixed multiple of $C_n^*$ its
+exponents are integer multiples of $C_n^*$ plus $O_k(|\beta|^n)$,
+with the constant also depending on the multiple. Indeed
+$W_{n+1}$ has only integer degrees at scale $n$, and all monomials
+in subsequent updates use lengths at levels at least $n$, since
+$z_j=s_{j-1}$. Inverting a unit preserves this property, as the
+nonconstant monomials have exponents bounded below by a fixed
+positive multiple of $C_n^*$, so only a bounded number enter at
+the cutoff. But $H_0(1+\ell+\cdots+\ell^{k-1})$ is not an integer
+since $\ell H_0\equiv\epsilon p\not\equiv0\bmod\ell$.
+
+Thus the group of terms survives in $U_N$, which is supported on
+multiples of $g_N$ because $g_N\mid z_N$. Compare the product of $k+1$ factors starting at $n$ with the
+product of $k$ factors starting at $n+1$. Both are supported on
+multiples of the \emph{same} $g_N$, now $N=n+k+1$. Hence their
+quotient, a nonzero constant times the first minimum-degree group
+at $n$, is in $\Q(X^{g_N})$. It is a Laurent polynomial, so all of
+its exponents are divisible by $g_N$. Any two distinct exponents
+would differ by at most $C|\beta|^n$ whereas
+$g_N\gg|\beta|^{n+k+1}$ by~\eqref{lengths}. Choose $k$ sufficiently
+large, then $n$ sufficiently large, to get a contradiction.
+\end{proof}
+
+In the rest of the proof write the initial monomial of $d_n^*$
+as $\gamma X^{t_n}$, with fixed $\gamma\ne0$. All its other
+terms are at least $C_n^*+O(|\beta|^n)$ later, since the
+unnormalized determinant has integer degrees. Now
+\[
+            t_n=H_0 C_n^*+w'\beta^n
+\]
+with fixed $w'\in\Q$. The preceding product argument with $k=1$
+also shows $g_{n+1}\mid t_n$.
+
+\subsection*{Choice of end}
+If either orientation gives $q=\pm1$, the preceding section finished
+the proof. Otherwise both orientations give the monomial conclusion
+of Lemma~\ref{mono}. Specializing the three child lengths to one,
+the prefix determinant $D_{\rm diag}(X)$ is therefore nonzero,
+and its order is $d$. Its row sums before taking determinants
+are $1+X+\cdots+X^{\ell-1}$, so this polynomial divides
+$D_{\rm diag}$. Moreover $D_{\rm diag}(1)=\det M=0$.
+Thus its degree minus order is at least $\ell$.
+This difference is unchanged by moving a common initial letter
+to the end. Indeed over the quotient by the constant column
+the prefix matrix before the move equals $X$ times the one
+after the move, since the common initial letter
+contributes an operator with image in the constant line.
+On that line the two matrices act by the same row sum.
+Hence the determinant before the move is $X^2$ times the one after.
+
+For the opposite end before any moves the determinant is
+$X^{3(\ell-1)}D_{\rm diag}(1/X)$. Thus the two orders after the
+moves have sum at most $3(\ell-1)-\ell=2\ell-3$. Choose the
+orientation giving
+\begin{equation}\label{smallend}
+                               d<\ell-1 .
+\end{equation}
+We use this orientation from now on.
+
+\subsection*{An expansion by the level of the last replacement}
+Fix a sufficiently large $n$ and let $N>n$. Put
+\[
+ \Phi_{j,N}=\Phi_{N-1}\circ\cdots\circ\Phi_j,\qquad
+ r_{j,N}=\sum_{h=j}^{N-1}t_h,
+\]
+using the identity and zero for empty expressions. Telescope
+\begin{align}
+        U_N &= W_N+\sum_{j=n}^{N-1} A_{j,N},\label{tel}\\
+        A_{j,N}&=\Phi_{j,N}(V)-\Phi_{j+1,N}(W_{j+1}),\qquad
+            V=\begin{cases}U_n&j=n,\\W_j&j>n.\end{cases}\notag
+\end{align}
+The letter $V$ here is a local input to the normalized updates.
+By~\eqref{first}--\eqref{next} the first term of $A_{j,N}$ is
+\begin{equation}\label{leader}
+       \lambda_{N-j} X^{r_{j,N}},\qquad
+       \lambda_k=\sigma\gamma^k\epsilon^{k-1}\ne0.
+\end{equation}
+We used that $c_j(0)^2=1$ for the denominator coefficients in
+\eqref{unit}.
+
+\begin{lemma}\label{near}
+For $j>n$, all exponents in $X^{-r_{j,N}}A_{j,N}$ up to any
+fixed multiple of $C_{j-1}^*$ lie within $O(|\beta|^{j-1})$
+of integer multiples of $C_{j-1}^*$. The implied constant
+depends on the cutoff but not on $N$.
+\end{lemma}
+\begin{proof}
+Use~\eqref{first}--\eqref{next} as before, removing the leading
+monomial of each determinant. The remaining determinant factors
+have constant term one and every further term is at distance
+at least $(1-o(1))C_h^*$ at its level $h$. The denominator factors
+are units whose nonconstant terms have exponents $\gg C_h^*$,
+since $d_h$ has strictly positive degree. The two current inputs
+at level $h>j$ in~\eqref{next} agree with $\sigma$ up to
+order $\gg C_{h-1}^*$ by~\eqref{first} and~\eqref{baseline}.
+Thus only a bounded number of levels near $j$ can affect the
+given cutoff after normalization. All terms entering there arise
+from $W_j$ and the normalized coefficients at levels $h\ge j$,
+using finitely many sums, products and inversions of units.
+Their degrees at scale $j-1$ are nonnegative integers, as
+$z_h=s_{h-1}$. In expanding the inverses only a bounded number
+of factors is needed because all positive-degree terms cost
+$\gg C_{j-1}^*$. This proves the estimate.
+\end{proof}
+
+\section{Comparing the positions of leading terms}
+
+The product assertion in Lemma~\ref{mono} gives, for each fixed
+$k\ge1$ and all sufficiently large $n$,
+\begin{equation}\label{fixedgap}
+                     g_{n+k}\mid r_{n,n+k}.
+\end{equation}
+Consequently $w'=0$. Indeed the contribution from $H_0C_j^*$
+in this sum has two-adic valuation at least $an-O(1)$, and if
+$w'\ne0$ the other contribution has valuation $bn+v_2(w')$
+because $1+\beta+\cdots+\beta^{k-1}$ is odd. But $g_{n+k}$ has
+valuation at least $b(n+k)-O(1)$. First take $k$ large enough,
+then $n$ sufficiently large, to contradict~\eqref{fixedgap}.
+Hence, writing
+\[
+             K=\frac{\ell H_0}{\ell-1},\qquad
+             T_j=K C_{j-1}^* ,
+\]
+we have $r_{j,N}=T_N-T_j$ exactly.
+
+Suppose first $K\notin\Z$. The distances from
+$K(1-\ell^{-m})$ to the nearest integer are bounded below for
+all positive integers $m$. Indeed the sequence has noninteger
+limit, and no term is an integer since
+\[
+ K(1-\ell^{-m})=
+      \frac{(\ell H_0)(1+\ell+\cdots+\ell^{m-1})}{\ell^m}
+\]
+has numerator nonzero modulo $\ell$. Thus for each $j>n$
+the difference $r_{n,N}-r_{j,N}$ divided by $C_{j-1}^*$
+is bounded and stays away from the integers. By Lemma~\ref{near}
+no $A_{j,N}$ for $j>n$ in~\eqref{tel} can contribute at
+$r_{n,N}$, provided $n$ was taken large, independently of $N$.
+The same is true of $W_N$ by its integer degrees at scale $N-1$.
+By~\eqref{leader}, $g_N\mid T_N-T_n$ for all large $N$.
+This is impossible since $g_N$ tends to zero two-adically,
+as does $T_N$, whereas $T_n\ne0$ is fixed.
+
+The only remaining case is collapsing with
+\[
+                           d=2p,\qquad K=p .
+\]
+In fact integrality requires $d-p+\epsilon p\equiv0\bmod\ell-1$.
+In the stable case $0<d<\ell-1$, and in the collapsing case
+$p+1\le d<\ell-1$, proving the assertion. In particular $2p<\ell$
+and $T_j=p C_{j-1}^*$.
+
+
+\section{Removing the remaining resonance}
+
+We have reduced to collapsing $q=0$ with $d=2p$,
+$2p<\ell$, $t_n=T_{n+1}-T_n$ and $T_n=pC_{n-1}^*$.
+Here $\gamma$ is a nonzero integer by~\eqref{newdet}.
+The preceding comparison fails because its limiting displacement
+is integral. Instead we separate a band of coefficients whose
+evolution has no nonlinear interaction within that band.
+Write $C_n=C_n^*$ locally in this section and
+$\alpha=p/\ell<1/2$. We continue to permit rational exponents with
+fixed common denominator. Set
+\[
+                 K_n=X^{-T_n}U_n^{-1},\qquad \lambda=-\gamma.
+\]
+Indeed $U_{n+1}^{-1}=(c_n+d_n X^{T_n}K_n)/(a_n+b_n X^{T_n}K_n)$,
+so the exact recurrence becomes
+\begin{align*}
+ K_{n+1}&=\Psi_n(K_n),\qquad
+ \Psi_n(Z)=L_n+\frac{\lambda D_n Z}{1+E_n Z},\\
+ L_n&=X^{-pC_n} c_n/a_n,\qquad
+ D_n=\gamma^{-1} X^{-t_n} d_n^*/a_n^2,\qquad
+ E_n=b_n X^{T_n}/a_n .
+\end{align*}
+Here $a_n,b_n,c_n,d_n,d_n^*$ are those of~\eqref{unit}
+and~\eqref{newdet}. Within this section $L_n,D_n,P_n$ denote scalar functions and
+$\lambda$ denotes the new multiplier. We restore the earlier
+notation only where explicitly indicated.
+We have $D_n=1+$ terms of degree at least one, and $E_n$ has degree
+at least one. Indeed $b_n$ comes from the difference on letter $l$
+in the tied rows after removing the common prefix and $z_n$.
+The first different letters are $i,j$, so $b_n$ has degree at
+least $1-\alpha$. The assertion for $D_n$ uses the monomial
+conclusion and the exact order $t_n$.
+
+Let $P_n^-$ consist of the nonpositive horizontal degrees of $L_n$,
+including the whole group of degree zero. These are finitely many
+monomials from a fixed list. Since $\ord K_n=-\alpha C_n$, for
+a sufficiently small fixed rational $\delta>0$ we have
+\begin{equation}\label{central}
+       K_{n+1}=P_n^-+\lambda K_n+O(X^{2\delta C_n})
+\end{equation}
+for all sufficiently large $n$. We take $2\delta<1-2\alpha$. Indeed $L_n-P_n^-$
+starts at degree at least one, and
+$\Psi_n(K_n)-L_n-\lambda K_n$ has order at least
+$(1-2\alpha-o(1))C_n$.
+Let $Z_n^*$ be the Laurent polynomial consisting of terms of
+$K_n$ of exponent less than $\delta C_{n-1}$.
+
+\begin{lemma}
+For all sufficiently high levels,
+\[
+          Z_{n+1}^*=\mathcal A_n(Z_n^*),\qquad
+          \mathcal A_n(Z)=\lambda Z+P_n ,
+\]
+where each $P_n$ is a finite sum of monomials with exponents
+$u C_n+v\beta^n$ from a fixed list of rational pairs with
+coefficients periodic in $n$. The terms of $P_n-P_n^-$ have
+strictly positive horizontal degree.
+\end{lemma}
+\begin{proof}
+For fixed $n$ and any nonzero exponent $s$ in
+$[-T_n,\delta C_n)$ we have
+\begin{equation}\label{packet}
+          [X^s]K_n=-\sum_{j\ge0}\lambda^{-1-j}
+                                 [X^s]P_{n+j}^- .
+\end{equation}
+Indeed the coefficient of $K_N$ vanishes for large $N$ at this
+fixed exponent by the two-adic divisibility, clearing a fixed
+common denominator. Iterate~\eqref{central}. Negative horizontal
+degrees in $P_{n+j}^-$ are too far to the left since
+$T_n<C_n/2$. Thus the only possible terms have exponents
+$v\beta^{n+j}$ from a fixed finite list $v\ne0$.
+
+Taking $s=-T_n$ proves $|\lambda|=1$. Indeed the left side has
+absolute value one. The only possible terms on the right satisfy
+$v\beta^{n+j}=-T_n$, with $v$ in a fixed finite list of nonzero
+rationals. For each $v$ there is at most one $j$, and all these
+indices tend to infinity as $n$ grows because $\ell>|\beta|$.
+Since the coefficients of $P_{n+j}^-$ are bounded, $|\lambda|>1$
+would make the right side tend to zero. Recall $\lambda=-\gamma$
+is a nonzero integer.
+
+In the band $\delta C_{n-1}\le s<\delta C_n$, dividing by $C_n$
+gives a fixed finite set of possibilities, since these ratios are
+fixed rationals times signed integral powers of two in a compact
+interval bounded away from zero. Their coefficients are periodic
+for large $n$, since $bj-(a-b)n$ lies in a fixed finite list and
+the signs depend only on parities. More explicitly, each possible
+integer difference $l=bj-(a-b)n$ gives $j=((a-b)n+l)/b$.
+Whether this is an integer, its parity, and the parity of $n+j$
+are all determined by $n$ modulo $2b$ for large $n$. Truncating~\eqref{central}
+therefore proves the claim. More explicitly, $P_n$ equals
+$P_n^-$ plus $\lambda$ times the portion of $K_n$ on
+$[\delta C_{n-1},\delta C_n)$. Indeed every exponent of $P_n^-$
+is below $\delta C_n$ for large $n$. Also~\eqref{packet} describes all
+nonconstant terms of $Z_n^*$. For fixed large $n$, in the interior
+of the allowed band their coefficients repeat up to signs along
+multiplication by $\beta$, as soon as $|s|$ exceeds
+$C|\beta|^n$ for a fixed sufficiently large $C$. Indeed the
+indices in~\eqref{packet} then shift by one without crossing zero.
+\end{proof}
+
+Increase the fixed scaling $J$ as necessary. In what follows make
+the substitution $X\mapsto X^J$ in all these series and write
+$x=X^{\ell^n}, y=X^{\beta^n}$. We suppress this substitution in
+the notation. The maps $\Psi_n,\mathcal A_n$ now come from fixed
+rational maps in $x,y$ for each residue class of $n$ modulo a
+fixed period $b_0$. In particular the exponent lists of
+$\mathcal A_n$ are integral in $x,y$. Write $[D]$ for evaluation
+of a Laurent polynomial $D$ at this pair.
+
+\begin{lemma}\label{trans}
+For any fixed nonzero polynomial $F(x,y,Z)$ of degree at most two
+in $Z$, with Laurent polynomial coefficients in $x,y$, one has
+$[F](Z_n^*)\ne0$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Use~\eqref{packet}. All exponents of $Z_n^*$ other than zero
+are signed powers $2^{bn+bj}$ times numbers from a fixed finite
+list of nonzero integers, $j\ge0$. Since $-JT_n$ occurs, there
+are nonzero coefficients at such exponents with $j$ within a
+bounded distance of $(a-b)n/(3b)$ and $2(a-b)n/(3b)$, by
+repeatedly moving backwards by $\beta^2$ using~\eqref{packet}.
+In detail the coefficient at $s=-JT_n$ is nonzero, and whenever
+$s$ is negative with $C|\beta|^{n+2}<|s|\le JT_n$ for a
+sufficiently large fixed $C$, formula~\eqref{packet} at $s$
+and $s/\beta^2$ matches every contribution by replacing $j$ with
+$j-2$. No $j<2$ can contribute at $s$ and both tested exponents lie
+in the permitted band. Thus the new coefficient remains nonzero,
+including when $\beta$ is negative. Taking the two desired even
+numbers of backwards steps gives the assertion.
+Choose one exponent in each such region.
+
+In degree two, choose any monomial of the leading coefficient
+of $F$. Shift its specialized exponent by the two chosen exponents.
+This can be obtained only from that monomial and the two chosen
+terms of $Z_n^*$ in either order. To verify this, subtract two
+representations. The resulting bounded number of summands are
+signed powers of two times bounded integers. Along any proposed
+infinite sequence of exceptions pass to a subsequence on which
+every pair of powers has bounded exponent difference or a difference
+tending to infinity in absolute value. Group summands at bounded
+distance. Each group must sum to zero separately, by considering
+the largest nonzero group and factoring out its smallest power
+of two. The two chosen regions are separated from one another and
+from the degrees $an,bn$ of the coefficient monomials. Thus each
+requires a matching term, exhausting the two available terms,
+and the remaining monomial must agree exactly.
+The resulting coefficient is nonzero. In degree one use just the
+first region, and degree zero follows by ordinary specialization.
+\end{proof}
+
+
+\subsection*{Lifting a linear relation}
+
+We need the following form of the Hankel argument. Work along
+a residue class of $n$ modulo $b_0$. Write $M=\ell^n$, $h=\beta^n$.
+Suppose $F_1,\ldots,F_d\in\Q[y,y^{-1}][[x]]$ and $p_{i,n}(X)$ are
+Laurent polynomials supported on $[-CM,CM]$ for some fixed $C$.
+Suppose their formal combination vanishes to arbitrarily high fixed
+orders after specialization, in the following precise sense.
+For every fixed $B>0$,
+\[
+     \sum_i p_{i,n}(X)
+       \sum_{j\le B+C+2}[x^j]F_i(X^h) X^{jM}
+\]
+has order greater than $BM$ for all sufficiently large $n$.
+In this notation $[x^j]F_i(X^h)$ means the coefficient in $x$
+evaluated at $y=X^h$.
+
+Choose a basis $G_1,\ldots,G_s$ of the span of the $F_i$ over
+$\Q(x,y)$ among the $F_i$, and write $F_i=\sum_k R_{ki}G_k$.
+Then
+\begin{equation}\label{exact}
+                \sum_i [R_{ki}]p_{i,n}=0
+                  \quad (1\le k\le s)
+\end{equation}
+for every sufficiently large $n$. Indeed clear denominators
+by a common Laurent polynomial. The resulting combinations
+of the $p_{i,n}$ have the same bounded support property with a
+larger $C$, and satisfy the hypothesis with the $G_k$.
+Here multiplication by a fixed Laurent polynomial costs only
+a fixed increase of the cutoff, by taking a still larger truncation
+first. Thus it suffices to treat linearly independent $F_i$.
+
+Choose a fixed integer $L>C+3$. The finite family
+$x^aF_i$, $-L\le a\le L$, is independent over $\Q(y)$. Choose
+a square nonsingular minor of its coefficient matrix with determinant
+$D(y)\ne0$, using a finite list of $x$-degrees $r$. Split each
+$p_{i,n}$ into blocks $X^{aM}p_{ia,n}$ of width $M$, with
+$p_{ia,n}$ supported in $[0,M)$. Read the vanishing hypothesis at
+$rM+t$ for the selected rows, $0\le t<M$. Except within
+$O(|h|)$ of either boundary, the equations are exactly the
+coefficients at $t$ of the matrix product of this minor specialized
+at $y=X^h$ with the column of the $p_{ia,n}$. This follows by
+choosing $B$ sufficiently large for the finite list of rows.
+Each coefficient in the fixed truncation only shifts exponents by
+$O(|h|)$, so terms of other block degrees cannot contribute.
+The entries of that matrix product are supported in $[0,M)$
+enlarged by $O(|h|)$, hence are supported only at $O(|h|)$
+distance from $0$ or $M$. Multiplication by the adjugate preserves
+this conclusion. Therefore each $D(X^h)p_{i,n}$ is supported
+within $O(|h|)$ of the multiples of $M$.
+
+Split $D(X^h)p_{i,n}$ afresh into blocks centred at multiples of
+$M$, all now supported at offsets $O(|h|)$. The vanishing
+hypothesis is preserved by the multiplication. Read the same
+rows again. There is now no boundary loss, since all offsets in
+the matrix product are $O(|h|)=o(M)$. The entire product is
+zero. The same minor is invertible over $\Q(X)$ for large $n$,
+and all the columns lie within the original range $[-L,L]$.
+Thus every $p_{i,n}$ vanishes. This proves~\eqref{exact}.
+
+\subsection*{Conjugating the delayed update}
+
+Write $A_{n,r}=\mathcal A_{n+r-1}\circ\cdots\circ\mathcal A_n$ and
+$P_{n,r}=\Psi_{n+r-1}\circ\cdots\circ\Psi_n$, using the identity
+at $r=0$. Before specialization use the substitutions
+$x\mapsto x^{\ell^j},y\mapsto y^{\beta^j}$ at height $j$ above level
+$n$. We claim that matrices for
+\[
+                 M_r=P_{n,r}^{-1}\circ A_{n,r}
+\]
+can be chosen converging in the $x$-adic topology to a matrix $M_\infty$
+over $\Q[y,y^{-1}][[x]]$ with constant matrix the identity.
+All degree comparisons below use horizontal degree before multiplication
+by $Jc$, so the actual $x$-degree is $Jc$ times the displayed degree.
+
+Indeed $M_{r+1}=M_r N_r$ with $N_r$ the conjugate of
+$\Psi_{n+r}^{-1}\circ\mathcal A_{n+r}$ by $A_{n,r}$, in the order
+$A_{n,r}^{-1}\circ(\cdot)\circ A_{n,r}$. Before conjugation the
+middle map has the matrix
+\[
+              \begin{pmatrix}
+                \lambda & P-L\\
+                -\lambda E & \lambda D-E(P-L)
+              \end{pmatrix},
+\]
+up to a scalar, using the coefficients from level $n+r$.
+Normalize by $\lambda$. Here $P-L$ starts in degree
+$\gg\ell^r$, while $D-1$ and $E$ start in degrees at least
+$\ell^r$. The affine map $A_{n,r}$ has slope $\lambda^r$ and
+translation with lowest degree at least $-\alpha\ell^r$ for $r>0$.
+Conjugating, the upper-right error has degree at least
+$\min(\delta/\ell,1-2\alpha)\ell^r$, since $P-L$ there is
+unchanged up to multiplication by a sign except for terms from
+the other entries. The lower-left error has degree at least
+$\ell^r$, and diagonal errors have degrees at least
+$(1-\alpha)\ell^r$. These statements hold for $r=0$ too.
+The matrices are rational with denominators units at $x=0$,
+their constant denominators independent of $y$. This proves the
+claim, and the lower-left entry of every $M_r$ starts in degree
+at least one.
+
+Write the entries of $M_\infty$ as $A,B,C,D$ for this paragraph
+and write $K_n=U/V$ after specialization, where $U,V$ are Laurent
+polynomials of degree bounded in absolute value by $O(\ell^n)$
+and $V(0)\ne0$, with $V$ an ordinary polynomial. We have the formal
+specialized relation
+\begin{equation}\label{linear}
+            (AZ_n^*+B)V-(CZ_n^*+D)U=0
+\end{equation}
+in the truncation sense above. To see this, the approximated
+input $Z_{n+r}^*$ differs from $K_{n+r}$ only at exponents at least
+$J\delta C_{n+r-1}$. Each inverse step preserves this precision.
+Indeed after subtracting $L$, the input has order at least
+$-JT_{n+r-1}$ at the first such step, so the inverse denominator
+$\lambda D-E(\text{input}-L)$ has nonzero constant term.
+In fact the product with $E$ has positive horizontal degree at
+least $1-\alpha$, since $E$ starts at degree at least one.
+Subtracting two values of this inverse map therefore preserves
+the order of the difference. The same reasoning continues down
+to level $n$. Thus $M_r(Z_n^*)$ agrees with $K_n$ through
+any prescribed fixed cutoff times $\ell^n$ once $r$ is large
+enough. Its specialized matrix denominator at $Z_n^*$ is a unit,
+by the lower-left degree bound. For fixed such $r$, truncating the
+matrix entries of $M_r$ only costs the bounded shifts due to
+$U,V,Z_n^*$, by the rational specialization argument of
+Lemma~\ref{lift}. The matrices agree with $M_\infty$ through
+arbitrarily many fixed degrees for sufficiently large $r$.
+This proves~\eqref{linear} with no substitution into an infinite
+series.
+
+
+Apply~\eqref{exact} to the four entries of $M_\infty$, using the
+polynomials $Z_n^*V,V,-Z_n^*U,-U$. These have the required support
+bounds. We obtain an exact equality of the same form for every
+rational coefficient matrix $R_k$ in the expansion
+$M_\infty=\sum G_k R_k$. At least one $R_k$ is nonzero.
+For such a matrix its bottom row cannot vanish, by
+Lemma~\ref{trans} applied to the top row. Its bottom row paired
+with $(Z_n^*,1)$ is nonzero for the same reason. Hence
+\[
+                        K_n=[R_k](Z_n^*)
+\]
+for all sufficiently large $n$. All these fractional linear maps
+are the same over $\Q(x,y)$ by cross multiplication and
+Lemma~\ref{trans}. This common map is nonconstant. Otherwise
+each matrix would have its image on the same fixed line over
+$\Q(x,y)$, contradicting invertibility of $M_\infty$.
+Write it $R_j$, with $j$ the residue class of $n$ modulo $b_0$.
+
+\subsection*{The scalar recurrence}
+Use the cross product $S_n$ of the earlier scalar argument,
+always with rescaled argument $X^J$. Since $V_n=X^{z_n-T_n}K_n^{-1}$ with
+$z_n-T_n=w\beta^n$ before rescaling, $V_n$ is the product of a
+fixed monomial in $y$ and $K_n^{-1}$. It follows that
+\[
+                 S_n(X^J)=d_n(X)[H_j](Z_n^*)
+\]
+for some rational scalar $d_n\ne0$ and a nonzero vector $H_j$
+over $\Q[x^{\pm1},y^{\pm1},Z]$ of degree at most one in $Z$.
+Indeed use the vector $(0,V_n,1)$ and cross with the length
+column, then clear denominators and remove all common factors.
+For the next step
+\[
+ \operatorname{adj}(\mathcal B)^\top H_j(x,y,Z)
+        = F_j(x,y)\,H_{j+1}(x^\ell,y^\beta,\lambda Z+P_j(x,y)).
+\]
+To justify this, both vectors before taking the scalar factor
+are proportional after specialization by the exact additive
+update. All their minors have degree at most two in $Z$,
+so Lemma~\ref{trans} gives proportionality in the function field.
+The right-hand vector before multiplication has no nonunit common
+factor. Indeed the change of variables on $(\C^*)^2\times\C$
+is finite and surjective, being an affine polynomial
+automorphism over the torus followed by the finite power map.
+The common zero set of a primitive vector has codimension at
+least two, a property preserved by finite inverse image.
+Equivalently, one can check primitivity by first passing to
+$\Q(x,y)[Z]$, where substitution by a nonconstant linear polynomial
+and extension of coefficients preserve a Bezout identity. Any
+common factor left depends only on $x,y$ and is excluded by
+applying the earlier two-variable argument to the list of all
+coefficients, since the change $Z\mapsto\lambda Z+P_j$ is
+invertible over the Laurent ring.
+Thus the factor is polynomial in $Z$. The right-hand vector
+has degree exactly one in $Z$, since the fractional linear
+map is nonconstant and the length column has nonzero first
+coordinate. Therefore $F_j$ depends only on $x,y$.
+
+Consequently
+\[
+              d_{n+1}(X)=F_{n\bmod b_0}(X^{\ell^n},X^{\beta^n})d_n(X).
+\]
+Every exponent in $Z_n^*$ is divisible by $2^n$ for large $n$,
+since those in the rescaled $U_n$ are divisible by $Jg_n$
+and $JT_n$ is divisible by $2^n$. Hence the vector factor
+$[H_j](Z_n^*)$ is unchanged in the dyadic frequency comparison
+of the preceding scalar argument. Group factors through an even
+multiple of $b_0$ levels, starting at a sufficiently high multiple
+of that period. The two rates are still distinct positive powers
+of two. The fixed initial rational factor has only finitely many
+zeros and poles, so its translated ratio tends to one almost
+everywhere. Exactly the proof following~\eqref{scalar} gives a
+contradiction. This finishes the resonant case and the proof of
+Theorem~\ref{main}.
+
+
+\paragraph{Scope of the checks.}
+The proof is a research draft. The file \texttt{Dyadic.lean} checks selected identities, including
+the quotient update, recentering and affine conjugation. It also
+checks the persistence and integer gap arguments and numerical
+inequalities, with the structural estimates as hypotheses. The rank,
+formal series, asymptotic separation and spectral measure arguments
+remain written proofs.
+The result concerns three letters and dyadic constant image length.
+It does not settle the unrestricted discrepancy problem.
+
+\begin{thebibliography}{9}
+\bibitem{three} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Three.pdf}{A branching argument for three growing words}.
+\bibitem{torsion} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Torsion.pdf}{A polynomial test on every sampled word}.
+\bibitem{seven} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Seven.pdf}{Two different primes and seven-letter images}.
+\bibitem{boundary} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Boundary.pdf}{At the growth rate four}.
+\bibitem{perm} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/equal-eight/Permutation.pdf}{A permutation at one end of a substitution}.
+\bibitem{uniform} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/equal-eight/Uniform.pdf}{Propagating one coefficient in the size-eight calculation}.
+\bibitem{scalar} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/equal-eight/Scalar.pdf}{Two rates of dilation and a scalar product of masks}.
+\bibitem{singh} Dev Pratap Singh, \href{https://hexagonmath.org/2612.09297v1}{Sign sequences with square-root progression discrepancy: counts, local laws and a vector solution}.
+\end{thebibliography}
+\end{document}

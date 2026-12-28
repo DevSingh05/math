@@ -1,0 +1,169 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Moving cuts to absorb bounded length errors}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Moving cuts]{Moving cuts to absorb bounded length errors}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+At each level let there be a bounded number of nonempty words of
+signs, every word of the next level a concatenation of current
+words. Suppose a signing $x$ admits a tiling of a tail by the words
+of each level. Write $\ell_n$ for the column of word lengths.
+Suppose
+\[
+             H\ell_n=q_n^2 w_n+q_n v_n+O(1)
+\]
+with a fixed positive integer $H$, positive real $q_n$ tending to
+infinity with bounded successive ratios from above, uniformly bounded
+integer columns $w_n,v_n$ and $w_n$ strictly positive. The errors are
+bounded uniformly over all levels and all words. Then
+$\limsup_{d\to\infty}D_x(d)/\sqrt d=\infty$, where $D_x(d)$ is
+the supremum of absolute sums on all progressions of step $d$.
+\end{theorem}
+
+\begin{proof}
+Suppose $D_x(d)\le C\sqrt d$, enlarging the constant at the finitely
+many initial steps by splitting progressions. Pass to successive first
+doublings of $q_n$, so $2\le q_{n+1}/q_n\le M$ with $M$ fixed.
+Choose an expansion of each parent. The number of children is
+uniformly bounded by comparison of lengths.
+
+\paragraph{The graph of cuts.}
+Expand arbitrarily high words occurring in $x$ to all lower levels,
+recording the sign and at each level the tile label and position
+inside the tile. Take limits about their midpoints to obtain a
+nonempty shift space of two-sided marked sequences. More explicitly,
+at each fixed level the state alphabet is finite. Diagonal compactness
+gives a marked point, and the tiling and expansion conditions are
+closed at every finite level. Take a minimal subsystem of its orbit
+closure. All sign factors occur in $x$ and the sign projection
+is minimal. Use only the tiles and adjacent pairs occurring in
+this subsystem.
+
+At level $n$ make each letter an edge from its initial vertex to
+its terminal vertex. Identify the terminal vertex of $i$ with
+the initial vertex of $j$ for each occurring adjacency $ij$,
+taking the generated equivalence relation. This graph is strongly
+connected by minimality. Parent endpoints map to child endpoints
+by a function $F_n$ from level $n+1$ to $n$, since every occurring
+cut expands to an occurring cut. With $M_n$ the child-count matrix
+and $\partial_n b$ denoting terminal minus initial vertex values,
+\[
+              M_n\ell_n=\ell_{n+1},\qquad
+              M_n\partial_n b=\partial_{n+1}(b\circ F_n).
+\]
+Let $\pi_n$ be projection modulo vertex differences, in integer
+coordinates obtained by making the entries on a spanning tree zero.
+Only finitely many matrices occur. The induced matrices on the
+quotients also range over a finite list.
+
+For each $k$ the sign projection has a continuous phase modulo $2^k$
+by \cite[Section 1]{phase}. Once every tile is long enough to read
+the phase at an interior position, the starting phase of each
+tile is fixed by its label. These phases agree at all identified
+endpoints, by incrementing the phase through the tile. Hence
+$\pi_n\ell_n$ is divisible by $2^k$ for every sufficiently large $n$.
+
+\paragraph{The projected lengths.}
+Write $W_n=\pi_n w_n$, $V_n=\pi_n v_n$, $Y_n=H\pi_n\ell_n$.
+We have $W_n\ne0$ by taking a cycle sum. Every integer row
+annihilating $W_n,V_n$ from a fixed basis of annihilators gives
+a bounded integer on $Y_n$. The bases can be taken from a finite
+list. By the preceding divisibility those integers vanish on a tail.
+Thus $Y_n$ belongs to the rational span of $W_n,V_n$.
+
+If that span has rank one at a late level, then at the next
+level $Y_{n+1}$ belongs to one of finitely many rational lines,
+by the induced matrix identity. It is nonzero by positivity of
+lengths. Such a line must contain $W_{n+1}$ and $V_{n+1}$ for
+large $n$. Indeed an annihilating row gives a bounded expression
+$q_{n+1}^2 u+q_{n+1}v$ with $u,v$ from a finite list, so both
+vanish. We can therefore work on a tail of constant rank.
+
+In either case $M_n w_n=r_n w_{n+1}$ exactly for large $n$,
+where $r_n$ is from a finite positive rational list. Divide the
+length identity by $q_n^2$. The distance of $M_nw_n$ from the line
+through $w_{n+1}$ tends to zero, and the columns range over finite
+sets. In rank one write $Y_n=A_n W_n$. The positive numbers
+$A_n=q_n^2+O(q_n)$ have bounded denominators and
+$A_{n+1}=r_n A_n$. Hence the model lengths $A_nw_n$ have the
+required projected values and evolve exactly under the matrices.
+
+In rank two write $Y_n=A_n W_n+B_n V_n$. Then $A_n=q_n^2+O(1)$,
+$B_n=q_n+O(1)$, with bounded denominators by solving with two
+independent entries. Put $m_n=\sqrt{r_n}$. Comparing the original
+length columns gives $q_{n+1}=m_nq_n+O(1)$. Reducing their identity
+modulo the line of $w_{n+1}$, dividing by $q_n$ and using finiteness
+as above gives
+\[
+             M_n v_n=m_n v_{n+1}+c_n w_{n+1}.
+\]
+Independence implies $m_n,c_n$ are rational from fixed finite lists.
+Consequently $B_{n+1}=m_n B_n$ and
+$A_{n+1}=m_n^2 A_n+c_n B_n$. The model lengths
+$A_nw_n+B_n v_n$ again evolve exactly.
+
+The numbers $A_n/B_n$ have bounded denominators. Indeed each product
+of consecutive $m_n$ has bounded denominator since its square times
+the corresponding final $w$ column is integral, by multiplying the
+count matrices. Iterate
+\[
+          A_{n+1}/B_{n+1}=m_n A_n/B_n+c_n/m_n .
+\]
+All summands have denominators bounded by a fixed number and hence
+dividing one fixed common multiple. It follows that
+$A_n/B_n-B_n=O(1)$ belongs to a finite rational list.
+The model is therefore in the exact form with scale $B_n$ and
+vertical column $v_n+(A_n/B_n-B_n)w_n$. In rank one use scale
+$\sqrt{A_n}$ and zero vertical column. In both cases one fixed
+integer clears all denominators in the columns.
+
+\paragraph{Realizing the model.}
+Multiply both actual and model lengths by that fixed integer,
+remembering the initial factor $H$ in the actual lengths.
+The signing with each sign repeated this fixed total number of
+times still satisfies the square-root bound up to a constant, by
+splitting each progression according to its positions within the
+repeated signs. At the initial retained level the model minus
+the actual column is a vertex difference with integer potential,
+since it has zero projection. Add a constant to make the potential
+nonnegative and propagate it by composition with $F_n$. This gives
+the same difference at every subsequent level and keeps all
+potential values bounded.
+
+Start sufficiently late that these offsets are shorter than every
+tile. Move every cut to the right by its vertex potential.
+Exactly as in \cite{critical}, the new tile depends on the old
+letter and the following one, so use occurring pairs as labels.
+The first child of the following parent supplies the final pair
+in each expansion. Since the potentials propagate under the vertex
+maps, these adjusted words concatenate exactly from level to level.
+They have the model lengths. The adjusted signing is the repeated sign
+projection of a point in the minimal marked subsystem. Its positive
+half has the required tail tilings at every retained level.
+The real-scale extension in
+\cite[Section 6]{flex} now gives the contradiction.
+\end{proof}
+
+\begin{thebibliography}{3}
+\bibitem{phase} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}
+{How much of a sign word remains unknown after one is told the entire dyadic phase?}
+\bibitem{critical} Dev Pratap Singh, \href{Critical.pdf}{A two-rate obstruction for sign substitutions at the square-root threshold}.
+\bibitem{flex} Dev Pratap Singh, \href{Flexible.pdf}{Changing the rule at every scale in the critical length problem}.
+\end{thebibliography}
+\end{document}

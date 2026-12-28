@@ -1,0 +1,631 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.10in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Sign codings of arbitrary stationary Gaussian processes}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Sign codings of Gaussian processes]{Sign codings of arbitrary stationary Gaussian processes and square-root progression discrepancy}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+A fixed sign rule reading the entire path of a stationary Gaussian process cannot meet the square-root progression bound, even in mean square. We make no regularity assumption on the Gaussian spectral type. We first locate two scales at which one spectral coordinate branches. Rotation of just these Gaussian directions forces high Hermite degrees in the selected coordinates. Conditional on fine spectral cells, a local limit estimate makes their sum see many rational grids. Small-denominator holes in this argument are covered by a different part of the same test.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let $G$ be a real, jointly stationary Gaussian process indexed by $\Z$,
+with one or countably many coordinates per time. Write $S$ for shift.
+For any measurable $f$ of the full two-sided path, taking values
+in $\{-1,1\}$, put $X_j=f(S^jG)$.
+
+\begin{theorem}\label{main}
+One has
+\[
+        \sup_{q,m\ge1}\frac1q\,\E
+             \left|\sum_{j=0}^{m-1}X_{jq}\right|^2=\infty.
+\]
+For almost every path, with no ergodicity assumption,
+\[
+     \limsup_{q\to\infty}\frac{D_X(q)}{\sqrt q}=\infty,
+ \qquad D_X(q)=\sup_{a\in\Z,\ m\ge1}
+          \left|\sum_{j=0}^{m-1}X_{a+jq}\right|.
+\]
+\end{theorem}
+
+We prove the first assertion for any measurable real $f$ with finite
+range and $\E f^2>0$. For the sign assertion consider the invariant
+event that $D_X(q)\le C\sqrt q$ for all $q$. If this event had
+positive probability, multiplying $f$ by its indicator would give
+a nonzero finite-valued function violating the extended first
+assertion. Take a countable union over integer $C$. Any bound
+at all sufficiently large steps also bounds each remaining step,
+since $D_X(q)\le hD_X(hq)$ for positive integers $h$.
+One-sided samples give the same conclusion by recurrence. Indeed
+every sign pattern with positive probability recurs at unbounded
+positive times from almost every point of its cylinder, and
+there are only countably many finite patterns and shifts.
+
+The earlier Gaussian-channel and thin-spectrum arguments
+\cite{channel,dust} prove stronger orthogonality conclusions with
+additional assumptions. Theorem~\ref{main} addresses sign outputs
+themselves for arbitrary Gaussian spectra. It does not assert
+orthogonality for general bounded outputs or solve the unrestricted
+case of Erd\H{o}s problem 177.
+
+\section{Spectral coordinates and a rotation of selected directions}
+
+Write $\T=\R/\Z$, $\|t\|=\dd(t,\Z)$ and $\e(t)=\exp(2\pi i t)$.
+Suppose that for some finite-valued real function $f$, normalized
+by $\E f^2=1$, the first supremum in Theorem~\ref{main} is at most $C$.
+The coordinate spectral probability $\mu$ given by
+$\widehat\mu(j)=\E X_0 X_j$ satisfies
+\begin{equation}\label{inv}
+              \int_\T\|qt\|^{-2}\,d\mu(t)\le 2\pi^2 Cq
+                      \qquad(q\ge1).
+\end{equation}
+Indeed average the squares of the geometric sums over lengths and
+use Fatou. The pointwise limit is $2/|1-\e(qt)|^2$ off the poles
+and infinite at the poles. Every arc of length $u\le1$ therefore
+has mass $O_C(\sqrt u)$. At one point of the arc take
+$1\le q\le\lceil u^{-1/2}\rceil$ with $\|qt\|\le\sqrt u$ by
+Dirichlet approximation. Then $\|qt\|\le3\sqrt u$ throughout.
+In particular $\mu$ has no atoms.
+
+Here are the facts about Gaussian spectral coordinates used below.
+The real Hilbert space of centered Gaussian linear coordinates and
+their $L^2$ limits carries an orthogonal shift. If this space is zero,
+the function is constant, already impossible. Otherwise choose a
+symmetric spectral probability $\sigma$ dominating its spectral type,
+by taking a weighted sum of spectral probabilities of a countable
+real orthonormal basis. There exist finite measures $\rho_n$ on
+$\T^n$, $n\ge1$, symmetric under permutations and simultaneous
+negation, with
+\begin{equation}\label{rho}
+  \rho_n\ll\sigma^{\otimes n},\qquad
+  \mu=\sum_{n\ge1}(\Sigma_n)_*\rho_n,
+  \qquad \Sigma_n(t)=t_1+\cdots+t_n\pmod1 .
+\end{equation}
+For any symmetric Borel set $A\subseteq\T$ set
+$N_A(t)=\#\{j:t_j\in A\}$. For $k\ge1$,
+\begin{equation}\label{strong}
+ \sum_n\rho_n\{N_A> k\}
+     \gg_f k^{-1/2}\sum_n\rho_n\{N_A\ge1\}.
+\end{equation}
+
+We give the details. The orthogonal decomposition of Gaussian
+$L^2$ into Hermite degrees identifies degree $n$ with the symmetric
+Hilbert tensor power of the Gaussian linear space. For a real
+unit vector $v$ the tensor $v^{\otimes n}$ corresponds to the
+normalized $n$th Hermite polynomial of its standard normal.
+This is an isometry by the Hermite generating function, since
+the inner product of two such polynomials is $\langle v,w\rangle^n$.
+Polarization and completeness of the Hermite products on finite
+standard Gaussian vectors, followed by finite-coordinate approximation,
+give the decomposition. It intertwines the shifts and all orthogonal
+changes of Gaussian variables. Complexify the linear space and take
+the product of its spectral resolutions on the $n$ tensor factors.
+The scalar spectral measure of the degree-$n$ vector of $f$ for this
+product resolution is $\rho_n$. Domination by the product probability
+follows first for simple tensors and then by density. Realness
+and symmetry of the tensor give the stated symmetries. The diagonal
+shift multiplies by $\e(\Sigma_n)$, which proves~\eqref{rho} since
+the constant component is zero by atomlessness.
+
+For symmetric $A$ its spectral projection acts on the real space.
+Rotate that subspace by an angle $s$ into an independent copy,
+leaving its orthogonal complement fixed. This is done simultaneously
+on any countable orthonormal basis using independent standard
+normals. The values $f_s$ have the original finite range, with
+\[
+  \E f_s f_t =\sum_n\int(\cos(s-t))^{N_A}\,d\rho_n .
+\]
+This follows again by the Hermite identity since the cross-covariance
+acts by $\cos(s-t)$ on the selected subspace and by one elsewhere.
+Let $K$ be the square of the ratio of the largest to the smallest
+positive distance in the range of $f$. A constant function has already
+been excluded. For $F(t)=1-\E f_0f_t=\tfrac12\E(f_0-f_t)^2$,
+one has
+\[
+                      F(jt)\le K j F(t)\qquad(j\in\N).
+\]
+Indeed disagreement of the endpoints requires at least one
+disagreement on the chain, and each link has the same expected
+squared difference. This is a finite-range form of the rotation
+argument in \cite{price}.
+
+Fix an integer $b\ge4K$ and put $t=1/(b\sqrt k)$.
+For $j=\lceil\sqrt k\rceil$ we have $1/b\le jt\le2/b$,
+so $F(jt)\ge(1-e^{-1/(2b^2)})\sum_n\rho_n\{N_A\ge1\}$.
+For $1\le a\le k$,
+\[
+  1-\cos^a(bt)\ge1-e^{-ab^2t^2/2}\ge ab^2t^2/4,\qquad
+             1-\cos^a(t)\le at^2/2.
+\]
+Thus
+\[
+ Kb F(t)\ge F(bt)\ge
+       \tfrac12 b^2\left(F(t)-\sum_n\rho_n\{N_A>k\}\right).
+\]
+This gives~\eqref{strong}, uniformly in $A$.
+
+\section{Locating two scales of branching}
+
+Use half-open dyadic intervals in $[0,1)$ and write $H_s(\nu)$
+for the entropy in bits of the partition into $2^s$ such intervals
+under a probability $\nu$. Fix $m$ with $\rho_m(\T^m)>0$,
+normalize $\rho_m$ to a probability, and let $\eta$ be its first
+marginal. By symmetry all $m$ marginals agree. We have
+\begin{equation}\label{entropy}
+                H_s(\eta)\ge c s-O(1),\qquad c>0.
+\end{equation}
+Indeed the sum modulo one of the $m$ coordinates has mass $O(2^{-s/2})$
+on every cell by~\eqref{rho} and the arc estimate. Thus its entropy
+is at least $s/2-O(1)$. Given the $m$ cell labels, the sum has
+at most $m+1$ possible labels. Subadditivity gives~\eqref{entropy}.
+
+We may replace $\eta$ by its normalized nonatomic part. This part
+has positive mass and still satisfies~\eqref{entropy}, with possibly
+different constants. Indeed a purely atomic probability has
+$H_s=o(s)$ by first restricting to finitely many atoms carrying all
+but arbitrarily small mass. Entropy of a two-component mixture
+is at most the weighted average plus one bit.
+Write $\eta$ henceforth for the normalized nonatomic part. It is
+symmetric and satisfies
+\begin{equation}\label{select}
+   \sum_n\rho_n\{N_A\ge1\}\ge c_0\eta(A),\qquad c_0>0.
+\end{equation}
+Put $\tau=(\eta+\sigma)/2$. This probability still supplies
+$\rho_n\ll\tau^{\otimes n}$.
+
+For a point $x$ drawn from $\eta$, let $v_s(x)$ be the variance of
+the conditional law of $\eta$ in its level-$s$ cell, rescaled to
+the unit interval. Define it arbitrarily on null cells. We claim
+there is $b>0$ with
+\begin{equation}\label{var}
+  \liminf_{N\to\infty}N^{-1}\sum_{s<N}\int v_s\,d\eta>b .
+\end{equation}
+For an integer $L$ subdivide each cell into $2^L$ equal subcells.
+Inside a cell the conditional chance of being farther than $2^{-L}$
+from the rescaled mean is at most $2^{2L}v_s$ by Chebyshev.
+Otherwise there are at most four possible subcells. By recording
+the exceptional event and then the subcell,
+\[
+ H_{s+L}(\eta)-H_s(\eta)\le 3+L2^{2L}\int v_s\,d\eta .
+\]
+Sum over $0\le s<N$. The left side is at least
+$L H_N(\eta)-L^2$ for $N>L$. Take $L$ fixed with $Lc>4$.
+
+It follows that for arbitrarily large integers $l$ one has,
+for arbitrarily large $s$ at each such $l$,
+\begin{equation}\label{double}
+                    \int v_s v_{s+l}\,d\eta\ge b_1>0,
+\end{equation}
+where $b_1$ is independent of $l,s$. To see this, take a large
+integer $J$ and average $J^{-1}\sum_{i<J} v_{s+i}$ over $s<N$ and
+$\eta$, then square and use Jensen. The mean of its square is
+at least $b^2$ for large $N$. Pairs $(i,j)$ with
+$|i-j|<b^2 J/8$ account for at most $b^2/2$ since $v_s\le1$.
+There are finitely many pairs for fixed $J$, so at least one of
+the remaining pairs gives the required bound with $b_1=b^2/4$
+for unbounded $s$. Increase $J$.
+
+Set $T=2^l$. At each good pair $s,l$ in~\eqref{double} we can
+select a symmetric union $A_s$ of open level-$s$ cells with
+$\eta(A_s)\ge b_2>0$ having the following properties. In each
+selected cell $I$, let $X$ have the conditional law of $\tau$ on
+$I$ rescaled to $(0,1)$. Then
+\begin{equation}\label{split}
+    \Var X\ge b_3,\qquad
+    \E\big[(X-X')^2\mathbf1_{\{|X-X'|\le1/T\}}\big]\ge b_3/T^3
+\end{equation}
+for an independent copy $X'$, with $b_3>0$ fixed.
+
+Indeed, on cells of total $\eta$-mass $\gg1$, both $v_s$ and the
+conditional average of $v_{s+l}$ are at least $b_1/2$,
+by~\eqref{double}. Endpoints have $\eta$-mass zero. We can
+require in addition that $\eta(I)/(2\tau(I))$ exceed a fixed
+small positive number, since the discarded cells then have
+arbitrarily small $\eta$-mass. All conditions are symmetric under
+negation. The conditional law of $\tau$ dominates a fixed positive
+multiple of that of $\eta$. Use the identity for variance as half
+the mean squared difference for two independent copies.
+For the second assertion take both samples in the same one of the
+$T$ subcells. With $p_i$ their conditional $\eta$-probabilities
+and $w_i$ their rescaled variances, $0\le w_i\le1$ and
+$\sum p_i w_i\ge b_1/2$. The contribution for $\eta$ is
+\[
+        2T^{-2}\sum_i p_i^2 w_i
+          \ge 2T^{-3}\left(\sum_i p_iw_i\right)^2 .
+\]
+This proves~\eqref{split}.
+
+
+\section{What the selected directions contribute}
+
+Take $k=\lceil T^{7/2}\rceil$ and $B=T^{15/32}$.
+These exponents will make $k/T^3$, $T/B^2$, and $B^4/\sqrt k$
+all grow by a power of $T$.
+
+\begin{lemma}\label{llt}
+Let $X_1,\dots,X_k$ be independent, each supported in $[0,1]$
+and satisfying~\eqref{split}. Put $L=\sum_j(X_j-\E X_j)$.
+There are constants $A,c>0$ such that for all large $T$ and
+$|x|\le\sqrt k$,
+\[
+                         \PP(|L-x|\le A/T)\ge c/(T\sqrt k).
+\]
+The constants may depend on $b_3$ and the assertion is uniform over
+the laws in the lemma.
+\end{lemma}
+\begin{proof}
+Use the Fourier transform $\widehat g(u)=\int g(x)\e(-ux)\,dx$.
+Take a real Schwartz function $g$ with Fourier transform supported on
+$[-1/2,1/2]$, $\int g>0$, and $g\le\mathbf1_{[-A,A]}$.
+For example, take the square of the inverse Fourier transform of a
+nonzero smooth real even bump supported in $[-1/4,1/4]$, multiply by
+$1-x^2/A^2$ for sufficiently large $A$, and scale down.
+
+Let $\Phi(u)=\E\e(uL)$ and $V=\sum_j\Var(X_j)$. For the uncentered
+single-coordinate characteristic function $\phi$,
+\[
+ 1-|\phi(u)|^2=\E\left(1-\cos(2\pi u(X-X'))\right).
+\]
+For $|u|\le1/2$ this is $\gg u^2$ by the variance lower bound,
+and for $1/2\le|u|\le T/2$ it is $\gg T^{-3}$ by restricting
+to $|X-X'|\le1/T$. Consequently
+\[
+ |\Phi(u)|\le
+ \begin{cases}
+  \exp(-c_1ku^2), & |u|\le1/2,\\
+  \exp(-c_1 k/T^3), & 1/2\le|u|\le T/2 .
+ \end{cases}
+\]
+For fixed bounded $v$, the second-order Taylor expansion, with
+third-order remainder uniform by boundedness, gives
+\[
+ \Phi(v/\sqrt V)=\exp(-2\pi^2 v^2)+o(1).
+\]
+Indeed the error in the logarithm is $O(k|v|^3/V^{3/2})$ and
+$b_3 k\le V\le k$. By Fourier inversion,
+\[
+ T\sqrt V\,\E g(T(L-x))
+    =\int_{\R}\widehat g(v/(T\sqrt V))\Phi(v/\sqrt V)
+                        \e(-vx/\sqrt V)\,dv .
+\]
+On $|v|\le\sqrt V/2$ the integrand is bounded by a fixed integrable
+Gaussian. Outside, the absolute integral is
+$O(T\sqrt V\exp(-c_1 k/T^3))=o(1)$. The display thus equals
+\[
+      \widehat g(0)(2\pi)^{-1/2}\exp(-x^2/(2V))+o(1)
+\]
+uniformly in $x$. In the stated range the leading expression is
+bounded below by a positive constant. The pointwise minorization
+gives the result.
+\end{proof}
+
+Let $r=2^{-s}$ and put
+\[
+       W=r\sqrt k,\qquad Q=W^{-1/2},\qquad \epsilon=A r/T .
+\]
+We shall take $s$ arbitrarily large after fixing $T$. Assume $Q>2B$.
+On $\T$ define the truncated test
+\begin{equation}\label{test}
+ H(t)=\min\left(T^8,\sum_{1\le q\le BQ}
+       \frac{\min(1,(Bq/Q)^2)}{q^2}
+       \min\big(\|qt\|^{-2},(q\epsilon)^{-2}\big)\right).
+\end{equation}
+The constant cutoff matters in passing to fine spectral cells.
+From~\eqref{inv},
+\begin{equation}\label{upper}
+ \int H\,d\mu\ll_C\sum_{q\le BQ}\frac{\min(1,(Bq/Q)^2)}q
+                       \ll_C 1+\log T .
+\end{equation}
+
+\begin{lemma}\label{lattice}
+For $L$ as in Lemma~\ref{llt} and any real $t_0$ one has, for all
+large $T$,
+\[
+      \E H(t_0+rL)\gg
+       \min\left(B^4,\frac{\sqrt k T}{B^2}\right)
+                   \ge \sqrt k T^{1/16}/2.
+\]
+\end{lemma}
+\begin{proof}
+Use the unimodular lattice
+\[
+        (q/Q,\ Q(qt_0-a)),\qquad (q,a)\in\Z^2,
+\]
+and let $\lambda$ be the length of a shortest nonzero vector.
+Fix $C_1=64$. If $\lambda\le C_1/B$, sign reversal gives integers
+$1\le q\le C_1Q/B$, $a$, with $|qt_0-a|\le C_1/(BQ)$.
+On the event $|L|\le\sqrt k$, of probability at least $3/4$ by
+$\Var L\le k/4$, we have
+\[
+        \|q(t_0+rL)\|\le2C_1/(BQ),\qquad q\epsilon\le C_1/(BQ).
+\]
+The $q$th summand in~\eqref{test} is at least
+\[
+       \frac{B^2}{C_1^2 Q^2}\frac{B^2Q^2}{4C_1^2}.
+\]
+The cutoff does not affect this lower bound.
+
+Otherwise $\lambda>C_1/B$. Also $\lambda\le3$ by Dirichlet's
+approximation with $\lfloor Q\rfloor$ denominators.
+Complete a shortest vector to a lattice basis, possible because
+it is primitive. Subtract a multiple of the first vector from
+the second so that the component along the first has magnitude
+at most $\lambda/2$. Its perpendicular component has magnitude
+$1/\lambda$. The diameter of the resulting fundamental
+parallelogram is at most $3\lambda/2+1/\lambda<B/16$ for
+large $B$. Thus the rectangle
+\[
+           [B/2,B]\times[-B/2,B/2]
+\]
+contains at least $c_2 B^2$ lattice points for an absolute
+$c_2>0$, by tiling its interior shrunken by $B/16$ on each side.
+Choose $\lfloor c_2 B^2\rfloor$ such points. They have distinct
+positive denominators since $B<Q$, and
+\[
+      BQ/2\le q\le BQ,\qquad |t_0-a/q|\le Q^{-2}=W .
+\]
+
+For each such point, by Lemma~\ref{llt}, the event
+$|t_0+rL-a/q|\le\epsilon$ has probability at least $c/(T\sqrt k)$.
+On that event the corresponding summand in~\eqref{test} is at least
+\[
+             (BQ)^{-4}\epsilon^{-2}
+                      =k T^2/(A^2 B^4).
+\]
+Even the sum of these lower bounds over every chosen point is
+less than $T^8$. Hence the test dominates their sum with the
+event indicators attached, without a disjointness assumption.
+Taking expectations proves the other lower bound.
+\end{proof}
+
+
+\section{Passing from finite cells to the Gaussian rule}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the unbounded sequence of choices $T=2^l$ of Section~3
+and their arbitrarily fine good partitions of level $s$,
+\eqref{strong} and~\eqref{select} give
+\[
+        \sum_{n\ge1}\rho_n\{N_{A_s}>k\}\ge c_3/\sqrt k
+\]
+with $c_3>0$ independent of both scales. Fix such a $T$ first.
+Choose $N=N(T)$ so that $\sum_{n>N}\rho_n(\T^n)<c_3/(2\sqrt k)$.
+Thus at least $c_3/(2\sqrt k)$ of the mass in this display is at
+orders at most $N$, uniformly in the choice of the good level $s$.
+
+Use the partition of $\T$ into open dyadic cells of level $s$ and
+their endpoints separately as singletons. For each $n\le N$,
+replace $\rho_n$ by $\rho_{n,s}$ whose density relative to
+$\tau^{\otimes n}$ is the average of the original density on each
+product cell. These partitions increase and generate the Borel
+field. The new measures converge to the originals in total variation,
+by $L^1$ martingale convergence. They give exactly the same mass to
+$\{N_{A_s}>k\}$ as before.
+
+Within any product cell with more than $k$ selected coordinates,
+choose the first $k$ of them and fix all other coordinates. Under
+the new measure the $k$ chosen coordinates are independent with
+their respective conditional laws from $\tau$. Thus the sum of all
+coordinates is of the form $t_0+rL$ modulo one, with the means
+absorbed into $t_0$ and~\eqref{split} holding for each rescaled
+variable. Lemma~\ref{lattice} gives
+\[
+       \sum_{n\le N}\int H(\Sigma_n(t))\,d\rho_{n,s}(t)
+              \gg \sqrt k T^{1/16}\cdot \frac1{\sqrt k}
+               = T^{1/16}.
+\]
+Here the test itself depends on $s$ but is bounded by $T^8$,
+independently of $s$. Thus replacing the finitely many $\rho_{n,s}$
+by $\rho_n$ costs $o_{s\to\infty}(1)$ with $T$ fixed. Taking a
+sufficiently large good $s$ and using~\eqref{rho} and positivity gives
+\[
+                  \int H\,d\mu\gg T^{1/16}.
+\]
+This contradicts~\eqref{upper} for arbitrarily large $T$.
+\end{proof}
+
+\paragraph{Why both scales are needed.}
+A single variance estimate controls frequencies near zero in the
+local limit calculation. It would allow the selected coordinates
+to be nearly lattice-valued at intermediate frequencies.
+The second scale permits smoothing below the width of a single
+coordinate. The finite range is used to force enough mass in
+high degrees even when the chosen Gaussian subspace varies with
+the partition. Without this property the argument need not apply
+to bounded real functions.
+
+
+\section{A finite-horizon consequence}
+
+\begin{theorem}\label{finite}
+Suppose $f$ has finite real range and unit mean square. If its
+spectral measure gives every arc of length $u$ mass $O(u^\alpha)$
+for some $\alpha>0$, then
+\[
+ \lim_{M\to\infty}
+ \frac1{M\log M}\sum_{q=1}^{M}\frac1{q^2}\sum_{j=1}^{M}
+               \E\left|\sum_{i=0}^{j-1} X_{iq}\right|^2=\infty .
+\]
+In particular the conclusion holds under any uniform bound
+$\|\sum_{i=0}^{j-1}X_{iq}\|_{L^2}\ll q^{1-\xi}$ for $0<\xi<1$,
+since the Fatou and Dirichlet arguments of Section~2 then give
+the arc estimate with $\alpha=\xi$.
+\end{theorem}
+\begin{proof}
+Use the proof above with $\alpha$ in place of the exponent $1/2$
+in the arc estimate. That is its only use through~\eqref{split}.
+For every sufficiently large integer $J$ and every sufficiently
+large $N$ depending on $J$, there is a single
+$l\in[b^2 J/8,J]$ for which at least $c_4 N$ values of
+$s\in[0,N+J)$ satisfy~\eqref{double}, with $c_4>0$ independent
+of $J,N$. Indeed in its proof some pair of separated indices has
+average product integral at least $b^2/2$. Since $0\le v_s\le1$,
+at least $b^2 N/4$ of the individual integrals are at least $b^2/4$.
+This is a finite-scale assertion, independent of the subsequent choices
+of $T$ and $k$.
+
+Take $N=\lfloor(\log_2 M)/2\rfloor$. For any fixed $J$ the possible
+$T=2^l$ form a finite set. Thus for at least $c_4 N/2$ good levels,
+using the same $T$ for all of them, the lower bound of Section~5
+applies once $M$ is sufficiently large. Indeed the threshold on
+$s$ in the total variation approximation may be taken to be the
+maximum over that finite set. Also $BQ\le M$ and
+$\epsilon^{-1}=T2^s/A\le M$.
+
+The geometric sum estimate
+\[
+ \min(M^2,\|u\|^{-2})\ll\frac1M\sum_{j=1}^M
+                   \left|\sum_{i<j}\e(iu)\right|^2
+\]
+follows for $\|u\|\le1/M$ by taking $j\le M/2$ and bounding the
+modulus below by $2j/\pi$. Otherwise the mean of
+$\sin^2(\pi ju)$ is at least $1/4$ by summing a geometric progression.
+We may take $M\ge2$. For fixed $q$ the sum over $s$ of the weights
+$\mathbf1_{q\le BQ}\min(1,(Bq/Q)^2)$ is $O(1+\log B)$, since
+$Q=2^{s/2} k^{-1/4}$ and only $q/B\le Q\le Bq$ contribute
+with weight one. Summing the lower bounds on $\int H\,d\mu$ over
+the good levels therefore gives
+\[
+ N T^{1/16}\ll (1+\log B)\frac1M
+      \sum_{q=1}^M q^{-2}\sum_{j=1}^M
+          \E\left|\sum_{i=0}^{j-1}X_{iq}\right|^2 .
+\]
+Since $T\ge2^{b^2J/8}$ the limit inferior in the theorem tends
+beyond all bounds as $J$ increases.
+\end{proof}
+
+\section{Independent auxiliary systems}
+
+\begin{corollary}\label{extra}
+The sign exclusion in Theorem~\ref{main} remains true if the coding
+also reads an independent stationary system with pure point spectrum.
+More generally it remains true if, for some fixed nonempty finite
+set of primes $S_0$, every spectral measure of the auxiliary
+system restricts to a purely atomic measure on any transversal
+of $\Z[1/\prod_{p\in S_0}p]/\Z$. In particular one can take arbitrary
+measurable affine automorphisms of a compact metrizable group driven
+by a finite-prime odometer, in product Haar measure, by \cite{labels}.
+\end{corollary}
+
+A transversal means a Borel set meeting each coset of the indicated
+subgroup in at most one point. All systems here have separable
+$L^2$ and invertible measure-preserving transformations.
+\begin{proof}
+Again it suffices to exclude a nonzero finite-valued real output of
+mean square one under~\eqref{inv}. For a pure point auxiliary
+system, expand into the joint Hilbert space of each Hermite degree
+and each auxiliary eigenspace. In~\eqref{rho} the input measures
+can now have an extra coordinate $\theta_0$ in a countable set,
+the auxiliary frequency. More precisely,
+\[
+ \rho_n\ll \nu\otimes\sigma^{\otimes n},\qquad
+ \Sigma_n(\theta)=\theta_0+\cdots+\theta_n,
+\]
+where $\nu$ gives positive probability to each auxiliary frequency.
+Degree zero is absent by atomlessness. The rotation inequality
+\eqref{strong} is unchanged with $N_A$ counting only the Gaussian
+coordinates, since the auxiliary argument is held fixed. In the
+entropy bound~\eqref{entropy} simply take one positive-mass summand
+with a fixed degree and a fixed auxiliary frequency, which translates
+its spectral measure. This supplies the same symmetric $\eta$ after
+averaging with its reflection, since the negative frequency summand
+is its conjugate. In the approximation step of Section~5 leave
+$\theta_0$ fully observed. The $\sigma$ to $\tau$ change and
+martingale convergence apply as before. This proves the first case.
+
+For the general auxiliary system, the finite-prime theorem of
+\cite[Theorem 19.1]{count} places $\mu$ on a countable union $E$
+of transversals. Decompose the auxiliary space into its pure point
+part and its orthogonal complement. On the complement all spectral
+measures give mass zero to every translate of $E$. Thus every tensor
+of a Gaussian observable with a vector in this complement has
+spectral measure giving zero mass to $E$, by convolution.
+By linearity and density its entire closed span is killed by the
+spectral projection of $E$. Our output therefore lies in the product
+of the Gaussian space and the auxiliary pure point part.
+This part is itself the $L^2$ of a factor. Indeed bounded
+eigenfunctions are closed under products and conjugation, include
+the constants, and span a dense subspace of the pure point part,
+using truncation in modulus for unbounded eigenfunctions.
+Apply the first case.
+\end{proof}
+
+
+
+\begin{corollary}\label{distance}
+Almost surely every fixed $C>0$ requires changing a positive
+proportion of the signs in a long prefix of $X$ to obtain a word
+satisfying $D(q)\le C\sqrt q$ internally. More precisely, there
+are $\delta>0$ and $N_0$ such that every such competing word of
+length $N\ge N_0$ differs from the prefix at at least $\delta N$
+sites. Both constants can depend on $C$ and the path. Under ergodicity
+$\delta$ may be chosen independently of the path.
+\end{corollary}
+\begin{proof}
+For each $q,m\ge1$ the squared sum of $m$ signs at step $q$,
+averaged over all starts in $[0,N)$, tends almost surely to its
+conditional expectation $A(q,m)$ given the invariant field.
+These convergences hold simultaneously by countability.
+Almost surely $\sup_{q,m} A(q,m)/q=\infty$, since on a
+positive-probability invariant event with common upper bound,
+multiplying $f$ by its indicator would contradict the
+finite-range version of Theorem~\ref{main}.
+
+Take any witness with $A(q,m)>C^2 q$. Restriction to internal
+starts costs $o(1)$ in the average with denominator $N$. For a
+competing sign word the absolute difference between the two
+squared sums on any progression is at most $4m$ times the number
+of changes there. Each site belongs to at most $m$ of these
+progressions. Thus the lower limit of the proportion of changes
+is at least $(A(q,m)-C^2 q)/(4m^2)>0$, uniformly over the competing
+words. Under ergodicity $A(q,m)$ is constant almost surely for
+each pair. The argument also applies under the hypotheses of
+Corollary~\ref{extra}.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}
+{Sign sequences with square-root progression discrepancy}, Section 19,
+including the earlier finite-prime approach of Cinna Davis.
+\bibitem{labels} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/joint/Labels.pdf}
+{A recurrence obstruction for permuted Fourier coordinates}.
+\bibitem{channel} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Channels.pdf}
+{Arithmetic restrictions on Gaussian channels in sign sequences}.
+\bibitem{dust} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Dust.pdf}
+{Gaussian inputs with very thin spectra}.
+\bibitem{price} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Price.pdf}
+{How much does rounding cost on arithmetic progressions?},
+Section 2, using the rotation argument of Guy Kindler and Ryan
+O'Donnell.
+\end{thebibliography}
+\end{document}

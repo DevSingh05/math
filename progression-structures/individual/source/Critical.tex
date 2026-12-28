@@ -1,0 +1,661 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A two-rate obstruction for sign substitutions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Two rates]{A two-rate obstruction for sign substitutions\\ at the square-root threshold}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Suppose the lengths of substituted sign words have two rates of
+growth, $m^{2n}$ and $m^n$, up to passage to a power and removal
+of finitely many initial levels. We rule out a square-root bound for
+arithmetic progression discrepancy. The alphabet is arbitrary and
+both length coefficients can vary with the letter. At the critical
+rate a hypothetical bound forces atomic conditional measures on
+the vertical circles of a two-dimensional spectral limit. In contrast,
+the substitution gives a uniformly bounded dimension for a related
+family of measures conditioned on the horizontal past. A rank argument
+using vertical translations separates these two conclusions.
+\end{abstract}
+\maketitle
+
+\section{The length test}
+
+Fix a primitive substitution $\tau$ on $r$ letters. Write $M$ for
+its matrix of letter counts, with the replacement of each letter as
+a row. Code each letter by a nonempty word of signs and denote the
+coded images of $\tau^n$ by $W_{n,i}$, $1\le i\le r$. Their lengths
+form a column $\ell_n=M^n\ell_0$. Suppose a one-sided signing $a$
+can be tiled on a tail by these words at each level. Both the tail
+and the tiling may depend on the level. Put
+\[
+       D_a(d)=\sup_{b\ge0,\,l\ge1}
+                   \left|\sum_{j=0}^{l-1} a_{b+jd}\right|.
+\]
+
+\begin{theorem}\label{main}
+Suppose for integers $H\ge1$, $m\ge2$ and integer columns $w,v$,
+all $w_i>0$, one has
+\begin{equation}\label{rates}
+       H\ell_n=m^{2n}w+m^n v \qquad(n\ge0).
+\end{equation}
+Then
+\[
+                    \limsup_{d\to\infty}D_a(d)/\sqrt d=\infty .
+\]
+It suffices for the length relation to hold on any infinite
+arithmetic progression of levels, indexed afresh starting at zero.
+\end{theorem}
+
+Indeed on such a progression one can change the starting words
+and use a power of the substitution. For the full sequence of levels,
+\eqref{rates} is equivalent to the check at $n=0$ together with
+$Mw=m^2w$ and $Mv=mv$. In particular a second eigenvalue $-m$
+is also allowed by taking even levels. There is no assumption that
+the two columns are independent.
+
+The earlier \href{https://devsingh05.github.io/math/progression-structures/Boundary.pdf}{vertical displacement argument}
+uses the case of constant $w$ and a value of $v$ assumed by only
+one letter. The approach below allows repeated displacement values
+and unequal horizontal weights. It also avoids the enumeration
+in the critical three-letter case of growth rate four.
+
+\begin{corollary}
+A primitive three-letter substitution of Perron root four with any
+nonempty sign-word coding cannot satisfy the square-root bound.
+\end{corollary}
+\begin{proof}
+Under such a bound the reduction in
+\cite{Three,Subdivision} gives eigenvalues $4,\beta,0$ with
+$\beta=\pm2$. For clarity, the two nonzero eigenvalues are distinct
+integers and the lengths have the form $4^n w'+\beta^n v'$ with
+rational columns and $w'>0$ after the zero eigenvalue drops out.
+If $v'=0$, use $v=0$. Otherwise entrywise divisibility by $2^n$
+up to a fixed factor forces $\beta$ even. Clear denominators and
+apply Theorem~\ref{main} at even levels starting with level two.
+\end{proof}
+
+\section{The two-dimensional measure}
+
+Write $\ee(t)=\exp(2\pi i t)$. All tori carry normalized Haar
+measure unless specified. Fix a two-sided legal letter word $y$ of
+the substitution. For $j\ge0$ let $(a_j',b_j')$ be the sum of
+$(w_i,v_i)$ over the first $j$ letters of $y$. In particular $a_j'$
+is strictly increasing. For $z=(s,t)\in\T^2$ use the row
+\[
+             R_{J,i}(z)=\sum_{\substack{0\le j<J\\y_j=i}}
+                                   \ee(a_j's+b_j't).
+\]
+Let $\Sigma$ be the weak limit of the positive matrix measures
+\[
+                       J^{-1}R_J^*R_J\,ds\,dt .
+\]
+The limit exists because, at every fixed pair of Fourier indices,
+the strict horizontal growth bounds the lag between contributing
+letters. Thus only finite word frequencies enter. The trace measure
+$\sigma=\tr\Sigma$ is a probability by the same strict growth.
+In fact its vertical marginal is Haar, since horizontal
+difference zero forces the same site.
+
+We recall the frequency fact used here. A primitive substitution
+has uniform frequencies on long legal words. In this setting one
+can first count a fixed factor in each $\tau^n(i)$ and divide by
+$m^{2n} w_i$. The recursion is averaging by the primitive stochastic
+matrix with entries $M_{ij}w_j/(m^2 w_i)$ up to summable errors
+$O(m^{-2n})$ from boundaries. The resulting vectors converge to a
+constant by the Perron theorem and the summable errors. Dividing by
+the corresponding limit for ordinary length, then cutting long
+factors into fixed-level words and two end pieces, gives the claim.
+The same conclusion holds after the fixed coding. Every legal
+factor after coding occurs in $a$ by primitivity and the tiling
+assumption.
+
+Set $T(s,t)=(m^2s,mt)$. For $k\ge1$ define the matrix
+\[
+ B_{k,ij}(s,t)=\sum_{\substack{\text{occurrences of }j\\
+                               \text{in }\tau^k(i)}}
+                    \ee(\alpha s+\gamma t),
+\]
+where $(\alpha,\gamma)$ are the two prefix sums strictly before
+that occurrence. Write $B=B_1$. The horizontal prefixes are
+distinct in each row, bounded by $O(m^{2k})$. The vertical prefixes
+are $O(m^k)$ in absolute value. Indeed a prefix splits into a bounded
+number of full tiles of each lower level, and level $l$ has vertical
+sums $m^l v_i$. Consequently, in the Frobenius norm,
+\begin{equation}\label{Benergy}
+   \int_{\T^2}\norm{B_k}^2\ll m^{2k},\qquad
+               \deg_t B_k\ll m^k .
+\end{equation}
+
+Let $T^{k*}\lambda$ mean the lift of a measure assigning equal
+weights to all inverse branches of $T^k$. Then
+\begin{equation}\label{refine}
+               \Sigma=m^{-2k}B_k^*(T^{k*}\Sigma)B_k .
+\end{equation}
+Indeed expanding the $J$-letter word by $\tau^k$ replaces its row
+by $R_J(T^kz)B_k(z)$. Its new number of letters divided by $J$
+tends to $m^{2k}$ by the left Perron eigenvector formula for
+letter frequencies. The expanded word is legal. Taking the weak
+limit proves~\eqref{refine}, since the lift averages continuous
+tests to continuous tests.
+
+\section{A stationary majorant}
+For use below, the averages of $T^k_*\sigma$ have a subsequential
+limit $\omega$ which is $T$-invariant and has the form
+\begin{equation}\label{omega}
+             \omega=\tr(C\Sigma),
+\end{equation}
+where $C$ is a positive semidefinite matrix trigonometric polynomial.
+In fact by~\eqref{refine}, $T^k_*\sigma=\tr(C_k\Sigma)$ with
+\[
+       C_k(z)=m^{-2k}\underset{T^k u=z}{\operatorname{avg}}
+                                     B_k(u)B_k(u)^*.
+\]
+An entry before averaging has frequencies formed by differences
+of two prefix sums. Averaging keeps only frequencies divisible
+by $m^{2k},m^k$ respectively and divides by these numbers.
+Thus the degrees of $C_k$ are bounded independently of $k$.
+Each coefficient is also bounded. For each prefix in the first
+row of the product a prescribed horizontal difference determines
+at most one prefix in the other row. The number of choices for
+the first prefix is $O(m^{2k})$ and the normalizing factor is
+$m^{-2k}$. Compactness of bounded sets in this finite-dimensional
+coefficient space gives~\eqref{omega} by Ces\`aro averaging.
+Any $T$-invariant measure dominated by a constant times $\sigma$
+is dominated by that same constant times $\omega$.
+
+
+\section{What the square-root bound would force}
+
+Suppose $D_a(d)\le C_0\sqrt d$ for all steps. A bound for
+sufficiently large steps implies such a bound by splitting progressions
+into a fixed number of rows at a larger step.
+Let $\mu$ be the coordinate spectral probability of the coded
+substitution system. Equivalently take the weak limit of squared
+Fourier polynomials of increasingly long legal sign words divided by
+their lengths. Uniform frequencies give this description. Averaging
+squared geometric sums over the number of terms and using Fatou gives
+\[
+              \int\|dt\|^{-2}\,d\mu(t)\le 2\pi^2 C_0^2 d
+                      \qquad (d\ge1),
+\]
+where $\|u\|$ is distance to the nearest integer.
+Indeed off the poles the squared sums average to $2/|1-\ee(dt)|^2$
+and at poles their averages diverge. By the finite-prime theorem
+\cite[Theorem 19.1]{count}, the probability is carried by countably
+many transversals for $\Z[1/m]/\Z$, meaning sets meeting each
+coset in at most one point. Lift $\mu$ with equal weights through
+$t\mapsto Ht$ to $\widetilde\mu$. This measure is also carried on
+countably many such transversals, since one may separate the $H$
+branches over each of the old transversals. Fix a compact
+transversal $F$ with
+$\kappa=\widetilde\mu(F)>0$. Then $t\mapsto qt$ is injective on
+$F$ for every $q=m^n$.
+
+For $q=m^n$ define the column
+\[
+        P_{n,i}(t)=\sum_{j<\ell_{n,i}} (W_{n,i})_j\,\ee(jHt),
+\]
+where the first index is zero. The block estimate
+of \cite[Section 19]{count} gives
+\begin{equation}\label{sup}
+                  \norm{P_n(t)}\ll q^{3/2}.
+\end{equation}
+To see it, in a word of length $l$ choose $1\le d\le\sqrt l$
+with $\|dHt\|\ll l^{-1/2}$. Summing by parts on residue classes
+gives total modulus $O(C_0\sqrt d(d+\sqrt l))=O(l^{3/4})$.
+Use~\eqref{rates}.
+
+Let $\sigma_q$ be the weak limit on $\T$ of
+$J^{-1}\norm{R_J(qt,t)}^2\,dt$. These are probabilities with
+a limit for every sufficiently large $q$, since successive gaps
+$q w_i+v_i$ are then positive. They tend weakly to Haar measure
+as $q\to\infty$, and
+\begin{equation}\label{sigmalimit}
+                    (t\mapsto(qt,t))_*\sigma_q\longrightarrow\sigma.
+\end{equation}
+Indeed for fixed integers $k,l$, the frequency $qk+l$ can
+come only from a bounded number of intervening letters by
+the lower bound on the gaps. For large $q$ it then requires
+horizontal difference exactly $k$ and vertical difference
+exactly $l$.
+
+The full Fourier polynomial at $Ht$ of the concatenated level-$n$
+images of the $J$ letters is
+\[
+                          R_J(q^2t,qt)P_n(t).
+\]
+The length of that concatenation is $\gg Jq^2$. Restricting the
+resulting squared modulus bound to $F$ gives
+\begin{equation}\label{dom}
+ \eta_n:=(t\mapsto qt)_*(\widetilde\mu|_F)
+                         \le C_1\sigma_q,\qquad
+ \widetilde\mu\{t\in F:\norm{P_n(t)}<\delta q^{3/2}\}
+                         \le C_2\delta^2 .
+\end{equation}
+For clarity, the squared modulus divided by length is bounded
+pointwise by
+\[
+         C_3 q\,\frac{\norm{P_n(t)}^2}{q^3}
+                        \frac{\norm{R_J(q^2t,qt)}^2}{J}.
+\]
+Integrate against any continuous nonnegative function of $qt$
+with a cutoff bounded by one and supported in an open set where
+$t\mapsto qt$ is injective. The change of variables cancels $q$.
+For the first assertion, use~\eqref{sup} and a cutoff equal to
+one on $F$. For the second use a cutoff also supported in
+$\{\norm{P_n}<\delta q^{3/2}\}$ and equal to one on any compact
+subset of the event. For fixed $q$, let $J$ tend to infinity,
+using the spectral description above, and use inner regularity.
+Constants here and below are independent of $n$.
+
+Take a subsequential limit $\nu$ of the Ces\`aro averages of
+the probability measures
+\[
+              \nu_n=(t\mapsto(q^2t,qt))_*(\widetilde\mu|_F)/\kappa.
+\]
+Since $\nu_{n+1}=T_*\nu_n$, it is $T$-invariant. Equations
+\eqref{dom} and~\eqref{sigmalimit} give
+\begin{equation}\label{nudom}
+        \nu\le C_4\sigma,\qquad \nu\le C_4\omega.
+\end{equation}
+Both its marginals have bounded densities, by~\eqref{dom} for
+$\eta_n$ and $\eta_{2n}$.
+
+\begin{lemma}\label{atomic}
+The conditional measures of $\nu$ on the vertical circles
+$s=\mathrm{constant}$ are purely atomic almost everywhere.
+\end{lemma}
+\begin{proof}
+The exact recursion
+$P_{n+k}(t)=B_k(q^2t,qt)P_n(t)$ and~\eqref{sup}--\eqref{dom}
+give, for every fixed $k$,
+\begin{equation}\label{large}
+          \nu\{\norm{B_k}<\delta m^{3k/2}\}\ll\delta^2 .
+\end{equation}
+Use the open-set bound in weak convergence. The implied constant
+is uniform in $k$.
+
+Put $L=m^k$ and divide the vertical circle into $L$ equal half-open
+intervals. At a fixed $s$ mark those whose supremum of
+$\norm{B_k(s,\cdot)}^2$ is at least $\delta^2 L^3$.
+On averaging over $s$ under Haar, the mean number of marked
+intervals is $O(\delta^{-2})$. Indeed the sum of the suprema is
+at most $L$ times the integral plus the total variation in $t$.
+By Cauchy--Schwarz, Parseval and the degree bound in~\eqref{Benergy},
+the variation is at most a constant times $L$ times that
+integral. Now integrate over $s$ and use~\eqref{Benergy}.
+The same estimate holds under the horizontal marginal of $\nu$.
+
+Write $\nu_s$ for the conditional measures. For any fixed integer
+$A>0$ the non-atomic part of $\nu_s$ gives mass tending to zero
+to any union of at most $A$ intervals of this length. This follows
+from compactness and absence of atoms. By dominated convergence and
+Markov's inequality, its integrated mass is at most
+$O(\delta^2)+O(\delta^{-2}/A)$, using~\eqref{large} on the
+unmarked intervals. Let $A\to\infty$, then $\delta\downarrow0$.
+All the atomic sets here are measurable since the mass at a
+point is the limit of the masses in shrinking neighbourhoods.
+\end{proof}
+
+\section{Conditioning on all earlier horizontal coordinates}
+
+Let $\rho$ be the horizontal marginal of $\sigma$, and write
+$\Sigma_s$ for the disintegration of $\Sigma$ against $\rho$.
+This means a positive matrix measure on each vertical circle
+with trace of total mass one, obtained by disintegrating $\sigma$
+and multiplying by the matrix density $d\Sigma/d\sigma$.
+
+Use the stationary two-sided process of states $z_i=(s_i,t_i)$
+with one-site law $\omega$ and $z_{i+1}=Tz_i$. It exists by
+consistency of finite windows. Use $\underline s=(s_i)_{i\in\Z}$
+for its horizontal record, and $p_{\underline s}$ for the
+conditional probability of $t_0$ given this record. Only the past
+and present horizontal coordinates are needed since they determine
+the future. Write $s=s_0$.
+
+\begin{lemma}\label{past}
+There is a fixed integer $b$ such that for almost every horizontal
+record there is a matrix trigonometric polynomial $C_{\underline s}(t)$
+of degree at most $b$ satisfying
+\[
+              p_{\underline s}(dt)
+                      =\tr\!\left(C_{\underline s}(t)\Sigma_s(dt)\right).
+\]
+Further, if $S$ denotes the shift of the record, then
+$p_{S\underline s}=(\times m)_*p_{\underline s}$ almost surely.
+\end{lemma}
+\begin{proof}
+First condition on $s_{-k}$ alone. This fixes every subsequent
+horizontal coordinate, so these conditionings are increasing.
+For a fixed choice of horizontal inverse branch of $(\times m^{2k})$
+at $s$, restrict $\omega$ to that branch at time $-k$ and push by
+$T^k$. By~\eqref{omega} and~\eqref{refine} the result is
+$\tr(C_{k,\mathrm{branch}}\Sigma)$ with
+\[
+ C_{k,\mathrm{branch}}(s,t)
+  =m^{-2k}\underset{T^k u=(s,t)}{\operatorname{avg}}
+          \mathbf1_{\mathrm{branch}}(u_1)\,
+                         B_k(u)C(u)B_k(u)^*.
+\]
+Here $u_1$ denotes the horizontal coordinate. The indicator is
+independent of the vertical inverse branch. Averaging the latter
+retains only vertical frequencies divisible by $m^k$ and divides
+them by $m^k$. Thus the vertical degree is bounded independently
+of $k$ by~\eqref{Benergy}. Use the half-open horizontal branch
+intervals of length $m^{-2k}$. At fixed $s$ only a scalar
+normalization is needed to get the conditional probability at that
+branch and $s$, or equivalently given $s_{-k}$. Branches of zero
+conditional weight can be ignored.
+
+By martingale convergence on a countable dense set of continuous
+tests, these probabilities converge weakly to $p_{\underline s}$
+for almost every record. At each such record they lie in a
+\emph{fixed} finite-dimensional space of complex measures, spanned
+by $\ee(jt)(\Sigma_s)_{ab}$ for $|j|\le b$. This space is weakly
+closed, proving the representation. The choice of coefficients
+need only be made for one record at a time. The last assertion
+follows from stationarity and the invertibility of the shift on
+the two-sided horizontal records.
+\end{proof}
+
+For a random record and vertical coordinate define
+$m_0=p_{\underline s}(\{t_0\})$ and
+$m_1=p_{S\underline s}(\{mt_0\})$. By the lemma $m_1\ge m_0$,
+and stationarity gives equal expectations. The same holds for
+every iterate. Consequently for almost every pair
+$(\underline s,t_0)$ with $m_0>0$ one has
+\begin{equation}\label{unique}
+           p_{\underline s}(\{t_0+j/m^k\})=0
+                \qquad(1\le j<m^k,\ k\ge1).
+\end{equation}
+Using just the present horizontal coordinate in place of the
+entire record would not justify this conclusion.
+
+The same stationary construction for $\nu$ is dominated by
+$C_4$ times that for $\omega$. Indeed all finite windows are
+determined by their first state and~\eqref{nudom} holds, so the
+inequality passes to the generated sigma algebra. Under $\nu$
+the pair $(s_0,t_0)$ lies almost surely on the set
+$\{(s,t):\nu_s(\{t\})>0\}$ by Lemma~\ref{atomic}. Its sections
+at fixed $s$ are countable. Under $\omega$, almost every occurrence
+of this set has $m_0>0$, since a conditional probability gives zero
+mass to the non-atoms of a countable set. Thus for almost every
+history sampled under $\nu$, the $\omega$-conditional probability
+has an atom at $t_0$ and satisfies~\eqref{unique}.
+
+\section{A rank obstruction}
+
+First note that $\nu$ gives measure zero to the zero set of every
+nonzero trigonometric polynomial in two variables. Here is the
+argument, also used in \cite{scalar}. Regard the polynomial as
+Laurent in $X=\ee(s)$ and $Y=\ee(t)$. Components with a constant
+coordinate have zero mass by the marginals. For any other irreducible
+curve $Z$ in $(\C^*)^2$ and any $n\ge1$, the intersection
+$Z\cap T^{-n}Z$ is finite. Otherwise the irreducible curve is mapped
+into itself by the power map $(X,Y)\mapsto(X^{m^{2n}},Y^{m^n})$.
+On its function field $\mathcal F$ this gives an embedding whose
+image has index $m^{2n}$ by comparison with the subfield $\C(X)$.
+Indeed $\mathcal F$ has finite degree over $\C(X)$, and the image
+has the same degree over $\C(X^{m^{2n}})$. The coordinate $Y$ gives
+the different index $m^n$. This contradiction proves finiteness.
+By recurrence and absence of atoms the curve has zero mass.
+
+Choose $k$ so large that $L=m^k>(2b+1)r^4$, where $b$ is from
+Lemma~\ref{past}. Fix $B'=B_k$. At a point $z=(s,t)$ form the
+vector of Laurent polynomials
+\[
+   W(s,t)=\left(
+        \ee(lt)\,\overline{B'_{ia}(s,t)}B'_{jc}(s,t)
+        \right)_{|l|\le b,\ 1\le i,j,a,c\le r}.
+\]
+Conjugation on the unit torus still gives a Laurent polynomial.
+For $\nu$-almost every point we have
+\begin{equation}\label{depend}
+       W(s,t)\in\operatorname{span}_{\C}
+           \big\{ W(s,t+j/L):1\le j<L\big\}.
+\end{equation}
+In fact over the rational function field $\C(X,Y)$ the $L$
+vectors including $j=0$ are linearly dependent by dimension.
+The field automorphism $Y\mapsto\ee(1/L)Y$ cyclically permutes
+them. Therefore one can take a dependence with nonzero coefficient
+at zero. Clear denominators. Its distinguished coefficient vanishes
+on a $\nu$-null set by the preceding paragraph.
+
+Finally put $\Theta=T^{k*}\sigma$ and
+$D(z)=(d\Sigma/d\sigma)(T^k z)$. Then~\eqref{refine} reads
+\[
+                 \Sigma=m^{-2k}(B')^*D B'\,\Theta .
+\]
+Both $D$ and $\Theta$ are unchanged by $t\mapsto t+j/L$.
+Disintegrate $\Theta$ over its horizontal marginal $\theta$ as
+$\Theta_s$. These conditional measures are also unchanged by all
+the listed vertical translations, for $\theta$-almost every $s$.
+Since $\rho\ll\theta$, the conditional measures relative to $\rho$
+satisfy for $\rho$-almost every $s$,
+\[
+       \Sigma_s(dt)
+         =\frac{m^{-2k}}{(d\rho/d\theta)(s)}
+                      (B')^*(s,t)D(s,t)B'(s,t)\,\Theta_s(dt).
+\]
+This equality of measures holds in particular at every atom.
+All horizontal exceptions are harmless for $\nu$, by~\eqref{nudom}.
+
+Choose a history under $\nu$ with all these properties and
+write $t=t_0$. By the representation in Lemma~\ref{past}, the
+atom masses of $p_{\underline s}$ at $t+j/L$ are obtained by
+applying one and the same complex linear functional to
+$W(s,t+j/L)$ for $0\le j<L$. Indeed $\Theta_s$ gives all those
+points the same mass, $D$ has a common value on them, and the
+coefficients of $C_{\underline s}$ are fixed. These are exactly the
+factors left on expanding the trace. The mass at $t$ is positive,
+whereas every other listed mass is zero by~\eqref{unique}. This
+contradicts~\eqref{depend} and proves Theorem~\ref{main}.
+
+
+\section{Perturbations and lengths around cycles}
+
+The length test is stable under certain errors. Some of them may
+grow exponentially. We give a criterion involving only the count
+matrix and the lengths around directed cycles.
+
+Use the endpoint graph of \cite{Three}. Make each letter $i$ a
+directed edge from $s(i)$ to $t(i)$, identifying $t(i)$ with
+$s(j)$ for every legal pair $ij$ and taking the equivalence relation
+generated by these identifications. The graph is strongly connected
+by primitivity. The substitution maps vertices by a function $F$
+and edges to paths whose endpoints are the images of the original
+ends. Indeed at a legal cut the last and first letters across the
+substituted cut form a legal pair.
+
+Put $(\partial b)_i=b_{t(i)}-b_{s(i)}$ for functions $b$ on
+vertices. Let $\pi$ denote projection of edge columns modulo such
+differences, with integer coordinates obtained by making the entries
+on a fixed spanning tree zero. Thus integer columns project to
+integer columns. We have $M\partial b=\partial(b\circ F)$, giving
+an induced integer matrix $A$ on the quotient. The coordinates of
+$\pi\ell_n$ record lengths around cycles. More precisely, an
+integer $d\ge1$ divides every coordinate if and only if every
+directed closed path has length divisible by $d$. In one direction
+sum a difference modulo $d$ around each cycle. Conversely, choose
+a base vertex and take the length modulo $d$ of any path to each
+vertex. This is well defined by appending a common return path.
+The resulting differences agree with the edge lengths modulo $d$.
+
+Let $h$ be the least nonnegative integer with
+$\ker_\Q A^h=\ker_\Q A^{h+1}$. Write $y_n=\pi\ell_n$.
+
+\begin{lemma}\label{doubling}
+If all the discrepancies are finite then $h\ge1$ and for every $n$
+and $d\ge1$,
+\[
+        d\mid y_n\quad\Longrightarrow\quad 2d\mid y_{n+h},
+\]
+where divisibility of a column means entrywise divisibility.
+\end{lemma}
+
+\begin{proof}
+Suppose $d\mid y_n$ and let $b$ on vertices modulo $d$ have
+$\partial b=\ell_n$ modulo $d$. In tile $i$ at level $n+k$ take
+the signs at sites $j$ satisfying
+\[
+                    j+b(F^k(s(i)))\equiv0\pmod d .
+\]
+These samples concatenate exactly in the prescribed expansions,
+because $b\circ F^k$ has differences $\ell_{n+k}$ modulo $d$.
+Their sums therefore form the column $M^k S$, where $S$ is the
+initial column of sample sums.
+
+For large $k$ this column is an endpoint difference. Indeed over all
+occurring sign words maximize the sum of the ranges of the $d$ walks
+on the residue classes, including empty prefixes. This maximum is
+finite and attained since the sums are integral. Work within the legal
+coded language, in which every discrepancy is bounded by that of the
+covered signing. Each sufficiently high tile contains a maximizer
+by primitivity. Thus each such tile realizes the entire range on each
+residue of any still higher tile containing it, after translating
+the heights and matching the residues. This follows by inclusion of
+ranges and equality of the totals. In particular for a legal pair
+$ij$ with both tiles at this level, in the selected sample the
+minimum prefix height in tile $j$ equals that in tile $i$ minus
+the sample sum in $i$. For this comparison choose the residue of
+the containing word corresponding to the selected sample of tile
+$i$. It agrees across the cut with the selected sample of tile $j$.
+Therefore the negative minima at the starts, increased by the sample
+sums at the ends, are consistent on all endpoint identifications.
+This proves the assertion.
+
+It follows that $A^k\pi S=0$ eventually, hence $A^h\pi S=0$.
+At level $n+h$ each closed path has sampled sum zero even when
+that path is not a legal word. Its full length is a multiple of $d$
+and its sampled length is exactly that multiple. Since each sampled
+entry is a sign, the multiple is even. This proves the implication.
+If $h=0$ we can iterate it at one fixed level, contradicting the
+positive length of a closed path.
+\end{proof}
+
+\begin{theorem}\label{cycle}
+Suppose $h\ge1$. If for some integer $m\ge2$ one has
+\begin{equation}\label{smallerror}
+             y_{n+2}-(m^2+m)y_{n+1}+m^3y_n
+                            =o(2^{n/h}),
+\end{equation}
+then $\limsup_{d\to\infty}D_a(d)/\sqrt d=\infty$ for every covered
+signing. In particular the conclusion holds if
+\[
+          y_n=m^{2n}u+m^n v'+o(2^{n/h})
+\]
+for any fixed real columns $u,v'$.
+\end{theorem}
+
+\begin{proof}
+Assume the square-root bound. By Lemma~\ref{doubling}, $y_n$ is
+divisible by $2^{\lfloor n/h\rfloor}$. Thus the integer column
+on the left in~\eqref{smallerror} is eventually zero, since it has
+this same divisibility. After discarding initial levels we obtain
+$y_n=m^{2n}u+m^n v'$ exactly, with rational columns $u,v'$,
+$Au=m^2 u$ and $Av'=mv'$. The Perron root $\lambda>1$ of $M$
+survives in $y_n$, because the strictly positive Perron column has
+nonzero sum around a cycle, and the original length column is
+positive. Consequently $\lambda=m^2$ or $m$. In the latter case pass
+to even levels, so that $y_n=m^{2n}u$ with $u\ne0$ for the reindexed
+system. We may now take $\lambda=m^2$.
+
+Lift $u,v'$ to rational eigenvectors $w,v$ of $M$ of the same
+eigenvalues, allowing a zero column. Indeed the action of $M$ on
+differences is induced by the map of a finite vertex set, so its
+only possible eigenvalues are zero and roots of unity. The desired
+lifts follow by solving the eigenvector equations within the space
+of differences. Here $w>0$ by Perron convergence. Thus for a rational
+vertex function $b$ we have
+\[
+       \ell_n=m^{2n}w+m^nv+\partial(b\circ F^n).
+\]
+The correction is eventually periodic. By taking a power and
+starting sufficiently late we can and do have a fixed $b$ with
+$b\circ F=b$, renaming $m$ to the corresponding power and absorbing
+the shift of starting level into the two columns.
+
+Clear denominators by repeating each sign $H$ times for a fixed
+integer $H$. This preserves the square-root bound up to a factor
+$H$, by dividing a progression into at most $H$ subprogressions
+whose increments in the original signing are at most the given step.
+Choose nonnegative integral offsets $c=C-Hb$ on the vertices.
+Start late enough that all repeated tile lengths exceed the largest
+offset. In each tiling move every cut to the right by the offset of
+its vertex.
+
+For precision we do this on a bi-infinite signing in the legal coded
+language, so all cuts in any one level tiling are legal. Such tilings
+exist by taking limits of the prescribed expansions of arbitrarily
+long legal words. At a tile $i$ with next tile $j$ the adjusted word
+is the suffix starting at $c(s(i))$ followed by the first $c(t(i))$
+signs of tile $j$. Its length is
+$H\ell_{n,i}+c(t(i))-c(s(i))=m^{2n}Hw_i+m^nHv_i$.
+Use legal pairs $(i,j)$ as the new alphabet. Replace each by
+the consecutive pairs starting in the image of $i$, with the
+last pair using the first letter of the image of $j$.
+This rule is primitive because every legal pair occurs within
+all sufficiently high images. The new words concatenate according
+to this rule, as $c\circ F=c$ matches the shifted cuts of the
+parent and child expansions. Thus the adjusted tilings satisfy
+Theorem~\ref{main}, contradicting the bound.
+\end{proof}
+
+\begin{corollary}\label{four}
+Suppose the Perron root is $4$, the zero eigenvalue of $A$ has
+no nontrivial Jordan blocks, and the other eigenvalues of $A$
+besides $4$ have absolute value at most two, with no nontrivial
+Jordan blocks at absolute value two. Then the square-root bound
+is impossible on any number of letters.
+\end{corollary}
+\begin{proof}
+Under the bound Lemma~\ref{doubling} gives $h=1$ and
+$2^n\mid y_n$. In the rational span of the vectors $2^{-n}y_n$,
+the map $A/2$ preserves the lattice generated by these integer
+vectors. It therefore has algebraic integer eigenvalues. Apart
+from the simple eigenvalue two, every eigenvalue and every
+conjugate has modulus at most one. Such a nonzero eigenvalue is
+a root of unity. Indeed the monic polynomials of its powers have
+bounded degree and bounded integer coefficients, so only finitely
+many powers occur. After taking a power and dropping the zero
+eigenspace by discarding initial levels, the exact two-rate
+formula holds in the quotient since the unit-circle eigenvalues
+are semisimple. The lifting and recoding proof of
+Theorem~\ref{cycle} now applies.
+\end{proof}
+
+\section*{Scope}
+The length relation~\eqref{rates} is a restriction. For example a
+larger secondary growth rate gives a larger vertical Fourier degree,
+and the bounded number of large intervals in Lemma~\ref{atomic}
+no longer follows. The proof does not exclude all zero-entropy
+signings. Its arithmetic input is the previously established
+finite-prime theorem, including the earlier approach of Cinna Davis.
+
+\begin{thebibliography}{9}
+\bibitem{count} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, Section 19.
+\bibitem{Three} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Three.pdf}{A branching argument for three growing words}.
+\bibitem{Subdivision} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Subdivision.pdf}{Subdividing a nonuniform substitution at growth rate four}, Section 1.
+\bibitem{scalar} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/equal-eight/Scalar.pdf}{Two rates of dilation and a scalar product of masks}, Section 2.
+\end{thebibliography}
+\end{document}

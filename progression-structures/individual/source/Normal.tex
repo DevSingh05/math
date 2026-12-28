@@ -1,0 +1,256 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A normality obstruction at unequal rates}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Unequal rates]{A normality obstruction at unequal rates}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+In the two-rate setting, if the rates are unequal positive powers
+of the same integer, the square-root bound rules out convergence to Haar
+measure of the averaged base-digit shifts of any positive part of the
+coordinate spectral measure. In particular no positive
+part can have Fourier decay or consist of normal numbers. The argument
+uses entropy of a suffix of the digits and a sharp entropy comparison
+with matrix Fourier polynomials.
+\end{abstract}
+\maketitle
+
+Use the notation and hypotheses on the coded substitution and its
+covered signing $x$ from \cite{critical}, replacing the length relation by
+\[
+ H\ell_n=A^n w+B^n v,\qquad A=m^a,\quad B=m^b,\quad
+ m\ge2,\quad a>b\ge1
+\]
+with integer exponents. Write $\mu$ for its coordinate spectrum.
+
+\begin{theorem}
+Suppose $D_x(d)\ll\sqrt d$. No positive submeasure $\mu'$ of $\mu$
+can have its normalized Ces\`aro averages under multiplication by
+$m$ converge weakly to Haar measure. In particular $\mu$ gives zero
+mass to base-$m$ normal numbers, and no positive submeasure can
+have Fourier coefficients tending to zero at infinity.
+\end{theorem}
+
+\begin{proof}
+Lift through multiplication by $H$ as in \cite{critical}, obtaining
+$\widetilde\mu$. The corresponding lift of $\mu'$ still has normalized
+Ces\`aro averages tending to Haar. Indeed every limit is invariant and
+projects to Haar under multiplication by $H$, so is absolutely continuous,
+hence Haar by ergodicity. Take a compact transversal $F$ of positive lifted
+$\mu'$-measure by the finite-prime theorem used in \cite{critical}. Let
+$\gamma$ be the normalized restriction of the lift of $\mu'$ to $F$.
+Its averages still tend to Haar, by domination and ergodicity.
+This holds also under multiplication by $A$ and by $B$ separately,
+since the averages along each arithmetic progression of digit positions
+are dominated by a fixed multiple of the full averages and have invariant
+limits under the respective powers.
+
+Use $T(s,t)=(As,Bt)$ and the matrices $B_k$ of \cite{critical}, with
+$B$ here denoting the vertical rate, not a matrix. Every horizontal
+degree is $O(A^k)$, the vertical degree is $O(B^k)$ and
+$\int\norm{B_k}^2\ll A^k$ by the same proof. The refinement equation
+and stationary majorant there hold with $A^{-k}$ replacing $m^{-2k}$.
+In particular the Ces\`aro stationary majorant $\omega=\tr(C\Sigma)$
+has the finite-dimensional conditional representation proved there.
+
+\subsection*{Recovering the prefix from the suffix}
+Fix $n$ and write $N=A^n$, $q=B^n$, $R=N/q$. Use the length-$N^{-1}$
+half-open grid cells $J$ on the circle. The image of each $J$ under
+multiplication by $q$ is a length-$R^{-1}$ grid cell $I(J)$.
+Put $p_J=\gamma(J)$ and $g_I=\sum_{J:I(J)=I}p_J$.
+Let $\sigma_R$ be the limit of the measures
+$l^{-1}\norm{R_l(Rt,t)}^2\,dt$ from \cite{critical}. For large $R$
+successive exponents differ by $Rw_i+v_i\gg R$, hence
+$\sigma_R(I)\ll1/R$ on each length-$R^{-1}$ interval. Indeed the
+measure has Fourier coefficients zero at nonzero frequencies of
+magnitude below $cR$. Test it with the Fej\'er kernel of order
+$\lfloor c'R\rfloor$ centred on the interval, with $c'$ small.
+
+Let $\lambda_n$ be the equal-weight lift of $\sigma_R$ through
+multiplication by $q$. The concatenation identity of \cite{critical}
+directly gives the measure inequality
+\[
+             \gamma\le C N^{-1}\norm{P_n}^2\,\lambda_n|_F .
+\]
+Here $P_n$ denotes the coded sign column at argument $Ht$, with
+$P_n=B_nP_0$, and $C$ is independent of $n$. This follows by taking
+the weak limit in the squared product bound before restriction.
+Let $M_J=\lambda_n(J\cap F)$. Then $\sum_{I(J)=I}M_J\ll1/N$
+by injectivity on $F$. Put $V_J=\sup_J \norm{P_n}^2$.
+One has $\sum_J V_J\ll N^2$, by bounding the sum by $N$ times
+the integral plus the total variation, then using Parseval and
+the degree bound $O(N)$.
+
+Write $H_n=-\sum p_J\log p_J$. By Jensen's inequality, omitting
+null cells,
+\begin{align*}
+ H_n+\sum_I g_I\log g_I
+  &=\sum_J p_J\log\frac{g_{I(J)}}{p_J}\\
+  &\le \log\sum_J V_J/N^2
+     +\log\sum_J p_J g_{I(J)} N^2/V_J
+       \ll 1.
+\end{align*}
+Indeed the last sum is $\ll\sum_J N M_J g_{I(J)}\ll1$.
+In particular
+\begin{equation}\label{suffix}
+                   H_n\le n\log(A/B)+O(1).
+\end{equation}
+The same inequality of measures gives a lower bound on the
+expected growth. Write $f_n=\log\norm{B_n}^2$.
+Since $\lambda_n(J)\ll1/N$, relative entropy on the cells gives
+\[
+ \log N-H_n-O(1)
+ \le \int\log(d\gamma/d\lambda_n)\,d\gamma
+ \le \int f_n\,d\gamma-\log N+O(1).
+\]
+The first inequality follows by Jensen on each cell and the second
+uses boundedness of $P_0$.
+
+\subsection*{The entropy comparison}
+Take a subsequence along which $H_n/n\to h$ and the Ces\`aro
+averages of $(T^j)_*\gamma$ for $0\le j<n$ converge to $\nu$,
+writing $\gamma$ here on the diagonal $(t,t)$. Both marginals
+of the invariant $\nu$ are Haar. The matrix product rule gives
+$f_{k+l}\le f_k+f_l\circ T^k$. Split the first $n$ iterates into
+length-$k$ blocks in each of the $k$ offsets. The two boundary
+pieces have upper bounds $O(k)$, so
+\[
+        \int f_n\,d\gamma
+          \le k^{-1}\sum_{j=0}^{n-k}\int f_k\circ T^j\,d\gamma+O(k).
+\]
+For fixed $k$, $f_k$ is upper semicontinuous and bounded above.
+The averages through $n-k$ have the same weak limit, giving
+\begin{equation}\label{growth}
+                    \int f_k\,d\nu\ge k(2\log A-h).
+\end{equation}
+
+Let $\mathcal P_k$ be the rectangle partition given by the first
+$ak,bk$ digits respectively. Denote its entropy under $\nu$ by $J_k$.
+We claim
+\begin{equation}\label{lower}
+                      J_k\ge k(h+\log B).
+\end{equation}
+The vertical entropy is $k\log B$. By concavity of conditional
+entropy and convergence of cell masses, the remaining entropy is
+at least the limiting upper average under $\gamma$ of the entropy
+of digits $aj+1,\ldots,a(j+k)$ given digits $bj+1,\ldots,b(j+k)$.
+For $j$ large enough the latter block is in the past of the former,
+so the conditional entropy is at least $H_{j+k}-H_j$.
+The average from $j=0$ to $n-1$ of these differences tends to $kh$
+by telescoping, since $H_{n+r}=H_n+O(r)$.
+
+For a rectangle $Q$ of $\mathcal P_k$ put
+$W_Q=\sup_Q\norm{B_k}^2$. Then
+\[
+           \sum_Q W_Q\ll A^{2k}B^k .
+\]
+Indeed for $g=\norm{B_k}^2$ sum the elementary two-variable bound
+by the integral, both first derivatives and the mixed derivative,
+with respective coefficients $A^kB^k,B^k,A^k,1$.
+Parseval and Cauchy--Schwarz give the claim. Jensen now gives
+\[
+         J_k+\int f_k\,d\nu\le k(2\log A+\log B)+O(1).
+\]
+Together with~\eqref{growth}, \eqref{lower} and~\eqref{suffix} this
+shows
+\begin{equation}\label{relative}
+                 J_k-k\log A=O(1).
+\end{equation}
+In particular the conditional entropy of the first $bk$ vertical
+digits given the full horizontal coordinate is bounded uniformly
+in $k$, by conditioning on more information. Thus almost surely
+the vertical conditional measure given the horizontal coordinate
+is purely atomic. Indeed the conditional information of the cell
+of a random vertical coordinate increases to the negative logarithm
+of its conditional atom mass, by nested cells and monotone convergence.
+
+
+
+\subsection*{Absolute continuity of the joint limit}
+We need the equality case of the previous estimate, with bounded
+additive errors. Place mass $W_Q/(A^{2k}B^k)$ at the centre of each
+rectangle to define $\lambda'_k$. Replace $\nu$ on the same grid
+by its cell masses at the centres, obtaining $\nu'_k$. Then
+\[
+ \int\log(d\nu'_k/d\lambda'_k)\,d\nu'_k
+ \le k(2\log A+\log B)-J_k-\int f_k\,d\nu\le0
+\]
+by~\eqref{growth} and~\eqref{lower}. The masses of $\lambda'_k$
+are uniformly bounded. Therefore along any weakly converging
+subsequence $\lambda'_k\to\lambda'$, we have $\nu\ll\lambda'$.
+For instance for continuous $0\le g\le1$ and $u>0$ the entropy
+inequality gives
+$u\int g\,d\nu'_k\le\log\int\exp(ug)\,d\lambda'_k$.
+Pass to the limit, approximate the indicator of a compact
+$\lambda'$-null set from above, and let $u\to\infty$.
+
+In fact $\lambda'\ll\sigma$. To see this, put
+$\xi_k=A^{-k}\norm{B_k}^2\,ds\,dt$. The weak limit is a positive
+constant times $\sigma$. Each row gives the trace polynomial of
+a legal word $\tau^k(i)$ and the ratios of its ordinary length to
+$A^k$ tend to positive constants. Moreover
+\[
+ \lambda'_k(\{z_Q\})\ll\int
+ \frac{1}{(1+A^k\|s-s_Q\|)^2(1+B^k\|t-t_Q\|)^2}\,d\xi_k(s,t),
+\]
+where $z_Q=(s_Q,t_Q)$ is the centre of $Q$. This follows by
+reproducing $\norm{B_k}^2$ by the product of the two
+de la Vall\'ee Poussin kernels of orders $\asymp A^k,\asymp B^k$
+large enough for the degrees. Each order-$M$ kernel is twice
+the Fej\'er kernel of order $2M$ minus the Fej\'er kernel of order
+$M$, with absolute value $\ll M/(1+M\|x\|)^2$.
+The estimate is uniform inside the entire rectangle because of
+its side lengths. The displayed weights have bounded sum over
+the centres, with uniformly vanishing sum at any fixed positive
+distance from $(s,t)$ as $k\to\infty$. Testing with continuous
+nonnegative functions and using uniform continuity thus yields
+$\lambda'\le C'\sigma$.
+
+Consequently $\nu\ll\sigma$, hence $\nu\ll\omega$ by invariance.
+More explicitly, for every $\epsilon>0$ choose $C_\epsilon$ so
+that $\nu(E)\le C_\epsilon\sigma(E)+\epsilon$ for every Borel set
+$E$. Use this inequality on continuous functions with values in
+$[0,1]$, push forward and average, then pass to the limit. It
+gives the same inequality with $\omega$ replacing $\sigma$,
+by regularity. The stationary two-sided lift of $\nu$ is likewise
+absolutely continuous with respect to that of $\omega$, since the
+same bound holds on every window with the same constants.
+
+Now apply the conditional atom and rank argument in
+\cite[Sections 5--6]{critical}. Indeed the vertical conditional
+measures of $\nu$ given the horizontal coordinate are purely
+atomic by~\eqref{relative}, and both marginals are Haar.
+The rank argument requires only the stated absolute continuity
+between the lifts. The inverse vertical branches are now the
+$B^k$ choices, the degree bound on the vertical entries of the
+substitution matrices is $O(B^k)$, and the two field degrees
+are $A^n$ and $B^n$, still distinct. Thus the same contradiction
+proves the theorem.
+\end{proof}
+
+The normality conclusion follows by restricting to the normal
+points and using bounded convergence. Fourier decay gives weak
+convergence to Haar already before averaging. The obstruction
+does not assert normality of general spectral measures under
+progression bounds.
+
+\begin{thebibliography}{1}
+\bibitem{critical}
+Dev Pratap Singh, \href{Critical.pdf}{A two-rate obstruction for sign substitutions at the square-root threshold}, companion draft.
+\end{thebibliography}
+\end{document}

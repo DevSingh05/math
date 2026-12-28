@@ -1,0 +1,580 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={What a Gaussian observation can predict}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Gaussian observations]{What a Gaussian observation can predict\\ about a sign}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Consider any stationary joining of a signing with an arbitrary
+stationary Gaussian process. If every progression sum of step $d$
+has mean square $O(d)$, the conditional probability of a plus sign
+given the full Gaussian record is either identically one half or
+has support a nondegenerate interval. Every interval strictly in the interior satisfies
+a quantitative lower bound on its probability. A curve of
+Gaussian interpolations improves the exponent to $18+\epsilon$. In particular no
+nonconstant finite-valued posterior is possible. We also prove
+that in an independent product with an arbitrary base, a finite-valued
+output under the same bound can use only Gaussian frequencies
+carried by sets of zero upper information dimension. No assumption
+on the entropy of the signing is required.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let $G$ be a stationary Gaussian process on the integers with one or
+countably many real coordinates at each time. Write $\G$ for all
+of its observations, including the past and the future.
+A stationary joining means any joint law unchanged by simultaneous
+shift. There is no independence assumption between the signs and
+the observations in the first theorem.
+
+\begin{theorem}\label{posterior}
+Let $X$ be a stationary sign sequence satisfying
+\begin{equation}\label{cap}
+              \E\left|\sum_{j=0}^{m-1}X_{jd}\right|^2\le C d
+                      \qquad(m,d\ge1).
+\end{equation}
+In any stationary joining with $G$ put $p=\PP(X_0=1\mid\G)$.
+Either $p=1/2$ almost surely, or the closed support of its law is
+a nondegenerate interval $[a,b]$ with $a<1/2<b$. In the latter
+case, for every compact interval $J\subset(a,b)$ and every
+$\epsilon>0$, there are $c,r_0>0$ such that
+\[
+       \inf_{y\in J}\PP(|p-y|<r)\ \ge\ c r^{28+\epsilon}
+                         \qquad(0<r<r_0).
+\]
+\end{theorem}
+
+The last section improves the exponent to $18+\epsilon$. The probability bound allows atoms. We do not claim independence of
+the two processes or absolute continuity of the posterior law. A
+single signing with a uniform square-root bound would give stationary
+examples of~\eqref{cap} by averaging its shifts. The theorem is a
+restriction on any such example.
+
+For the relative result let $G$ and a second system $Z$ be independent,
+with product shift $S$. The base $Z$ may be an arbitrary invertible
+probability-preserving system on a standard probability space.
+In the centered Gaussian linear space choose a symmetric spectral
+probability $\sigma$ dominating all linear spectral measures, as in
+\cite[Section 2]{gauss}. For a probability $\nu$ on the circle let
+$H_s(\nu)$ be its entropy in bits on the $2^s$ equal half-open dyadic
+intervals. Call $\nu$ thin here if $H_s(\nu)=o(s)$. Choose a largest
+symmetric Borel set $E_0$, modulo $\sigma$-null sets, on which
+the normalized restriction of $\sigma$ is thin. Allow the empty set.
+Let $\B$ consist of the base and the Gaussian variables in the
+spectral subspace on $E_0$. If the centered Gaussian space is
+trivial use just the base.
+
+\begin{theorem}\label{relative}
+Let $F$ be a bounded measurable function of $(G,Z)$ with values in
+$\R^b$ for some finite $b$. Suppose each real coordinate of
+$(F\circ S^j)_{j\in\Z}$ satisfies~\eqref{cap}. Then almost every
+conditional law of $F$ given $\B$ has connected support.
+In particular any finite-valued such $F$ is $\B$-measurable.
+If every positive restriction of $\sigma$ has positive upper
+information dimension, a finite-valued output uses only the base.
+\end{theorem}
+
+For existence of $E_0$, thinness passes to restrictions and hence
+to absolutely continuous probabilities. Indeed partition entropy
+of a mixture dominates the average component entropy, and for
+an unbounded density one first removes a tail of arbitrarily
+small mass, using $H_s\le s$ there. Conversely a countable convex
+combination of thin measures is thin. Group a finite initial segment
+and its tail and use the entropy of this finite grouping plus the
+average within groups. Reflection preserves thinness up to at most
+one bit per partition, as the reflected partitions meet at most
+two cells per interval. Taking unions along a sequence approaching
+the supremum mass now gives the assertion and shows that $E_0$
+depends only on the spectral type.
+
+\section{Rotating a part of the Gaussian space}
+
+We use the spectral coordinates and arithmetic estimate of
+\cite[Sections 2--5]{gauss}. Here we will apply the frequency selection
+to a \emph{different} function from the one tested by progression
+sums. All estimates in the next lemma are for fixed functions and
+a fixed system.
+
+For a symmetric Borel set $A\subseteq\T$, rotate the Gaussian
+coordinates in the spectral subspace on $A$ into an independent
+copy by an angle $t$. Leave the other coordinates and $Z$ fixed.
+For any real $L^2$ function $u$ write $u_t$ for its value after
+this operation and use normalized angular measure on $[0,2\pi)$.
+These functions can be realized jointly measurably, by a countable
+Gaussian basis and approximation. Their law as a function of $t$
+is stationary under rotation of the angle.
+
+For later use, the Hermite decomposition of $u$ gives positive
+measures $\rho_n^u$ on $\T^{n+1}$ of total mass, summed over
+$n\ge0$, equal to $\|u\|_2^2$. They are dominated in measure class by
+$\nu\otimes\sigma^{\otimes n}$, with $\nu$ a dominating spectral
+probability for the base. They are symmetric in the last $n$
+coordinates and under simultaneous negation. As in \cite{gauss},
+\[
+ \mu_u=\sum_n(\Sigma_n)_*\rho_n^u,\qquad
+ \E[u_0u_t]=\sum_n\int(\cos t)^{N_A}\,d\rho_n^u,
+\]
+where $\Sigma_n$ adds all $n+1$ coordinates modulo one and $N_A$
+counts only the last $n$ coordinates lying in $A$. Indeed tensor
+each homogeneous Gaussian summand with $L^2(Z)$ and use the product
+spectral resolution. In particular
+\[
+   d_A(u)^2:=\tfrac12\E|u_0-u_{\pi/2}|^2
+      =\sum_n\rho_n^u(N_A\ge1).
+\]
+This is the squared norm of an orthogonal projection, so $d_A$ is
+1-Lipschitz in $L^2$, uniformly in $A$.
+
+\begin{lemma}\label{choose}
+Fix finitely many bounded real $f$ satisfying~\eqref{cap}
+and a real $h\in L^2$ which is not $\B$-measurable.
+For every sufficiently large $X$ there are $T\in[X,C_h X]$
+and a symmetric $A$ disjoint from $E_0$ such that
+$d_A(h)\ge c_h>0$ and, simultaneously for the given $f$,
+\begin{equation}\label{angular}
+ \E\sum_{|j|>M}|\widehat {f_\bullet}(j)|^2
+       \ll T^{-5/3}(\log T)^{1/3},
+ \qquad M=\lceil T^{3/2}(\log T)^2\rceil .
+\end{equation}
+Hats here mean Fourier coefficients in the angle. The same choices
+give a uniform positive lower bound for $d_A$ in a fixed
+$L^2$ neighbourhood of $h$.
+\end{lemma}
+\begin{proof}
+At some positive degree the first Gaussian marginal of $\rho_n^h$
+has positive mass off $E_0$, since projection onto $\B$ keeps
+precisely the tensors with all Gaussian frequencies in $E_0$.
+Normalize its restriction there to a probability $\eta$.
+This symmetric measure is nonatomic and
+$\limsup H_s(\eta)/s>0$. Otherwise the set off $E_0$ where the
+density of $\eta$ is positive would contradict maximality, since
+the normalized restriction of $\sigma$ there is absolutely continuous
+relative to $\eta$. Also $d_A(h)^2\ge c\eta(A)$ for a fixed $c>0$.
+
+Use the rescaled conditional cell variances $v_s$ of $\eta$ from
+\cite[Section 3]{gauss}. The entropy increment estimate there gives
+\[
+        \limsup_{N\to\infty} N^{-1}\sum_{s<N}\int v_s\,d\eta>0 .
+\]
+Indeed $H_{s+L}-H_s\le3+L2^{2L}\int v_s\,d\eta$, so one can
+take a fixed large $L$ along a subsequence of positive entropy
+density. Choose a common subsequence of $N$ with limiting average
+$b>0$ and with all the limits
+\[
+        c(l)=\lim_N N^{-1}\sum_{s<N}\int v_s v_{s+l}\,d\eta
+                     \qquad(l\ge0)
+\]
+existing. The lags with $c(l)\ge b^2/2$ have bounded gaps.
+In fact take a maximal finite set of nonnegative integers $u_i$
+whose pairwise positive differences have $c(l)< b^2/2$.
+Such sets have bounded size, since averaging
+$(\sum_i v_{s+u_i})^2$ and using Jensen gives
+$t^2 b^2\le t+t(t-1)b^2/2$ for $t$ elements. Each integer
+larger than $\max u_i$ therefore differs from some $u_i$ by a
+good lag. Apply this with the integer
+$\lceil\log_2 X\rceil+\max u_i$. Thus $T=2^l$ may be chosen
+in the asserted range, with arbitrarily large levels $s$ satisfying
+$\int v_s v_{s+l}\,d\eta\ge b^2/4$.
+
+Set $\tau=(\sigma+\eta)/2$. The selection argument of
+\cite[Section 3]{gauss} now gives a symmetric union $A_s$ of open
+level-$s$ cells of $\eta$-mass bounded below. In each selected cell
+the rescaled conditional law of $\tau$ has variance bounded below
+and, for independent samples $V,V'$ from it,
+\[
+ \E\big[(V-V')^2\mathbf1_{\{|V-V'|\le1/T\}}\big]\gg T^{-3}.
+\]
+The constants are fixed independently of $l,s$. We use the full
+cells for the estimate, then take $A=A_s\setminus E_0$.
+
+We detail the change of exponents in the smoothing test. Put
+\[
+ k=\lceil T^3(\log T)^2\rceil,\quad B=(\sqrt{k}T)^{1/6},
+ \quad r=2^{-s},\quad Q=(r\sqrt k)^{-1/2},\quad \epsilon_0=C_0r/T .
+\]
+For $T$ fixed take $s$ sufficiently large that $Q>2B$.
+For the sum $L$ of $k$ independent centred rescaled variables
+from selected cells, the local limit proof in \cite[Section 4]{gauss}
+still gives
+\[
+       \Pr(|L-x|\le C_0/T)\gg 1/(T\sqrt k)
+                        \qquad(|x|\le\sqrt k).
+\]
+Indeed the error from the intermediate frequencies is
+$O(T\sqrt k\exp(-c k/T^3))=o(1)$ and the same dominated convergence
+at small frequencies applies. Use the same test on the circle
+\[
+ H(t)=\min\left(T^8,\sum_{1\le q\le BQ}
+  \frac{\min(1,(Bq/Q)^2)}{q^2}
+  \min\big(\|qt\|^{-2},(q\epsilon_0)^{-2}\big)\right).
+\]
+Here $\|t\|$ is distance to the nearest integer. For each $f$,
+$\int H\,d\mu_f\ll 1+\log T$ by~\eqref{cap} and the averaged
+geometric sum bound. The two lattice cases of \cite[Section 4]{gauss}
+give, for every $t_0$,
+\[
+ \E H(t_0+rL)\gg\min(B^4,\sqrt k T/B^2)
+                         =(\sqrt k T)^{2/3}.
+\]
+In the first case $B^4<T^8$ and in the second the sum of the
+pointwise lower bounds is $O(kT^2/B^2)<T^8$, so the truncation
+is still permissible.
+
+It follows for all sufficiently large good $s$ that
+\begin{equation}\label{tail}
+   \sum_n\rho_n^f(N_A>k)
+      \ll \frac{1+\log T}{(\sqrt k T)^{2/3}}
+      \ll T^{-5/3}(\log T)^{1/3}.
+\end{equation}
+Indeed use first $A_s$, cut the degrees at a finite level losing
+at most $T^{-3}$ of total mass, and average the remaining densities
+relative to $\nu\otimes\tau^{\otimes n}$ on product cells, keeping
+the base frequency fully observed. Use singletons at dyadic
+endpoints. These averages converge in total variation as $s$ grows.
+They preserve each event $N_{A_s}>k$. On each contributing product
+cell leave $k$ selected variables free and fix all the others, as
+in \cite[Section 5]{gauss}. Since $H\le T^8$ and $T$ was fixed,
+the change of the integral can be made at most one. This proves
+the estimate first on $A_s$ and then on $A$ by inclusion.
+
+Finally the expected Fourier energy of $f_\bullet$ in a set of
+angular frequencies is the mixture, against all $\rho_n^f$, of
+the probabilities for a simple symmetric random walk after $N_A$
+steps to lie in this set. This follows by expanding $(\cos t)^{N_A}$
+in the displayed covariance identity. For $N_A\le k$ the tail outside
+$[-M,M]$ is at most $2\exp(-M^2/(2k))$ by the exponential moment
+bound, which is smaller than any fixed negative power of $T$.
+This and~\eqref{tail} prove~\eqref{angular}. The neighbourhood
+assertion follows by the Lipschitz property.
+\end{proof}
+
+\section{Crossing between two values}
+
+By scaling assume $\|F\|\le1$ almost surely. On each angular path
+take the convolution $V$ of $F_\bullet$ with twice the Fej\'er kernel
+of order $2M$ minus the one of order $M$, in the convention with
+coefficients $(1-|n|/M)_+$. Its multiplier is one on $[-M,M]$,
+lies in $[0,1]$ and vanishes outside $[-2M,2M]$. Its $L^1$ norm is
+at most three. Thus $\sup\|V\|\le3$ and the trigonometric Bernstein
+inequality applied in every unit direction gives $\sup\|V'\|\le6M$.
+By~\eqref{angular},
+\[
+             \E\|F_\bullet-V\|_{L^2}^2\ll T^{-5/3}(\log T)^{1/3}.
+\]
+The same bound holds at each fixed angle in expectation by stationarity.
+All angular integrals here are normalized.
+
+\begin{proof}[Proof of Theorem~\ref{relative}]
+If the claim fails there are two compact sets $K_0,K_1$ at distance
+$\gamma>0$ and a $\B$-event $E$ of positive probability on which
+the conditional distribution is carried by $K_0\cup K_1$ and gives
+positive mass to both. Indeed a disconnected compact support splits
+into two separated compact pieces. Cover each by a finite union of
+closed balls with rational data, leaving the two unions disjoint,
+and use countability. Set $h=\mathbf1_E\mathbf1_{\{F\in K_1\}}$.
+It is not $\B$-measurable. Apply the lemma to the coordinates of $F$
+and this $h$. The rotation fixes $E$, so with probability at least
+a fixed $c>0$ the two angular values at $0,\pi/2$ lie in opposite
+pieces on $E$. With probability at least $c/2$ this is true and
+the two corresponding values of $V$ are within $\gamma/8$ of those
+of $F$ for large $T$. Almost surely on $E$, almost every angle has
+$F_t\in K_0\cup K_1$ by Fubini. The continuous curve $V$ crosses
+distance $\gamma/2$ from $K_0$ between the two angles. On an interval
+of length $\gg\gamma/M$ it is then at distance at least $\gamma/4$
+from both sets. Thus the expected squared error is $\gg_c\gamma^3/M$.
+This contradicts the estimate above as $T\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{posterior}]
+Let $g=\E[X_0\mid\G]=2p-1$. The shifted $g$ obey~\eqref{cap} by
+conditional Jensen, since all observations form an invariant factor.
+Its mean is zero by the first step bound. We assume $g\ne0$ in
+$L^2$ and work with $g$ in place of $p$, taking the auxiliary system
+to be trivial. The conditional mean of $g$ on $\B$ vanishes.
+Indeed its degree-zero part vanishes. In any higher degree $n$
+projection onto $\B$ restricts all spectral coordinates to $E_0$.
+The resulting spectral measure is dominated by $\mu_g$, and is
+absolutely continuous relative to the $n$-fold convolution of the
+normalized thin part of $\sigma$, if that part exists. This convolution
+is thin, since the $n$ cell labels specify the sum up to at most $n+1$
+choices of cell. But every positive submeasure of $\mu_g$, normalized,
+has $H_s\ge s/2-O(1)$ by the arc estimate of \cite[Section 2]{gauss}.
+This proves the vanishing.
+
+Fix a compact interval $J$ strictly between the essential infimum
+and supremum of $g$. For $y\in J$ put $h_y=\mathbf1_{\{g>y\}}$.
+Uniformly in $y$, $\E[g h_y]$ is bounded below by a positive
+constant. For nonnegative $y$ use the positive tail above $J$,
+and for negative $y$ use the negative tail below $J$ and $\E g=0$.
+The family $h_y$ is relatively compact in $L^2$ by monotone
+subsequence selection and dominated convergence. No element of
+the closure is $\B$-measurable, by the covariance just proved.
+A finite cover by the neighbourhoods in Lemma~\ref{choose} gives
+uniform constants there, allowing $A$ and $T$ to depend on $y,X$.
+
+Fix $\epsilon>0$. For small $\delta>0$ take
+$X=\delta^{-18-\epsilon/3}$ and apply the lemma with $f=g$.
+The angles zero and $\pi/2$ give different $h_y$ values with
+probability bounded below. If $\PP(|g-y|<\delta)$ is at least
+one fourth of this lower bound we already have the conclusion.
+Otherwise on a set of probability bounded below the two values
+straddle $y$ with distances at least $\delta$. With probability
+still bounded below the endpoint errors of $V$ are both less
+than $\delta/2$, by the squared error estimate. Thus $V$ crosses
+$y$. On an angular interval of length $\gg\delta/M$ one has
+$|V-y|\le\delta/2$. There either $|g_t-y|<\delta$ or the squared
+error is at least $\delta^2/4$. Averaging gives
+\[
+      \PP(|g-y|<\delta)
+           \ge c_1\delta/M-C_1\delta^{-2}T^{-5/3}(\log T)^{1/3}.
+\]
+The second term is $o(\delta/M)$, since
+$\delta^{-3}T^{-1/6}(\log T)^{7/3}\to0$. The first term dominates
+a constant times $\delta^{28+\epsilon}$ because $X\le T\ll X$.
+This proves the probability estimate, hence full support between
+the essential extremes. Changing back to $p$ proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{noatom}
+In any stationary joining as in Theorem~\ref{posterior}, if the
+Gaussian observation is ergodic, the conditional law of the
+\emph{entire signing} given that observation is almost surely
+nonatomic. In fact the same holds for any observation whose
+shift has no eigenvalue $-1$ under any dyadic power. Only a finite
+mean-square bound for each separate dyadic step is required.
+\end{corollary}
+
+\begin{proof}
+Work on the signing marginal, with shift operator $U$ and coordinate
+$f=X_0$. For $d=2^k$ let $g_d$ be a weak $L^2$ subsequential limit
+of the averages over $1\le m\le N$ of $\sum_{j<m}U^{jd}f$.
+These real vectors are bounded in norm. Applying $I-U^d$ gives
+$f-N^{-1}\sum_{m=1}^N U^{md}f\to f$ in norm. Consequently
+$V_k=\exp(\pi i g_d)$ satisfies $U^{2^k}V_k=-V_k$ because $f$
+is a sign. For $k<l$, $V_k\overline{V_l}$ changes sign under
+$U^{2^l}$. Its conditional expectation on the observation vanishes
+since projection commutes with the shift and that eigenvalue is
+absent. Thus on almost every conditional signing law the $V_k$
+are an orthonormal family with modulus one. An atom of mass $p>0$
+would have normalized indicator with squared inner product $p$
+with every member, contradicting Bessel's inequality.
+
+An ergodic Gaussian system has no nonconstant eigenfunctions.
+Indeed an atom in the linear spectral type would give a nonzero
+Gaussian eigenvector with invariant nonconstant modulus. In its
+absence every positive Hermite degree has continuous spectral
+type by the product description in Section 2.
+\end{proof}
+
+
+\section{One rotation with continuous sample paths}
+
+We strengthen both conclusions above. In Theorem~\ref{relative},
+for each $0<\alpha<1/18$, almost every conditional support contains
+a dense image of $[0,\infty)$ by a locally $\alpha$-H\"older curve.
+In Theorem~\ref{posterior} one may replace $28+\epsilon$ by
+$18+\epsilon$. The useful point is that one can obtain regularity
+along a \emph{fixed} Gaussian interpolation. Bounds on its speed
+can depend on the conditional law.
+
+\begin{lemma}\label{smooth}
+Let $F$ be as in Theorem~\ref{relative}, and let $0<\gamma<5/9$.
+There is a symmetric measurable function $p$ on the spectral circle
+with $0\le p\le1$, vanishing on $E_0$ and positive almost everywhere
+off $E_0$ relative to $\sigma$, such that for every coordinate $f$ of $F$
+\[
+         \sum_{n\ge1}\int\left(\sum_{i=1}^n p(t_i)\right)^\gamma
+                              d\rho_n^f(t)<\infty.
+\]
+\end{lemma}
+
+\begin{proof}
+Start with any symmetric set $D$ off $E_0$ of positive $\sigma$-mass.
+Use $\eta=\sigma|_D/\sigma(D)$ in the proof of Lemma~\ref{choose}.
+It is nonatomic and has positive upper information dimension.
+We shall find a symmetric subset $D'$ of positive mass for which
+the displayed estimate holds with $p=\mathbf1_{D'}$.
+
+For a fixed small $\lambda>0$ put $u_s=\mathbf1_{\{v_s>\lambda\}}$,
+using the rescaled conditional variances there. The averages of
+$\int u_s\,d\eta$ have positive limsup for a suitable $\lambda$.
+Take a weak limit of the laws of $(u_s,u_{s+1},\ldots)$ under
+$\eta$ with $s$ uniform in $[0,N)$, along a subsequence realizing
+the limsup. This is a stationary binary process $(U_j)$ with
+$\PP(U_0=1)>0$. By the ergodic theorem, almost surely on $U_0=1$
+the limiting frequency of ones exists and is positive, since the
+event of zero conditional mean contains almost no ones.
+For any fixed $\theta>0$ there are $l_0$ and $a>0$ such that
+with probability at least $a$, $U_0=1$ and every interval
+$[l,(1+\theta)l]$ for integers $l\ge l_0$ contains a one.
+Indeed a failure along an unbounded sequence would contradict
+convergence to positive frequency at the two endpoints.
+
+Thus for each large horizon $R$ there are arbitrarily large $s$
+where the same condition on $u_{s+j}$ up to $l=R$ holds on a set
+of $\eta$-mass at least $a/2$, by cylinder convergence.
+Keep level-$s$ cells where the conditional probability of this
+event is at least $a/4$. They have total mass bounded below.
+Use the same removal of small $\eta/\tau$ ratios as in
+Lemma~\ref{choose}. All conditions are symmetric, so we can take
+the union of open retained cells. For every $l_0\le l\le R$ and
+every retained cell there is some $l'\in[l,(1+\theta)l]$ where
+the conditional average of $v_{s+l'}$ is $\gg 1/l$.
+Indeed the sum of these averages over the interval is bounded below.
+For $T=2^l$ this gives the two variance bounds of Lemma~\ref{choose},
+with the close-pair second moment now bounded below by
+\[
+                   c l^{-2} T^{-3(1+\theta)}
+\]
+on differences at most $1/T$. Use the same subcell calculation
+with $2^{l'}$ in place of $T$.
+
+Let $\kappa=3+4\theta$ and choose $\theta$ small enough that
+$\gamma<1/3+2/(3\kappa)$. For every such $T$ take
+$k=\lceil T^\kappa\rceil$, $B=(\sqrt{k}T)^{1/6}$.
+We may assume $\kappa<4$. The local limit argument still applies,
+since its intermediate-frequency error is now at most
+$O(T\sqrt k\exp(-c T^\theta/l^2))=o(1)$.
+The cutoff $T^8$ is still sufficient. The remaining estimates and
+the cell averaging in Lemma~\ref{choose} are unchanged, taking
+$s$ large enough for the finite list of scales. Intersect the
+chosen union with $D$ to obtain a single symmetric set $A_R$
+with $\sigma(A_R)\gg1$ and simultaneously
+\[
+   \sum_n \rho_n^f(N_{A_R}> \lceil T^\kappa\rceil)
+         \ll (1+\log T)T^{-(\kappa+2)/3}
+                       \qquad(l_0\le l\le R)
+\]
+for each $f$. All constants are uniform in $R$. Summing the
+geometric bands shows that
+\[
+          \sum_{n\le 2^{\kappa R}}\int N_{A_R}^\gamma
+                                      d\rho_n^f\ll1.
+\]
+
+Take a weak-star subsequential limit $w$ of $\mathbf1_{A_R}$
+in $L^\infty(\sigma)$. This uses separability of $L^1(\sigma)$.
+We have $0\le w\le1$, $w=0$ off $D$, and $\int w\,d\sigma>0$.
+For each fixed degree, integration of $N_{A_R}^\gamma$ converges
+to integration of $\E L^\gamma$ where, given $t$, $L$ is the sum
+of independent indicators with probabilities $w(t_i)$.
+Indeed expand the finite sum over all indicator patterns, using
+domination by $\nu\otimes\sigma^{\otimes n}$ and approximation of
+its $L^1$ density by finite sums of products. Hence these limits
+are summable over $n$ by the uniform bound on partial sums.
+With $b=\sum_i w(t_i)$ we have $\operatorname{Var} L\le b$, so for $b\ge8$,
+$\PP(L\ge b/2)\ge1/2$. Thus $b^\gamma\ll1+\E L^\gamma$.
+Taking $D'$ to be a symmetric positive-mass set where $w$ exceeds
+a fixed positive number proves the intermediate assertion.
+
+The admissible sets $D'$ are closed under finite unions and subsets
+preserving symmetry. Taking a sequence approaching the supremal
+mass, their union covers the complement of $E_0$ up to null sets,
+since the same argument applies to any remainder. Write these
+sets as $D_j$. Put $p=\sum_j c_j\mathbf1_{D_j}$ with $c_j>0$
+summable, of sum at most one, and chosen so small that each
+corresponding moment times $c_j^\gamma$ is at most $2^{-j}$.
+Subadditivity of the power $\gamma$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the improvements]
+Choose $1/2+\alpha<\gamma<5/9$ in Lemma~\ref{smooth}. Here $p$ denotes the weight in that lemma,
+independently of the notation for the posterior. Denote by $P$
+the positive contraction given by spectral multiplication by $p$ on the
+real Gaussian linear space. With three independent copies $G',G'',G'''$
+of the Gaussian linear field, independent of the base, use the
+interpolation on test vectors $v$
+\[
+  G_t(v)=G'(\sqrt{1-P}\,v)
+     +(\cos t)G''(\sqrt P\,v)+(\sin t)G'''(\sqrt P\,v).
+\]
+All coordinates on $E_0$ and all base variables stay fixed.
+The stationary angular process $f_t$ obtained from this interpolation
+has covariance given by the Hermite formula with
+$\prod_{i=1}^n(1-p(t_i)+p(t_i)\cos t)$ in degree $n$.
+Its expected angular Fourier energy is therefore the mixture of
+random walk probabilities where each step is zero or $\pm1$,
+having conditional probabilities $1-p(t_i),p(t_i)/2,p(t_i)/2$.
+The second moment of the walk is $\sum_i p(t_i)$. By Jensen
+and Lemma~\ref{smooth},
+\[
+          \E\sum_{k\in\Z}(1+|k|^{2\gamma})
+                         |\widehat f_\bullet(k)|^2<\infty.
+\]
+By Cauchy--Schwarz the Fourier series defines an
+$\alpha$-H\"older version, since $\sum_{k\ge1}k^{2\alpha-2\gamma}$
+is finite. This version agrees at each fixed angle almost surely,
+by convergence in mean square there using angular stationarity.
+
+Given $\B$, almost every such curve lies entirely within the
+conditional support of $F$, by first using countably many dense
+angles. On the remaining Gaussian coordinates the joint law of the
+two endpoint fields at $0$ and $\pi/2$ defines a stationary reversible
+Markov transition for the Gaussian law, with cross-covariance $1-P$.
+It is mixing, since $(1-P)^n$ tends strongly to zero off $E_0$,
+and this gives convergence to the mean on $L^2$ by the tensor
+description on each positive Hermite degree and approximation.
+Thus for almost every choice of $\B$ a stationary chain of these
+endpoint fields visits the inverse image under $F$ of every
+positive conditional mass rational ball, by ergodicity and countability.
+For almost every pair of consecutive states the endpoints can be
+joined by one of the above curves within the support, by disintegrating
+the curve law over its endpoints and $\B$. Concatenate such curves
+along one such chain. This gives the asserted dense image.
+
+Finally take $F=g$ in the posterior problem. For any fixed
+$y$ strictly between the essential extrema, $h_y$ is not $\B$-measurable
+by the conditional mean argument above. We can choose a neighbourhood of $y$ that is strictly straddled
+by the first and last values of a finite chain with positive probability.
+To justify strictness even in the presence of atoms, use the
+conditional Jensen identity $\E[g\mid\B]=0$. For $y\ge0$, on
+a positive set of conditional laws some mass is above $y$ and
+some is strictly negative. For $y\le0$ use the symmetric argument.
+In a sufficiently long but finite chain there is thus positive
+probability of strict straddling by the first and last values,
+by mixing on the conditional Gaussian law and dominated convergence.
+After decreasing the neighbourhood if necessary one can fix a
+finite bound on the H\"older constants of the finitely many
+intervening curves while retaining positive probability.
+Compactness gives a finite list of such neighbourhoods for the
+prescribed interior interval. On the crossing event for any target
+in its neighbourhood, some constituent curve spends time
+$\gg\delta^{1/\alpha}$ within $\delta$ of that target, by
+H\"older continuity. The curves here may be sampled by using their
+conditional laws along the stationary chain. Each has the original
+interpolation law and hence each time marginal is the law of $g$.
+Taking expectations gives the lower bound uniformly over the
+prescribed interval. Choose $1/\alpha=18+\epsilon$ and change
+back to $p$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{gauss} Dev Pratap Singh,
+\href{Gaussian.pdf}{Sign codings of arbitrary stationary Gaussian processes
+and square-root progression discrepancy}, companion research draft,
+Sections 2--5.
+\end{thebibliography}
+\end{document}

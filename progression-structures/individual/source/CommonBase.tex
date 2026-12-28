@@ -1,0 +1,126 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A common base for the two growth rates}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Common-base substitution lengths]{A common base for the two growth rates}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+A short variation of the dyadic proof excludes constant-length
+primitive substitutions on three letters when the two nonzero
+rates have multiplicatively dependent absolute values. This gives
+a numerical restriction on the remaining rates even for constant
+lengths divisible by more than one prime.
+\end{abstract}
+\maketitle
+
+\begin{theorem}
+Suppose that a signing has tail tilings at all levels of a primitive
+substitution on three letters of common length $\ell\ge2$ with
+arbitrary nonempty sign-word coding. If its progression discrepancies
+are $O(\sqrt d)$ then its count matrix has spectrum $\ell,\beta,0$,
+where $\beta$ is a nonzero integer and $\ell,|\beta|$ have identical
+sets of prime divisors and are multiplicatively independent. Moreover
+$\ell$ is even and
+\[
+                            \gcd(\ell,|\beta|)^2\le \ell .
+\]
+\end{theorem}
+
+\begin{proof}
+Use the notation of \cite{dyadic}. The rank, integrality,
+prime-factor and nonconstant-length reductions there require no
+power-of-two hypothesis. In particular
+\[
+          L_n=c\ell^n\mathbf1+\beta^n v\quad(n\ge1),\qquad
+          2^n\mid g_n ,
+\]
+where $c>0$ and $v$ are rational and $v$ is nonconstant.
+An integer linear combination of the three lengths is a fixed
+nonzero rational multiple of $\ell^n$, by independence of the two
+columns. This proves evenness. Put $m_0=\gcd(\ell,|\beta|)$.
+Clearing denominators gives a divisor of $g_n$ of order $m_0^n$
+supported on the primes of $m_0$. The width bound of
+\cite[Lemma 3]{seven} applies equally to divisors supported on
+any fixed finite set of primes, since it uses disjoint translates
+at rational shifts with these denominators. This gives the inequality.
+
+In the dependent case write $\ell=m^a$, $|\beta|=m^b$ with
+$m\ge2$ integral and $a>b\ge1$. Such an expression follows by taking
+a primitive generator of the common rational ray of the two vectors
+of prime exponents. The width bound implies $a\ge2b$ and equality
+is excluded by the direct two-rate argument of \href{Critical.pdf}{the critical case}, passing to even levels if the secondary eigenvalue is negative. We now detail
+the changes to the proof of \cite{dyadic} for $a>2b$.
+
+First use the spectral comparison at shifts $Jh/m^N$ with $m\nmid h$.
+Choose $J$ divisible by the fixed denominators of the coefficients in
+$L_n$. Then $m^N\mid Jg_N$. Choose the compact transversal for
+the primes of $m$ in \cite[Theorem 19.1]{singh}. This gives exactly
+the disjoint translates required, and both monomials in the two
+length rates at level $N$ are unchanged. The same holds for the
+auxiliary Laurent polynomial in the resonant case after including
+the denominator of $T_N/(m^N)$ in the fixed rescaling, as is
+possible since $T_N=pc\ell^{N-1}$ in that case.
+
+The scalar product theorem \cite[Theorem 2]{scalar} also holds
+with base $m$. In its small-translation lemma use displacements
+$h m^{-j}$ with $m\nmid h$. They are still all distinct, their
+tails are geometric and the finite relative-separation argument
+is unchanged. The curve lemma uses the distinct degrees
+$m^{ak},m^{bk}$ for an iterate $k$. The fixed-displacement
+argument now gives a limiting probability of the shifts $m^nt$
+carried by rational points. Counting base-$m$ digits instead
+of binary digits yields the same contradiction. In detail, in
+entropy units of $\log m$, the arc estimate with exponent $s>0$
+gives entropy at least $sN-O(1)$ on the first $N$ digits.
+Averaging disjoint blocks of length $r$ over the $r$ offsets
+gives entropy at least $sr-o(1)$ for the first $r$ digits of
+a random shift. Neighbourhoods of radius $m^{-r}$ around $B$
+points meet at most $4B$ cells, so a countably supported limiting
+measure gives upper bound $1+\log_m(4B)+sr/3$ for suitable fixed
+$B$ and all large $N$ along the subsequence. This fails for large $r$.
+
+The integer gap and monomial arguments in \cite{dyadic} use
+$g_n\gg m^{bn}$ and $v_2(g_n)\ge bn v_2(m)-O(1)$, which follow
+from the length formula. Thus the secondary term in the determinant
+order still vanishes by comparing the two valuations, replacing
+$a,b$ there by $a v_2(m),b v_2(m)$. The periodicity of the middle
+band now uses signed powers $m^{bj-(a-b)n}$, still with finitely
+many possible integer exponents when the corresponding ratios range in a compact interval away from
+zero. In the proof of independence through degree two, the separation
+of groups of powers works verbatim with base $m$, since a nonzero
+integer remains of magnitude at least one after a common integral
+power is factored out. The degree lifting and conjugation only use
+$|\beta|<\ell$ and fixed rational monomial exponents. The same
+contradiction completes the proof.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{dyadic} Dev Pratap Singh, \href{Dyadic.pdf}{Three letters at every dyadic image length}, companion draft.
+\bibitem{seven} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Seven.pdf}{Two different primes and seven-letter images}.
+\bibitem{boundary} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Boundary.pdf}{At the growth rate four}.
+\bibitem{scalar} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/equal-eight/Scalar.pdf}{Two rates of dilation and a scalar product of masks}.
+\bibitem{singh} Dev Pratap Singh, \href{https://hexagonmath.org/2612.09297v1}{Sign sequences with square-root progression discrepancy: counts, local laws and a vector solution}.
+\end{thebibliography}
+\end{document}

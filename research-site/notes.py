@@ -124,6 +124,11 @@ def render_note(r, source, rev, page, route):
                 '<p><strong>New proof.</strong> <a href="overlap/README.md">What changes when every step goes up by one?</a> A one-step shift can change how many sign words satisfy the square-root bound.</p>'))
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>Two further results.</strong> <a href="equal-eight/README.md">Eight letters in every replacement</a> completes the three-letter case through length eight. <a href="adjacent/README.md">Neighbouring steps</a> bounds how often two consecutive steps can both have small discrepancy under a positive entropy assumption.</p>'))
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Exact threshold.</strong> <a href="joint/README.md">Two neighbouring steps</a> removes the previous iterated logarithm at positive entropy. <a href="joint/Zero.md">Three new tests</a> address signings with zero entropy.</p>'))
+        if src == 'progression-structures/adjacent/README.md':
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Update.</strong> The <a href="../joint/README.md">new two-step proof</a> removes the remaining loss in this earlier estimate. The argument below explains the limit of the previous choice of sides.</p>'))
         done.add(src)
         heading = doc.find('h1').text_content().strip()
 
@@ -162,6 +167,12 @@ def render_note(r, source, rev, page, route):
                     dest = main + 'words/uniform/'
                 if target == 'progression-structures/adjacent/README.md':
                     dest = main + 'words/steppairs/'
+                if target == 'progression-structures/joint/README.md':
+                    dest = main + 'words/walk/'
+                if target == 'progression-structures/joint/Zero.md':
+                    dest = main + 'words/walk/zero/'
+                if target == 'progression-structures/joint/Checks.md':
+                    dest = main + 'words/walk/verification/'
                 if routes.setdefault(dest, target) != target:
                     raise ValueError(f'Route collision for {dest}')
                 if target not in done:

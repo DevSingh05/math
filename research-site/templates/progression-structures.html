@@ -1,5 +1,10 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<p><strong>The last logarithm is gone for two neighbouring steps at positive entropy.</strong> Pick any list of indices. A family with exponentially many different words can keep the square-root bound at every index and its successor exactly when the reciprocals of the indices have finite sum.</p>
+<div class="row"><a href="note/words/walk/index.html">The exact threshold and the polynomial classification</a><span>New proof</span></div>
+<div class="row"><a href="#joint-choice">Pick a side in each of six rows</a><span>Try the graph</span></div>
+<div class="row"><a href="note/words/walk/zero/index.html">What happens when entropy is zero?</a><span>Three tests</span></div>
+<div class="row"><a href="note/words/walk/verification/index.html">Proof files, verification and a test for substitutions</a><span>45 Lean checks</span></div>
 <p><strong>All three replacement lengths can now reach eight.</strong> The remaining case was three equal lengths. Twelve candidates survived the series test. Following a single coefficient through every later replacement gives the contradiction. The proof uses a computer calculation and is open for review.</p>
 <div class="row"><a href="note/words/uniform/index.html">The last twelve cases and the two programs</a><span>Eight letters</span></div>
 <div class="row"><a href="note/words/steppairs/index.html">How often can two neighbouring steps both do well?</a><span>Positive entropy</span></div>
@@ -112,6 +117,72 @@
 })();
 </script>
 </section>
+<section id="joint-choice" class="pairing-lab">
+<style>
+#joint-choice .jc-rows{display:grid;grid-template-columns:minmax(42px,.48fr) 1fr 1fr;gap:10px 12px;margin:18px 0 14px;font:600 15px/1.35 var(--sans);text-align:center;align-items:center}
+#joint-choice .jc-rows button{position:relative;padding:7px 3px;box-sizing:border-box;height:46px;border-radius:10px;font:600 17px/1.2 var(--mono)}
+#joint-choice .jc-rows button:disabled{color:#856170;background:#f2e6ea;border-color:#deccd4;cursor:default;opacity:1}
+#joint-choice .jc-rows button.picked{background:#096153;color:white;border-color:#096153}
+#joint-choice .jc-rows button.ready{background:#8b1042;color:white;border-color:#8b1042;cursor:pointer}
+#joint-choice .jc-rows button.linked::after{content:"";width:3px;position:absolute;left:50%;height:12px;top:100%;background:#af5373}
+#joint-choice .jc-rows .head{font:600 13px/1.4 var(--sans);color:#633049}
+#joint-choice .jc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+#joint-choice .jc-bar span{margin-right:auto;font:600 14px/1.3 var(--sans)}
+#joint-choice .jc-bar button{padding:6px 13px}
+#joint-choice .jc-msg{font:15px/1.46 var(--sans);color:#6e1237;min-height:2.9em}
+#joint-choice .jc-foot{font:14px/1.48 var(--sans);color:#60404d}
+</style>
+<div class="over">A choice between two steps</div>
+<h2>Can you pick one step in each row?</h2>
+<p>Each index gives two steps. A line joins two steps in the same column when they share a divisor of at least 6. For example, 44 and 55 both use 11.</p>
+<p>Pick any dark pink number. It has no line to an undecided row. Once you pick it, the other choice in that row disappears, taking its lines with it.</p>
+<div class="jc-rows"><span class="head">Index</span><span class="head">Step d</span><span class="head">Step d + 1</span></div>
+<div class="jc-bar"><span id="jc-count">0 of 6 chosen</span><button type="button" id="jc-next">Pick one</button><button type="button" id="jc-reset">Reset</button></div>
+<p class="jc-msg" aria-live="polite"></p>
+<p>Choosing the first column everywhere fails. So does choosing the second. Keeping both options open until the moment of choice lets you finish all six rows.</p>
+<p class="jc-foot">This example illustrates the removal rule. The proof builds a different graph using prime factors and random gaps. It proves that a choice remains possible in every nonempty part of that graph.</p>
+<p><a href="note/words/walk/index.html">Read the exact threshold</a> · <a href="https://devsingh05.github.io/math/progression-structures/joint/Joint.pdf">Proof (PDF)</a></p>
+<script>
+(()=>{
+ const box=document.getElementById('joint-choice');
+ const grid=box.querySelector('.jc-rows'), msg=box.querySelector('.jc-msg');
+ const next=box.querySelector('#jc-next'), reset=box.querySelector('#jc-reset');
+ const ids=[43,54,48,55,44,53], choices=ids.map(()=>-1);
+ function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+ const cells=ids.map((d,i)=>{
+   const label=document.createElement('span');label.textContent=d;grid.append(label);
+   return [0,1].map(k=>{
+     const button=document.createElement('button');button.type='button'; grid.append(button);
+     button.addEventListener('click',()=>{choices[i]=k;draw();let el=grid.querySelector('.ready');(el||reset).focus({preventScroll:true})});
+     return button
+   });
+ });
+ function draw(){
+  let count=0;
+  ids.forEach((d,i)=>{
+   if(choices[i]>=0) count++;
+   cells[i].forEach((el,k)=>{
+     const taken=choices[i]>=0, picked=choices[i]===k;
+     const joins=ids.map((e,j)=>!taken&&j!==i&&choices[j]===-1&&gcd(e+k,d+k)>=6);
+     const ready=!taken&&!joins.some(Boolean);
+     el.className=(picked?'picked':ready?'ready':'waiting')+(joins[i+1]?' linked':'');
+     el.disabled=!ready;
+     el.textContent=picked?'✓ '+(d+k):taken?'—':String(d+k);
+     const state=ready?'available':picked?'chosen':taken?'removed':'linked to '+ids.filter((_,j)=>joins[j]).map(e=>e+k).join(', ');
+     el.setAttribute('aria-label','Index '+d+', step '+(d+k)+', '+state);
+   })
+  });
+  box.querySelector('#jc-count').textContent=count+' of 6 chosen';
+  next.disabled=count===6;
+  msg.textContent=count===6?'All six rows are settled. No two chosen steps share a line in the same column.':count===0?'Try 43 or 53 in the first column. Both ends are free.':'There is still a free choice. The lines between undecided rows are the ones that matter.';
+ }
+ reset.addEventListener('click',()=>{choices.fill(-1);draw()});
+ next.addEventListener('click',()=>{const el=grid.querySelector('.ready');if(el)el.click()});
+ draw();
+})();
+</script>
+</section>
+
 <section id="moving-steps" class="pairing-lab">
 <style>
 #moving-steps .track{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:12px;margin:19px 8px 12px 0}

@@ -262,7 +262,7 @@ class Edition:
             tex = re.sub(r'\\(supp|wt)\b', r'\\operatorname{\1}', tex)
             tex = re.sub(r'\}\s*\n\\label\{(sec:[^}]+)\}', r'}\\label{\1}', tex)
             if self.slug == INTERPOLATION:
-                # The v3 subsection title refers to the first numbered theorem.
+                # The subsection title refers to the first numbered theorem.
                 tex = tex.replace(r'\subsection{Consequences of Theorem~\ref{pair}}',
                                   r'\subsection{Consequences of Theorem 1}')
                 tex = re.sub(r'\\\[(.*?)\\\]', self.rank_display, tex, flags=re.S)
@@ -377,7 +377,7 @@ class Edition:
             numbers = doc.xpath('.//div[@class="numbers"]/a/@id')
             ordinary = [f'eq-{i}' for i in range(1, equations+1)]
             ranks = [f'eq-R{i}' for i in range(1, tagged+1)]
-            if self.slug == INTERPOLATION and self.source.parent.name == 'v3':
+            if self.slug == INTERPOLATION and self.source.parent.name in ('v3', 'v4'):
                 # Section 7 resumes the ordinary numbering after (R1) to (R8).
                 assert (equations, tagged) == (10, 8)
                 assert numbers == ordinary[:6] + ranks + ordinary[6:]

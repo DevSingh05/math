@@ -1,0 +1,154 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Erdos 177 research notes}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\newtheorem{lemma}[theorem]{Lemma}
+\title[A prediction test]{A nonlinear prediction forced by bounded progression sums}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+In a finite signing with the square-root bound, sample a progression using a random step whose value is concealed. The pair correlations of a suitable initial segment are all between $-1/(X-1)$ and zero. Yet on a positive fraction of the prediction lengths the best linear forecast can be improved by a single threshold on a nonnegative weighted sum of past signs. The proof constructs a deterministic gain on every bounded path by comparison with a simple random walk. We give a counterexample to an overly optimistic inference from this gain.
+\end{abstract}
+\maketitle
+
+\section{A prediction problem}
+Let $C\ge1$. Suppose a word $x_0,\ldots,x_{H-1}$ of signs, with $H\ge X^2$, has absolute sum at most $C\sqrt d$ on every internal progression of step $1\le d\le X$. Here $H,X$ are integers, with $X$ sufficiently large depending on $C$. Put $m=\lfloor X/(8C^2)\rfloor$.
+
+Take a uniform starting site $A$ modulo $H$, two distinct uniformly sampled integers $U,V$ in $\{0,\ldots,X-1\}$ and an independent fair sign $\eta$. Choose $A$ independently of $U,V$. Read
+\[
+       Y_j=\eta x_{(A+(j-1)d)\bmod H},\qquad
+       d=|U-V|,\quad 1\le j\le m .
+\]
+All expectations below use this law. The step and starting site are hidden. The observer is given the past signs only. Cyclic reading makes the covariance identity exact. The progressions below wrap around at most once, so replacing the interval bound by twice that bound suffices.
+
+Write $\ell_i$ for the least-squares linear forecast of $Y_i$ from $Y_1,\ldots,Y_{i-1}$. An intercept makes no difference by symmetry. Write $R_i=Y_i-\ell_i$ for the remaining error. For $t>0$ put
+\[
+                T_t(s)=\operatorname{sgn}(s)\mathbf1_{\{|s|\ge t\}}.
+\]
+
+\begin{theorem}\label{main}
+For distinct $j,k$ in the sample,
+\[
+                -1/(X-1)\le\E Y_jY_k\le0.
+\]
+Nevertheless there is a $c=c(C)>0$ such that at least $c^2m/4$ indices $i$ admit weights $w_j\in[0,1]$ for $j<i$ and a threshold $t>0$ with
+\[
+          \E\left[R_i\,T_t\left(\sum_{j<i} w_jY_j\right)\right]
+                       \le-\frac{c}{2\sqrt m}.
+\]
+In particular, subtracting $c/(2\sqrt m)$ times this threshold test from $\ell_i$ reduces mean squared error by at least $c^2/(4m)$.
+\end{theorem}
+
+The forecast can depend on the law of the sample, with a single choice for every origin and step in that law. The gain is measured against the best linear forecast when the step is hidden. A forecaster told the step has a different problem.
+
+\section{An exact calculation with the hidden step}
+Set $h=|j-k|$. Before excluding $U=V$, average over the two independent uniform integers. The autocorrelation of the cyclic word is even. Expansion of a square gives exactly
+\[
+      \E Y_j Y_k=
+       \frac{\E_A\left|\sum_{u=0}^{X-1}x_{(A+hu)\bmod H}\right|^2-X}
+                 {X(X-1)}
+\]
+after removing the diagonal. The cyclic sum has magnitude at most $2C\sqrt h$ by splitting at the boundary. Its square is at most $4C^2m\le X/2$. This proves the asserted bounds. The same argument gives $|\sum_{i=1}^mY_i|\le B:=2C\sqrt X$ on every sample.
+
+For $i\ge2$ write the Gram matrix of the first $i-1$ signs as $I-D_i$. The entries of $D_i$ are nonnegative, with diagonal zero and row sums at most $(i-2)/(X-1)$. The negative of the correlation column with $Y_i$ has entries in $[0,1/(X-1)]$. By the convergent series $\sum_{k\ge0}D_i^k$ for the inverse, the normal equations give
+\[
+            R_i=Y_i+\sum_{j<i}c_{ij}Y_j,\qquad
+            0\le c_{ij}\le\frac1{X-i+1}.
+\]
+Thus both row and column sums of the strictly lower triangular array are at most $1/7$. The $R_i$ are mutually orthogonal in $L^2$, have squared norms at most one, and satisfy $|R_i|\ge6/7$ on every path.
+
+Define $b_j=1-\sum_{i>j} b_i c_{ij}$ by backward substitution. Then $6/7\le b_j\le1$ by induction and
+\[
+                   \sum_{i=1}^m b_i R_i=\sum_{i=1}^m Y_i.
+\]
+Every subsum on the left is a linear combination of raw signs with coefficients in $[0,1]$, since all contributions to each final coefficient one are nonnegative.
+
+\section{A pathwise comparison}
+Here is the observation that uses the unit size of a sign. Take $a=1/4$, so $|b_iR_i|\ge a$. For a convex, even, 1-Lipschitz function $V$ put
+\[
+ U(s)=\tfrac12(V(s+a)+V(s-a)),\qquad
+ \psi(s)=\frac{V(s+a)-V(s-a)}{2a}.
+\]
+For all $|y|\ge a$ the line through the two points of the graph at $s-a,s+a$ lies below the graph at $s+y$. Thus
+\[
+                 V(s+y)\ge U(s)+y\psi(s).
+\]
+Also $U$ has the same three properties as $V$, and $\psi$ is odd, nondecreasing and bounded by one.
+
+Take any fixed subset $I$ of indices with $r=|I|\ge m/2$. Read its $b_iR_i$ in increasing order. Start at the end with $V_r(s)=(|s|-B)_+$ and iterate the averaging operation backwards, so $U=V_{j-1}$ when $V=V_j$. The initial value $V_0(0)$ is
+\[
+                 \E\left(\left|a\sum_{j=1}^r\epsilon_j\right|-B\right)_+
+\]
+for independent fair signs $\epsilon_j$. For each $i\in I$ let $M_i=\sum_{k\in I,\,k<i} b_kR_k$ and let $\psi_i$ be the corresponding secant slope. Summing the displayed inequalities along the path gives
+\begin{equation}\label{path}
+ \left(\left|\sum_{i\in I} b_i R_i\right|-B\right)_+
+       \ge V_0(0)+\sum_{i\in I} b_iR_i\psi_i(M_i).
+\end{equation}
+For the full set $I$ the left side is zero on \emph{every} path. This is a deterministic test despite the random walk used to price it.
+
+\begin{lemma}
+Uniformly for $m/2\le r\le m$, $V_0(0)\ge c\sqrt m$ for all large $X$ depending on $C$. One may take
+\[
+        L=\lceil128(8C^2+1)^2\rceil,\qquad c=24^{-L}.
+\]
+\end{lemma}
+\begin{proof}
+We have $B\le8C^2\sqrt m$ for large $X$. Split the $r$ fair signs into $L$ chunks as equally as possible, each of length at least $m/(4L)$. A sum $W$ of $s$ fair signs has $\E W^2=s$ and $\E W^4=3s^2-2s$. By Cauchy--Schwarz, the event $W^2\ge s/2$ has probability at least $1/12$. Symmetry gives $W\ge\sqrt{s/2}$ with probability at least $1/24$. With probability at least $24^{-L}$ all these positive events occur and the walk reaches at least $\sqrt{Lm/128}\ge B+\sqrt m$.
+\end{proof}
+
+\begin{proof}[Proof of the nonlinear assertion]
+Call $i$ successful if some threshold and weights give the correlation in Theorem~\ref{main}. Remove every successful index and let $I$ be the remaining set. If fewer than $c^2m/4$ were removed, $|I|\ge m/2$. By orthogonality and the bound on the full sum, the expectation of the left side of~\eqref{path} is at most
+\[
+             \left\|\sum_{i\notin I} b_i R_i\right\|_2
+                        \le\sqrt{m-|I|}<c\sqrt m/2.
+\]
+On the other hand, $M_i$ is an allowed nonnegative weighted sum of past signs. On its finite set of values $\psi_i$ is a convex combination of threshold tests and the zero function. Indeed on the positive absolute values use the successive increments of $\psi_i$ as weights, starting from zero. By definition of $I$, each $\E R_i\psi_i(M_i)$ is at least $-c/(2\sqrt m)$. Hence the expected right side is at least $c\sqrt m/2$, a contradiction.
+
+Put $h=c/(2\sqrt m)$ and let $T$ be a successful test. The change in mean squared error on replacing $\ell_i$ by $\ell_i-hT$ is $2h\E R_iT+h^2\E T^2\le-h^2$.
+\end{proof}
+
+\section{Two checks on the interpretation}
+\paragraph{Internal starts only.}
+If $H\ge8X^3$, we may instead choose the start uniformly on the first $H-X^2$ sites and read without wrapping. The same nonlinear assertion holds. The entrywise change in any pair correlation is at most $2X^2/H\le1/(4X)$, by conditioning the original experiment. In the cyclic calculation the original correlations were at most $-1/(2(X-1))$. Thus the new off-diagonal correlations lie between $-2/(X-1)$ and zero. The inverse series now gives $0\le c_{ij}\le2/(X-2i+3)$, so both row and column sums are at most $1/3$. Hence $b_i,|R_i|\ge2/3$, still enough for $a=1/4$, and the proof goes through. Only the pair-correlation interval in the theorem needs the larger allowance.
+
+\paragraph{What zero pair correlations allow.}
+Take three independent fair signs and choose the fourth to be minus their product. Every pair has the independent law. The four signs always have sum $+2$ or $-2$, and the fourth is known exactly from the first three. If the predictor only acts when the first three signs agree, calling for the opposite sign then, its mean squared error is $3/4$ instead of the linear minimum one.
+
+\paragraph{A check at many lengths.}
+One might hope that the forecast above is too strong to coexist with almost uncorrelated signs. That inference already fails for a single row. For $m=2^n$ take the two Rudin--Shapiro words generated from $P_0=Q_0=(+1)$ by concatenation
+\[
+             P_{j+1}=P_jQ_j,\qquad Q_{j+1}=P_j(-Q_j).
+\]
+Choose one of the two words uniformly, apply a uniform cyclic shift and an independent global sign. Every two distinct sites are uncorrelated. Indeed, for the corresponding polynomials on the unit circle,
+\[
+             |P_n(z)|^2+|Q_n(z)|^2=2m
+\]
+by induction. On the $m$th roots this says exactly that the sum of their cyclic autocorrelations vanishes at every nonzero lag by Fourier inversion.
+
+Every cyclic interval has sum $O(\sqrt m)$ in absolute value. To see this, an aligned dyadic subword of length $2^j$ is one of $\pm P_j,\pm Q_j$ and thus has sum at most $\sqrt{2\cdot2^j}$ in modulus. Each interval splits into at most two aligned pieces per scale, and wrapping costs at most one more interval. This elementary bound suffices here. For sharper Rudin--Shapiro bounds see \cite{Balister}.
+
+In this example the linear forecasts are zero. The same secant proof still gives the nonlinear effect, with the corresponding constant in the endpoint bound. Thus conditional prediction alone cannot be contradicted from pairwise independence within a row. What the example omits is the requirement that all row lengths and steps come from one underlying word.
+
+\paragraph{A target for a different approach.}
+The theorem singles out a specific statistic. For each history length, maximize the negative correlation of the linear residual with one signed threshold of a nonnegative score. To disprove a fixed cap $C$, it would suffice to bound these maxima by $o(m^{-1/2})$ outside $o(m)$ exceptional indices in this sampling model, uniformly in the words subject to the cap. Any such estimate must use more information than the Gram bounds and the terminal bound used above. The numerical value of $c$ is deliberately poor. This is a reduction, not a new numerical progression bound.
+
+\begin{thebibliography}{1}
+\bibitem{Balister} Paul Balister, \href{https://arxiv.org/abs/1909.08777}{Bounds on Rudin--Shapiro polynomials of arbitrary degree}.
+\end{thebibliography}
+\end{document}

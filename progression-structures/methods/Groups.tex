@@ -1,0 +1,207 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Erdos 177 research notes}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Matching groups of steps]{How many steps can look compatible without one global signing?}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+We construct a common bounded random table of normalized progression sums. For every list of at most $X^{1/10}$ steps in $[X,X^2]$, one sign word realizes the table on that list with an error tending to zero in expected supremum, uniformly over all starts and lengths. It satisfies a deterministic square-root bound on the entire list. Each of these words is also close at each individual site to the same independent signs. The table reproduces the normalized second moments of the vector solution asymptotically. The signing is allowed to depend on the list. This distinction is essential to the conclusion.
+\end{abstract}
+\maketitle
+
+\section{A test of a method}
+For a sign word $x$ and $p=(a,d,m)$ with $a\in\Z$, $d,m\ge1$, write
+\[
+             A_p x=d^{-1/2}\sum_{j=0}^{m-1}x_{a+jd}.
+\]
+Use the same notation for real or vector inputs. The square-root question asks whether there is one infinite word with $\sup_p |A_p x|<\infty$. We allow two-sided words. Passing to a two-sided limit of shifts preserves any bound on a one-sided word.
+
+A tempting strategy is to compare more and more paths sharing signs and demand that different comparisons agree on their common observations. The next theorem tests the strength of approximate agreement. The list may contain neighbouring steps, coprime steps or multiples of a common step, in any combination. No assumptions about their factorization are needed.
+\begin{theorem}\label{main}
+There are an absolute $C<\infty$, stationary unit vectors $v_i$ in a real Hilbert space, a random table $F_p$ with $|F_p|\le C$, and an independent sequence of fair signs $\varepsilon_i$ independent of $F$, with the following properties.
+\begin{enumerate}
+\item $\sup_p\|A_pv\|<\infty$ and
+\[
+ \E F_pF_{p'}-\langle A_pv,A_{p'}v\rangle=o(1)
+\]
+uniformly as the smaller of the two steps tends to infinity, with arbitrary starts and lengths.
+\item For every sufficiently large integer $X$ and every nonempty set $\mathcal S\subset[X,X^2]\cap\Z$ with $|\mathcal S|\le X^{1/10}$, there is a sign word $x^{\mathcal S,X}$ on the same probability space. With $x=x^{\mathcal S,X}$,
+\begin{align*}
+ \sup_{p:\,d\in\mathcal S}|A_px|&\le C\quad\text{almost surely},\\
+ \E\sup_{p:\,d\in\mathcal S}|A_px-F_p|&\ll X^{-1/40},\\
+ \sup_i\Pr(x_i\ne\varepsilon_i)&\ll X^{-1/40}.
+\end{align*}
+All implied constants are independent of the list.
+\end{enumerate}
+\end{theorem}
+
+Thus for any two lists at the same scale the expected worst disagreement of their normalized sums on shared steps is $O(X^{-1/40})$. Their restrictions to any prescribed $k$ sites disagree with probability $O(kX^{-1/40})$. All these statements hold in one coupling. The expected supremum is over progressions for a fixed list. It is not a supremum over lists inside the expectation.
+
+The core qualification is the order of the choices. A single choice of $x$ for every list would give the sought-after bound at all large steps. Here the model can change when the list changes. Small per-site errors are particularly deceptive. The reference sequence $\varepsilon$ has unbounded discrepancy at every fixed step almost surely, by independent trials for runs of any fixed length. A small fraction of edits can accumulate on a long progression.
+
+\section{Building the table}
+Use $\ee(t)=\exp(2\pi i t)$ and let $\dist t$ be distance to the nearest integer. The input from \cite[Theorem 9.1]{Singh}, based on an approach proposed by Cinna Davis, is a symmetric probability $\mu$ on the circle with
+\[
+ \mu(I)\le C_0 |I|^{.99},\qquad
+ \int\dist{d\theta}^{-2}\,d\mu(\theta)\le C_0 d,\qquad
+ \dist{d\theta}\ge c_0/d \quad(\theta\in\operatorname{supp}\mu).
+\]
+The first bound is for arcs. The last is uniform since the continued-fraction digits in the construction are uniformly bounded. Put $v_i(\theta)=\ee(i\theta)$ in $L^2(\mu)$ with its real inner product. The geometric sum estimate gives the vector bound, since
+\begin{equation}\label{geom}
+ |A_p v(\theta)|\ll \frac{1}{\sqrt d\,\dist{d\theta}} .
+\end{equation}
+
+For large $r$ use $h_r=r^{-7/4}$ and the set $E_r$ of points within $h_r$ of a reduced fraction of denominator $r$ modulo one. Put
+\[
+  p_r=\mu(E_r)\ll r h_r^{.99}\ll r^{-.7},\qquad
+  Z_r=\int_{E_r}|1-\ee(r\theta)|^{-2}\,d\mu(\theta)\ll r .
+\]
+If $p_r=0$, let $Y^r=0$. Otherwise sample $\theta$ on $E_r$ from the density relative to $\mu$
+\[
+ w_r(\theta)=\frac{1}{2p_r}+\frac{|1-\ee(r\theta)|^{-2}}{2Z_r},
+ \qquad
+ Y_i^r=\sqrt{2/w_r(\theta)}\cos(2\pi(i\theta+U))
+\]
+with a fresh independent uniform phase $U$. Take the waves independent over $r$. As in \cite{Barrier}, averaging over phase then angle gives
+\[
+   \E Y_i^rY_j^r=\int_{E_r}\cos(2\pi(i-j)\theta)\,d\mu(\theta).
+\]
+The amplitude is bounded by both $2\sqrt{p_r}$ and $2\sqrt{Z_r}|1-\ee(r\theta)|$.
+
+Call $r$ active at $d$ if $r\mid d$ and $r\ge d^{3/4}$. Put $F_p=\sum_{r\ {\rm active\ at}\ d} A_pY^r$ for large $d$, setting it to zero for small steps. When $r$ is active, every sampled angle has the form $a/r+u$ with $d|u|\le dh_r\le d^{-5/16}$. The second amplitude bound and the geometric sum estimate give
+\[
+         |A_pY^r|\ll \frac{\sqrt r\,r|u|}{\sqrt d\,d|u|}
+                        =(r/d)^{3/2}.
+\]
+Exact rational frequencies are null. Summation over the integer quotients $d/r$ proves boundedness of the table.
+
+\section{Controlling the missing and unwanted frequencies}
+Let $c_d(\theta)$ be the nearest multiple of $1/d$ and $s_d$ its distance from $\theta$. The tie convention does not matter. We have $s_d\gg d^{-2}$ on the support. The absolute value in~\eqref{geom} is at most $C/(d^{3/2}s_d)$. The following count will be used twice. The number of pairs of distinct centres on the grids of denominators $d,e$ with distance at most $b$ is $O(deb)$. Indeed nonzero differences are multiples of $\gcd(d,e)/(de)$ with multiplicity $\gcd(d,e)$ each.
+
+For a fixed $d$, distinct active sets $E_r$ are disjoint since the centres belong to the $d$-grid and $dh_r=o(1)$. Write $I_d$ for their union. On the part where $c_d$ has reduced denominator $r\mid d$, the integral of $1/(d^3s_d^2)$ is $O((r/d)^3)$, by $\dist{r\theta}=r s_d$ and the inverse-square moment. Thus the total for $r<d^{3/4}$ is $o(1)$. For $r\ge d^{3/4}$ the portion with $s_d>h_r$ costs
+\[
+       \ll d^{-3} r\sum_{s\ge h_r\ {\rm dyadic}}s^{.99-2}
+       \ll d^{-3} r^{2.7675}.
+\]
+Here and below the first dyadic shell may be enlarged by a factor two. Sum over the $d^{o(1)}$ divisors to see that the squared norm of $A_p v$ outside $I_d$ is $o(1)$ uniformly in length and start.
+
+Consider two steps $d,e$. By Cauchy--Schwarz, restricting the inner product to $I_d\cap I_e$ costs $o(1)$. The portion there with $c_d=c_e$ is precisely the sum over common active denominators, which equals $\E F_pF_{p'}$ by independence. On a shell $s_d\asymp s$, $s_e\asymp t$ with distinct centres, the integral of the absolute product is
+\[
+ \ll\frac{de\max(s,t)\min(s,t)^{.99}}{(de)^{3/2}st}
+       =\frac{\min(s,t)^{-.01}}{\sqrt{de}} .
+\]
+We counted the centre pairs and bounded the mass of each intersection by the arc estimate. There are $O(\log(2d)\log(2e))$ shells and $\min(s,t)\gg\max(d,e)^{-2}$, giving $o(1)$ even at unrelated scales. This proves part 1.
+
+For the given list let $\mathcal R$ be the union of the active denominators. It has size at most $X^{.11}$ for all sufficiently large $X$ by the divisor bound, and every member satisfies $X^{.75}\le r\le X^2$. Put $H^0_i=\sum_{r\in\mathcal R}Y_i^r$. Its amplitude is $O(X^{.11-.75\cdot .35})=O(X^{-.15})$.
+
+For $d\in\mathcal S$ and $r\in\mathcal R$ inactive at $d$ we claim
+\[
+       \E\sup_{a,m}|A_{(a,d,m)}Y^r|^2\ll X^{-1/2}.
+\]
+By the amplitude formula and change of measure it suffices to integrate $C/(d^3s_d^2)$ on $E_r$. Where the reduced centre of denominator $r$ coincides with $c_d$ this is possible only for $r\mid d$, $r<d^{3/4}$, and we already have the bound $O((r/d)^3)$. On a shell $s_d\asymp s$ with different centres the bound is
+\[
+ \ll\frac{rd\max(s,h_r)\min(s,h_r)^{.99}}{d^3s^2}
+      = \frac{r h_r}{d^2s}\min(s,h_r)^{-.01}
+      \ll X^{-.5625+.04}.
+\]
+Indeed $d^2s\gg1$ and $\min(s,h_r)\gg X^{-4}$. This suffices after summing $O(\log X)$ shells.
+
+Cauchy--Schwarz over waves and a sum over the list now give
+\[
+       \E\sup_{p:\,d\in\mathcal S}|A_p H^0-F_p|^2
+           \ll X^{.1+2\cdot .11-.5}=X^{-.18}.
+\]
+On the event where the supremum of the absolute errors exceeds $X^{-1/40}$ replace the entire $H^0$ by zero, calling the result $H$. This event has probability $O(X^{-.13})$. Thus $H$ satisfies the desired deterministic cap and expected error estimate by the boundedness of $F$. It is independent of $\varepsilon$.
+
+\section{Rounding without losing the bounds}
+We give the finite rounding details since a correction small at each site need not be small on long progressions.
+
+\begin{lemma}\label{float}
+Suppose a finite family of subsets of a finite set has at most $t$ memberships per site, $t\ge1$. Give each site a real number in $[0,1]$. One may round to zeros and ones, preserving the individual values in expectation and changing the sum on each listed set by at most $4t$. If the sites are also partitioned into rows with integral target totals, their totals may be kept exactly.
+\end{lemma}
+\begin{proof}
+Use the floating-variable argument of Beck and Fiala \cite{BF}. With $n$ fractional sites keep the sums of sets with more than $4t$ fractional sites, and the sums of all rows containing fractional sites if required. There are fewer than $n/4$ of the former and at most $n/2$ of the latter, since an integral total forbids just one fractional site. Thus a nonzero direction preserving all these sums exists. Move to an endpoint of the feasible segment in the cube, choosing the two probabilities to keep the mean. Each move fixes a new site, and any set ceasing to be kept has at most $4t$ remaining possible error.
+\end{proof}
+
+On an interval of $N$ integers take the aligned dyadic subintervals in each residue row at each of the $k=|\mathcal S|$ steps. Each site belongs to $O(k\log(2N))$ sets. An interval of a row splits into $O(\log(2N))$ such sets, at most two per size. Lemma~\ref{float} thus bounds the rounding error on every internal progression of the listed steps by
+\[
+                       D_0=O(k\log^2(2N)).
+\]
+Use the same bound on any shorter interval.
+
+Put $Q=\mathrm{lcm}(\mathcal S)$ and partition $\Z$ into blocks of size $N=XQ$. Thus $\log(2N)\ll X^{.1}\log X$ and $D_0\ll X^{.3}\log^2 X$. In each block the row of a residue modulo $Q$ contains exactly $X$ sites. First allocate the numbers of plus signs on these rows. For each residue $i$ let $A_{j,i}$ be the cumulative total of $(1+H)/2$ on its row up to boundary $j$, starting at boundary zero and using signed totals in reverse. Round the fractional parts at each boundary on the interval $[0,Q)$ by Lemma~\ref{float} with the listed steps and no row conditions. Call the errors $e_{j,i}$. They have modulus at most one and all their progression sums at a listed step in that interval have modulus at most $D_0$.
+
+The target count in block $j$ on row $i$ is
+\[
+          A_{j+1,i}-A_{j,i}+e_{j+1,i}-e_{j,i}.
+\]
+These are integers in $[0,X]$ for large $X$ because $H$ is uniformly small.
+
+We now add a term which preserves the row totals but makes the final signs close to $\varepsilon$. Within each block let $P$ be the orthogonal Fourier projection on the cyclic group of order $N$ retaining the frequencies $h$ for which
+\[
+         X\mid h\qquad\text{or}\qquad
+         \dist{hd/N}\le X^{-.4}\text{ for some }d\in\mathcal S .
+\]
+The first set must be included: it consists of the modes constant on the rows modulo $Q$. Both projections preserve real inputs by symmetry. Every diagonal entry of $P$ is the fraction of frequencies retained, at most $1/X+O(kX^{-.4})\ll X^{-.3}$, since $d\mid N$ and $N/d\ge X$.
+
+Put $\Delta=X^{-.04}$ and $z=(1-P)\varepsilon$ within this block. With probability at least $1-\exp(-cX^{.2})$ we have
+\begin{equation}\label{noise}
+     \|P\varepsilon\|_\infty\le\Delta,\qquad
+     \left|\sum_{i\in I}z_i\right|\le X^{.3}
+\end{equation}
+for every internal progression $I$ of a listed step. In fact any linear combination $\sum a_i\varepsilon_i$ has two-sided tail at $u$ bounded by $2\exp(-u^2/(2\sum a_i^2))$, by the exponential moment bound $\cosh t\le\exp(t^2/2)$. For the first estimate the variance proxy is the diagonal entry just bounded. For a progression of $m$ terms at step $d$, Parseval bounds the second proxy by
+\[
+  \|(1-P)\mathbf1_I\|_2^2
+     \ll\frac1N\sum_{\dist{hd/N}>X^{-.4}}\dist{hd/N}^{-2}
+     \ll X^{.4}.
+\]
+Indeed the points $hd/N$ run uniformly through the grid of size $N/d$, and the sum of inverse squares beyond grid index $J$ is $O(1/J)$. The union bound over at most $N+kN^2$ tests costs $\exp(O(X^{.1}\log X))$, proving~\eqref{noise}. When these tests fail set $z=0$ in that block. In either case every complete row modulo $Q$ has zero sum in $z$.
+
+For a site $a$ in block $j$, with residue $i$ modulo $Q$, prescribe the fractional plus count
+\[
+    p_a=\frac{1+H_a+(1-4\Delta)z_a}{2}
+                   +\frac{e_{j+1,i}-e_{j,i}}X .
+\]
+It belongs to $[0,1]$ for large $X$ since $|z_a|\le1+\Delta$, $|H_a|\ll X^{-.15}$ and the correction is at most $2/X$. Its total on a complete row is exactly the target quota. Use Lemma~\ref{float} in this block with all row quotas, randomizing conditionally on all the preceding data including $\varepsilon$. Convert ones to plus signs and zeros to minus signs.
+
+At a good block the conditional probability of changing the sign at $a$ is $(1-\varepsilon_a(2p_a-1))/2=O(\Delta)$, since $|z_a-\varepsilon_a|\le\Delta$. For any given site the probability of a bad block is exponentially small. This proves the site estimate. It does not require all blocks to be good.
+
+Finally consider any progression at step $d\in\mathcal S$. Each complete block it traverses includes exactly the sites of one residue modulo $d$ in that block, since $d\mid Q$. Across any consecutive run of complete blocks the error from $H$ telescopes to twice the difference of the two boundary error sums over that residue in $[0,Q)$. This costs at most $4D_0$. Within each of the at most two partial blocks, floating costs at most $2D_0$ in signs and the $z$ term costs at most $X^{.3}$. For the remaining correction, split the partial block into its at most $X$ intervals of length $Q$ or less cut by the fixed $Q$-boundaries. Each part has a sum of the boundary differences of modulus at most $2D_0$, multiplied by $2/X$. Thus
+\[
+       \sup_{p:\,d\in\mathcal S}|A_px-A_pH|
+                  \ll X^{-1/2}(D_0+X^{.3})=O(X^{-1/40}).
+\]
+All exceptional block replacements respect this bound. There are countably many lists and blocks. They can use independent additional rounding variables with the same table and reference signs throughout. This proves Theorem~\ref{main}.
+
+\paragraph{Stationarity.}
+The initial block boundaries need not be stationary. To make the entire coupling stationary, take a weak limit of averages of its translates in the compact countable product of the sign spaces and the bounded real table coordinates. The law of the table together with the reference signs is stationary by the uniform phases, so remains unchanged. The single-site error estimates and the bounds for each finite maximum of errors persist by continuity. Increasing the finite maxima gives the bound for the full supremum by monotone convergence. The almost sure cap is an intersection of countably many closed conditions.
+
+\section{What the construction does and does not refute}
+For any fixed collection of bounded Lipschitz observations of the normalized paths in a list, their expectations can be matched to the table with an error tending to zero. Even an observation of the entire path with a uniform Lipschitz constant in the supremum norm is covered, provided it is measurable in the coordinate sigma field. One may include a fixed number of raw signs simultaneously. This rules out a contradiction robust to these errors, using just these list sizes and this kind of compatibility.
+
+It leaves open exact tests, growing sensitivity to small errors, and tests requiring large collections of steps on the same word. In particular multiplying a normalized error by $\sqrt d$ can destroy all information at unit precision. The model does not establish consistency between the sign at a site and every long sum containing it across the different lists.
+
+\begin{thebibliography}{3}
+\bibitem{Barrier} \href{Barrier.pdf}{What comparisons of height paths cannot see}. Companion research note.
+\bibitem{BF} J. Beck and T. Fiala, Integer-making theorems, Discrete Applied Mathematics 3 (1981), 1--8.
+\bibitem{Singh} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Theorem 9.1. See the discussion of the vector construction proposed by Cinna Davis.
+\end{thebibliography}
+\end{document}

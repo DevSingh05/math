@@ -1,0 +1,160 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={What comparisons of height paths cannot see}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Limits of height comparisons]{What comparisons of height paths cannot see}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+We give an obstruction to a strategy for the square-root case of Erd\H{o}s problem 177. Start with any stationary correlation matrix with square-root bounds in mean square. Fix an anchor $q$. One can realize exactly this matrix by a real process satisfying the square-root bounds on every progression of each step $q,2q,\ldots,Tq$ simultaneously, with an absolute loss independent of $T$ whenever $q\ge T^4$. The realization may depend on the anchor. Thus tests that communicate between such groups only via second moments face a fixed ceiling, even when all the paths within one group must come from the same real sequence.
+\end{abstract}
+\maketitle
+
+\section{The distinction}
+Write $D_x(d)$ for the supremum of the absolute values of the sums of $x$ on finite arithmetic progressions of step $d$. For a sign sequence one wants $D_x(d)\le C\sqrt d$ simultaneously for all steps. One approach compares real paths of partial sums on a family of related steps. At a fixed time the paths can be required to obey all interleaving identities. An upper estimate on a quadratic expression in these paths can then be compared with lower estimates coming from the common correlation matrix.
+
+We ask how far the method can go when the real paths within each family are subject to every progression bound in that family, while separate families share just the same second moments. This relaxation preserves all the signed quadratic tests valid for the real paths. It discards sign restrictions beyond those imposed on the common matrix.
+
+\section{One family at a time}
+Let $G$ be a real even positive definite function on $\Z$, $G(0)=1$. Assume
+\begin{equation}\label{ms}
+      \sum_{i,j=0}^{m-1}G((i-j)d)\le B^2d\qquad (m,d\ge1).
+\end{equation}
+In particular $B\ge1$.
+\begin{theorem}\label{main}
+Let $T,q$ be positive integers with $q\ge T^4$. There is a real stationary process $Y$ of mean zero with
+\[
+  \E Y_i Y_j=G(i-j),\qquad D_Y(tq)\le14 B\sqrt{tq}
+               \quad(1\le t\le T)\quad\text{almost surely}.
+\]
+Every length and start is covered. The same $G$ works for all families. The process is chosen separately for each family.
+\end{theorem}
+
+The important point is the absence of any dependence on $T$ in the cost. Applying the single-step argument separately and taking a maximum in the change of measure gives a cost proportional to $\sqrt T$. The proof below groups frequencies by their reduced denominators before changing the measure.
+
+\begin{proof}
+Use $\ee(x)=\exp(2\pi i x)$ and let $\dist{x}$ be distance to the nearest integer. Write $G(n)=\int_{\T}\cos(2\pi n\theta)\,d\mu(\theta)$ for its symmetric spectral probability on $\T=\mathbb R/\Z$. By~\eqref{ms},
+\[
+     \int_{\T}\frac{d\mu(\theta)}{|1-\ee(d\theta)|^2}
+                     \le B^2d/2 .
+\]
+Indeed average the squared geometric sums over lengths $1$ to $M$ and use Fatou's lemma as $M$ tends to infinity. Off a pole the average converges to twice the integrand, and it diverges at a pole. Thus rational points have zero mass.
+
+Put $u=q\theta$ modulo one. For $1\le s\le T$ let $E_s$ consist of those $\theta$ for which $u$ is within
+\[
+                         \delta_s=\frac1{4\sqrt q\,s^{3/2}}
+\]
+of a reduced fraction $a/s$ modulo one. The sets are disjoint. Distinct fractions in the list are separated by at least $1/T^2$, whereas two radii sum to at most $1/(2T^2)$. Call the remainder $E_0$.
+
+Use one random wave for each set of positive mass and add them, taking all choices independent. On $E_0$, with mass $m_0$, sample $\theta$ from the normalized restriction of $\mu$ and use
+\[
+        Y_i^{(0)}=\sqrt{2m_0}\cos(2\pi(i\theta+U)),
+\]
+where $U$ is uniform on the circle. For $s\ge1$ put
+\[
+   Z_s=\int_{E_s}|1-\ee(sq\theta)|^{-2}d\mu(\theta)
+                  \le B^2sq/2 .
+\]
+On $E_s$ draw $\theta$ from $Z_s^{-1}|1-\ee(sq\theta)|^{-2}d\mu(\theta)$ and use the wave
+\[
+      Y_i^{(s)}=\sqrt{2Z_s}\,|1-\ee(sq\theta)|\cos(2\pi(i\theta+U))
+\]
+with a fresh uniform phase. Each wave is centred and stationary. In its covariance the squared amplitude cancels the change in the sampling law, leaving exactly the contribution of $E_s$ to $G$. Thus $Y=\sum_sY^{(s)}$ has the required covariance.
+
+A wave of amplitude $A$ contributes at most $2A/|1-\ee(tu)|$ at step $tq$, uniformly in the length and start. We bound this separately in three cases.
+\begin{itemize}
+\item On $E_0$, reducing the nearest fraction with denominator $t$ gives $\dist{tu}\ge t\delta_t$. Thus $|1-\ee(tu)|\ge4\dist{tu}\ge1/\sqrt{qt}$, and this wave contributes at most $2\sqrt2\sqrt{qt}$.
+\item On $E_s$ write $u=a/s+v$, $|v|\le\delta_s$. If $s\mid t$ then $|tv|\le1/4$ and
+\[
+           \frac{|1-\ee(su)|}{|1-\ee(tu)|}
+                \le \frac{2\pi s |v|}{4t |v|}=\frac{\pi s}{2t}.
+\]
+Consequently the total from these waves divided by $B\sqrt{qt}$ is at most $\pi\sum_{s\mid t}(s/t)^{3/2}\le3\pi$, by comparison with the integral of $x^{-3/2}$ on $[1,\infty)$.
+\item If $s\nmid t$ then $\dist{ta/s}\ge1/s$ and $|tv|\le1/(4s)$ since $t\le T\le\sqrt q$. Thus $|1-\ee(tu)|\ge3/s$. On the other hand $|1-\ee(su)|\le\pi/(2\sqrt{qs})$. This wave contributes at most $\pi Bs/3$. Summing over $s$ gives at most $\pi B T^2/3\le\pi B\sqrt{qt}/3$.
+\end{itemize}
+Finally $2\sqrt2+3\pi+\pi/3<14$.
+\end{proof}
+
+\section{What the obstruction covers}
+Let $I$ be any finite set of sites. For a finite family $\mathcal D$ of steps let $\mathcal R_I(\mathcal D,C)$ be the set of matrices
+\[
+                \E (Y_iY_j)_{i,j\in I}
+\]
+of bounded real sequences with $D_Y(d)\le C\sqrt d$ for $d\in\mathcal D$ almost surely. There is no independence requirement on their coordinates. The distribution can depend on the family, and we take expectations of the entries. Every signed quadratic inequality valid for all such real sequences holds in this set by linearity. This includes indefinite forms, polynomial corrections in the frequency variable, and products between different paths. Indeed each height at a fixed cut is linear in the input. The paths from a realization automatically agree at shared sites, at all cuts, and under all splittings. Even a nonlinear inequality can be used within a family provided its final implication refers only to the matrix.
+
+\begin{corollary}\label{cor}
+There exists an absolute $C_*$ and one normalized stationary kernel whose restriction to every $I$ lies in all the sets
+\[
+          \mathcal R_I(\{q,2q,\ldots,Tq\},C_*)\quad (T^4\le q).
+\]
+The same kernel satisfies the second-moment estimate~\eqref{ms} for all steps. If one also requires mutually consistent laws on sets of at most $k$ signs realizing the common matrix, one can meet all these requirements with $C_*\ll\sqrt{\log(2k)}$.
+\end{corollary}
+\begin{proof}
+For the first assertion use Theorem B of \cite{Singh} with its fixed constant in~\eqref{ms}. For the second use Theorem C there. These are the vector construction developed from an approach of Cinna Davis and the local sign laws of Dev Pratap Singh. Apply Theorem~\ref{main} to each kernel. The local sign laws are separate from the real processes and agree with them at the level of pair correlations.
+\end{proof}
+
+For example, the comparison in \cite{Chords} uses the steps $2^i3^j q$ with $0\le i<7$, $0\le j<5$ at one anchor $q$. Their largest multiplier is $5184$. All these tests are covered for $q\ge5184^4$. Enlarging a fixed table of multipliers, including every lag in it and sharpening every real-valued quadratic upper estimate, cannot by itself yield an arbitrarily large lower bound in the relaxation above. The ceiling is $14B$ from the earlier vector theorem. It depends on the constant of the vector construction and gives no sharp numerical prediction for the best improvement over $1.25661$.
+
+There is a variant covering arbitrary unrelated steps as well. If at most $r$ steps form a family, one real process suffices with constant $2B\sqrt r$. Use a single wave with angle distributed in proportion to
+\[
+          H(\theta)=\max_{d\in\mathcal D}
+                       \frac{1}{d|1-\ee(d\theta)|^2}.
+\]
+Its integral $Z$ is at most $rB^2/2$. The amplitude $\sqrt{2Z/H(\theta)}$ gives exactly the prescribed covariance and the bound $2\sqrt{2Zd}$ for every progression of a listed step $d$.
+
+The scope matters. The result allows a different real process for each family. It does not provide any single law of signs satisfying the pointwise bounds. It also does not address consistency of the full distributions of the paths across anchors. Such requirements can distinguish different ensembles even when all their moments of degree two agree.
+
+\section{Bringing the size of each entry close to one}
+The real waves above can have large individual amplitudes. We give a stronger variant for fixed $T$ and $k$. We use two properties of the specific local-law construction of \cite[Section 16]{Singh}, where the section number refers to the construction of the rotation and flips.
+
+\begin{corollary}
+For $k\ge2$ and $0<\epsilon\le1$, one can choose a single kernel with consistent sign laws through $k$ sites such that for every fixed $T$ and all sufficiently large $q$, the realizing real process has
+\[
+      |Y_i|\le1+\epsilon,\qquad
+      D_Y(tq)\ll \sqrt{\log(2k/\epsilon)}\sqrt{tq}
+                  \quad (1\le t\le T).
+\]
+The implied constant is absolute, and the threshold may depend on $k,\epsilon,T$.
+\end{corollary}
+\begin{proof}
+Apply the cited construction at $k'=\lceil 100k/\epsilon^2\rceil$, with $p=1/(100k')$. Its kernel is
+\[
+                G=(1-2p)^2 R+rK,\qquad 0\le r\le5p,
+\]
+where $R$ is the covariance of $f_p(U+i\theta)$ for a uniform phase $U$ independent of $\theta$ of law $\sigma$ from Theorem B. The real function $f_p$ is bounded by one, has zero mean and absolutely summable Fourier coefficients. The measure $\sigma$ has Fourier coefficients tending to zero. So does the spectral probability of $K$, since it is a finite mixture of uniform lifts through integer multiplications of $\sigma$. Take $B\ge1$ in~\eqref{ms} of order at most $\sqrt{\log(2k/\epsilon)}$.
+
+Fix $T$. Truncate $f_p$ to harmonics $0<|h|\le N$, obtaining $F$. Take $N$ so large that $\|F-f_p\|_\infty\le\epsilon/4$ and the omitted squared coefficient mass is at most $\epsilon^2/(256T)$. Keep the process
+\[
+       (1-2p)\mathbf1_{\mathrm{safe}}(\theta) F(U+i\theta)
+\]
+where safety means $\dist{htq\theta}\ge q^{-1/4}$ for $1\le h\le N$ and $1\le t\le T$. The discarded probability tends to zero since the laws of $q\theta$ tend weakly to Haar probability by Fourier decay. Indeed one may first bound by the mass of fixed small neighbourhoods of finitely many rational points. Each listed progression sum of the kept process is $O_N(q^{1/4})$ by the geometric sum.
+
+The missing covariance has a positive spectral measure $\rho$, by orthogonality of the harmonics in $U$. For large $q$ it has total mass at most $r+\epsilon^2/(128T)$, and on the union of the $E_s$ for $s\ge1$ at most $\epsilon^2/(64T)$. For the second bound the part coming from $rK$ tends to zero on this union, by the same Fourier decay argument. All inverse-square integral bounds used in Theorem~\ref{main} still hold with $B$ since $\rho$ is dominated by the spectral measure of $G$.
+
+Realize $\rho$ independently as in Theorem~\ref{main}, making one modification. On each nonempty $E_s$ with $s\ge1$, take as sampling law the average of the tilted law there and the normalized restriction of $\rho$. If its density relative to $\rho$ is $w$, use amplitude $\sqrt{2/w}$. This preserves the covariance, increases the previous geometric-sum bound by at most $\sqrt2$, and gives amplitude at most $2\sqrt{\rho(E_s)}$. The sum of these amplitudes over $1\le s\le T$ is at most $\epsilon/4$ by Cauchy--Schwarz. The amplitude on the remainder is at most $\sqrt{2\rho(\T)}\le\epsilon/4$. Adding the kept process proves both bounds.
+\end{proof}
+
+One can even couple the real process to the stated local sign laws. On any specified set of at most $k$ sites use the same phase and angle as in the kept process to generate the signs of \cite[Section 16]{Singh}. Outside transition arcs of total length $p$ at each site, the preliminary signs equal $f_p$ exactly. Each is flipped with marginal probability $p$. The unsafe event has probability below $\epsilon/2$ for large $q$. By a union bound, except on an event of probability at most $\epsilon/2+2kp<\epsilon$, every real value on these sites differs from the corresponding sign by at most $3\epsilon/4+2p<\epsilon$. Thus even demanding this form of local agreement in addition to exact pair moments would not suffice at fixed $k,\epsilon$. No coupling giving exact sign values at all sites has been constructed.
+
+The companion \texttt{Barrier.lean} checks two scalar inequalities in the wave construction. The spectral representation, the decomposition and the stated corollaries have written proofs.
+
+\begin{thebibliography}{2}
+\bibitem{Chords} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-discrepancy/v4/Chords.pdf}{A lower bound for arithmetic progression discrepancy at large steps}, fourth edition.
+\bibitem{Singh} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, especially Theorems B and C.
+\end{thebibliography}
+\end{document}

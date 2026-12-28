@@ -359,7 +359,10 @@ class Edition:
             counts = (self.total, len(self.contents), len(doc.xpath('.//section[@class="statement"]')),
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
             expected = {INTERPOLATION: (11, 18, 7, 8, 24, 21), JACOBI: (7, 13, 6, 4, 10, 11),
-                        PROGRESSION: (11, 16, 4, 5, 11, 9) if self.source.parent.name == 'v2' else (8, 9, 3, 4, 8, 9)}
+                        PROGRESSION: {
+                            'v2': (11, 16, 4, 5, 11, 9),
+                            'v3': (17, 25, 5, 5, 13, 9),
+                        }.get(self.source.parent.name, (8, 9, 3, 4, 8, 9))}
             assert counts == expected[self.slug], (self.slug, counts)
             if self.slug == JACOBI:
                 assert doc.xpath('.//h2/@id | .//h3/@id') == [item[0] for item in self.contents]

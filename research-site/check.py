@@ -129,9 +129,20 @@ for slug, row in lookup.items():
         assert versions[-1]['value'] in page.get_element_by_id('bound').text_content()
         assert versions[-1]['value'] in item.text_content()
         assert page.get_element_by_id('bound').xpath('.//math')
-        reader=html.fromstring((folder/'read/index.html').read_text())
-        assert reader.xpath('//meta[@name="citation_publication_date"]/@content')==[versions[0]['date'].replace('-','/')]
-        assert len(versions)==1 or versions[-1]['edition'] in reader.xpath('//*[@class="byline"]')[0].text_content()
+        if record['tracked_bound'].get('format')=='note':
+            assert not row['pdf'] and (folder/'note/index.html').is_file()
+            for v in versions:
+                assert v['source'].endswith('/'+v['edition']+'/README.md')
+                assert v['pdf'].startswith(v['source'].rsplit('/',1)[0]+'/')
+                assert v['pdf'] in page.xpath('//nav[@class="edition-index"]//a/@href')
+                if v.get('positive_only'):
+                    assert v['value']=='> 0' and v is versions[0]
+                assert v['source'] in (folder/'editions'/(v['pin'][:12]+'.bib')).read_text()
+            assert versions[-1]['source'] in page.xpath('//li[@id]/div/a/@href')
+        else:
+            reader=html.fromstring((folder/'read/index.html').read_text())
+            assert reader.xpath('//meta[@name="citation_publication_date"]/@content')==[versions[0]['date'].replace('-','/')]
+            assert len(versions)==1 or versions[-1]['edition'] in reader.xpath('//*[@class="byline"]')[0].text_content()
     assert len(page.xpath('//*[@id]'))==len(set(page.xpath('//*[@id]/@id'))),slug
     if row['pdf']:
         assert page.xpath('//details[@id="statements"]//a')

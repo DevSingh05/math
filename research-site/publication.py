@@ -120,7 +120,7 @@ def statements(path):
 def edition_citation(r, v):
     """Cite the archived paper and proof, even after the landing page advances."""
     day = v['date']
-    item = next(e for e in HISTORY[r['slug']] if e['url'] == v['pdf'])
+    item = next(e for e in HISTORY[r['slug']] if e['url'] == v.get('source',v['pdf']))
     title = item['bound']['title']
     record = v['links'].get('Hexagon')
     key = 'Singh'+day[:4]+''.join(x.title() for x in r['slug'].split('-'))+v['edition']
@@ -131,5 +131,8 @@ def edition_citation(r, v):
                   howpublished='Hexagon preprint '+record.split('/')[-1] if record else 'Preprint',
                   url=record or v['pdf'], version=v['edition'], relatedurl=v['pdf'],
                   note=tex(label+'. Source revision '+v['pin']+'.'))
+    if bounds.note_history(r):
+        fields.update(author='{Dev Pratap Singh (curator)}',howpublished='Research note',
+                      url=v['source'],relatedurl=v['pdf'])
     return '@misc{'+key+',\n'+',\n'.join(
         f'  {name} = {{{value}}}' for name,value in fields.items())+'\n}\n'

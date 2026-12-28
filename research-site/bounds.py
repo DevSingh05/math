@@ -12,8 +12,17 @@ PAPER = re.compile(r'https://github\.com/DevSingh05/math/blob/([0-9a-f]{40})/([\
 HEX = re.compile(r'\d{4}\.\d{5}v[1-9]\d*')
 
 
+NOTE = re.compile(r'https://github\.com/DevSingh05/math/blob/([0-9a-f]{40})/([\w.-]+)/(v[1-9]\d*)/README\.md')
+
+
+def note_history(record):
+    return record.get('tracked_bound',{}).get('format')=='note'
+
+
 def interval(bound):
     """A rational denotes a point. The endpoints for an algebraic value are open."""
+    if bound.get('positive_only'):
+        raise ValueError('A qualitative result has no numerical interval')
     if 'algebraic' not in bound:
         point = Fraction(bound['value'])
         return point,point
@@ -67,23 +76,35 @@ def prepare(record, history):
         return
     series = []
     direction = config['direction']
+    note = note_history(record)
     if direction not in ('lower', 'upper'):
         raise ValueError('Set the direction of the bound to lower or upper')
     if [v['date'] for v in history] != sorted(v['date'] for v in history):
         raise ValueError('History is out of chronological order')
     for event in history:
         if 'bound' not in event:
-            if event['kind'] == 'paper' and series:
+            if event['kind'] == ('source' if note else 'paper') and series:
                 raise ValueError('Record the bound for each subsequent paper edition')
             continue
-        match = PAPER.fullmatch(event['url'])
-        if event['kind'] != 'paper' or not match or match[2] != record['slug']:
-            raise ValueError('Every bound needs a PDF pinned to this result')
-        sha = match[1]
         b = event['bound']
+        match = (NOTE if note else PAPER).fullmatch(event['url'])
+        if event['kind'] != ('source' if note else 'paper') or not match or match[2] != record['slug']:
+            raise ValueError('Each bound requires a pinned edition of this result')
+        sha = match[1]
+        pdf = event['url']
+        if note:
+            summary = b.get('summary','')
+            if match[3] != b['edition'] or not re.fullmatch(r'[A-Za-z0-9_.-]+\.pdf',summary):
+                raise ValueError('Use the edition README and a PDF in its directory')
+            pdf = event['url'].rsplit('/',1)[0]+'/'+summary
         if not isinstance(b['value'],str) or not b['title'].strip():
             raise ValueError('Every edition needs a title and an exact value in text form')
-        interval(b)
+        qualitative = b.get('positive_only',False)
+        if qualitative:
+            if not note or direction!='lower' or series or b['value']!='> 0' or 'algebraic' in b:
+                raise ValueError('Only an initial strictly positive lower result can be qualitative')
+        else:
+            interval(b)
         algebraic = 'algebraic' in b
         extra = (dict(algebraic=dict(b['algebraic']), approximation=decimal_prefix(b))
                  if algebraic else {})
@@ -95,9 +116,19 @@ def prepare(record, history):
             raise ValueError('Expected a numbered edition')
         if series and int(series[-1]['edition'][1:]) >= int(b['edition'][1:]):
             raise ValueError('Editions must be chronological')
+        if note:
+            extra['source'] = event['url']
+            if qualitative:
+                extra['positive_only'] = True
         prior = series[-1]['value'] if series else None
         change = 'First bound'
-        if prior is not None:
+        if qualitative:
+            change = 'Strict positivity'
+        elif series and series[-1].get('positive_only'):
+            if interval(b)[0] <= 0:
+                raise ValueError('The explicit excess must be strictly positive')
+            change = 'First explicit bound'
+        elif prior is not None:
             delta = compare(b,series[-1])
             if direction == 'upper':
                 delta = -delta
@@ -138,7 +169,7 @@ def prepare(record, history):
             links['Hexagon'] = 'https://hexagonmath.org/'+b['hexagon']
         series.append(dict(edition=b['edition'], date=event['date'], pin=sha,
                            value=b['value'], previous=prior, change=change,
-                           pdf=event['url'], detail=event['detail'], links=links, **extra))
+                           pdf=pdf, detail=event['detail'], links=links, **extra))
     if not series or series[-1]['pin'] != record['source_commit']:
         raise ValueError('The latest bound and the current proof source must agree')
     latest = series[-1]
@@ -159,10 +190,12 @@ def prepare(record, history):
 
 
 def by_pin(record, url):
-    return next((v for v in record.get('bound_versions', []) if v['pdf'] == url), None)
+    return next((v for v in record.get('bound_versions', []) if v.get('source',v['pdf']) == url), None)
 
 
 def quantity(record,v):
+    if v.get('positive_only'):
+        return record['tracked_bound']['symbol']+' > 0'
     if 'algebraic' in v:
         return f"{v['value']} ≈ {v['approximation']}"
     return f"{record['tracked_bound']['symbol']} = {v['value']}"
@@ -189,7 +222,7 @@ def edition_index(record):
     rows=[]
     for v in reversed(versions):
         pin=v['pin'][:12]
-        display = quantity(record,v) if 'algebraic' in v else v['value']
+        display = quantity(record,v) if 'algebraic' in v or note_history(record) else v['value']
         rows.append(f'<li><a class="edition-link" href="#rev-{pin}">'
                     f'<span>{escape(v["edition"])}</span> <strong>{escape(display)}</strong></a>'
                     f'<a href="{escape(v["pdf"])}">PDF</a>'
@@ -221,13 +254,19 @@ def overview(record):
             f'{formula}<p class="fine">{escape(config["explanation"])}</p>{exact}{edition_index(record)}</div>')
 
 
+def previous_text(record,v):
+    if note_history(record) and v.get('previous')=='> 0':
+        return 'positive, unspecified'
+    return v['previous']
+
+
 def revision(record, event):
     v = by_pin(record, event['url'])
     if not v:
         return '', ''
     change = quantity(record,v)
     if v['previous'] and v['previous'] != v['value']:
-        change += f' (previously {v["previous"]})'
+        change += f' (previously {previous_text(record,v)})'
     heading = (f'<div class="bound-revision"><strong>{v["edition"]}</strong>'
                f' · {v["change"]} · {escape(change)}</div>')
     links = {**v['links'], 'BibTeX':f'editions/{v["pin"][:12]}.bib', 'Permalink':'#rev-'+v['pin'][:12]}
@@ -252,5 +291,5 @@ def update(record,event):
         return 'history', event['detail']
     extra = ''
     if v['previous'] and v['value'] != v['previous']:
-        extra = f' (previously {v["previous"]})'
+        extra = f' (previously {previous_text(record,v)})'
     return 'rev-'+v['pin'][:12], f'{v["edition"]} · {label(record,v)}{extra}. '+event['detail']

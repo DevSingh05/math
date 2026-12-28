@@ -1,0 +1,809 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Boolean interpolation with arbitrary lower coefficients},pdfauthor={Dev Pratap Singh}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathsf H}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Boolean interpolation]{Boolean interpolation with arbitrary lower coefficients}
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+\keywords{Boolean polynomials, Reed--Muller codes, entropy, interpolation, intersecting supports}
+
+\begin{document}
+\begin{abstract}
+We study pairs of Boolean polynomials whose highest weighted degree
+components are prescribed and whose lower coefficients are free.
+On $w$ variables of total weight $D$, suppose that the variables of
+weight greater than one have total weight $o(\sqrt w)$.
+At degree $\lfloor D/2-2\sqrt w\rfloor$ we obtain two linear spaces
+of dimension at least $2^w/(250000\sqrt w)$ for all sufficiently large $w$.
+Every pair of nonzero components from the respective spaces, with
+any lower coefficients, realizes each binary pair on more than
+$2^{-10}$ of the cube. The order of the dimension is best possible.
+We count pairs admitting a completion with small overlap by
+interpolating successive coefficient tables on restrictions of the cube. We also obtain approximate uniformity for any fixed number
+of independent components and classify the case of complementary degrees.
+\end{abstract}
+\maketitle
+
+\section{The support problem}\label{sec:intro}
+A Boolean polynomial is evaluated on $\F_2^w$ and represented in
+$\F_2[z_1,\ldots,z_w]/(z_i^2-z_i:1\le i\le w)$.
+Give $n=w-r$ ordinary variables weight one and the remaining $r$
+variables arbitrary positive integer weights with sum $Q$. Put $D=n+Q$.
+Write $V_j$ for the span of the squarefree monomials of weight $j$ and
+$R_j=\bigoplus_{i\le j}V_i$, with $R_j=0$ for $j<0$.
+The evaluation map identifies a squarefree polynomial with its function
+on the cube. For the monomial code formulation see
+\cite[Proposition~1]{BardetEtAl}.
+
+A \emph{lift} of a top component $x\in V_j$ is any $f\in x+R_{j-1}$.
+We ask for two large spaces of top components such that every pair of
+lifts of nonzero components from the respective spaces has intersecting
+supports. The question appears in Section~1.1 of
+\emph{The logarithmic gap for entropy profiles in towers of number fields}
+\cite{E}. In coding terms the quantifiers
+range over entire cosets of a lower degree evaluation code.
+
+\begin{theorem}\label{thm:answer}
+Let $\epsilon(w)\ge0$ tend to zero. There is a $w_0$ such that for
+every $w\ge w_0$ and every choice of the above weights with
+$Q\le\epsilon(w)\sqrt w$, the following holds. Put
+\[
+ d=\left\lfloor D/2-2\sqrt w\right\rfloor,\qquad B=\dim V_d .
+\]
+There are subspaces $U,A\subseteq V_d$ with
+\[
+ \dim U=\dim A=\lfloor B/64\rfloor\ge\frac{2^w}{250000\sqrt w}
+\]
+such that for all $0\ne x\in U$, $0\ne y\in A$, all lifts $f,h$ of $x,y$,
+and every $(a,b)\in\F_2^2$,
+\[
+ 2^{-w}\big|\{z\in\F_2^w:(f(z),h(z))=(a,b)\}\big|>2^{-10}.
+\]
+\end{theorem}
+
+Conditioning on the exceptional subset of a monomial bounds every
+layer dimension by $2^r\binom n{\lfloor n/2\rfloor}=O(2^w/\sqrt w)$,
+by Stirling's formula \cite[eqs.~(1)--(2)]{Robbins}, since $r\le Q$.
+Thus the order in Theorem~\ref{thm:answer} is optimal for a single layer.
+For the problem of \cite{E}, $w=S-O(1)$ and
+$Q=r_0(b+1)=O(\log S\log\log S)$. These estimates are uniform for stages sharing $w$.
+
+\subsection{Counting the obstructions}
+Suppose two lifts are disjoint. Then at each input their values
+belong to a three-element alphabet. Even a small overlap still leaves
+a fixed entropy deficit. The difficulty is to charge this deficit to
+the top components. Counting all lifts also counts all their possible
+lower coefficients, and the dimension of the space of lower terms can
+exceed the dimension of the top layer by a factor of order $\sqrt w$.
+
+We follow the strategy of \cite[Section~7.3]{E} and count each ordered
+pair admitting a bad completion once. Fixing $t$ ordinary variables
+leaves a family of polynomials on the remaining variables.
+Each coefficient of remaining weight $d-i$ is itself a polynomial of
+degree at most $i$ in the fixed variables. It can be interpolated
+from $\sum_{j\le i}\binom tj$ samples. We combine these different
+sample counts by the entropy chain rule applied to successive groups of
+tables. Averaging over the choice of the $t$ variables gives the
+single-layer estimate in Lemma~\ref{lem:finite}.
+
+
+\subsection{Relation to earlier work}
+Ben-Eliezer, Hod and Lovett \cite{BHL} bound the correlation of a
+random polynomial over $\F_2$ with every polynomial of lower degree
+for $d$ up to a sufficiently small constant times the number of
+variables. In the unweighted case the maximum absolute correlation
+depends only on the top component. Indeed, if $F=x+p$ with
+$p\in R_{d-1}$, then
+\[
+ \max_{g\in R_{d-1}}\left|\E_z(-1)^{F(z)+g(z)}\right|
+ =\max_{h\in R_{d-1}}\left|\E_z(-1)^{x(z)+h(z)}\right|.
+\]
+Their result is thus directly relevant to the scalar question.
+A union bound over the nonzero inputs of a random linear map
+also converts exponentially small failure probabilities into subspace
+statements when the parameters permit. The degree range proved in
+\cite{BHL} does not reach $d/w\to1/2$. Here we need a positive
+fraction of a layer in that range, with simultaneous control of all
+completions. Section~\ref{sec:uniform} gives a scalar estimate there
+and passes to joint distributions.
+
+For weight counts and their use in the study of Reed--Muller codes see
+Kaufman, Lovett and Porat \cite{KLP}, Abbe, Shpilka and Wigderson
+\cite{ASW}, and Sberlo and Shpilka \cite{SS}. Our counting problem
+concerns the image of an exceptional set of words in the quotient
+$R_d/R_{d-1}$. Its size can depend strongly on how the words are
+distributed among the cosets. The joint support condition is related
+to intersecting codes \cite{CohenZemor}. Here the intersection must
+persist after two independent changes by arbitrary lower degree
+words. At degree two one can also study top components by means of
+alternating forms, as in the classical work of Delsarte and Goethals
+\cite{DelsarteGoethals}. The proof below uses no degree-two
+classification.
+
+Sections~\ref{sec:entropy}--\ref{sec:boundary} are independent of
+any field or group enumeration results. The proof is probabilistic.
+An efficient deterministic construction and the smallest sufficient
+degree displacement for a given width remain open in this approach. Section~\ref{sec:apply}
+states separately the hypotheses for the application to number fields.
+
+
+\section{Interpolating the coefficients of restrictions}\label{sec:entropy}
+We use Shannon entropy $\mathsf H$ in bits. For a bit with mean $p$
+write $H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$, with $0\log_2 0=0$. For any finite random variable $Y$, write
+$\mathsf H(Y\mid Z)$ for conditional entropy averaged over $Z$.
+We use the chain rule, subadditivity and the fact that conditioning cannot increase entropy \cite[Section~6, properties 2, 3, 5 and 6]{Shannon}.
+
+In this section $d$ may be any nonnegative integer. Fix $1\le t\le n$, put $m=n-t$, and write
+\[
+ b_i=\sum_{j=0}^i\binom tj\quad(0\le i\le t).
+\]
+A binomial coefficient outside its range is zero. For an exceptional subset
+$J$ let $\omega(J)$ be its weight and put
+\[
+ k_J=d-\omega(J),\quad N_J=\binom n{k_J},\quad
+ S_J=\sum_{j=0}^{k_J}\binom mj,\qquad
+ B=\sum_J N_J,\quad s=\sum_J S_J.
+\]
+Here $s$ is the dimension of the scalar space of degree at most $d$ after fixing
+$t$ ordinary bits. In this section assume $0\le k_J\le m$ for every $J$.
+
+\begin{lemma}\label{lem:finite}
+Let $F$ be any random vector of $\ell$ Boolean polynomials in $R_d$,
+and $X$ its vector of degree-$d$ components. Let $P$ be a uniform point
+of $\F_2^w$ independent of $F$. Then
+\begin{equation}\label{eq:master}
+ \mathsf H(X)\min_J\left\{\frac1{N_J}
+    \sum_{i=0}^{t}\binom m{k_J-i}\frac{\binom ti}{b_i}\right\}
+ \ \le\ s\,\mathsf H(F(P)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a total order of the weight-$d$ monomials, independent of the choice of
+variables to be fixed. For such a monomial $I$ write $X_I\in\F_2^\ell$
+for its coefficient vector and put
+\[
+ c_I=\mathsf H(X_I\mid (X_L)_{L<I}).
+\]
+Then $\sum_I c_I=\mathsf H(X)$ and for every collection $\mathcal I$,
+\begin{equation}\label{eq:subset}
+ \sum_{I\in\mathcal I}c_I\le\mathsf H((X_I)_{I\in\mathcal I}).
+\end{equation}
+Indeed, the chain rule on this collection conditions each term on a subset
+of its earlier variables.
+
+Fix a set $T$ of $t$ ordinary bits. For a deterministic assignment
+$a\in\F_2^T$ write $F_a$ for the random polynomial vector on the remaining bits.
+We first show
+\begin{equation}\label{eq:upper}
+ 2^{-t}\sum_a\mathsf H(F_a)\le s\,\mathsf H(F(P)).
+\end{equation}
+The averaging argument is the information-set method for balanced
+codes. For antecedents on binary weights see Massey, Piret and Shparlinski
+\cite{Massey,Piret,Shparlinsky}, and for translated information sets
+and general alphabets see \cite[Lemma~2.2]{BazziMitter} and
+\cite[Theorem~3.3 and Corollary~3.4]{FanLin}. We give the argument for
+an arbitrary law on vector-valued polynomials.
+
+For a positive weighted degree filtration, the points with support of weight
+at most the degree cutoff form an information set, meaning that their
+evaluations determine the polynomial. Indeed the evaluation matrix on the
+allowed monomials has entries $\mathbf 1_{I\subseteq L}$ at points of support
+$L$, and is unit triangular in inclusion order. Any translate also works,
+since translation preserves the filtration and is invertible. This applies
+to vectors coordinate by coordinate. In the terminology of
+\cite[Theorem~2]{BardetEtAl}, ordering variables by nondecreasing weight
+makes the allowed monomials a decreasing family. Translations form a
+subgroup of the lower triangular affine group.
+
+For each $a$, bound $\mathsf H(F_a)$ by the sum of the entropies of
+its evaluations on a translate of the information set of size $s$.
+Average over all translates and then over $a$. Every point is sampled
+uniformly, so the bound becomes $s\,\mathsf H(F(P)\mid P)$, which gives
+\eqref{eq:upper}.
+
+\smallskip\noindent\emph{Recovering successive layers.}
+For $0\le i\le t$ let $Z_i(a)$ be the list of coefficient vectors in
+$F_a$ at remaining monomials of weight exactly $d-i$.
+Write $Z_i$ for the entire table of these lists as $a$ varies.
+For a remaining monomial $L$ of this weight, the corresponding entry is
+\[
+ [F_a]_L=\sum_{\substack{K\subseteq T\\ |K|\le i}}[F]_{L\cup K}\,a^K .
+\]
+Here $[F]_I$ denotes the coefficient at $I$, and $a^K$ the product of
+the indicated bits. In particular the table has degree at most $i$ in $a$,
+and its coefficients at $|K|=i$ are exactly the relevant entries of $X$.
+Thus the tables $Z_0,\ldots,Z_i$ recover all $X_I$ with $|I\cap T|\le i$.
+
+An empty layer contributes a deterministic empty list. Put $Z_{<i}=(Z_j)_{j<i}$, use the analogous notation at $a$, and define
+\[
+ u_i=2^{-t}\sum_a \mathsf H(Z_i(a)\mid Z_{<i}(a)).
+\]
+For any translate $L_i$ of the ordinary degree-$i$ information set on
+$T$, the preceding interpolation observation gives
+\begin{align*}
+ \mathsf H(Z_i\mid Z_{<i})
+ &=\mathsf H((Z_i(a))_{a\in L_i}\mid Z_{<i})\\
+ &\le\sum_{a\in L_i}\mathsf H(Z_i(a)\mid Z_{<i})\\
+ &\le\sum_{a\in L_i}\mathsf H(Z_i(a)\mid Z_{<i}(a)).
+\end{align*}
+Averaging over translates bounds this by $b_i u_i$.
+Use \eqref{eq:subset} and the chain rule on \emph{prefixes} of the tables to get
+\begin{equation}\label{eq:prefix}
+ \sum_{I:\,|I\cap T|\le i} c_I
+ \le\mathsf H(Z_0,\ldots,Z_i)\le\sum_{j=0}^i b_j u_j .
+\end{equation}
+The prefix is important. One cannot in general subtract consecutive
+bounds to estimate a layer alone. For example, take $d=2$, four
+ordinary bits $u,v,z,z'$ and $T=\{u,v\}$. For a uniform random bit $L$
+put $F=L(uv+z)$. The only random top coefficient, at $uv$, contributes
+one bit to the group with $i=2$. Yet $Z_1(a)$ gives $L$ via the coefficient
+of $z$ at every $a$, so $u_2=0$. Inequality~\eqref{eq:prefix}
+retains the information already present in the earlier table.
+
+Multiply \eqref{eq:prefix} by $1/b_i-1/b_{i+1}$, setting $1/b_{t+1}=0$.
+These factors are nonnegative. Summing telescopes on both sides, giving
+\begin{equation}\label{eq:split}
+ \sum_I\frac{c_I}{b_{|I\cap T|}}\le\sum_{i=0}^t u_i
+ \le 2^{-t}\sum_a\mathsf H(F_a)\le s\,\mathsf H(F(P)).
+\end{equation}
+The middle step uses the chain rule at each $a$. The listed layers
+are determined by $F_a$, even when some lower layers are omitted.
+
+Finally choose $T$ uniformly among ordinary $t$-sets. For $I$ with
+exceptional part $J$, its ordinary part has size $k_J$, so
+\[
+ \E_T\frac1{b_{|I\cap T|}}=
+ \frac1{N_J}\sum_{i=0}^t\binom m{k_J-i}\frac{\binom ti}{b_i}.
+\]
+This follows by counting $k_J$-subsets against a fixed $t$-set,
+equivalently by permuting the ordinary coordinates.
+Average \eqref{eq:split} over $T$ and use $\sum_I c_I=\mathsf H(X)$.
+\end{proof}
+
+
+
+\section{How much entropy survives}\label{sec:ratio}
+Throughout this section all $o(1)$ errors are uniform over the
+weights permitted by a fixed envelope $\epsilon$ in Theorem~\ref{thm:answer}.
+Take $d$ as in Theorem~\ref{thm:answer} and $t=\lfloor 2\sqrt w\rfloor$.
+Uniformly over all exceptional subsets $J$,
+\[
+ k_J=n/2-2\sqrt w+o(\sqrt w),\qquad m-2k_J=2\sqrt w+o(\sqrt w).
+\]
+In particular the range conditions in Lemma~\ref{lem:finite} hold eventually.
+
+\begin{lemma}\label{lem:ratio}
+With these choices the entropy inequality becomes
+\[
+ \left(\frac{13}{16}-o(1)\right)\frac{\mathsf H(X)}{B}
+       \le \mathsf H(F(P)).
+\]
+The error is independent of the law of $F$.
+\end{lemma}
+
+\begin{proof}
+Set $R(i)=\binom ti/b_i$ for $0\le i\le t$ and $R(i)=0$ for $i>t$.
+For every integer $i\ge0$, putting $x=i/(t+1)$ gives
+\begin{equation}\label{eq:quadratic}
+ R(i)\ge 1-x-2x^2.
+\end{equation}
+For $x\ge1/2$ the right side is nonpositive. Otherwise, summing backwards
+from $\binom ti$, successive ratios are at most $i/(t-i+1)=x/(1-x)<1$.
+Comparison with a geometric series gives $R(i)\ge 1-x/(1-x)$.
+Use $1/(1-x)\le1+2x$ in this range.
+
+Fix $J$, write $k=k_J$ locally and let $I$ be a random nonnegative integer with
+$\Pr(I=i)=\binom m{k-i}/S_J$. Its successive mass ratios, while defined,
+are at most $\rho=k/(m-k+1)<1$. Shifting the sum by $a$ gives
+$\Pr(I\ge a)\le \rho^a$ for every $a\ge0$. Hence, with $\mu=\rho/(1-\rho)$,
+\[
+ \E I\le\mu,\qquad
+ \E I^2=\sum_{a\ge1}(2a-1)\Pr(I\ge a)\le \mu+2\mu^2,\qquad
+ \frac{\mu}{t+1}=\frac{k}{(m-2k+1)(t+1)}=\frac18+o(1).
+\]
+It follows from \eqref{eq:quadratic} that
+\begin{equation}\label{eq:ratio}
+ \frac1{S_J}\sum_{i=0}^t\binom m{k-i}\frac{\binom ti}{b_i}
+ =\E R(I)\ge 1-\frac{\mu}{t+1}
+             -\frac{2(\mu+2\mu^2)}{(t+1)^2}
+ =\frac{13}{16}-o(1).
+\end{equation}
+
+All $N_J$ are within a factor $1+o(1)$ of each other, and so are all
+$S_J$. Indeed, the cutoffs vary by at most $Q=o(\sqrt w)$.
+Consecutive binomial coefficients within $O(\sqrt w)$ of either
+relevant center have ratio $1+O(1/\sqrt w)$. This proves the claim for
+$N_J$. For $S_J$, the last $\lfloor\sqrt w\rfloor$ summands are each at
+least a fixed positive multiple of the last one. Moving the cutoff
+changes the sum by only $o(\sqrt w)$ terms of comparable size.
+Thus $S_J/N_J=(1+o(1))s/B$ uniformly, even if the number of exceptional
+subsets grows. Insert \eqref{eq:ratio} in \eqref{eq:master} and cancel $s$.
+\end{proof}
+
+\subsection{The limiting constant}
+The estimate $13/16$ suffices with room to spare. In fact the
+expectation in \eqref{eq:ratio} tends uniformly to
+\[
+ \frac{\displaystyle\int_0^1
+       \frac{1-u}{1-u/2}\exp(-4u-2u^2)\,du}
+      {\displaystyle\int_0^\infty\exp(-4u-2u^2)\,du}
+ \simeq 0.886 .
+\]
+Indeed, for $i/\sqrt w\to u$ with $u$ bounded, the ratio
+$\binom m{k-i}/\binom mk$ tends to $\exp(-4u-2u^2)$ by the consecutive
+ratios or Stirling's bounds \cite{Robbins}. It is dominated by
+$\rho^i\le\exp(-3i/\sqrt w)$ eventually.
+For $u<1$, summing backwards from $\binom ti$ gives a series with
+limiting ratio $u/(2-u)<1$, dominated by a geometric series in a
+neighborhood of $u$. Hence $R(i)$ tends to $(1-u)/(1-u/2)$.
+For $u\ge1$ and $i\le t$, the sum of any fixed number of backwards terms divided by $\binom ti$ has lower limit at least the number of terms.
+Thus $R(i)\to0$ there, using its zero extension for $i>t$.
+Dominated convergence for the corresponding step functions on
+intervals of length $1/\sqrt w$ proves the formula. No numerical value
+of this integral is used in the proof.
+
+\subsection{A finite refinement}\label{sec:refine}
+Call the expression minimized in \eqref{eq:master} $A_J$. For pairs
+($\ell=2$), each $c_I\le2$. Before taking the minimum, the average of
+\eqref{eq:split} gives $\sum_I c_I A_{J(I)}\le s\,\mathsf H(F(P))$,
+where $J(I)$ is the exceptional part of $I$. Thus
+\[
+ (2B-\mathsf H(X))\max_J A_J
+ \ \ge\ \sum_I(2-c_I)A_{J(I)}
+ \ \ge\ 2\sum_J N_J A_J-s\,\mathsf H(F(P)).
+\]
+We use the resulting upper bound on $\mathsf H(X)$ in
+Section~\ref{sec:examples}. The inequality weights the entropy missing
+from each pair of coefficients, so a single small $A_J$ can have less
+effect than it does in \eqref{eq:master}.
+
+
+
+\section{Excluding all bad completions at once}\label{sec:finish}
+\begin{proof}[Proof of Theorem~\ref{thm:answer}]
+We implement the sufficient counting criterion
+of \cite[Section~7.3]{E}. Let $\delta=2^{-10}$. Form the set $\mathcal B\subseteq V_d\times V_d$
+of ordered pairs $(x,y)$ for which \emph{there exist} lifts $f,h$ with
+\[
+ 2^{-w}|\supp f\cap\supp h|\le\delta.
+\]
+Include pairs with zero components. For each element of $\mathcal B$
+choose one witnessing pair of lifts by any fixed rule. Take $X$ uniform
+on $\mathcal B$ and take $F=(f,h)$ to be its chosen witness. Thus
+$\mathsf H(X)=\log_2|\mathcal B|$ regardless of the number of witnesses.
+
+At a uniform independent point $P$ put $p=\Pr(F(P)=(1,1))\le\delta$.
+The entropy of the indicator of this event is the binary entropy
+$H_2(p)$. Conditional on its complement there are at most three symbols,
+so
+\begin{align*}
+ \mathsf H(F(P)) &\le H_2(p)+(1-p)\log_2 3\\
+ &\le H_2(\delta)+(1-\delta)\log_2 3 < 1.596 .
+\end{align*}
+The bound as a function of $p$ increases up to $1/4$.
+For the numerical estimate, $H_2(\delta)\le\delta\log_2(\mathrm e/\delta)
+<12\delta$ and $\log_2 3<317/200$.
+Lemma~\ref{lem:ratio} now implies, for all sufficiently large $w$,
+\begin{equation}\label{eq:count}
+ \log_2|\mathcal B|\le \frac{1.596}{13/16-o(1)}\, B <1.965 B .
+\end{equation}
+For comparison, the full product of the two layers has $2^{2B}$ elements.
+
+Draw two independent uniform linear maps
+$J,G:\F_2^v\to V_d$, with $v=\lfloor B/64\rfloor$. For any fixed pair
+$\alpha,\beta$ of nonzero inputs, $J\alpha,G\beta$ are independent and
+uniform on $V_d$. The probability of hitting $\mathcal B$ for any
+such pair is at most
+\[
+ (2^v-1)^2\,\frac{|\mathcal B|}{2^{2B}}
+ \le 2^{(1/32+1.965-2)B}=2^{-3B/800}<1.
+\]
+Choose maps avoiding every bad pair. Both are injective since
+$\mathcal B$ contains every pair having a zero component, and $v\ge1$
+eventually. The images $U,A$ work for the joint value $(1,1)$ with
+\emph{all} choices of lower coefficients. Adding constants to either lift
+preserves its top because $d>0$. This gives all four joint values.
+
+Finally $n=w-o(\sqrt w)$, and $k_J=n/2-(2+o(1))\sqrt n$ uniformly.
+Stirling's bounds \cite[eqs.~(1)--(2)]{Robbins} give $N_J=(\sqrt{2/\pi}\,\mathrm e^{-8}+o(1))2^n/\sqrt n$.
+Summing over the $2^r$ exceptional subsets yields
+\[
+ B=\left(\sqrt{2/\pi}\,\mathrm e^{-8}+o(1)\right)2^w/\sqrt w .
+\]
+The leading constant divided by $64$ is $4.18219\ldots\cdot10^{-6}$, about $4.55\%$ above $4\cdot10^{-6}$.
+This gives the stated dimension after rounding.
+\end{proof}
+
+
+\subsection{Finite sizes and rounding}\label{sec:examples}
+The argument gives a test at fixed $w$, with no asymptotic error term.
+\begin{prop}[Finite certificate]\label{prop:finite}
+Assume the hypotheses on $d,t$ in Lemma~\ref{lem:finite} and $d\ge1$.
+For $0\le\delta<1/4$ put $h=H_2(\delta)+(1-\delta)\log_2 3$.
+With $A_J$ as in Section~\ref{sec:refine}, set
+\[
+ \beta_1=\frac{sh}{B\min_J A_J},\qquad
+ \beta_2=2-\frac{2\sum_J N_J A_J-sh}{B\max_J A_J}.
+\]
+If a positive integer $v$ satisfies $2v<(2-\min(\beta_1,\beta_2))B$,
+there are two $v$-dimensional spaces in $V_d$ such that every pair
+of lifts of nonzero tops from the respective spaces realizes each joint
+value with density greater than $\delta$.
+\end{prop}
+\begin{proof}
+Use the bad pairs for overlap at most $\delta$. Equation~\eqref{eq:master}
+and the refinement in Section~\ref{sec:refine} give
+$\log_2|\mathcal B|/B\le\min(\beta_1,\beta_2)$ since
+$\mathsf H(F(P))\le h$. The random-map argument above applies.
+\end{proof}
+
+Take $\delta=2^{-10}$, so $h=10-(1023/1024)\log_2 341$.
+The minimum over exceptional subsets can be costly even when $Q/\sqrt w$ appears small. The table gives both estimates to four decimal places.
+\[
+\begin{array}{rcrrrr}
+\toprule
+ w&\text{Exceptional weights}&d&t&\beta_1&\beta_2\\
+\midrule
+ 32&\varnothing&4&11&1.6280&1.6280\\
+ 4096&(2,3)&1921&128&1.9859&1.8080\\
+ 100000&(9,9,9)&49379&632&2.0432&1.8253\\
+\bottomrule
+\end{array}
+\]
+In the last row $Q/\sqrt w\simeq0.0854$. The first estimate is then
+vacuous, while the second proves the desired overlap for $\lfloor B/64\rfloor$.
+These are examples of finite sufficient conditions, with no universal
+cutoff for the ratio $Q/\sqrt w$ asserted.
+
+For $w=32$ we have $B=35960$, $s=7547$ and $(B/s)\min_J A_J>0.979$.
+Even the rounded upper bound $1.596/0.979<1.631$ permits $v$ up to
+$6634$. The least integer at least $2^{32}/(250000\sqrt{32})$ is
+$3038$. Here one chooses the dimension directly in the union bound.
+
+In the unweighted case the last failure of the \emph{dimension inequality}
+$\lfloor B/64\rfloor\ge2^w/(250000\sqrt w)$ occurs at $w=32671$.
+This statement concerns that particular choice of dimension.
+For $16\le w<65536$ it follows by the integer checks in
+\texttt{examples.py}. With $d_w=\lfloor w/2-2\sqrt w\rfloor$, start at
+$\binom{16}{0}=1$ and multiply the preceding binomial coefficient by
+$w/(w-d_w)$ if the degree stays fixed, or by $w/d_w$ if it increases.
+Test $w(250000\lfloor B/64\rfloor)^2\ge 4^w$.
+
+For completeness, if $w\ge65536$, put $x=1-2d_w/w\le4/\sqrt w+2/w$.
+Stirling's inequalities \cite{Robbins} give
+\[
+ \frac{B\sqrt w}{2^w}\ge
+ \sqrt{\frac2\pi}\exp\!\left(-w\left[\frac{x^2}{2}
+     +\frac{x^4}{12(1-x^2)}\right]
+ -\frac1{12d_w}-\frac1{12(w-d_w)}\right).
+\]
+Indeed the entropy correction has series
+$\sum_{j\ge1}x^{2j}/(2j(2j-1))$, and the omitted prefactor
+$(1-x^2)^{-1/2}$ is at least one. Substituting the upper bound on $x$
+and $d_w\ge w/3$ bounds the total loss in the exponent by $8.032$.
+The resulting lower bound divided by $64$ exceeds $4.04\cdot10^{-6}$.
+Rounding costs at most $\sqrt w/2^w$ on this scale.
+
+
+\section{Making every fixed number of lifts nearly uniform}\label{sec:uniform}
+We now allow a larger fixed displacement in units of $\sqrt w$.
+The scalar estimate in this range is the point of the argument.
+The passage from small bias to joint uniformity is the standard character
+expansion \cite[Section~2]{NaorNaor}.
+
+\begin{prop}\label{prop:near}
+Fix an integer $q\ge1$ and $0<\eta<1$. There are constants $C,c>0$ depending only on $q,\eta$ such that, for every envelope $\epsilon$ as in Theorem~\ref{thm:answer}, all sufficiently large $w$ and every admissible weighting, there is a space
+$L\subseteq V_{\lfloor D/2-C\sqrt w\rfloor}$ of dimension at least
+$c\,2^w/\sqrt w$ with the following property. For every linearly independent
+$x_1,\ldots,x_q\in L$, any lifts $f_1,\ldots,f_q$, and $a\in\F_2^q$,
+\[
+ \left|2^q\Pr_P\big((f_1(P),\ldots,f_q(P))=a\big)-1\right|\le\eta ,
+\]
+where $P$ is a uniform point of the cube.
+\end{prop}
+
+\begin{proof}
+Let $\tau=\eta/(2(2^q-1))$. Choose $C>1$ so large that
+$H_2(1/2-\tau)<1-C^{-2}$. Now set
+$d=\lfloor D/2-C\sqrt w\rfloor$, $B=\dim V_d$, $t=\lfloor C\sqrt w\rfloor$.
+In the notation of Section~\ref{sec:ratio}, $m-2k_J=C\sqrt w+o(\sqrt w)$
+and $\mu/(t+1)=1/(2C^2)+o(1)$. The simpler bound
+$R(i)\ge1-2i/(t+1)$ follows from \eqref{eq:quadratic} up to $(t+1)/2$
+and from nonnegativity thereafter. Thus Lemma~\ref{lem:finite} gives
+\[
+ (1-C^{-2}-o(1))\,\mathsf H(X)/B\le \mathsf H(F(P))
+\]
+by the same averaging and comparison of $S_J/N_J$.
+
+Take $X$ uniform among the tops with a scalar lift of density at most
+$1/2-\tau$ and choose one such lift $F$ per top. Then
+$\mathsf H(F(P))\le H_2(1/2-\tau)$.
+There is a fixed $\gamma>0$ such that at most $2^{(1-\gamma)B}$ tops
+have such a lift. A random linear map from
+$\F_2^{\lfloor\gamma B/2\rfloor}$ into $V_d$ sends some nonzero vector
+into this set with probability at most $2^{-\gamma B/2}$. A successful
+map is injective because zero is forbidden. Its image $L$ has the
+required dimension by Stirling's formula \cite{Robbins} with leading layer constant
+$\sqrt{2/\pi}\exp(-2C^2)$. Every lift of a nonzero top in $L$ has density
+between $1/2-\tau$ and $1/2+\tau$, using complementation for the upper bound.
+
+Write $Y=(f_1(P),\ldots,f_q(P))$. Every nonzero linear combination of
+the $f_j$ is a lift of a nonzero top in $L$ by independence.
+Consequently $|\E(-1)^{\lambda\cdot Y}|\le 2\tau$ for $\lambda\ne0$.
+Expanding the point indicator gives
+\[
+ 2^q\Pr(Y=a)-1
+   =\sum_{\lambda\in\F_2^q\setminus\{0\}}
+       (-1)^{\lambda\cdot a}\E(-1)^{\lambda\cdot Y}.
+\]
+The absolute value is at most $2\tau(2^q-1)=\eta$.
+\end{proof}
+For $q=2$ split $L$ into two summands of nearly equal dimension.
+A nonzero vector from each gives an independent pair. The overlap
+can thus be made arbitrarily close to a quarter of the cube at the
+cost of a smaller width constant.
+
+
+
+\section{What happens at complementary degrees}\label{sec:boundary}
+For the support condition with both spaces nonzero and arbitrary positive integer weights, the necessary condition
+in \cite[Proposition~6.1]{E} is $e+g\le D$ and, at equality,
+$\dim U+\dim A\le \dim V_e+1$. We determine the obstructing pairs
+exactly at this boundary. For $e+g=D$,
+let $\langle x,y\rangle$ be the pairing of $V_e,V_g$ obtained by taking
+the coefficient of the full monomial in $xy$. Complementary monomials
+are dual bases. The pairing is also the parity of the intersection of
+the supports of any two lifts, since summing over the cube extracts the
+full monomial and lower terms cannot contribute.
+
+\begin{prop}\label{prop:sharp}
+If $e+g=D$, two nonzero tops have disjoint lifts exactly when their
+pairing vanishes. Thus when both layers are nonempty the largest common
+dimension satisfying the support condition is one. If $e+g>D$, every pair
+of nonzero tops admits disjoint lifts.
+\end{prop}
+\begin{proof}
+Fix $0\ne x\in V_e$, choose a lift $f$ of minimum support size, put
+$E=\supp f$, and write $F_E$ for all functions supported in $E$. Then
+\[
+ R_e\cap F_E=\langle f\rangle_{\F_2}.
+\]
+Otherwise some $p\ne 0,f$ in this intersection splits $f$ into two
+nonzero functions $p$ and $f+p$ with disjoint supports. Translate $p$
+to meet the support of $f+p$. Writing $\tau p$ for the translate,
+the lift $f+p+\tau p$ retains top $x$ since translation drops the degree
+of every changed term. Its support size is
+$|E|-2|\supp(f+p)\cap\supp(\tau p)|<|E|$, a contradiction.
+
+A lift of $y\in V_g$ can vanish on $E$ exactly when
+$y|_E\in R_{g-1}|_E$. Under the evaluation dot product we have
+$R_{g-1}^\perp=R_{D-g}$, by the degree bound and complementary
+monomial dimensions. Compare the general monomial-code duality
+in \cite[Proposition~6]{BardetEtAl}. Extending functionals by zero, the annihilator
+of $R_{g-1}|_E$ is therefore identified with $R_{D-g}\cap F_E$.
+For $D-g<e$ this space is zero. At equality it is spanned by $f$, so
+the only test is $\langle x,y\rangle=0$. If the pairing is one,
+intersection follows for every pair of lifts by parity.
+
+Fixing one nonzero top now gives a linear functional on the other
+space that must take the value one on every nonzero vector.
+Over $\F_2$ this forces dimension at most one on each side.
+Two complementary monomials attain it.
+\end{proof}
+
+
+\clearpage
+\section{A conditional application to entropy profiles}\label{sec:apply}
+Theorem~\ref{thm:answer} supplies the interpolation hypothesis of
+\cite[Theorem~2]{E}. We spell out the implication because the reduction
+also has hypotheses concerning the field construction. They are
+independent of the counting argument above.
+
+\subsection{The cost function}
+Fix a strictly increasing tower
+$\mathbb Q=E_0\subsetneq\cdots\subsetneq E_m\subseteq F_0$ with $m\ge1$
+and $F_0/\mathbb Q$ finite, totally real and Galois.
+Consider totally real number fields $K\supseteq F_0$ with
+$E_m\subsetneq K=E_{m+1}$. Write $\widetilde K$ for the normal closure.
+In the action of its Galois group on the embeddings of $K$, assign
+to each element with nonempty fixed set a probability law on that set.
+For each $\mathbb Q\subsetneq E\subseteq K$, restrict the embeddings to
+$E$ and average the entropy of the induced law uniformly over these
+elements. Divide this average by $[E:\mathbb Q]-1$.
+The optimization in \cite[Section~2]{Base} maximizes the minimum of the
+resulting scores. Its dual minimizes, over probability vectors on the
+intermediate fields, the maximum over the laws of the corresponding weighted score.
+
+Require unique optimizers, equality at exactly $E_1,\ldots,E_{m+1}$
+in the primal constraints and positive dual masses $\mu_j$ there.
+Put
+\[
+ a_i=\sum_{j=i}^{m+1}\frac{\mu_j}{[E_j:\mathbb Q]-1},\qquad p_i=a_i/a_1 .
+\]
+For $1=\bar p_1>\cdots>\bar p_{m+1}>0$, take Lebesgue measure on
+a fixed compact box of positive side lengths in the chamber
+$0<v_1<\cdots<v_m<1$, where $v_i=\bar p_{m+1}/\bar p_i$.
+Let $D_{\min}(T)$ be the least
+$\max\{[K:\mathbb Q],\log[\widetilde K:\mathbb Q]\}$ subject to the
+above conditions and $\|p-\bar p\|_\infty<\exp(-T)$, with value
+$+\infty$ if the set is empty. Logs in this section are natural
+unless a base is indicated.
+
+\begin{prop}[Conditional field bound]\label{prop:field}
+Assume the reduction in \cite[Theorem~2]{E}, including the inputs
+of \cite[Section~2]{Log}. In particular, assume that for all sufficiently
+small fixed $c_*>0$ the physical address budget, rank and displacement
+laws, calibration, slack and stability estimates in \cite[Section~5]{E}
+hold uniformly for all sufficiently large stages at column count
+$a_*=\lfloor c_* k/S\rfloor$, $k=2^S$. Then for almost every target
+and all sufficiently large $T$,
+\[
+                     D_{\min}(T)\ll\sqrt{T\log T}.
+\]
+\end{prop}
+
+\begin{proof}
+Take $e=g=d$ as in Theorem~\ref{thm:answer}. This is the finite input
+in \cite[Theorem~2]{E}, where the symbol $d$ is also used locally
+for the column count. We check the restriction identity and the two
+dimensions.
+
+
+
+Use any required subspaces $U'\subset U$ and $A'\subset A$.
+Take $0\ne y\in A'$, any lift $h$ and $Z=\{h=0\}$.
+With $(U')^\perp$ inside $V_{D-d}$ under the complementary pairing,
+\[
+ R_{D-d}|_Z=(R_{D-d-1}+(U')^\perp)|_Z .
+\]
+Otherwise a functional on $Z$ separating the two spaces, extended by zero,
+belongs to $R_{D-d-1}^\perp=R_d$. Annihilation of $(U')^\perp$ places its
+top in $U'$, and separation forces that top to be nonzero. This contradicts
+Theorem~\ref{thm:answer} because the functional is supported on $Z$.
+The two equal degrees are used in distinct rows with separate lower terms.
+The weighted filtration still drops on replacing a weight-$(b+1)$ output
+by a function of the $b$ inner inputs.
+
+
+Write $k=2^S$, fix $R$ with $S-w\le R$ after the scalar reservations,
+and use $a_*=\lfloor c_* k/S\rfloor$ for the column count called $d$ in \cite{E}.
+Put $l=\lfloor (S-5+\log_2 a_*)/2\rfloor$. The two lengths satisfy
+\[
+ 2^l\le\sqrt{k a_*/32},\qquad
+ 6a_*2^{S-5-l}\le12\sqrt{k a_*/32}.
+\]
+Choose $c_*>0$ after fixing the sector, bandwidth and covering constants,
+small enough for \cite{E} and for $12\sqrt{c_*/32}\le 2\cdot10^{-6}2^{-R}$.
+This leaves both lengths below half the guaranteed width. The ordinary
+linear labels and the multiplication rank $(1/2+o(1))B$ from \cite[Section~2]{E}
+suffice for both unit tests. The spaces can be fixed before choosing a target.
+The precision exponent in [E] is then $\gg k a_*\gg k^2/S$ with fixed constants.
+The first dyadic stage satisfying $c_3k^2/S>T$ for the fixed $c_3>0$ of \cite{E} has $k\asymp\sqrt{T\log T}$.
+
+For the tail, the exceptional measure at stage $S$ in the reduction
+is $O(k^{-c_2})$ for some $c_2>0$. Starting at the first sufficient
+stage for $T_*$ and summing the geometric series gives
+$O((T_*\log T_*)^{-c_2/2})$ for failure at any subsequent stage.
+This is a polynomial tail, weaker than the one available for the
+smaller column count in \cite[Theorem~1]{E}. Summability suffices for
+the stated almost-everywhere conclusion by Borel--Cantelli.
+\end{proof}
+
+\subsection{What is needed for a matching lower bound}
+Let $t(N)$ count transitive subgroups of the symmetric group on a fixed
+labelled $N$-set. The counting argument of \cite[Proposition~10.1]{Base}
+shows that a bound $\log t(N)\ll N^2/(\log N)^\alpha$, $\alpha>0$,
+implies the almost-everywhere degree lower bound
+$\gg\sqrt T(\log T)^{\alpha/2}$. Indeed, the action determines the
+invariant partitions, their numbers of blocks and the fixed sets.
+The partitions recover the intermediate fields as block systems.
+Uniqueness of the dual and the ordering of its support by degree thus
+give at most one profile per action. Around each possible last
+coordinate $p_{m+1}$ at degree $N$ put an interval of radius
+$\exp(-C N^2/(\log N)^\alpha)$. For $C$ large, the interval lengths
+are summable over degrees and profiles. Since $v_1=\bar p_{m+1}$,
+almost every target avoids all but finitely many intervals and all
+their centers. Thus successful degrees tend to infinity and satisfy
+$T\le C N^2/(\log N)^\alpha$ eventually, which yields the claim.
+
+The published estimate of Lucchini, Menegazzo and Morigi
+\cite{LMM} (see also \cite[p.~2]{RDT}) gives $\alpha=1/2$ and hence
+a lower bound $\gg\sqrt T(\log T)^{1/4}$. The case $\alpha=1$ uses the
+stronger enumeration estimate of \cite[Theorem~A]{Tr}, as used in
+\cite{E}. Assuming that separate manuscript result gives a lower bound
+of order $\sqrt{T\log T}$, matching Proposition~\ref{prop:field}
+in order. The upper bound does not use this enumeration estimate.
+
+\section*{Reproducibility}
+The supplement contains \texttt{examples.py} for the finite exponents and
+the last failure of the unweighted dimension inequality,
+\texttt{constants.py} for the rational bounds,
+\texttt{interpolation.py} for the entropy calculation on small cubes
+and \texttt{boundary.py} for the complementary-degree criterion.
+The asymptotic results require none of these computations.
+
+\section*{Acknowledgment}
+AI tools assisted with mathematical development, drafting and computational checks.
+
+
+\clearpage\begin{thebibliography}{BDOT}
+\bibitem[ASW]{ASW}
+Emmanuel Abbe, Amir Shpilka and Avi Wigderson, \href{https://doi.org/10.1109/TIT.2015.2462817}{\emph{Reed--Muller Codes for Random Erasures and Errors}}, IEEE Transactions on Information Theory \textbf{61} (2015), no.~10, 5229--5252. \href{https://doi.org/10.1109/TIT.2015.2462817}{\nolinkurl{doi:10.1109/TIT.2015.2462817}}.
+
+\bibitem[BDOT]{BardetEtAl}
+Magali Bardet, Vlad Dragoi, Ayoub Otmani and Jean-Pierre Tillich, \href{https://arxiv.org/abs/1601.06215}{\emph{Algebraic properties of polar codes from a new polynomial formalism}}, 2016 IEEE International Symposium on Information Theory (ISIT) (2016), 230--234. Numbering follows \href{https://arxiv.org/abs/1601.06215}{arXiv:1601.06215}. \href{https://doi.org/10.1109/isit.2016.7541295}{\nolinkurl{doi:10.1109/isit.2016.7541295}}.
+
+\bibitem[BM]{BazziMitter}
+L. M. J. Bazzi and S. K. Mitter, \href{https://doi.org/10.1109/tit.2006.876244}{\emph{Some randomized code constructions from group actions}}, IEEE Transactions on Information Theory \textbf{52} (2006), 3210--3219. \href{https://doi.org/10.1109/tit.2006.876244}{\nolinkurl{doi:10.1109/tit.2006.876244}}.
+
+\bibitem[BHL]{BHL}
+Ido Ben-Eliezer, Rani Hod and Shachar Lovett, \href{https://doi.org/10.1007/s00037-011-0020-6}{\emph{Random low-degree polynomials are hard to approximate}}, Computational Complexity \textbf{21} (2012), no.~1, 63--81. \href{https://doi.org/10.1007/s00037-011-0020-6}{\nolinkurl{doi:10.1007/s00037-011-0020-6}}.
+
+\bibitem[CZ]{CohenZemor}
+G. D. Cohen and G. Z{\'e}mor, \href{https://doi.org/10.1109/18.340462}{\emph{Intersecting Codes and Independent Families}}, IEEE Transactions on Information Theory \textbf{40} (1994), no.~6, 1872--1881. \href{https://doi.org/10.1109/18.340462}{\nolinkurl{doi:10.1109/18.340462}}.
+
+\bibitem[DG]{DelsarteGoethals}
+P. Delsarte and J. M. Goethals, \href{https://doi.org/10.1016/0097-3165(75)90090-4}{\emph{Alternating bilinear forms over $\mathrm{GF}(q)$}}, Journal of Combinatorial Theory, Series A \textbf{19} (1975), no.~1, 26--50. \href{https://doi.org/10.1016/0097-3165(75)90090-4}{\nolinkurl{doi:10.1016/0097-3165(75)90090-4}}.
+
+\bibitem[FL]{FanLin}
+Yun Fan and Liren Lin, \href{https://arxiv.org/abs/1306.5377}{\emph{Thresholds of Random Quasi-Abelian Codes}}, IEEE Transactions on Information Theory \textbf{61} (2015), 82--90. Numbering follows \href{https://arxiv.org/abs/1306.5377}{arXiv:1306.5377}. \href{https://doi.org/10.1109/tit.2014.2368138}{\nolinkurl{doi:10.1109/tit.2014.2368138}}.
+
+\bibitem[KLP]{KLP}
+Tali Kaufman, Shachar Lovett and Ely Porat, \href{https://doi.org/10.1109/TIT.2012.2184841}{\emph{Weight Distribution and List-Decoding Size of Reed--Muller Codes}}, IEEE Transactions on Information Theory \textbf{58} (2012), no.~5, 2689--2696. \href{https://doi.org/10.1109/TIT.2012.2184841}{\nolinkurl{doi:10.1109/TIT.2012.2184841}}.
+
+\bibitem[LMM]{LMM}
+Andrea Lucchini, Federico Menegazzo and Marta Morigi, \href{https://doi.org/10.1112/s0024609399006591}{\emph{Asymptotic Results for Transitive Permutation Groups}}, Bulletin of the London Mathematical Society \textbf{32} (2000), 191--195. \href{https://doi.org/10.1112/s0024609399006591}{\nolinkurl{doi:10.1112/s0024609399006591}}.
+
+\bibitem[M]{Massey}
+James L. Massey, \href{https://doi.org/10.1109/TIT.1974.1055150}{\emph{On the Fractional Weight of Distinct Binary $n$-Tuples}}, IEEE Transactions on Information Theory \textbf{20} (1974), no.~1, 131. \href{https://doi.org/10.1109/TIT.1974.1055150}{\nolinkurl{doi:10.1109/TIT.1974.1055150}}.
+
+\bibitem[NN]{NaorNaor}
+Joseph Naor and Moni Naor, \href{https://doi.org/10.1137/0222053}{\emph{Small-Bias Probability Spaces: Efficient Constructions and Applications}}, SIAM Journal on Computing \textbf{22} (1993), no.~4, 838--856. \href{https://doi.org/10.1137/0222053}{\nolinkurl{doi:10.1137/0222053}}.
+
+\bibitem[P]{Piret}
+P. Piret, \href{https://doi.org/10.1109/TIT.1985.1057061}{\emph{An Upper Bound on the Weight Distribution of Some Systematic Codes}}, IEEE Transactions on Information Theory \textbf{31} (1985), no.~4, 520--521. \href{https://doi.org/10.1109/TIT.1985.1057061}{\nolinkurl{doi:10.1109/TIT.1985.1057061}}.
+
+\bibitem[R]{Robbins}
+Herbert Robbins, \href{https://doi.org/10.2307/2308012}{\emph{A Remark on Stirling's Formula}}, The American Mathematical Monthly \textbf{62} (1955), 26--29. \href{https://doi.org/10.2307/2308012}{\nolinkurl{doi:10.2307/2308012}}.
+
+\bibitem[RT]{RDT}
+Colva M. Roney-Dougal and Gareth Tracey, \href{https://arxiv.org/abs/2503.05416}{\emph{Subgroups of symmetric groups: enumeration and asymptotic properties}}, arXiv:2503.05416 (2025).
+
+\bibitem[SS]{SS}
+Ori Sberlo and Amir Shpilka, \href{https://doi.org/10.1137/1.9781611975994.82}{\emph{On the Performance of Reed--Muller Codes with respect to Random Errors and Erasures}}, Proceedings of the 2020 ACM-SIAM Symposium on Discrete Algorithms (SODA) (2020), 1357--1376. \href{https://doi.org/10.1137/1.9781611975994.82}{\nolinkurl{doi:10.1137/1.9781611975994.82}}.
+
+\bibitem[Sh]{Shannon}
+C. E. Shannon, \href{https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf\#page=12}{\emph{A Mathematical Theory of Communication}}, Bell System Technical Journal \textbf{27} (1948), 379--423. \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{\nolinkurl{doi:10.1002/j.1538-7305.1948.tb01338.x}}.
+
+\bibitem[Sp]{Shparlinsky}
+I. E. Shparlinski, \href{https://www.mathnet.ru/eng/ppi934}{\emph{On Weight Spectra of Some Codes}}, Problemy Peredachi Informatsii \textbf{22} (1986), no.~2, 43--48, English translation in \emph{Problems of Information Transmission} \textbf{22} (1986), no.~2, 111--116.
+
+\bibitem[Base]{Base}
+Dev Pratap Singh, \emph{Prescribing entropy profiles in towers of number fields}, Manuscript, 26 December 2026.
+
+\bibitem[E]{E}
+Dev Pratap Singh, \emph{The logarithmic gap for entropy profiles in towers of number fields}, Companion manuscript, revised 28 December 2026.
+
+\bibitem[Log]{Log}
+Dev Pratap Singh, \emph{Reducing the logarithmic cost of prescribing entropy profiles}, Manuscript, 28 December 2026.
+
+\bibitem[Tr]{Tr}
+Dev Pratap Singh, \emph{The number of transitive permutation groups}, Manuscript, revised 28 December 2026.
+
+\end{thebibliography}
+\end{document}

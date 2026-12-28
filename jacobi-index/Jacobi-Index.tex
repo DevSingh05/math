@@ -1,0 +1,521 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[a4paper,left=29mm,right=29mm,top=27mm,bottom=28mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{145466}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,
+pdfauthor={Dev Pratap Singh},pdftitle={A sharp index bound for signed Jacobi sums}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1pt plus .5pt minus .5pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathfrak P}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\expo}{exp}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\im}{im}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cC}{\mathcal C}
+\title[An index bound for signed Jacobi sums]{A sharp index bound for signed Jacobi sums}
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+\subjclass[2020]{Primary 11R18. Secondary 11L05, 11R37}
+\keywords{Jacobi sums, Weil numbers, Stickelberger ideal, ray class fields}
+\begin{document}
+\begin{abstract}
+We determine the largest index of signed Jacobi sums in the group of
+Weil numbers at each cyclotomic level. It is the number of roots of unity
+times the minus Stickelberger index. Every index divides this maximum.
+We identify the obstruction to realizing a prescribed divisor using
+ideal classes modulo classes of conjugation-invariant ideals.
+The quotient module depends only on Frobenius in a ray class field.
+At level $23$, for $p\ne23$, the index is $138$ exactly when $p$
+is represented by $x^2+xy+6y^2$, and $46$ otherwise. The represented
+primes have density $1/6$.
+\end{abstract}
+\maketitle
+\section{The bound}
+
+Otsubo and Yamazaki \cite[p.~132, after (8.7)]{OY} ask for an improvement
+of the upper bound $|\mu(F)|\,2^{\rk W}m_d$ for the index $[W:J]$.
+We use their signed sums. Throughout, $m_d$ is the lattice index in the
+first equality of (8.6). The printed class-number evaluation there needs a correction, given in \S2.
+The factor $2^{\rk W}$ can be removed, with equality in the resulting
+bound for a positive density of primes at each level.
+
+Let $F=\Q(\zeta_d)$, $\mu=\mu(F)$ and $w_F=|\mu|$. Write
+$G=\Gal(F/\Q)=(\Z/d\Z)^\times$, with $\sigma_u(\zeta_d)=\zeta_d^u$.
+Set $R=\Z[G]$, $c=\sigma_{-1}$ and $U^-=\ker(1+c\mid U)$ for a
+$G$-module $U$. Fix a rational prime $p\nmid d$ and a prime $\PP$ of
+$F$ over $p$. Put $D=\langle\sigma_p\rangle$, $f=|D|$ and $Q=p^f$.
+The group $W_p$ consists of the elements $x\in F^\times$ integral
+outside $p$ with $x\bar x=Q^{w(x)}$ for some integer weight $w(x)$.
+
+Let $\chi:\F_Q^\times\to\mu_d$ be determined by
+$\chi(x)\equiv x^{(Q-1)/d}\pmod{\PP}$.
+Call $a=(a_1,\ldots,a_k)$ admissible if $k\ge 2$ and its entries and
+their sum are nonzero modulo $d$. Following \cite[(2.4)]{OY}, set
+\[
+ j_a(\PP)=(-1)^{k-1}
+ \sum_{\substack{x_i\in\F_Q^\times\\ x_1+\cdots+x_k=1}}
+                 \prod_{i=1}^k\chi(x_i)^{a_i}.
+\]
+These sums have weight $k-1$. They generate a subgroup $J_p\subset W_p$
+independent of $\PP$, since conjugation permutes the labels.
+
+With $\{x\}$ the fractional part, put
+\[
+ \theta(t)=\sum_{u\in G}\{-ut/d\}\sigma_u^{-1},\qquad
+ \Theta_a=\sum_i\theta(a_i)-\theta\Big(\sum_i a_i\Big).
+\]
+Let $S\subset R$ be the integral span of all admissible binary
+$\Theta_{(a,b)}$. Put $m_d=[R^-:S^-]$. We recall its finiteness below.
+
+\begin{theorem}\label{main}
+For each $d\ge3$ and every $p\nmid d$ the index $[W_p:J_p]$ divides $w_F m_d$.
+At every rational prime splitting completely in the ray class field
+of $F$ modulo $d^2\OO_F$ there is an isomorphism of $G$-modules
+\begin{equation}\label{iso}
+                 W_p/J_p\simeq\mu\oplus R^-/S^- .
+\end{equation}
+In particular, $\max_{p\nmid d}[W_p:J_p]=w_Fm_d$.
+\end{theorem}
+
+The weight-one lift in \S2 bounds the divisor index. An exact sequence
+in \S3 describes the missing divisors. The principal value formula
+in \S4 determines the quotient at ray-split primes. At odd prime
+level we obtain a sharper criterion in \S5.
+
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\section{Splitting off the weight}
+The lattice argument has a precedent in Bernard and Kučera
+\cite[proof of Corollary~4.1, (25)--(26)]{BK}. At the conductor they
+use equality of the two weight images to obtain $[A:S]=[R^-:S^-]$,
+where $A=\{u\in R:(1+c)u\in\Z N\}$ and $N=\sum_{g\in G}g$.
+Kahn and Otsubo \cite[Definition 4.5 and Lemma 4.6]{KO} likewise
+remove a factor of two in an annihilation argument for the CM-type
+lattice. Here a single Jacobi sum supplies a common integral lift of
+weight one after projection to the primes above any $p$.
+
+\subsection*{The lattice}
+Each binary vector has coefficients zero or one, and
+$(1+c)\Theta_{(a,b)}=N$, since $\theta(t)+\theta(-t)=N$ for $t\ne 0$
+modulo $d$. The labels are permuted by $G$, so $N\in S$.
+For $V=\sum_t\Z\theta(t)$ one has
+$S=V\cap R$. Indeed, modulo $S$ the rule $t\mapsto\theta(t)$ is additive,
+also for opposite inputs. Thus $V/S$ is generated by $\theta(1)$ and killed
+by $d$. If $n\theta(1)\in R$ for $n\in\Z$, its identity coefficient
+$n(d-1)/d$ is integral and hence $d\mid n$. This proves the claim.
+
+For $d\not\equiv2\pmod4$ this is the Stickelberger lattice of
+\cite[Lemma~1.2]{BK}. Adjoining $N/2$ to $V$ leaves its integral
+intersection unchanged, by odd denominators when $d$ is odd and by
+$\theta(d/2)=N/2$ otherwise. If $d=2h$ with $h$ odd, identify the two Galois groups by reduction.
+Even labels give $\theta_{2h}(2t)=\theta_h(t)$. For odd $t$ we have
+\[
+ \theta_{2h}(t)+\theta_{2h}(t+h)=\theta_h(t)+N/2
+\]
+by the duplication identity for fractional parts. As $\theta_{2h}(h)=N/2$,
+we obtain $V_{2h}=V_h+\Z N/2$, whence $S_{2h}=S_h$ by odd denominators.
+
+Let $n$ be the conductor of $F$, thus $n=d/2$ if $d\equiv2\bmod4$
+and $n=d$ otherwise. Write $r$ for the number of distinct primes
+dividing $n$, $F^+$ for the maximal real subfield and $h^-=h_F/h_{F^+}$.
+Sinnott's index theorem \cite[p.~107]{Sin}, in the normalization of
+\cite[(25)--(26)]{BK}, gives
+\[
+ m_d=2^{a}h^-,\qquad
+ a=\begin{cases}0&r=1,\\ 2^{r-2}-1&r\ge2.\end{cases}
+\]
+In particular the second equality of \cite[(8.6)]{OY}, which prints
+$2^r h^-$ with $r$ counting prime factors of $d$, fails already at
+$d=23$. The exponent $\max(0,r-2)$ used in \cite[Definition 4.5]{KO}
+also differs from the index exponent in general, for instance at
+a conductor with four prime factors. We use only the lattice argument
+from that reference.
+
+\subsection*{Divisors}
+Write $L=\Z[G/D]$, $\pi:R\to L$ for the projection and
+$T=\sum_{\delta\in G/D}\delta$. Identify $gD$ with $g\PP$. The valuation
+map $\Phi:W_p\to L$ satisfies
+\begin{equation}\label{weight}
+ (1+c)\Phi(x)=fw(x)T,\qquad \ker\Phi=\mu,\qquad \Phi(J_p)=\pi(S).
+\end{equation}
+The first two identities follow from the weight and Kronecker's theorem.
+Indeed every finite valuation away from $p$ vanishes, and a unit in
+$W_p$ has weight zero. For the third, Stickelberger's factorization
+\cite[(8.5)]{OY} gives $\Phi(j_a(\PP))=\pi(\Theta_a)$. Telescope along
+the partial sums of $a$. Each step contributes a binary vector, zero
+when the previous sum vanishes, or $N$ when the new sum vanishes.
+
+\begin{proposition}\label{split}
+There is an injection $W_p/(\mu J_p)\hookrightarrow L^-/\pi(S^-)$,
+and the latter group is a quotient of $R^-/S^-$. Consequently
+\[
+ [W_p:J_p]\mid [\mu:\mu\cap J_p]\,[L^-:\pi(S^-)]\mid w_Fm_d.
+\]
+\end{proposition}
+\begin{proof}
+The map $R^-\to L^-$ is onto. If $c\in D$ the target is zero.
+Otherwise a basis consists of differences of the two elements of each
+$c$-orbit, and these lift to differences in $R^-$. Also
+$\pi(S)^-=\pi(S^-)$, since $(1+c)s=nN$ for $s\in S$ implies
+$(1+c)\pi(s)=nfT$, which is zero only for $n=0$.
+
+Set $y=\Phi(j_{(1,1)}(\PP))$. Its weight is one. Subtracting $w(x)y$
+from $\Phi(x)$ gives direct sums of abelian groups
+\[
+ \Phi(W_p)=\Z y\oplus\Phi(W_p)^-,\qquad
+ \Phi(J_p)=\Z y\oplus\pi(S^-).
+\]
+Both sums are direct since $(1+c)y=fT\ne0$. We obtain
+\[
+ W_p/(\mu J_p)\simeq\Phi(W_p)/\Phi(J_p)
+      \simeq\Phi(W_p)^-/\pi(S^-)\subseteq L^-/\pi(S^-).
+\]
+The kernel of $W_p/J_p\to W_p/(\mu J_p)$ is $\mu/(\mu\cap J_p)$.
+The two divisibilities follow.
+\end{proof}
+
+Counting conjugate pairs now gives
+\[
+ \rk W_p=\rk J_p=1+\rk L^-=
+ \begin{cases}
+  1& c\in D,\\
+  1+\varphi(d)/(2f)& c\notin D.
+ \end{cases}
+\]
+Thus \cite[Proposition 8.1 and (8.7)]{OY} require
+$-1\in\langle p\rangle\bmod d$ in the rank-one case.
+Even order alone does not suffice. At $d=8$, $p=3$ we have
+$D=\{1,3\}$ and rank two, so $\Phi(W_p)$ cannot be generated by
+$(f/2)T$. The same issue occurs at $d=12$, $p=5,7$.
+
+\section{Which divisors occur?}
+Let $\cI$ be the fractional ideal group of $F$. Define
+\[
+ \cC=\Cl(F)/\im(\cI^{c=1}\longrightarrow\Cl(F)),\qquad
+ \cC_p=R\,[\PP]\subseteq\cC .
+\]
+We quotient by classes \emph{represented} by invariant ideals.
+Invariance of an ideal class alone is a different condition.
+
+\begin{proposition}\label{class}
+There is an exact sequence of $G$-modules
+\[
+ 0\longrightarrow\mu/(\mu\cap J_p)\longrightarrow W_p/J_p
+ \longrightarrow L^-/\pi(S^-)\longrightarrow\cC_p\longrightarrow0.
+\]
+In particular
+\[
+ [W_p:J_p]=[\mu:\mu\cap J_p]\,
+                  \frac{[L^-:\pi(S^-)]}{|\cC_p|}.
+\]
+\end{proposition}
+\begin{proof}
+For $b\in L$ let $\mathfrak b$ be its associated fractional ideal
+supported above $p$. Send $(1-c)b$ to $[\mathfrak b]$ in $\cC$.
+Since $L^-=(1-c)L$ by pairing conjugate primes, and two choices
+of $b$ differ by an invariant divisor, this defines a surjection
+$L^-\to\cC_p$.
+
+Its kernel is $\Phi(W_p)^-$. Indeed if $\mathfrak b=(y)\mathfrak a$
+with $\mathfrak a$ invariant, then $y/\bar y$ is a $p$-unit of weight
+zero with divisor $(1-c)b$. Conversely an element $x\in W_p$ with
+anti-invariant divisor has weight zero by \eqref{weight}. Hilbert's
+Theorem 90 gives $x=y/\bar y$. If $\Phi(x)=(1-c)b$, the fractional
+ideal $\mathfrak b/(y)$ is invariant, as required.
+
+In particular $\pi(S^-)$ lies in this kernel. The map out of $W_p/J_p$
+is obtained by taking the divisor of $x/j_{(1,1)}(\PP)^{w(x)}$
+modulo $\pi(S^-)$. Changing the weight-one lift within $J_p$ changes this divisor
+by an element of $\pi(S^-)$. Thus the map is $G$-equivariant.
+Proposition~\ref{split} gives the asserted kernel and image.
+\end{proof}
+
+\section{Attainment and variation with Frobenius}
+\subsection*{The principal value formula}
+Extend $j_a$ multiplicatively to ideals prime to $d$. For $\rho\in F^\times$
+congruent to one locally modulo $d^2\OO_F$ we use
+\begin{equation}\label{principal}
+                  j_a((\rho))=\rho^{\Theta_a},
+       \qquad \rho^{\sum n_g g}=\prod_g g(\rho)^{n_g}.
+\end{equation}
+A root of unity left undetermined here would affect the index.
+Weil's theorem \cite{Weil} gives defining modulus $d^2\OO_F$ for
+the Jacobi sum Hecke character. Miki \cite[pp.~23--24]{Miki}
+uses the same power residue character and sign $(-1)^{k+1}=(-1)^{k-1}$
+with the condition $\sum x_i=-1$. See also \cite[\S2.1]{Watkins}.
+Negating the variables contributes $\chi(-1)^{\sum a_i}$.
+This is one for odd $d$. For even $d$,
+$\chi(-1)=(-1)^{(Q-1)/d}$. On norm residues $1+du$ this rule
+is multiplicative, since $u+v+duv\equiv u+v\bmod 2$.
+It is trivial on ray generators, whose norms are $1$ modulo $d^2$
+and hence modulo $2d$.
+
+To check the infinity type directly, consider the ratio of the two
+sides of \eqref{principal}, allowing fractional $\rho$ congruent to one
+locally at the modulus. Stickelberger's factorization makes it a unit.
+Its conjugates have absolute value one by the weight and
+$(1+c)\Theta_a=(k-1)N$, so it belongs to $\mu$.
+By the Hecke character property the ratio extends to a continuous
+character of $(F\otimes_{\Q}\mathbf R)^\times$. Weak approximation
+makes these ray generators dense in that group. Its connectedness then
+forces the character to be trivial, proving \eqref{principal}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+The ray class field $H$ of modulus $d^2\OO_F$ is Galois over $\Q$
+by invariance of the modulus. Primes splitting completely in $H$ have
+density $1/[H:\Q]$ by Chebotarev. At such a prime $D=1$ and ray
+reciprocity gives $\PP=(\rho)$ with $\rho\equiv1\pmod{d^2\OO_F}$.
+Then $N_{F/\Q}(\rho)=p$. The map $u\mapsto\rho^u$ on $A$ is a
+$G$-equivariant section of the divisor map, since
+\[
+          \Phi(\rho^u)=u,\qquad
+          \rho^u\overline{\rho^u}=p^n\quad\text{if }(1+c)u=nN.
+\]
+Thus $W_p=\mu\times\rho^A$, and \eqref{principal} gives exactly
+$J_p=\rho^S$. The inclusion $R^-\to A$ induces $R^-/S^-\simeq A/S$,
+since $\Theta_{(1,1)}\in S$ has weight one. This gives \eqref{iso}.
+\end{proof}
+
+The same argument determines the optimal exponent after removing
+roots of unity. Indeed, Proposition~\ref{split} gives divisibility
+for each $p$ and the splitting primes give equality, so
+\[
+ \operatorname{lcm}_{p\nmid d}\expo\big(W_p/(\mu J_p)\big)
+       =\expo(R^-/S^-).
+\]
+
+\begin{theorem}\label{frobenius}
+The $G$-module $W_p/J_p$ depends only on the Frobenius conjugacy
+class of $p$ in $\Gal(H/\Q)$, where $H$ is the ray class field above.
+Every isomorphism type that occurs has positive rational density.
+\end{theorem}
+\begin{proof}
+Choose primes of $H$ above $p,p'$ with equal arithmetic Frobenius.
+The corresponding primes $\PP,\PP'$ of $F$ have the same decomposition
+group $D$ and residue degree $f$. Taking $f$th powers gives equal
+Artin symbols in $\Gal(H/F)$. Thus $\PP'=(\rho)\PP$ for a fractional
+ray generator $\rho\equiv1\bmod d^2$ locally at the modulus.
+
+Superscript $0$ will mean weight zero. Since $J_p$ maps onto the
+weight group, $W_p/J_p\simeq W_p^0/J_p^0$ via inclusion. For $x\in W_p^0$
+choose $v\in R^-$ lifting $\Phi_p(x)\in L^-$ and set
+\[
+                       x'=x\rho^v .
+\]
+Its divisor is the corresponding divisor over $p'$ and it has weight
+zero. If $v$ changes by $t\in R^-\cap\ker\pi$, then $\rho^t$ is a
+unit with all conjugates of modulus one, hence a root of unity.
+It is one modulo $d^2$, so it equals one. Indeed a nonzero difference
+from one would have absolute norm at most $2^{[F:\Q]}$ and at least
+$d^{2[F:\Q]}$. This proves independence, and using $gv$ for $gx$
+gives equivariance. Adding lifts gives multiplicativity and the inverse
+uses $\rho^{-1}$, so we have a $G$-isomorphism $W_p^0\to W_{p'}^0$.
+
+For a product of signed sums with integer exponents $n_a$ and total
+weight zero take $v=\sum_a n_a\Theta_a$. Then $(1+c)v=0$, and
+\eqref{principal} carries this product to the identical product at
+$\PP'$. Thus $J_p^0$ maps onto $J_{p'}^0$. Chebotarev applied to the
+union of the corresponding conjugacy classes gives the density statement.
+\end{proof}
+
+\section{Odd prime levels}
+Suppose $d=\ell$ is an odd prime. Write $z=\zeta_\ell$ and
+$\lambda=1-z$. We first record the elementary congruence
+\begin{equation}\label{torsion}
+                  j_a(\PP)\equiv1\pmod{\lambda^2}.
+\end{equation}
+This is a weak form of classical Jacobi sum congruences.
+For the stronger binary congruence see Iwasawa \cite{Iw} and
+Evans \cite[Theorem 1]{Ev}. We include the argument for all lengths
+with our sign convention.
+
+For an admissible label of length $k$, each summand before the sign
+is $z^e\equiv1-e\lambda\bmod\lambda^2$. In any fixed coordinate,
+every nonzero value other than one has the same number of completions
+by scaling the remaining coordinates. The product of the entries in
+that coordinate over all tuples is thus a sign. As $\chi$ kills signs,
+the exponents sum to zero modulo $\ell$. The tuple counts satisfy
+$n_1=1$ and $n_{k+1}=(Q-1)^k-n_k$. Hence $(-1)^{k-1}n_k\equiv1\bmod\ell$.
+Since $\ell\in(\lambda)^{\ell-1}$, this proves \eqref{torsion}.
+It also proves \eqref{principal} with $\lambda^2$ in place of $d^2$
+at this level. Indeed the ratio is a root of unity by the divisor
+and weight argument, and both sides are one modulo $\lambda^2$.
+
+\begin{theorem}\label{prime}
+At odd prime level the exact sequence of Proposition~\ref{class}
+splits at the left, with $\mu\cap J_p=1$. Moreover
+\[
+ \cC=\Cl(F)/\im\Cl(F^+),\qquad |\cC|=h^- .
+\]
+Among rational primes splitting completely in $F$, the index is
+maximal precisely when $[\PP]$ is extended from $F^+$. Such primes
+have relative density $1/h^-$ within the split primes.
+\end{theorem}
+\begin{proof}
+Reduction modulo $\lambda^2$ distinguishes the $2\ell$ roots
+$\pm z^i$ by their constant and linear terms. Every $x\in W_p$
+is a unit at $\lambda$, and $x\bar x=Q^{w(x)}$ forces its residue
+modulo $\lambda$ to be $\pm1$. There are exactly $2\ell$ lifts of
+these residues modulo $\lambda^2$. Reduction followed by the inverse
+on $\mu$ gives a $G$-equivariant retraction, trivial on $J_p$ by
+\eqref{torsion}.
+
+Every invariant ideal is extended from $F^+$ up to a power of the
+unique ramified prime $(\lambda)$ of $F/F^+$, which is principal.
+Extension on classes is injective. Indeed if an ideal prime to $\ell$
+extends to $(\alpha)$, then $\alpha/\bar\alpha$ is a root of unity
+by Kronecker, congruent to one modulo $\lambda$. It therefore belongs
+to $\mu_\ell$ and has a square root $\eta\in\mu_\ell$.
+Now $\alpha/\eta$ is real and generates the original ideal downstairs.
+This proves the description and order of $\cC$.
+
+For $D=1$ we have $L^-/\pi(S^-)=R^-/S^-$, so the index is maximal
+exactly when $\cC_p=0$. In the Hilbert class field of $F$ take the
+subfield fixed by the image of $\Cl(F^+)$ under Artin reciprocity.
+It is Galois over $\Q$ by stability of that image, and of degree $h^-$
+over $F$. For split $p$ the condition is complete splitting in this
+subfield. Chebotarev gives the stated relative density.
+\end{proof}
+
+\section{The full distribution at level 23}
+\begin{theorem}\label{23}
+For $d=23$ and any rational prime $p\ne23$,
+\[
+ [W_p:J_p]=
+ \begin{cases}
+ 138 & p=x^2+xy+6y^2\text{ for some }x,y\in\Z,\\
+ 46 & \text{otherwise}.
+ \end{cases}
+\]
+The quotient is cyclic in either case. The respective densities are
+$1/6$ and $5/6$.
+\end{theorem}
+
+\subsection*{Computing the lattice index}
+Write $s(a,b)=\Theta_{(a,b)}$. A generating set for $S$ is
+\[
+ s(1,b)\quad (1\le b\le11),\qquad s(2,22).
+\]
+Compare the short bases in \cite[\S3]{BK}. Here a direct argument suffices.
+We have $s(1,b)=s(1,22-b)$ for $1\le b\le21$ by reflection,
+and $s(1,1)+s(2,22)=N$. Modulo the indicated span, the relations
+for $s(1,b)$ therefore imply $\theta(t)=t\theta(1)$ for
+$1\le t\le22$. Since $\theta(22)+\theta(1)=N$, they also give
+$23\theta(1)=0$ in the quotient. Thus every binary vector belongs
+to the span.
+
+Read $R^-$ in the coordinates of $\sigma_i^{-1}$ for $1\le i\le11$.
+Subtract $s(1,1)$ from each of the other eleven generators.
+These differences generate $S^-$ since each generator has weight one.
+Writing $[x]$ for the least positive residue modulo $23$, their
+coordinate columns are
+\[
+ v(a,b)_i=\mathbf 1_{[ai]+[bi]<23}-1.
+\]
+Direct integer elimination gives
+$\det\big(v(1,2),\ldots,v(1,11),v(2,22)\big)=3$.
+As a check, the row $(1,1,1,1,2,1,2,1,1,2,2)$ annihilates these columns
+modulo $3$. This proves $m_{23}=3$.
+
+\begin{proof}[Proof of Theorem~\ref{23}]
+Let $K=\Q(\sqrt{-23})$ be the quadratic subfield of $F$.
+Its class number is three, since the reduced forms of discriminant
+$-23$ are $(1,1,6)$ and $(2,\pm1,3)$. Indeed their leading coefficient
+is at most $\sqrt{23/3}$. By the computation above and Sinnott's
+formula $h^-=3$. The norm induces an isomorphism
+\[
+                         \cC \longrightarrow \Cl(K).
+\]
+It kills extended real classes since their norms are fixed by
+conjugation, which acts by inversion on $\Cl(K)$ of odd order.
+It is onto because norm after extension from $K$ raises classes to
+the eleventh power. Both groups have order three.
+
+If $p$ is inert in $K$, its residue degree $f$ in $F$ is even and
+$c\in D$ since $G$ is cyclic of order $22$. Thus $L^-=0$ and the
+index is $46$. Otherwise $p$ splits in $K$ and $f=1$ or $11$.
+In this case the coinvariants $(R^-)_D$ map isomorphically to $L^-$.
+Indeed the differences of conjugate basis vectors can be oriented
+consistently along each $D$-orbit, since $c\notin D$. Consequently
+\[
+ L^-/\pi(S^-)\simeq (R^-/S^-)_D\simeq\Z/3\Z
+\]
+as abelian groups, because a group of odd order acts trivially on
+a cyclic group of order three.
+
+For $\mathfrak p=\PP\cap\OO_K$ we have
+$N_{F/K}\PP=\mathfrak p^f$, with $3\nmid f$. Thus $\cC_p$ is trivial
+precisely when $\mathfrak p$ is principal, and otherwise has order
+three. Apply Proposition~\ref{class} and Theorem~\ref{prime}.
+The principal condition is equivalent to the displayed norm form,
+using the integral basis $1,(1+\sqrt{-23})/2$. Both possible orders
+are squarefree. Finally the represented primes are exactly those
+splitting completely in the Hilbert class field of $K$, which is
+Galois of degree six over $\Q$. This proves the densities.
+\end{proof}
+
+The class field interpretation of this form is classical. Equivalently
+one can test whether $X^3-X-1$ splits completely modulo $p$, since
+its splitting field is the Hilbert class field of $K$ and its
+discriminant is $-23$ \cite[introduction]{DD}. The point here is
+that the same test decides the Jacobi index.
+
+For example $59=5^2+5\cdot2+6\cdot2^2$ has residue degree $11$
+in $F$, while $47$ splits completely in $F$ but is not represented.
+The indices are $138$ and $46$, respectively. The represented primes
+$599$ and $691$ both split completely in $F$ and occur in \cite{OEIS}.
+For $691$ take $(x,y)=(19,6)$. The rank of $W_{691}$ is $12$, so the
+bound after \cite[(8.7)]{OY} gives $46\cdot2^{12}\cdot3=565\,248$
+with the lattice definition of $m_{23}$. Substituting the printed
+class-number expression instead would give $1\,130\,496$.
+The comparison using the same lattice on both sides is a factor
+of $4096$.
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{9}
+\bibitem{BK} O.~Bernard and R.~Kučera,
+\href{https://doi.org/10.1090/mcom/3863}{A short basis of the Stickelberger ideal of a cyclotomic field},
+\emph{Math. Comp.} \textbf{93} (2024), 887--909. Numbering follows
+\href{https://arxiv.org/abs/2109.13329}{arXiv:2109.13329}.
+\bibitem{DD} T.~Dokchitser and V.~Dokchitser,
+\href{https://doi.org/10.2140/ant.2013.7.1325}{Identifying Frobenius elements in Galois groups},
+\emph{Algebra Number Theory} \textbf{7} (2013), no.~6.
+\bibitem{Ev} R.~Evans, \href{https://mathweb.ucsd.edu/~revans/CongruencesJacobiSums.pdf}{Congruences for Jacobi sums},
+\emph{J. Number Theory} \textbf{71} (1998), 109--120.
+\bibitem{Iw} K.~Iwasawa, \href{https://doi.org/10.1007/978-4-431-67947-9_54}{A note on Jacobi sums},
+\emph{Symposia Mathematica} \textbf{15} (1975), 447--459.
+\bibitem{KO} B.~Kahn and N.~Otsubo, Periods and CM motives of abelian type,
+\href{https://arxiv.org/abs/2611.13723}{arXiv:2611.13723}.
+\bibitem{Miki} H.~Miki,
+\href{https://www.numdam.org/item/CM_1994__92_1_23_0/}{On the conductor of the Jacobi sum Hecke character},
+\emph{Compositio Math.} \textbf{92} (1994), 23--41.
+\bibitem{OY} N.~Otsubo and T.~Yamazaki,
+\href{https://doi.org/10.5802/afst.1842}{Motivic Gauss and Jacobi sums},
+\emph{Ann. Fac. Sci. Toulouse Math.} (6) \textbf{35} (2026), 95--135.
+\bibitem{Sin} W.~Sinnott,
+\href{https://annals.math.princeton.edu/1978/108-1/p05}{On the Stickelberger ideal and the circular units of a cyclotomic field},
+\emph{Ann. of Math.} (2) \textbf{108} (1978), 107--134.
+\bibitem{OEIS} P.~Vanderveen,
+\href{https://oeis.org/A356531}{Primes congruent to 1 modulo 23 which are norms of elements in the 23rd cyclotomic field},
+\emph{OEIS}, A356531 (2022).
+\bibitem{Watkins} M.~Watkins,
+\href{https://doi.org/10.5802/pmb.25}{Jacobi sums and Grössencharacters},
+\emph{Publ. Math. Besançon Algèbre Théorie Nr.} (2018), 111--122.
+\bibitem{Weil} A.~Weil,
+\href{https://doi.org/10.2307/1990804}{Jacobi sums as \lq\lq Grössencharaktere\rq\rq},
+\emph{Trans. Amer. Math. Soc.} \textbf{73} (1952), 487--495.
+\end{thebibliography}
+\end{document}

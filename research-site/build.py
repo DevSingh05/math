@@ -38,7 +38,7 @@ def plain(v):
  return ' '.join(unescape(re.sub('<[^>]*>','',v)).split())
 def route(r):return 'results/'+r['slug']+'/'
 def btn(u,k):
- download=' download' if u=='citation.bib' or k=='Download PDF' else ''
+ download=' download' if u=='citation.bib' or k in ('Download PDF','Standalone checks') else ''
  return f'<a href="{e(u)}"{download}>{e(k)}</a>'
 def links(rows):
  if rows and rows[0]['url'].endswith('.pdf') and '/' not in rows[0]['url']:
@@ -172,7 +172,7 @@ papers.check_sources(source,args.tensor_repo)
 papers.assets(site)
 for r in rows:
  if r['slug'] in papers.LOCAL_TEX:
-  r['local_pdf']=Path(papers.LOCAL_TEX[r['slug']]).with_suffix('.pdf').name
+  r['local_pdf']='Tetrahedron.pdf' if r['slug']==papers.NIEUWLAND else Path(papers.LOCAL_TEX[r['slug']]).with_suffix('.pdf').name
 ed.prepare(rows)
 typeset.prepare(root,rows)
 by_slug={r['slug']:r for r in rows}

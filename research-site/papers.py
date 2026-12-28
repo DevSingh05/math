@@ -12,12 +12,14 @@ PRIME = 'prime-digits-151413'
 BALLS = 'three-site-inequality'
 AUTO = 'automatic-progressions'
 STEINER = 'steiner-matching'
+NIEUWLAND = 'tetrahedron-nieuwland'
 LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
-             STEINER: 'Steiner-Matching.tex'}
+             STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex'}
 GLOBAL_NUMBERING = {BALLS, AUTO}
-SECTION_EQUATIONS = {PRIME, STEINER}
+SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    NIEUWLAND: ('61', 'The minimum Nieuwland number among tetrahedra', '28 December 2026', 'Geometry'),
     STEINER: ('60', 'A sharp matching bound for the Steiner lengths of tetrahedral faces', '25 December 2026', 'Geometry'),
     ENDPOINT: ('59', 'Sign sequences with square-root progression discrepancy: counts, local laws and a vector solution', '27 December 2026', 'Combinatorics'),
     BALLS: ('01', 'A sharp three-site inequality for Euclidean ball expansion and tensor capacities', '25 December 2026', 'Euclidean geometry'),
@@ -29,6 +31,7 @@ PAPERS = {
 # Coordinates in the reviewed PDFs, measured on a 970px-high page. The original
 # drawing commands are left to TeX, including the error bars and the axis labels.
 ILLUSTRATIONS = {
+    NIEUWLAND: [(4, 104, 77, 541, 190, 'The triangular host shadow, the trapezoidal plug shadow and the two superposed at the limiting scale. All four trapezoid vertices touch the triangle.')],
     STEINER: [(2, 178, 179, 394, 134, 'A square beside the tetrahedron obtained by raising D by height h. Thick lines mark the matching AB and CD, with the lifted endpoint on the right.'),
               (5, 229, 85, 288, 197, 'Two tangents from a vertex to the unit circle. Each has length xᵢ from the vertex to the point of contact. The angle between the radius to a contact and the ray from the center to the vertex is tᵢ.')],
     BALLS: [(2, 169, 552, 414, 183, 'Bounds for four centers. The two lines meet at the regular tetrahedron.'),
@@ -197,6 +200,12 @@ class Edition:
             # Pandoc accepts booktabs rules in tabular but not in math arrays.
             tex = re.sub(r'\\begin\{array\}.*?\\end\{array\}',
                          lambda m:re.sub(r'\\(?:top|mid|bottom)rule', '', m[0]), tex, flags=re.S)
+        elif self.slug == NIEUWLAND:
+            tex = tex.replace(r'\maketitle', '').replace(r'\smallskip', '')
+            tex = re.sub(r'\\includegraphics\[[^]]+\]\{shadows\.pdf\}', self.picture, tex)
+            tex = re.sub(r'\}\s*\\label\{fig:regular\}', lambda m:r'}\label{fig:regular}', tex)
+            tex = tex.replace('@{}','')
+            refs = [re.sub(r'\\doi\{([^}]+)\}', lambda m:r'\url{https://doi.org/'+m[1]+'}', part) for part in refs]
         elif self.slug == STEINER:
             tex = tex.replace(r'\maketitle', '')
             tex = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}',self.picture,tex,flags=re.S)
@@ -230,6 +239,9 @@ class Edition:
         elif self.slug == STEINER:
             tex = tex.replace(r'\section*{Acknowledgment}',
                               self.heading('acknowledgment','Acknowledgment',page=self.pages['section*.1']))
+        elif self.slug == NIEUWLAND:
+            tex = tex.replace(r'\subsection*{AI acknowledgement}',
+                              self.heading('acknowledgement','AI acknowledgement',page=self.pages['section*.1']))
         assert r'\label{' not in tex
         tex += self.heading('references','References',page=self.pages.get('cite.'+refs[0],self.total))
         tex += self.block('<ol class="references">')
@@ -366,6 +378,8 @@ def compile_check(math,tensors,output,compiler):
             shutil.copytree(src.parent, dest, dirs_exist_ok=True)
         else:
             shutil.copyfile(src,dest/src.name)
+            if slug == NIEUWLAND:
+                shutil.copyfile(src.parent/'shadows.pdf',dest/'shadows.pdf')
         for f in (src.parent/'compute').glob('*-rows.tex'):
             (dest/'compute').mkdir(exist_ok=True)
             shutil.copyfile(f,dest/'compute'/f.name)

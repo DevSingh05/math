@@ -64,3 +64,4 @@
 | 58 | [Monochromatic progressions in automatic words](https://devsingh05.github.io/math/results/automatic-progressions/) | Combinatorics | Proof | Argument and checks |  |
 | 59 | [How many sign sequences can meet the square-root bound?](https://devsingh05.github.io/math/results/erdos-177/) | Combinatorics / Number theory / Analysis | Bounds | Lean 4 · selected steps | Related prior work |
 | 60 | [A sharp matching bound for the Steiner lengths of tetrahedral faces](https://devsingh05.github.io/math/results/steiner-matching/) | Geometry / Tensor geometry | Proof | Argument and checks |  |
+| 61 | [The minimum Nieuwland number among tetrahedra](https://devsingh05.github.io/math/results/tetrahedron-nieuwland/) | Geometry / Algebra | Proof | Lean 4 · stated result | Related prior work |

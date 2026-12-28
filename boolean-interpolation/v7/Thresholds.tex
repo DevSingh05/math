@@ -1,0 +1,2169 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.02in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{145A62}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Dev Pratap Singh},pdftitle={Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\RM}{\mathrm{RM}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\wt}{wt}
+\setlength{\emergencystretch}{2.5em}
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\allowdisplaybreaks
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+
+\title[Sharp thresholds for Boolean interpolation]{Sharp density thresholds for Boolean interpolation\\ with arbitrary lower coefficients}
+\begin{document}
+\begin{abstract}
+Two Boolean polynomials have prescribed top terms and arbitrary
+lower coefficients. How often must each pair of outputs occur?
+At degree $\lfloor D/2-2\sqrt w\rfloor$, with each top space taking
+one sixty-fourth of the degree layer, we guarantee more than
+$23.82275\%$ and bound the limiting upper value by $23.8263764\%$.
+We stop an entropy calculation before all variables are fixed.
+For the remaining code we estimate the rank of a random selection
+of columns uniformly over unequal sampling probabilities. We use
+this estimate to count the sets responsible for a low rank.
+For the upper bound we shorten the sum of the two spaces.
+At prescribed width we determine the exact limit for the largest
+atom under optimal control, and the exponential rate for tuples
+that can be lifted to have a small union of supports. If the positive fraction of the layer may be chosen
+freely, we determine the sharp density and the critical displacement
+$\tfrac12\Phi^{-1}(\log_4 3)$ from the middle degree.
+We also determine the largest dimension of an affine family
+admitting affine lifts with a prescribed upper bound on the mean
+intersection. Covering the general low-intersection set by such
+families can require exponentially many pieces.
+\end{abstract}
+\maketitle
+
+\section{The quantitative problem}
+We work over $\F_2$ with the unique multilinear representative of
+each function on $\F_2^w$. There are $n$ ordinary variables of weight
+one and $r=w-n$ exceptional variables of positive integer weights
+with sum $Q$. Put $D=n+Q$. A monomial has the sum of the weights of
+its variables. Write $V_d$ for the layer of weight $d$ and $R_d$ for
+the sum of the layers of weight at most $d$. Outside the range $[0,D]$
+the layers are zero. A lift of $x\in V_d$ is an element of $x+R_{d-1}$.
+
+Fix $C\in\mathbb R$, take $Q=o(\sqrt w)$ and put
+\[
+ d=\lfloor D/2-C\sqrt w\rfloor,\qquad B=\dim V_d,\qquad
+ R=\Phi(-2C),
+\]
+where $\Phi$ denotes the standard normal distribution function.
+Uniformity is over all such weights with $Q\le\epsilon(w)\sqrt w$
+for any fixed envelope $\epsilon(w)\to0$. By conditioning on the
+exceptional subset, the ordinary cutoff differs from $n/2-C\sqrt n$
+by $o(\sqrt n)$ uniformly. Thus the central limit theorem and
+Stirling's bounds \cite{Robbins} give
+\begin{equation}\label{rates}
+ 2^{-w}\dim R_{d-1}\longrightarrow R,\qquad
+ B=\left(\sqrt{2/\pi}\,e^{-2C^2}+o(1)\right)\frac{2^w}{\sqrt w}.
+\end{equation}
+For spaces $U,A\subset V_d$ of positive dimension, let $\Delta(U,A)$
+be the minimum, over $0\ne x\in U$, $0\ne y\in A$, their lifts $f,h$,
+and $a\in\F_2^2$, of $\Pr[(f(P),h(P))=a]$ for uniform $P$.
+Adding constants to the lifts makes this equal to the minimum
+density of the intersection of their supports.
+
+For $q\ge2$ define $h_q(p)=H_2(p)+(1-p)\log_2(q-1)$, with $H_2$
+binary entropy in bits. Put
+\[
+ p_-(q,R)=\min\{p\in[0,1/q]: h_q(p)\ge(1-R)\log_2q\}.
+\]
+For pairs this root is zero when $2(1-R)\le \log_2 3$.
+
+\begin{theorem}\label{pair}
+The following assertions hold for the above degrees and weights.
+\begin{enumerate}
+\item For every $0\le\delta<1/4$ and $0<\alpha<1$ satisfying
+\[
+ h_4(\delta)<2(1-\alpha)(1-R),
+\]
+there are, for all sufficiently large $w$, spaces of dimension
+$\lfloor\alpha B\rfloor$ each with $\Delta(U,A)>\delta$.
+\item For every pair of top components and any specified symbol
+there is a choice of lifts with frequency of that symbol
+at most $p_-(4,R)+o(1)$, uniformly in the components.
+\end{enumerate}
+Consequently the supremum of the limiting lower densities over sequences
+of spaces of dimension $\Omega(B)$ is $p_-(4,R)$. A fixed positive
+density is possible exactly when
+\[
+ C>C_*=\tfrac12\Phi^{-1}(\log_4 3)=0.4075304\ldots .
+\]
+\end{theorem}
+
+The fraction of the layer in part 1 can depend on the desired density.
+We do not claim the exact best density for a prescribed fraction
+$\alpha$. Part 2 gives $o(1)$ at the transition, which alone does
+not imply disjointness. Section~\ref{sec:mere} treats exact
+intersection at a smaller displacement.
+
+
+\subsection{Successive bounds at the same dimensions}
+The new estimates in Section~\ref{widthsec} concern the same degree
+and dimensions as the original example. The first edition guaranteed
+more than $1/1024$ for each pair. The second \cite{Second} gave
+more than $4/25$, with a sufficient threshold near $0.163824$ from
+its entropy formula. Theorem~\ref{fixed} below raises the guarantee
+to more than $118323/500000$ and gives an upper bound within
+$0.162$ percentage points. This was the third edition \cite{Third}. Theorem~\ref{finalwidth}
+in Section~\ref{sec:unequal} raises the lower bound to $0.2382186$
+and reduces the gap to less than $0.00454$ percentage points
+\cite{Fourth}. The result in Section~\ref{sec:union} determines
+the limit for the opposite tail at every fixed width. The same
+spaces can satisfy the two estimates simultaneously \cite{Fifth}.
+Section~\ref{sec:asymmetric} improves the lower guarantee further to
+$23.822322\%$ in the sixth edition \cite{Sixth}, and
+Corollary~\ref{refined} raises it to $23.822329\%$ here.
+Theorem~\ref{larger} then gives $23.82275\%$ by letting the
+first word determine which of five estimates to use. This leaves
+less than $0.00363$ percentage points between the bounds.
+Theorem~\ref{affine} gives an exact answer to a related counting
+question in which the lifts depend affinely on the tops.
+
+\subsection{Consequences of Theorem~\ref{pair}}
+At $C=2$ and $\alpha=1/64$, Theorem~1 of \cite{First} gives a
+guarantee of $1/1024$. On the same hypotheses the present bound gives
+\[
+                \Delta(U,A)>4/25.
+\]
+Indeed $h_4(4/25)<1.966$ and $\Phi(-4)<1/1000$ by the Gaussian tail
+bound $\Phi(-x)\le e^{-x^2/2}/(x\sqrt{2\pi})$.
+Thus $2(63/64)\Phi(4)>1.966$. The quantifier is existence of
+spaces of the same dimensions. Previously chosen spaces need not
+satisfy the new bound.
+
+The width can also increase substantially. At $C=3/4$ take
+$\alpha=7/50$ and $\delta=1/512$. Here $\Phi(3/2)>0.933$ and
+$h_4(1/512)<1.603$, so part 1 and \eqref{rates} give
+\[
+  \Delta(U,A)>1/512,\qquad
+  \dim U=\dim A\ge \frac{2^w}{28\sqrt w}
+\]
+eventually. This changes the degree. At the original choice $C=2$
+the supremum in Theorem~\ref{pair} is about $0.24595$.
+
+\section{An exact one-bit entropy inequality}\label{sec:onebit}
+For a random vector $F$ of Boolean polynomials of weighted degree at
+most $d$, let $X$ denote its vector of weight-$d$ components.
+The entries may have any joint law, and all lower coefficients may
+depend on all top coefficients. Entropies are in bits.
+
+\begin{theorem}\label{onestep}
+If $0\le d\le n$ and $P$ is uniform on $\F_2^w$ independently of $F$,
+then
+\begin{equation}\label{onestepmain}
+ \HH(F(P))\ \ge\ \HH(F(P)\mid P)\
+ \ge\ \frac{\Pr(\operatorname{Bin}(n,1/2)\ge d)}{2^r\binom nd}\,\HH(X).
+\end{equation}
+For $r=0$ the second inequality is sharp for every $n,d$.
+In the regime of \eqref{rates} its right side is
+$(1-R+o(1))\HH(X)/B$.
+\end{theorem}
+
+\begin{proof}
+At any stage with $m>0$ ordinary bits remaining, take an arbitrary
+law on the current polynomial vector. Let $C_i$ be the entropy of
+all its coefficient vectors of weight at least $d-i$, for
+$0\le i\le d$, and put $C_{-1}=0$. Choose an ordinary variable
+uniformly, fix it to either value with equal probability and let
+$C'_i$ be the corresponding entropy in the restricted law. These
+entropies are calculated for each fixed restriction, then averaged.
+Put
+\[
+        a_i=\max\{0,1-(d-i)/m\}.
+\]
+We claim
+\begin{equation}\label{rec}
+ 2\E C'_i\ \ge\ a_i C_i+(1-a_i)C_{i-1}+a_0 C_0.
+\end{equation}
+
+For a fixed bit write the polynomial as $A+zB'$ in that bit.
+The two restrictions are $A$ and $A+B'$. Collectively their prefixes
+recover all the original terms of weight at least $d-i+1$ and the
+terms of weight $d-i$ avoiding $z$. In addition, both prefixes separately
+reveal the same entire weight-$d$ layer of $A$. Thus the sum of their
+entropies is at least the joint entropy plus the entropy of that common
+layer, by the mutual information identity. Conditional on the strictly
+higher layers, assign to each coefficient of weight $d-i$ its entropy
+increment in a fixed ordering. The entropy of any subset conditional
+on those higher layers dominates the sum of its increments, by the
+chain rule and removal of conditioning. Each monomial of weight $d-i$
+avoids the selected bit with probability at least $a_i$. Its layer
+therefore contributes at least $a_i(C_i-C_{i-1})$ on average.
+The common layer contributes at least $a_0 C_0$ by the same argument.
+This proves \eqref{rec}, including $i=0$.
+
+The right side of \eqref{rec} is increasing in every prefix entropy.
+Compare the expected prefix entropies after $t$ restrictions to the
+values obtained by starting every $C_i$ at $\HH(X)$ and applying
+equality in \eqref{rec}. All initial prefixes dominate that value,
+so the comparison remains a lower bound at every stage. With
+$m=n-t$, the increments of the comparison sequence are exactly
+\[
+ b_i(t)=\frac{\HH(X)}{\binom nd}\binom{m}{d-i}
+                  \Pr(\operatorname{Bin}(t,1/2)\ge i),
+          \qquad 0\le i\le d .
+\]
+To verify this, the zeroth increment changes to $a_0 b_0$ and the
+others to
+$\tfrac12(a_i b_i+(1-a_{i-1})b_{i-1})$.
+The binomial identities
+$(1-k/m)\binom mk=\binom{m-1}k$ and
+$(k/m)\binom mk=\binom{m-1}{k-1}$ give the displayed recursion,
+with coefficients outside the range taken as zero. We subtract
+only the equalities defining the comparison sequence.
+
+After $n$ restrictions only $b_d(n)$ remains. The full entropy of
+the remaining polynomial vector equals that of its $2^r$ evaluations
+on the exceptional cube, bounded above by the sum of the individual
+entropies. Averaging gives $2^r\HH(F(P)\mid P)\ge b_d(n)$.
+For $r=0$ take independent uniform coefficient vectors on the degree-$d$
+layer and zero lower terms. At a point of weight at least $d$ an
+evaluation is uniform, and at every other point it is zero. This gives
+equality. Finally $\binom nd=(1+o(1))B/2^r$ by the same uniform
+Stirling estimate as in \eqref{rates}, proving the asymptotic statement.
+\end{proof}
+
+The one-bit estimate uses both what the two restrictions determine
+together and what each reveals by itself. At $C=2$ it replaces the
+earlier sufficient factor $13/16$ of \cite[Lemma~3]{First} by
+$\Phi(4)+o(1)$. For comparison with information-set bounds on
+whole words see \cite[Theorem~3.3]{FL}.
+
+\section{Noise with dependent output coordinates}\label{noise}
+We now describe the ingredient for the converse. It applies to arbitrary
+target distributions. We adapt the posterior and erasure method of
+Reeves and Pfister \cite[Lemmas~10, 14--16]{RP}, using a random
+hyperplane and tracking one character at a time. Side information
+will let us induct on the number of rows.
+
+Fix $G=\F_2^\ell$. Let $M_m$ be the ordinary binary code of degree
+at most $j_m$ on $m$ variables, $N=2^m$, $R_m=\dim(M_m)/N$.
+Let $X$ have $\ell$ independent uniform rows from $M_m$.
+Let $(Z,V)$ be any pair of a $G$-valued random variable and finite
+side information. Form arrays $(\boldsymbol Z,\boldsymbol V)$ of
+$N$ independent copies, independent of $X$. Set $Y=X+\boldsymbol Z$.
+
+\begin{theorem}\label{noiseformula}
+If $R_m\to R\in(0,1)$ then
+\begin{equation}\label{noiseeq}
+ \lim_m\frac{\HH(Y\mid\boldsymbol V)}{N}
+ =\min_{0\le k\le\ell,\ P:G\twoheadrightarrow\F_2^k}
+     \{\ell-k+kR+\HH(PZ\mid V)\}.
+\end{equation}
+The maps $P$ are linear, including the zero-dimensional projection.
+\end{theorem}
+
+\begin{proof}
+A full-rank projection onto $k$ rows sends $X$ to $k$ independent
+uniform codewords. Thus
+$\HH(PY\mid\boldsymbol V)\le kR_mN+N\HH(PZ\mid V)$.
+The other coordinates cost at most $(\ell-k)N$ bits. This proves
+every upper bound in \eqref{noiseeq}. For the reverse direction
+induct on $\ell$, the case $\ell=0$ being immediate.
+
+Let $O_i=(Y_i,V_i)$ be the observation at position $i$.
+Independently retain the positions with probability $t$, in a set $S_t$.
+For each position set $B'$ containing the origin, use the information
+$D_{B',t}=(T_{B'},O_{T_{B'}})$ where
+$T_{B'}=S_t\cap(B'\setminus\{0\})$. Write $D_t$ for the full-set
+version. Only the retention flags in $B'\setminus\{0\}$ are observed
+in $D_{B',t}$. Flags outside this set are independent of $X$ and
+the local observations and do not change its posterior. For a nontrivial sign character $\chi$ of $G$ put
+\[
+ M_{B',t}=\E[\chi(X_0)\mid D_{B',t}],\quad
+ M_t=\E[\chi(X_0)\mid D_t],\quad
+ a_\chi(t)=\E M_t^2,\quad b_\chi=\E[\E(\chi(Z)\mid V)^2].
+\]
+Translation by any codeword array preserves the joint law when applied
+to $X,Y$ together. Translating each possible transmitted array to zero
+shows $\E[M_t\mid X]$ is a scalar multiple of $\chi(X_0)$.
+Multiplying by $\chi(X_0)$ and averaging identifies the scalar as
+$a_\chi(t)$. This function takes values in $[0,1]$ and is nondecreasing
+by thinning.
+
+Take $B'$ uniformly among the linear hyperplanes through zero in
+$\F_2^m$, independently. Then
+\begin{equation}\label{variance}
+ \tfrac12 a_\chi(t)(1-a_\chi(t))
+   \le \E_{B'}\E(M_t-M_{B',t})^2.
+\end{equation}
+Indeed, conditional on $X$, the retained or erased observations
+off the origin are independent. The origin's flag has no effect.
+Expand $M_t$ orthogonally by subsets of these variables by writing
+the identity in each factor as projection onto constants plus its
+orthogonal complement. Every nonconstant component involves at least
+one nonzero position, which is omitted by a random hyperplane with
+probability $2^{m-1}/(2^m-1)>1/2$. Such a component disappears
+under conditional expectation on $D_{B',t}$ and $X$.
+The expected squared error is therefore at least half the expected
+conditional variance, which before halving is $a_\chi-a_\chi^2$.
+Omitting $X$ from the conditioning only increases squared error.
+The tower property now gives \eqref{variance}.
+
+For any such hyperplane let
+\[
+ f_{B'}(t)=|B'|^{-1}\HH(O_{S_t\cap B'}\mid S_t)-t\HH(V)
+\]
+and write $f$ for the full set. Differentiating the independent
+retention probabilities separately and using transitivity on the
+restricted grid yields
+$f'_{B'}(t)=\HH(Y_0\mid V_0,D_{B',t})$.
+The difference $f'_{B'}-f'$ is the expected divergence in bits of
+the full predictive law relative to the smaller one. Their
+$\chi$-coefficients are $M_t\E[\chi(Z_0)\mid V_0]$ and
+$M_{B',t}\E[\chi(Z_0)\mid V_0]$. Since $V_0$ is independent of the
+other observations, Pinsker's inequality gives
+\[
+ b_\chi \E(M_t-M_{B',t})^2\le 2\ln(2)\,(f'_{B'}-f').
+\]
+The integrated difference on the right, before multiplication by
+$2\ln 2$, is at most $\ell(R_{B'}-R_m)$, where $R_{B'}$ denotes the
+rate of the restricted scalar code. Indeed
+\[
+ \HH(O_{B'})=\ell|B'|R_{B'}+|B'|\HH(Z,V)-\HH(X_{B'}\mid O_{B'}).
+\]
+The last conditional entropy per position dominates its full-set
+analogue. Condition first on all observations, apply the chain-rule
+lower bound to a subset of positions and average over translates of
+$B'$. The laws on translates agree up to relabeling.
+Affine substitutions preserve degree. Restriction to $B'$ thus
+gives the ordinary code on $m-1$ bits at the same degree.
+The rate excess is $O(m^{-1/2})$ by the largest binomial mass. Hence
+\[
+ b_\chi\int_0^1 a_\chi(t)(1-a_\chi(t))\,dt=O_\ell(m^{-1/2}).
+\]
+
+
+Take a subsequence along which all $a_\chi(1)$ converge.
+If every limit is less than one, monotonicity yields
+$b_\chi\int_0^1a_\chi(t)\,dt=o(1)$ for every nontrivial $\chi$.
+This includes $b_\chi=0$ without any division.
+The divergence to uniform of a probability vector $\pi$ is at most
+$(|G|\sum_x\pi(x)^2-1)/\ln 2$ by $\ln x\le x-1$.
+Applying Parseval to the predictive law gives
+\[
+ \ell-f'(t)\le(\ln 2)^{-1}\sum_{\chi\ne1} b_\chi a_\chi(t).
+\]
+Integration gives $\HH(Y\mid\boldsymbol V)/N\to\ell$.
+
+Otherwise some $a_\chi(1)$ tends to one. Change the row basis so
+that $\chi(x)=(-1)^{x_1}$ and mark the first row by a superscript
+$(1)$ and the other rows by a prime. The optimal bit estimate has
+error $(1-\E|M_1|)/2\le(1-a_\chi(1))/2=o(1)$. By transitivity,
+subadditivity and the binary error entropy bound,
+$\HH(X^{(1)}\mid Y,\boldsymbol V)=o(N)$.
+Revealing that row and then subtracting it from $Y^{(1)}$ gives
+\[
+ \HH(Y\mid\boldsymbol V)
+  =NR_m+N\HH(Z^{(1)}\mid V)+
+   \HH(Y'\mid\boldsymbol V,\boldsymbol Z^{(1)})-o(N).
+\]
+Here $X^{(1)}$ is independent of all remaining rows and the noise.
+The induction hypothesis applies to the last entropy, with
+$(V,Z^{(1)})$ as side information. Every term in its minimum, after
+adding the first two contributions per position, is a term of
+\eqref{noiseeq} for the projection consisting of the first row and
+the selected projection on the remaining rows. This restricted minimum
+is at least the full minimum. The upper bound already proved gives
+equality in both cases. Every subsequence admits such a further
+subsequence, proving the limit.
+\end{proof}
+
+\subsection{Relation to two-user decoding}
+For two rows without side information and symmetric two-bit noise of
+entropy $h$ concentrated equally on the three nonzero symbols conditional
+on being nonzero, the full-output-entropy case also follows from
+Abdelhadi, Sandon, Abbe and Urbanke \cite[Theorem~2]{ASAU}.
+Every nonzero one-bit projection has entropy at least $h/2$ by
+symmetry and subadditivity. Their four strict inequalities therefore
+hold at equal rates $s<1-h/2$. Decoding and Fano give output entropy
+per position $2s+h+o(1)$. For rates $R\ge1-h/2$ take nested subcodes
+of rates tending to $s$ and then let $s$ increase to $1-h/2$.
+Adding a uniform independent coset representative cannot decrease
+entropy. If $h=2$, the conclusion is immediate. The argument in
+Theorem~\ref{noiseformula} includes arbitrary fixed row counts, side
+information and asymmetric noise. The next step is the passage from
+average to worst target.
+
+\section{Joint laws of lifts}
+For a word $u$ with letters in $G$ write $\widehat\nu_u$ for its
+empirical law. Equip probability vectors with total variation distance
+$\|\mu-\nu\|_{\rm TV}=\tfrac12\sum_g|\mu(g)-\nu(g)|$. Define the
+compact set
+\begin{equation}\label{region}
+ \mathcal K_\ell(R)=
+ \{\nu:\ \HH(P\nu)\ge k(1-R)\text{ for every surjective linear }
+           P:G\to\F_2^k,\ 1\le k\le\ell\},
+\end{equation}
+where $P\nu$ is the pushforward law.
+The uniform distribution belongs to this set. For an $\ell$-tuple
+$\boldsymbol x$ of elements of $V_d$, let $\mathcal L(\boldsymbol x)$
+be the empirical laws of all simultaneous lifts. Distances between
+compact sets below are Hausdorff distances induced by total variation.
+
+\begin{theorem}\label{joint}
+Fix $\ell\ge1$ and the parameters of \eqref{rates}.
+\begin{enumerate}
+\item Every coset of $R_{d-1}^{\ell}$ in the space of all words
+contains representatives approximating each law in $\mathcal K_\ell(R)$
+to within $o(1)$, uniformly in both the coset and the law.
+\item For any $\eta>0$ there exists $\gamma>0$ such that all but
+at most $2^{(\ell-\gamma)B}$ tuples of tops satisfy
+$d_{\rm H}(\mathcal L(\boldsymbol x),\mathcal K_\ell(R))<\eta$
+for all sufficiently large $w$.
+There is a subspace of $V_d$ of dimension $\Omega_\eta(B)$
+for which this holds for every linearly independent $\ell$-tuple
+from that subspace.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First consider ordinary codes of limiting rate $R$ and an arbitrary
+fixed law $\nu\in\mathcal K_\ell(R)$. With $V$ constant and $Z$ of
+law $\nu$, equation~\eqref{noiseeq} gives $\HH(Y)=N\ell-o(N)$.
+Couple $Y$ sequentially to an ambient uniform word $U$ by taking at
+each position a maximal coupling of the conditional distribution given
+the past of $Y$ and the uniform law. Each new uniform symbol is independent
+of the joint past. The chain rule, Pinsker and Cauchy--Schwarz show
+\[
+ \E\frac{|\{i:Y_i\ne U_i\}|}{N}
+ \le\sqrt{\frac{\ln 2}{2N}\big(N\ell-\HH(Y)\big)}=o(1).
+\]
+Draw $(X,\boldsymbol Z)$ conditional on $Y$ according to the original
+law. The empirical law of $Y-X=\boldsymbol Z$ tends to $\nu$ in mean,
+and changing one symbol costs at most $1/N$ in total variation.
+Thus the mean distance from $\nu$ to the laws attainable from
+$U$ by adding codewords tends to zero.
+
+We give the interpolation step from \cite{Cover} to make the
+uniformity explicit. Take $j=d-1-(Q-r)$, so the ordinary degree-$j$
+code is contained in $R_{d-1}$ and still has limiting rate $R$.
+Set $t=\lfloor w^{2/3}\rfloor$, $m=w-t$ and
+$b=\lceil t/2+w^{2/5}\rceil$. Write an arbitrary target as
+$v(x,a)$ on $\F_2^m\times\F_2^t$. Choose one uniform random $G$-word
+$U(x)$ on the first cube. Interpolate $U$ on $|x|\le j$ by a
+degree-$j$ vector polynomial $G_0(x)$. Here $|x|$ denotes Hamming weight.
+Interpolation on this set follows by triangularity of the monomial
+evaluation matrix. The unmatched fraction is at most
+$\Pr(\operatorname{Bin}(m,1/2)>j)=o(1)$.
+
+
+On each slice $|a|\le b$ choose a vector polynomial $c_a(x)$ of
+degree at most $j-b$ minimizing the error for $v(\cdot,a)+U+c_a$.
+The local rate tends to $R$ since
+$(2(j-b)-m)/\sqrt m=(2j-w)/\sqrt w+o(1)$.
+Interpolate the $c_a$ as a polynomial of degree at most $b$ in $a$.
+Its coefficients are linear combinations of the $c_a$, so this costs
+total degree at most $j$. Add this polynomial and $G_0$ to $v$.
+On the prescribed slices the mean error is $o(1)$, since
+$v(\cdot,a)+U$ is uniform for each fixed $a$. The remaining fraction
+is $\Pr(\operatorname{Bin}(t,1/2)>b)=o(1)$. Convexity of total
+variation bounds the error for the joint grid by the average slice
+error. No independence between slices is needed. Some choice of $U$
+therefore works. A finite net in the compact set $\mathcal K_\ell(R)$
+gives uniformity in the law, since distance to a set is 1-Lipschitz.
+All rate arguments hold along arbitrary admissible sequences of
+weights, which also gives uniformity in the envelope.
+
+For the other inclusion, fix $\eta>0$. By continuity and compactness,
+every law at distance at least $\eta/2$ from $\mathcal K_\ell(R)$
+violates some inequality in \eqref{region} by at least a common
+$\xi>0$, unless there is no such law. Fix this projection $P$ and
+a type $\lambda$ on $\F_2^k$ with $\HH(\lambda)\le k(1-R)-\xi$.
+Choose a uniform tuple of projected tops from those admitting a lift
+of exactly this type, and one witnessing lift per tuple. Theorem~\ref{onestep}
+shows that the logarithm in bits of the number of such projected
+tuples is at most
+\[
+                B\,\HH(\lambda)/(1-R+o(1))\le(k-\xi')B
+\]
+for some $\xi'>0$ whenever the set is nonempty. Every projected
+tuple has exactly $2^{(\ell-k)B}$ inverse images. The number of
+types is at most $(2^w+1)^{2^k}=2^{o(B)}$ and the number of
+projections is fixed. This proves the claimed exponential estimate
+together with part 1.
+
+Finally take a random linear map from $\F_2^v$ to $V_d$ with
+$v=\lfloor cB\rfloor$, $0<c<\min(1,\gamma/\ell)$. It sends every
+fixed independent $\ell$-tuple to a uniform tuple. The union bound
+over at most $2^{\ell v}$ inputs and the kernel probability
+$\le 2^{v-B}$ gives an injective map with the stated property.
+\end{proof}
+
+\section{The sharp frequency threshold}
+\begin{proof}[Proof of Theorem~\ref{pair}]
+Count all ordered pairs of tops admitting lifts with intersection
+density at most $\delta$. For a uniform bad pair, choose one witnessing
+pair of lifts $F$, allowing its lower terms to depend on both tops.
+Then $\Pr(F(P)=(1,1))\le\delta$, whence
+$\HH(F(P))\le h_4(\delta)$ since $h_4$ increases up to $1/4$.
+Theorem~\ref{onestep} bounds the number of bad pairs by
+$2^{B h_4(\delta)/(1-R+o(1))}$.
+Take two independent uniform linear maps into $V_d$ with domain
+dimension $v=\lfloor\alpha B\rfloor$. Each pair of nonzero inputs
+has uniform independent images. The probability of any bad pair is
+at most
+\[
+ 2^{2v-2B+B h_4(\delta)/(1-R+o(1))}=o(1).
+\]
+Including zero tops forces both maps to be injective on success.
+Translations of the two output symbols by constants give the same
+conclusion for every symbol.
+
+For the converse take $p=p_-(4,R)$. Give the specified symbol
+probability $p$ and each other symbol probability $(1-p)/3$.
+After translating the specified symbol to zero the law is invariant
+under every invertible linear map. Both one-bit marginal entropies
+are equal and their sum is at least $h_4(p)\ge2(1-R)$.
+All nonzero linear forms have that marginal entropy. Hence this law
+is in $\mathcal K_2(R)$, also before translation. Apply
+Theorem~\ref{joint} to the coset of lifts of the prescribed pair.
+Every $\delta<p$ allows some $\alpha>0$ in part 1, while for $p=0$
+nonnegativity gives the trivial lower bound. The condition $p>0$
+is precisely $2\Phi(2C)>\log_2 3$.
+\end{proof}
+
+The same argument gives the threshold $p_-(2^\ell,R)$ for a
+fixed number of outputs. To see that the symmetric target satisfies
+all projected inequalities, use its invariance under invertible maps
+and the fact that average entropy per coordinate is nonincreasing
+along the prefixes of an exchangeable vector, by the chain rule.
+For achievability take $\ell$ independent maps and use the same
+union bound with $2$ replaced by $\ell$ and $4$ by $2^\ell$.
+
+For instance for fixed $\delta=1/1024$, the critical displacement
+constant is $\tfrac12\Phi^{-1}(h_4(\delta)/2)\simeq0.415998$.
+Above it the guarantee is achievable, and below it no single pair
+can meet it eventually. This argument leaves open strict attainment
+at equality.
+
+\subsection{Distance to the preceding degree}
+For an $\ell$-tuple of polynomials of degree at most $d$,
+minimize the fraction of positions with at least one nonzero
+output by adding $\ell$ polynomials of degree at most $d-1$.
+This minimum depends only on the tuple of tops.
+For $q=2^\ell$ let $p_+\in[1/q,1]$ solve
+$h_q(p_+)=(1-R)\log_2 q$.
+
+\begin{cor}
+The maximum of this minimum over all tuples of tops tends to
+$1-p_+$. For a uniform tuple the same limit holds in probability
+and in mean. In particular the ordinary relative covering radius
+of the preceding binary code inside the next one, divided by $2^w$,
+tends to $H_2^{-1}(1-R)$ on the increasing branch. At half degree
+this gives $0.1100278644\ldots$.
+\end{cor}
+\begin{proof}
+The largest zero mass of any law in $\mathcal K_\ell(R)$ is $p_+$.
+The full entropy constraint gives the upper bound, and the symmetric
+law with this zero mass satisfies all projected constraints by the
+exchangeability argument above. Theorem~\ref{joint}(1) therefore
+bounds the minimum distance from above by $1-p_++o(1)$ for every
+tuple. Part~(2) bounds it from below up to any fixed tolerance outside
+an exponentially small fraction, since an atom changes by at most
+the total variation distance. Boundedness gives mean convergence.
+\end{proof}
+
+\section{A converse for nonempty intersection}\label{sec:mere}
+We now ask only that the two supports meet, with no density
+requirement. The following estimate shows that a square-root
+displacement is necessary even for that weaker property at the
+dimension scale in Theorem~\ref{pair}. In this section $q$ denotes
+degree slack. Indices below zero give the zero filtration space and
+indices at least the total weight give all functions.
+
+Let \(n\) of the \(w\) variables have weight one. The other variables have positive integer weights with sum \(Q\), and \(D=n+Q\). Let \(V_j\) and \(R_j\) denote the homogeneous layer at weight \(j\) and the filtration through weight \(j\). For a set \(E\) in the cube let \(F_E\) denote the space of functions supported there and write
+\[
+r_j(E)=\dim(R_j|_E)-\dim(R_{j-1}|_E).
+\]
+
+\begin{theorem}\label{rankthm} Fix \(M>0\). Suppose
+\[
+Q\le M\sqrt w,\qquad |e-D/2|, |g-D/2|\le M\sqrt w,\qquad q=D-e-g\ge0.
+\]
+There are constants \(c,C>0\) depending only on \(M\) such that, for all sufficiently large \(w\), every \(x\in V_e\) has a lift \(f\) satisfying
+\[
+r_g(\operatorname{supp} f)
+ \le C\frac{2^w}{\sqrt w}
+ \exp\!\left(-c\left(\frac{\sqrt w}{q+1}\right)^{2/3}\right).
+\tag{R1}
+\]
+In fact it suffices to vary the homogeneous term at weight \(e-1\).
+
+\end{theorem}
+Consequently, if \(U\subseteq V_e\) and \(A\subseteq V_g\) are nonzero linear spaces such that all lifts of nonzero tops from the two spaces intersect, then the right side of (R1) bounds both dimensions. Indeed, fix any nonzero \(x\in U\) and choose the indicated lift with support \(E\). The restriction map from \(A\) to \((R_g|_E)/(R_{g-1}|_E)\) must be injective, since a nonzero kernel element could be lifted to vanish on \(E\). Interchanging \(e,g\) gives the other bound. In particular, for \(q=o(\sqrt w)\) both dimensions are \(o(2^w/\sqrt w)\), hence a vanishing fraction of their respective layers. Each central layer has order \(2^w/\sqrt w\) by conditioning on the exceptional subset and applying the central binomial estimate.
+
+\subsection{Rank facts}
+\begin{proof}[Proof of Theorem~\ref{rankthm}]
+
+Complementarity of monomials gives \(R_{j-1}^{\perp}=R_{D-j}\) for the evaluation dot product. Extending functionals on \(E\) by zero and subtracting two consecutive dimensions gives
+\[
+r_j(E)=\dim(R_{D-j}\cap F_E)-\dim(R_{D-j-1}\cap F_E).
+\tag{R2}
+\]
+
+As in the downset argument of \cite[Section~2]{Endpoint}, the ranks \(r_j(E)\) are the layer sizes of a downset. To see this, order monomials first by increasing weight and then lexicographically on exponent vectors. Retain columns of the evaluation matrix on \(E\) that increase the rank. If a column is rejected, multiply its dependence by a squarefree monomial disjoint from its variables. Every earlier term stays earlier after multiplication. Repetition of any variable strictly lowers its expected weight, while disjoint multiplication preserves the tie order. Thus all supersets of a rejected monomial are rejected.
+
+For each fixed exceptional subset \(J\), the ordinary sets in this downset form a downset on \(n\) bits. The proportion at ordinary size \(k\) is nonincreasing in \(k\), as is seen along a uniform maximal chain. All the ordinary sizes \(g-h-\omega(J)\) for \(0\le h\le q+1\) are within \(O_M(\sqrt n)\) of \(n/2\), where \(\omega(J)\) is the exceptional weight. The binomial coefficients throughout this range are comparable, uniformly in \(J\). Summing the normalized monotonicity bound over \(J\) yields
+\[
+ r_{g-h}(E)\ge c_M r_g(E) \qquad(0\le h\le q+1).
+\]
+Set \(b_*=D-g+q+1=e+2q+1\). By (R2),
+\[
+ (q+2)c_M r_g(E)\le\sum_{h=0}^{q+1}r_{g-h}(E)
+ \le \dim(R_{b_*}\cap F_E).
+\tag{R3}
+\]
+The wider range on the right of (R3) supplies the factor \(q+2\) on the left.
+
+\medskip\noindent\emph{A local random restriction.}
+
+Use \(t\) ordinary variables and let \(W_{a,b}\) be the span of their monomials of sizes in \([a,b]\), with \(a\le b\). Put \(L=b-a+1\). Every word in this space vanishes at inputs of size less than \(a\). Let \(T\) be the complementary tail of inputs of size at least \(a\), and form \(Z\) by retaining each point of \(T\) independently with probability \(1/2\).
+
+For every subspace \(P\subseteq W_{a,b}\) put \(S=\operatorname{supp}P\), the union of its supports. Since \(S\subseteq T\), we have \(R_{a-1}\cap F_S=0\) on the \(t\)-cube. Indeed evaluations at points of size below \(a\) determine all polynomials of degree below \(a\), by triangularity. Thus, using (R2) on this cube,
+\[
+ \dim P\le \dim(R_b\cap F_S)
+ =\sum_{j=t-b}^{t-a} r_j(S)\le \beta |S|,\qquad
+ \beta=\sum_{\substack{t-b\le j\le t-a\\0\le j\le t}}
+  \frac{\binom tj}{\sum_{i=0}^j\binom ti}.
+\tag{R4}
+\]
+The last inequality follows from normalized monotonicity of the downset ranks, since the sum of all ranks equals \(|S|\).
+
+If \(W_{a,b}=0\) no estimate is needed. Otherwise start with \(T\) and give each of its points an independent exponential lifetime of mean one. Let \(P_s\) be the subspace of \(W_{a,b}\) supported on the surviving points at time \(s\). Each surviving coordinate is removed at rate one. Its removal decreases \(\dim P_s\) by exactly one if and only if it belongs to \(\operatorname{supp}P_s\). Since the process is finite, (R4) gives
+\[
+ \frac{d}{ds}\mathbb E\dim P_s
+ =-\mathbb E|\operatorname{supp}P_s|\le-\beta^{-1}\mathbb E\dim P_s .
+\]
+At time \(\log 2\) the surviving set has law \(Z\), giving
+\[
+ \mathbb E\dim(W_{a,b}\cap F_Z)\le 2^{-1/\beta}\dim W_{a,b}.
+\tag{R5}
+\]
+
+For a qualitative proof of the theorem when \(q=o(\sqrt w)\), only the estimate \(\beta=O_K(L/\sqrt t)\) is needed when both endpoints are within \(K\sqrt t\) of \(t/2\) for fixed \(K\). For the quantitative version we use the absolute bound
+\[
+ \frac{\binom tj}{\sum_{i=0}^j\binom ti}
+ \ll \frac{1}{\sqrt t}+\frac{|j-t/2|}{t}.
+\tag{R6}
+\]
+For \(j\ge t/2\) this follows from the central binomial estimate and a denominator at least \(2^{t-1}\). For \(j<t/4\) the assertion is immediate. In the remaining range set \(u=t/2-j\) and \(h=\lfloor t/(16(\sqrt t+u))\rfloor\). For \(0\le v\le h\), summing the logarithms of the successive backward ratios gives
+\[
+ \log\frac{\binom tj}{\binom t{j-v}}
+ =\sum_{\ell=0}^{v-1}\log\!\left(1+\frac{2u+2\ell+1}{j-\ell}\right)
+ \ll \frac{v(u+v)}{t}\ll 1.
+\]
+Thus the last \(h+1\) summands are each comparable to the final one, proving (R6).
+
+\medskip\noindent\emph{Applying the local estimate.}
+
+Take \(k=e-1\) and \(f=x+p\), where \(p\) is uniform in \(V_k\). Use \(t=\lfloor w/4\rfloor\) ordinary variables \(u\) as the internal block. All exceptional variables and \(m=n-t\) ordinary variables form the outside block \(z\). Write \(E=\operatorname{supp}f\). Every member of \(H=R_{b_*}\cap F_E\) vanishes at points of weight less than \(k\), so its coefficients of weight less than \(k\) vanish by triangularity. Write such a member as
+\[
+ h(z,u)=\sum_I z^I h_I(u).
+\]
+For each outside subset \(I\) set
+\[
+ a_I=k-\omega(I),\qquad b_I=b_*-\omega(I),\qquad
+ E_I=\{u:f(\mathbf 1_I,u)=1\}.
+\]
+Then \(h_I\in W_{a_I,b_I}\), whose interval length is \(L=2q+3\). Order the outside subsets by increasing cardinality, breaking ties arbitrarily. On the subspace of \(H\) where all earlier coefficients vanish, \(h(\mathbf 1_I,u)=h_I(u)\), since proper subsets of \(I\) occur earlier. Hence the dimension lost by also setting \(h_I=0\) is at most \(\dim(W_{a_I,b_I}\cap F_{E_I})\). Summing gives the deterministic inequality
+\[
+ \dim H\le \sum_I\dim(W_{a_I,b_I}\cap F_{E_I}).
+\tag{R7}
+\]
+
+For each fixed \(I\), the set \(E_I\) has exactly the fair independent law on the internal tail of size at least \(a_I\). Indeed, let \(J\) be the exceptional part of \(I\) and let \(i\) be the size of its ordinary part. For any internal monomial \(u^K\) with \(|K|\ge a_I\) we can take all of \(J\) and precisely \(k-\omega(J)-|K|\) ordinary variables from \(I\) to obtain a monomial of \(p\) contributing to this coefficient on the slice. The number of ordinary variables requested is at most \(i\) by the condition on \(K\), and nonnegative since \(k-Q\ge t\) for large \(w\). Distinct \(K\) use disjoint collections of independent coefficients. Lower sizes have zero coefficient, including in the fixed summand \(x\). Thus \(f(\mathbf 1_I,u)\) is uniform on all functions supported on the tail, by triangularity on its subsets. Different outside subsets need no independence in (R7).
+
+For \(z_0\ge1\), consider first those \(I\) with \(|i-m/2|\le z_0\sqrt w\). Then \(a_I,b_I=t/2+O_M((1+z_0)\sqrt t)\). Equations (R4) and (R6) give \(\beta\ll_M L(1+z_0)/\sqrt w\). The dimension of every internal window is at most \(CL2^t/\sqrt t\). Equations (R5) and (R7), with the trivial bound for the other \(I\), yield
+\[
+ \mathbb E\dim H
+ \ll_M L\frac{2^w}{\sqrt w}
+ \left[\exp\!\left(-\frac{c_M\sqrt w}{L(1+z_0)}\right)
+ +2\exp(-2z_0^2)\right].
+\tag{R8}
+\]
+Here the last term bounds the fraction of outside subsets with \(|i-m/2|>z_0\sqrt w\) by the binomial tail bound.
+
+Apply (R3) and choose \(z_0=\max(1,(\sqrt w/(q+1))^{1/3})\). Since \(L/(q+2)\le2\), this proves (R1) in expectation, and therefore for some lift.
+
+\end{proof}
+\subsection{An elementary density obstruction}
+
+For any two tops \(x,y\), the particular lifts \(x(z)\) and \(y(\mathbf 1+z)\) can meet only when the input weight belongs to \([e,D-g]\). Conditioning on the exceptional variables bounds the overlap density by
+\[
+ (q+1)\,2^{-n}\binom n{\lfloor n/2\rfloor}.
+\]
+Thus a fixed positive density already forces slack of order at least \(\sqrt w\) for a single pair. The dimension argument above gives the same necessary order for mere intersection at positive layer width.
+
+
+\section{Bounds at a prescribed width}\label{widthsec}
+For fixed $0<\alpha,\beta<1$ write $M_w(\alpha,\beta)$ for the
+maximum of $\Delta(U,A)$ over spaces of dimensions $\lfloor\alpha
+B\rfloor,\lfloor\beta B\rfloor$ respectively. All statements are for
+sufficiently large $w$, so both dimensions are positive and $d\ge1$.
+The weights may vary as in \eqref{rates}.
+
+\begin{theorem}\label{fixed}
+Put $a=\alpha+\beta$. For $R<s<1$ and $0<\lambda<1/3$ with
+$1+\lambda\le (4/3)^{2s}$, we have
+\begin{equation}\label{fixedlower}
+ \liminf_{w\to\infty}M_w(\alpha,\beta)\ \ge\
+ \frac{\log_2(1+\lambda)-as-(2-a)R}
+      {\log_2((1+\lambda)/(1-3\lambda))}.
+\end{equation}
+For every width,
+\begin{equation}\label{fixedupper}
+ \limsup_{w\to\infty}M_w(\alpha,\beta)
+ \le (1-a)_+\,p_-(4,R).
+\end{equation}
+\end{theorem}
+
+In particular, with $C=2$ and $\alpha=\beta=1/64$,
+\[
+ 0.236646 < \liminf_{w\to\infty} M_w(1/64,1/64)
+ \le \limsup_{w\to\infty} M_w(1/64,1/64)<0.238264 .
+\]
+For the first inequality take $\lambda=2731/500000$ and
+$s=\log_{4/3}(1+\lambda)/2$. The lower expression is about $0.236646110$.
+The last expression in \eqref{fixedupper} is about $0.238263764$.
+The accompanying rational checks bound both values. Neither equality
+of the two limits nor optimality of either estimate is asserted.
+
+\subsection{Stopping the restrictions early}
+A single point discards all linear constraints between evaluations.
+We stop the one-bit calculation while an ordinary code of a chosen
+rate $s$ is still visible.
+
+Take any law on pairs $F$ of lifts with top pair $X$. Choose
+$t$ ordinary bits uniformly without replacement and assign them
+independent fair values. With $m=n-t$, take
+\[
+ t=\left\lfloor(2C+\Phi^{-1}(s))\sqrt w\right\rfloor .
+\]
+This is positive eventually because $s>R$, and
+$\Pr(\operatorname{Bin}(m,1/2)\le d)\to s$.
+Independently fix the exceptional bits uniformly as well. Write $L$
+for all the choices and $W$ for the resulting pair of evaluation
+words of length $N=2^m$. Thus $W$ belongs to $M^2$, where $M$ is
+the ordinary binary code on $m$ bits of degree at most $d$.
+
+The comparison increments in the proof of Theorem~\ref{onestep}
+at time $t$, summed over $i$, give
+\begin{equation}\label{stop}
+ \frac{\HH(W\mid L)}{N}
+ \ \ge\ \frac{\HH(X)}{2^r\binom nd}
+ \Pr(J\le d,\ J+K\ge d)
+ = (s-R+o(1))\frac{\HH(X)}{B},
+\end{equation}
+where $J,K$ are independent fair binomials with $m,t$ trials.
+Indeed, before fixing the exceptional bits the entropy of the
+remaining polynomial is that of the list of words on all $2^r$
+exceptional slices. The sum of their entropies bounds this from
+above, explaining the factor $2^{-r}$. In the comparison sum use
+$J=d-i$. Finally, $\{J+K<d\}\subseteq\{J\le d\}$ and $J+K$ is
+the fair binomial on $n$ trials.
+
+Let $S$ retain each of the $N$ positions independently with
+probability $s$, and let $\rho(S)=\dim(M|_S)$. Then
+\begin{equation}\label{retained}
+                     \E(|S|-\rho(S))=o(N).
+\end{equation}
+Indeed apply Theorem~\ref{noiseformula} to one row with a flag
+revealing whether the noise is zero by design (probability $s$)
+or an independent fair bit (probability $1-s$). Its conditional
+entropy is $1-s$. The output entropy given all flags is
+$\E\rho(S)+(1-s)N$, and the formula gives $N-o(N)$.
+
+\subsection{A two-stage estimate for a missing pair}
+We use the erasure comparison behind the weight enumerator bounds
+of Samorodnitsky \cite{Sam} and Abawonse, H\k{a}z\l a and O'Donnell
+\cite[Theorem~39]{AHO}. The extra step here is to keep track of
+the penalty on a particular symbol before passing to ordinary ranks.
+
+For any binary linear code $M$ of length $N$, let $G$ be a generator
+matrix, let $G_A$ keep its columns in $A$, and write
+$\rho(A)=\operatorname{rank}G_A$. For $x,y$ independent and uniform
+on $M$, define
+\[
+ Z_A(u)=\E_{x,y}\prod_{i\in A}(1+u-4u x_i y_i).
+\]
+Products and expectations are real. We write $\E_p$ for averaging
+over independent retention of each position with probability $p$.
+
+\begin{lemma}\label{signed}
+If $0\le\lambda\le1/3$ and $v=\tfrac12\log_{4/3}(1+\lambda)$, then
+\[
+ \log_2 Z_{[N]}(\lambda)
+ \le \E_v\big[|A|-\operatorname{rank}(G_A G_A^{\mathsf T})\big]
+ \le 2\E_v\big[|A|-\rho(A)\big].
+\]
+The matrix product and rank are over $\F_2$.
+\end{lemma}
+
+\begin{proof}
+First, if a positive function $b$ of a set changes by a factor in
+$[1,K]$ upon adding one element, where $K>1$, then
+\[
+ \log_2\E_p b\le \E_q\log_2 b,\qquad
+ q=\log_K(1+(K-1)p).
+\]
+Indeed $z\mapsto\log_K(1-p+pK^z)$ is convex, hence lies below
+$qz$ on $[0,1]$. Apply this to the log ratio in one coordinate.
+Averaging over other coordinates preserves the ratio bounds, so we
+can move the averages outside the logarithm one at a time.
+
+At $u=1$ each factor is $2(-1)^{x_i y_i}$. Averaging the character
+of the bilinear form on the two message vectors gives
+\[
+                   Z_A(1)=2^{|A|-\operatorname{rank}(G_A G_A^{\mathsf T})}.
+\]
+Indeed the average over the second message vanishes unless the first
+is in the left kernel. Adding a column changes the matrix by a
+rank-one update or zero, so $Z_A(1)$ increases by a factor in $[1,4]$.
+Also the rank of the product is at least $2\rho(A)-|A|$ by the
+dimension of the intermediate space.
+
+Now $Z_S(u)$ equals the average of $Z_A(1)$ for $A\subseteq S$
+retained at rate $u$, by expanding the product. Hence $Z_S(1/3)$
+is positive and nondecreasing in $S$, by coupling. It increases by
+a factor of at most $4/3$ when a position is added, since every
+factor at $u=1/3$ is either zero or $4/3$.
+
+Write $Z_{[N]}(\lambda)=\E_{3\lambda}Z_S(1/3)$ and apply the
+logarithm inequality first with $K=4/3$. The new retention
+probability is $2v$. For each resulting $S$ apply it again to
+$Z_S(1/3)=\E_{1/3} Z_A(1)$ inside $S$, this time with $K=4$.
+The second retention probability is $\log_4 2=1/2$. The combined
+probability is $v$. Substitution of the rank identity and the
+product rank bound proves both inequalities.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{fixedlower}]
+Return to the remaining code $M$. Since $v\le s$ and nullity
+$|A|-\rho(A)$ is nondecreasing, Lemma~\ref{signed} and
+\eqref{retained} give $\log_2 Z_{[N]}(\lambda)\le o(N)$.
+Give the symbol $(1,1)$ the factor $1-3\lambda$ and each other
+symbol $1+\lambda$. The product $g$ of these factors on a pair of
+words has sum $2^{2\dim M}Z_{[N]}(\lambda)$ over $M^2$.
+
+If the right side of \eqref{fixedlower} is positive, fix any
+nonnegative $\delta$ strictly below it. Take $X$ uniform on the
+pairs of tops admitting lifts with intersection density at most
+$\delta$, choosing one such witness $F$ per pair. The expected
+fraction of common ones in $W$ is at most $\delta$, since a uniform
+position after restriction gives a uniform original input. Apply
+nonnegativity of relative entropy against $g/\sum_{M^2}g$ for
+each choice of $L$ and average. This gives
+\[
+ \frac{\HH(W\mid L)}N\le 2s-\log_2(1+\lambda)
+      +\delta\log_2\frac{1+\lambda}{1-3\lambda}+o(1).
+\]
+By \eqref{stop}, $\HH(X)/B$ is at most $2-a-\epsilon$ for some
+$\epsilon>0$ eventually. The two independent random linear maps
+in the proof of Theorem~\ref{pair}, now on domains of dimensions
+$\lfloor\alpha B\rfloor,\lfloor\beta B\rfloor$, have at most
+$2^{aB}$ ordered pairs of nonzero inputs. The probability of any
+bad image pair is at most $2^{-\epsilon B}$. This proves the claim
+by taking $\delta$ up to the displayed bound.
+\end{proof}
+
+
+\subsection{Shortening the sum of the two spaces}
+For the ordinary cube the related question of minimizing the union
+of supports of a space with independent tops is a relative
+generalized Hamming weight problem \cite[Theorem~4.8]{GM}.
+Here we control the intersection of two lifts.
+
+\begin{proof}[Proof of \eqref{fixedupper}]
+
+If $x\ne0$ belongs to both spaces then $x,1+x$ are disjoint lifts.
+Suppose henceforth that $U\cap A=0$, and let $S=U+A$.
+For any nonzero $s=x+y\in S$, $x\in U,y\in A$, we can find
+admissible lifts whose intersection is contained in $\supp s$.
+When $x,y\ne0$ start with $x,1+y$. If exactly one component is
+nonzero, use $s$ in its own space and any nonzero top in the other.
+This observation also applies to any lift of $s$, by absorbing its
+lower terms in the first available component.
+
+Put $k=B-\dim U-\dim A$ and $p=p_-(4,R)$.
+Fix $t=o(\sqrt w)$ ordinary coordinates, to be chosen later. Group
+the degree-$d$ monomials according to their intersection $J$ with
+these coordinates. The size $b_J$ of each group satisfies
+\[
+                  b_J=(1+o(1))2^{-t} B
+\]
+uniformly in $J$. Indeed, fix also the exceptional subset $H$ and
+put $l=d-\wt(H)=n/2+O(\sqrt w)$. Conditional on $H$ the fraction in
+group $J$ is
+\[
+ \frac{\binom{n-t}{l-|J|}}{\binom nl}
+ =\frac{(l)_{|J|}(n-l)_{t-|J|}}{(n)_t},
+\]
+where $(u)_v$ denotes a falling factorial. Dividing by $2^{-t}$
+and taking logarithms gives $O_C(t/\sqrt w+t^2/w)=o(1)$.
+Sum over $H$.
+
+Put $b=\min_J b_J$ and
+$L=\min(2^t,\lfloor k/b\rfloor+1)$.
+Take an upward-closed family $\mathcal J$ of $L$ subsets, for example
+a final segment of a linear extension of inclusion. All monomials in
+those groups span a subspace of dimension greater than $k$. If
+$L=2^t$ this follows directly from $B>k$. Thus the subspace meets
+$S$ in a nonzero vector $s$. It is zero on every slice indexed
+by a pattern with support outside $\mathcal J$, by upward closure.
+Use the preceding observation to obtain initial lifts with no
+intersection off the $L$ selected slices.
+
+Within each selected slice we can still correct the two words
+arbitrarily by ordinary polynomials of degree at most
+\[
+                         j=d-1-t-(Q-r)
+\]
+on the remaining $w-t$ variables. Multiply each correction by the
+indicator of the corresponding pattern of $t$ bits and sum.
+The total weighted degree is at most $j+Q-r+t=d-1$.
+Since $2(j-(w-t)/2)/\sqrt{w-t}\to-2C$, the ordinary local rate
+tends to $R$. By the all-coset argument in Theorem~\ref{joint}, each pair of initial words can be
+corrected so that the fraction of $(1,1)$ is at most $p+o(1)$.
+That argument only requires the limiting ordinary rate and is uniform in the target. In particular its error
+does not grow with the number of slices.
+Hence
+\[
+ \Delta(U,A)\le\frac L{2^t}(p+o(1))
+ \le \left((1+o(1))\frac{k}{B}+2^{-t}\right)(p+o(1)).
+\]
+Take $t=\lfloor w^{1/4}\rfloor$ to obtain \eqref{fixedupper}.
+When $k\ge1$ and $\log(B/k)=o(\sqrt w)$ we get the relative
+bound $(k/B)(p+o(1))$ by adding $\lceil\log_2(B/k)\rceil$ to this choice of $t$.
+\end{proof}
+
+\section{Unequal sampling and the sharper bound}\label{sec:unequal}
+The lower bound improves if we first condition on one word and
+examine the columns on its support. This introduces independent
+sampling with a different probability at each position. The next
+lemma treats all such probability vectors simultaneously. We then
+use it twice, first to estimate a rank and next to count how many
+different sets can be responsible for a low rank.
+
+\subsection{Expected rank with unequal probabilities}
+Throughout the section $M=\RM(m,d)$ is the remaining ordinary binary
+code, $N=2^m$, $k=\dim M$ and $\sigma=k/N\to s\in(0,1)$.
+Write $\rho(A)$ for the rank of the generator columns in $A$ and
+$S_p$ for a set retaining positions independently with probabilities
+$p_i$, allowing a scalar for a constant vector. Put $p(A)=\sum_{i\in A}p_i$.
+Translating a column basis uniformly on the cube gives
+$\rho(A)\ge \sigma|A|$ by averaging the size of its intersection with $A$.
+
+\begin{lemma}\label{unequalrank}
+Uniformly over $p\in[0,1]^N$, put
+$L(p)=\min_A\{\rho(A)+p(A^c)\}$. Then
+\[
+ (1-O_s(m^{-1/8}))L(p)\le\E\rho(S_p)\le L(p).
+\]
+\end{lemma}
+
+The upper benchmark is the maximum expected rank among all sampling
+laws with these marginals. This is the matroid rank case of the
+concave closure formula and Edmonds' box theorem
+\cite[Theorem~2.2 and Lemma~4.2]{HKLV}. Thus the ratio for
+independent sampling tends to one even for small nonzero $L(p)$.
+For equal probabilities the connection with capacity on the erasure
+channel is classical \cite{KKM}. We give the unequal-probability
+argument because the probabilities below depend on a set that can
+be chosen adversarially.
+
+\begin{proof}
+The upper bound follows by counting sampled positions outside $A$.
+For the reverse bound write $P=p([N])$, assumed positive.
+Let $a_i(t)$ be the probability that column $i$
+is spanned by the sampled columns other than $i$ in $S_{tp}$.
+For an affine hyperplane $B$ containing $i$ let $a_i^B(t)$ use only
+columns from $B$. Then
+\[
+ \tfrac12 a_i(t)(1-a_i(t))\le \E_{B\ni i}(a_i(t)-a_i^B(t)).
+\]
+Indeed, expand the span indicator orthogonally by subsets of the
+independent sampling flags other than $i$, as in \eqref{variance}.
+Every nonconstant term is omitted with probability at least $1/2$
+by projection onto the flags in a random $B$ through $i$.
+The span indicator using $B$ is another predictor from these flags.
+Its mean squared error is the difference of the two probabilities
+by monotonicity.
+
+The derivative of $\E\rho(S_{tp})$ is $\sum_i p_i(1-a_i(t))$,
+and the corresponding formula on $B$ uses $a_i^B(t)$ for $i\in B$.
+Integrating and averaging over a uniform affine hyperplane gives
+\[
+ \tfrac12\int_0^1\sum_i p_i a_i(t)(1-a_i(t))\,dt
+ \le 2\E\rho(S_p\cap B)-\E\rho(S_p)
+ \ll_s P/\sqrt m .
+\]
+For the last inequality fix the sampled set $S$. The sum of the
+two ranks on its halves is at most $\rho_{d+1}(S)$, where the
+subscript denotes the allowed degree. Indeed we can glue the two
+polynomials by multiplying by the affine indicators of the halves.
+By the downset argument in Section~\ref{sec:mere}, the ranks gained
+at successive degrees, divided by the corresponding binomial
+coefficients, are nonincreasing. Consequently
+\[
+ \rho_{d+1}(S)-\rho(S)\le
+ \frac{\binom m{d+1}}{\sum_{j=0}^d\binom mj}\rho(S)
+ \ll_s |S|/\sqrt m .
+\]
+Now use $\E|S_p|=P$.
+
+Write $V(t)=\sum_i p_i a_i(t)(1-a_i(t))$.
+For $0<\tau<1/2$ consider the increasing sets
+$A_t=\{i:a_i(t)\ge1-\tau\}$. Each column enters at most once.
+All columns in the span of a sample together have rank at most its
+size, hence their number is at most its size divided by $\sigma$.
+Thus $\sum_i a_i(t)\le P/\sigma$ and
+$|A_1|\le P/((1-\tau)\sigma)$.
+
+For a fixed set $A$ put
+$g_A(u)=\E[\rho(S_{up}\cup A)-\rho(S_{up})]$.
+For $i\notin A$ let $a_i^A(u)$ denote the span probability with all
+of $A$ added. Differentiating in the independent probabilities gives
+\[
+ -g_A'(u)=\sum_{i\notin A}p_i(a_i^A(u)-a_i(u))
+             +\sum_{i\in A}p_i(1-a_i(u))\ge0 .
+\]
+The function $g_{A_t}(t)$ starts at zero and is nonincreasing between
+changes of $A_t$. When a column enters, its expected rank
+contribution is at most $1-a_i(t)\le\tau$, also when several
+columns enter together. Hence the sum of the upward jumps is at
+most $\tau|A_1|$. As the function is nonnegative, this also bounds
+the total decrease between jumps. In particular
+\[
+ \int_0^1\sum_{i\notin A_t}p_i a_i^{A_t}(t)\,dt
+ \le \tau|A_1|+\int_0^1 V(t)/\tau\,dt
+ \ll_s P(\tau+1/(\tau\sqrt m)).
+\]
+Here $1-a_i(t)>\tau$ outside $A_t$.
+
+Take $\tau=m^{-1/4}$ and $\beta=m^{-1/8}$. There is a time
+$t\in[1-\beta,1]$ at which the sum in the last integral on the
+left is $O_s(\beta P)$. Freeze $A=A_t$. Integrate the rank
+derivative with $A$ adjoined up to time $t$, use monotonicity of
+$a_i^A$ and subtract $g_A(t)\le\tau|A_1|$. This gives
+\[
+ \E\rho(S_p)\ge \E\rho(S_{tp})
+ \ge \rho(A)+t p(A^c)-t\sum_{i\notin A}p_i a_i^A(t)-g_A(t)
+ \ge L(p)-O_s(\beta P).
+\]
+Since $\rho(B)\ge\sigma|B|\ge\sigma p(B)$ for all $B$, we have
+$L(p)\ge\sigma P$. This proves the relative estimate.
+\end{proof}
+
+
+\subsection{Counting the minimizing sets}
+Fix $0<e<s<h<1$. For any $X$ choose a minimizer $A$ of
+\[
+              \rho(A)-h|X\cap A|-e|A\setminus X|.
+\]
+Giving a small positive weight to the positions outside $X$ lets us
+recover $A$ from one random sample. Use $D_2(u\Vert v)$ for binary
+relative entropy in bits and put
+\[
+             K(u)=D_2(u\Vert s)+(u-s)\frac{D_2(e\Vert s)}{s-e}.
+\]
+
+\begin{lemma}\label{countmin}
+For each possible $A$ one can choose a vector $p=p(A)$ with the
+properties below. For every law of $A$ and any such deterministic
+choice,
+\[
+             \HH(A)\le \E\sum_{i\in A}K(p_i)+o(N).
+\]
+\end{lemma}
+
+\begin{proof}
+The required properties are
+\[
+ p(B)\le\rho(B)\quad\text{for every } B,\quad
+ p(A)=\rho(A),\quad p([N])=k,\qquad
+ \begin{cases}
+ \sigma\le p_i\le h&i\in A,\\
+ e\le p_i\le\sigma&i\notin A.
+ \end{cases}
+\]
+Here is the elementary existence argument. For a rank function $b$
+on a ground set $E$, probabilities in $[l,u]$ can be chosen with
+$p(B)\le b(B)$ for all $B$ and $p(E)=b(E)$ whenever
+\[
+ l|B|\le b(B),\qquad b(E)-b(B)\le u|E\setminus B|
+ \qquad(B\subseteq E).
+\]
+Start at the lower bounds and maximize the total subject to the
+subset inequalities and the upper bounds. Every coordinate below its
+upper bound lies in a tight set. Tight sets are closed under union by
+submodularity, so their union $B$ gives total
+$b(B)+u|E\setminus B|\ge b(E)$.
+
+Apply this first to $\rho$ restricted to $A$, and then to
+$b(B)=\rho(A\cup B)-\rho(A)$ on $A^c$.
+The lower bound in the first application and the upper bound in the
+second follow from $\rho(B)\ge\sigma|B|$. The other two follow by
+comparing $A$ to its subsets and supersets in the minimization.
+The combined vector satisfies the subset inequalities by submodularity.
+
+Lemma~\ref{unequalrank} now gives $\E\rho(S_p)=k-o(N)$.
+Since $\E|S_p|=k$, and
+\[
+ \rho(S_p)\le\rho(S_p\cap A)+|S_p\setminus A|,\qquad
+ \rho(S_p)\le \rho(A)+b(S_p\setminus A),
+\]
+the expected rank deficit on $A$ and the expected nullity in the
+contracted rank $b$ on $A^c$ are both $o(N)$.
+Fix $0<\epsilon<\min(e,1-h)$. Sample $T$ independently with probabilities $p_i+\epsilon$ on $A$
+and $p_i-\epsilon$ outside $A$. Estimate $A$ by the positions $i$
+whose columns lie in the span of $T\setminus\{i\}$.
+The expected number of errors is $o(N)$ uniformly in $A$.
+Indeed, increasing all probabilities within $A$ by a common amount,
+the derivative of expected rank is the sum of the probabilities of
+failing the span test within $A$, a decreasing sum. Its integral up
+to $\epsilon$ is $o(N)$, so its final value is $o(N)$.
+Outside $A$ use the test with all of $A$ included. The derivative of
+expected nullity for $b$ is the increasing sum of the probabilities
+of passing this test. Its integral from the decreased probabilities
+back to the original ones is $o(N)$, so its initial value is $o(N)$.
+These two tests bound the respective error counts of the stated test.
+
+The error vector has entropy $o(N)$ by subadditivity and concavity of
+binary entropy. Thus $\HH(A)\le I(A;T)+o(N)$. This mutual information
+is at most the average relative entropy of the conditional mask law
+to independent retention at rate $\sigma$, by the chain rule. By
+uniform continuity the cost is at most
+\[
+       \E\sum_i D_2(p_i\Vert\sigma)+\omega(\epsilon)N+o(N),
+             \qquad \omega(\epsilon)\to0 .
+\]
+On $A^c$ use the chord on $[e,\sigma]$. Its cost is at most
+$D_2(e\Vert\sigma)\sum_{i\notin A}(\sigma-p_i)/(\sigma-e)$.
+The sum equals $\sum_{i\in A}(p_i-\sigma)$. Replace $\sigma$ by
+$s$ at cost $o(N)$ and let $\epsilon$ decrease to zero. This proves
+the assertion, uniformly in the law.
+\end{proof}
+
+\subsection{A position-dependent comparison for a missing symbol}
+For $0<\lambda<1/3$ put
+\[
+ h=\log_2\frac{1+\lambda}{1-\lambda},\qquad
+ z=\log_2(1+\lambda),\qquad
+ T(v)=-\log_2(2^{1-v}-1).
+\]
+Thus $T(z)=h$. Suppose $0<e<z<s<h\le1/2$, $e<h/4$, and
+$\kappa=1-z/s\le1/8$. Choose $0<v_0<z$ and $s<b<h$. Define
+\[
+ v(u)=
+ \begin{cases}
+ v_0&u\le b,\\
+ z+\kappa u&u>b,
+ \end{cases}
+ \qquad
+ J(u)=u-z+v(u)-(T(v(u))+e)\frac{h-u}{h-e}-K(u).
+\]
+The first branch discounts positions where the rank contribution
+is small. The second increases the weight with that contribution.
+
+\begin{lemma}\label{sharpersigned}
+If all four values $J(s),J(b),J(b+),J(h)$ are nonnegative, where
+$J(b+)$ is the right limit, then for independent uniform $x,y\in M$,
+\[
+ \log_2\E_{x,y}\prod_{i=1}^N(1+\lambda-4\lambda x_i y_i)=o(N).
+\]
+\end{lemma}
+
+\begin{proof}
+First $J$ is concave on each branch separately. The first branch
+is affine minus a convex function. On the second,
+$T''\ge0$ and $T'(v)=1/(1-2^{v-1})$. As
+$z+\kappa h=(1-\kappa)s+\kappa h\le1/2$, we have
+\[
+ J''(u)\le \frac{2\kappa}{(h-e)(1-2^{-1/2})}
+                  -\frac{1}{h\ln 2}<0.
+\]
+Thus $J(u)\ge0$ on $[s,h]$, and $J(u)\ge-o(1)$ uniformly on
+$[\sigma,h]$ by continuity near $s$.
+
+For $0\le v_i<1$ and any binary vector $a$ the scalar comparison is
+\[
+ \E_{y\in M}2^{-\sum_i T(v_i)|y_i-a_i|}
+ \le 2^{-\E\rho(S_v)}.
+\]
+Indeed, with $q_i=2^{-T(v_i)}$, the left side is the probability that
+$y$ agrees with $a$ on a set sampled at probabilities $1-q_i$.
+For any fixed set this probability is at most two to the negative
+of its rank. Move the independent averages outside the logarithm
+one at a time. The ratio upon adding a position lies in $[1/2,1]$,
+also after averaging over other positions, and
+$\log_2(q_i+(1-q_i)2^{-u})\le -v_i u$ for $0\le u\le 1$
+by convexity and the two endpoint values.
+
+Put $X=\supp x$. Applying the scalar comparison with $v_i=h$
+on $X$ and zero elsewhere bounds the moment by
+\[
+             2^{zN-k}\sum_{x\in M}2^{-\E\rho(S_h\cap X)},
+\]
+since $2^{-T(h)}=(1-3\lambda)/(1+\lambda)$.
+For each $x$ take one minimizing set $A$ as in Lemma~\ref{countmin}.
+By Lemma~\ref{unequalrank},
+\[
+ \E\rho(S_h\cap X)\ge
+ \rho(A)+h|X\setminus A|-e|A\setminus X|-o(N).
+\]
+
+Indeed, subtracting $e|B\setminus X|$ inside the minimum over $B$
+can only decrease its value and gives exactly the minimization
+defining $A$ after subtracting the constant $h|X|$.
+
+Choose a vector $p=p(A)$ as in the proof of Lemma~\ref{countmin}.
+On each of $A$ and $A^c$ separately choose the feasible vector
+minimizing the sum of squares of its entries, using the restriction
+and contraction respectively.
+Every lower level set $L=\{i\in A:p_i\le u\}$ is tight,
+meaning $p(L)=\rho(L)$. Indeed, for $i\in L$ and $j\in A\setminus L$,
+moving a small amount from $p_j$ to $p_i$ would improve the objective
+and respect the individual bounds. Some tight set must therefore
+contain $i$ and omit $j$. Tight sets are closed under intersection
+and union by submodularity. Intersecting over $j$ and taking the
+union over $i$ proves the assertion, including the trivial endpoint
+sets by feasibility. The same assertion holds outside $A$ for the
+contracted rank. Thus for every upper level set $H=A\setminus L$,
+comparison of $A$ with $L$ in the minimization gives
+\[
+ h|H|-(h-e)|H\setminus X|\ge \rho(A)-\rho(L)=p(H).
+\]
+For $i\in A$ put $v_i=v(p_i)$, and use $v_i=z$ elsewhere.
+The weights $T(v_i)+e$ within $A$ are nondecreasing in $p_i$.
+Summing the preceding inequalities over their upper level sets
+with weights given by successive differences yields
+\[
+ \sum_{i\in A\setminus X}(T(v_i)+e)
+ \le \sum_{i\in A}(T(v_i)+e)\frac{h-p_i}{h-e}.
+\]
+Also, for every set $B$,
+\[
+ \sum_{i\in B}v_i\le z|B|+\kappa p(B)
+                 \le \rho(B)+o(N)
+\]
+by $z=(1-\kappa)s$, $\rho(B)\ge\sigma|B|$ and $p(B)\le\rho(B)$.
+Lemma~\ref{unequalrank} gives $\E\rho(S_v)\ge\sum_i v_i-o(N)$.
+
+For each fixed $A$, apply the scalar comparison with shift
+$\mathbf1_A$. Outside $A$ its exponent charges $h$ for each one
+of $x$. Inside $A$ it charges $T(v_i)$ for each zero.
+Using the two preceding estimates, extending the shifted sum
+to all of $M$ and including the prefactor $2^{zN-k}$, the contribution
+of words assigned to $A$ is at most
+\[
+ 2^{zN-\rho(A)-\sum_i v_i+\sum_{i\in A}(T(v_i)+e)(h-p_i)/(h-e)+o(N)}
+ = 2^{-\sum_{i\in A}(K(p_i)+J(p_i))+o(N)} .
+\]
+Here $\rho(A)=p(A)$ and the outside probabilities cancel against
+$z$. Let $Q(A)=\sum_{i\in A} K(p_i)$. To sum the bounds
+$2^{-Q(A)+o(N)}$, give each possible set probability proportional
+to $2^{-Q(A)}$. Lemma~\ref{countmin} for this law gives
+\[
+ \log_2\sum_A 2^{-Q(A)}=\HH(A)-\E Q(A)\le o(N).
+\]
+All errors are uniform. This proves the desired upper bound.
+The moment is at least one by the bilinear expansion in the proof
+of Lemma~\ref{signed}.
+\end{proof}
+
+\subsection{The numerical interval}
+\begin{theorem}\label{finalwidth}
+Under the hypotheses of Lemma~\ref{sharpersigned} and $R<s$,
+the lower estimate \eqref{fixedlower} holds without the restriction
+$1+\lambda\le(4/3)^{2s}$. In particular, for $C=2$ we have
+\[
+ 0.2382186<\liminf_{w\to\infty}M_w(1/64,1/64)
+ \le\limsup_{w\to\infty}M_w(1/64,1/64)<0.238264 .
+\]
+\end{theorem}
+\begin{proof}
+Repeat the proof of \eqref{fixedlower} using
+Lemma~\ref{sharpersigned} in place of Lemma~\ref{signed} and
+\eqref{retained}. The rest of the proof uses only the resulting
+$o(N)$ bound for the log moment. Take
+\[
+ \lambda=0.00541,\quad s=0.0077976,\quad e=0.0000085,\quad
+ b=0.00784,\quad v_0=0.00345.
+\]
+These decimals are exact. The four tests on $J$, in order, exceed
+$0.08,0.15,0.27,1.10$ in units of $10^{-6}$. The lower expression
+in \eqref{fixedlower} exceeds $0.23821863$. The upper bound is
+\eqref{fixedupper}.
+\end{proof}
+
+\subsection{A limitation of this count}
+There is a reason to look beyond further improvements to the
+moment estimate. The event $x=0$ alone contributes
+$2^{N(z-\sigma)}$ to the moment in Lemma~\ref{sharpersigned}.
+Consequently any proof using \eqref{fixedlower} via a subexponential
+moment must have $s\ge z$. For $0<a<1$ put
+\[
+ R'=\frac{(2-a)R}{2(1-a)},\qquad p'=p_-(4,R'),
+\]
+assuming $0<R'<1$ and $p'>0$. The right side of
+\eqref{fixedlower} is then at most $(1-a)p'$. Indeed, the relative
+entropy of the law with one mass $p'$ and three equal other
+masses against the law with corresponding mass $(1-3\lambda)/4$
+and equal other masses is nonnegative. This says
+\[
+ z-p'\log_2\frac{1+\lambda}{1-3\lambda}
+       \le 2-h_4(p')=2R'.
+\]
+Substitute $s\ge z$ in the numerator of \eqref{fixedlower}.
+Since $R'>R$, this limitation is strictly below the upper bound
+\eqref{fixedupper} when the latter is positive. At $C=2$ and
+$a=1/32$ the method is limited to about $0.23823231$. This is a
+limitation of the sufficient expression with this moment input.
+It gives no new upper bound on $M_w$.
+
+\section{Exact fixed-width law for a union of supports}\label{sec:union}
+There is another way to ask how far the output can be pushed from
+balance. Instead of minimizing the frequency of a given symbol,
+maximize it. Adding constants to the lifts makes it enough to
+consider the zero symbol. The complementary event is the union of
+the supports. Here the fixed-width problem has an exact answer.
+
+Fix $\ell\ge1$, $q=2^\ell$ and $p=p_+(q,R)$ from Corollary~5.
+Put $D_q=1-p$. For a tuple $\boldsymbol x\in V_d^\ell$ let
+$w_*(\boldsymbol x)$ be the least fraction of positions with at
+least one nonzero output among simultaneous lifts. Let
+$\mathcal B_\ell(\delta)$ consist of the tuples with
+$w_*(\boldsymbol x)\le\delta$.
+
+\begin{theorem}\label{union}
+For every fixed $\delta\in[0,1]$,
+\[
+ \lim_{w\to\infty}\frac{\log_q|\mathcal B_\ell(\delta)|}{B}
+             =\min(1,\delta/D_q).
+\]
+For $0<\alpha<1$ set $v=\lfloor\alpha B\rfloor$.
+Choose $\ell$ spaces of dimension $v$, one per output, and
+take the minimum of $w_*$ over all choices of a nonzero top from
+each. The maximum of this minimum over the spaces tends to
+\[
+                            (1-\alpha)D_q .
+\]
+The same limit holds when we choose one space of dimension $v$
+and take the minimum over linearly independent $\ell$-tuples in it.
+\end{theorem}
+
+In the one-space case this optimizes the normalized $\ell$-th
+relative generalized Hamming weight of
+$(R_{d-1}+U,R_{d-1})$ over the intermediate space $U\subset V_d$.
+Indeed the lifts span an $\ell$-space meeting $R_{d-1}$ trivially
+exactly when their tops are independent. Compare the full nested
+codes in \cite{GM}.
+
+Thus, with $C=2$ and two spaces of width $1/64$, the smallest
+achievable worst-case frequency of the most common pair tends to
+$1-(63/64)D_4$, about $0.26572018$. For one output the largest
+guaranteed frequency of the less common bit tends to
+$(63/64)D_2$, about $0.48892621$. In each case one optimizes the
+spaces anew. For two outputs the least frequent pair remains the
+different optimization in Theorem~\ref{finalwidth}.
+
+\subsection{Keeping only a band of degrees}
+We use the stopping argument from Section~\ref{widthsec} with a
+further change. Define
+\[
+ \theta=\frac{1-p}{(q-1)p},\qquad
+ s=\log_q(qp),\qquad
+ L_\theta=\log_q(1/\theta).
+\]
+Here $1/q<p<1$ and $0<\theta<1$ since $0<R<1$.
+Expanding $h_q(p)=(1-R)\log_2 q$ gives
+\[
+                       s-R=D_q L_\theta>0 .
+\]
+Thus $R<s<1$. Use $t,m,N$ from Section~\ref{widthsec} at this $s$.
+Let $i=\lfloor t/2+w^{1/3}\rfloor$ and $j=d-i-Q-1$.
+For the ordinary codes $M=\RM(m,d)$ and $L=\RM(m,j)$ the rates
+tend to $s$ and $R$ respectively. Indeed $t$ is of order $\sqrt w$,
+and subtracting $t/2+o(\sqrt w)$ from the original degree restores
+the original standardized cutoff on $m$ variables.
+
+For an arbitrary law of lifts $F$ with top tuple $X$, let $W$ be
+the word after assigning the $t$ ordinary and all exceptional bits.
+Write $\mathcal R$ for these restriction choices, independent of $F$,
+and $\overline W$ for the class of $W$ modulo $L^\ell$. We claim
+\[
+       \frac{\HH(\overline W\mid\mathcal R)}{N}
+                \ge(s-R+o(1))\frac{\HH(X)}{B}.
+\]
+Before assigning the exceptional bits, the list of classes over
+all exceptional assignments recovers the prefix through index $i$.
+Indeed a difference vanishing in every class has ordinary degree
+at most $j$ on every exceptional slice. By uniqueness of the
+multilinear coefficients this holds jointly in the ordinary
+variables, so the total weighted degree is at most
+$j+Q=d-i-1$. Subadditivity over the $2^r$ assignments and the
+comparison increments in Theorem~\ref{onestep} now give exactly
+the calculation of \eqref{stop}, truncated after $i$.
+In the binomial probability there, discarding increments with
+index larger than $i$ loses at most
+$\Pr(\operatorname{Bin}(t,1/2)>i)=o(1)$, since
+$\sqrt t=o(w^{1/3})$. This proves the claim.
+
+\subsection{A rank comparison for classes}
+For $c\in M^\ell/L^\ell$ let $d_*(c)$ be the minimum number of
+nonzero positions in a representative. We show that
+\[
+                  \log_q\sum_c\theta^{d_*(c)}=o(N).
+\]
+Choose $c$ uniformly and sample a set $S$ of positions independently
+at rate $1-\theta$. For a minimum representative the probability of
+vanishing on $S$ is $\theta^{d_*(c)}$. This event implies that the
+class has some representative vanishing on $S$. For fixed $S$ the
+latter probability over $c$ is exactly $q^{-b(S)}$, with
+\[
+             b(S)=\dim(M|_S)-\dim(L|_S).
+\]
+Indeed, restriction induces a surjection onto the corresponding
+quotient on $S$ in each row. Hence
+\[
+ \frac{1}{q^{\dim M-\dim L}}\sum_c\theta^{d_*(c)}
+       \le \E_{1-\theta}q^{-b(S)}
+       \le q^{-\E_s b(S)} .
+\]
+For the second inequality, adding a coordinate increases $b$ by
+zero or one. If the restricted rank of $L$ increases, a word in
+$L$ vanishing on the old set witnesses a rank increase for $M$ too.
+The ratio of the two integrand values therefore belongs to
+$[1/q,1]$, a bound preserved on averaging any other coordinates.
+As in Lemma~\ref{signed}, move each average outside the logarithm
+using the chord bound
+\[
+       \log_q(\theta+(1-\theta)q^{-u})\le -su
+                     \qquad(0\le u\le1).
+\]
+The value at $u=1$ is $-s$ by the definition of $\theta$.
+By \eqref{retained}, $\E_s\dim(M|_S)=sN-o(N)$.
+The rank for $L$ is at most $\dim L=RN+o(N)$, so
+$\E_s b(S)=(s-R)N+o(N)$. This gives the claimed upper bound on the
+logarithm. The zero class supplies the lower bound zero.
+
+One can also use this estimate on the full word $W$ without
+discarding any degrees. For $L=\{0\}$ the first comparison above
+is an equality and the last exponent is
+$\dim M-\E_s\dim(M|_S)=o(N)$. The full-word entropy then comes
+directly from \eqref{stop} applied to $\ell$ rows. The quotient
+form shows that the narrower band already suffices.
+
+\begin{proof}[Proof of Theorem~\ref{union}]
+Take $X$ uniform on $\mathcal B_\ell(\delta)$ and choose one
+witness per tuple. Since a uniform position after restriction is
+a uniform original input, $\E d_*(\overline W)\le\delta N$.
+Nonnegative relative entropy against the law proportional to
+$\theta^{d_*(c)}$, conditional on each restriction and then averaged,
+gives
+\[
+ (s-R+o(1))\frac{\log_q|\mathcal B_\ell(\delta)|}{B}
+ \le \frac{\HH(\overline W\mid\mathcal R)}{N\log_2 q}
+ \le \delta L_\theta+o(1).
+\]
+This proves the upper exponent bound, using also the trivial count.
+
+For $\delta>0$ and the reverse bound fix $0<\gamma<\min(1,\delta/D_q)$.
+As in Section~\ref{widthsec}, use $\lfloor w^{1/4}\rfloor$
+ordinary selector bits and an upward-closed family occupying a
+fraction $\gamma+o(1)$ of their patterns. The corresponding groups
+of monomials span a space of dimension $(\gamma+o(1))B$ supported
+on the selected slices. For every tuple from this space the local
+corrections on the selected slices can make the fraction of nonzero
+outputs at most $D_q+o(1)$ there, leaving the other slices zero.
+Indeed use the all-coset statement of Theorem~\ref{joint} with the
+symmetric law of zero mass $p$ from Corollary~5 and the same degree
+budget as in the proof of \eqref{fixedupper}. This gives
+$q^{(\gamma+o(1))B}$ tuples of cost at most $\gamma D_q+o(1)$.
+Let $\gamma$ increase to the desired exponent. For $\delta=0$
+the zero tuple suffices.
+
+For the existence assertions take $\ell$ independent uniform linear maps
+from $\F_2^v$ to $V_d$. Each choice of nonzero inputs gives a
+uniform tuple. For the one-space assertion use a single uniform
+linear map and linearly independent inputs. Again the image tuple is
+uniform. In either case the number of tests is at most $q^v$, so
+for $\delta<(1-\alpha)D_q$ the probability of any bad tuple tends
+to zero by the exponent bound. The probability of any nontrivial kernel is
+at most $\ell 2^{v-B}$.
+
+Conversely take $1-\alpha<\gamma<1$ in the same slice construction.
+Each given space meets the supported space in dimension at least
+$(\alpha+\gamma-1+o(1))B$. Hence one can choose a nonzero top on
+each side, or $\ell$ independent tops in the one-space problem.
+Their union cost is at most $\gamma D_q+o(1)$ as before.
+Let $\gamma$ decrease to $1-\alpha$.
+\end{proof}
+
+
+\subsection{Both tails on the same spaces}
+At $C=2$ with two widths $1/64$ one may impose both the lower
+guarantee of Theorem~\ref{finalwidth} and the upper guarantee for
+each atom just proved. Indeed, each argument gives failure
+probability tending to zero for the same two independent random
+maps at any fixed strict margin. A union bound and a slowly
+decreasing choice of the margin in the union problem give spaces
+such that every output pair $a$ and every admissible pair of lifts
+satisfy
+\[
+ 0.2382186<\Pr[(f(P),h(P))=a]
+          \le 1-(63/64)D_4+o(1).
+\]
+The upper endpoint here is sharp for controlling the most common
+pair. The upper bound $0.238264$ in Theorem~\ref{finalwidth}
+concerns how large one can force the least common pair to be.
+
+
+\section{Unequal weights for the three other symbols}\label{sec:asymmetric}
+The symbol we want to make rare is $(1,1)$. Even though the other
+three symbols play interchangeable roles in the question, we can
+get a stronger bound by giving them different weights in the proof
+and averaging only at the end.
+
+Retain $M,\sigma,s,N,\rho$ from Lemma~\ref{unequalrank}.
+Put $T(v)=-\log_2(2^{1-v}-1)$. Fix $c>0$ and $0<e<s<b<h<1$
+with $h=T(s)-c$. Choose $0<v_0<s$ and set
+\[
+ v(u)=\begin{cases}v_0&u\le b,\\s&u>b,\end{cases}
+ \qquad
+ J(u)=u-s+c+v(u)-(T(v(u))+e+c)\frac{h-u}{h-e}-K(u),
+\]
+where $K(u)=D_2(u\Vert s)+(u-s)D_2(e\Vert s)/(s-e)$.
+Define the four positive weights by
+\[
+ \log_2 g(x,y)=s+e-(c+e)x-\big(T(e)+(T(h)-T(e))x\big)y,
+ \qquad x,y\in\{0,1\}.
+\]
+Using different weights on the three other symbols lets us take
+the small sampling probability $e$ on the zeros of the first word
+directly in the first comparison.
+
+\begin{lemma}\label{asymlemma}
+If $J(s),J(b),J(b+),J(h)$ are nonnegative, independent uniform
+$x,y\in M$ satisfy
+\[
+ \log_2\E_{x,y}\prod_i g(x_i,y_i)\le o(N).
+\]
+\end{lemma}
+
+\begin{proof}
+The four endpoint inequalities imply $J(u)\ge0$ on $[s,h]$
+by concavity on each branch. Also $J(u)\ge-o(1)$ uniformly on
+$[\sigma,h]$ by continuity at $s$.
+
+We use the scalar inequality from the proof of Lemma~\ref{sharpersigned} for any vector of probabilities
+$0\le q_i<1$ and binary shift $a$,
+\[
+ \E_{y\in M}2^{-\sum_i T(q_i)|y_i-a_i|}
+ \le 2^{-\E\rho(S_q)}.
+\]
+For $X=\supp x$, use $q_i=h$ on $X$ and $q_i=e$ off $X$.
+Choose a minimizer $A$ of $\rho(A)-h|A\cap X|-e|A\setminus X|$.
+Lemma~\ref{unequalrank} gives
+\[
+ \E\rho(S_q)\ge \rho(A)+h|X\setminus A|+e|A^c\setminus X|-o(N).
+\]
+Substituting in the scalar bound on the second word gives
+\[
+ \E_{y\in M}\prod_i g(x_i,y_i)
+ \le 2^{sN-\rho(A)-c|A|-T(s)|X\setminus A|
+                   +(c+e)|A\setminus X|+o(N)}.
+\]
+For each possible $A$ take the vector $p=p(A)$ of
+Lemma~\ref{countmin}, choosing the portion on $A$ to minimize
+the sum of squares. Each lower level set $D=\{i\in A:p_i\le u\}$
+is tight. Indeed for every $i\in D$ and $j\in A\setminus D$
+moving mass from $j$ to $i$ improves the objective and respects
+the box constraints. A tight set must block this move. For each
+$i$ intersect these sets over $j$, then take the union over $i$,
+using submodularity. The endpoint sets are tight as well.
+By comparing the minimizer $A$ with $D$ we have, for $H=A\setminus D$,
+\[
+ (h-e)|H\setminus X|\le h|H|-p(H).
+\]
+This also holds for $H=A$. Put $v_i=v(p_i)$ on $A$ and $v_i=s$
+elsewhere. Weight the two inequalities for $H=A$ and
+$H=\{i\in A:p_i>b\}$ by $T(v_0)+e+c$ and $T(s)-T(v_0)$ respectively.
+This gives
+\[
+ \sum_{i\in A\setminus X}(T(v_i)+e+c)\le
+ \sum_{i\in A}(T(v_i)+e+c)\frac{h-p_i}{h-e}.
+\]
+Since $v_i\le s$ everywhere and $\rho(B)\ge\sigma|B|$ for every $B$,
+Lemma~\ref{unequalrank} implies
+$\E\rho(S_v)\ge\sum_i v_i-o(N)$.
+
+Sum over $x$ assigned to a fixed $A$, including the normalization
+$1/|M|$. Apply the preceding inequality for the zeros in $A$ and
+then extend the remaining sum to all $x$ and apply the scalar
+bound with shift $\mathbf1_A$. The resulting contribution is at most
+\[
+ 2^{sN-\rho(A)-c|A|-\sum_i v_i+
+             \sum_{i\in A}(T(v_i)+e+c)(h-p_i)/(h-e)+o(N)}
+ =2^{-\sum_{i\in A}(J(p_i)+K(p_i))+o(N)}.
+\]
+All errors are uniform. Write $Q(A)=\sum_{i\in A}K(p_i)$. Under
+the law proportional to $2^{-Q(A)}$, Lemma~\ref{countmin} gives
+$\log_2\sum_A2^{-Q(A)}=\HH(A)-\E Q(A)\le o(N)$.
+This proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{asym}
+Under the hypotheses of Lemma~\ref{asymlemma} and $s>R$, put $a=\alpha+\beta$ and
+\[
+ G=s+(2e-T(e)-c)/3,\qquad B_*=s-c-T(h).
+\]
+If $G>B_*$ then
+\[
+ \liminf_{w\to\infty} M_w(\alpha,\beta)
+ \ge\frac{G-as-(2-a)R}{G-B_*}.
+\]
+In particular, at $C=2$ and $\alpha=\beta=1/64$, this gives
+a lower bound greater than $0.23822322$.
+\end{theorem}
+\begin{proof}
+Every permutation of the other three symbols fixing $(1,1)$ is affine
+on $\F_2^2$ and gives a bijection on $M^2$, since $M$ contains the
+constants. Indeed the affine group acts faithfully and has order $4\cdot6=24$. Apply the relative entropy inequality from the proof of \eqref{fixedlower} to each transformed
+pair of words, keeping the same weight $g$ in each application.
+Their entropies agree. Averaging the six inequalities gives log weight
+$G$ for each of the three other symbols and $B_*$ for $(1,1)$.
+Thus for a uniform pair of tops among those admitting witnesses of overlap
+at most $\delta$,
+\[
+ \frac{\HH(W\mid L)}N\le2s-G+\delta(G-B_*)+o(1).
+\]
+Combining with \eqref{stop} and the two random maps as in the proof
+of \eqref{fixedlower} proves the result.
+
+Take
+\[
+ s=0.007824,\quad e=0.0000085,\quad c=0.00002745,\quad
+ b=0.0078665,\quad v_0=0.003435 .
+\]
+The four endpoint margins in millionths exceed $0.139,0.142,0.160,0.215$,
+respectively. The displayed sufficient threshold lies between
+$0.23822322095$ and $0.23822322096$.
+\end{proof}
+
+As in Section~\ref{sec:union}, the two random maps can simultaneously
+satisfy the sharp bound for the most common pair. Thus at the
+stated degree and widths every symbol can be kept above $0.23822322$
+and at most $1-(63/64)D_4+o(1)$. For the rarest pair,
+\eqref{fixedupper} still gives $(31/32)p_-(4,R)$ as a ceiling.
+
+
+The limitation in Section~8.5 persists for the last comparison.
+The average of the four weights $g$ is one, by the definition of
+$T$. Also $G\le s$ since $T(e)\ge2e$ by convexity and $T'(0)=2$.
+For the same $p'$ and $R'$ as in Section~8.5, nonnegativity of
+relative entropy against $g/4$ gives
+\[
+ G-p'(G-B_*)\le2-h_4(p')=2R'.
+\]
+Use the comparison law putting mass $p'$ at $(1,1)$ and equal
+masses elsewhere. It follows that
+$G-as-(2-a)R\le(1-a)p'(G-B_*)$ when $0<a<1$.
+Thus this improvement still leaves a strict gap to the shortening
+bound at the stated parameters.
+
+\subsection{Choosing the best sampling weight at each rank}
+The choice of two levels in Lemma~\ref{asymlemma} can be relaxed.
+Any continuous nondecreasing $v:[s,h]\to[0,s]$ works if $J\ge0$
+throughout the interval. Extend $v$ constantly to the left of $s$.
+In the proof, list the finitely many distinct values of $p_i$ on
+$A$ in increasing order. Start with the inequality for all of $A$,
+weighted by the smallest value of $T(v(p_i))+e+c$. Add the
+upper level inequalities weighted by successive differences of
+these values. All weights are nonnegative. This gives the same
+bound, with continuity at $s$ handling $\sigma<s$.
+
+For given $s,e,c$ there is an explicit best choice in this step.
+\[
+      v_*(u)=\min\{s,\max\{0,\log_2(2(u-e)/(h-e))\}\}.
+\]
+In fact put $r=(h-u)/(h-e)$. Only $v-rT(v)$ depends on $v$ in
+$J(u)$. Its derivative is $1-r/(1-2^{v-1})$ and it is concave.
+The maximizer is $v_*(u)$, which is nondecreasing. On the interval
+where $0<v_*<s$ the maximum equals $1-H_2(r)$.
+This optimizes the sampling weight for these parameters. It does
+not assert optimality of the other choices in the proof.
+
+\begin{cor}\label{refined}
+For $C=2$ one has
+\[
+ 0.23822329<\liminf_{w\to\infty}M_w(1/64,1/64)
+ \le\limsup_{w\to\infty}M_w(1/64,1/64)<0.238263764 .
+\]
+\end{cor}
+\begin{proof}
+Take $s=0.0078231$, $e=0.000008533$, $c=0.000027235$.
+To certify the pointwise maximum it suffices to test a step function
+below it in objective value. In order of increasing $u$ use the
+four values
+\[
+                 0.0033,\quad 0.0034475,\quad 0.00355,\quad s
+\]
+with cuts at $0.0078534$, $0.00785408$ and $0.007866$.
+On each piece $J$ is affine minus a convex function. Checking
+both ends of all four closed pieces gives eight margins greater
+than $3.5\cdot10^{-10}$. The expression in Theorem~\ref{asym}
+lies in $(0.23822329010553,0.23822329010556)$ by the accompanying
+interval calculation. For the other endpoint use \eqref{fixedupper}
+and $p_-(4,R)<0.24594969160583$.
+\end{proof}
+
+The simultaneous assertion with the sharp upper guarantee for the
+most common symbol still holds, by the same random-map argument.
+
+
+\section{The exact count for an affine choice of lifts}\label{sec:affine}
+The map from tops to witnesses in the counting argument is arbitrary.
+What if the lower coefficients must depend affinely on the tops?
+There is a sharp dimension bound in this case. It is too small
+to capture the full family even if only a mean cost is required.
+
+For $0<R<1/2$ and $\delta\in[0,1]$ let $F_w(\delta)$ be the largest
+dimension of an affine space $P\subseteq V_d^2$ admitting an affine
+map to pairs of lifts with mean intersection density at most $\delta$
+under a uniform choice in $P$. Zero tops are allowed. All affine
+maps here are over $\F_2$. Define $p=p_-(4,R)$ as before.
+
+\begin{theorem}\label{affine}
+Under the hypotheses of \eqref{rates}, for $0<R<1/2$,
+\[
+ \lim_{w\to\infty}\frac{F_w(\delta)}{B}
+          =\min\left(2,1+\frac{4\delta}{1-2R}\right).
+\]
+If $p>0$ and $0<\delta\le p$, covering the top pairs that admit
+some lifts of intersection density at most $\delta$ by such affine
+families requires at least
+\[
+                2^{(\delta/p-4\delta/(1-2R)-o(1))B}
+\]
+families. The coefficient of $B$ in the exponent is strictly positive.
+\end{theorem}
+
+\subsection{A different affine constraint at each position}
+On the ordinary $m$-cube let $N=2^m$, $M_t=\RM(m,t)$,
+$n_t=\dim M_t$ and $M_{-1}=0$. Let $-1\le j<d$ with $n_d<N/2$,
+and $k=n_d-n_j$. Outside a fixed set $E$ of positions prescribe a nonzero binary linear form $a_i$ on two bits at each
+position $i$, fixed across all words. Write $P_0(w)=(a_i(w_i))_{i\notin E}$ and
+$r_t=\dim P_0(M_t^2)$. Then
+\[
+ r_d-r_j\ge k\left(1-\frac{|E|}{N-2n_d}\right).
+\]
+
+Indeed the polygonal line through $(n_t,r_t)$ is concave.
+Order the columns of the projected evaluation matrix by increasing
+monomial degree, then lexicographically by monomial, then by the
+choice of component. Retain each column that increases rank.
+For each component separately the retained monomials form a
+downset. A dependence on earlier columns can be multiplied
+pointwise by any monomial disjoint from the rejected monomial.
+This preserves the factors from the $a_i$. Overlap in an earlier
+term lowers its degree relative to the new monomial, and otherwise
+the order is preserved. As in Section~\ref{sec:mere}, the normalized
+layer sizes in each downset are nonincreasing. Their sum gives the
+successive slopes.
+
+On pairs use the nondegenerate form
+\[
+        [w,w']=\sum_i(w_{i,1}w'_{i,2}+w_{i,2}w'_{i,1}).
+\]
+For $H=\ker P_0$ we have $H^\perp\subseteq H$, since at a
+constrained coordinate a line is its own orthogonal complement.
+Also $(M_d^2)^\perp=M_{m-d-1}^2$. Taking the orthogonal
+complement of $M_{m-d-1}^2+H$ gives
+\[
+ r_{m-d-1}=N-|E|-\dim(M_d^2\cap H^\perp)
+ \ge N-|E|-2n_d+r_d .
+\]
+The slope from $j$ to $d$ is at least the slope from $d$ to
+$m-d-1$. Using $n_{m-d-1}=N-n_d$ proves the inequality.
+
+It follows that at most $2^{2k-r_d+r_j}$ classes of
+$M_d^2/M_j^2$ admit representatives satisfying any single
+prescribed system $P_0(w)=b$. Indeed, they lie in one fiber of
+the surjection onto $P_0(M_d^2)/P_0(M_j^2)$.
+
+\begin{proof}[Proof of Theorem~\ref{affine}]
+Fix a stopping rate $R<u<1/2$. Use Section~9.1 with $u$ in
+place of $s$. The prefix calculation works at every such rate.
+After fixing a restriction, the two residual words are uniform
+on an affine space. At each position the pair is uniform on an
+affine subset of $\F_2^2$. Where it can equal $(1,1)$ it has
+probability at least $1/4$ of doing so. Call the set of these
+positions $E$. At each other position the image is contained
+in an affine line, so the preceding argument applies. Thus the
+conditional entropy of the residual class is at most
+\[
+              k\left(1+\frac{|E|}{N-2n_d}\right)
+\]
+for this restriction. The average of $|E|$ is at most $4\delta N$.
+As $k/N\to u-R$ and $n_d/N\to u$, the prefix bound gives
+\[
+ \limsup_{w\to\infty} F_w(\delta)/B\le 1+4\delta/(1-2u).
+\]
+Let $u$ decrease to $R$ and use the ambient bound $2B$.
+
+At zero density the diagonal has dimension $B$ and admits the
+disjoint lifts $x,1+x$. For positive $\delta$ take
+$0<\gamma<\min(1,4\delta/(1-2R))$. Use the upward-closed selector
+construction of Section~7.3 with $t=\lfloor w^{1/4}\rfloor$ and
+a fraction $\gamma+o(1)$ of selected slices. Let $x$ be arbitrary
+and $z$ range over the supported space of dimension $(\gamma+o(1))B$.
+For the top pairs $(x,x+z)$ start with lifts $x,1+x+z$. These
+have no common ones outside the selected slices.
+
+On each selected slice put $m=w-t$ and $j=d-1-t-(Q-r)$ as the
+ordinary degree budget for corrections. Use the ordinary Hamming
+ball of radius $j-1$ about zero for the first word and its translate
+by the all-ones vector for the second. Correct the respective
+words to zero on these balls by degree-$\le j-1$ interpolation.
+This is affine in the input tops by triangularity. Add to each
+correction a random homogeneous polynomial of degree $j$ in the
+coordinates translated to its own center, with independent fair
+coefficients. Sample these polynomials once for the entire family.
+The corrected word still vanishes on its ball and is fair at
+every fixed point outside it, for every fixed input pair. Indeed
+at least one degree-$j$ monomial is nonzero there.
+
+The balls are disjoint eventually and each occupies $R+o(1)$
+of its slice. Independence of the two corrections gives expected
+intersection density $(1-2R+o(1))/4$ on the slice. Multiply by
+the slice indicators as in Section~7.3. The global expected mean
+density is $\gamma(1-2R)/4+o(1)<\delta$. Freezing a successful
+choice gives a single affine lift map. Let $\gamma$ increase to
+the desired fraction.
+
+For the covering claim use the same family of top pairs for any
+$0<\gamma<\delta/p$. Now choose the local corrections separately
+for every pair by Theorem~\ref{joint}. Each resulting density is
+at most $\gamma p+o(1)<\delta$, giving at least
+$2^{(1+\gamma+o(1))B}$ admissible pairs. Divide by $2^{F_w(\delta)}$
+and let $\gamma$ increase to $\delta/p$.
+Finally, the graph of $h_4$ is strictly above the chord between
+$0$ and $1/4$. Since $h_4(0)>1$ and $h_4(1/4)=2$, we have
+$2(1-R)=h_4(p)>1+4p$. This proves strict positivity.
+\end{proof}
+
+
+\section{Choosing among several larger sets}\label{sec:larger}
+
+Fix the first word. We will bound its contribution in five ways.
+One uses the minimizing set $A$ from Section~10 and four use larger
+sets. For each word at least one estimate pays for the entropy of
+its chosen set. The final sum over these five alternatives costs
+only a constant factor.
+
+Adjoining a lower level set of the contraction to $A$ can reduce
+the entropy needed to specify the set. We also allow the second
+scalar comparison to sample more often than $s$ at selected positions.
+We bound the resulting rank loss together with the entropy by
+conditioning on one more set.
+
+\begin{theorem}\label{larger}
+For $C=2$ we have
+\[
+ 0.23822750<\liminf_{w\to\infty}M_w(1/64,1/64)
+ \le\limsup_{w\to\infty}M_w(1/64,1/64)<0.238263764 .
+\]
+\end{theorem}
+\begin{proof}
+The upper estimate follows from \eqref{fixedupper}. For the lower estimate use the score of Lemma~\ref{asymlemma}. Put
+\[
+ s=.0078254,\quad e=.0000098,\quad c=.00001451,\quad h=T(s)-c,
+ \qquad D(u)=D_2(u\Vert s),
+\]
+\[
+ F(u,v)=u-s+c+v-(T(v)+e+c)\frac{h-u}{h-e}-D(u),
+ \qquad a=F(s,0).
+\]
+For $X=\supp x$ let $q$ be $h$ on $X$ and $e$ elsewhere.
+Choose $A$ minimizing $\rho(A)-q(A)$ as before. Use the base $p=p(A)$
+with minimum sum of squares separately on the restriction and the
+contraction. Both sets of lower levels are tight, using the
+contracted rank outside $A$.
+
+\medskip\noindent\emph{Enlargement.}
+Use $U=A$ or, for a fixed $e<t<s$, put
+$E=\{i\notin A:p_i\le t\}$ and $U=A\cup E$.
+For $U=A$ take $E=\varnothing$. Then
+\[
+ 0\le\Delta_U=\rho(U)-q(U)-\rho(A)+q(A)=p(E)-q(E)
+       \le\sum_{i\in E}(p_i-e).
+\]
+There is a base $p^U$ of the kind in Lemma~\ref{countmin}, determined
+by $U$ alone, equal to $p$ outside $U$. Indeed, since $U$ is tight,
+$\rho(U)-\rho(B)\le p(U\setminus B)\le h|U\setminus B|$ for $B\subseteq U$.
+The box argument gives an interior base in $[\sigma,h]$. Choose the
+one of minimum squared norm. Outside $U$ the old entries are feasible
+for the contraction by $U$ and minimize squared norm there in $[e,\sigma]$.
+Otherwise combining an improvement with the old entries on $E$ by
+submodularity would improve the contraction by $A$. Strict convexity
+gives uniqueness. Write $p^A=p$.
+
+\medskip\noindent\emph{Sampling and entropy.}
+Let $f$ be a nondecreasing step function with values in $[0,s]$.
+Use $v_i=f(p_i^U)$ on $U$ and $s$ elsewhere, extending $f$ constantly
+to the left of $s$. In two choices below replace $s$ by $w_0>s$ on
+\[
+ I=\{i\notin U:p_i\le r\},\qquad t<r<d_0=4s/5.
+\]
+For these choices set $V=\{i\notin U:p_i>d_0\}$.
+For ordinary sampling take $I=V=\varnothing$ and $w_0=s$.
+Define
+\[
+ L_U=\max_B\left(\sum_{i\in B}v_i-\rho(B)\right),\qquad
+ Q(U)=\sum_iD(p_i^U)+\sum_{i\in V}(s-p_i)-L_U .
+\]
+For any law on possible $U$ for a fixed choice we claim
+\[
+                 \HH(U)\le\E Q(U)+o(N).
+\]
+With ordinary sampling $L_U=o(N)$ by $\rho(B)\ge\sigma |B|$.
+Use Lemma~\ref{countmin} before the exterior chord.
+Only the base and box conditions are used in decoding.
+The entropy bound is needed for $U$ itself. Distinct $A$ may
+lead to the same $U$.
+
+For each of the two choices with increased sampling let $d_1=2s/5$, $\beta=.006025$ and
+\[
+ H_0(u)=D(u)-D_2(u\Vert\beta)
+       =u\log_2(\beta/s)+(1-u)\log_2((1-\beta)/(1-s)).
+\]
+This is decreasing. We will check
+\[
+ \begin{aligned}
+ \max(d_1,\max f)-s&\le H_0(h),&
+ w_0-s&\le H_0(r),&
+ 0&\le H_0(d_0),\\
+ \frac{D(w_0)}{w_0-s}+\frac{D(d_1)}{s-d_1}&\le1 .
+ \end{aligned}
+\]
+Tightness of $V^c$ gives
+$\rho(B)-\rho(B\setminus V)\ge p^U(B\cap V)$ by submodularity.
+For bounding $L_U$ only, put $v'_i=d_1$ on $V$ and
+$v'_i=\max(d_1,v_i)$ elsewhere.
+Take a deterministic maximizer $Z=Z(U)$ of $v'(Z)-\rho(Z)$.
+It avoids $V$ since $p_i>d_0>d_1$ there. Thus
+\[
+ L_U\le \sum_{i\in V}(s-p_i)_+
+       +\sum_{i\in Z}(v'_i-s)-(\rho(Z)-s|Z|).
+\]
+By Lemma~\ref{countmin} with endpoints $d_1,w_0$,
+$\HH(Z)\le\E[\rho(Z)-s|Z|]+o(N)$.
+Indeed the box argument uses only the bounds on $v'_i$ in comparing
+$Z$ with subsets and supersets. Chords on both sides of $s$
+give the coefficient on the second line of the preceding numerical conditions,
+and $\rho(Z)-s|Z|\ge-o(N)$ uniformly.
+
+For $\HH(U\mid Z)$ use the perturbed mask from Lemma~\ref{countmin}
+at $p^U$. Conditional on $Z$, compare its law to product retention
+at $\beta$ on $Z$ and $s$ elsewhere. The decoder still has expected
+error $o(N)$ for fixed positive perturbation. Sending the perturbation
+to zero as before gives
+\[
+ \HH(U\mid Z)\le
+  \E\left[\sum_iD(p_i^U)-\sum_{i\in Z}H_0(p_i^U)\right]+o(N).
+\]
+For $i\in Z$ the first line of the preceding numerical conditions gives
+$v'_i-s\le H_0(p_i^U)$ on $U$, $I$ and the rest of $V^c$, respectively.
+Adding the preceding bounds proves the entropy bound for each choice since
+$\HH(U)=\HH(Z)+\HH(U\mid Z)$ and the positive part costs at most
+$(\sigma-s)_+N=o(N)$ extra. The law proportional to
+$2^{-Q(U)}$ gives $\sum_U2^{-Q(U)}\le 2^{o(N)}$ for each fixed choice.
+
+\medskip\noindent\emph{The scalar comparisons.}
+Set
+\[
+ q_0=\frac{T(w_0)-T(s)}{h-e},\qquad
+ g_0=1+\frac{T(\max f)+e+c}{h-e}+q_0 .
+\]
+The first scalar bound, using $h+c=T(s)$, gives
+\[
+ \E_y\prod_i g(x_i,y_i)\le
+ 2^{sN-\rho(U)-c|U|-T(s)|X\setminus U|+(c+e)|U\setminus X|
+                +\Delta_U+o(N)} .
+\]
+For every upper level $H$ inside $U$, comparison of $A$ with
+the tight set $U\setminus H$ gives
+$(h-e)|H\setminus X|\le h|H|-p^U(H)+\Delta_U$.
+Weight by successive differences of $T(f)+e+c$ as before, starting
+with the smallest weight on all of $U$. Also $U\cup I$ is tight,
+so comparing it with $A$ gives
+\[
+ (h-e)|I\cap X|\le\sum_{i\in I}(p_i-e)+\Delta_U .
+\]
+Use the shift $\mathbf1_U$ in the second scalar bound.
+Its rank is at least $\sum_i v_i-L_U-o(N)$ by Lemma~\ref{unequalrank}.
+The extra cost of changing $T(s)$ to $T(w_0)$ on $I$ is at most
+$q_0(\sum_{i\in I}(p_i-e)+\Delta_U)$.
+Consequently the saving beyond $Q(U)$ is at least
+\[\begin{aligned}
+ P_U={}&\sum_{i\in U}F(p_i^U,f(p_i^U))-\sum_{i\notin U}D(p_i)
+       -g_0\Delta_U\\
+     &+\sum_{i\in I}(w_0-s-q_0(p_i-e))-\sum_{i\in V}(s-p_i).
+\end{aligned}\]
+Precisely, among words assigned to the same $U$ and choice with
+$P_U\ge-o(N)$, the contribution to the moment including
+normalization by $|M|$ is at most $2^{-Q(U)+o(N)}$. The word-dependent
+corrections are bounded before extending the shifted sum
+to all first words, as in Lemma~\ref{asymlemma}.
+
+\medskip\noindent\emph{Choice for each word.}
+For $A$ use ordinary sampling and $f=v$ with value $.00342784$
+up to $.007875008$ and $s$ above. For each enlarged set in
+the table use $f=0$ up to $.007856349$ and $f=y$ above.
+A dash denotes ordinary sampling.
+\[
+\begin{array}{ccccccc}
+ j&\eta_j&t&y&b_j&r&w_0\\
+ 1&3.287386&.001982854&0&.436929&-&-\\
+ 2&.819665&.000274676&.0044&.997183&.0025&.009491394\\
+ 3&.287391&.000144271&.0044&.997183&.0005&.010251032\\
+ 4&.133424&.000626587&.0044&.997183&-&-
+\end{array}
+\]
+Let $U_j$ be the enlarged set of row $j$ and put $\ell=1.434953$.
+Write $f_j$ for the step function for row $j$. The interior tests are
+\[
+ F(u,v(u))+a\sum_j\eta_j\ge\ell(u-s),\qquad
+ F(u,f_j(u))\ge a+b_j(u-s)\qquad (s\le u\le h).
+\]
+For the exterior define $B_j(u)$ from the corresponding row by
+\[
+ B_j(u)=\begin{cases}
+ a-g_0(u-e),&u\le t,\\
+ b_j(s-u)-D(u)+W_j(u),&u>t.
+ \end{cases}
+\]
+Here $W_j=0$ for ordinary sampling. Otherwise it equals
+$w_0-s-q_0(u-e)$ for $u\le r$, zero for $r<u\le d_0$,
+and $-(s-u)$ for $u>d_0$. The exterior test is
+\[
+          \ell(s-u)-D(u)+\sum_j\eta_jB_j(u)\ge0
+                       \qquad(e\le u\le s).
+\]
+Indeed, using $\rho(U)-s|U|=\sum_{i\notin U}(s-p_i)+o(N)$ and
+$\Delta_U\le\sum_{i\in E}(p_i-e)$, the interior tests give
+\[
+ P_A+\sum_j\eta_jP_{U_j}
+ \ge\sum_{i\notin A}\left[\ell(s-p_i)-D(p_i)
+                          +\sum_j\eta_jB_j(p_i)\right]-o(N).
+\]
+The left side is a positive linear combination, with fixed coefficients. The exterior test therefore gives a choice with $P_U\ge-o(N)$ for every
+word. A possible extension slightly past $s$ on either side costs
+$o(N)$ by continuity of the adjacent branches. Sum the bounds for the
+five choices using the entropy bound for each one. This gives the required
+$o(N)$ upper bound on the log moment.
+
+All tests are verified by the accompanying interval calculation.
+The piecewise tests are concave on each branch, so both ends of
+each closed piece suffice. The interior test for $f_j$ has equality
+at $s$ by construction and the exterior test has equality at $s$.
+The four weights have not changed during these choices. The six relabelings and random maps of Theorem~\ref{asym} now give
+a sufficient threshold in $(.23822750762304,.23822750762307)$.
+As in Section~9.3 the same two spaces can retain the sharp limiting
+guarantee for the most common pair.
+\end{proof}
+
+\section*{Checks and scope}
+The accompanying programs check the restriction inequality and the
+binomial recursion on finite cubes, numerical comparisons by rational
+bounds, the local rank estimates, and the evaluation of a small vector
+noise law. They also check the numerical bounds in Section~\ref{widthsec}
+and verify the rank identity on all binary linear spaces of lengths one
+through five. A further program checks the four endpoint signs,
+the numerical interval in Theorem~\ref{finalwidth} and small examples
+of unequal sampling. For Theorem~\ref{union} we check small nested
+codes, both rank comparisons and the numerical examples. Another program checks the four inequalities and the numerical
+bound in Section~\ref{sec:asymmetric}. Two further programs check the
+eight comparisons for the refined sampling weights and the finite
+rank bound for position-dependent linear constraints. The limiting
+arguments are analytic.
+The fixed-rate covering theorem and the arguments for other alphabets
+are given separately in \cite{Cover}.
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{BHL}
+\bibitem[AHO]{AHO} O.~S. Abawonse, J.~H\k{a}z\l a and R.~O'Donnell,
+\href{https://arxiv.org/abs/2508.06940}{\emph{Generalized Samorodnitsky
+noisy function inequalities, with applications to error-correcting codes}},
+arXiv:2508.06940 (2025).
+\bibitem[ASAU]{ASAU} D.~Abdelhadi, C.~Sandon, E.~Abbe and R.~Urbanke,
+\href{https://arxiv.org/abs/2506.08651}{\emph{Reed--Muller codes for
+quantum Pauli and multiple access channels}}, arXiv:2506.08651 (2025).
+\bibitem[BI]{First} D.~P. Singh,
+\href{https://github.com/DevSingh05/math/blob/fd434589c496610bb10f4da374701a9f0c594e4c/boolean-interpolation/Interpolation.pdf}{\emph{Boolean interpolation with arbitrary lower coefficients}},
+v1, 28 December 2026.
+\bibitem[C]{Cover} D.~P. Singh, \emph{Generalized covering radii of
+Reed--Muller codes at constant rate}, companion preprint, 2026.
+\bibitem[E]{Endpoint} D.~P. Singh, \emph{The logarithmic gap for entropy
+profiles in towers of number fields}, manuscript, 2026.
+\bibitem[FL]{FL} Y.~Fan and L.~Lin,
+\href{https://arxiv.org/abs/1306.5377}{\emph{Thresholds of random quasi-abelian codes}},
+IEEE Transactions on Information Theory \textbf{61} (2015), 82--90.
+Numbering follows the preprint.
+\bibitem[GM]{GM} O.~Geil and S.~Martin,
+\href{https://arxiv.org/abs/1407.6185}{\emph{Relative generalized Hamming
+weights of $q$-ary Reed--Muller codes}}, arXiv:1407.6185.
+\bibitem[HKLV]{HKLV} E.~Husi\'c, Z.~K. Koh, G.~Loho and L.~A. V\'egh,
+\href{https://arxiv.org/abs/2209.09896}{\emph{On the correlation gap
+of matroids}}, arXiv:2209.09896.
+\bibitem[KKM]{KKM} S.~Kudekar, S.~Kumar, M.~Mondelli,
+H.~D. Pfister, E.~\c{S}a\c{s}o\u{g}lu and R.~Urbanke,
+\href{https://arxiv.org/abs/1601.04689}{\emph{Reed--Muller codes achieve
+capacity on erasure channels}}, arXiv:1601.04689.
+\bibitem[RP]{RP} G.~Reeves and H.~D. Pfister,
+\href{https://arxiv.org/abs/2305.07779}{\emph{Achieving capacity on non-binary
+channels with generalized Reed--Muller codes}}, arXiv:2305.07779 (2023).
+\bibitem[R]{Robbins} H.~Robbins, \href{https://doi.org/10.2307/2308012}
+{\emph{A remark on Stirling's formula}}, American Mathematical Monthly
+\textbf{62} (1955), 26--29.
+\bibitem[S]{Sam} A.~Samorodnitsky,
+\href{https://arxiv.org/abs/2010.02721}{\emph{An improved bound on
+$\ell_q$ norms of noisy functions}}, arXiv:2010.02721 (2020).
+\bibitem[V2]{Second} D.~P. Singh,
+\href{https://github.com/DevSingh05/math/blob/52f0f2822fe2ce422e1ef3a0291f520c4b439122/boolean-interpolation/v2/Thresholds.pdf}{\emph{Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients}},
+v2, 28 December 2026.
+\bibitem[V3]{Third} D.~P. Singh,
+\href{https://github.com/DevSingh05/math/blob/d67d2f5c4debb1003be9443f405c851f91366dd0/boolean-interpolation/v3/Thresholds.pdf}{\emph{Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients}},
+v3, 28 December 2026.
+\bibitem[V4]{Fourth} D.~P. Singh,
+\href{https://github.com/DevSingh05/math/blob/0267adfeb89861817a0bcab7836f232f162072da/boolean-interpolation/v4/Thresholds.pdf}{\emph{Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients}},
+v4, 28 December 2026.
+\bibitem[V5]{Fifth} D.~P. Singh,
+\href{https://github.com/DevSingh05/math/blob/04fb7575e6e56a2a7623230a530a879d7250eb9d/boolean-interpolation/v5/Thresholds.pdf}{\emph{Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients}},
+v5, 28 December 2026.
+\bibitem[V6]{Sixth} D.~P. Singh,
+\href{https://github.com/DevSingh05/math/blob/eb34995c4ab91a11fd1b11c1451c968c2ef057da/boolean-interpolation/v6/Thresholds.pdf}{\emph{Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients}},
+v6, 28 December 2026.
+\end{thebibliography}
+\end{document}

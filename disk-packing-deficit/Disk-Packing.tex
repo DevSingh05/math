@@ -1,0 +1,219 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=26mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+\title[The sum of disk radii in a square]{The sum of disk radii in a square at every large packing size}
+\hypersetup{pdftitle={The sum of disk radii in a square at every large packing size}}
+\subjclass[2020]{Primary 52C15, Secondary 52A40}
+\keywords{disk packing, sum of radii, boundary term, power diagram}
+\begin{document}
+\begin{abstract}
+Let $S(n)$ be the supremum of the sum of the radii of $n$ disks with disjoint interiors in the unit square, and set $D(n)=\sqrt{n/(2\sqrt3)}-S(n)$. We prove that $|D(n+h)-D(n)|=O(h^{2/3}/\sqrt n)$ for all positive integers $n,h$. The proof replaces the packing inside a randomly located square. A bound on the third moment of the radii controls the price of disks crossing the cut. Using the zigzag wall construction of Denoual we obtain $D(n)\le (3-\sqrt3)/12+O(n^{-1/10})$ for every sufficiently large $n$. The previously known bound with this constant was for the limit inferior.
+\end{abstract}
+\maketitle
+
+\section{The number of disks}
+Place $n$ closed disks of arbitrary positive radii in the unit square, allowing tangencies and requiring pairwise disjoint interiors. Write $S(n)$ for the supremum of their radius sum and put
+\[
+ A=2\sqrt3,\qquad c=A^{-1/2},\qquad D(n)=c\sqrt n-S(n).
+\]
+The polygon method of Fejes T\'oth \cite{FT} gives $D(n)\ge0$. The deficit measures how much is lost compared with the area per disk in the hexagonal packing. Denoual \cite[Theorem D]{D} proved
+\[
+ 0.0756\le \liminf_{n\to\infty}D(n)\le \frac{3-\sqrt3}{12}.
+\]
+The upper estimate uses a square built from rows of disks of radius one and two layers of variable radii, followed by rescaling. The two side lengths have to match very closely. The resulting subsequence leaves open the question of the limit superior \cite[Section 14, question 3]{D}.
+
+\begin{theorem}\label{thm:all}
+For all sufficiently large integers $n$,
+\[
+ D(n)\le \frac{3-\sqrt3}{12}+O(n^{-1/10}).
+\]
+In particular $\limsup_{n\to\infty} D(n)\le(3-\sqrt3)/12$.
+\end{theorem}
+
+We prove a continuity estimate in the number of disks. It does not require any hypothesis on the structure of an optimal packing.
+
+\begin{theorem}\label{thm:mod}
+There is an absolute constant $C$ such that, for all integers $n,h\ge1$,
+\[
+ |D(n+h)-D(n)|\le C\frac{h^{2/3}}{\sqrt n}.
+\]
+\end{theorem}
+
+For example, a bound on the deficit transfers with a vanishing error across gaps of order $o(n^{3/4})$. Deleting the smallest disks or adding very small disks gives only an error of order $h/\sqrt n$. Instead we change the density in one square. Its side is chosen so the loss along the cut and the quadratic cost of changing the density have the same order.
+
+\section{Two estimates in rectangles}\label{sec:rect}
+We recall the power-cell argument, keeping the weights for use below. See also \cite[Section 2]{D} and the treatment of 26 disks by Agarwal \cite[Section 3]{Ag}.
+
+\begin{lemma}\label{lem:power}
+For $k\ge1$ disks packed in a rectangle of area $V$ there are numbers $0<q_i\le1/\pi$ such that
+\[
+ \sum_i r_i^2/q_i\le V,\qquad \sum_i q_i\le c^2 k.
+\]
+In particular the radius sum is at most $c\sqrt{kV}$.
+\end{lemma}
+\begin{proof}
+Assign a point to all indices minimizing $|x-z_i|^2-r_i^2$, with $z_i$ the centers. The closed cells are convex polygons with disjoint interiors, since each comparison is affine and the centers are distinct. Each cell contains its disk by disjointness of the interiors. Write $s_i$ for the number of sides of this polygon.
+
+Split edges at the vertices of all cells and include the rectangle boundary. The resulting connected plane graph has $v$ vertices and $e=v+k-1$ edges by Euler's formula. After suppressing redundant straight vertices, every vertex except possibly the four corners has degree at least three by convexity, so $2e\ge3v-4$. Hence $e\le3k+1$ and $\sum_i s_i\le2e-4\le6k$.
+
+Move each supporting line in to tangency with its disk. For successive outer normals separated by an angle $\alpha$, the two tangent segments to their intersection have length $r_i\tan(\alpha/2)$. The angles are in $(0,\pi)$ and sum to $2\pi$. Summing triangle areas and using convexity of the tangent gives a cell area of at least $r_i^2s_i\tan(\pi/s_i)$. Set $q_i=f(s_i)$ with $f(x)=\cot(\pi/x)/x$. This function is increasing and concave for $x\ge3$. Indeed, with $u=\pi/x$, monotonicity follows from $u>\sin u\cos u$ and the sign of $f''$ is that of
+\[
+ \cos u\sin^2 u-2u\sin u+u^2\cos u,
+\]
+which vanishes at zero and has derivative $-\sin u(3\sin^2 u+u^2)$. Thus $q_i\le1/\pi$ and their mean is at most $f(6)=c^2$. Cauchy--Schwarz gives the final assertion.
+\end{proof}
+
+A patch of side $t\in(0,1]$ is a translate of the axis-parallel square of side $t$ modulo one in both coordinates, cut at the boundaries of the unit square. We take the closures of its positive-area pieces. They are the products of at most two intervals in each coordinate, with total length $t$ in each coordinate.
+
+\begin{lemma}\label{lem:refill}
+A patch of side $t$ can accommodate $k\ge1$ disks with radius sum at least $ct\sqrt k-4c^2t$. In particular $0\le D(n)\le4c^2$.
+\end{lemma}
+\begin{proof}
+Take $r=ct/(\sqrt k+4c)$. Trim each interval at both ends by $r$, dropping intervals of length less than $2r$. The remaining product has area at least $(t-4r)^2$. The triangular lattice of spacing $2r$ has fundamental area $Ar^2$. Translating uniformly over a fundamental parallelogram gives an expected count of at least $(t-4r)^2/(Ar^2)=k$, by integrating the indicator of this product over all lattice translates of the parallelogram. Choose $k$ sites from a translate with at least this many. The disks fit and $kr\ge ct\sqrt k-4c^2t$. Take the uncut square for the last claim and apply Lemma~\ref{lem:power}.
+\end{proof}
+
+\begin{lemma}\label{lem:cubes}
+If an $n$-disk packing in the unit square has radius sum at least $S(n)-1$, then $\sum_i r_i^3=O(n^{-1/2})$.
+\end{lemma}
+\begin{proof}
+With the weights of Lemma~\ref{lem:power},
+\[
+ \sum_i\frac{(r_i-q_i/(c\sqrt n))^2}{q_i}
+ \le 2-\frac{2\sum_i r_i}{c\sqrt n}=O(n^{-1/2})
+\]
+by Lemma~\ref{lem:refill}. On indices with $r_i>2q_i/(c\sqrt n)$, the sum of $r_i^2$ is therefore $O(n^{-1/2})$, and $r_i\le1$. On the other indices $r_i=O(n^{-1/2})$ and $\sum_i r_i^2\le 1/\pi$ by area.
+\end{proof}
+
+\section{Replacing a patch}
+\begin{lemma}\label{lem:cut}
+In a packing as in Lemma~\ref{lem:cubes}, let $n^{-1/2}\le t\le1/2$ and $u=t\sqrt n$. There is a patch of side $t$ meeting $d$ disks with total radius $W$ such that
+\begin{equation}\label{eq:cut}
+ |\sqrt d-u|=O(\sqrt u),\qquad W\le ct\sqrt d+O(t).
+\end{equation}
+All constants are absolute.
+\end{lemma}
+\begin{proof}
+Translate the patch uniformly on the unit torus. Count disks meeting the patch in the original square, counting each only once. Call a disk crossing if its torus image meets the moving square boundary. Write $J$ for their number and $B$ for their radius sum. The probability of crossing for disk $i$ is at most $4(2tr_i+\pi r_i^2)$, by projecting the planar neighborhoods of the four segments to the torus. Consequently
+\[
+ \mathbb E J=O(t\sqrt n+1)=O(u),\qquad
+ \mathbb E B=O(t+n^{-1/2})=O(t)
+\]
+by area, Lemma~\ref{lem:power} and Lemma~\ref{lem:cubes}.
+
+A disk meeting the patch without crossing lies in one component rectangle. Indeed, its image stays inside the translated square, and its interior cannot cross the fixed seams of the unit square. Closures include any tangencies. Applying Lemma~\ref{lem:power} in each rectangle and then Cauchy--Schwarz over the rectangles gives
+\[
+ W\le ct\sqrt d+B.
+\]
+Each center lies in the patch with probability $t^2$, and any additional disk counted by $d$ must cross. Thus
+\[
+ \mathbb E d\le u^2+O(u),\qquad
+ ct\,\mathbb E\sqrt d\ge \mathbb E W-\mathbb E B
+ \ge t^2(c\sqrt n-O(1))-O(t).
+\]
+In particular $\mathbb E\sqrt d\ge u-O(1)$. Expanding the square now gives
+$\mathbb E(\sqrt d-u)^2=O(u)$. Some translate has $(\sqrt d-u)^2/u+B/t$ bounded by an absolute constant, proving \eqref{eq:cut}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mod}]
+We compare a starting count $n$ with $m=n+\delta$, where $\delta=\pm h$ and $m\ge1$. Put $t=h^{2/3}/\sqrt n$. If $t\ge1/2$ the claim follows from boundedness. For bounded $h$ use
+\[
+ 0\le S(n+h)-S(n)\le \frac{h}{n+h}S(n+h).
+\]
+The upper inequality follows by deleting the $h$ smallest disks. For monotonicity, scale a packing down slightly into a smaller square and add tiny disks in the free strip, then take the supremum. The same estimate works in reverse for comparable counts, and $t<1/2$ ensures $h<n/2$.
+
+For large $h$ and $t<1/2$, start within $\varepsilon\in(0,1)$ of $S(n)$ and take the patch of Lemma~\ref{lem:cut}. Here $u=h^{2/3}$, so $d=u^2+O(u^{3/2})$ and $d+\delta$ is positive for all sufficiently large $h$. Remove the $d$ disks and pack $d+\delta$ in their place by Lemma~\ref{lem:refill}. The increase in radius sum is at least
+\[
+ ct\,\frac{\delta}{\sqrt{d+\delta}+\sqrt d}-O(t)
+ =\frac{c\delta}{2\sqrt n}+O(t),
+\]
+since both square roots equal $u+O(\sqrt u)$ and $h=u^{3/2}$. On the other hand
+\[
+ c(\sqrt m-\sqrt n)=\frac{c\delta}{2\sqrt n}+O(h^2/n^{3/2})
+ =\frac{c\delta}{2\sqrt n}+O(t^3).
+\]
+Letting $\varepsilon$ tend to zero gives $D(m)\le D(n)+O(t)$. Applying this comparison from $n$ to $n+h$ and back proves the theorem.
+\end{proof}
+
+\section{Finding a nearby packing size}
+We record the part of Denoual's construction that we use. In this section lengths before rescaling are in units of the core disk radius. Put $L=2+\sqrt3$.
+
+\begin{proposition}[Denoual]\label{prop:wall}
+For each odd $K\ge3$ there is an offset $v=K+O(1)$ with the following property. Take integers $k\ge2$, $M\ge0$ and put
+\[
+ X=2v+M,\qquad Y=2+\sqrt3(k-1),\qquad Z=\max\{X,Y\}.
+\]
+When $Z$ is sufficiently large, $|X-Y|\le1$ and $K\le\sqrt Z$, there is a packing of $N$ disks in the unit square with
+\begin{equation}\label{eq:wall}
+ N=Z^2/A+O(Z),\qquad
+ D(N)\le\frac{3-\sqrt3}{12}+O\left(L^{-K}+|X-Y|+\frac{K}{Z}\right).
+\end{equation}
+The constants are uniform.
+\end{proposition}
+\begin{proof}
+We detail the uniformity since the wall depth will grow with the target count. Use the truncated layer of \cite[Proposition 39]{D}, read as the even layer $T'_K$ of \cite[Section 12]{D}. Thus there are $K'=K+1$ free disks per period and $v=y_K+r_K+1$ in the notation of that paper. Write $E=v-1/2-K'$ and $S$ for the sum of the free radii minus $K'$ per period. By \cite[Theorem Z and Proposition 39]{D},
+\[
+ E=O(1),\qquad \sum_{\rm free}|r_i-1|=O(1),\qquad
+ \frac{E/2-S}{2\sqrt3}=\frac{2-\sqrt3}{8}+O(L^{-K}).
+\]
+Indeed $y_K=K+1-\sqrt3+O(L^{-K})$, the deviations of the radii from one decay geometrically, and the extra free disk has radius one.
+
+Use the rectangle of \cite[Section 11, Lemmas 43 and 44]{D}, with $k$ horizontal rows, $M+1$ core levels, and the layer at both vertical sides. Denote the count before corner removals by $N_0$ and the radius sum after removals, before scaling, by $P$. Those lemmas give
+\[
+ XY=A N_0+A kE+(2-\sqrt3)X+O(1),\qquad
+ N=N_0+O(K),\qquad P=N_0+kS+O(K).
+\]
+Here the parity correction in the area identity is bounded by $\sqrt3$, at most $2K'$ disks are removed, and every radius is at most $9/8$. These are the geometric and counting parts of the assembly, before any choice of a subsequence.
+
+Put $F=Z^2-A N_0$. We have $F=O(Z)$ and
+\[
+ F=A kE+(2-\sqrt3)X+O(1+Z|X-Y|).
+\]
+After scaling by $1/Z$, using $N\le N_0$ and the tangent bound for the square root gives
+\begin{align*}
+ D(N)&\le c\sqrt{N_0}-P/Z\\
+ &\le \frac{F}{2AZ}-\frac{kS}{Z}+O(K/Z)\\
+ &=\frac{E/2-S}{\sqrt3}+\frac{2-\sqrt3}{2A}
+       +O(|X-Y|+K/Z).
+\end{align*}
+We used $X=Z+O(1)$ and $k=Z/\sqrt3+O(1)$. The constant is $(2-\sqrt3)/4+(2-\sqrt3)/(4\sqrt3)=(3-\sqrt3)/12$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Given the target $n$, set $T=\sqrt{An}$ and $H=T^{1/5}$. Take the least odd $K\ge3$ with $L^{-K}\le1/H$, so $K=O(\log T)$. Choose $v$ as in Proposition~\ref{prop:wall}. We need a near match of $X,Y$ in a short interval around $T$.
+
+Write $L^j=p_j+q_j\sqrt3$ with positive integers $p_j,q_j$ for $j\ge1$. Choose the first $j$ with $q_j\ge H$. We have $q_j<4H$ for large $H$ by the recurrence $q_{j+1}=4q_j-q_{j-1}$. Also $p_j^2-3q_j^2=1$, so $p_j,q_j$ are coprime and $|\sqrt3-p_j/q_j|<1/q_j^2$. For $0\le l<q_j$, the values $l\sqrt3$ modulo one therefore approximate every point on the circle within $2/H$, since $lp_j/q_j$ runs through a full grid.
+
+Take $k=\lfloor T/\sqrt3\rfloor+l$. Applying the preceding observation to $Y-2v$ gives some such $k$ and an integer $M$ with $|Y-2v-M|\le2/H$. We have $M=T+O(H+K)>0$ for large $T$. Hence $Z=T+O(H)$ and \eqref{eq:wall} gives
+\[
+ N=n+O(TH),\qquad D(N)\le (3-\sqrt3)/12+O(1/H).
+\]
+Theorem~\ref{thm:mod} costs at most $O((TH)^{2/3}/T)=O(1/H)$ to pass to $n$, proving the claim.
+\end{proof}
+
+The argument transfers a construction to all large counts. It leaves open whether $D(n)$ converges and whether either wall is optimal.
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{9}
+\bibitem{Ag}
+A.~Agarwal, \emph{A power-diagram upper bound for twenty-six variable-radius disks in a square}, preprint, 2026, \href{https://arxiv.org/abs/2610.13962v1}{arXiv:2610.13962v1}.
+\bibitem{D}
+J.-R.~Denoual, \emph{A boundary term in the Fejes T\'oth bound on the sum of radii of disjoint disks in a square}, version 13, 2026, \href{https://doi.org/10.5281/zenodo.24800953}{doi:10.5281/zenodo.24800953}.
+\bibitem{FT}
+L.~Fejes T\'oth, \emph{Some packing and covering theorems}, Acta Sci. Math. (Szeged) \textbf{12}, Part A (1950), 62--67.
+\end{thebibliography}
+\end{document}

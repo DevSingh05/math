@@ -1,0 +1,159 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=26mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\author{Dev Pratap Singh}
+\date{28 December 2026}
+\hypersetup{pdftitle={The constant-width nonagon is a saddle for the Cheeger constant}}
+\title[The Cheeger constant of the nonagon]{The constant-width nonagon is a saddle for the Cheeger constant}
+\subjclass[2020]{Primary 52A40, Secondary 49Q10, 52A10}
+\keywords{Cheeger constant, constant width, inner parallel body, circumradius}
+\begin{document}
+\begin{abstract}
+Two conjectures of Ftouhi, Masiello and Paoli give opposite extremal roles to the same nonagon of constant width. We disprove both comparisons. For every circumradius $1/2<R<3/\sqrt{28}$ the nonagon of width one admits arbitrarily small perturbations of the same width and circumradius that move the Cheeger constant in either direction. The perturbations preserve the three reflection axes. At the Cheeger depth, the inner parallel body has a corner that makes one supporting constraint redundant while the opposite one remains active. Moving the pair together changes the inner area strictly.
+\end{abstract}
+\maketitle
+
+\section{Two extremal questions}
+For a planar convex body $K$ let $d(K)$, $w(K)$, $R(K)$ and $r(K)$ denote its diameter, minimum width, circumradius and inradius, respectively. Its Cheeger constant is
+\[
+ h(K)=\inf_{F\subseteq K,\ |F|>0}\frac{P(F)}{|F|},
+\]
+where $F$ is measurable, $P$ is the perimeter in the sense of De Giorgi and $|\cdot|$ denotes area. We use closed convex bodies. Passing to the interior does not affect this infimum since the boundary has area zero.
+
+Ftouhi, Masiello and Paoli \cite[Conjectures 6.3 and 6.4, Fig.~18]{FMP} proposed a lower bound for $h$ at fixed $R,d$ and an upper bound at fixed $R,w$ when $w\ge\sqrt3 R$. The proposed comparator in each case is the threefold symmetric nonagon of constant width described there. We denote its width-one version of circumradius $R$ by $N_R$. We give the construction in Section~\ref{sec:support}. It differs from the smoothed nonagon in the same authors' fixed-inradius problem.
+
+On restricting both conjectures to bodies of constant width one, we have $d=w=1$. The two proposals would then force $h$ to be constant at each admissible $R$. In fact each of the proposed inequalities fails locally.
+
+\begin{theorem}\label{thm:saddle}
+Let $1/2<R<3/\sqrt{28}$. Every Hausdorff neighborhood of $N_R$ contains two bodies $K_+$ and $K_-$ of constant width one with circumradius $R$, inradius $1-R$ and all three reflection symmetries of $N_R$, such that
+\[
+ h(K_+)<h(N_R)<h(K_-).
+\]
+\end{theorem}
+
+The left inequality disproves Conjecture 6.3. The right disproves the second clause of Conjecture 6.4 since $\sqrt3 R<1$. The preprint numbering is 3 and 4, respectively. No assertion is made about the first clause of 6.4 or the optimizing shapes.
+
+Write $B$ for the closed unit disk and $K_t=\{x:x+tB\subseteq K\}$. Our proof gives a stronger geometric statement.
+\begin{theorem}\label{thm:erosion}
+For $R$ as in Theorem~\ref{thm:saddle} and any fixed $0<t\le 1/4$, the same constraints on the bodies and neighborhood can be met with
+\[
+ (K_-)_t\subsetneq (N_R)_t\subsetneq (K_+)_t.
+\]
+The perturbations may depend on $t$.
+\end{theorem}
+
+Inner area comparison is a standard tool for these questions \cite[Lemma 2.9]{FMP}. For example, the comparison with the Reuleaux triangle recalled in \cite[Theorem 1.1]{Bogosel} treats constant width without the additional prescribed circumradius. Here the strict inclusions come from a local modification on a pair of opposite arcs.
+
+\section{The nonagon and its supporting lines}\label{sec:support}
+Set $u(\theta)=(\cos\theta,\sin\theta)$ and $L=\pi/3$. We use an elementary support test. Let $f$ be a $2\pi$-periodic $C^1$ function, piecewise $C^2$ on finitely many closed intervals per period, with $f+f''\ge0$ on their interiors. Then $f$ is the support function of the convex hull of the points
+\[
+ x_f(\theta)=f(\theta)u(\theta)+f'(\theta)u'(\theta).
+\]
+Indeed, for fixed $\theta$ the derivative of $x_f(\phi)\cdot u(\theta)$ is $(f+f'')(\phi)\sin(\theta-\phi)$ on each piece. Continuity gives the maximum at $\phi=\theta$. In particular a piece $A\cdot u(\theta)+\rho$ traces a circular arc of radius $\rho$ about $A$, or just $A$ if $\rho=0$.
+
+Choose $a$ by
+\begin{equation}\label{eq:param}
+ 0<a<\arctan(\sqrt3/5),\qquad
+ b=\frac{\sin a}{\sqrt3},\qquad R=\frac{\cos a+b}{2}.
+\end{equation}
+This parametrizes the stated open interval increasingly since $a<L/2$. Define $p$ on $[0,L]$ by
+\[
+ p(\theta)=
+ \begin{cases}
+ R\cos\theta & 0\le\theta\le a,\\
+ 1/2+b\cos(\theta+L) & a\le\theta\le L-a,\\
+ 1-R\cos(L-\theta) & L-a\le\theta\le L.
+ \end{cases}
+\]
+Extend by evenness and period $2L$. At $a$ the relation
+\[
+ C+\tfrac12 u(a)=R u(0),\qquad C=b u(-L),
+\]
+gives agreement of values and derivatives. The identity $p(\theta)+p(L-\theta)=1$ handles the other join. The derivatives at $0,L$ vanish. Thus $p$ passes the support test with radii $0,1/2,1$. As $p(\theta)+p(\theta+\pi)=1$, the body has constant width one.
+
+The function $p$ decreases from $R$ to $1-R$. Its body lies in $RB$ and contains the equilateral triple $V_j=R u(2jL)$ for $j=0,1,2$. Hence its circumradius is $R$. It contains $(1-R)B$ and has three equally spaced supporting lines at distance $1-R$. Adding the three support inequalities for any inscribed disk proves its radius is at most $1-R$.
+
+These formulas give exactly $N_R$. The arcs of radius one have centers $V_j$ and touch the incircle. The point $C$ lies inside the triangle of the $V_j$ since $b<R/2$. Reflection about the line through $0,C$ exchanges $V_0$ and $V_2$, so their segment is a chord of the radius-$1/2$ circle centered at $C$. The other two such circles follow by rotation. Each contributes two arcs, giving nine arcs in all.
+
+\section{A gap in the active directions}
+Fix $0<t\le1/4$ and put
+\[
+ q=\tfrac12-t,\qquad c=\arcsin\!\left(\frac{\sin a}{1-2t}\right),
+ \qquad X=b/2+q\cos c.
+\]
+The choice of upper endpoint in \eqref{eq:param} gives $5\tan a<\sqrt3$, or $2\sin a<\sin(L-a)$. In particular
+\begin{equation}\label{eq:gap}
+ a<c<L-a .
+\end{equation}
+The inner body is the intersection of the half-planes $x\cdot u(\theta)\le p(\theta)-t$. The right side need not give its support.
+
+\begin{lemma}\label{lem:gap}
+The support of $(N_R)_t$ is the even $2L$-periodic extension of
+\[
+ g(\theta)=
+ \begin{cases}
+ X\cos\theta & 0\le\theta\le c,\\
+ p(\theta)-t & c\le\theta\le L .
+ \end{cases}
+\]
+The inequality $g<p-t$ holds on $[0,c)$.
+\end{lemma}
+\begin{proof}
+Since $C+qu(c)=Xu(0)$, the join is $C^1$ and the support test applies with radii $0,q,1-t$. For $a\le\theta<c$ the slack is
+\[
+ p(\theta)-t-g(\theta)=q(1-\cos(c-\theta))>0 .
+\]
+For $0\le\theta\le a$ it is $(R-X)\cos\theta-t$, positive at $a$ and therefore throughout. This proves containment in the inner body. Conversely, on $[-c,c]$ each normal is a nonnegative linear combination of $u(-c),u(c)$, as $2c<\pi$. The two endpoint constraints meet at $Xu(0)$, so they imply $x\cdot u(\theta)\le X\cos\theta$ throughout the gap. Rotation supplies the other gaps.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:erosion}]
+Choose a nonnegative smooth function $\psi$, nonzero and supported on a compact subinterval of
+\[
+ (a,\min\{c,L-c,L/2\}).
+\]
+Such an interval exists by \eqref{eq:gap}. On $[0,L]$ put $\eta(\theta)=\psi(L-\theta)$ and define
+\[
+ p_\varepsilon=p+\varepsilon(\eta-\psi),\qquad
+ g_\varepsilon=g+\varepsilon\eta .
+\]
+Extend with the same symmetries. The support of $\eta$ lies inside $(c,L-a)$, where the inner constraint is active. On both modified portions of $p$ the curvature radius is $1/2$, and on the modified portion of $g$ it is $q>0$. Bounded second derivatives of the perturbations show that both functions pass the support test for all sufficiently small $|\varepsilon|$.
+
+The change to $p$ is antisymmetric under $\theta\mapsto L-\theta$, preserving width. The modified portions have a positive margin to both extreme support values, so the same enclosing and inscribed disks and their contact triples persist. The bodies $K_\varepsilon$ with supports $p_\varepsilon$ converge to $N_R$ in Hausdorff distance by uniform convergence of the supports.
+
+We claim that $g_\varepsilon$ is the exact support of $(K_\varepsilon)_t$. The slack changes only on the support of $\psi$ and its symmetric copies, where Lemma~\ref{lem:gap} gives a positive minimum before the change. It therefore remains nonnegative. Outside the gaps $g_\varepsilon=p_\varepsilon-t$. Inside them the endpoint constraints are unchanged, so the linear combination argument in Lemma~\ref{lem:gap} still applies. This proves the claim. Since $\eta$ is nonnegative and nonzero, positive and negative $\varepsilon$ give the respective strict inclusions.
+\end{proof}
+
+\section{From inner area to the Cheeger constant}
+\begin{proof}[Proof of Theorem~\ref{thm:saddle}]
+By the inner Cheeger set theorem of Kawohl and Lachand-Robert \cite[Theorem 1]{KLR}, in the perimeter convention of \cite[proof of Lemma 2.9]{FMP}, $1/h(K)$ is the unique positive solution of
+\[
+ |K_t|=\pi t^2 .
+\]
+The strict-distance convention in \cite{KLR} gives the same area at depths below the inradius, since convex boundaries have area zero. Take $t=1/h(N_R)$. From $(N_R)_t+tB\subseteq N_R$ we have $d((N_R)_t)\le1-2t$. The planar isodiametric inequality gives $\pi t^2\le\pi(1-2t)^2/4$, so $t\le1/4$.
+
+Apply Theorem~\ref{thm:erosion} at this depth. Each inner body contains $(1-R-t)B$ with positive radius. A strict inclusion of such convex bodies strictly increases area, as is seen by taking the convex hull of an exterior point with a small interior disk. Thus the inner areas for $K_+$ and $K_-$ lie strictly above and below $\pi t^2$, respectively. Since inner area is nonincreasing with depth and $\pi t^2$ strictly increases, the root increases for $K_+$ and decreases for $K_-$. Taking reciprocals proves the result.
+\end{proof}
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{9}
+\bibitem{Bogosel}
+B.~Bogosel, \emph{Shape optimization under minimal width and constant width constraints}, preprint, 2026, \href{https://arxiv.org/abs/2610.36382v1}{arXiv:2610.36382v1}.
+\bibitem{FMP}
+I.~Ftouhi, A.~L.~Masiello and G.~Paoli, \emph{Sharp inequalities involving the Cheeger constant of planar convex sets}, ESAIM Control Optim. Calc. Var. \textbf{30} (2024), \href{https://doi.org/10.1051/cocv/2024015}{doi:10.1051/cocv/2024015}. Preprint \href{https://arxiv.org/abs/2206.13158v3}{arXiv:2206.13158v3}.
+\bibitem{KLR}
+B.~Kawohl and T.~Lachand-Robert, \emph{Characterization of Cheeger sets for convex subsets of the plane}, Pacific J. Math. \textbf{225} (2006), 103--118, \href{https://doi.org/10.2140/pjm.2006.225.103}{doi:10.2140/pjm.2006.225.103}.
+\end{thebibliography}
+\end{document}

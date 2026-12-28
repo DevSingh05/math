@@ -1,0 +1,126 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Gaussian inputs with very thin spectra}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\W}{\mathcal W}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Gaussian inputs with thin spectra]{Gaussian inputs with very thin spectra}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+Consider a stationary Gaussian process whose spectral probability is the distribution of a sum of inverse powers of three with strictly increasing positive integer exponents and independent fair signs. The nonzero digits may be so sparse that every finite convolution power has dimension zero. Even with access to the entire two-sided path, a fixed measurable sign rule produces a typical length-$N$ sample at Hamming distance $N/2+o(N)$ from every sign word obeying a fixed square-root progression bound. We give two criteria for this phenomenon. One uses arithmetic transversals, the other Hausdorff dimension.
+\end{abstract}
+\maketitle
+\section{A test on the spectral probability}
+Write $\T=\mathbb R/\Z$, and use $\dist{t}$ for distance to the nearest integer. For a fixed nonempty finite set of primes $S$ put
+\[
+ D_S=\Z[1/P]/\Z,\qquad P=\prod_{p\in S}p .
+\]
+A transversal is a Borel set meeting each coset of $D_S$ in at most one point. We use the following two separate tests on a probability $\nu$ on $\T$.
+\begin{itemize}
+\item[(A)] For some such $S$, $\nu$ gives zero mass to every $D_S$-transversal.
+\item[(B)] $\nu$ gives zero mass to every Borel set of Hausdorff dimension strictly less than one.
+\end{itemize}
+Both tests are preserved by passing to absolutely continuous measures relative to $\nu$, by translation and by convolution with an arbitrary probability. For convolution this follows from Fubini, since translating the test sets preserves the defining property.
+
+Let $G$ consist of one or countably many independent copies of a real stationary centred Gaussian process of variance one and spectral probability $\sigma$. Write $T$ for the shift. For $C>0$, let $\W_N(C)$ be the signs on $[0,N)$ for which every internal arithmetic progression of step $d$ has absolute sum at most $C\sqrt d$.
+
+\begin{theorem}\label{test}
+Assume some convolution power $\sigma^{*r}$, $r\ge1$, passes either test. For any fixed bounded measurable complex function $b$ of the full path, almost surely in $g$, for every $C>0$ and integer $s\ge0$,
+\[
+ \lim_{N\to\infty}\ 
+ \sup_{\substack{x\in\W_N(C)\\ Q\in\mathbb R[t],\ \deg Q\le s}}
+ \left|\frac1N\sum_{i=0}^{N-1} x_i b(T^ig)\exp(2\pi i Q(i))\right|=0 .
+\]
+An empty supremum is taken to be zero. In particular, for sign-valued $b$, the Hamming distances from $(b(T^i g))_{i<N}$ to all words in $\W_N(C)$ are $N/2+o(N)$ uniformly.
+\end{theorem}
+
+The exceptional set may depend on $b$. The competing words may be chosen after seeing the path. The case of an absolutely continuous convolution power is in \cite[Sections 8--9]{Channels}. The distinction here is that even the thinnest continuous spectra can qualify.
+
+\begin{corollary}\label{digits}
+Test (A) holds for any nonatomic law $\nu$ admitting factorizations $\nu=\nu_j*\rho_j$ where $\nu_j$ is supported on one coset of $D_S$ and $\sup_t\nu_j(\{t\})\to0$ for a single fixed $S$.
+\end{corollary}
+\begin{proof}
+For any transversal $F$ and every $t$, $\nu_j(F-t)\le\sup_z\nu_j(\{z\})$. Integrate against $\rho_j$ and take the limit.
+\end{proof}
+
+For example, let $m_1<m_2<\cdots$ be positive integers, and take independent uniform signs $\epsilon_j$. The law of
+\[
+                    \sum_{j\ge1}\epsilon_j3^{-m_j}\pmod1
+\]
+is symmetric and passes (A) with $S=\{3\}$. The first $k$ terms give $2^k$ distinct points modulo one with equal masses. Indeed two different sign lists differ first by $2\cdot3^{-m_i}$ and the later differences total at most $3^{-m_i}$, while the full range of a finite sum is less than one. For $m_j=j!$ the $r$-fold convolution is supported on at most $(2r+1)^k$ intervals of length $O_r(3^{-(k+1)!})$ for every $k$, hence on a set of Hausdorff dimension zero. Its Fourier coefficients at $3^{k!}$ tend to one by the tail estimate. In particular the Gaussian shift need not be mixing.
+
+\section{The spectrum of a candidate signing}
+Consider a bounded stationary process $Y$ such that $\E|\sum_{j<n}Y_{jd}|^2\le Bd$ for all $n,d\ge1$. Its coordinate spectral measure $\mu$ satisfies
+\begin{equation}\label{mom}
+                \int_{\T}\dist{dt}^{-2}\,d\mu(t)\ll Bd.
+\end{equation}
+Indeed apply Fatou's lemma to the squares of geometric sums averaged over lengths. The limiting average is $2/|1-\exp(2\pi i dt)|^2$ off the poles, and infinite at a pole. There are no atoms by Dirichlet approximation.
+
+\begin{lemma}
+Every measure obeying~\eqref{mom} is singular to each probability passing (A) or (B).
+\end{lemma}
+\begin{proof}
+For (A) apply the finite-prime theorem in \cite[Theorem 19.1]{Singh}, after normalization when $\mu\ne0$. It puts full mass on a countable union of compact $D_S$-transversals. That input uses the finite-prime argument also studied by Cinna Davis, as discussed there.
+
+Here is a direct argument for (B). Write $a_i,q_i$ for the continued-fraction digits and denominators of an irrational point $t\in[0,1)$ with $q_0=1$. By~\eqref{mom} and Fatou, $\mu$-almost every point has finite
+\[
+  \liminf_{M\to\infty}\frac{1}{\log M}
+               \sum_{1\le d\le M}\frac1{d^2\dist{dt}^2}.
+\]
+For $q_n\le M<q_{n+1}$, the numerator is at least $\tfrac12\sum_{i=1}^{n+1}a_i^2$, by taking $d=q_{i-1}$ and using $\dist{q_{i-1}t}\le1/q_i$. Each denominator appears at most twice. Also
+\[
+       \log M\le\sum_{i=1}^{n+1}\log(1+a_i)
+          \le\sqrt{(n+1)\sum_{i=1}^{n+1}a_i^2}.
+\]
+Thus almost every point lies in some $E_K$ for an integer $K\ge1$, where $E_K$ is defined by $\sum_{i=1}^n a_i^2\le Kn$ infinitely often.
+
+We check $\dim_H E_K<1$. Under Lebesgue measure, after any digit prefix, the conditional probability of the next digit being at least $R=4K$ is $(1+u)/(R+u)\ge1/R$, where $u$ is the previous denominator divided by the current one, initially zero. This follows by summing the cylinder length ratios $(1+u)/((a+u)(a+1+u))$ over $a\ge R$. The exponential moment of minus the count of these large digits through $n$ is at most $\exp(-(1-e^{-1})n/R)$ by iteration. On the indicated event the count is at most $Kn/R^2=n/(4R)$. Hence the sum of lengths of its level-$n$ cylinders is at most $\exp(-n/(4R))$. Each such cylinder has length
+\[
+  \frac{1}{q_n(q_n+q_{n-1})}\ge\tfrac12\exp(-2\sqrt K\,n).
+\]
+Their lengths tend uniformly to zero by Fibonacci growth. The sum of their lengths raised to $1-\delta$ over all $n$ converges for $0<\delta<1/(8R\sqrt K)$. This proves the required dimension bound by covering the limsup. Taking the countable union of the $E_K$ gives the result. We do not assert a single dimension gap for their union.
+\end{proof}
+
+\section{Why the entire path does not help}
+We give details of the extension of \cite[Sections 8--9]{Channels} because the process in Corollary~\ref{digits} may have very large correlations at arbitrarily large lags.
+
+Assume $\sigma^{*r}$ passes (A) or (B) as in Theorem~\ref{test}. Suppose $(Y,G,Z)$ is jointly stationary, $Y$ is bounded and satisfies the second-moment bounds above, and the entire processes $G,Z$ are independent. We claim
+\begin{equation}\label{ind}
+                 \E(Y_0\mid G,Z)=\E(Y_0\mid Z).
+\end{equation}
+Take a normalized real linear combination $U$ of finitely many Gaussian coordinates. Its spectral measure $\eta$ is absolutely continuous relative to $\sigma$, by the finite filter formula. For every $k\ge r$, the normalized Hermite polynomial $H_k(U)$ has spectral measure $\eta^{*k}\ll\sigma^{*k}$, by the Gaussian generating function. Here $\ll$ between measures denotes absolute continuity. This measure passes the test satisfied by $\sigma^{*r}$. Multiplication by a bounded function of $Z$ convolves the spectral measure with a finite measure, preserving the test by independence. The product is therefore orthogonal to $Y_0$ by the lemma and spectral projections.
+
+Whiten any fixed finite Gaussian list, discarding linear dependencies. The functions $H_k$ of unit linear combinations span degree $k$ in its Hermite expansion, by comparing homogeneous polynomial coefficients in the generating function. Thus the conditional expectation of $Y_0$ given the list and $Z$ is a polynomial of degree below $r$ in the whitened variables for almost every $Z$. A bounded polynomial under a full Gaussian law must be constant. Increase the list to obtain~\eqref{ind} by martingale convergence.
+
+\begin{proof}[Proof of Theorem~\ref{test}]
+The measure $\sigma$ has no atoms since neither test permits an atom of $\sigma^{*r}$. There exists a sequence $h_l\to\infty$ along which every fixed translate $\widehat\sigma(h_l+a)$ tends to zero. Indeed the Ces\`aro average of the squared modulus tends to zero by the geometric sum integrated against two independent samples, since the diagonal has zero mass. Diagonalize over the integer shifts. The Gaussian laws of two fixed finite lists separated by $h_l$ thus converge to the product law. By approximation, shift powers along this sequence converge weakly on $L^2$ to projection onto constants. In particular the shift is ergodic. This subsequence suffices below.
+
+Take a typical path for which the empirical measures converge to the joint law of the Gaussian shift and the extra coordinate sequence $b(T^i g)$. Such paths have full measure by the ergodic theorem on a countable convergence-determining class. Recording this extra coordinate makes it a continuous observable in empirical limits. The limiting law is supported on its measurable graph.
+
+If the assertion fails for some positive integer $C$ and degree bound $s$, take a subsequence, words and phases witnessing nonvanishing correlation. Extend each word arbitrarily to both sides. Adjoin the circle coordinates $z_j(i)=\exp(2\pi i\Delta^j Q(i))$, $0\le j\le s$, with $\Delta$ the forward difference. Their dynamics are $z_j'=z_jz_{j+1}$ and $z_s'=z_s$. The empirical joint measures of the shifted words, augmented path and circle variables have a weak limit on a subsequence by tightness. The limit is stationary by telescoping. Its sign marginal $Y$ obeys all the progression bounds almost surely, since each fixed test loses only a vanishing fraction of positions at the ends.
+
+The phase vector is independent of $G$. Descend from $s$ to zero, assuming the higher coordinates $w$ are independent of $G$. Let $R$ be their dynamics, and $u(w)=z_{j+1}$ or $1$ at the top. For each integer $m$, the conditional Fourier coefficient $F(g,w)=\E(z_j^m\mid G=g,w)$ satisfies $F(Tg,Rw)=u(w)^m F(g,w)$. Subtract its average in $g$. The remainder is fixed by the tensor product of the Gaussian shift on centred functions and the unitary $a(w)\mapsto\overline{u(w)}^m a(Rw)$. Along $h_l$ this tensor product tends weakly to zero by testing elementary tensors and using density. The remainder therefore vanishes. Fourier uniqueness proves the induction step.
+
+By~\eqref{ind} the limiting correlation equals $\E b(G)\,\E(Y_0 z_0)$. The latter sign-phase expectation is zero. Indeed on almost every ergodic component the sign spectrum is singular continuous by the lemma and the absence of atoms. On a typical orbit the phase sequence has polynomial exponent. If a coefficient of degree at least two is irrational, each nonzero-lag autocorrelation vanishes by Weyl's polynomial theorem applied to the difference, so the spectrum is Lebesgue. Otherwise the sequence is a linear phase times a periodic one, with atomic spectrum. Spectral orthogonality proves the claim in both cases. This contradicts the choice of subsequence. Countably many integer $C,s$ suffice. For signs use $Q=0$ and twice the distance equals $N$ minus the inner product.
+\end{proof}
+
+\begin{thebibliography}{2}
+\bibitem{Channels}\href{Channels.pdf}{Arithmetic restrictions on Gaussian channels in sign sequences}. Companion research draft, 28 December 2026.
+\bibitem{Singh} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Hexagon 2612.09297v1 (2026).
+\end{thebibliography}
+\end{document}

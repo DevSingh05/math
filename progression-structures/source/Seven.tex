@@ -1,0 +1,184 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Two different primes and seven-letter images}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Seven-letter images]{Two different primes and seven-letter images}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+We exclude all primitive substitutions on three letters with images of size at most seven, allowing arbitrary nonempty sign-word coding. A product of two prime powers gives a general obstruction when the nonzero eigenvalues have different prime supports. The other ingredients are a bound for a common divisor of tile lengths and a finite Taylor test on a two-adic eigenline. The computation is independent of the lengths of the coding words.
+\end{abstract}
+\maketitle
+
+\section{Statement and earlier reductions}
+Use the conventions of \cite{Three,Five}. Fix a primitive substitution on three letters, with count matrix $M$ whose rows count letters in the images. Replace each initial letter by any nonempty word of signs. At every level form new words by concatenating according to the substitution. A signing $x$ is covered if, at each level, some tail of $x$ is tiled by those three words. The discrepancies $D_x(d)$ are suprema of absolute sums over finite progressions of step $d$.
+
+\begin{theorem}\label{main}
+If no substitution image has more than seven letters, every covered signing satisfies
+\[
+                      \limsup_{d\to\infty}D_x(d)/\sqrt d=\infty.
+\]
+\end{theorem}
+
+Suppose otherwise. Splitting progressions gives $D_x(d)\le C\sqrt d$ for every $d$ and a finite $C$. The earlier reductions \cite{Three,Five,Subdivision} allow us to assume all of the following. The endpoint graph has one vertex, the matrices $M$ and $M^2$ both have rank two, and $M$ has characteristic polynomial $X(X^2-TX+D)$ with $D\ne0$. The length vectors are $L_n=M^n L_0$, the gcds $g_n$ of their entries satisfy $2g_n\mid g_{n+1}$ and the normalized lengths $u_n=L_n/g_n$ are congruent modulo two to a primitive generator $K$ of $\ker M$. At every offset, sampling by $g_n$ gives a sum column which is an odd multiple of $K$. Finally, the Perron root $\lambda$ exceeds five and $\alpha=\lambda/2$ is an algebraic integer of degree at most two. Here the exclusion up to five uses the growth-rate statement for $2+2\sqrt2$ through size seven in \cite{Five} and the trace calculation there.
+
+\section{A two-prime obstruction at any growth rate}
+Write $V=\operatorname{im}_{\Q} M$. We use the following facts from Sections 1--3 of \cite{Orbits}, which use only the one-vertex rank-two hypotheses and finiteness of each individual discrepancy. The determinant of the prefix matrix at level $n\ge1$ is
+\[
+                       F_n(Z)=\sum_{\xi\in E} c_\xi Z^{\xi(L_n)} .
+\]
+Here $E$ is a fixed finite set of distinct linear forms on $V$, obtained by restricting integral exponent vectors to the plane, and $c_\xi$ are nonzero integers. Each $F_n$ is a nonzero polynomial. For every sufficiently large order $q$ there is an $n\ge1$ with $F_n$ zero at a primitive $q$th root.
+
+\begin{theorem}\label{mix}
+Under the rank and graph assumptions above, if some prime $p$ divides $D$ but not $T$, the square-root bound is impossible.
+\end{theorem}
+\begin{proof}
+Over the $p$-adic integers the polynomial $X^2-TX+D$ has two simple roots modulo $p$, at zero and at $T$. Lifting gives distinct roots $\delta,\epsilon$ with $p\mid\delta$ and $\epsilon$ a unit. Write
+\[
+       L_n=\delta^{n-1}a+\epsilon^{n-1}b\qquad(n\ge1)
+\]
+for vectors in $V\otimes\Q_p$. If $b=0$, then $L_1$ lies on a rational eigenline, since it is itself a nonzero integer vector. The eigenvalue must be a positive integer, and all the lengths grow by this fixed factor. Aligned blocks of size $g_n$ at a tile boundary have boundedly many types, and the $g_n$ grow with fixed prime support. This contradicts \cite[Corollary 19.2]{Singh}. Thus $b\ne0$.
+
+Fix an auxiliary prime $l\ne p$ larger than $|E|$, not dividing $D$, and avoiding the finitely many nonzero integers $(\xi-\eta)(L_1)$ in the sense of not dividing them. Take $q=lp^k$ for $k\to\infty$. Choose the required $n$ at each order. Then $n\to\infty$, since each fixed nonzero polynomial has only finitely many roots.
+
+Use the product of primitive $l$th and $p^k$th roots as the primitive $q$th root. Group the terms by exponent modulo $l$. Over the $p^k$th cyclotomic field, the minimal polynomial of a primitive $l$th root is $1+\cdots+X^{l-1}$ by coprimality and the degree formula. Since at least one class is empty, the sum in each occupied class vanishes separately at the $p^k$th root. Inside such a class, group by exponent modulo $p^k$. The minimal polynomial
+\[
+             \Phi_{p^k}(X)=\sum_{j=0}^{p-1} X^{jp^{k-1}}
+\]
+shows that some two original terms have equal exponents modulo $p^{k-1}$. Indeed either two terms already coincide modulo $p^k$, or a nonzero polynomial of degree below $p^k$ divisible by $\Phi_{p^k}$ has a full string of equal nonzero coefficients in a class modulo $p^{k-1}$.
+
+Pass to a subsequence with fixed $\xi\ne\eta$. The nonzero form $f=\xi-\eta$ satisfies $lp^{k-1}\mid f(L_n)$. Dividing by the unit $\epsilon^{n-1}$ in $\Q_p$ and taking limits gives $f(b)=0$. Hence $f(L_n)=\delta^{n-1} f(L_1)$. We must have $f(L_1)\ne0$, since otherwise $f$ annihilates both $L_1$ and $L_2$, which span $V$ unless $L_1$ lies on a rational eigenline, already excluded. Therefore $\delta=f(L_2)/f(L_1)$ is rational, hence an integer dividing $D$. But then $l\nmid f(L_n)$ by construction, a contradiction.
+\end{proof}
+
+In particular, whenever the two nonzero eigenvalues are integers, they must have identical sets of prime factors. This condition is independent of the bound on image sizes.
+
+\section{The possible traces and norms}
+We also need one quantitative consequence of the fixed-prime theorem.
+\begin{lemma}\label{width}
+If $q$ is a power of two dividing every entry of $L_n$, then $q\ll_{x,C,M,L_0}\lambda^{n/2}$.
+\end{lemma}
+\begin{proof}
+This is the transversal estimate of \cite[Section 3]{Boundary} with a variable prefactor. For clarity take one infinite letter sequence $y$ from the primitive substitution subshift. For fixed $n$, concatenate the level-$n$ tiles indexed by the first $J$ letters of $y$. The squared Fourier polynomial divided by the total length, times Lebesgue measure on the circle, converges weakly as $J\to\infty$ to a spectral probability $\mu$ independent of $n$ by uniform frequencies of legal words. Every such finite segment occurs in $x$. Thus \cite[Theorem 19.1]{Singh} gives a compact dyadic transversal $F$ with $\mu(F)>0$. All lengths are comparable to $\lambda^n$ by primitivity. Each tile polynomial has modulus $O_C(\lambda^{3n/4})$ by \cite[Section 19]{Singh}. Writing the start of tile $j$ as $q b_j$ with $b_j$ increasing integers, Cauchy--Schwarz gives the density bound
+\[
+ \ll\frac{\lambda^{n/2}}{J}\sum_i
+   \left|\sum_{\substack{j<J\\y_j=i}}e^{2\pi \mathrm{i} q b_j t}\right|^2.
+\]
+Use a continuous cutoff between zero and one, equal to one on $F$ and supported where multiplication by $q$ is injective. Such a neighbourhood exists by compactness and disjointness of the finitely many relevant translates. Changing variable $s=qt$ and integrating the nonnegative right side by Parseval gives $\mu(F)\ll\lambda^{n/2}/q$ in the limit.
+\end{proof}
+
+If $\alpha$ is rational, necessarily $\lambda=6$ and the other nonzero root $\beta$ is integral with $0<|\beta|<6$. Theorem~\ref{mix} would require both 2 and 3 to divide it, which is impossible.
+
+Otherwise put $t=T/2$ and $m=D/4$, the integral trace and norm of $\alpha$. Strict dominance gives $1\le t<2\alpha$. Substitution of $m=\alpha(t-\alpha)$ gives the complete list
+\[
+\begin{array}{c|rrrrrr}
+\toprule
+ & t=1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+5/2<\alpha<3 & -5,-4 & -2 & 1 & -- & -- & --\\
+3<\alpha<7/2 & -8,-7 & -5,-4 & -1 & 2 & -- & --\\
+\bottomrule
+\end{array}
+\]
+The case $t,m$ both odd is impossible by the parity argument of \cite{Three}. Indeed the columns $z_n=L_n/2^n$ satisfy $z_{n+2}=t z_{n+1}-m z_n$ for $n\ge1$. The common two-adic valuation cannot decrease by gcd doubling and cannot increase by reversibility modulo powers of two. Dividing out this common valuation gives the same nonzero parity $K\bmod2$ in every column, impossible in the recurrence. For $(2,-5)$ apply Theorem~\ref{mix} with $p=5$. If $t,m$ are both even then $2^{\lfloor(n-1)/2\rfloor}$ divides $z_n$ by induction. Consequently Lemma~\ref{width} forces $\lambda\ge8$, again impossible.
+
+Only $(t,m)=(1,-4),(1,-8)$ remain. Equivalently $T=2$, $D=-16,-32$, with growth rates $1+\sqrt{17},1+\sqrt{33}$.
+
+\section{A length test independent of the coding}
+Write $c=-m\in\{4,8\}$. In $\Z_2$ the polynomial $X^2-X-c$ has an odd root $\gamma$ and an even root $\delta$. Both lift simple roots modulo two, and $v_2(\delta)=v_2(c)\ge2$. On the image plane $N=M/2$ has these two distinct eigenvalues.
+
+For a positive integral column $v$ put
+\[
+                B_j(v)=4(M/2)^j v,\qquad j\ge1.
+\]
+These columns are integral because $B_1=2Mv$, $B_2=M^2 v$, and $B_{j+2}=B_{j+1}+cB_j$. Write
+\[
+       B_j(v)=\gamma^{j-1} a(v)+\delta^{j-1} b(v),
+       \qquad
+       a(v)=\frac{B_2(v)-\delta B_1(v)}{\gamma-\delta}.
+\]
+Both vectors are in $\Z_2^3$ since the denominator is a unit. The vector $a(v)$ lies on the $\gamma$-eigenline and is nonzero, since otherwise $\delta$ would be rational, contrary to either discriminant. Let $r(v)$ be the minimum valuation of its coordinates. Eventually this is the minimum valuation of $B_j(v)$ as well. Thus $v_2(g_{n+1}/g_n)=1$ for all large $n$.
+
+A vector on the $\gamma$-eigenline whose minimum valuation is zero will be called normalized. All normalized choices differ by an odd two-adic unit. The vectors $u_n$ have a subsequential limit on this line, normalized since each $u_n$ has at least one odd entry. Indeed $u_n$ is obtained by dividing $B_n(L_0)$ by its gcd, so the contribution from $b(L_0)$ tends to zero, and the odd factors admit a convergent subsequence.
+
+We use the following explicit representative, with $\mathbf1=(1,1,1)^\top$:
+\[
+   r=v_2(\gcd(B_{128}(\mathbf1))),\qquad
+   w=B_{128}(\mathbf1)/2^r.
+\]
+In every case below the program checks $0\le r\le20$. The contribution from $\delta^{127}b(\mathbf1)$ before division is zero modulo $2^{254}$. Thus
+\[
+                w\equiv w_* \pmod {2^{234}},
+           \qquad w_*=\gamma^{127}a(\mathbf1)/2^r
+\]
+for a normalized vector $w_*$. In particular $w\equiv K\bmod2$ is necessary. For the second test use $K\in\operatorname{im}_{\Q} B(K,-1)$, with the prefix matrix notation of \cite{Five}. This is exactly the signed image test of \cite{Torsion}, since $v_2(g_{n+1}/g_n)=1$ eventually. Explicitly the two residue sums at spacing $2g_n$ through each new tile are sums of an odd number of odd multiples of $K$ at spacing $g_{n+1}$. They are opposite, by cancellation at the coarser spacing. Their difference is a nonzero multiple of $K$ in the image of $B(K,-1)$. Here and below the two-argument $B(u,X)$ is distinct from the length sequence $B_j(v)$.
+
+\section{The Taylor test and its precision}
+The remaining Taylor check is needed only for $D=-16$. Put $Y=X-1$, work through degree six, and use the notation of \cite{Five}:
+\[
+ Q(v)_i=\frac{X^{v_i}-1}{X-1},\qquad
+ A_7(u)=B(M^6u,X)\cdots B(u,X),\qquad
+ R(u)=\big(Q(M^7u)\times K\big)^\top A_7(u).
+\]
+For two-adic inputs $X^a=(1+Y)^a$ is defined by the binomial coefficients, which are integral by continuity. The constant row is
+\[
+                   R(u)(0)=D^7(u\times K)^\top
+                      \qquad (u\in V\otimes\Q_2).
+\]
+Indeed, to test a column, project it onto $V$ along $K$. This affects neither determinant and $M^7$ multiplies plane areas by $D^7$.
+
+For all matrices with $D=-16$ that pass parity, the program verifies $v_2(\gcd(w\times K))=1$. Thus the least coordinate valuation in the constant row at $w$ or $w_*$ is 29. Fix a coordinate $d$ attaining it. The following is necessary:
+\begin{equation}\label{quot}
+          R_i(w)/R_d(w)\ \in\ \Z_2[Y]/(Y^7)\qquad(i=1,2,3),
+\end{equation}
+where division first takes place over $\Q_2$.
+
+First use actual normalized lengths $u_n$ along a subsequence converging to a normalized eigenvector $u_*$. This limit is an odd unit times $w_*$. Thus $u_n\times K$ has minimum valuation one along the subsequence for all sufficiently large indices, with $d$ still a minimizing coordinate. The wedge argument of \cite[Sections 3--4]{Five} gives integrality of all quotients at $u_n$. To spell out the only changes, the rank-one map on exterior squares now has nonzero eigenvalue $D=-16$ modulo every large odd prime. Hence the same argument on the residue walks gives the Taylor cancellation through degree six after seven steps. The sampled sign column $P$ has $P(1)=sK$ with $s$ odd. The row $R(u_n)$ annihilates $P$ and $Q(u_n)$ modulo $Y^7$, and therefore the integral column $(P-Q(u_n))/2$. The cross product of the latter column with $Q(u_n)$ has an odd constant entry at $d$. This yields the required integral quotients at $u_n$.
+
+Passing to the limit is valid since the chosen denominator has nonzero constant term. Replacing $u_*$ by $w_*=\eta u_*$ with an odd unit $\eta$ substitutes $X^\eta$ for $X$ in the ratios. Indeed the extra common factor $(X^\eta-1)/(X-1)$ in $Q$ cancels. Thus the quotients at $w_*$ are integral too.
+
+Finally each binomial coefficient through order seven changes by a multiple of $2^{230}$ when the exponent changes by a multiple of $2^{234}$, since $v_2(7!)=4$. Consequently $R(w)$ and $R(w_*)$ agree modulo $2^{230}$. For a series denominator with constant term $d_0$ of valuation 29, multiplying its degree-$h$ quotient coefficient by $d_0^{h+1}$ gives an integral polynomial in the numerator and denominator coefficients by the division recursion. The divisibility test at order $h$ therefore needs only $29(h+1)\le203$ bits. Congruence through 230 bits proves~\eqref{quot}.
+
+\section{Exhausting the two growth rates}
+The accompanying \texttt{CheckSeven.py} uses exact integer and rational arithmetic. It forms every nonempty nonnegative integer row with sum at most seven, tests every triple for the prescribed characteristic polynomial and strong connectivity, then keeps the lexicographically least matrix under simultaneous permutations. Positive trace supplies a loop, so strong connectivity is equivalent to primitivity here. All distinct orderings within each row multiset are tried independently across the three rows.
+
+The parity and signed image tests use the vector $w$ above and a primitive integral $K$. The matrix $B(K,-1)$ is singular since it annihilates $K\bmod2$ viewed as a column of zeros and ones, by $MK=0$. The code checks image membership by a nonzero cross product of columns in rank two and by collinearity with a nonzero column in lower rank. In the last test it divides the truncated series by a coordinate of minimal constant valuation and rejects an ordering if any coefficient has even reduced denominator.
+\[
+\begin{array}{r|rr}
+\toprule
+                    &D=-16&D=-32\\
+\midrule
+\text{Count matrices}&35&4\\
+\text{Orderings}&32\,760&10\,395\\
+\text{Orderings passing parity}&14\,205&4\,515\\
+\text{Orderings passing both preliminary tests}&3\,913&0\\
+\text{Orderings remaining after the Taylor test}&0&0\\
+\bottomrule
+\end{array}
+\]
+The nonintegral coefficients detected for $D=-16$ have orders $1,2,3,4,6$ with counts $3\,538,363,4,4,4$, respectively. This proves Theorem~\ref{main} with the indicated computational input.
+
+The second program \texttt{VerifySeven.py} lifts the even root modulo $2^{270}$ directly, uses the column $M^2\mathbf1-2\delta M\mathbf1$, and normalizes by the common power of two. It checks the removed valuation is below 20, so at least 250 bits remain. The precision argument of Section 5 applies. Forward multiplication of the truncated matrices and integer division checks give the same counts and zero survivors. The two programs scan the failing coefficients in different orders.
+
+The count and Taylor tests are finite computations outside the Lean formalization. The companion \texttt{Seven.lean} checks the quadratic trace and norm alternatives and the two-step divisibility argument. Theorem~\ref{mix} and Lemma~\ref{width} do not use the enumeration or an image-size cutoff. The displacement and fixed-prime estimates used in the earlier reductions remain essential inputs. No statement about all infinite signings follows from the size-seven result.
+\begin{thebibliography}{7}
+\bibitem{Three}\href{Three.pdf}{A branching argument for three growing words}.
+\bibitem{Five}\href{Five.pdf}{Five-letter images and the first irrational growth rate}.
+\bibitem{Subdivision}\href{Subdivision.pdf}{Subdividing a nonuniform substitution at growth rate four}.
+\bibitem{Orbits}\href{Orbits.pdf}{Exceptional seed lengths for substitutions on three letters}.
+\bibitem{Boundary}\href{Boundary.pdf}{At the growth rate four}.
+\bibitem{Torsion}\href{Torsion.pdf}{A polynomial test on every sampled word}.
+\bibitem{Singh} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Hexagon 2612.09297v1 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,147 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.08in,left=1.1in,right=1.1in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A polynomial test on every sampled word}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\title[Sampled words]{A polynomial test on every sampled word}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+For a primitive three-letter substitution with a stable rank-two count matrix, a square-root discrepancy bound forces every residue sample to satisfy the same polynomial relation. We also give a finite test on the ordered substitution words alone, independent of their coding into signs. It excludes a family of arbitrarily large growth rates. The obstruction uses exact cancellation at roots of unity.
+\end{abstract}
+\maketitle
+\section{The setup}
+Use the setting of \href{Three.pdf}{\emph{A branching argument for three growing words}}. The primitive substitution $\tau$ on three labels has count matrix $M$ with rows indexed by the new labels. Assume $M$ and $M^2$ have rank two. Let $W_{n,i}$ be the level-$n$ sign words, with length column $L_n$. Write
+\[
+ g_n=\gcd(L_n),\qquad u_n=L_n/g_n,\qquad t_n=g_{n+1}/g_n .
+\]
+Thus $u_n$ is primitive and $M u_n=t_n u_{n+1}$. The ratios $t_n$ are integers. We assume the one-vertex case of the companion note at every level. A common signing $x$ is tiled at each level after a finite discarded prefix. It has the property that its progression discrepancies are finite at every step. The companion note reduces the square-root question to this setting.
+
+For a letter $i$ let $\tau(i)=i_1\dots i_s$. For a column $u$ and a variable $z$ put
+\[
+ B(u,z)_{ij}=\sum_{a:i_a=j}z^{u_{i_1}+\dots+u_{i_{a-1}}}.
+\]
+This is the prefix matrix of the substitution, as in the spectral cocycle of \href{https://arxiv.org/abs/1802.04783}{Bufetov and Solomyak}. We only use concatenation. For $g\mid g_n$ define three-entry columns
+\[
+ E_n(z)_i=z^{L_{n,i}/g}-1,\qquad
+ P_n^a(z)_i=\sum_{j=0}^{L_{n,i}/g-1}(W_{n,i})_{a+jg}z^j,
+                  \quad 0\le a<g.
+\]
+Positions start at zero. With $g$ fixed, each of these columns at the next level is obtained by left multiplication by $B(L_n/g,z)$.
+
+\section{All the samples satisfy one polynomial relation}
+\begin{theorem}\label{poly}
+For each $n$ and $g\mid g_n$ the matrix
+\[
+                    [E_n,P_n^0,\ldots,P_n^{g-1}]
+\]
+has rank exactly two over $\Q(z)$. Thus a single nonzero primitive polynomial row annihilates every column. If $g=g_n$, the three entries of that row may be taken of degrees less than $2\max_i(u_n)_i$.
+\end{theorem}
+\begin{proof}
+Fix $q\ge1$. In each word at each level $m\ge n$, read every residue class modulo $gq$ separately, and record its least and greatest partial sums, including the empty sum. The sum of the $gq$ ranges is an integer bounded by $gq D_x(gq)$. Take a word attaining the largest such total. Every sufficiently high word contains it by primitivity, so attains the same total, since the individual ranges can only increase after the residues are permuted by an offset.
+
+Fix such a high level $h$. In any later expansion, the sample extrema of each level-$h$ tile agree after translation with those of the containing word, separately in each residue. Indeed the ranges are nested after translation and their totals agree. Write $b_i(r)$ for the minimum prefix sum in residue $r$ of tile $i$, and $s_i(r)$ for its full sum. Across an allowed pair $ik$ we obtain
+\[
+              b_k(r-L_{h,i})=b_i(r)-s_i(r)
+                        \qquad (r\bmod gq).
+\]
+Thus the left endpoint of $i$ carries $b_i(\cdot)$ and its right endpoint carries $b_i(\cdot+L_{h,i})-s_i(\cdot+L_{h,i})$. These assignments agree on all endpoint identifications. There is one vertex, so all endpoint values equal a common vector $b$. In particular
+\[
+                   s_i(r)=b(r)-b(r-L_{h,i}).
+\]
+For $z^q=1$, Fourier summation over $r=a+jg$, $0\le j<q$, now gives
+\[
+             P_h^a(z)=-E_h(z)\sum_{j=0}^{q-1}b(a+jg)z^j .
+\]
+This shows that the matrix at level $h$ has rank at most one at each of these roots.
+
+Let $D$ be the nonzero determinant of $M$ on $\im_{\Q} M$, an integer since the characteristic polynomial is $X(X^2-TX+D)$. Take $q=p$ for any prime $p\nmid D$ and $z$ a primitive $p$th root. The product of prefix matrices from $n$ to $h$ has rank at least two at $z$. Indeed, modulo the ideal $(1-z)$ in $\Z[z]$ with residue field $\mathbb F_p$, the product is $M^{h-n}$. The characteristic polynomial modulo $p$ has zero as a simple root, so every positive power has rank two. Some two-row minor of the product is therefore nonzero at $z$. Since the product sends all the columns to a line, the original matrix has rank at most two at $z$. Infinitely many primes are available, so all three-row minors vanish identically.
+
+If the rank were one, for each $a$ all three ratios $P_n^a/(1-z^{L_{n,i}/g})$, using the corresponding entries, would coincide. Expanding in power series says the three periodic repetitions agree on every residue class, hence the three sign words have the same infinite periodic repetition. Concatenations of these words of unbounded length contain arbitrarily high powers of a fixed word. This contradicts finite discrepancy at its period. The degree bound follows by taking a cross product of independent columns and removing the polynomial gcd.
+\end{proof}
+
+\begin{corollary}\label{inj}
+For every $n$, the polynomial $\det B(u_n,z)$ is nonzero. Fix a starting level $n$ and use $g=g_n$ throughout. Except for finitely many primes $p$, if $z$ is a primitive $p$th root then some $B(L_j/g,z)$ with $j\ge n$ is singular. At the first such $j$, the sample matrix at level $j+1$ already has rank at most one at $z$.
+\end{corollary}
+\begin{proof}
+Avoid the primes dividing $D$ and the finitely many primes at whose primitive roots the starting sample matrix has rank below two. These are finite by Theorem~\ref{poly}. A singular transition is necessary since eventually the sample rank drops. At the first such transition the full product from $n$ has rank two. No longer product can have smaller rank by reduction modulo $(1-z)$. Each later transition is therefore injective on the current product image, proving the immediate rank drop for the sample matrix. If $\det B(u_n,z)$ vanished identically, the rank at $n+1$ would be at most one at infinitely many roots. This contradicts Theorem~\ref{poly} at $n+1$, still with $g=g_n$.
+\end{proof}
+
+\paragraph{A further consequence.}
+Let $H_n(z)$ denote a primitive annihilating row for $g=g_n$. Then
+\[
+       H_{n+1}(z^{t_n})\,B(u_n,z)=a_n(z)H_n(z),
+           \qquad a_n(z)\in\Q[z].
+\]
+Indeed each sample on the next level at spacing $g_n$ interlaces the $t_n$ finer residue classes at spacing $g_{n+1}$, so the row on the left annihilates every old column. Primitivity gives polynomial divisibility. In fact $a_n$ is nonzero by invertibility of the prefix matrix over the rational function field.
+
+\section{A test involving only the ordered substitution}
+Let $v$ be a primitive integer generator of $\ker M$. By the sampling lemma of the companion note, $P_n^a(1)$ at spacing $g_n$ belongs to $\ker M$. Since $u_n$ is primitive, some entry of $P_n^a(1)$ is odd. Thus it is an odd multiple of $v$, and $u_n\equiv v\pmod2$. Every sampled sum at spacing $g_n$ in the next level vanishes, and $2\mid t_n$.
+
+\begin{theorem}\label{finite}
+For every $n\ge1$, $t_n\mid D$. For some integer $1\le b\le v_2(t_n)$ and a primitive $2^b$th root $\zeta$ we have
+\[
+                         v\in\im B(u_n,\zeta).
+\]
+In particular one can test the substitution independently of the seed words. For each $1\le b\le v_2(D)$ enumerate columns $u$ modulo $2^b$ satisfying $u\equiv v\pmod2$ and $Mu=0\pmod{2^b}$. At least one such column has to pass the image test.
+\end{theorem}
+\begin{proof}
+Since $u_n\in\im_{\Q}M$ for $n\ge1$, $(TI-M)Mu_n=Du_n$. Thus $t_n$ divides every coordinate of $Du_n$, proving the first assertion.
+
+Write $2^a$ for the exact power of two dividing $t_n$. Among the $2^a$ samples in $W_{n+1}$ starting at $jg_n$ for $0\le j<2^a$ and taken at spacing $2^a g_n$, each column of sums is an odd multiple $c_jv$. Indeed it is a sum of $t_n/2^a$ odd multiples obtained at spacing $g_{n+1}$. Their total is zero, since sampling at step $g_n$ gives zero. The nonzero polynomial $\sum_{j<2^a} c_j z^j$ vanishes at one but cannot vanish at all $2^a$th roots. Choose $\zeta$ where it is nonzero. Interlacing these samples gives
+\[
+            B(u_n,\zeta)P_n^0(\zeta)
+                 =\bigg(\sum_{j<2^a}c_j\zeta^j\bigg)v,
+\]
+as desired. The matrix depends only on $u_n$ modulo the order of $\zeta$.
+\end{proof}
+
+For $b=1$ one can strengthen the membership test. Put $e=v\bmod 2$ with entries zero or one, and $B_-=B(e,-1)$. Then $B_- e=0$ since every row sees an even number of odd-length labels. If $v_2(t_n)=1$ then $P_n^0(-1)=e+2w$ for an integral $w$ and $c_0=-c_1$ is odd. The displayed equation implies $B_- w=c_0v$. Therefore $v$ must belong to the image of $B_-$ over the integers localized at two.
+
+\begin{corollary}
+If $v\notin\im_{\Q} B_-$, then $4\mid t_n$ at every level and the Perron root $\lambda$ must be at least $8$ under the square-root bound.
+\end{corollary}
+\begin{proof}
+The first assertion follows from the preceding argument, also at level zero. Since $4^n$ divides all lengths at level $n$, the aligned-block theorem for the prime two requires $\gg 2^n$ different blocks of length $4^n$. At a tile boundary the available number is $O(\lambda^n/4^n)$.
+\end{proof}
+
+\newpage\section{An example of growth rate eight and a family beyond it}
+Consider the primitive substitution
+\[
+ A\mapsto ABABABCC,\qquad B\mapsto ACBABABC,
+ \qquad C\mapsto ABABCCCC .
+\]
+Its count matrix and signed prefix matrix are
+\[
+ M=\begin{pmatrix}3&3&2\\3&3&2\\2&2&4\end{pmatrix},
+ \quad v=(1,-1,0)^\top,
+ \quad B_-=\begin{pmatrix}3&-3&2\\3&-3&0\\2&-2&4\end{pmatrix}.
+\]
+The eigenvalues of $M$ are $8,2,0$. The row $(-6,4,3)$ annihilates $B_-$ and has nonzero dot product with $v$. The one-vertex assumption holds since the legal pairs include $AB,AC,BA,BC,CC$, connecting all six endpoints. Consequently $4\mid t_n$ for every $n$ if all discrepancies are finite.
+
+From the first level on, $L_n=(a_n,a_n,b_n)^\top$ and $a_{n+1}-b_{n+1}=2(a_n-b_n)$. If $a_1\ne b_1$, the asserted divisibility by $4^n$ contradicts the exact growth of this difference. If $a_1=b_1$, all lengths at level $n\ge1$ equal $8^{n-1}a_1$. Aligned blocks at this length, starting at a tile boundary, have at most three possible values. The prime factors of these lengths are confined to a fixed finite set, contradicting the aligned-block estimate under a square-root bound. Thus no nonempty sign-word coding of this substitution attains the bound.
+
+The same argument works for every integer $m\ge2$ and growth rate $4m$. Use the words
+\[
+ (AB)^{m+1}C^{2m-2},\qquad
+ AC^{m-1}B(AB)^m C^{m-1},\qquad
+ (AB)^m C^{2m}.
+\]
+The same endpoint identifications hold. The first two count rows equal $(m+1,m+1,2m-2)$ and the third equals $(m,m,2m)$. The eigenvalues are $4m,2,0$. For the signed prefix matrix the first two columns are opposites with first column $(m+1,m+1,m)^\top$. The third column is $(2m-2,0,2m)^\top$. A combination giving $v$ would require coefficients $-1/(m+1)$ and $1/(m-1)$, from its first two entries. Its third entry would then be $-m/(m+1)+2m/(m-1)>0$. Hence the same factor-four divisibility holds, while the length difference again doubles. If the lengths are equal from level one, the aligned-block argument uses the primes in $4ma_1$.
+
+The accompanying file \texttt{TorsionCheck.lean} verifies the signed image obstruction and length arithmetic for $m=2$, including the contradiction between divisibility by $4^n$ and doubling a nonzero difference.
+
+Theorems~\ref{poly} and~\ref{finite} are necessary conditions. They do not exclude every primitive three-letter substitution. The arguments above are written proofs.
+\end{document}

@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1.02in,bottom=.95in,left=1in,right=1in,headheight=18pt,headsep=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,booktabs,xcolor,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\definecolor{sand}{HTML}{A84A1E}
+\definecolor{rulegray}{HTML}{9EB4BD}
+\hypersetup{colorlinks=true,allcolors=teal,pdftitle={From five to seven and a test for arbitrary sign sequences}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\footnotesize\color{teal} ERD\H OS 177\quad /\quad RESEARCH NOTES}
+\rhead{\sffamily\footnotesize\color{ink} 28 DECEMBER 2026}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad/\quad Research notes for review}\rfoot{\sffamily\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{{\color{ink}\LARGE\bfseries #1}\par}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{ink}\large\bfseries #1}\par}
+\newcommand{\file}[2]{\href{#1.pdf}{\textbf{#2}}}
+\raggedbottom
+\begin{document}
+\heading{Can a better choice of pairs hide the imbalance?}
+Choose a step $d$. Lay out an infinite sequence of signs in $d$ rows according to position modulo $d$. In each row, start pairing signs either at the first entry or at the second. We can decide separately in every row, after seeing the signs. There are $2^d$ ways to choose the offsets.
+
+\begin{center}
+\begin{tikzpicture}[x=.63cm,y=.58cm,font=\small\sffamily]
+\foreach \row/\start/\values in {0/0/{+,-,-,+,+,+,-,+,-,-},1/1/{-,-,+,+,-,-,+,-,-,+},2/0/{+,+,-,+,-,+,-,-,+,-}} {
+  \node[anchor=east,teal] at (-.7,-\row) {row \row};
+  \foreach \k in {0,1,2,3}{
+    \draw[teal,rounded corners=2pt] (\start+2*\k-.42,-\row-.36) rectangle (\start+2*\k+1.42,-\row+.36);
+  }
+  \foreach \val [count=\k from 0] in \values {\node[ink] at (\k,-\row) {$\val$};}
+}
+\draw[sand,line width=1.15pt,rounded corners=2pt] (3.58,-.36) rectangle (5.42,.36);
+\draw[sand,line width=1.15pt,rounded corners=2pt] (6.58,-1.36) rectangle (8.42,-.64);
+\draw[sand,line width=1.15pt,rounded corners=2pt] (-.42,-2.36) rectangle (1.42,-1.64);
+\draw[sand,line width=1.15pt,rounded corners=2pt] (5.58,-2.36) rectangle (7.42,-1.64);
+\node[anchor=west,text width=3cm,align=left,sand] at (10,-1) {Equal signs leave a sum of $+2$ or $-2$.};
+\end{tikzpicture}
+\end{center}
+The proposed square-root bound would require $D_x(d)\le C\sqrt d$ at every step. Here $D_x(d)$ is the supremum of absolute sums on all finite progressions with that step. The unrestricted question is still open. The following constraint applies to \emph{any} signing that would meet the bound.
+
+\sub{Almost half the pairs still agree}
+For any $\varepsilon>0$ there are arbitrarily large steps where even the best pairing leaves a fraction at least $1/2-\varepsilon$ of equal pairs, in the limit inferior along a common sequence of long prefixes. This would take at least $1/4-\varepsilon/2$ of the signs to repair. The pairing may be chosen afresh on every prefix.
+
+The argument in \file{Offsets}{Choosing the offsets} works for any fixed block sizes through $R$, even at all of the first $R$ multiples of the chosen step. For blocks of size $m$, the average squared sum must be at least $(1-\varepsilon)m$ in the same limiting sense. The key is that the correlations of pairs of signs become insensitive to the extra information supplied by a choice of offsets. A finite colouring argument then finds a single step with no strongly negative correlation at any of the required lags.
+
+\sub{What would turn this into a contradiction?}
+We control a fixed range of lengths on a much larger step. The individual square-root bound permits squared sums up to $C^2d$. For the mean-square estimate alone to beat that amount, we would need $m$ far larger than $d$. The proof gives no such relation. Closing this gap is the central unsolved task.
+
+\file{Fibre}{How much information remains?} approaches the same problem from the other direction. Even after revealing the entire position modulo all powers of two, a list of $o(\sqrt n)$ guesses has vanishing chance of predicting a length-$n$ block with any fixed advantage over half the signs correct. This statement uses the stationary conditional laws described in that note.
+
+\newpage
+\heading{From five to seven letters per replacement}
+Start with three nonempty sign words labelled $A,B,C$. A fixed rule replaces each label by a string of labels. Apply the rule repeatedly. It is \emph{primitive} if at some common depth every label produces a word containing all three labels.
+
+\sub{A single progression beats any target}
+For a primitive rule, if each replacement uses at most \textbf{seven letters}, then any signing tiled by these words at every level satisfies
+\[
+                     \limsup_{d\to\infty}\frac{D_x(d)}{\sqrt d}=\infty .
+\]
+This includes arbitrary initial coding lengths, arbitrary signs inside the seeds, and tilings with a discarded prefix depending on the level. The earlier cutoff was five.
+
+The \file{Seven}{seven-letter proof} first rules out entire growth rates using two primes. At the two rates requiring a new finite calculation, both implementations give the same result.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Growth rate & Count matrices & Rules tested & Remaining\\
+\midrule
+$1+\sqrt{17}$ & 35 & 32,760 & 0\\
+$1+\sqrt{33}$ & 4 & 10,395 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rows count the remaining possibilities after general reductions, up to relabelling of the matrices. The initial words are unrestricted. The rule size is distinct from the numerical multiplier on a progression.
+
+\sub{What works without an image-size cutoff?}
+\file{Sharp}{A two-adic limit} removes the size restriction at the growth rate $2+2\sqrt2$. The earlier proof had checked this rate only through ten letters per replacement. The argument now applies whenever the two surviving eigenvalues have equal valuation at two, under the rank and endpoint hypotheses specified in the note.
+
+\file{Swap}{One swap} excludes an infinite family of substitutions, including examples of size eight. If the images of $B$ and $C$ are identical except for exchanging a $B$ and a $C$, their difference has a simple product formula. The mass in that product spreads over too many rotations for the square-root bound to hold.
+
+\file{ShortPeriod}{A sieve for seed lengths} works on any fixed finite alphabet. Under the stated diagonalizability condition, at most $H^{e-1+o(1)}$ of the $H^e$ seed-length choices can even have finite discrepancy at each step, where $e$ is the alphabet size. This bound allows every possible choice of signs. It leaves a thin set of exceptional lengths.
+
+\sub{Verification and limitations}
+The companion \href{RoundingGuide.pdf}{guide to rounding} covers the vector and Gaussian results. Lean verifies selected steps. The spectral inputs, full proofs and exhaustive searches are outside Lean. The remaining size-eight cases and the unrestricted problem are open here. The accompanying README gives the verification scope and explains the role of the earlier supporting notes included after the new work.
+\end{document}

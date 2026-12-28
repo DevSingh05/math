@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1.02in,bottom=.95in,left=1in,right=1in,headheight=18pt,headsep=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,booktabs,xcolor,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\definecolor{sand}{HTML}{A84A1E}
+\definecolor{rulegray}{HTML}{9EB4BD}
+\hypersetup{colorlinks=true,allcolors=teal,pdftitle={Where the square-root bound breaks}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\footnotesize\color{teal} ERD\H OS 177\quad /\quad RESEARCH NOTES}
+\rhead{\sffamily\footnotesize\color{ink} 28 DECEMBER 2026}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad/\quad Research notes for review}\rfoot{\sffamily\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{{\color{ink}\LARGE\bfseries #1}\par}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{ink}\large\bfseries #1}\par}
+\newcommand{\file}[2]{\href{#1.pdf}{\textbf{#2}}}
+\newcommand{\paper}{\href{https://devsingh05.github.io/math/results/erdos-177/}{Singh's earlier paper}}
+\raggedbottom
+\begin{document}
+\heading{Where the square-root bound breaks}
+Can one infinite sequence of signs keep every sum along a progression of step $d$ below $C\sqrt d$ in absolute value? Write $D_x(d)$ for the worst such sum in a sequence $x$. The unrestricted question is open. These notes give a negative answer for a family of recursive constructions, and sharp costs for several ways of rounding vectors to signs.
+
+\sub{Start with two words}
+Suppose we keep two sign words at a time. Each new word is a string of at most $B$ old words. The recipe can change at every round. Let both lengths tend to infinity. If some tail of $x$ can be tiled at every level, then for every $C$ and every minimum step there is a \emph{single progression} beyond that cutoff whose absolute sum exceeds $C\sqrt d$.
+
+Here is the mechanism in \file{TwoWords}{Two growing words}. Take the greatest common divisor $g$ of the two lengths. Read every $g$th sign, starting at each tile boundary. If all individual discrepancies are finite, these walks have bounded range. Once both sampled words span the largest possible range, every occurrence in a later word must fill the same vertical interval.
+
+\begin{center}
+\begin{tikzpicture}[x=.77cm,y=.40cm,font=\small\sffamily]
+\draw[rulegray,dashed] (-.1,0)--(12.1,0) (-.1,3)--(12.1,3);
+\draw[teal,line width=1.5pt] (0,1)--(1,0)--(2,1)--(3,2)--(4,3)--(5,2);
+\draw[sand,line width=1.5pt] (5,2)--(6,3)--(7,2)--(8,1)--(9,0)--(10,1)--(11,2)--(12,1);
+\fill[ink] (0,1) circle (2pt) (5,2) circle (2pt) (12,1) circle (2pt);
+\draw[ink,dotted] (5,-.3)--(5,3.5);
+\node[anchor=east,ink] at (-.2,3) {maximum};
+\node[anchor=east,ink] at (-.2,0) {minimum};
+\node[teal] at (2.5,-.95) {first tile, net $+1$};
+\node[sand] at (8.5,-.95) {second tile, net $-1$};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+The picture shows why a nonzero net change is dangerous. The first tile ends one unit higher. Only a tile whose relative minimum compensates for this rise can follow. With two distinct minima this forces an eventual cycle. With equal minima both sums must be zero.
+
+At least one initial sample had odd length. Killing its sum therefore forces a singular count matrix. Repeating the argument produces infinitely many such transitions. The determinant identity on page 3 of the proof shows that between them the gcd can acquire only primes at most $2B^2$, even across arbitrarily long gaps. At the marked levels, at most $2B$ different aligned $g$-blocks are available. Corollary 19.2 of \paper{} requires at least a constant times $\sqrt g$ for this fixed set of primes.
+
+\sub{How robust is that conclusion?}
+For fixed $C$, minimum step and hierarchy, every sufficiently long stretch from high levels contains a violation. Even with insertions and deletions, repair costs a number of edits proportional to the stretch length. \file{Three}{The three-letter extension} rules out every primitive substitution on three letters of growth rate below four, allowing arbitrary nonempty sign words as the initial coding. Its additional ingredient is a parity obstruction to the Fibonacci recurrence.
+
+\newpage
+\heading{How far can a three-letter rule go?}
+A fixed substitution on three letters is called primitive if every letter eventually produces a word containing all three at one common level. Its growth rate $\lambda$ is the largest eigenvalue of the matrix that counts letters in each replacement. The three seed words may be of different lengths.
+
+\sub{The five-letter argument}
+Every such construction with $\lambda<2+2\sqrt2$ has unbounded $D_x(d)/\sqrt d$. The same conclusion holds for \emph{every} primitive rule using at most five letters per replacement, including those above this threshold. The number $2+2\sqrt2$ bounds the growth rate of a substitution. It is a different quantity from the multiplier in a progression sum.
+
+The proof in \file{Three}{A branching argument} first reduces the case $\lambda=4$ to three eigenvalues $4,\pm2,0$. In \file{Boundary}{At the growth rate four}, two ways of examining the same frequencies lead to incompatible conclusions. At one scale a positive measure must have a density. At the other it must be supported on a set of Lebesgue measure zero.
+
+The proof for equal image sizes works because two aligned copies can be compared one letter at a time. \file{Subdivision}{Subdividing a nonuniform substitution} replaces each letter by a string of units that makes the comparison possible even when the lengths differ. There are at most 24 units. This turns the remaining condition into a finite question about pairs of units.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Other eigenvalue & Count matrices & Ordered substitutions\\
+\midrule
+$-2$ &305 &10,808,241\\
+$+2$ &60 &47,370\\
+\midrule
+Total &365 &10,855,611\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both implementations started with a superset of the pairs that could obstruct the argument. One bounded the error in a sequence of integer approximations. The other solved the equations modulo a prime. Every final pair set was empty. A separate trace calculation and the parity of the sampled words exclude $4<\lambda<2+2\sqrt2$.
+
+\sub{What happens above that cutoff?}
+\file{Orbits}{Exceptional seed lengths} gives a second result for \emph{any} fixed primitive substitution on three letters. Of the $H^3$ possible triples of initial lengths between 1 and $H$, at most $O(H^2)$ can work, even when we are free to change every seed sign. The proof turns a cancellation at a root of unity into an exact equality of integer exponents. \file{Torsion}{A polynomial test} gives a separate restriction across all offsets.
+
+\file{Five}{Five-letter images} tests those special ratios at $2+2\sqrt2$. Only 114 pairs of a rule and a direction remain in the five-letter search. Each would require a rational coefficient with even denominator to have odd denominator in lowest terms. The two calculations agree that none can work. A further computation handles this one growth rate through ten-letter images. The \href{Seven.pdf}{seven-letter note} and \href{Sharp.pdf}{two-adic argument} extend these cutoffs.
+
+\newpage
+\heading{What goes wrong when vectors become signs?}
+The vector construction in \paper{} controls the norm of every progression sum by $C\sqrt d$. To recover two colours, an appealing idea is to choose a random direction and use the sign of each projection. We asked how far one can get even if the rounding rule is much more flexible.
+
+For a random sign word of length $N$, write
+\[
+  \mathcal B_N=\max_{a,d,n}\ \frac1d\,\mathbb E
+     \left|\sum_{j=0}^{n-1}X_{a+jd}\right|^2 ,
+\]
+where the progression lies inside the word. The expectation comes first. A deterministic square-root bound with multiplier $C$ would imply $\mathcal B_N\le C^2$.
+
+\sub{A sharp loss for stationary vectors}
+In \file{Price}{How much does rounding cost?}, the input inner products depend only on the lag. One continuous function of the inner product gives every pair correlation of signs, and it must work on all finite configurations in every dimension. Random hyperplanes qualify, as does any fixed Boolean rule on independent Gaussian projections.
+
+Even if we mix different inputs and rules, the smallest possible $\mathcal B_N$ has order $\log(2N)$. In root mean square this costs a factor $\sqrt{\log(2N)}$. The lower bound uses only steps $1,2,4,8,\ldots$ and extends the square-wave obstruction of \paper{}. A single input and rule incur a cost of at least a constant times $N^{1/5}$ in the squared quantity. \file{Power}{A single sphere} allows the rule to depend on the ambient dimension.
+
+The dyadic test has a sharp limitation. Thue--Morse signs cancel in consecutive even-odd pairs. Restricting to a step that is a power of two gives the same word up to a shift and a sign. Their sums at all these steps have magnitude at most two. Any proof for unrestricted signs must use other steps.
+
+\sub{Two ways to change the construction}
+\file{Horizon}{How many angles?} gives the sharp cost $\log(2N)+\sqrt N/r$ for a mixture of $r$ square waves on $N$ sites. Letting the length depend on the sampled angle and phase squares the logarithm. \file{Rotations}{One sequence of rotations} treats a cutoff on the number of terms, allowing all steps with the same list of angles.
+
+\file{Channels}{Gaussian channels} and \file{Dust}{Thin spectra} allow a sign rule to read the entire two-sided path of certain Gaussian processes. For each fixed rule, almost every resulting length-$N$ sample differs in $N/2+o(N)$ places from every word obeying a fixed square-root bound. The conclusion includes some inputs with spectral measures of dimension zero.
+
+\sub{What has been checked}
+Lean checks the two-word argument given the aligned-block input, and selected steps of the other proofs. The three-letter spectral proof and the exhaustive computation are outside Lean. The accompanying README describes how to reproduce the checks. These research notes have had no external peer review.
+\end{document}

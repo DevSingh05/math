@@ -1,0 +1,150 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.10in,bottom=1.08in,left=1.08in,right=1.08in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How one swap spreads spectral mass over dyadic translates}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[An obstruction from a swap]{How one swap spreads spectral mass over dyadic translates}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\mathrm{e}}
+\begin{document}
+\begin{abstract}
+Consider a primitive substitution on three letters $A,B,C$. Suppose the images of $B,C$ differ only by exchanging a $B$ with a $C$ at two positions. There is no restriction on the image sizes. For every coding by nonempty sign words, the normalized progression discrepancies are unbounded. The exchange creates a product of binomials. We show that this product spreads the spectral mass over an increasing number of dyadic translates, in conflict with the finite-prime transversal theorem.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $\tau$ be a primitive substitution on three letters with
+\[
+  \tau(B)=U B V C W,\qquad
+  \tau(C)=U C V B W ,
+\]
+or the two images reversed. The surrounding words $U,V,W$ are arbitrary, possibly empty. The word $\tau(A)$ is arbitrary subject to primitivity. Code each initial letter by a nonempty sign word of any length. At level $n$ the three words are the coded images of $\tau^n$.
+
+\begin{theorem}\label{main}
+If a signing $x$ has a tiling by those words on some tail at every level, then
+\[
+                    \limsup_{d\to\infty}D_x(d)/\sqrt d=\infty,
+\]
+where $D_x(d)$ is the supremum of absolute sums on finite progressions of step $d$.
+\end{theorem}
+
+An example, with arbitrary $m\ge1$, is
+\[
+       A\mapsto (BC)^m,\qquad B\mapsto CACABCCC,\qquad
+       C\mapsto CABACCCC.
+\]
+The growth rate is $3+\sqrt{9+4m}$. At $m=2$ the maximum image size is eight and the growth rate is $3+\sqrt{17}$. This example motivates keeping track of order, since a swap is invisible in the count matrix.
+
+Assume to the contrary that $D_x(d)\le C\sqrt d$ for all $d$, increasing the constant after splitting progressions if necessary. Use the notation of \cite{Three,Torsion}. The count matrix $M$ has the counts in each image as a row. By the graph and rank reductions in \cite{Three} we need only consider the case of one endpoint class, $\rank M=\rank M^2=2$. For level lengths $L_n$ let $g_n$ be their gcd and $a_n=v_2(g_n)$. Put $K$ equal to a primitive integer generator of $\ker M$. We use the following consequences from those notes.
+\begin{enumerate}
+\item We have $2g_n\mid g_{n+1}$. Sampling the three tiles on any one residue modulo $g_n$ gives a column of sums equal to an odd multiple of $K$.
+\item For any $q\mid g_n$, form the sample polynomials in the variable $Z$ for each residue $r\bmod q$. Write $P_n^r(Z)$ for the column of the three such polynomials, starting the exponent at zero for each sample. Together with the column $(Z^{L_{n,i}/q}-1)_i$ these columns have rank two over $\Q(Z)$.
+\end{enumerate}
+The second conclusion is the common polynomial relation from \cite[Theorem 1]{Torsion}. It uses the finiteness of all discrepancies, including those at odd multiples of $q$.
+
+\section{What the swap does}
+Let $P_{n,i}(z)$ be the full sign polynomial of the tile of type $i$, with first exponent zero. Put
+\[
+                    D_n(z)=P_{n,B}(z)-P_{n,C}(z).
+\]
+For $n\ge1$, $L_{n,B}=L_{n,C}$, and the image of $M$ is exactly the plane with equal last two coordinates. Since $\ker M$ is transverse to its image, $K_B\ne K_C$. For every residue modulo $2^{a_n}$, the sum of the coefficients of $D_n$ on that residue is nonzero. Indeed it is $K_B-K_C$ times a sum of an odd number $g_n/2^{a_n}$ of odd integers. In particular $D_n$ is a nonzero polynomial.
+
+Since the interiors outside the exchanged tiles cancel, for $n\ge1$ there are nonnegative integers $b_n$ and positive integers $d_n$ with
+\begin{equation}\label{bin}
+            D_{n+1}(z)=\pm z^{b_n}(1-z^{d_n})D_n(z).
+\end{equation}
+Here $b_n$ is the level-$n$ length of $U$ and $d_n$ that of $BV$. Thus
+\begin{equation}\label{place}
+                   a_n\le v_2(d_n)<a_{n+1}.
+\end{equation}
+Indeed $g_n\mid d_n$. If $2^{a_{n+1}}\mid d_n$, every residue sum at level $n+1$ would be zero by~\eqref{bin}.
+
+Write $T,D$ for the trace and determinant on the image plane. Then
+\[
+                  d_{n+2}=T d_{n+1}-D d_n\qquad(n\ge1).
+\]
+Here $T$ is even and $4\mid D$. To verify this, if $L_1$ is on an eigenline then all lengths grow proportionally by a fixed integer factor. The aligned blocks at their gcd have boundedly many types despite unbounded gcds with fixed prime support, contradicting \cite[Corollary 19.2]{Singh}. Otherwise the integral columns $2^{-n}L_n$ for $n\ge1$ generate a rank-two lattice stable under $M/2$. Its trace and determinant are integers.
+
+\section{A bound on every dyadic orbit}
+For $q_N=2^{a_N}$ and $|z|=1$ average over $\omega^{q_N}=1$, using uniform weights. Define
+\[
+                 H_N(z)=\prod_{n=1}^{N-1}|1-z^{d_n}|^2 .
+\]
+\begin{lemma}\label{spread}
+The maximum, over $z$ on the unit circle, of
+\[
+                 \frac{|D_N(z)|^2}{\sum_{\omega^{q_N}=1}|D_N(\omega z)|^2}
+\]
+tends to zero. In particular the denominators are nonzero for all large $N$.
+\end{lemma}
+\begin{proof}
+By~\eqref{place} the subset sums of $d_1,\ldots,d_{N-1}$ are distinct modulo $q_N$. In a difference take the first term where the choices differ. Its valuation is strictly smaller than those of all subsequent terms and smaller than $a_N$. Orthogonality on the $q_N$th roots gives exactly
+\[
+                \sum_{\omega^{q_N}=1} H_N(\omega z)=q_N 2^{N-1}.
+\]
+Thus the weights $p_N(\omega z)=H_N(\omega z)/(q_N2^{N-1})$ give a probability distribution on the orbit.
+
+Set $R=1+|T|+|D|$ and $\gamma=1-R^{-2}<1$. For every three consecutive powers $z^{d_n},z^{d_{n+1}},z^{d_{n+2}}$, at least one has distance at least $2/R$ from $-1$. Indeed the third is the product of the second to power $T$ and the first to power $-D$. Both exponents are even. If the maximal distance to $-1$ were $s$, the third would be within $(|T|+|D|)s$ of $1$, hence $2\le Rs$. Since $|1-u|^2+|1+u|^2=4$ on the circle,
+\[
+             \max_\omega p_N(\omega z)\le
+             \frac{2^{N-1}}{q_N}\gamma^{\lfloor(N-1)/3\rfloor}
+             \le \gamma^{\lfloor(N-1)/3\rfloor}.
+\]
+
+It remains to insert the fixed factor $|D_1|^2$ from~\eqref{bin}. Let $h$ be the number of its distinct zeros on the circle. Fix $m$ so large that $h\gamma^{\lfloor(m-1)/3\rfloor}<1/2$. Take a small neighbourhood of each zero of diameter less than the minimum separation of $q_m$th roots. Their union meets each $q_m$-orbit in at most $h$ points. The $p_m$-average of $|D_1|^2$ on each orbit is therefore at least a fixed $\epsilon>0$, by compactness off the neighbourhoods.
+
+For $N\ge m$ each $q_N$-orbit splits into $q_m$-orbits. The factors of $H_N$ after $H_m$ are constant on each such orbit by~\eqref{place}. Hence the lower bound $\epsilon$ holds also for the $p_N$-average. The ratio in the lemma is at most $\epsilon^{-1}\|D_1\|_\infty^2\gamma^{\lfloor(N-1)/3\rfloor}$.
+\end{proof}
+
+\section{Converting the polynomial identity to spectral mass}
+Take a weak limit $\mu$ of the squared moduli of the first $J$ signs' Fourier polynomial divided by $J$, against normalized circle measure. This is a probability. The cap gives the moment hypothesis of \cite[Theorem 19.1]{Singh} by averaging squared geometric sums over lengths. Thus $\mu$ is atomless and there is a compact set $F$ of positive $\mu$-measure such that its distinct dyadic rotations are disjoint. This is the fixed-prime transversal theorem, whose relation to work of Cinna Davis is explained in \cite{Singh}.
+
+Fix $N\ge1$ and let $q=q_N$. Write $Z(z)=(z^{L_{N,i}}-1)_i$. For any $\omega^q=1$,
+\[
+             P_N(\omega z)=\sum_{r=0}^{q-1}(\omega z)^r P_N^r(z^q).
+\]
+The rank-two statement of Section 1 shows that all these columns and $Z$ together have rank at most two over $\Q(\zeta_q)(z)$ with $\zeta_q$ a primitive $q$th root, since $Z$ is the same for each rotation. Taking the difference of the $B,C$ entries kills $Z$ and is nonzero on $P_N$. Therefore
+\begin{equation}\label{cross}
+        D_N(\omega z)P_N(z)-D_N(z)P_N(\omega z)=c(z)Z(z)
+\end{equation}
+for a rational function $c$ depending on $N,\omega$.
+
+For the first $J$ signs discard the fixed initial untiled segment at this level and the last incomplete tile. Translate the remaining string to start at zero, and write $S_J$ for its sign polynomial. For fixed $N$, the discarded pieces have bounded length and the normalized squared polynomials have the same weak limit by Cauchy--Schwarz. Every retained tile begins at a multiple of $q$. Multiplying~\eqref{cross} by the corresponding starting powers and summing gives
+\[
+ D_N(\omega z) S_J(z)-D_N(z)S_J(\omega z)
+                    =c(z)(z^{l_J}-1),
+\]
+where $l_J$ is the retained length. The right side is bounded uniformly in $J$ away from the finitely many poles. On any compact set avoiding them divide by $\sqrt J$ and compare squared moduli using Cauchy--Schwarz. The resulting measure identity holds on the whole circle by absence of atoms. With $\mu_\omega(E)=\mu(\omega E)$ it is
+\[
+                 |D_N(\omega z)|^2\,d\mu(z)=|D_N(z)|^2\,d\mu_\omega(z).
+\]
+Sum in $\omega$, divide by the nonvanishing denominator for large $N$, and integrate over $F$. By Lemma~\ref{spread},
+\[
+           0<\mu(F)\le o(1)\sum_{\omega^q=1}\mu(\omega F)\le o(1).
+\]
+This contradiction proves Theorem~\ref{main}.
+
+The proof uses the exact two-term factor in~\eqref{bin}. When more letters change, the analogous polynomial can have many terms. The separation of subset sums and the estimate in consecutive triples would then need replacements.
+
+\begin{thebibliography}{3}
+\bibitem{Three} \href{Three.pdf}{A branching argument for three growing words}.
+\bibitem{Torsion} \href{Torsion.pdf}{A polynomial test on every sampled word}.
+\bibitem{Singh} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Hexagon 2612.09297v1 (2026).
+\end{thebibliography}
+\end{document}

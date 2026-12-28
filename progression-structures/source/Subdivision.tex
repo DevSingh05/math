@@ -1,0 +1,138 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
+\usepackage[letterpaper,top=1.09in,bottom=1.05in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Subdividing a nonuniform substitution at growth rate four}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Subdividing a nonuniform substitution]{Subdividing a nonuniform substitution at growth rate four}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+We extend the displacement test to substitutions of Perron root four with unequal image lengths. A finite test on pairs of subdivided states suffices. We enumerate every possible count matrix and check the resulting 10,855,611 ordered substitutions in two ways. Together with a parity argument, this rules out all primitive substitutions on three letters with growth rate strictly below $2+2\sqrt2$. The coding words of signs may have arbitrary positive lengths.
+\end{abstract}
+\maketitle
+\section{A finite test}
+Use the hypotheses on a covered signing and its coded primitive three-letter substitution $\tau$ from \cite{Three}. Assume the Perron root is $4$. Write $M$ for the count matrix, new letters indexing rows, and $p$ for its positive integral right Perron vector with coprime entries.
+
+Suppose $D_x(d)\le C\sqrt d$. As in \cite{Three,Boundary}, the only remaining case has eigenvalues $4,\beta,0$, with $\beta=\pm2$. Here are the details for unequal lengths. The graph and sampling arguments of \cite{Three} force eventual rank two and $2^j\mid M^j L$ entrywise for the coding length column $L$. The other nonzero eigenvalue $\beta$ is integral of magnitude less than four. Diagonalization gives
+\[
+            M^j L=a4^j p+b\beta^j v\qquad(j\ge1)
+\]
+with $a>0,b$ rational and $v$ a primitive integer right eigenvector for $\beta$. If $b=0$, the common divisor of the lengths grows by powers of four with fixed length quotients $p_i$, contrary to the aligned-block theorem in \cite{Singh}. Otherwise clearing denominators shows $\beta$ is even. Moreover
+\begin{equation}\label{parity}
+                       v\equiv K\pmod2,
+\end{equation}
+where $K$ is a primitive integral generator of $\ker M$. Indeed, after dividing $M^jL$ by its gcd, the residue modulo two is eventually $v\bmod2$, because the first term has strictly larger two-adic valuation than the second for large $j$. By the sampling argument in \cite{Three}, the normalized column is congruent to a nonzero-modulo-two sample column in $\ker M$.
+
+
+Replace each letter $i$ by a string of states $(i,0),\ldots,(i,p_i-1)$, a map denoted by $E$. Since $Mp=4p$, the word $E(\tau(i))$ has length $4p_i$. Denote by $\sigma(i,t)$ its successive block of four beginning at index $4t$. This gives a four-uniform substitution with $\sigma E=E\tau$. It is primitive. Indeed, for some fixed $k$ every $E\tau^k(j)$ contains every state, and every $\sigma^n(i,t)$ is a length-$4^n$ interval in $E\tau^n(i)$. For large $n$ this interval must contain one complete such $k$-block.
+
+Assign rational heights $x_{i,0}=0$, $x_{i,p_i}=v_i$. For $0<t<p_i$ consider the cut at $4t$ inside $E\tau(i)$, with next state $(j,s)$. Write $c_{i,t}$ for the sum of $v$ over complete letters before the cut. Solve
+\[
+                \beta x_{i,t}=c_{i,t}+x_{j,s}.
+\]
+The right sides divided by $\beta$ define a contraction of factor $1/2$ in the sup norm on the interior coordinates. The unique solution is rational by linear algebra. Let $V(i,t)=x_{i,t+1}-x_{i,t}$. By telescoping, the sum of $V$ over the states in $E(i)$ is $v_i$, and its sum over $\sigma(i,t)$ is $\beta V(i,t)$. The latter uses $Mv=\beta v$ at the final endpoint.
+
+Begin with all unordered pairs of distinct states of equal $V$-value. Repeatedly discard a pair if for some digit $s=0,1,2,3$ its two children at index $s$ coincide or their pair is absent. This finite test passes if no pairs remain.
+
+\begin{theorem}
+If the test passes, no covered signing obeys the square-root bound.
+\end{theorem}
+\begin{proof}
+We give the changes needed in the displacement argument of \cite{Boundary}. Clear denominators, including the denominators of $bV$, to obtain
+\[
+       H M^{2n}L=Aq^2p+q B v,\qquad q=4^n,\quad
+       A,H\in\Z_{>0},\quad B\in\Z\setminus\{0\},\quad W=BV\in\Z^{\sum_i p_i}.
+\]
+Use the primitive constant-length substitution $\sigma$ and its invariant letter law $\pi$ on two-sided state sequences. Every state sequence can be parsed into consecutive $E(i)$, allowing end fragments on finite windows. The states mark their own positions. In particular any fixed original-letter word has frequencies obtained from state frequencies by counting occurrences at states $(i,0)$ and dividing by the positive frequency $r$ of these starting states.
+
+
+For a legal state sequence $y$ starting at a letter boundary let $D_j$ denote the signed sums of $W$ as in \cite{Boundary}. Use $u_j=Aqj+D_j$ for the return positions, but use in $R_i$ \emph{only} the positions where $y_j=(i,0)$. End the segment at a complete letter boundary $J$. Indeed between consecutive starts of letters the difference of $q u_j$ is precisely $H$ times the corresponding coded level-$2n$ word length. Thus the coded Fourier polynomial at $Ht$ is still $\sum_iP_i(Ht)R_i(qt)$, with total length comparable to $Jq^2$. This does not require cutting any coded sign word into pieces.
+
+The weak limit $\sigma_q$ of $J^{-1}\sum_i|R_i(s)|^2ds$ now has mass $r$. As before $\sigma_q\to r\,ds$, and the pushforward by $Aq$ tends to the sum $\omega$ of spectral measures of $\mathbf 1_{\{y_0=(i,0),z=0\}}$ in the displacement system with increments $W$. Indeed, for fixed $k$ a difference $Aqk$ must come from $k$ states and displacement zero. The compact dyadic transversal argument of \cite[Section 3]{Boundary} is unchanged, since the coded polynomials have norm $O(q^{3/2})$ and the same sign correlations result from any fixed level by uniform word frequencies. It forces $\omega$ to have a nonzero absolutely continuous component.
+
+To see the contradiction, use the weak limit of powers in \cite[Section 4]{Boundary} with $\sigma$ in place of the uniform substitution, digits $0,\ldots,3$, and height multiplier $\beta$ in place of $4$. The prefix bound is now $O(2^j)$ on a $4^j$-word. A state outside a fixed bounded height region escapes by a factor of at least $3/2$ per step, since $|\beta|=2$. In any closed subset in the bounded region, digit zero still forces height zero, and digit three forces equal $W$-values by iteration. Outside agreement the remaining pairs would therefore be a nonempty set of distinct equal-value pairs closed under every digit, forbidden by the test. Thus the same weak convergence to a positive scalar multiple of the identity proves singularity.
+\end{proof}
+
+\section{Examples and finite verification}
+For example take
+\[
+          a\mapsto aac,\qquad b\mapsto bbc,\qquad c\mapsto abccba.
+\]
+Here $p=(1,1,2)^\top$, $v=(-1,1,0)^\top$, $\beta=2$. The four state images in order are $aac_0c_1$, $bbc_0c_1$, $abc_0c_1$, $c_0c_1ba$. The heights give state increments $-1,1,0,0$, so the sole pair $c_0,c_1$ is discarded at digit zero.
+
+
+\begin{theorem}[Full enumeration]\label{four}
+Every primitive substitution on three letters with Perron root four fails the square-root bound, for every coding by nonempty sign words. The lengths of its substitution images need not be equal or bounded by four.
+\end{theorem}
+
+\begin{proof}
+We explain how to enumerate \emph{all} necessary matrices, then how to certify all orderings using integer arithmetic. We do not need to filter by the additional parity obstruction~\eqref{parity}.
+
+\paragraph{Why there are at most 24 states.}
+Let $p,q$ be primitive positive integral right and left Perron vectors. The matrix $\operatorname{adj}(4I-M)$ has rank one, columns in the right kernel and rows in the left kernel. Hence it equals $h p q^\top$ with $h$ an integer, by primitivity of the two integral vectors. Its trace is the derivative of the characteristic polynomial at four. Therefore
+\[
+      h q^\top p=4(4-\beta)\in\{8,24\}.
+\]
+In particular $h$ is positive and $\sum_i p_i\le24$.
+
+\paragraph{The matrix list.}
+Relabel the letters in nondecreasing order of $p_i$, keeping ties unrestricted. The program \texttt{CheckPerron.py} takes each coprime positive triple with sum at most 24 and enumerates all triples of nonnegative integer rows with $Mp=4p$. It checks $\operatorname{tr}M=4+\beta$ and $\operatorname{tr}(M^2)=20$. The two further eigenvalues then have sum $\beta$ and product zero. The test for primitivity is positivity of $M^2-\beta M$. For a primitive matrix this is $4(4-\beta)$ times the Perron projection. Conversely positivity forces strong connectivity, and the positive trace supplies a loop.
+
+The program verifies the supplied list \texttt{AllCases.txt}, including the primitive eigenvectors and the number of orderings in each case. That number is the product of the three multinomial coefficients. Distinct orderings within each row are enumerated by successive lexicographic permutations of its sorted multiset. This convention is exhaustive and need not count a single representative per relabelling.
+
+\paragraph{Checking the pairs.}
+Any certified superset of the equal pairs suffices if repeated discards leave no pairs. The first implementation, \texttt{Displacement.cpp}, starts the height iteration at zero. Let $M_0$ be the largest absolute prefix cost $|c_{i,t}|$. The fixed point has sup norm at most $M_0$, and after 27 iterations the error is at most $2^{-27}M_0$. Multiply all iterates by $\beta^{27}$ using integer arithmetic, with the corresponding power at every intermediate step. The final height error in these units is at most $M_0$. The difference of two state increments therefore has error at most $4M_0$. Retain every distinct pair whose computed difference in absolute value is at most this amount. Bounds $M_0,|v_i|<10^5$ are checked in the code. Even $4\cdot10^5\cdot 2^{27}<2^{46}$, so signed 64-bit arithmetic suffices.
+
+The second implementation, \texttt{Independent.cpp}, solves the height equations modulo $1\,000\,000\,007$. A cycle of length $k$ in the successor graph introduces a denominator $\beta^k-1$, and along any path only powers of $\beta$ are needed in addition. For $1\le k\le24$ all these factors are units modulo the chosen prime. The code verifies the inverses. Equality of rational increments implies equality after reduction. Thus this test also starts with a superset of the true pairs.
+
+Both implementations test all the orderings below, with no preliminary elimination by parity or any choice of seed words.
+\[
+\begin{array}{rrrr}
+\toprule
+ \max_i p_i &\text{Matrices}&\text{Orderings tested}&\text{Nonempty final sets}\\
+\midrule
+ 1 &108&31\,980&0\\
+ 2\text{ to }4&193&437\,024&0\\
+ 5\text{ to }8&40&4\,069\,994&0\\
+ 9\text{ to }15&24&6\,316\,613&0\\
+ \text{Total}&365&10\,855\,611&0\\
+\bottomrule
+\end{array}
+\]
+No larger maximum occurs. This completes the finite test and proves the theorem using the preceding displacement argument.
+\end{proof}
+
+\section{The resulting growth threshold}
+\begin{theorem}\label{threshold}
+Let $\tau$ be a primitive substitution on three letters of Perron root
+\[
+                        \lambda<2+2\sqrt2 .
+\]
+For any three nonempty sign words used to code the letters, every covered signing has $\limsup_{d\to\infty}D_x(d)/\sqrt d=\infty$.
+\end{theorem}
+\begin{proof}
+The case $\lambda<4$ is proved in \cite{Three}, and $\lambda=4$ is Theorem~\ref{four}. Suppose a square-root bound holds with $4<\lambda<2+2\sqrt2$. The rank-two reduction of \cite{Three} again applies. In particular $\alpha=\lambda/2$ is an algebraic integer of degree at most two by the integral lattice generated by $M^nL/2^n$. Since $2<\alpha<1+\sqrt2$, it must be quadratic. Let $\gamma$ be its conjugate, with $|\gamma|<\alpha$. The trace $t=\alpha+\gamma$ and norm $m=\alpha\gamma=\alpha(t-\alpha)$ are integers. We have $1\le t\le4$. For $t=2,3,4$ the norm belongs respectively to $(-1,0),(1,2),(3,4)$, all impossible. For $t=1$ we have $-4<m<-2$, so $m=-3$.
+
+The integer columns $z_n=M^n L/2^n$ satisfy $z_{n+2}=z_{n+1}+3z_n$ from $n=1$ on. The minimum 2-adic valuation of each column is nondecreasing by gcd doubling. It cannot rise since the recurrence is reversible modulo powers of two. Divide each column by this common power of two. The resulting nonzero parity vector is independent of $n$, being congruent to the primitive generator of $\ker M$ as in \cite{Three}. This contradicts the recurrence modulo two. Finally any uniform bound beyond a fixed minimum step extends to all steps by splitting progressions as in \cite{Two}.
+\end{proof}
+
+\paragraph{Scope.}
+The equality case $2+2\sqrt2$ is addressed separately for images of size at most ten in \href{Five.pdf}{Five-letter images}. The finite checks use ordinary integer programs. The companion Lean file \texttt{Threshold.lean} checks the trace and norm calculation, the odd-coordinate contradiction and the error margins. The enumeration and the spectral argument are written and computational inputs.
+
+\begin{thebibliography}{4}
+\bibitem{Two} \href{TwoWords.pdf}{Two growing words cannot give square-root discrepancy under bounded substitutions}. Companion research draft.
+\bibitem{Boundary} \href{Boundary.pdf}{At the growth rate four}. Companion research draft.
+\bibitem{Three} \href{Three.pdf}{A branching argument for three growing words}. Companion research draft.
+\bibitem{Singh} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Hexagon 2612.09297v1 (2026).
+\end{thebibliography}
+\end{document}

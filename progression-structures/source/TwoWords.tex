@@ -1,0 +1,161 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Two growing words}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\title[Two growing words]{Two growing words cannot give square-root discrepancy under bounded substitutions}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+A construction keeps two words at a time and replaces each by a bounded number of copies of the current words, in any order. If both words grow, every signing tiled at every level has unbounded progression discrepancy after division by the square root of the step. The key is an exact integer identity between successive singular count matrices, however far apart they occur. It also forces a quantitative cost for constructions with unbounded substitution sizes. We use the aligned-block estimate for a fixed finite set of primes from an earlier paper of Dev Pratap Singh.
+\end{abstract}
+\maketitle
+
+\section{The class of constructions}
+Start with two nonempty sign words. At each step each new word is a nonempty concatenation of the two current words. Write \(W_{n,i}\) for the word of label \(i\in\{0,1\}\) at level \(n\), and let \(M_n\) count the old labels in the two new words, one row for each new word. Suppose the shorter length tends to infinity. A signing \(x\) is covered if it admits a tiling at each level, allowing a finite discarded prefix in the one-sided case. These tilings may be chosen independently. Write \(D_x(q)\) for the supremum of the absolute sums on finite arithmetic progressions of step \(q\).
+
+\begin{theorem}\label{main} If each new word uses at most \(B\) old words, every covered signing satisfies
+\[
+                         \limsup_{q\to\infty} D_x(q)/\sqrt q=\infty .
+\]
+In fact, fix a hierarchy, $C>0$ and an integer minimum step $d_0\ge1$. For some $H,h$, every length-$H$ factor of any concatenation at a level $m\ge h$ contains a progression of step $d\ge d_0$ with absolute sum greater than $C\sqrt d$.
+\end{theorem}
+The list of substitutions is arbitrary. For context on varying substitutions see Durand \cite{Durand} and Bufetov and Solomyak \cite{BS}.
+
+\section{A common divisor forces exact cancellation}
+
+For now assume only \(D_x(q)<\infty\) for every \(q\), with no bound on the size of a substitution. Every word at every level occurs in \(x\). Indeed, a tiling using just one label on a right tail would give a periodic tail, contradicting finiteness at its period. Also, for each fixed level, every sufficiently high word contains both labels in its prescribed decomposition over that level. Otherwise arbitrarily high words would be unbounded powers of one of two fixed words. A power \(V^k\) in \(x\) gives \(D_x(|V|)\ge k\) by reading its first sign in each copy.
+
+Fix a level \(n\) and any common divisor \(g\) of the two lengths there. All later lengths are multiples of \(g\). For \(m\ge n\) form the column
+\[
+       s_{m,i}=\sum_{0\le j<|W_{m,i}|/g}(W_{m,i})_{jg},
+       \qquad i=0,1,
+\]
+using zero-based indexing. At every concatenation the offsets are multiples of \(g\), so \(s_{m+1}=M_ms_m\).
+
+\begin{lemma} For this fixed \(g\), both entries of \(s_m\) vanish for all sufficiently large \(m\).
+
+\end{lemma}\begin{proof} In each word take the least and greatest partial sums of its sampled signs, including the empty and full sums. Their difference is the absolute sum on a progression in \(x\), hence an integer at most \(D_x(g)\). Let \(R\) be the largest such difference among all the words at levels \(m\ge n\). Choose a word attaining \(R\). At some higher level \(h\) both words contain this word in their prescribed decomposition. Each therefore has the same difference \(R\).
+
+Write \(b_i\) for the least partial sum in \(W_{h,i}\). In a higher word, any copy of \(W_{h,i}\) entered at partial sum \(a\) contributes the interval of extrema
+\([a+b_i,a+b_i+R]\). It lies in the interval of extrema of the whole word, which has width at most \(R\), so the two intervals coincide. Comparing the left endpoints for successive labels \(i,k\) gives
+\[
+                            b_k=b_i-s_{h,i}.
+\]
+Take five successive labels $a,b,c,d,e$ with $b\ne d$ in a later decomposition over level $h$. Such a segment exists since otherwise every interior would be two-periodic. These paths have unbounded lengths, so a fixed pair of tiles would occur together in arbitrarily high powers.
+
+If $b_0\ne b_1$, the equation gives at most one successor per label. In a path on two labels following such a rule the second and fourth labels coincide, since after one step the path lies on a cycle of length one or two. Thus $b_0=b_1$. Both labels have successors in the segment. This forces $s_{h,0}=s_{h,1}=0$, and the recursion proves the lemma.
+\end{proof}
+
+Take \(g\) to be the greatest common divisor at the starting level. At least one of the two lengths divided by \(g\) is odd. Its sampled sum is odd, so \(s_n\ne0\). By the lemma a later product of the matrices kills this nonzero column. Thus \emph{infinitely many of the ordinary count matrices are singular}, even when substitutions have unbounded size.
+
+\section{An integer identity across the gap}
+
+Let $B_n$ be the maximum row sum of $M_n$, for now allowed to vary. Mark each level \(n_j\) produced by a singular matrix, so \(\det M_{n_j-1}=0\). Write its length column as \(g_j u_j\), where \(g_j\) is the greatest common divisor and the entries of \(u_j\) are coprime. The nonzero rows of the singular matrix are \(a_0v,a_1v\) for a primitive nonnegative integer row \(v\) and positive integers $a_i\le B_{n_j-1}$. With $c_j=\gcd(a_0,a_1)$, the content of the matrix, we have
+\[
+       M_{n_j-1}=c_j u_j v_j^\top,\qquad
+       U_j:=\max_i (u_j)_i,\qquad c_jU_j\le B_{n_j-1},
+\]
+where $v_j^\top$ denotes the primitive row. Indeed the ratios of the new lengths are exactly the ratios of the multipliers. Also \(g_j\) is at least the shorter length at level \(n_j-1\), so \(g_j\to\infty\).
+
+Fix consecutive marked levels \(n=n_j\) and \(n'=n_{j+1}\), abbreviating their length columns as \(gu\) and \(g'u'\). Write
+\[
+       A=M_{n'-1}P,\qquad P=M_{n'-2}\cdots M_n,
+\]
+where an empty product is the identity. All factors of \(P\) are nonsingular. Divisibility persists under concatenation, so \(t=g'/g\) is an integer and \(Au=t u'\).
+
+For the sample at step \(g\), put \(s=s_n\). We have \(s\ne0\) and \(|s_i|\le u_i\). In fact \(As=0\). The two rows of \(A\) are positive multiples of a common row. If \(As\ne0\), the two sampled sums at level \(n'\) have the same strict sign. Starting at a boundary in a level-\(n'\) tiling of \(x\) and taking the step-\(g\) progression through successively more whole tiles would give unbounded sums. Since a zero sum of signs has even length, both entries of \(tu'\) are even. Thus \(2\mid t\), a conclusion valid even without the size bound.
+
+It follows that \(s,u\) are linearly independent over the rationals, since \(As=0\) and \(Au\ne0\). Put $\Delta_j=\det[s,u]$. Then
+\[
+                  0<|\Delta_j|=|\det[s,u]|\le 2u_0u_1\le 2U_j^2 .
+\]
+Put $c=c_{j+1}$, $v=v_{j+1}$. For an integral column $w$ with $v^\top w=1$, we have the exact relation
+\begin{equation}\label{id}
+ \boxed{\displaystyle c\,\det(P)\,\Delta_j=t\det[Ps,w].}
+\end{equation}
+Indeed, $v^\top Ps=0$ and $c v^\top Pu=t$. Expand $\det[Ps,Pu]$ after writing $Pu=(v^\top Pu)w+y$ with $y$ in the one-dimensional kernel of $v^\top$.
+
+If $B_n\le B$ everywhere, every prime in $t$ is at most $2B^2$. Apart from $\Delta_j$, the factors on the left of~\eqref{id} are $c\le B$ and nonzero integer determinants of size at most $B^2$. The number of these factors is irrelevant. Thus all $g_j$ are supported on the single finite set of primes dividing $g_1$ or at most $2B^2$.
+
+\section{The contradiction and its local form}
+We use the following previously proved result, specialized to exact blocks.
+\begin{quote}
+If $D_x(d)\le C\sqrt d$ for every $d$ and $S$ is a fixed finite set of primes, there exists $\eta=\eta(x,C,S)>0$ such that for every $S$-supported $q$ and every nonnegative origin, the consecutive aligned blocks of length $q$ starting there include at least $\eta\sqrt q$ distinct words \cite[Corollary 19.2]{Singh}.
+\end{quote}
+The uniformity over the origin matters here. Apply this with $q=g_j$ at a boundary of a level-$n_j$ tiling. Every aligned block lies in a single tile. Both tiles together supply at most $2U_j\le2B$ distinct blocks, while $g_j\to\infty$. This is impossible. A bound imposed only for $d\ge d_0$ would extend to all $d$ with constant $C d_0^{3/2}$ by splitting each progression into $d_0$ progressions of step $d_0d$.
+
+If the finite assertion of Theorem~\ref{main} failed, for every $r$ there would be a length-$r$ factor from a level at least $r$ obeying the bound for all $d\ge d_0$. Take a subsequence converging on every fixed prefix to an infinite sign sequence. It inherits those bounds. At each fixed lower level the factors sit in concatenations of the two lower words. Pass to a further subsequence to fix the initial offset and successively every label. After a finite initial fragment the limit is tiled at that level. This works independently for every lower level and contradicts the first assertion.
+
+\begin{corollary}\label{edits}
+For these $h,H$, turning any length-$N$ factor from level at least $h$ into a word meeting the bound for $d\ge d_0$ costs at least $\lfloor N/H\rfloor$ single-sign substitutions, insertions or deletions.
+\end{corollary}
+\begin{proof}
+Take disjoint consecutive length-$H$ blocks. Each must suffer a change of an original sign or an insertion in its interior. Otherwise it persists intact, with its violating progression translated by an integer. One edit can damage at most one of the disjoint interiors or their original signs.
+\end{proof}
+
+\section{How large must the exceptional substitutions be?}
+The determinant identity controls prime powers too. It gives a necessary condition even when no single $B$ bounds all substitutions.
+
+\begin{theorem}\label{cost}
+If a covered signing satisfies $D_x(d)\le C\sqrt d$, then for each fixed $B\ge2$ and all marks $n_m$,
+\[
+ \frac13\log g_m\ \le\
+        \sum_{\substack{0\le n<n_m\\ B_n>B}}\log(2B_n^2)+O(1).
+\]
+The additive constant can depend on the hierarchy, $x,C$ and $B$.
+\end{theorem}
+\begin{proof}
+Let $R(a)$ be the part of $|a|$ supported on primes larger than $2B^2$, for $a\ne0$. Write $r=R(g_m)$ and $q=g_m/r$. The aligned-block estimate applied to $q$ gives $\eta\sqrt q\le 2r U_m$. Thus
+\[
+             g_m^{1/3}\ll r U_m^{2/3}.
+\]
+On the other hand, applying $R$ to the divisibility in~\eqref{id} and multiplying gives
+\[
+  r\ \le\ R(g_1)
+       \prod_{j<m} R(\Delta_j)R(c_{j+1})
+       \prod_{\substack{n_1\le n<n_m\\\det M_n\ne0}} R(\det M_n).
+\]
+Collect factors by transition. A nonsingular transition contributes at most $B_n^2$ and contributes one when $B_n\le B$. At a singular transition $n=n_j-1$ with $j<m$, the charge is at most $R(c_j)R(\Delta_j)\le2c_jU_j^2\le2B_n^2$, again one when $B_n\le B$. At the last mark combine $R(c_m)$ with $U_m^{2/3}$ at cost at most $B_{n_m-1}$, absorbed into the constant if at most $B$. Taking logarithms proves the assertion.
+\end{proof}
+
+This excludes, for example, any directive sequence with $\liminf_n (\log L_n)/n>0$ and
+\[
+ \lim_{B\to\infty}\limsup_{N\to\infty}
+       \frac1N\sum_{n<N,\ B_n>B}\log(2B_n^2)=0,
+ \qquad L_n=\min_i |W_{n,i}|.
+\]
+Here $g_m\ge L_{n_m-1}$ and one first takes a sufficiently large fixed $B$. The local and edit conclusions follow by the same compactness argument.
+
+\begin{corollary}
+For any stationary ergodic law on the substitutions with $\E\log B_0<\infty$, almost surely every growing hierarchy from that list satisfies the conclusion of Theorem~\ref{main}, for all choices of seed words.
+\end{corollary}
+\begin{proof}
+The ergodic theorem gives the tail condition simultaneously for every integer $B$. Almost surely each initial finite list has positive cylinder probability, and each such list occurs with its asymptotic frequency. These are countably many assertions. If the hierarchy grows, some initial list of length $k$ builds both final words from at least two seed tiles, since the minimum final length eventually exceeds the longest seed. Every occurrence of this list doubles the current minimum length. Greedily keeping disjoint occurrences preserves at least a $1/k$ fraction, and other transitions never decrease the minimum. This gives positive exponential growth.
+\end{proof}
+
+The proof makes essential use of two labels. With more labels, different successors can share a minimum partial sum. Even if the sampled column is killed, the count product may still have rank greater than one. The companion note \href{Three.pdf}{\emph{A branching argument for three growing words}} treats a further class using the graph of tile boundaries. The general question remains open.
+
+\begin{thebibliography}{3}
+\bibitem{BS} A. Bufetov and B. Solomyak, \href{https://arxiv.org/abs/1802.04783}{A spectral cocycle for substitution systems and translation flows}.
+\bibitem{Durand} F. Durand, \href{https://arxiv.org/abs/0808.0868}{Corrigendum and addendum to \emph{Linearly recurrent subshifts have a finite number of non-periodic factors}}.
+\bibitem{Singh} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Hexagon 2612.09297v1 (2026).
+\end{thebibliography}
+\end{document}

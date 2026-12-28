@@ -1,0 +1,155 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Excluding singular directions by 2-adic limits}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\title[Singular directions]{A 2-adic limit excludes every singular direction}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+Suppose a primitive substitution on three letters has a rank-two count matrix with stable image, and all letter endpoints are identified. If every individual progression discrepancy is finite, then no accumulation point of the primitive length columns in the 2-adic topology can give a singular prefix matrix as a formal power series at one. Combined with the exceptional-orbit theorem, this excludes every substitution for which the two nonzero eigenvalues have the same 2-adic valuation. In particular the growth rate $2+2\sqrt2$ is excluded with no bound on image sizes. We also give an upper bound on the order of the determinant in the remaining cases.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Use the setup of \cite{Three,Orbits,Torsion}. A primitive substitution on three letters has count matrix $M$, with images as rows, and three nonempty sign-word seeds. Its length columns are $L_n=M^n L_0$. Suppose an infinite signing $x$ is tiled at every level, allowing a finite discarded prefix at each level. Write $D_x(d)$ for the supremum of absolute sums over finite progressions of step $d$.
+
+Assume that $V=\operatorname{im}_{\mathbb Q} M$ has dimension two and the restriction $A=M|_V$ is invertible. Let $T,D$ be the trace and determinant of $A$. These are integers. Assume also that all letter endpoints belong to one class after identifying the right end of $i$ with the left end of $j$ for every legal adjacency $ij$. The companion \cite{Three} reduces the square-root bound to these cases. Write $g_n=\gcd(L_n)$ and $u_n=L_n/g_n$, and let $K$ be a primitive integral generator of $\ker M$. Normalize $v_2(2)=1$ and set $v_2(0)=+\infty$.
+
+\begin{theorem}\label{main}
+If $v_2(D)\le 2v_2(T)$, then $D_x(d)=\infty$ for at least one $d$.
+\end{theorem}
+
+The special rate $2+2\sqrt2$ gives $T=4,D=-4$. For this rate the earlier graph reduction and the theorem together exclude the square-root bound for every primitive three-letter rule, with no size cutoff. The stronger conclusion about a single fixed step uses the stated rank and endpoint assumptions. The criterion includes every $D$ with exact valuation two when $T$ is even. It also includes $T=4,D=-8$, since $3<4$. Equivalently the two nonzero eigenvalues have equal valuation in the algebraic closure of the 2-adic field. Indeed unequal valuations give the smaller valuation as that of the sum, while equal valuations give at least that much.
+
+For a 2-adic column $u$ and $X=1+Y$ use the prefix matrix
+\[
+ B(u,X)_{ij}=\sum_{a:\tau(i)_a=j} X^{e_a^\top u},
+ \qquad Q(u,X)_i=\frac{X^{u_i}-1}{X-1}.
+\]
+Here $e_a$ counts the labels strictly preceding position $a$ in image $\tau(i)$. The powers are binomial series in $\Z_2[[Y]]$, with each coefficient continuous in $u$. We suppress $X$ in $Q$. Telescoping gives $B(u,X)Q(u)=Q(Mu)$.
+
+\section{Vanishing to every order}
+Assume all $D_x(d)$ are finite. We recall the sample consequences of \cite{Three,Torsion}. Each level-$n$ tile sampled at spacing $g_n$ and any fixed offset $0\le a<g_n$ has a sum. The column of those sums belongs to $\ker M$ because high products kill it and $\ker M^j=\ker M$ for all positive $j$. Its reduction modulo two is $u_n\bmod2$, which is nonzero. Thus it is an odd multiple of $K$. At the next level all three sums at the same spacing and offset are zero. Consequently $2g_n\mid g_{n+1}$ for every $n$. For $n\ge1$ the ratio divides $|D|$ since $(TI-M)Mu_n=Du_n$.
+
+Put $u=u_n$ and let $P$ be the column of the three sign polynomials sampled at offset zero and spacing $g_n$, indexing from zero. Put
+\[
+   B_j(u)=B(M^{j-1}u,X)\cdots B(u,X),\qquad B_0(u)=I.
+\]
+The column $B_j(u)P$ consists of the sign polynomials at the same spacing and offset $j$ levels later. Also $B_j(u)Q(u)=Q(M^j u)$.
+
+\begin{lemma}\label{tay}
+For every integer $r\ge1$,
+\[
+                  B_r(u)P\wedge Q(M^ru)\equiv0\pmod {Y^r}.
+\]
+\end{lemma}
+\begin{proof}
+As in \cite{Five}, choose any prime $p>r+1$ with $p\nmid D$. The one-vertex argument \cite[Section 2]{Torsion} at spacing $pg_n$ shows that for all sufficiently large $j$, $B_j(u)P$ modulo $X^p-1$ equals a common polynomial multiple of $(X-1)Q(M^ju)$. Indeed each full residue sum is the difference of two translated boundary minima and summation against the powers of $X$ yields this identity. Hence the indicated wedge at level $j$ eventually vanishes modulo $Y^p$ over $\mathbb F_p$.
+
+The constant matrix driving these wedges is $\bigwedge^2 M$, of rank one and nonzero eigenvalue $D$ modulo $p$. Its eventual kernel is its kernel. The constant coefficient thus vanishes at all depths $j\ge1$. Inductively, once the lower coefficients vanish at all depths $j\ge k$, the coefficient of degree $k$ evolves by the constant matrix alone. Eventual vanishing forces its vanishing at every depth $j\ge k+1$. Apply this through degree $r-1$. The result holds for infinitely many primes, hence over the integers.
+\end{proof}
+
+\section{A singular limit is impossible}
+\begin{lemma}\label{limit}
+For each 2-adic accumulation point $w$ of the sequence $u_n$, the determinant $\det B(w,1+Y)$ is nonzero as a formal series.
+\end{lemma}
+\begin{proof}
+Take $n\to\infty$ along a subsequence with $u_n\to w$. Then $w$ has an odd coordinate and lies in $V\otimes\mathbb Q_2$. In particular $Mw\ne0$. After further extraction the corresponding columns $P$ converge coefficientwise in $\Z_2[[Y]]^3$ to a column $P_*$, by compactness and a diagonal argument. This step uses no quotient of series.
+
+Suppose that $\det B(w,X)$ vanishes identically. Write $B=B(w,X)$. Two independent columns at $Y=0$ span its image over $\mathbb Q_2[[Y]]$ since one of their two-row minors is a unit and the determinant vanishes. Their constant terms span $V\otimes\mathbb Q_2$. Therefore any nonzero wedge of vectors in this image has leading coefficient on the line $\bigwedge^2 V$ over $\mathbb Q_2$.
+
+It follows that
+\[
+                        BP_*\wedge Q(Mw)=0 .
+\]
+Indeed $Q(Mw)=BQ(w)$, so a nonzero leading coefficient in this wedge would be multiplied by the nonzero scalar $D$ at every subsequent depth. But Lemma~\ref{tay} passes coefficientwise to the limit for each fixed $r$ and forces the order to tend to infinity.
+
+
+Let $a$ be the minimum valuation of the coordinates of $Mw$, which is nonzero. Then $a\ge1$ and $a=v_2(g_{n+1}/g_n)$ eventually along this subsequence. Write $d=2^a$, $J=X^d-1$ and $b=Mw/d\in\Z_2^3$. At least one coordinate of $b$ is odd.
+
+The column $B_2(w)P_*$ is divisible by $J$ in $\Lambda=\Z_2[[Y]]$. Indeed the residue sums at level $n+2$ in every residue at physical spacing $g_{n+1}$ vanish. They therefore vanish at spacing $d g_n$, a divisor. Collect the coefficients of $B_2(u_n)P$ modulo $X^d-1$ to obtain exact divisibility in $\Z[X]$. Divisibility persists in the coefficientwise limit because $J\Lambda$ is the continuous image of the compact space $\Lambda$.
+
+For a 2-adic scalar $l$ put
+\[
+    R(l)=\frac{X^{dl}-1}{X^d-1}
+         =\sum_{k\ge1}\binom{l}{k}J^{k-1}\in\Lambda ,
+\]
+also applied coordinatewise to columns. Now $Q(Mw)=(J/Y)R(b)$. Since some entry of $R(b)$ has odd constant term, it is a unit. The zero wedge just proved thus gives $BP_*=\xi R(b)$ with $\xi\in\Lambda$. By telescoping and cancellation of $J$,
+\[
+                  B_2(w)P_*=\xi R(Mb).
+\]
+Reduce this identity modulo $J$. Its left side is zero while $R(Mb)\equiv Mb$. The column $Mb$ is nonzero by injectivity of $M$ on $V$. The quotient $\Lambda/J\Lambda$ is torsion free over $\Z_2$. Indeed if $2f=Jg$ then reducing modulo two gives $0=Y^d\bar g$, so $g$ is even and $f$ is divisible by $J$. Iteration handles every nonzero 2-adic scalar. Thus $J\mid\xi$.
+
+Consequently $J\mid BP_*$. But $P_*\equiv Q(w)\pmod 2$, since every sampled sign is odd and this identity passes to the coefficientwise limit. Hence
+\[
+          BP_*\equiv Q(Mw)=(J/Y)R(b)\pmod 2.
+\]
+The left side is divisible by $Y^d$ modulo two, while the right side has a coordinate of order exactly $d-1$. This contradiction proves the lemma.
+\end{proof}
+
+\section{The return to the past}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose all individual discrepancies are finite. By \cite[Theorem 2]{Orbits}, some past rational direction $[v]=[A^{-j}L_1]$ with $j\ge1$ is exceptional, so $\det B(v,X)=0$ identically as a Laurent polynomial for an integral generator $v$ of this line.
+
+Put $d=v_2(D)$ and $C=A^2/2^d$. Under our hypothesis the characteristic polynomial of $C$ has coefficients in $\Z_2$ and unit constant term since
+\[
+              \operatorname{tr} C=(T^2-2D)/2^d,
+       \qquad \det C=D^2/2^{2d}.
+\]
+Thus $C$ preserves a full 2-adic lattice bijectively. For example add the image under $C$ of any full lattice to that lattice and apply Cayley--Hamilton to both $C$ and $C^{-1}$. Reduction on this lattice modulo successively higher powers of two gives positive integers $k\to\infty$ with $C^k\to I$.
+
+The directions of $u_{1+2k-j}$ therefore tend to $[v]$ since those directions equal $[C^k A^{-j} L_1]$. Extract a subsequential limit $w$ of these primitive integral columns in $\Z_2^3$. It has an odd coordinate and lies on $[v]$, so $w=bv$ for a 2-adic unit $b$. The formal substitution $X\mapsto X^b$ preserves the exact cancellation of $\det B(v,X)$. This contradicts Lemma~\ref{limit}.
+\end{proof}
+
+The same proof excludes a singular limiting direction when the two valuations differ. What remains in that case is the possibility that the exceptional past line and the limiting 2-adic eigenline are distinct and the latter is nonsingular. None of these arguments assumes a bound on substitution image sizes.
+
+\section{The remaining determinant can have only a small order}
+There is a quantitative form that does not assume equal eigenvalue valuations. Retain the accumulation point $w$ in Lemma~\ref{limit} and the notation $d=2^a$, $b=Mw/d$. Let $a'$ be the minimum valuation of the coordinates of $Mb$. It is positive by gcd doubling one level later.
+
+\begin{theorem}\label{order}
+The order of $\det B(w,1+Y)$ at $Y=0$ is strictly less than $2^a a'$. In particular if the ratios $g_{n+1}/g_n$ have valuation one eventually, the determinant has a simple zero. In this case there is exactly one exceptional rational direction in the plane $V$.
+\end{theorem}
+\begin{proof}
+Suppose the order is at least $m=d a'$. Repeat the proof of Lemma~\ref{limit} with the two independent columns spanning the image modulo $Y^m$ over $\mathbb Q_2[[Y]]/(Y^m)$. The same two-row minor is a unit, and the same leading-coefficient argument rules out a nonzero wedge below degree $m$. Thus $BP_*\wedge Q(Mw)\equiv0\pmod{Y^m}$. Since $J/Y$ has nonzero constant coefficient, we may cancel it over this rational ring. With $i$ chosen so $b_i$ is odd, put $\xi=(BP_*)_i/R(b_i)$ in $\Lambda$. We have
+\[
+      BP_*=\xi R(b)+E,\qquad E\in Y^m\Lambda^3 .
+\]
+Moreover $BP_*\equiv(J/Y)R(b)\pmod2$, so $\xi\equiv J/Y\pmod2$ and in fact $E\in2Y^m\Lambda^3$. Apply the second prefix matrix. Modulo $J$ the left hand side becomes zero and the main term becomes $\xi Mb$. Since $Y^d\equiv0\pmod{(2,J)}$, the error lies in $(2^{a'+1},J)$ coordinatewise. Taking a coordinate of minimum valuation in $Mb$ and using the torsion freeness proved above gives $\xi\in(2,J)$. But $\xi\equiv Y^{d-1}\pmod2$, a contradiction.
+
+When $a=a'=1$ the order is exactly one because $M$ is singular. The coefficient of $Y$ is a rational linear form in the three original lengths, so it is nonzero on $V$ as a linear form. Every exceptional direction must lie in its kernel. The orbit theorem supplies at least one such direction and its kernel in the plane has dimension one.
+\end{proof}
+
+\paragraph{A derivative test at finite levels.}
+Here is a more precise condition when $a=1$. Let $l$ be a primitive left null vector of $M$. At any actual level $n\ge1$ such that $v_2(g_{n+1}/g_n)=1$ and the coordinates of $u_{n+1}\times K$ are not all divisible by four, one must have
+\[
+         v_2\big(l^\top B'(u_n,1)K\big)=v_2(l^\top K).
+\]
+The derivative is in $X$. To prove this, set $U=B(u_n,X)P$ and $d=U'(1)$. We have $U(1)=0$ and $U(-1)=2s'K$ with $s'$ odd. Indeed the two residue sums at spacing $2g_n$ are opposite odd multiples of $K$, each a sum of an odd number of such multiples at spacing $g_{n+1}$. The coefficient of $Y^2$ in $U$ is even since modulo two each coordinate is the geometric sum of even length $m$ and $\binom m3$ is even. Thus $d\equiv-s'K\pmod4$.
+
+Lemma~\ref{tay} at depth two, taking the linear coefficient, gives $Md\wedge M^2u_n=0$. Consequently $d=cK+b'u_{n+1}$ for rational scalars $c,b'$. Crossing with $u_{n+1}$ shows that $c+s'$ is divisible by two in $\Z_2$, by the hypothesis on the cross product and the known common parity. Hence $c$ is a 2-adic unit. Apply $l^\top$ to the derivative identity and use $P(1)=sK$ with $s$ odd to obtain the displayed test.
+
+\begin{thebibliography}{4}
+\bibitem{Three}\href{Three.pdf}{A branching argument for three growing words}.
+\bibitem{Orbits}\href{Orbits.pdf}{Exceptional seed lengths for substitutions on three letters}.
+\bibitem{Torsion}\href{Torsion.pdf}{A polynomial test on every sampled word}.
+\bibitem{Five}\href{Five.pdf}{Five-letter images and the first irrational growth rate}.
+\end{thebibliography}
+\end{document}

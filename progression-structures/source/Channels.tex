@@ -1,0 +1,420 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{18394B}
+\definecolor{teal}{HTML}{00665C}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Arithmetic restrictions on Gaussian channels in sign sequences}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\sffamily ARITHMETIC PROGRESSIONS}
+\rhead{\footnotesize\sffamily GAUSSIAN CHANNELS}
+\lfoot{\footnotesize\sffamily Dev Pratap Singh\quad/\quad Research notes for review}\rfoot{\thepage}
+\setlength{\parskip}{3pt}\setlength{\parindent}{13pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\md}[1]{\medskip\noindent\textbf{\color{teal}#1.} }
+\raggedbottom
+\begin{document}
+\noindent{\sffamily\small\color{teal} RESEARCH NOTE\quad /\quad 28 DECEMBER 2026}
+\par\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Arithmetic restrictions on Gaussian channels in sign sequences}\par
+\vspace{6pt}
+\noindent\textit{A restriction already visible in the second moments of ordinary intervals}
+
+Let $(G_i)_{i\in\Z}$ be a real, centred, stationary Gaussian process of variance one. Write $\rho(h)=\E G_0G_h$ and let $\sigma$ be its spectral probability on $\T=\R/\Z$. Let $Z$ be any independent random element. At each site choose an arbitrary measurable function with values in $\{-1,1\}$ and put
+\[
+                  X_i=F_i(G_i,Z),\qquad v_i=\E\Var(X_i\mid Z).
+\]
+The $F_i$ may vary freely. For example, $Z$ may give each of them access to an entire second process. The restriction is that only $G_i$ is read from the chosen Gaussian process at site $i$.
+
+\begin{thm}\label{main}
+Suppose that $\E(\sum_{i\in I}X_i)^2\le B$ for every finite interval $I$ of positive integers. Suppose also that
+\[
+                  \limsup_{N\to\infty} N^{-1}\sum_{i=1}^N v_i>0.
+\]
+Then $\sigma(\Q/\Z)=1$.
+\end{thm}
+In particular, for a continuous Gaussian spectrum, every set $\{i:v_i\ge\epsilon\}$ with $\epsilon>0$ has upper density zero. This remains true with any independent source of periodic phases. The result uses no rate of decay of the Gaussian correlations.
+
+\md{A finite estimate}
+Take independent $t,t'$ of law $\sigma$ and set $\Theta=t-t'$ on $\T$. Write $\dist{u}$ for distance to an integer. Put
+\[
+ r_h=\big(\E\dist{h\Theta}^2\big)^{1/2},\quad
+ \kappa_m=\min_{1\le h\le m}\E\dist{h\Theta},\qquad
+ \tau_m=\frac{\kappa_m}{\sqrt{1+m\kappa_m}}.
+\]
+If the interval hypothesis holds on $[1,N]$ and $N^{-1}\sum_{i=1}^Nv_i\ge v>0$, then
+\begin{equation}\label{budget}
+                  \sum_{2^j\le N/2,\ j\ge0} 2^j\tau_{2^j}\ll_v B.
+\end{equation}
+This will imply Theorem~\ref{main}. It also gives an entropy estimate. If $H_N(\sigma)$ denotes the entropy of $\sigma$ on the $N$ equal arcs, then
+\[
+       H_N(\sigma)\ll_v 1+B\log\big(e+(\log N)/B\big).
+\]
+In particular any fixed Gaussian channel of positive lower information dimension with mean conditional variance bounded below by a fixed positive constant forces a logarithmic lower bound for the largest interval second moment. For the vector input of Singh’s Theorem B, Section 7 proves a linear second-moment lower bound under a fixed finite window of Gaussian observations. Section 8 rules out prediction from the entire Gaussian path in a stationary coupling. Section 9 tests every finite candidate word on one typical path. The general two-colour question remains open.
+
+\newpage
+\sect{Few small return errors at a common scale}
+
+We need a bound on the number of large correlations without a factor growing with the length of the interval.
+\begin{lem}\label{pack}
+For $\tau_m>0$ and $u\ge1$,
+\[
+           \#\{1\le h\le m:r_h\le u\tau_m\}\ll u^4 .
+\]
+There are no such $h$ for $0\le u<1$.
+\end{lem}
+\begin{proof}
+The last assertion follows from Cauchy--Schwarz. Write $r=u\tau_m$ and let $A$ denote the set being counted, of size $b$. For $b\ge4$ put $n=\lfloor\sqrt b/2\rfloor$. Split $(0,m]$ into $n$ equal subintervals. Some subinterval contains at least $n+1$ points of $A$. Let $q$ be their span and $p$ the shortest consecutive gap there. Then $np\le q$ and $nq\le m$.
+
+For each positive integer $h$ choose a nearest integer $a_h$ to $h\Theta$ using a representative of $\Theta$ in $[0,1)$. Set $e_h=h\Theta-a_h$. Since $p,q$ are differences in $A$, the triangle inequality gives $\|e_p\|_{L^2},\|e_q\|_{L^2}\le 2r$. The determinant
+\[
+                      D=q e_p-p e_q=p a_q-q a_p
+\]
+is integral. Where it vanishes, $|e_p|=(p/q)|e_q|$. Elsewhere $|e_p|\le |e_pD|\le q(2e_p^2+e_q^2)$. Hence
+\[
+           \kappa_m\le\E|e_p|\le (p/q)2r +12q r^2 .
+\]
+Multiplying by $n/\kappa_m$ and using $\tau_m\le\kappa_m$ and $m\tau_m^2\le\kappa_m$ gives $n\le2u+12u^2$, which suffices.
+\end{proof}
+
+\begin{cor}\label{flat}
+There is an absolute $K\ge1$ such that if $\tau_m>0$ and $k\ge K/\tau_m^2$, then
+\[
+                        \sum_{h=1}^m |\rho(h)|^k\le 1/4.
+\]
+\end{cor}
+\begin{proof}
+We have $1-|\rho(h)|^2=\E(1-\cos(2\pi h\Theta))\ge8r_h^2$. Group the $h$ by $l\le r_h/\tau_m<l+1$. The sum is at most an absolute constant times $\sum_{l\ge1}(l+1)^4\exp(-4Kl^2)$. Fix $K$ large enough.
+\end{proof}
+
+The division by $\tau_m$ is unnecessary in the zero case. That scale contributes zero to~\eqref{budget}.
+
+\newpage
+\sect{How the degrees share the interval bound}
+
+Let $H_k$ be the orthonormal Hermite polynomials for one standard Gaussian variable. For each $i$ expand in $L^2$,
+\[
+               X_i=\sum_{k\ge0}c_{i,k}(Z)H_k(G_i)=\sum_{k\ge0}X_{i,k},
+               \qquad w_{i,k}=\E c_{i,k}(Z)^2 .
+\]
+The coefficients can be obtained by integration in the Gaussian variable. At two sites,
+\[
+     \E X_{i,k}X_{j,l}={\bf1}_{k=l}\rho(i-j)^k\E[c_{i,k}(Z)c_{j,k}(Z)] .
+\]
+Indeed the expectation of the product of the two generating functions $\exp(sG_i-s^2/2)$ and $\exp(tG_j-t^2/2)$ is $\exp(\rho(i-j)st)$. In particular terms of different degrees are orthogonal even across sites.
+
+\md{A lower bound from Boolean values}
+By \href{https://www.cs.cmu.edu/~odonnell/papers/gaussian-noise-sensitivity.pdf}{Guy Kindler and Ryan O'Donnell, \emph{Gaussian Noise Sensitivity and Fourier Tails}, Theorem 1.3}, the squared Hermite mass in degrees at least $k\ge1$ of any Gaussian sign function of variance at least $v/2$ is at least $c_v/\sqrt k$. Under the hypothesis of~\eqref{budget}, taking $i$ uniformly and sampling $Z$ leaves at least $v/2$ probability of such a function, since the variance is at most one. Thus for each $k\ge1$,
+\begin{equation}\label{tail}
+                 \sum_{i=1}^N\sum_{l\ge k}w_{i,l}\gg_v N/\sqrt k .
+\end{equation}
+
+\md{The cost of one degree}
+Extend $X_{i,k}$ by zero off $[1,N]$. Put
+\[
+       V_{k,m}=\sum_{a\in\Z}\E\left(\sum_{j=0}^{m-1} X_{a+j,k}\right)^2 .
+\]
+For $m\le N$, orthogonality and clipping give $\sum_k V_{k,m}\le2NB$. Whenever $\tau_m>0$ and $k\ge K/\tau_m^2$, Corollary~\ref{flat} implies
+\begin{equation}\label{lower}
+                  V_{k,m}\ge (m/2)\sum_{i=1}^N w_{i,k}.
+\end{equation}
+For a single clipped sum the absolute off-diagonal cost is at most half its diagonal by $2|\E c_{i,k}c_{j,k}|\le w_{i,k}+w_{j,k}$ and the two directions in each row. Each site occurs $m$ times.
+
+\newpage
+\md{Choosing the length separately}
+Take $M=\lfloor N/2\rfloor\ge1$. Choose any $m_k$ in $[1,M]$ for each degree. For $1\le s\le M$ a sum of length $m_k$ is the difference between one of length $m_k+s$ and its last $s$ terms. Summing over starts gives $V_{k,m_k}\le2(V_{k,m_k+s}+V_{k,s})$. Average in $s$, then sum over $k$, to obtain
+\[
+                \sum_k V_{k,m_k}
+                     \le\frac4M\sum_{t=1}^N\sum_k V_{k,t}
+                     \le24NB .
+\]
+For each degree choose the largest dyadic $m\le M$ satisfying the hypotheses of~\eqref{lower}. Use any length if none qualify and omit that degree from the lower bound. The sum of qualified lengths for each degree is at most twice its largest one. Hence
+\[
+ \sum_{\substack{m\le M\ \mathrm{dyadic}\\ \tau_m>0}}
+      m\sum_{i=1}^N\sum_{k\ge K/\tau_m^2} w_{i,k}
+ \le4\sum_k V_{k,m_k}\le96NB .
+\]
+Applying~\eqref{tail} proves~\eqref{budget}.
+
+\sect{The limiting rational frequencies}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Pass through an unbounded sequence of cutoffs with average conditional variance bounded below by some $v>0$. By~\eqref{budget}, $\sum_j 2^j\tau_{2^j}<\infty$. Since $x/\sqrt{1+x}\ge\min(1,x)/\sqrt2$ for $x\ge0$, we get $\sum_j 2^j\kappa_{2^j}<\infty$ as well.
+
+Choose $h_j\le2^j$ minimizing in $\kappa_{2^j}$ and use the rounded integers and errors from Lemma~\ref{pack}. Then
+\[
+ \sum_j\E|h_{j+1}e_{h_j}-h_j e_{h_{j+1}}|
+         \le\sum_j(2^{j+1}\kappa_{2^j}+2^j\kappa_{2^{j+1}})<\infty .
+\]
+These integer determinants vanish eventually almost surely. The fractions $a_{h_j}/h_j$ therefore stabilize, and $e_{h_j}\to0$ almost surely by the same summability hypothesis. Their eventual value is $\Theta$, so $t-t'$ is rational almost surely. By Fubini, $\sigma$ is carried by one coset $t_0+\Q/\Z$. The spectrum is symmetric since the process is real, so $2t_0$ is rational. This proves the claim.
+\end{proof}
+
+\newpage
+\sect{Entropy through integer determinants}
+
+Set $J=\lfloor\log_2(N/2)\rfloor$ for $N\ge2$ and use the same minimizing integers $h_j$. Write $x_j=2^j\kappa_{2^j}$, $g(x)=x/\sqrt{1+x}$ and $b_j=g(x_j)$. By~\eqref{budget},
+\[
+                           \sum_{j=0}^J b_j\ll_v B.
+\]
+The initial numerator $a_{h_0}$ has at most two values. At step $j<J$ record the integer
+\[
+         D_j=h_{j+1}e_{h_j}-h_je_{h_{j+1}}
+             =h_j a_{h_{j+1}}-h_{j+1}a_{h_j}.
+\]
+This determines the next numerator. Since $\kappa_m$ is nonincreasing, $\E|D_j|\le3x_j$. Finally record $W=\lfloor N\Theta\rfloor-\lfloor N a_{h_J}/h_J\rfloor$. We have $\E|W|\le1+4x_J$. The records specify $\lfloor N\Theta\rfloor$. All denominators are deterministic given $\sigma$.
+
+\md{The cost of each integer}
+If $Y$ is integral and $\E|Y|\le y$, its entropy in nats is at most
+\[
+         \log(1+y)+y\log(1+1/y)+\min(1,y)\log2 .
+\]
+At zero interpret this by continuity. For $y>0$, compare the law of $|Y|$ with the geometric law of mean $y$ by nonnegativity of relative entropy. The last term pays for the sign only away from zero. With $\psi(b)=b\log(e+1/b)$ for $b>0$ and $\psi(0)=0$ this gives
+\[
+             H(D_j)\ll\psi(b_j),\qquad H(W)\ll 1+\psi(b_J).
+\]
+Indeed for $x\le1$ the determinant cost is $O(x\log(e+1/x))$ and $g(x)\asymp x$. For $x\ge1$ both costs are $O(\log(2+x))=O(g(x))$.
+
+\md{Adding the costs}
+The function $\psi$ is increasing and concave, as direct differentiation shows. By subadditivity and Jensen's inequality,
+\[
+  H(\lfloor N\Theta\rfloor)
+      \ll 1+\sum_{j=0}^J\psi(b_j)
+      \ll_v 1+B\log(e+(\log N)/B).
+\]
+Condition on the second sample $t'$. Each arc in the translated partition meets at most two in the original, so $H_N(\sigma)\le H(\lfloor N\Theta\rfloor)+\log 2$. This proves the claimed estimate. If $H_N(\sigma)\ge\alpha\log N$ with fixed $\alpha>0$, then $B\gg_{v,\alpha}\log N$ for all sufficiently large such $N$, since $u\log(e+1/u)\to0$ as $u\downarrow0$.
+
+\newpage
+\sect{Two applications}
+
+\md{Independent channels and an environment}
+Take countably many independent real stationary Gaussian channels with standard normal marginals. In addition take an independent stationary environment on a probability space with an invertible measure-preserving transformation $S$. Let
+\[
+                  X_i=F((G_i^{(j)})_{j\ge1},S^i Z)
+\]
+be signs. Here $S^iZ$ may give access to the full environment. If the ordinary interval second moments are bounded, $F$ ignores every channel whose spectrum is not carried by $\Q/\Z$. Indeed apply Theorem~\ref{main} to one such channel, placing all the others in the independent environment. The conditional variance is constant in $i$ and hence zero. Simultaneous removal follows by expanding $F$ in products of Hermite polynomials with finitely many nonconstant factors, with coefficients in $L^2$ of the environment.
+
+If the environment has pure point spectrum, this excludes the full progression bound
+\[
+                     \E\left(\sum_{0\le j<m}X_{a+jd}\right)^2\le Bd
+                     \qquad(a\in\Z,\ d,m\ge1).
+                     \tag{*}
+\]
+In fact products of the remaining Hermite polynomials multiplied by an eigenfunction of $S$ have pure point spectrum. Their autocorrelations are products of powers of Gaussian correlations with a character, hence correspond to convolutions of atomic measures. They span a dense subspace of the required functions. The pure point subspace is closed, so $X_0$ itself has pure point spectrum. Under (*) its spectral measure has no atom. For an atom of mass $b>0$ at $t$, choose $d\le L$ with $\dist{dt}\le1/L$ and $m=\lfloor L/8\rfloor$. Its contribution alone is at least $b m^2/2$ by taking real parts, contradicting $Bd\le BL$ for large $L$.
+
+\md{A statement about spectra alone}
+The calculation of~\eqref{budget} also applies to any stationary process with a spectral measure dominating
+\[
+                      \sum_{k\ge1}w_k\,\sigma^{*k}*\lambda_k
+\]
+for $w_k\ge0$, $\sum_{k\ge l}w_k\gg1/\sqrt l$ for $l\ge1$, probability measures $\lambda_k$, and a symmetric probability $\sigma$. Each summand has Fourier coefficients of modulus at most $w_k |\rho(h)|^k$, where $\rho=\widehat\sigma$. Apply the same proof to the quadratic forms of the summands with $w_{i,k}=w_k$ and use positivity for the remainder. Bounded ordinary interval second moments force $\sigma(\Q/\Z)=1$, even allowing a different arbitrary shift or mixture of shifts for every degree.
+
+\newpage
+\sect{Rates when the Gaussian input comes from vectors}
+
+\md{Several copies at a site}
+All the preceding arguments about a single channel hold if a site receives a finite or countable vector of independent copies with the same correlation $\rho$. Expand in products of normalized Hermite polynomials and group by total degree $k$. Now $c_{i,k}$ is a coefficient vector, $w_{i,k}=\E\|c_{i,k}\|^2$, and the product of coefficients at two sites is an inner product. The tail estimate is dimension independent. For countably many copies approximate any sign function in $L^2$ by signs of conditional expectations on the first finitely many coordinates. These converge by martingale convergence since the limiting function has modulus one. Orthogonal projection onto degrees at least $k$ is continuous in $L^2$, so the estimate passes to the limit, using threshold $v/4$ in place of $v/2$ if necessary.
+
+\md{One interval for any stationary vector solution}
+Suppose $\E(\sum_{j=0}^{l-1}G_{jd})^2\le A d$ for every $l,d\ge1$. This is the second-moment bound inherited by taking Gaussian projections of unit vectors with stationary inner products and squared progression norms at most $Ad$. Then
+\begin{equation}\label{rate}
+  \E\Var\left(\sum_{i=1}^N X_i\,\middle|\, Z\right)\gg_v\sqrt{N/A}
+  \qquad\text{if }N^{-1}\sum_{i=1}^Nv_i\ge v>0 .
+\end{equation}
+Indeed put $b_h=\min_{s=\pm1}\|G_h-sG_0\|_{L^2}=\sqrt{2-2|\rho(h)|}$. The triangle inequality gives $b_{j-h}\le b_j+b_h$ for $0<h<j$ and $\|G_{2ih}-G_0\|_{L^2}\le2i b_h$. Thus
+\[
+                    l-l(l-1)b_h\le\sqrt{2Ah}.
+\]
+Taking $l=\lceil2\sqrt{2Ah}\rceil$ gives $b_h\gg(Ah)^{-1/2}$. Indices $h\in[1,N]$ with $b_h\le r$ are separated from zero and each other by $\gg1/(Ar^2)$, so there are $O(ANr^2)$ of them. Grouping by $2^j\le\sqrt k b_h<2^{j+1}$ for $j\in\Z$ yields
+\[
+             \sum_{h=1}^N |\rho(h)|^k
+             \ll (AN/k)\sum_{j\in\Z}4^j\exp(-4^j/2) .
+\]
+For every $k\ge C AN$ with $C$ sufficiently large, this is at most $1/4$. In the sum over the entire interval, each such degree contributes at least half its diagonal. Summing and applying~\eqref{tail} proves~\eqref{rate}. The conditional variance removes only degree zero. The bound holds for the specified interval, without averaging over its translates.
+
+\newpage
+\sect{Fixed finite windows in the continued-fraction construction}
+
+For a particular stationary vector input we obtain linear growth even with several nearby Gaussian samples available to each sign. Suppose $\rho\in\ell^p(\Z)$ for some finite $p\ge1$. Fix a nonempty finite set $W\subset\Z$. Allow
+\[
+                  X_i=F_i\big((G^{(s)}_{i+w})_{w\in W,\ s\ge1}, Z\big),
+\]
+where the superscripts denote independent copies of the same channel. Let $d$ be a positive integer such that $d\Z\cap(W-W)=\{0\}$, for instance $d>\max W-\min W$. For any finite progression $P$ of step $d$ one has
+\begin{equation}\label{window}
+ \frac{1}{|P|}\sum_{i\in P}v_i\ge v>0
+ \quad\Longrightarrow\quad
+ \E\Var\left(\sum_{i\in P}X_i\,\middle|\,Z\right)
+                   \gg_{v,\rho,W,d}|P|.
+\end{equation}
+
+\md{Whitening each window}
+The spectral support is infinite. Otherwise the mean of $|\rho(h)|^2$ over $1\le h\le n$ tends to the sum of the squared atom masses by geometric summation, whereas $\rho(h)\to0$. Consequently all finite covariance matrices on distinct sites are positive definite, since a nonzero Laurent polynomial has only finitely many roots on the circle. For one copy let $L$ be the inverse positive square root of the window covariance matrix. The transformed window has identity covariance and its matrix of correlations with the window $hd$ sites later is
+\[
+         R_h=L\big[\rho(hd+w'-w)\big]_{w,w'\in W}L .
+\]
+For $h\ge1$ the two windows are disjoint. Positive definiteness gives $u_h=\|R_h\|_{\mathrm{op}}<1$, and $\sum_{h\ge1}u_h^p<\infty$ by the finite matrix formula.
+
+\md{Bounding cross terms}
+On total Hermite degree $k$, the absolute cross term for this pair of windows is at most $u_h^k\sqrt{w_{i,k}w_{i+hd,k}}$. Indeed singular value decomposition makes the correlations diagonal by independent orthogonal changes on the two sides. Total degree $k$ is preserved since it is the orthogonal difference of the polynomial spaces of degrees at most $k$ and $k-1$. Each matching Hermite product contributes a product of $k$ singular values, while unmatched indices give zero. Use Cauchy--Schwarz and pass to countably many copies by approximation. For some fixed $k_0$ all $k\ge k_0$ have $\sum_{h\ge1}u_h^k\le1/4$ by dominated convergence. The same diagonal estimate and~\eqref{tail} prove~\eqref{window}.
+
+\newpage
+\md{Why the vector construction qualifies}
+In Dev Pratap Singh, \href{https://hexagonmath.org/2612.09297v1}{\emph{Sign sequences with square-root progression discrepancy}}, Sections 13.3--13.4, the measure $\sigma$ in Theorem B is a normalized restriction followed by symmetrization. In particular $\sigma\le C\lambda$, where $\lambda$ is the symmetrized normalized Hausdorff measure on a finite continued-fraction alphabet of dimension greater than $1/2$. Its Fourier coefficients obey $|\widehat\lambda(n)|\ll (1+|n|)^{-\beta}$ for some $\beta>0$ by \href{https://arxiv.org/pdf/1312.3619#page=4}{Thomas Jordan and Tuomas Sahlsten, Corollary 1.4}.
+
+Choose an integer $r$ with $2r\beta>1$. The probability $\lambda^{*r}$ has an $L^2$ density by Parseval and uniqueness of Fourier coefficients. Positivity gives
+\[
+                           \sigma^{*r}\le C^r\lambda^{*r}.
+\]
+Thus $\sigma^{*r}$ also has an $L^2$ density, and $\widehat\sigma\in\ell^{2r}(\Z)$. The same conclusion holds for the full-support mixture of rational translates in Section 13.4, since its Fourier coefficients are bounded in modulus by those of $\sigma$. The explicit pointwise decay estimate in the paper is weaker than a power, so here it is important to use domination before taking Fourier coefficients.
+
+\md{A finite consequence}
+Consider an interval of $N$ sites with average conditional variance at least $v>0$. Some residue class modulo the fixed $d$ has average at least $v$ and contains at least $\lfloor N/d\rfloor$ sites if $N\ge d$. Equation~\eqref{window} gives a progression in that interval with squared sum in expectation $\gg_{v,\rho,W,d}N$. In the one-site case take $d=1$, so the entire interval has this property. This also applies to universal sign rounding by a fixed measurable rule on independent Gaussian projections, provided the conditional variance hypothesis holds.
+
+\md{Limits}
+The estimate uses a fixed window of the chosen Gaussian process. An independent environment can contain much more information, but it cannot read other times from that process. The lower bound constants need not stay positive as the window grows. The next section treats the entire path under a stationarity assumption.
+
+\newpage
+\sect{Prediction from the entire Gaussian process}
+
+There is a second consequence of the convolution estimate. This one removes the finite window completely and concerns every stationary candidate for the square-root bound.
+
+\begin{thm}\label{join}
+Take any jointly stationary law of three processes $(Y,G,Z)$. Suppose $Y$ is bounded and its coordinate spectral measure is singular with respect to Lebesgue measure. Suppose $G$ consists of one or countably many independent copies of a real, centred stationary Gaussian process with variance one and spectral probability $\sigma$. Assume $\sigma^{*r}$ is absolutely continuous for some integer $r\ge1$. Assume that the full processes $G$ and $Z$ are independent. Then
+\[
+             \E(Y_0\mid G,Z)=\E(Y_0\mid Z)\quad\text{almost surely}.
+\]
+Here both conditioning fields include all integer times. For sign-valued $Y$, the entire conditional law of the single sign is unchanged.
+\end{thm}
+
+\begin{proof}
+Choose finitely many Gaussian coordinates at arbitrary times and in arbitrary copies. Form a standard normal variable $U$ from any normalized real linear combination of them. Its spectral measure $\eta$ under the joint shift is absolutely continuous with respect to $\sigma$. Indeed the finite filters give density a sum of squared moduli of trigonometric polynomials, one per copy.
+
+For $k\ge r$ the normalized Hermite polynomial $H_k(U)$ has spectral measure $\eta^{*k}$, by the generating-function identity of Section 2. It is absolutely continuous since $\eta^{*k}\ll\sigma^{*k}$ by pushing forward product measures and $\sigma^{*k}=\sigma^{*r}*\sigma^{*(k-r)}$, with the zeroth power a point mass. Multiplication by any bounded function of $Z$ convolves this measure with the spectral measure of that function, since the two full processes are independent. Thus the product still has absolutely continuous spectrum. By orthogonality of disjoint spectral types it has zero inner product with $Y_0$.
+
+Whiten the chosen finite vector after discarding linear dependencies. On the resulting standard Gaussian space of dimension $s$, the functions $H_k(u\cdot x)$ for unit vectors $u$ span total Hermite degree $k$. Indeed expanding the generating function gives coefficients proportional to the monomials $u^\alpha$ with $|\alpha|=k$. A homogeneous polynomial vanishing on the unit sphere vanishes identically. Taking a finite basis in each degree shows that the conditional expectation of $Y_0$ given $Z$ and the chosen coordinates has all Hermite coefficients above degree $r-1$ equal to zero for almost every $Z$.
+
+\newpage
+This conditional expectation is bounded. For each such $Z$ it agrees almost everywhere with a polynomial in the whitened variables. A nonconstant polynomial takes arbitrarily large absolute values on sets of positive Gaussian measure, so only the constant coefficient remains. This proves the assertion for every finite vector. Increase the vector through all Gaussian coordinates and apply martingale convergence.
+\end{proof}
+
+\md{Why the discrepancy hypothesis suffices}
+For completeness, assume $\E|\sum_{0\le j<m}Y_{jd}|^2\le Bd$ for all $d,m\ge1$. The singularity consequence used here is due to Cinna Davis, as discussed in Section 2 of Singh's paper. Here is a short verification. Write $\mu$ for the spectral measure of $Y_0$. Average the squared geometric sum over lengths, then apply Fatou's lemma. The pointwise average tends to $2/|1-\exp(2\pi i dt)|^2$ off the poles and diverges at them. This gives
+\[
+          \int\dist{dt}^{-2}d\mu(t)\le2\pi^2 Bd.
+\]
+Consequently the integrals of $L_M(t)=(\log M)^{-1}\sum_{1\le d\le M} (d\dist{dt})^{-2}$ remain bounded for $M\ge2$.
+
+For Lebesgue almost every $t$ these $L_M(t)$ tend to infinity. To see this, write $a_i,q_i$ for the continued-fraction digits and denominators with $q_0=1$. Given a prefix ending at $q_i$, the next digit $a$ has probability $(1+u)/((a+u)(a+1+u))$ for $u=q_{i-1}/q_i\in[0,1]$, by taking ratios of cylinder lengths. Start with $u=0$. Thus the conditional mean of $(a+1)^{1/2}$ is uniformly bounded by some $C$, and the conditional probability of $a\ge R$ is at least $1/R$. Since $q_n\le\prod_{i=1}^n(a_i+1)$, Markov's inequality and summability give $q_n\le\exp(cn)$ eventually for an absolute $c>2\log C$. Also, for each fixed integer $R\ge1$,
+\[
+  \E\exp\left(-\sum_{i=1}^n{\bf1}_{a_i\ge R}\right)
+        \le \exp(-(1-e^{-1})n/R).
+\]
+Therefore at least $n/(2R)$ of these digits exceed or equal $R$ eventually almost surely, by Markov's inequality and summability again. For $n=\lfloor(\log M)/c\rfloor$ the denominators $q_{i-1}$ through $i=n$ are at most $M$ and repeat at most twice. Since $\dist{q_{i-1}t}\le1/q_i\le1/(a_i q_{i-1})$, we get $\liminf_M L_M\ge R/(4c)$ for every $R$. This proves the divergence. Fatou now excludes any absolutely continuous component of $\mu$.
+
+\newpage
+\md{What follows for signs}
+Every stationary sign process with the progression second-moment bound satisfies Theorem~\ref{join} with the Gaussian input obtained from Singh's vector measure, including the full-support mixture in Section 7. With $Z$ trivial, the conditional mean is zero since the step-one bound forces $\E Y_0=0$. Even if the sign process is arbitrarily coupled to the Gaussian process subject to joint stationarity, no predictor reading the whole Gaussian process can guess one prescribed sign with probability above $1/2$.
+
+With an independent environment $Z$ present, adding the Gaussian process leaves the best single-sign prediction probability unchanged. In particular any stationary construction of these signs as a measurable function of $G$ and $Z$ is already a function of $Z$ alone, up to null sets. This includes arbitrary measurable transformations of the entire two-sided Gaussian path. If $Z$ has pure point spectrum, the atom argument of Section 5 rules this out.
+
+\md{Scope}
+Theorem~\ref{join} concerns the coordinate under a stationary coupling. A nonlinear observable of several signs need not have singular spectrum. We make no claim of independence of the two entire processes under an arbitrary coupling. The theorem also does not supply a quantitative rate for a coding that reads successively larger windows. For a fixed finite window, Section 7 gives such a bound without requiring stationarity of the coding.
+
+\newpage
+\sect{A test for finite words along a single Gaussian sample}
+
+The preceding argument also applies when one chooses a finite word after seeing the random sample. For $C>0$ let $\mathcal W_N(C)$ be the signs on $[0,N)$ with every internal progression of step $d$ bounded by $C\sqrt d$ in absolute sum. Write $T$ for the shift of the entire Gaussian process $G$ in Theorem~\ref{join}.
+
+\begin{thm}\label{path}
+Fix any bounded measurable function $b$ of this Gaussian process. Almost surely in its sample $g$, for every fixed $C>0$ and integer $s\ge0$,
+\[
+  \lim_{N\to\infty}
+     \sup_{x\in\mathcal W_N(C)}\ \sup_{\substack{P\in\R[t]\\ \deg P\le s}}
+    \left|\frac1N\sum_{i=0}^{N-1} x_i\, b(T^ig)\,\exp(2\pi i P(i))\right|=0.
+\]
+Here an empty supremum of absolute correlations is zero. For example, $b$ may be the sign of the Gaussian projection at the origin in the vector construction of Section 7.
+\end{thm}
+
+\begin{proof}
+It suffices to consider positive integer $C$. The Gaussian shift is mixing. Indeed $\widehat\sigma(n)^r\to0$ by the Riemann--Lebesgue lemma applied to the absolutely continuous convolution power. Thus two fixed finite coordinate lists separated by a growing lag have asymptotically independent Gaussian laws by their covariance matrices. Approximation by bounded continuous cylinder functions in $L^2$ gives mixing.
+
+By the ergodic theorem take a typical sample whose empirical measures on the Gaussian path space converge weakly to its law. This use of the theorem follows by testing a countable convergence-determining class on the countable product of real lines. Include the bounded process $b(T^ig)$ as an extra coordinate list in a closed disk, so its values can be read continuously in empirical limits. The augmented marginal limit assigns full measure to the graph of $b$ and its shifts, and the augmented system is still mixing.
+
+If the conclusion failed, choose a subsequence, words and polynomials witnessing a fixed positive correlation in modulus. Extend each word arbitrarily to a two-sided sign sequence. Record the circle variables
+\[
+            z_{i,j}=\exp(2\pi i\,\Delta^j P(i)),\quad 0\le j\le s,
+        \qquad \Delta P(t)=P(t+1)-P(t).
+\]
+Their evolution is $z'_j=z_j z_{j+1}$ for $j<s$, and $z'_s=z_s$.
+
+\newpage
+Take empirical measures of the shifted signs, the shifted augmented Gaussian sample and these circle variables for $0\le i<N$. They are tight by convergence of the Gaussian marginal and compactness of the other coordinates. Pass to a weak limit. The joint limit is stationary by telescoping, and its sign process $Y$ obeys every progression bound almost surely, since each fixed test misses only a vanishing fraction of origins at the boundary.
+
+\md{Independence of the phases}
+In this limit the Gaussian process and the phase system are independent. Here are details allowing the limiting phase law to be arbitrary. Descend in $j$ starting at $s$. Suppose the higher coordinates $w=(z_{j+1},\ldots,z_s)$ are already independent of $G$, and denote their transformation by $R$. For $j=s$ take a trivial probability space. Put $u(w)=z_{j+1}$ or $1$ in the trivial case. For every integer $n$ the conditional expectation $F(g,w)=\E(z_j^n\mid G=g,w)$ satisfies
+\[
+                       F(Tg,Rw)=u(w)^n F(g,w).
+\]
+This follows by stationarity and invertibility on the conditioning factor. The component of $F$ centred in $g$ satisfies the same relation and is invariant under the tensor product of the Gaussian shift with the unitary $a(w)\mapsto\overline{u(w)}^n a(Rw)$. On functions centred in $g$, powers of this tensor product converge weakly to zero. This follows on elementary tensors by mixing and then by density. Hence that component vanishes. Fourier uniqueness on the circle now proves independence after adding $z_j$. This closes the induction.
+
+Theorem~\ref{join} applied with the phase process as $Z$ gives
+\[
+       \E\,[Y_0 b(G) z_0]=\E[b(G)]\,\E[Y_0 z_0].
+\]
+The expression on the left is the limit of the chosen correlations. To finish we must also control the factor $\E[Y_0 z_0]$ when $b$ has nonzero mean.
+
+\newpage
+\md{The pure polynomial term}
+Decompose the joint system into ergodic components. Almost every component retains all sign bounds, so on it the sign spectrum is singular and has no atoms by Sections 8 and 5. On a typical orbit of such a component the autocorrelation of $z_0$ at any lag $h$ is given by the orbit average. Write $z_j=\exp(2\pi i\theta_j)$ at its initial point. The $z_0$-orbit has phase
+\[
+                        Q(n)=\sum_{j=0}^s \theta_j\binom nj .
+\]
+If some $\theta_j$ with $j\ge2$ is irrational, the difference $Q(n+h)-Q(n)$ for every nonzero $h$ has a nonconstant irrational coefficient. Its exponential average vanishes by Weyl's polynomial theorem. Equivalently clear the rational higher powers by passing to residue classes, then use induction on degree by van der Corput differencing, starting with the geometric sum at degree one. Thus the phase spectrum is Lebesgue measure. Otherwise the sequence is a linear phase times a periodic one, so has atomic spectrum. In either case orthogonality gives zero correlation with the sign coordinate on that component. Integrating over components proves the required vanishing and a contradiction.
+\end{proof}
+
+\md{An exact distance consequence}
+If $b$ takes only the values $\pm1$, set $P=0$. Every word $x\in\mathcal W_N(C)$ differs from the sample $b(g),b(Tg),\ldots,b(T^{N-1}g)$ at $N/2+o(N)$ sites, with error uniform over all the words. Indeed twice the number of differences equals $N-\sum_{i=0}^{N-1} x_i b(T^i g)$. In particular, altering a vanishing proportion of a typical rounded vector sample cannot restore the square-root bound.
+
+\md{What is uniform}
+The sample is fixed before selecting the word and the polynomial. The observable $b$ must be fixed before the sample, or chosen from a fixed countable family. This assertion is compatible with matching signs produced by a different, specially chosen path of Gaussian measure zero. It gives no rate and does not imply that $\mathcal W_N(C)$ is eventually empty.
+
+\newpage
+\sect{Gaussian rounding on a finite set of sites}
+
+Write $R(h)$ for a real stationary covariance with $R(0)=1$. Suppose its quadratic forms on every progression of length $l$ and step $d$ satisfy $\sum_{0\le i,j<l}R((i-j)d)\le Bd$, where $B\ge1$. Assume every triple of sites has a sign law with these pair correlations. For some integer $N\ge2$ also assume
+\[
+          \big[\sin(\pi R(i-j)/2)\big]_{0\le i,j<N}
+             \quad\text{is positive semidefinite}.
+\]
+We claim that $B\gg N^{1/3}$. In particular, the Gaussian recipe for local laws tested on all sets of at most $N$ sites faces a polynomial cost. The hypothesis includes all lengths in the quadratic bound, as in the local-law statement of Dev Pratap Singh, \href{https://hexagonmath.org/2612.09297v1}{\emph{Sign sequences with square-root progression discrepancy}}, Section 15 on the two roundings.
+
+By the Gaussian sign identity this matrix gives a Gaussian vector whose signs have correlations $R(i-j)$. To see the identity, write two Gaussian coordinates of correlation $r$ as projections of an isotropic Gaussian onto unit vectors at angle $\arccos r$. The fraction of directions giving opposite signs is $(\arccos r)/\pi$. Thus requiring the matrix test on all sets of at most $N\ge3$ sites already supplies the triple assumption.
+
+Fix $h\ge1$ and take $s=1$ if $R(h)\ge0$, $s=-1$ otherwise. Put $a_h=1-|R(h)|$. For each $j\ge2$ take a triple of signs $Y_0,Y_{j-1},Y_j$ at sites $0,(j-1)h,jh$. The union bound for the failures of $Y_{j-1}=s^{j-1}Y_0$ and $Y_j=sY_{j-1}$ gives
+\[
+        1-s^j R(jh)\le 1-s^{j-1}R((j-1)h)+a_h\le j a_h
+\]
+by induction. No common law over the triples is needed. With $l=\lceil2\sqrt{2Bh}\rceil$ the bound at step $2h$ gives
+\[
+               l^2(1-2l a_h)\le \sum_{0\le i,j<l}R(2(i-j)h)\le 2Bh .
+\]
+Hence $a_h\gg 1/\sqrt{Bh}$.
+
+For $a_h,a_j\le r$ with $1\le h<j<N$, the two comparisons from site zero give $a_{j-h}\le2r$ by a union bound. Thus the gaps between such indices and the first positive index are $\gg1/(Br^2)$. Their number is $O(BNr^2)$. Since $|\sin(\pi R(h)/2)|=\cos(\pi a_h/2)\le\exp(-a_h^2/2)$, dyadic grouping gives
+\[
+        \sum_{h=1}^{N-1}|\sin(\pi R(h)/2)|^k\le1/4\qquad(k\ge K' BN)
+\]
+for an absolute $K'$. For instance the count in $a_h\le 2^{j+1}/\sqrt{k}$ is $O(4^j BN/k)$ for $j\in\Z$, with exponential damping $\exp(-4^j/2)$. The single sign function has squared Hermite tail $\gg 1/\sqrt{k}$. The diagonal estimate as in~\eqref{lower} for the sum of all $N$ signs therefore gives $B\gg N/\sqrt{BN}$, as required.
+
+\medskip
+\noindent\textbf{Scope of verification.} The companion file \texttt{Channels.lean} checks the integer determinant, the short error bound, its finite weighted version, the cluster arithmetic, stabilization of successive rational approximants, the degree charge, the determinant update cost, a weaker quadratic entropy comparison and the finite distance identity. The general probability, spectral and summation arguments are written proofs.
+\end{document}

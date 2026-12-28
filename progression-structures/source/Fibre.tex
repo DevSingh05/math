@@ -1,0 +1,261 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A sign word after its dyadic phase is known}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\K}{\mathcal K}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\title[The information left after a phase is known]{How much of a sign word remains unknown\\ after one is told the entire dyadic phase?}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+In a minimal signing with finite discrepancy at each step, the parities of the normalized walks along residue classes determine a continuous dyadic phase. Under a square-root bound, knowing this phase to infinite precision still leaves at least half a logarithm of block entropy. More precisely, on almost every phase fibre, a list of $o(\sqrt n)$ guesses for the next $n$ signs has vanishing probability of beating Hamming distance $(1/2-\eps)n$. An almost maximal sum of the walk ranges gives a short list of possible phases in the reverse direction. Combining the two estimates forces long delays before the ranges can stabilize in low-complexity systems. For an arbitrary signing obeying the bound, even a partial tiling of positive density along common horizons allowing a fixed error fraction below one half needs a dictionary with $\sum_w\sqrt{|w|}\gg q$ when the tile starts lie in one class modulo $q$ and the lengths are multiples of $q$, for $q$ supported on a fixed finite set of primes.
+\end{abstract}
+\maketitle
+
+\section{A phase intrinsic to the signs}
+Let $Y$ be a minimal two-sided subshift of signs. Suppose each discrepancy
+\[
+          D(d)=\sup_{y\in Y,\,a\in\Z,\,m\ge1}
+                  \left|\sum_{j=0}^{m-1} y_{a+jd}\right|
+\]
+is finite. Any one-sided signing with finite discrepancies gives such a system by taking a minimal subshift in its limits of translates far out in the word. The discrepancies cannot increase. Denote the left shift by $T$ and write $f(y)=y_0$.
+
+For a finite word $w$ and $d\ge1$ take the $d$ walks obtained by reading the signs on the residue classes modulo $d$. Include the empty sum and let $R_d(w)$ be the sum of all their ranges, where the range is the maximum partial sum minus the minimum. Define
+\[
+ W_d=\max_{w\ {\rm occurring\ in}\ Y} R_d(w),\qquad
+ e_d(w)=W_d-R_d(w).
+\]
+The maximum exists since the integers $R_d(w)$ are at most $d D(d)$. In a word containing a maximizer, each individual range is already final. Indeed an extension can only increase the ranges after permuting the residues.
+
+\begin{lemma}\label{phase}
+For each power of two $d$ there is a continuous factor map
+$\pi_{2d}:Y\to\Z/(2d)$ with $\pi_{2d}(Ty)=\pi_{2d}(y)+1$. The maps may be chosen consistently to give a factor $\pi$ onto the dyadic integers. At the start of a word $w$ the number of possible values of $\pi_{2d}$ is at most $1+4e_d(w)$. In particular an interval attaining $W_d$ fixes the phase exactly.
+\end{lemma}
+\begin{proof}
+For $a\in\Z$ define $S_j(a,y)$ on all integers by $S_0=0$ and $S_{j+1}-S_j=y_{a+jd}$. Set
+\[
+                  H_d(T^ay)=-\min_{j\in\Z} S_j(a,y).
+\]
+This is locally constant. By minimality each sufficiently long window contains a maximizer of $R_d$, and in any window around the origin containing one, the walk extrema are unchanged by further extension. Reindexing yields $H_d(T^d y)=H_d(y)+f(y)$. Consequently
+\[
+                  b_y(a)=(-1)^{H_d(T^a y)}
+       \quad\text{satisfies}\quad b_y(a+d)=-b_y(a).
+\]
+The least period of this sequence is $2d$, since any proper divisor of $2d$ divides $d$. The list of all its translates is fixed across $Y$ by continuity and minimality. Rotation relative to a reference point gives the required phase. Choosing the same point at phase zero for all $d$ makes these maps consistent, first on its orbit and then on $Y$. The inverse limit is onto by compactness.
+
+For a given occurrence of $w$, the negatives of the finite walk minima determine the parities of the $d$ heights at its start, except on at most $e_d(w)$ residues. This includes empty sampled words, since their range is zero while every full range is positive. Hence the parity patterns at any two occurrences differ in at most $2e_d(w)$ positions among the first $d$.
+
+For $d=1$ the two possible phases are distinguished by a single parity. In general, if the phase difference is $s\ne0\bmod 2d$, put $g=\gcd(s,2d)$. On each class modulo $g$, iteration by $s$ reaches the translate by $d$. Thus each class contains a disagreement of the parity pattern with its $s$-shift. The disagreement indicator has period $d$, so there are at least $g$ disagreements already among $d$ successive positions. This proves $g\le 2e_d(w)$. When $e_d(w)=0$ there is just one phase. Otherwise the phases are distinct modulo the least power of two strictly exceeding $2e_d(w)$, unless that power exceeds $2d$, in which case the trivial count suffices. This proves the bound.
+\end{proof}
+
+\section{Lists after the phase is revealed}
+
+From now on assume
+\begin{equation}\label{cap}
+                            D(d)\le C\sqrt d\qquad(d\ge1).
+\end{equation}
+Take any ergodic invariant probability $\Pp$ on $Y$. For a fixed nonempty finite set of primes $S$ let $\K$ denote the factor generated by all eigenfunctions whose eigenvalue orders have every prime divisor in $S$. Write $\Pp_z$ for the conditional law given that factor. With $S=\{2\}$ this is exactly conditioning on $\pi$, since in an ergodic system each eigenvalue is simple. Set $X_n(y)=(y_0,\ldots,y_{n-1})$.
+
+\begin{theorem}\label{lists}
+For almost every $z$, simultaneously for all $0<\rho<1/2$ and every $\delta>0$, for all sufficiently large $n$ we have
+\[
+ \sup_{w_1,\ldots,w_m\in\{-1,1\}^n}
+ \Pp_z\{\min_{j\le m}d_H(X_n,w_j)\le\rho n\}
+       \ \le\ \delta+A_{\rho,\delta}\frac{m}{\sqrt n}
+                      \qquad(m\ge1).
+\]
+Here $d_H$ counts sign disagreements. The constant may also depend on the system and $S$, and is independent of the phase $z$. The guesses may depend on the phase. The same estimate holds for squared Euclidean distance at most $\rho n$ from any linear subspace of dimension $m$, for any fixed $\rho<1$ in this second statement.
+\end{theorem}
+
+For example, on almost every fibre the Shannon entropy in natural units satisfies
+\[
+                \liminf_{n\to\infty}\frac{H_{\Pp_z}(X_n)}{\log n}
+                          \ge\frac12 .
+\]
+Indeed the $\lfloor\sqrt n/\log n\rfloor$ most probable words have total mass $o(1)$. In particular all these conditional laws are nonatomic. This rules out every countable-fibre extension of the dyadic phase, irrespective of the coding.
+
+\begin{proof}
+Write $U g=g\circ T$ and let $\mu$ be the spectral probability of $f$. We use the finite-prime theorem of \cite[Theorem 19.1]{Singh}, including the earlier contributions of Cinna Davis discussed there. Its moment hypothesis holds since averaging the squared geometric sum on step $d$ over lengths and using Fatou gives
+\[
+                   \int\|dt\|^{-2}\,d\mu(t)\le2\pi^2 C^2 d ,
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer. Indeed off the poles the average tends to $2/|1-\exp(2\pi i dt)|^2$, and at a pole it diverges.
+
+For any arc $I$ of length $1/n$,
+\begin{equation}\label{frost}
+                    \mu(I)\le C_0/\sqrt n .
+\end{equation}
+Take $1\le d\le\sqrt n$ with $\|dt_0\|\le 1/\sqrt n$ at one point $t_0$ of the arc by Dirichlet approximation. Then $\|dt\|\le2/\sqrt n$ throughout, proving~\eqref{frost}. For a polynomial $P(t)=\sum_{j<n}v_j \exp(2\pi i jt)$, partition the circle into $n$ equal arcs. The sum of the suprema of $|P|^2$ there is at most
+$n\|P\|_2^2+2\|P\|_2\|P'\|_2\le(1+4\pi)n\sum_j|v_j|^2$
+by total variation and Parseval with respect to Lebesgue measure. Thus
+\begin{equation}\label{op}
+              \int|P|^2\,d\mu\le C_1\sqrt n\sum_j|v_j|^2 .
+\end{equation}
+
+By the cited finite-prime theorem, $\mu$ is carried by countably many Borel sets each meeting every coset of $\Z[1/\prod_{p\in S}p]/\Z$ in at most one point. Make the sets disjoint and call them $F_i$. Let $h_i=1_{F_i}(U)f$ be the spectral projections. For every $i$, the second moment of $P(U)h_i$ conditional on $\K$ is constant:
+\begin{equation}\label{key}
+         \E\big[|P(U)h_i|^2\mid\K\big]=\int_{F_i}|P|^2\,d\mu .
+\end{equation}
+Here $P(U)=\sum_{j<n} v_j U^j$. For every nonconstant eigenfunction in this factor, multiplication by it translates the spectral support of $P(U)h_i$ off itself. Thus the inner product with the original vector is zero. Characters span the bounded functions on each finite cyclic factor, and their increasing union generates $\K$. This proves~\eqref{key}. All these identities hold on a single full-measure set of fibres, by first taking countably many coefficients and then using continuity in the coefficients.
+
+For $h=\sum_{i\le J}h_i$ put $V_n=(U^jh)_{j<n}$. By Cauchy--Schwarz, disjointness,~\eqref{key} and~\eqref{op}, for almost every $z$,
+\begin{equation}\label{main}
+          \int |\langle V_n,v\rangle|^2\,d\Pp_z
+                     \le J C_1\sqrt n\,\|v\|_2^2
+                    \qquad(n\ge1,\ v\in\mathbb C^n).
+\end{equation}
+Notice that even the entire phase may be used to select $v$.
+
+For any fixed $\eta>0$ choose $J$ so that $\|f-h\|_2^2<\eta^2$. By the ergodic theorem the events
+\[
+                    G_n=\{\|X_n-V_n\|_2\le\eta\sqrt n\}
+\]
+then hold eventually almost surely, hence eventually almost surely on almost every fibre. In particular $\Pp_z(G_n^c)\to0$ on such fibres. For a sign guess $w$, if $d_H(X_n,w)\le\rho n$ and $G_n$ holds, then
+\[
+              |\langle V_n,w\rangle|\ge (1-2\rho-\eta)n .
+\]
+Choose $\eta<(1-2\rho)/2$. Apply~\eqref{main} and sum the resulting probability bounds over $m$ guesses. The exceptional event is counted just once. For a subspace $E$ of dimension $m$ use $\|\operatorname{proj}_E V_n\|\ge(\sqrt{1-\rho}-\eta)\sqrt n$ on the required event intersected with $G_n$, and sum~\eqref{main} over an orthonormal basis of $E$. Rational choices of $\eta$ suffice throughout, so there is a common full-measure set of phases.
+\end{proof}
+
+\begin{corollary}\label{point}
+For almost every $y$, for every $\rho<1/2$ and $\eps>0$, eventually
+\[
+ \Pp_{z(y)}\{y':d_H(X_n(y),X_n(y'))\le\rho n\}
+        \ll_{\rho,\eps} n^{-1/2}(\log n)^{1+\eps}.
+\]
+Here $z(y)$ denotes the full phase in $\K$.
+\end{corollary}
+\begin{proof}
+Use the events $G_n$ from the preceding proof for the chosen radius fraction. For each fixed $z$ in the full-measure set, integrate over $y$ in $G_n$ against $\Pp_z$, and independently over $y'$ with no restriction. The single-guess bound from~\eqref{main}, applied to $X_n(y')$, gives $O(n^{-1/2})$ for the probability of closeness with $y\in G_n$. Markov's inequality and Borel--Cantelli along $n=\lfloor b^k\rfloor$, $b>1$, give the result along those lengths since $G_n$ holds eventually. For intermediate lengths use the previous length and a slightly larger radius fraction below $1/2$, taking $b$ sufficiently close to one. Countably many parameters suffice.
+\end{proof}
+
+\section{Reading the phase from a block}
+Take $S=\{2\}$ in this section, so the conditioning factor determines every dyadic phase.
+Let $\p(n)$ count the different $n$-words in $Y$. A phase decoder assigns to each observed word a list of possible values of $\pi_q$, where $q$ is a power of two. Its success probability is measured in $\Pp$.
+
+\begin{theorem}\label{decode}
+For each fixed $\delta>0$ there is a constant $A$ such that, simultaneously for all $n,q$ and all phase decoders with at most $L$ entries per word,
+\[
+               \Pp\{\text{success}\}
+                \le \delta+\frac{A L\,\p(n)}{q\sqrt n}.
+\]
+For a decoder which can read $\pi_q$ exactly from an $n$-word, this gives $\p(n)\gg q\sqrt n$.
+\end{theorem}
+\begin{proof}
+Use the preceding proof with $\eta=1/4$ and choose $J$ so that $\|f-h\|_2^2\le\delta/16$. Markov's inequality gives $\Pp(G_n^c)\le\delta$ for every $n$. For each word $w$,~\eqref{main} bounds $\Pp_z(G_n\cap\{X_n=w\})$ by $A/\sqrt n$ for almost every phase. Restrict to phases whose $\pi_q$ value is on the decoder's list for $w$. Those phases have probability at most $L/q$ by invariance. Integrate and sum over the $\p(n)$ possible words.
+\end{proof}
+
+Two consequences illustrate why the two directions of prediction differ.
+\begin{enumerate}
+\item Suppose $q$ is a power of two dividing all return times of \emph{each} $n$-word to itself. Then $\p(n)\gg q\sqrt n$. Indeed all occurrences of a given $n$-word in a single dense orbit have the same phase. Continuity extends this to its entire cylinder. If $\p(n)\le K n^\beta$ with $\beta>1/2$, the shortest block length from which $\pi_q$ can be read exactly is therefore $\gg q^{1/(\beta-1/2)}$. For linear complexity the lower bound is quadratic in $q$. This also holds if decoding is only required with any fixed positive success probability.
+\item For any power of two $d$ and any $e\ge0$,
+\begin{equation}\label{cost}
+ \Pp\{e_d(X_n)\le e\}\le \delta+
+            A\frac{(1+4e)\,\p(n)}{2d\sqrt n}.
+\end{equation}
+Apply Lemma~\ref{phase} and use lists of all compatible phases for the indicated words, empty lists elsewhere. In particular for any fixed $0<\gamma<1$,
+\[
+              1+e_d(X_n)\gg_\gamma \frac{d\sqrt n}{\p(n)}
+\]
+with probability at least $1-\gamma$. Choose $\delta<\gamma/2$ and set the implied constant sufficiently small, using the event $1+e_d(X_n)$ is below that threshold in~\eqref{cost}.
+\end{enumerate}
+
+\begin{corollary}\label{LR}
+If $Y$ is linearly recurrent in the sense that for some fixed $K$ every length-$\lceil K n\rceil$ word contains every $n$-word for all $n$, then for \emph{every} $n$-word $w$ and every dyadic $d$,
+\[
+                         1+W_d-R_d(w)\gg \frac{d}{\sqrt n}.
+\]
+In particular the shortest interval attaining all the ranges simultaneously has length $\gg d^2$.
+\end{corollary}
+\begin{proof}
+Use~\eqref{cost} at length $m=\lceil K n\rceil$ with $e=e_d(w)$ and $\delta=1/2$. Every $m$-word contains $w$ so has deficit at most $e$. Finally $\p(m)\le\lceil K m\rceil$ by the recurrence assumption.
+\end{proof}
+
+The estimates use no substitution representation. They impose a necessary delay on simultaneous saturation but do not give an upper bound on that delay. Thus they do not settle the unrestricted square-root question.
+
+
+\section{One signing, variable lengths, and almost half the signs changed}
+We now dispense with minimality and ergodicity. The next result concerns arbitrary one-sided signings obeying~\eqref{cap}. The cost of a dictionary of words $\mathcal D$ will be $\sum_{w\in\mathcal D}\sqrt{|w|}$. No upper bound on the ratio of the longest to the shortest word is needed.
+
+\begin{theorem}\label{pack}
+Fix one such signing $x$ and a fixed nonempty finite set $S$ of primes. There is a sequence $M_j\to\infty$ with the following property, simultaneously for every $0<\delta<1$, $0<\rho<1/2$, every $S$-supported positive integer $q$ and each finite dictionary $\mathcal D$ of nonempty sign words of lengths divisible by $q$.
+
+Inside $[0,M_j)$ take a family of disjoint intervals starting in a single residue class modulo $q$. Fill each with a word of the matching length from $\mathcal D$, allowing repetitions. Suppose the intervals cover a fraction at least $\delta$ of $[0,M_j)$ and the combined fraction of disagreements with $x$ on the covered sites is at most $\rho$. If this is possible for infinitely many $j$, then
+\[
+                   \sum_{w\in\mathcal D}\sqrt{|w|}
+                                  \ge c_{x,S,\rho,\delta}\,q .
+\]
+The constant does not depend on the dictionary or $q$.
+\end{theorem}
+
+For example, if a tail admits such a tiling with at most $r$ word types of lengths at most $H$, with upper density of errors at most $\rho<1/2$, then $H\gg_{x,S,\rho}q^2/r^2$. Equivalently, along any sequence of these dictionaries with $r\sqrt H/q\to0$, even the best possible Hamming error fraction on full tilings tends to $1/2$ or more in upper density. This concerns arbitrarily chosen tilings and requires no recursive rule. For equal lengths $q$ the theorem strengthens the fixed-prime covering conclusion of \cite[Corollary 19.2]{Singh} to any Hamming radius fraction strictly below one half and to covering any fixed positive proportion on common horizons.
+
+\begin{proof}
+Extend $x$ arbitrarily to the left and adjoin the phase giving the current position modulo every $S$-supported integer. More precisely, take the orbit of $(x,0)$ under the shift and addition of one on the inverse limit of those cyclic groups. Pass to any weak limit $\nu$ of the empirical laws on $[0,M_j)$ as $M_j\to\infty$. This chooses the horizons once and for all. Invariance gives a uniform phase modulo every $q$, and every fixed progression bound holds $\nu$-almost surely, since the left endpoint affects a vanishing fraction of the tests.
+
+Write $\nu_a$ for conditioning on one class $a\bmod q$. The argument giving~\eqref{main} applies without ergodicity when we condition just on this phase. Indeed its nonconstant characters still shift the spectrum off each $F_i$. Hence for $h,V_n$ from that argument we have
+\begin{equation}\label{conditional}
+              \int|\langle V_n,v\rangle|^2\,d\nu_a
+                          \le J C_1\sqrt n\,\|v\|_2^2
+\end{equation}
+for every $n$, every vector $v$, every eligible $q$ and every class $a$. Crucially, we may choose $J$ once to control \emph{all} the lengths divisible by $q$.
+
+Here are the details. For $\eta>0$ let $b=q^{-1}\sum_{i<q}U^i |f-h|^2$. Then $\int b\,d\nu_a=\|f-h\|_2^2$ by cycling through the phases. For every $\ell\ge1$ the squared approximation error per site at length $\ell q$ is the average of $b$ over $\ell$ iterates of $T^q$. This map preserves $\nu_a$. Thus the event
+\[
+      G=\{\|X_{\ell q}-V_{\ell q}\|_2
+                  \le\eta\sqrt{\ell q}\text{ for every }\ell\ge1\}
+\]
+has $\nu_a(G^c)\le\|f-h\|_2^2/\eta^2$. For an elementary proof of the maximal inequality here, consider a finite length cutoff $L$. Along an orbit of $T^q$, scan the first $m$ sites. When a bad start is reached, take any witnessing interval of length at most $L$ and skip it. The chosen intervals are disjoint and cover every bad start, so the number of bad starts times $\eta^2$ is at most the sum of $b$ on the first $m+L$ sites. Integrate, let $m$ tend to infinity and then increase $L$.
+
+
+Take $\rho<\rho'<1/2$ and $0<\alpha<1-\rho/\rho'$. Choose $\eta<(1-2\rho')/2$. For each dictionary word $w$ of length $l$, set
+\[
+              m(w)=q\max(1,\lfloor\alpha l/q\rfloor).
+\]
+In particular $m(w)\ge \alpha l/2$. Form all its internal subwords of this length at offsets divisible by $q$. There are at most $l/q$ such subwords. Let $E$ be the sign-cylinder event that the word beginning at zero is within relative distance $\rho'$ of one of these subwords, for some $w\in\mathcal D$. By~\eqref{conditional} and the same scalar product bound as in Theorem~\ref{lists},
+\[
+ \nu_a(E)\le \frac{\|f-h\|_2^2}{\eta^2}
+               +\frac{J C_1}{(1-2\rho'-\eta)^2}
+                    \sum_{w\in\mathcal D}\frac{|w|}{q\sqrt{m(w)}} .
+\]
+
+On the other hand pass to infinitely many successful horizons with the same class $a$. Let $P$ be the number of covered sites at one of them. Each interval of length $l$ supplies $1+(l-m(w))/q\ge(1-\alpha)l/q$ test starts. An erroneous site in that tile is counted by at most $m(w)/q$ tests, each time with weight $1/m(w)$. Hence the sum of all relative errors over all test starts is at most $\rho P/q$. At least $(1-\alpha-\rho/\rho') P/q$ distinct starts satisfy $E$. The event of $E$ and phase $a$ is clopen in the joint system, so passing to the limit gives
+\[
+                   \nu_a(E)\ge(1-\alpha-\rho/\rho')\delta.
+\]
+Choose $J$ so large that the first term of the upper bound is below half this amount. The lower bound on $m(w)$ now proves the theorem.
+\end{proof}
+
+The bound for a tiled tail follows by taking complete tiles inside each horizon, losing only a bounded number of sites at the ends for any fixed dictionary and tail. If needed first increase $\rho$ slightly while keeping it below one half. No statement of uniform convergence in the dictionary as $j\to\infty$ is required.
+
+\paragraph{Verification.}
+The companion file \texttt{PhaseList.lean} checks the finite phase-count argument from an anti-periodic parity sequence and a bound on its mismatches, including the $1+4e$ bound. The companion file \texttt{Packing.lean} checks the window rounding, the weight charged to each error and the count of successful starts. The construction of the parity sequence, the spectral and probabilistic arguments and the remainder of the packing theorem are written proofs. The unrestricted discrepancy problem remains open.
+
+
+\begin{thebibliography}{1}
+\bibitem{Singh} Dev Pratap Singh, \href{https://hexagonmath.org/2612.09297v1}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}. Hexagon 2612.09297v1 (2026). See Section 19 for the fixed-prime transversal input and its relation to earlier work by Cinna Davis.
+\end{thebibliography}
+\end{document}

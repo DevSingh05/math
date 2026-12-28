@@ -1,0 +1,138 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Five-letter images and the first irrational growth rate}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\title[Five-letter images]{Five-letter images and the first irrational growth rate}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+We rule out every primitive substitution on three letters whose images have at most five letters, allowing arbitrary nonempty sign-word coding. The case left by the earlier growth bound is $2+2\sqrt2$. An exceptional direction from a determinant of prefix polynomials must recur modulo every power of two. We apply an integral Taylor-coefficient test to those directions. Only 114 pairs of an ordered rule and a direction need this final test for image sizes at most five.
+\end{abstract}
+\maketitle
+
+\section{What remains after the growth estimate}
+Take a fixed primitive substitution $\tau$ on three letters. Code the letters by arbitrary nonempty sign words, then form new words by the substitution at each level. As in \cite{Three}, an infinite signing $x$ is covered if some tail of it can be tiled by these words at each level. The count matrix $M$ uses new letters as rows and old letters as columns. Let $D_x(d)$ denote the supremum of the absolute sums on finite progressions of step $d$.
+
+\begin{theorem}\label{main}
+If each replacement has at most five letters, every covered signing satisfies
+\[
+                    \limsup_{d\to\infty}D_x(d)/\sqrt d=\infty.
+\]
+The case of growth rate $2+2\sqrt2$ is also excluded with up to ten letters per replacement.
+\end{theorem}
+
+Assume the contrary, so $D_x(d)\le C\sqrt d$ for all $d$ after increasing $C$ by splitting progressions if necessary. If the maximum replacement size is five, the Perron root $\lambda$ is at most five. By \cite{Subdivision} we need only consider $\lambda\ge2+2\sqrt2$. We recall the reduction to a single case. By \cite{Three} the endpoint graph has one vertex, $M$ and all its positive powers have rank two, and the greatest common divisors $g_n$ of the lengths $L_n=M^n L_0$ satisfy $2g_n\mid g_{n+1}$. The number $\alpha=\lambda/2$ is an algebraic integer of degree at most two.
+
+For $2<\alpha\le5/2$ it must be quadratic. Write $t,m$ for its trace and norm. Strict dominance gives $1\le t\le4$. For $t=1,2,3,4$ the norm $\alpha(t-\alpha)$ lies respectively in $(-4,-2),(-2,0),(1,2),(3,4)$. Thus $(t,m)=(1,-3)$ or $(2,-1)$. The former is excluded by parity in \cite{Subdivision}. The latter gives
+\[
+     \alpha=1+\sqrt2,\qquad \det(XI-M)=X(X^2-4X-4).
+\]
+From here on we fix this polynomial, allowing up to ten letters per image.
+
+\section{Returning to an exceptional direction}
+Put $V=\operatorname{im}_{\mathbb Q}M$, $N=M/2$ on $V$ and let $K$ be a primitive integer generator of $\ker M$. On $V$ we have $N^2=2N+I$. The integral columns $z_n=L_n/2^n$ therefore satisfy $z_{n+2}=2z_{n+1}+z_n$ for $n\ge1$. Their gcds are nondecreasing under divisibility by the doubling property. A strict increase is impossible since divisibility of two later columns gives the same divisibility of the preceding one by subtraction. Consequently $g_{n+1}=2g_n$ and $u_n=L_n/g_n$ satisfies
+\[
+        u_{n+1}=Nu_n,\qquad u_{n+2}=2u_{n+1}+u_n,\qquad
+        u_n\equiv K\pmod 2,\qquad n\ge1.
+\]
+The parity statement follows from \cite{Three}. Sampling each word every $g_n$ positions from offset zero gives a sum column in $\ker M$, and some entry is odd because $u_n$ is primitive.
+
+Run the recurrence backwards to obtain integral $u_n$ for all $n\in\Z$. The backwards extension calls $N^{-1}u_1$ the vector $u_0$, which may differ from the normalized original seed lengths. The consecutive pairs are periodic modulo every positive integer, since the recurrence is invertible there. In particular all extended vectors are primitive and have the indicated parity. They still evolve by $N$, since $N^{-1}=N-2I$.
+
+For any integral column $u$, form $B(u,X)$ by adding $X^{e^\top u}$ in entry $ij$ for each occurrence of $j$ in $\tau(i)$, where $e$ counts the letters preceding it. By the orbit theorem of \cite{Orbits}, for some past index $i\le0$ we have $\det B(u_i,X)\equiv0$ as a Laurent polynomial. There are only finitely many such directions for a given substitution. In particular we can test the primitive generator $w$ of each such line. If the line is the required one, $w=\pm u_i$. For every fixed $j\ge0$, the vector $N^j w$ therefore occurs, up to the same overall sign, as a limit of normalized lengths modulo arbitrarily high powers of two.
+
+There is another inexpensive test. Put $T=B(K,-1)$. By \cite{Torsion}, $K\in\operatorname{im}_{\mathbb Q}T$. To see it directly, at the next level the two residue samples at spacing $2g_n$, from offsets zero and $g_n$, have sums equal to opposite odd multiples of $K$. They are individually odd multiples by primitivity of $u_{n+1}$ and sum to zero by the one-step cancellation of the old sample column. Taking their difference gives a nonzero multiple of $K$ in the image of $B(u_n,-1)=T$.
+
+\section{Taylor coefficients from finite discrepancies}
+Fix $u=u_n$ for a positive $n$ and use the three words sampled from offset zero at step $g_n$. Their sign polynomials form a column $P$ with $P(1)=sK$, $s$ odd. For $j\ge1$ put
+\[
+ Q(v)_i=\frac{X^{v_i}-1}{X-1},\qquad
+ A_j(u)=B(M^{j-1}u,X)\cdots B(u,X),\qquad A_0=I .
+\]
+Thus $A_j(u)P$ is the sampled sign column at depth $j$, with the original spacing kept fixed, and $A_j(u)Q(u)=Q(M^j u)$. Set $Y=X-1$.
+
+\begin{lemma}
+For every $k\ge0$,
+\[
+       A_{k+1}(u)P\ \wedge\ Q(M^{k+1}u)\equiv0\pmod{Y^{k+1}}
+\]
+over the integers, where the wedge denotes the three two-row minors.
+\end{lemma}
+\begin{proof}
+For a prime $p>k+2$, the one-vertex argument of \cite[Section 2]{Torsion} gives a boundary vector at all sufficiently high levels for residues modulo $pg_n$. Explicitly the sum of all the ranges of residue walks has an integer maximum. After a tile realizes it, all sufficiently high tiles have this same maximum by primitivity. At every legal adjacency the minima, translated by the preceding sums and shifted by the preceding lengths, then agree. The one-vertex condition gives common minima $b(r)$ at all starts and full residue sums $b(r)-b(r-l)$ for a physical tile of length $l$. Summing on the residues $r=ag_n$ with weights $X^a$ shows that modulo $X^p-1$ the sampled sign polynomials are a common multiple of the entries of $(X-1)Q(M^j u)$. Thus the wedge at depth $j$ eventually vanishes modulo $X^p-1$.
+
+Reduce modulo $p$ and use $X^p-1=Y^p$ there. The wedges evolve under the second exterior powers of the prefix matrices, all with constant term $\bigwedge^2 M$. This matrix has rank one and nonzero eigenvalue $-4$ modulo $p$. A vector eventually killed by it is killed in one step. Induct on $r\le k$. Once all lower coefficients vanish at every depth $j\ge r$, the degree-$r$ coefficient evolves by this constant matrix alone. Since it eventually vanishes, it vanishes from depth $r+1$ on. This includes $r=0$ as the base case. The conclusion holds modulo every sufficiently large prime, hence over the integers.
+\end{proof}
+
+\section{The integral quotient}
+Fix $k$ and $j=k+1$. For an integral column $w$ on the extended orbit, allowing a global sign, form the row
+\[
+            R(w)=\big(Q(M^jw)\times K\big)^\top A_j(w)
+                              \pmod{Y^{k+1}}.
+\]
+Negative exponents are expanded at $X=1$ by generalized binomial coefficients. The constant row is nonzero. Indeed $M^j$ maps onto $V$, and the column $M^jw$ lies in this plane but is nonzero, while $K$ is transverse to it. Thus the linear form given by their cross product does not vanish identically on $V$.
+
+\begin{lemma}\label{quotient}
+Suppose $\gcd(w\times K)=2$. Choose a coordinate $d$ whose nonzero constant coefficient in $R(w)$ has least valuation at two. Every coefficient through degree $k$ of every quotient $R_i(w)/R_d(w)$ has odd denominator in lowest terms.
+\end{lemma}
+\begin{proof}
+First take $w=u_n$ with $n\ge1$, allowing also any odd gcd after dividing the cross product by two. By the previous lemma the row $R(w)$ annihilates $P$ and $Q(w)$ through the required order. It therefore annihilates the integral column $H=(P-Q(w))/2$ as well. The vector $Q(w)\times H$ has constant term $s(w\times K)/2$ with at least one odd entry. Over the truncated rational power series ring, the annihilating row is a scalar multiple of the transpose of this vector, since a two-row minor of $(Q(w),H)$ is a unit. The scalar has nonzero constant term. Thus choosing a coordinate of minimum valuation in $R(w)$ chooses an odd constant coefficient in the cross product. Division by that coordinate gives only odd denominators.
+
+For an earlier orbit vector use the periodicity modulo powers of two to choose positive-index vectors converging to it in the 2-adic topology. The cross product divided by two still has an odd entry for all sufficiently late approximants. Every fixed coefficient in $R$ is continuous in the length vector, by the binomial expansion. The chosen pivot remains of minimum valuation for all sufficiently close approximants. The quotients converge coefficientwise, preserving integrality at two.
+
+Finally, negating $w$ is the change of variable $X\mapsto X^{-1}$ followed by a common factor $-X^{-1}$ in the row. The factor cancels from every quotient, and the substitution on $Y$ has integral coefficients and is its own inverse. This handles both signs.
+\end{proof}
+
+\section{The enumeration}
+The accompanying \texttt{CheckSilver.py} uses integers and exact rational division. The following description gives the full search and the two ways in which the number of directions is reduced.
+\begin{enumerate}
+\item Enumerate the nonnegative three-entry rows with sum from one to seven. Test each triple for trace four, sum of principal minors $-4$, determinant zero and strong connectivity. The positive trace gives a loop, hence primitivity. Keep the lexicographically first matrix under simultaneous relabelling. Order each row multiset in all distinct ways. Some equivalent orderings may be counted more than once.
+\item Let $l$ be the primitive left null vector of $M$, so $V=l^\perp$. Discard the matrix if $l^\top K$ is odd, since $u_n\equiv K\pmod 2$. Test $K\in\operatorname{im}_{\mathbb Q} B(K,-1)$. This matrix is singular since it annihilates the nonzero column $K\bmod 2$ viewed as zeros and ones. Each row sees an even number of odd-length letters because $MK=0$.
+\item Expand the determinant of $B$ as a signed list of exponent vectors $e$. Combine coefficients by the key $l\times e$, exactly equality of the restrictions to $V$. Discard an identically zero determinant on $V$ by \cite{Orbits}. A fixed key of nonzero weight must collide with another on an exceptional line. The direction of this line is their difference, since it is perpendicular to both $l$ and the exponent difference. Test every such primitive direction $w$ for $w\equiv K\bmod2$ and $Mw\equiv2K\bmod4$. Group the keys by $(l\times e)\times w$ and retain the direction only if every coefficient sum vanishes. This is precisely cancellation at $w$ because $l^\top w=0$.
+
+\item For each remaining pair of ordering and line, try $w,Nw,N^2w,N^3w$, using Lemma~\ref{quotient} whenever the cross product has gcd two. The program takes $k=6$. It stops at the first coordinate and coefficient tested with even reduced denominator. This is enough to exclude a direction. A shorter successful test might find a different coefficient.
+\end{enumerate}
+The counts are grouped by the actual maximum image size.
+\[
+\begin{array}{rrrrr}
+\toprule
+\text{Maximum}&\text{Matrices}&\text{Orderings}&
+     \text{Pairs sent to Taylor test}&\text{Unresolved}\\
+\midrule
+5&13&16\,915&114&0\\
+6&48&192\,165&2\,362&0\\
+7&22&153\,270&1\,456&0\\
+\bottomrule
+\end{array}
+\]
+A separate implementation, \texttt{IndependentSilver.py}, computes the determinant in a basis of two columns of $M$ and multiplies truncated prefix matrices forwards. It tests all coordinates at each degree and can use $k=3$ for the five-letter case and $k=5$ through size seven. It also excludes all 114 pairs at size five and all 3,932 pairs through size seven. The first failing degree can differ between the two tests because the order of checking the coordinates differs.
+
+This proves Theorem~\ref{main} with the stated computational input. The same forward computation at bound ten, with $k=5$, tests 1,209 labelled matrices representing 26,433,804 ordered substitutions before simultaneous relabelling. It eliminates all 15,254 remaining pairs after relabelling, including the 3,932 already checked through size seven. For sizes eight through ten only the forward implementation was used. The cases beyond five address only the characteristic polynomial $X(X^2-4X-4)$. They do not exclude all substitutions with six-letter or longer images.
+
+The signed prefix test and the orbit theorem concern only the order of the replacement words and their integer counts. The Taylor argument invokes the signs for the oddness of the sampled multiple and the integrality of $(P-Q)/2$. No length of a seed word was bounded in the computation. The companion \href{Sharp.pdf}{two-adic argument} now removes the image-size restriction at this growth rate.
+
+\begin{thebibliography}{4}
+\bibitem{Three} \href{Three.pdf}{A branching argument for three growing words}.
+\bibitem{Subdivision} \href{Subdivision.pdf}{Subdividing a nonuniform substitution at growth rate four}.
+\bibitem{Orbits} \href{Orbits.pdf}{Exceptional seed lengths for substitutions on three letters}.
+\bibitem{Torsion} \href{Torsion.pdf}{A polynomial test on every sampled word}.
+\end{thebibliography}
+\end{document}

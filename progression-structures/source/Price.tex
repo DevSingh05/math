@@ -1,0 +1,374 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How much does rounding cost on arithmetic progressions?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\title[Signs from stationary vectors]{How much does rounding cost on arithmetic progressions?}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Start from unit vectors with stationary inner products. Round to signs by any rule whose pair correlations are given by one continuous function of the inner product, valid in every dimension. Even mixtures of these constructions incur a logarithmic loss in the mean-square progression bound, already on steps that are powers of two. This loss is sharp. For a single kernel the loss is at least a power of the word length. The argument combines rotation sensitivity with a return estimate for a random walk on a cyclic group of odd order.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer for rounding}
+For a sign word $x$, put $S_x(a,d,n)=\sum_{i<n}x_{a+id}$ and $D_x(d)=\sup_{a,n}|S_x(a,d,n)|$. The square-root case of Erd\H{o}s problem 177 asks for one infinite word with $D_x(d)\le C\sqrt d$ for all $d$. There are stationary unit vectors meeting the corresponding norm bound \cite[Theorem B]{Singh}. Can one round the vectors to signs, at least with the right second moments?
+
+Here is the class of rules we test. For each finite configuration of real unit vectors $v_i$ in any dimension there must be a law on signs with
+\[
+                 \E X_iX_j=\phi(\langle v_i,v_j\rangle).
+\]
+The function $\phi:[-1,1]\to[-1,1]$ is continuous and the same for all configurations. We need only existence of the laws for each configuration. One example takes an arbitrary measurable sign function $f$ of $k$ real variables and sets
+\[
+               X_i=f(\langle g_1,v_i\rangle,\ldots,\langle g_k,v_i\rangle)
+\]
+for independent standard Gaussian vectors $g_1,\dots,g_k$. Continuity follows by approximating $f$ in Gaussian $L^2$ by bounded continuous functions. This class includes random hyperplanes and arbitrary Boolean functions of independent hyperplane signs.
+
+A base correlation $r(h)$ is real, even and positive definite on $\Z$, with $r(0)=1$. It gives stationary inner products $\langle v_i,v_j\rangle=r(i-j)$. We call $K(h)=\phi(r(h))$ one rounded kernel. Allow also any probability mixture of rounded kernels, choosing $r$ and $\phi$ jointly once per sample. They can depend on the finite horizon.
+
+
+Write
+\[
+\begin{gathered} V_d(n;K)=\sum_{0\le i,j<n} K((i-j)d),\quad
+ P_d(M;K)=\frac1M\sum_{n=1}^M V_d(n;K),\\
+ \mathcal B_N(K)=\max_{d,n\ge1,\ (n-1)d<N} V_d(n;K)/d .\end{gathered}
+\]
+For signs with pair correlations $K$, $V_d(n;K)$ is the expected squared sum on a progression of $n$ terms at step $d$. We include singletons. Infinite base kernels entail no restriction beyond the given horizon for a positive semidefinite Toeplitz matrix. Indeed the one-step shift of the Gram vectors before the final vector preserves inner products and extends to an orthogonal map, whose orbit gives the extension.
+
+\begin{theorem}\label{main}
+There is an absolute $c>0$ such that for every mixture as above and integer $M\ge2$,
+\begin{equation}\label{test}
+          \sum_{\substack{b=2^a\le M\\ a\ge0}}\frac{P_b(M;K)}{b^2}
+                       \ge c\log M .
+\end{equation}
+Consequently $\mathcal B_N(K)\gg\log(2N)$. This order is attainable by a mixture of random hyperplane kernels on planar rotations. For a single rounded kernel we have the stronger inequality $\mathcal B_N(K)\gg N^{1/5}$.
+\end{theorem}
+
+The lower bound for mixtures follows by taking $M=\lfloor\sqrt N\rfloor$ in~\eqref{test}, since $\sum_{a\ge0}2^{-a}=2$. As usual we adjust absolute constants for bounded $N$. The lower bound on the root mean square normalized by $\sqrt d$ is thus of order $\sqrt{\log N}$ for the class of mixtures.
+
+The planar upper estimate already follows from Remark 16.2 of \cite{Singh}. The square-wave lower bound in \cite[Section 17]{Singh} already covers the planar examples. Theorem~\ref{main} allows the latent rank, rounding function and stationary input to vary. The obstruction concerns the form of the correlations. For example, the signs $(-1)^{s_2(n)}$ with $s_2$ the binary digit sum have discrepancy at most two on every power-of-two step. On fixing the low bits, the remaining word is a tail of the same sequence up to sign, and adjacent even-odd pairs cancel. Thus the dyadic conclusion of~\eqref{test} alone cannot hold for all sign sequences.
+
+\section{Correlation powers and a relative tail estimate}
+By the all-dimensions theorem of Schoenberg \cite{Sch} the correlation rule has an expansion
+\[
+                 \phi(t)=\sum_{j\ge0}a_j t^j,\qquad
+              a_j\ge0,\qquad \sum a_j=1.
+\]
+For completeness, restrict the kernel to normalized sign vectors in dimension $l$. Choosing two uniform cube points with independent coordinate pairs of correlation $t$, the expected kernel value is a polynomial in $t$ with nonnegative coefficients summing to one. Indeed in a Gram representation of the kernel, expand its vector-valued map on the cube in Walsh characters. Degree $j$ contributes the sum of squared norms of the degree $j$ coefficients times $t^j$. By the law of large numbers and continuity, the expectation converges to $\phi(t)$. Extract a subsequence with each coefficient convergent. On $|t|<1$ the geometric tail bound passes the expansion to the limit. By continuity at $1$ the coefficients sum to one, and this gives the expansion also at $-1$.
+
+Let $A(n)=\sum_{j\ge n}a_j$. The second ingredient uses the sign constraint. We give a relative version of the rotation argument of Kindler and O'Donnell \cite{KO}.
+\begin{lemma}\label{tail}
+For integers $k\ge n\ge1$,
+\[
+                     A(k+1)\ge \frac1{60}\sqrt{n/k}\,A(n).
+\]
+\end{lemma}
+\begin{proof}
+Put $F(t)=1-\phi(\cos t)$. On the unit circle half of $F(t)$ is the probability that signs disagree at two sites separated by angle $t$. The union bound along the arc gives $F(lt)\le l F(t)$ for each positive integer $l$.
+
+Take $t=1/(2\sqrt k)$. For $j\le k$,
+\[
+  1-\cos^j(2t)\ge 1-\exp(-2jt^2)\ge \tfrac32 jt^2,\qquad
+  1-\cos^j(t)\le jt^2/2 .
+\]
+Thus $3(F(t)-A(k+1))\le F(2t)\le2F(t)$. For $l=\ceil{\sqrt{k/n}}$ we have $1/(2\sqrt n)\le lt\le1/\sqrt n$. Hence
+\[
+       F(t)\ge F(lt)/l\ge (1-\exp(-1/8)) A(n)/l .
+\]
+Use $1-e^{-1/8}>1/10$ and $l\le2\sqrt{k/n}$.
+\end{proof}
+
+
+If $a_0>1/2$ the constant term alone gives $P_1(M;K)\gg M^2$, so we now assume $A(1)\ge1/2$. For $s\ge2$ set
+\[
+                T_s=\max\{j\ge1:A(j)\ge1/s\}.
+\]
+This is a finite, positive, nondecreasing integer. For $2\le h\le s$, Lemma~\ref{tail} with $k=T_s$, $n=T_h$ gives
+\begin{equation}\label{quantiles}
+         T_s\ge (s/(60h))^2 T_h,\qquad T_s\ge(s/120)^2.
+\end{equation}
+Here $A(T_s+1)<1/s$. The quantiles allow us to work with laws that may have gaps or large atoms in their degree distribution. For any nonnegative list $b_j$,
+\[
+             \int_2^\infty b_{T_s}\,\frac{ds}{s^2}
+                     \le\sum_{j\ge1}a_j b_j ,
+\]
+because under the change of variable $u=1/s$, degree $j$ occupies a subset of $(A(j+1),A(j)]$.
+
+\section{Near returns of the base vectors}
+By linearity it suffices to prove~\eqref{test} for one kernel with uniform constants. Represent the base $r$ as the Fourier coefficients of a symmetric probability $\mu$ on $\T=\mathbb R/\Z$. Only lags through $M^2$ are needed in the linear test. The finite Gram construction above therefore suffices, using the spectral theorem for an orthogonal map. The kernel $r^j$, meaning pointwise power, has spectral probability $\mu^{*j}$. In particular, every contribution $V_d(n;r^j)$ is nonnegative.
+
+\begin{lemma}\label{near}
+If $m,k$ are positive integers and $\sum_{h=1}^{m-1}|r(h)|^k>1/4$, then some $1\le q<m$ satisfies
+\[
+                    1-|r(q)|\le 8m/(qk).
+\]
+\end{lemma}
+\begin{proof}
+Sort the terms by decreasing size. For some rank $s$ the term exceeds $\exp(-2s)$, since $\sum_{s\ge1}\exp(-2s)<1/4$. Each of the first $s$ vectors may be signed to lie within squared distance $4s/k$ of $v_0$, by $1-\exp(-2s/k)\le 2s/k$. Include time zero. Two of these $s+1$ times have a gap $q\le m/s$. Their signed vectors have squared distance at most $16s/k$, proving the claim.
+\end{proof}
+
+We use the elementary bound for $\norm t$ equal to distance to the nearest integer,
+\begin{equation}\label{fejer}
+   \frac1M\sum_{n=1}^M\left|\sum_{l<n}\exp(2\pi i t l)\right|^2
+             \gg\min(M^2,\norm{t}^{-2}).
+\end{equation}
+If $\norm t\le1/M$ use the first half of the lengths and the sine formula. Otherwise the average of $\sin^2(\pi nt)$ is at least $1/4$ by the geometric sum. In particular $P_b(M;K)\gg V_b(l;K)$ for every $l\le M$, by integrating against the spectral measure and using the matching pointwise upper bound for the single length.
+
+\section{An odd cyclic group}
+We need an estimate on a random walk and its error when each step is given a small real perturbation. No irreducibility, aperiodicity or absolute continuity assumption is needed.
+
+\begin{lemma}\label{bridge}
+Let $u$ be a positive odd integer. Let $(J,Z)$ take values in $\Z/u\Z\times\mathbb R$ with law invariant under simultaneous negation and $\E Z^2=\delta^2<\infty$. Add $j\ge16u^2$ independent copies to obtain $(S,W)$. Then
+\[
+            \Pr(S=0)\ge 1/(2u),\qquad
+            \E(W^2\mid S=0)\le 16j\delta^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $t\in\Z/u\Z$ let $\chi=2\pi tJ/u$ and put
+\[
+       \lambda_t=\E\cos\chi,\quad
+       A_t=\E Z^2\cos\chi,\quad B_t=\E Z\sin\chi.
+\]
+By symmetry and character orthogonality,
+\begin{align*}
+ D&:=u\Pr(S=0)=\sum_t\lambda_t^j,\\
+ u\E(W^2\mathbf 1_{S=0})
+   &=\sum_t\left(jA_t\lambda_t^{j-1}
+                 -j(j-1)B_t^2\lambda_t^{j-2}\right).
+\end{align*}
+The second identity follows by expanding the square into the $j$ diagonal and $j(j-1)$ ordered cross terms. The minus sign comes from the two imaginary first moments.
+
+Put $h=\lfloor j/2\rfloor\ge8u^2$. We claim
+\[
+              \sum_{\lambda_t<0}|\lambda_t|^h\le 1/16 .
+\]
+By convexity of $x\mapsto(-x)_+^h$ it suffices to average the corresponding bound with $J$ fixed. If $J$ has order $v\mid u$, its phases give the $v$th roots of unity repeated $u/v$ times. Since $v$ is odd, the distances of the negative-cosine phases from $\pi$ are odd multiples of $\pi/v$, each occurring at most twice per copy. With $r=u/v\ge1$, the sum is bounded by
+\[
+  2r\sum_{k\ge0}\exp\left(-\frac{h(2k+1)^2\pi^2}{2v^2}\right)
+      \le \frac{2r\exp(-4\pi^2 r^2)}{1-\exp(-4\pi^2r^2)}<1/16 .
+\]
+We used $\cos x\le\exp(-x^2/2)$ on $[0,\pi/2]$. Thus $D\ge15/16$ by the trivial character.
+
+For nonnegative $\lambda_t$ drop the nonpositive cross terms. Use $|A_t|\le\delta^2$ and
+\[
+       \sum_{\lambda_t\ge0}\lambda_t^{j-1}
+           \le 2(D+1/16)+u2^{1-j}\le 2D+3/16.
+\]
+For $\lambda_t=-x<0$, Cauchy--Schwarz gives $B_t^2\le2\delta^2(1-x)$. The bound $2(j-1)(1-x)x^{j-2}\le6x^h$ follows by summing a geometric progression, since $j\ge16$. The total from these characters is at most $7j\delta^2/16$. Combining the two estimates proves the lemma.
+\end{proof}
+
+The conditional estimate is essential. Bounding the unconditional second moment and then dividing by $\Pr(S=0)$ would cost an extra factor of $u$.
+
+\section{The logarithm for mixtures}
+Take $L=2048$. For each power of two $m$ in $[8L,M]$ set $l=m/(4L)$. We assign the scale $m$ a contribution to the left hand side of~\eqref{test} using a range of quantiles. We will show that each scale contributes at least a fixed positive amount after accounting for overlaps.
+
+\paragraph{Small correlations.}
+If $\sum_{h=1}^{l-1}|r(h)|^{T_m}\le1/4$, then for all $j\ge T_m$,
+\[
+ V_1(l;r^j)=l+2\sum_{h=1}^{l-1}(l-h)r(h)^j\ge l/2.
+\]
+By~\eqref{fejer}, $P_1(M;r^j)\gg l$. Integrate with $j=T_s$ over $m\le s<2m$ against $ds/s^2$. The contribution is $\gg l/m\gg1$ and different scales use disjoint intervals of $s$.
+
+\paragraph{A near return.}
+Otherwise Lemma~\ref{near} supplies $1\le q<l$ with
+\[
+                1-|r(q)|\le8l/(qT_m).
+\]
+Write $q=2^a u$ with $u$ odd, put $b=2^{a+1}$ and choose the power of two $U$ with $U\le u<2U$. Now $b\le M$ and $b\ge2$.
+
+Take $\theta$ of law $\mu$. Represent $b\theta$ modulo one as $(J+Z)/u$, with $J$ a residue modulo $u$ and $|Z|\le1/2$. Take the nearer integer to $ub\theta$ to define $J$, randomizing ties fairly so the joint law is symmetric. Then
+\[
+       \delta^2=\E Z^2=\E\norm{2q\theta}^2
+             \le \tfrac12(1-|r(q)|)\le4l/(qT_m).
+\]
+Indeed $8\norm{2x}^2\le1-\cos(4\pi x)\le4(1-|\cos(2\pi x)|)$.
+
+
+Use the quantile interval $LU\le s<2LU$. Since $2LU\le m$, for $j=T_s$ the bounds~\eqref{quantiles} give
+\[
+          16u^2\le (LU/120)^2\le j\le
+                     (120LU/m)^2 T_m .
+\]
+In particular $j\delta^2\ll u^2/(mq)$, with an absolute implied constant. Let $\theta'$ be the sum of $j$ independent samples of $\theta$. By Lemma~\ref{bridge} and Markov's inequality, with probability $\gg1/u$ the residue sum is zero and $|W|\ll u/\sqrt{mq}$. On that event
+$\norm{b\theta'}\le |W|/u\ll1/\sqrt{mq}$. Since $mq\le M^2$, integrating~\eqref{fejer} against $\mu^{*j}$ gives
+\[
+                         P_b(M;r^j)\gg mq/u.
+\]
+Thus the contribution available on the indicated interval of quantiles at step $b$ is
+\begin{equation}\label{gain}
+        \frac1{b^2}\int_{LU}^{2LU}P_b(M;r^{T_s})\frac{ds}{s^2}
+                        \gg \frac{mq}{u\,U\,b^2}\gg\frac m q .
+\end{equation}
+
+\paragraph{Counting without duplication.}
+Group the near-return scales by $(b,U)$. For each group use only its largest scale $m_*$. Each member $m$ is greater than $q\ge bU/2$, and $q_*<bU$ for the largest member. The number of members is bounded by
+\[
+   \sum_{m\text{ in group}}\frac{2m}{bU}
+                  \le\frac{4m_*}{bU}\le\frac{4m_*}{q_*}.
+\]
+Hence~\eqref{gain} pays for every scale of this group. Different groups either use different $b$ or disjoint quantile intervals, and none uses $b=1$. The quantile integral for each $b$ is bounded above by $P_b(M;K)$, since all powers give nonnegative second moments. There are order $\log M$ scales, proving~\eqref{test} for large $M$, and bounded $M$ follows from $V_1(1;K)=1$. Finally the left hand side is linear in $K$, so the same lower bound holds after arbitrary mixing.
+
+\section{A power bound before mixing}
+Fix a single rule and base. Write $k=T_2$, so degrees up to $k$ carry at least half of the mass. Let $n$ be a sufficiently large integer with $2n^5\le N$ and put $l=n^3$, $T=64k n^4$. If $\sum_{1\le h<l}|r(h)|^T\le1/4$, Lemma~\ref{tail} gives $A(T+1)\gg n^{-2}$, and the diagonal estimate above gives
+\[
+                         V_1(l;K)\gg l/n^2=n.
+\]
+Otherwise some $q<l$ satisfies $1-|r(q)|\le1/(8 k n q)$ by Lemma~\ref{near}.
+
+Let $p=\max(1,\lfloor\sqrt{nq}/2\rfloor)$. For all $0\le i<p$ the triangle inequality on Gram vectors, with a fixed sign for each successive $q$-shift, gives
+\[
+          1-r(2i q)\le (2i)^2(1-|r(q)|)\le1/(8k).
+\]
+For example, sum the distances between $(\operatorname{sgn} r(q))^j v_{jq}$ for successive $j$ up to $2i$. Each degree $0\le j\le k$ consequently contributes $V_{2q}(p;r^j)\ge (7/8)p^2$ by Bernoulli's inequality. As $(p-1)2q<N$, this gives $\mathcal B_N(K)\gg p^2/q\gg n$. Taking $n=\lfloor(N/2)^{1/5}\rfloor$ proves the stated power bound. The choice between the two tests depends on the base, which is why the argument for mixtures required a single linear test.
+
+\section{Sharpness and separation}
+Use a symmetric probability $\sigma$ with $\int\norm{h\theta}^{-2}\,d\sigma\ll h$ for all positive $h$, as in \cite[Theorem B]{Singh}. For each $\theta$ take $r_\theta(h)=\cos(2\pi h\theta)$ and random hyperplane rounding. This is a universal rule since it uses one Gaussian projection followed by its sign. In the plane it reads $\operatorname{sgn}\cos(2\pi(t+i\theta))$ at site $i$, with $t$ uniform. Its Fourier coefficients have modulus $2/(\pi|j|)$ at odd $j$, zero otherwise.
+
+Mix over $\theta$ of law $\sigma$. Parseval and the geometric sum estimate give, for $1\le n\le N$,
+\[
+ V_d(n;K)\ll\sum_{j\ge1}\frac{1}{j^2}
+      \int\min\{n^2,\norm{jd\theta}^{-2}\}\,d\sigma(\theta)
+ \ll d\sum_{j\le N^2}\frac1j + N^2\sum_{j>N^2}j^{-2}
+ \ll d\log(2N).
+\]
+This proves the sharpness assertion of Theorem~\ref{main}, with the cited measure theorem as input. The improvement over the lower bound for square waves is the uniformity over all rounding rules and bases.
+
+
+\begin{corollary}\label{sep}
+Suppose a real stationary correlation kernel $G$ satisfies $V_b(n;G)\le B b$ for every power of two $b$ and every $n$. Then for every mixture $K$ as in Theorem~\ref{main},
+\[
+                 \max_{|h|\le \exp(CB)}|G(h)-K(h)|\ge\exp(-CB)
+\]
+with an absolute $C$. In particular one cannot obtain such a kernel as a pointwise limit of the mixtures.
+\end{corollary}
+\begin{proof}
+Here $B\ge1$. An error at most $M^{-2}$ through lag $M^2$ costs at most one per second moment in~\eqref{test}. Thus $c\log M\le 2B+2$. Choose $M$ to violate this bound with $M^2\le\exp(CB)$ for a sufficiently large absolute $C$.
+\end{proof}
+
+\paragraph{What this excludes.}
+The result applies even if a different finite-dimensional Gaussian function and a different base are chosen at each horizon. It concerns a single rule applied in the same way at every site of a stationary vector input, or mixtures chosen before the sites are read. A general sign process need not have that correlation form. In particular one may correlate different coordinates across time through rotations, or round entire blocks using their positions. The general question about $D_x(d)$ remains open.
+
+
+\section{Direct rounding of the vector construction}
+For the specific vector solution in Theorem B of \cite{Singh} we can say considerably more. Its construction follows an approach of Cinna Davis, as described in that paper. There are two ways of using the same measure $\sigma$.
+
+\begin{itemize}
+\item Sample the rotation angle first and then round the associated plane vectors. As shown above, the optimal order of the squared multiplier for mixtures is $\log(2N)$.
+\item Instead take the full Hilbert-space vectors with Gram kernel $r=\widehat\sigma$ and round them directly. Then every rule in Theorem~\ref{main} satisfies
+\[
+                        V_1(n;\phi\circ r)\gg_\sigma n
+                         \qquad(n\ge1).
+\]
+The lower bound is independent of the rule, even when it varies with $n$.
+\end{itemize}
+
+To prove the second assertion, Sections 13.3--13.4 of \cite{Singh} give a finite measure $\rho$ dominating $\sigma$ with $\widehat\rho(h)=O((1+|h|)^{-\beta})$ for some $\beta>0$. Indeed $\sigma$ is the normalized restriction followed by symmetrization, and one can use a constant times the sum of the original measure and its reflection. The polynomial decay for that original measure is the input of Jordan and Sahlsten \cite[Corollary 1.4]{JS}. Choose $l$ with $l\beta>1$. Then $\rho^{*l}$ has bounded density. Since $\sigma^{*l}\le\rho^{*l}$, Parseval gives $\sum_h|r(h)|^{2l}<\infty$. Nonatomicity implies $|r(h)|<1$ for $h\ne0$. Thus there is a fixed $T$ with $\sum_{h\ge1}|r(h)|^T\le1/4$. For every $j\ge T$ the diagonal estimate gives at least $n/2$. Lemma~\ref{tail} supplies a positive lower bound on $A(T)$ unless the constant term already suffices.
+
+More generally, if the input itself has $V_d(n;r)\le B d$ for every $d,n$, then $V_1(n;\phi\circ r)\gg\sqrt{n/B}$. This holds also for mixtures of such inputs with a common $B$. Indeed averaging lengths in~\eqref{fejer} and increasing the cutoff gives $\int\norm{2q\theta}^{-2}\,d\mu\ll Bq$. Hence $1-|r(q)|\gg1/(Bq)$ by Cauchy--Schwarz and the estimate for $\delta^2$ in Section 5. Taking $m=n$ in Lemma~\ref{near} rules out a sum above $1/4$ once the degree exceeds a sufficiently large multiple of $Bn$. Apply Lemma~\ref{tail} again.
+
+
+\section{A rule allowed to depend on dimension}
+We next remove the requirement that a single rule work in all dimensions, at a cost in the strength of the conclusion. For each $N$ allow real unit vectors of dimension $D_N\ge3$ with stationary Gram matrix on $N$ sites. Require only that $\phi_N$ be a continuous pair correlation rule valid on all finite configurations of that one sphere. Put $K_N(h)=\phi_N(r_N(h))$ for their resulting correlations.
+
+\begin{theorem}\label{dimension}
+For a single such kernel at each horizon, $\mathcal B_N(K_N)\to\infty$. For arbitrary mixtures with all dimensions at least $d\ge 4$ one has $\mathcal B_N(K_N)\gg \log(2+\min\{N,d\})$.
+\end{theorem}
+
+Dimension two is different. Take the orbit of one point under rotation by $2\pi/n$. Label $n$ equal half-open arcs by any cyclic sign word and sample a uniform rotation of the labelling. Its pair correlation is a continuous function of the inner product on the circle, and at the orbit sites gives the cyclic correlations of the chosen word.
+
+\subsection{Growing dimension}
+We use the finite-dimensional characterization of Schoenberg \cite{Sch,Gneiting}. Continuous positive definite functions of inner products on the sphere in $\mathbb R^D$, normalized at one, are probability mixtures of the normalized Gegenbauer polynomials $P_{j,D}$ of parameter $(D-2)/2$. Our sign condition implies positive definiteness.
+
+For $D\ge4$, restrict the rule to the sphere in $\mathbb R^4$. There
+\[
+             P_{j,4}(\cos\theta)
+               =\frac{\sin((j+1)\theta)}{(j+1)\sin\theta}.
+\]
+Consequently $|(1-t^2)P_{j,4}'(t)|\le2$ on $(-1,1)$, by differentiating and using $|P_{j,4}|\le1$. Integration and averaging show that the rule is $2$-Lipschitz in the coordinate $\operatorname{arctanh}t$.
+
+Use $D$ independent Gaussian projections divided by $\sqrt D$, normalize the output vectors to length one, and apply the dimension-$D$ correlation rule. Taking expectations defines a continuous universal rule $\psi$. The correlation matrix of signs on any finite configuration lies in a compact convex hull of finitely many sign matrices, so the expectation is again realizable. Continuity follows by dominated convergence. We have
+\[
+                          \|\phi-\psi\|_\infty\ll D^{-1/2}.
+\]
+Indeed restrict the projection to the span of two test vectors. For collinear vectors there is no error. Otherwise the pullback matrix on this plane is $I+H$, with $\E\|H\|_{\rm op}^2\le\E\|H\|_{\rm F}^2=6/D$ by the Gaussian second and fourth moments. On $\|H\|_{\rm op}\le1/2$ interpolate the inner product by $I+sH$ for $0\le s\le1$. If the normalized vectors in these coordinates are $u,v$ and their inner product is $z$, write $A=(I+sH)^{-1/2}H(I+sH)^{-1/2}$. Differentiation gives
+\[
+ z'=u^\top A v-\tfrac z2(u^\top A u+v^\top A v).
+\]
+Writing this in the orthonormal directions $u+v,u-v$ after normalization bounds its modulus by $(1-z^2)\|A\|_{\rm op}$. The change in $\operatorname{arctanh}z$ is therefore at most $2\|H\|_{\rm op}$. Use the Lipschitz estimate and charge the exceptional event at cost two.
+
+Take $m=\lfloor\min\{N,d^{1/4}\}\rfloor$. The uniform error costs at most an absolute constant in $\mathcal B_m$, since each sum involves at most $m^2$ entries. Apply Theorem~\ref{main} to the projected rules and absorb bounded cases using the singleton. This proves the assertion about mixtures and settles the single-rule case along any sequence with dimensions tending to infinity.
+
+
+\subsection{Fixed dimension and changing rules}
+Suppose along a subsequence the squared multipliers are bounded by $B$ and $D_N=D$ is fixed. Extend each input by an orthogonal map in dimension $D$, as above. Write
+\[
+            r_N(h)=\sum_{i=1}^D w_{i,N}\cos(2\pi h\alpha_{i,N})
+\]
+using the spectral decomposition, with nonnegative weights summing to one. Pass to a subsequence where all angles and weights converge, and denote the limiting angles by $\alpha_i$.
+
+On the compact space of real correlation sequences, let $\gamma_N$ be the probability measure assigning the Gegenbauer weights of $\phi_N$ to the sequences $P_{j,D}(r_N(h))$. They are correlation sequences by positive definiteness. Pass to a weak limit $\gamma$. The coordinatewise limit $K$ of the rounded kernels is its barycentre. Spectral probabilities on the circle depend weakly continuously on the correlations by trigonometric approximation. Thus the spectral probability of $K$ is the corresponding average of spectral probabilities.
+
+We show that every point of the support of $\gamma$ has spectral measure carried by a countable set plus an absolutely continuous measure. The countable set is the same for all points, namely
+\[
+ \mathcal A=\{\theta\in\T:\ \exists m\ge1,\quad
+                m\theta\in\Z\alpha_1+\cdots+\Z\alpha_D\pmod1\}.
+\]
+Every support point is a limit along a further subsequence of single polynomials $P_{j_N,D}(r_N(h))$. This follows by taking shrinking neighbourhoods of positive limit measure. Bounded $j_N$ give finite trigonometric combinations with frequencies in $\mathcal A$. For unbounded degrees pass to $j_N\to\infty$.
+
+Use the Laplace formula \cite[18.10.4]{DLMF}
+\[
+            P_{j,D}(\cos t)=\E(\cos t+iZ\sin t)^j ,
+\]
+where $Z$ is a coordinate of a uniform point of the unit sphere in $\mathbb R^{D-1}$. For $D\ge3$ its law has a density. For $0\le t\le\pi/2$ the right side goes to zero if $jt\to\infty$. Indeed when $jt^2\to\infty$ use the modulus and dominated convergence. Along a subsequence with $jt^2$ converging to a finite limit use
+\[
+ j\log(\cos t+iZ\sin t)=ijtZ-jt^2(1-Z^2)/2+O(jt^3)
+\]
+and the Riemann--Lebesgue lemma. These alternatives suffice by subsequences. When $jt\to s$ is finite the limit is $\chi(s)=\E\exp(isZ)$.
+
+If the limit sequence vanishes off zero, its measure is Lebesgue. Otherwise take $h>0$ with nonzero limit. By parity of the polynomials $j_N\arccos|r_N(h)|$ stays bounded. Using $1-r_N(2h)\le4(1-|r_N(h)|)$, we have $j_N^2(1-r_N(2h))=O(1)$. Write $m=2h$. For every fixed integer $t$, after further extraction,
+\[
+ j_N^2(1-r_N(mt))\longrightarrow
+       a t^2+\sum_{i=1}^D b_i(1-\cos(2\pi mt\alpha_i))
+                  =:R(t)
+\]
+with $a,b_i\ge0$. In fact each summand at $t=1$ is bounded. When $m\alpha_i$ is nonintegral, take a limit of $j_N^2w_{i,N}$. Otherwise the ratio of the corresponding cosine deficits at $t$ and $1$ tends to $t^2$, with the equality valid by continuity at zero deficit. This proves the formula.
+
+The limit sequence on the multiples of $m$ is $\chi(\sqrt{2R(t)})$. If $a=0$, it is a continuous function of the $D$ rotations of frequencies $m\alpha_i$. Its spectral measure is pure point on their integer span. Indeed $R$ is a finite exponential sum. The series
+\[
+      \chi(\sqrt{2R})=\sum_{j\ge0}\frac{(-2)^j\E Z^{2j}}{(2j)!}R^j
+\]
+converges absolutely in the sum of absolute Fourier coefficients, by submultiplicativity. Uniqueness of Fourier coefficients of measures gives the assertion.
+
+If $a>0$, the sequence differs from $\chi(\sqrt{2a}\,t)$ by $O(1/|t|)$ because $\chi$ is even and Lipschitz. The latter sequence is the Fourier transform of a probability with density. The difference is square summable, so the measure on this subsequence is absolutely continuous by Plancherel. The measure on multiples is the pushforward by multiplication by $m$, a finite covering preserving null sets in both directions. Thus the original measure in the first case is supported on $\mathcal A$ and in the second is absolutely continuous.
+
+
+Averaging the measures therefore leaves only atoms on $\mathcal A$ and an absolutely continuous part. But the limit kernel satisfies $V_d(n;K)\le Bd$ for every $n,d$. If $\eta$ is its spectral measure,~\eqref{fejer} gives $\int\norm{d\theta}^{-2}d\eta\ll Bd$ for all $d$. Rational atoms are excluded at once and irrational atoms by Dirichlet approximation. The sets $\norm{d\theta}<1/(d\log d)$ for $d\ge2$ have summable $\eta$-masses, while their limsup has full Lebesgue measure by Khintchine's theorem. Thus $\eta$ is singular continuous, a contradiction. This proves Theorem~\ref{dimension}. The companion proof \href{Power.pdf}{\emph{A power lower bound for rounding on a single sphere}} obtains an explicit exponent for single kernels.
+
+\begin{thebibliography}{7}
+\bibitem{Gneiting} T. Gneiting, \href{https://arxiv.org/abs/1111.7077}{Strictly and non-strictly positive definite functions on spheres}, Bernoulli 19 (2013), 1327--1349.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/18.10\#E4}{Laplace-type integral for Gegenbauer polynomials}.
+\bibitem{JS} T. Jordan and T. Sahlsten, \href{https://arxiv.org/abs/1312.3619}{Fourier transforms of Gibbs measures for the Gauss map}, Math. Ann. 364 (2016), 983--1023.
+\bibitem{KO} Guy Kindler and Ryan O'Donnell, \href{https://doi.org/10.1007/s11856-018-1646-8}{Gaussian noise sensitivity and Fourier tails}, Israel Journal of Mathematics 225 (2018), 71--109. See also the \href{https://www.cs.cmu.edu/~odonnell/papers/gaussian-noise-sensitivity.pdf}{2011 manuscript}, Section 2.4.
+\bibitem{Sch} I. J. Schoenberg, Positive definite functions on spheres, Duke Mathematical Journal 9 (1942), 96--108.
+\bibitem{Singh} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Hexagon 2612.09297v1 (2026).
+\end{thebibliography}
+\end{document}

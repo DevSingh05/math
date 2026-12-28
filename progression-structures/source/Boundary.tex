@@ -1,0 +1,135 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,top=1.09in,bottom=1.05in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={At the growth rate four}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[At the growth rate four]{At the growth rate four\\ A vertical displacement test for substitutions}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+We rule out primitive four-uniform substitutions on three letters with arbitrary nonempty sign-word coding as a source of square-root progression discrepancy. The coding words may have different lengths. At the critical growth rate, a spectral limit must both have a density and be dominated by return measures of a displacement walk. A weak limit of powers proves that the latter measures are singular.
+\end{abstract}
+\maketitle
+
+For an infinite signing $x$, write $D_x(d)$ for the supremum of the absolute sums on finite arithmetic progressions of step $d$.
+\begin{theorem}\label{main}
+Let $\tau$ be a primitive substitution on three letters, each image of length four. Code each letter by any fixed nonempty word of signs. If a signing $x$ can be tiled at every level by the coded images of the iterates of $\tau$, allowing an arbitrary discarded prefix at each level, then
+\[
+                 \sup_{d\ge1}D_x(d)/\sqrt d=\infty.
+\]
+\end{theorem}
+
+Consequently every primitive substitution on three letters whose images have \emph{at most four} letters is excluded. Indeed if any row sum is less than four, multiplication by a strictly positive left Perron vector shows that the growth rate is below four and the companion theorem \cite{Three} applies.
+
+All levels use the same substitution. Four refers to the number of \emph{letters} in an image, before coding. When all three coding lengths are equal, the smooth aligned-block theorem alone suffices. We give a proof that also applies when the initial lengths differ. This is a boundary case of the companion \href{Three.pdf}{three-letter argument}. We use the finite-prime theorem and the elementary block estimate from \cite[Section 19]{Singh}.
+
+\section{The residual case}
+Assume $D_x(d)\le C\sqrt d$. Write $M$ for the count matrix with the new letters indexing rows, and $L$ for the positive integer column of coding lengths. By the graph and sampling arguments of \cite{Three}, the only remaining case has $\operatorname{rank}M^j=2$ for $j\ge1$, and $2^j$ divides every entry of $M^jL$. The eigenvalues are $4,\beta,0$, where $\beta$ is a nonzero integer and $|\beta|<4$ by primitivity. They are distinct. Thus, for $j\ge1$,
+\[
+                     M^jL=a 4^j{\bf1}+\beta^j b
+\]
+with $a>0$ rational and $b$ a rational column satisfying $Mb=\beta b$. If $b=0$, the common lengths grow by powers of four and the aligned blocks at a tile boundary have at most three types, contrary to \cite[Corollary 19.2]{Singh}. Otherwise clearing denominators and using $2^j\mid M^jL$ forces $\beta$ even, so $\beta=\pm2$.
+
+Pass to $\rho=\tau^2$ of constant length $16$. Clear denominators to obtain a positive integer $H$, an integer $A>0$ and a nonconstant integer column $v$ such that for $n\ge1$
+\begin{equation}\label{length}
+  H M^{2n}L=A q^2{\bf1}+qv,\qquad q=4^n,\qquad M^2v=4v .
+\end{equation}
+In particular at least one of the three letters has a $v$-value attained only by that letter. This is the only use below of the alphabet size.
+
+
+\section{Return measures in the two coordinates}
+Take the two-sided substitution subshift of $\rho$ with its invariant probability $\pi$, and let $S$ be the shift. We recall why the needed word frequencies exist. For a fixed word of length $m$, its frequency inside $\rho^k(i)$, normalized by $16^k$, evolves under the stochastic matrix $M^2/16$ up to an error $O(m16^{-k})$ in each step from $k$ to $k+1$, from words crossing boundaries. Primitivity and summable errors give a common limit for all $i$ by expanding the recursion. Every legal word has positive limiting frequency by primitivity and concatenation. Long legal segments have the same limits by cutting into level-$k$ words, allowing errors $O(m16^{-k})$ and two end pieces, then increasing $k$. These frequencies specify $\pi$. In particular one can sample $\pi$ by expanding a $\pi$-distributed word under $\rho^n$ and choosing an independent uniform origin inside its central image. The resulting law is shift invariant and has legal support.
+
+For a letter sequence $y$, let $D_k(y)$ be the sum of $v$ along the first $k$ sites, extended by signed sums for negative $k$. Write $\e(t)=\exp(2\pi i t)$. Define a probability measure $\mu$ on $\T=\mathbb R/\Z$ by taking a limit of the squared Fourier polynomials of the coded sequence, divided by their length. Specifically use sign words obtained by coding $\rho^n(y_0\cdots y_{J-1})$ in a fixed legal sequence. Every finite word so obtained occurs in $x$, by primitivity. For fixed $n$, take $J\to\infty$. The limit exists and is the same for every $n$ because every fixed sign correlation has a limit determined by the letter frequencies before coding. Indeed one averages the contributions at all sites of each coded letter, using a fixed finite surrounding letter window, then divides by the mean coding length. By \cite[Section 19]{Singh}, $\mu$ is carried by countably many dyadic transversals, meaning sets meeting each coset of $\Z[1/2]/\Z$ in at most one point. Alternatively the moment hypothesis follows by integrating squared geometric sums against $\mu$, using the cap and then averaging over progression lengths.
+
+Lift $\mu$ uniformly through $t\mapsto Ht$ to a probability $\widetilde\mu$. This too is carried by countably many dyadic transversals. Indeed if two points over the same transversal have dyadic difference, their images agree and the difference lies in the finite kernel of multiplication by $H$. Separate the branches of this map. Fix a compact dyadic transversal $F$ with $\widetilde\mu(F)>0$.
+
+For fixed large $n$ define the integer return positions
+\[
+              u_j=Aqj+D_j(y),\qquad
+              R_i(s)=\sum_{\substack{0\le j<J\\ y_j=i}}\e(u_j s).
+\]
+Let $\sigma_q$ be the weak limit as $J\to\infty$ of
+$J^{-1}\sum_i|R_i(s)|^2\,ds$. This is a probability since the positions are strictly increasing. The limit exists by the same frequency argument, since any fixed difference of positions uses a bounded window. Let $\omega_q$ be the image of $\sigma_q$ by multiplication by $Aq$. Then
+\begin{equation}\label{limits}
+          \sigma_q\longrightarrow ds,\qquad
+          \omega_q\longrightarrow\omega,\qquad
+   \widehat\omega(k)=\pi\{y_k=y_0,\ D_k(y)=0\}.
+\end{equation}
+The first assertion follows because the gaps tend to infinity. For the second, a difference of positions $Aqk$ must, for fixed $k$ and large $q$, come from $k$ letters and zero vertical displacement. In fact the number of letters is bounded by $2|k|$ for large $q$, so their total displacement is bounded independently of $q$.
+
+
+\section{A nonzero measure with a density}
+The image $\eta_q$ of $\widetilde\mu|_F$ by multiplication by $q$ satisfies, with a constant independent of $n$,
+\begin{equation}\label{dom}
+                         \eta_q\le C_1\sigma_q.
+\end{equation}
+Indeed let $P_i$ be the Fourier polynomial of the coded word $\rho^n(i)$. The block estimate in \cite[Section 19]{Singh} gives
+$\|P_i\|_\infty\ll_C |W_i|^{3/4}\ll q^{3/2}$ by \eqref{length}. To recall the estimate, for a block of length $l$ use Dirichlet to find $1\le d\le\sqrt l$ with $\|d\theta\|\le1/\sqrt l$, where the norm denotes distance to the nearest integer. Sum by parts separately in each residue class modulo $d$ to bound its Fourier polynomial by $O(C\sqrt d(d+\sqrt l))$.
+
+At argument $Ht$ the full coded polynomial is exactly $\sum_i P_i(Ht)R_i(qt)$ by \eqref{length}. Dividing its squared modulus by the full length $\gg Jq^2$ gives a pointwise bound $C_1 q J^{-1}\sum_i |R_i(qt)|^2$. The normalized left side times $dt$ converges to $\widetilde\mu$, by averaging test functions over the $H$ branches. For fixed $q$ take a continuous function valued in $[0,1]$, equal to one on $F$ and supported in a neighbourhood where multiplication by $q$ is injective. Such a neighbourhood exists since the finitely many translates $F+j/q$ are disjoint compact sets. Multiply the pointwise bound by this function and any nonnegative continuous test $g(qt)$. On the right change variables $s=qt$, gaining $1/q$. Pass to the limit in $J$ to prove \eqref{dom}.
+
+Now let $\nu_q$ be the image of $\widetilde\mu|_F$ by multiplication by $Aq^2$. It is the image of $\eta_q$ by $Aq$, so $\nu_q\le C_1\omega_q$. It is also the image of $\eta_{q^2}$ by $A$, since $q^2$ is another member of the same sequence. Thus $\nu_q\le C_1(\times A)_*\sigma_{q^2}$. By \eqref{limits}, any weak limit $\nu$ satisfies
+\[
+           \nu(\T)=\widetilde\mu(F)>0,\qquad
+                \nu\le C_1\omega,\qquad \nu\le C_1\,ds .
+\]
+We finish by proving $\omega$ singular.
+
+
+\section{A weak limit of powers}
+On the product of the letter subshift with $\Z$ use $\pi$ times counting measure. Let $U$ be the unitary operator given by composing with
+\[
+                        (y,z)\mapsto(Sy,z+v_{y_0}).
+\]
+Then $\omega$ in \eqref{limits} is the sum of the spectral measures of the three indicators $\mathbf 1_{\{y_0=i,z=0\}}$. We will show that for some positive integer $a$ and some $c>0$,
+\begin{equation}\label{weak}
+                   U^{a16^n}\longrightarrow cI
+                   \quad\text{weakly}.
+\end{equation}
+Any nonzero vector with absolutely continuous spectrum would contradict this by the Riemann--Lebesgue lemma. The spectral theorem therefore makes $\omega$ singular, as desired.
+
+First there exists $a>0$ with $\pi\{y_0=y_a,D_a(y)=0\}>0$. Inside $\rho^j(i)$ every prefix sum has magnitude $O(4^j)$, since complete $h$-level words have sums $4^h v_i$ for their respective letters, and at most $15$ such words of each size suffice for a proper prefix. Among $16^j$ positions for large $j$, two must have both the same initial letter and the same integer height. The intervening pattern with its endpoint has positive frequency.
+
+Sample $y$ under $\pi$ by the level-$n$ expansion of a coarse sequence $w$ with a uniform independent offset, as above. The sites at lag $a16^n$ have the same offset in the images of $w_0,w_a$. Start with the state $(i,j,h)=(w_0,w_a,D_a(w))$. Reading the $n$ base-$16$ digits of the offset from most significant to least significant gives independent uniform choices $s=0,\ldots,15$. At one digit update the state by
+\[
+     (i,j,h)\longmapsto
+      \big(\rho(i)_s,\rho(j)_s,\ 4h+p_j(s)-p_i(s)\big),
+       \qquad p_i(s)=\sum_{\ell<s}v_{\rho(i)_\ell}.
+\]
+This follows by summing complete images and correcting the two ends. In particular the final height is $D_{a16^n}(y)$.
+
+The states $i=j,h=0$ form a closed set, called agreement. For a sufficiently large fixed $R$, once $|h|>R$ the height grows in absolute value by a factor at least two at every remaining step. We claim that the finite region $|h|\le R$ outside agreement contains no nonempty subset closed under all digits. In such a subset, repeating digit zero indefinitely forces $h=0$ at every state, as the height is multiplied by four. Closure then forces $p_i(s)=p_j(s)$ for every $s<16$.
+
+Since $p_i(15)=p_j(15)$,
+\[
+              v_{\rho(i)_{15}}-v_{\rho(j)_{15}}=4(v_i-v_j).
+\]
+Iterate digit $15$ and use boundedness to conclude $v_i=v_j$ at every state of the subset. By primitivity the first letter can reach a letter with unique $v$-value along some digit sequence. The second letter must then coincide with it, giving agreement, a contradiction.
+
+Consequently, with probability one the state eventually enters agreement or escapes every bounded set. Indeed from each state in the finite region a finite digit path reaches agreement or leaves the region. The lengths are uniformly bounded, and each trial of that many digits has a uniformly positive conditional probability of success. Let $c$ be the probability of eventual agreement, averaging the initial state over $w$. By the choice of $a$, $c>0$.
+
+For clarity, consider two bounded test functions $f,g$ depending on a finite letter window and vanishing outside a finite interval of the vertical coordinate. Fix $k$ and condition on $w$ and the first $k$ digits. On agreement by time $k$ the remaining offsets are uniform inside two identical $(n-k)$-level words. Their vertical difference is exactly zero. Except within a fixed distance of either end, both windows agree. The mean over the remaining offsets of the sum over $z$ of the product $f\overline{U^{a16^n}g}$ therefore tends to $\langle f,g\rangle$ by uniform word frequencies. On escape by time $k$ the product vanishes for large $n$. The remaining contribution is bounded by a constant depending only on the two tests times the probability that neither event has occurred by $k$. First let $n\to\infty$, then $k\to\infty$. This proves \eqref{weak} on a dense class and thus everywhere by unitarity, completing the proof.
+
+\paragraph{Other square lengths.}
+The same argument works verbatim for any constant length $m^2$ with second eigenvalue $\pm m$ and third eigenvalue zero on three letters, where $m\ge2$ is integral. Replace $16$ by $m^4$, $4$ in the displacement recursion by $m^2$, $q$ by $m^{2n}$ and dyadic transversals by transversals for the primes dividing $m$. The decomposition of lengths follows by squaring the substitution as before, and $v$ has a unique value at some letter whenever it is nonconstant. All comparison constants may depend on $m$.
+
+\paragraph{Scope.} A constant substitution length is used for the exact synchronous comparison. The companion \href{Subdivision.pdf}{subdivision argument} handles the remaining nonuniform case at growth rate four. The proof also works for any number of letters satisfying \eqref{length} with common horizontal coefficient, a primitive substitution $\rho$ of length $16$ and a letter with a unique $v$-value. The finite-prime theorem remains an external input. This argument is a written proof.
+
+\begin{thebibliography}{2}
+\bibitem{Three} \href{Three.pdf}{A branching argument for three growing words}. Companion research draft, 28 December 2026.
+\bibitem{Singh} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Hexagon 2612.09297v1 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,283 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.10in,bottom=1.04in,left=1.04in,right=1.04in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={One sequence of rotations for all finite lengths}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\newcommand{\llog}{\mathcal L}
+\newcommand{\ea}{\mathrm e}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[One sequence of rotations]{One sequence of rotations for all finite lengths}
+\author{Dev Pratap Singh}
+\date{Research note for review, 28 December 2026}
+\begin{document}
+\begin{abstract}
+We construct one infinite list of rotation angles. Take any $r$ consecutive angles, choose one uniformly and rotate a square wave from a uniform initial phase. The largest second moment of a progression sum of length at most $k$, divided by its step, has order $\log(2k)+k/r$. Allowing the length to depend on the angle and phase increases this to $\log^2(2k)+k/r$. Both orders are optimal among all laws on at most $r$ angles. The construction uses the vector measure of Davis and Singh and a theorem on balancing Euclidean vectors. We also prove a polynomial obstruction to rounding a single stationary Gaussian process, even with an arbitrary Boolean function of independent copies.
+\end{abstract}
+\maketitle
+
+\section{Three kinds of averages}
+Put $\T=\mathbb R/\mathbb Z$, let $\dist{x}$ denote distance to the nearest integer, write $\ea(x)=\exp(2\pi i x)$ and set
+\[
+ f(u)=\begin{cases}1&\cos(2\pi u)\ge0,\\-1&\cos(2\pi u)<0,\end{cases}
+ \quad S_m(u,t,d)=\sum_{j=0}^{m-1} f(u+jdt),\quad
+ D_m(x)=\sum_{j=0}^{m-1}\ea(jx).
+\]
+For a list $(t_i)_{i\ge1}$ and an interval $I$ of $r$ positive integer indices, write $\E_I$ for the uniform average over $i\in I$. Put $L(k)=\log(2k)$. All steps and lengths are positive integers. The normalized quantities below are \emph{squared} discrepancies.
+
+\begin{theorem}\label{thm:main}
+There exists one list $(t_i)_{i\ge1}$ such that for every $k,r\ge1$ and every $I$ of size $r$,
+\begin{align}
+ \sup_{d\ge1,\,m\le k}\frac{1}{d}\E_I\abs{D_m(dt_i)}^2
+      &\asymp 1+k/r,\label{eq:vec}\\
+ \sup_{d\ge1,\,m\le k}\frac{1}{d}\E_I\int_{\T}\abs{S_m(u,t_i,d)}^2\,du
+      &\asymp L(k)+k/r,\label{eq:sign}\\
+ \sup_{d\ge1}\frac{1}{d}\E_I\int_{\T}\sup_{m\le k}\abs{S_m(u,t_i,d)}^2\,du
+      &\asymp L(k)^2+k/r,\label{eq:adapt}\\
+ \sup_{d\ge1}\frac{1}{d}\E_I\sup_{u\in\T,\,m\le k}\abs{S_m(u,t_i,d)}^2
+      &\asymp L(k)^2+k/r.\label{eq:max}
+\end{align}
+All four lower bounds hold for any probability law on at most $r$ angles. The constructed list satisfies $\dist{nt_i}\ge b/n$ for one $b>0$ and all $n,i$.
+\end{theorem}
+
+In \eqref{eq:vec} the unit vectors have $r$ complex coordinates $r^{-1/2}\ea(nt_i)$. In \eqref{eq:sign} choose the angle once and the phase once to get a stationary sign word. Thus $r\asymp k/L(k)$ angles suffice for the best possible order among square-wave mixtures. In \eqref{eq:max} we may fix the actual signs $x^{(i)}_n=f(nt_i)$ and take the supremum over all starting sites and lengths up to $k$ separately in each row. The common step is chosen outside the average. In particular $r\asymp k/L(k)^2$ deterministic rows suffice for the order $L(k)^2$ in this stronger test.
+
+Each individual row has unbounded discrepancy already at step one, as shown in Section~\ref{sec:lower}. These conclusions concern averages over rows. The existence of one word with a uniform square-root bound in Erd\H os problem 177 remains open here.
+
+\section{A simultaneous partition lemma}
+Write $K$ and $n$ for positive powers of two, allowing $1$. The next lemma records how to choose all the angles from one list while keeping the number of angles under control. For a vector $A_K(t)$ write $A_K(t,d)$ for its $d$th coordinate.
+
+\begin{lemma}\label{lem:rounding}
+Suppose $X$ is a compact metric space with a probability measure $\mu$. Suppose a fixed finite number of families of nonnegative vectors $A_K(t)$, $t\in X$, have continuous coordinates and satisfy
+\[
+ \norm{A_K(t)}_{\ell^2(d)}\le C K,\qquad
+ \int_X A_K(t,d)\,d\mu(t)\le C F(K)
+\]
+for every $K,d$, with $F(K)$ equal to $1,L(K)$ or $L(K)^2$ separately for each family. Then one list $t_i\in X$ works for all these families, all intervals $I$ of $r$ indices, and all $K,d$, with
+\[
+ \E_I A_K(t_i,d)\ll F(K)+K/r .
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices by compactness of $X^{\N}$ to meet finitely many of the desired bounds with a common constant. Retain all their coordinates and scales in the following construction. Begin with $2^J$ points whose empirical means in these finitely many tests differ from the integrals by at most one. This is possible for all sufficiently large $J$ by independent sampling. Increase $J$ sufficiently in advance to contain all dyadic blocks used below.
+
+For a block of $2n$ points, form a vector for each point by stacking all retained coordinates, using in each family the scales $K$ with $K\le nF(K)$ and dividing those coordinates by $\sqrt{KnF(K)}$. The squared norm is bounded by a constant since
+\[
+ \sum_{K\le nF(K)}\frac{K}{nF(K)}\ll1 .
+\]
+Indeed $K/F(K)$ grows by a factor bounded away from one on consecutive sufficiently large dyadic scales. Pair the points arbitrarily. Apply the Koml\'os theorem in the form of Karingula and Lovett \cite[Theorem 1.2]{KL} to the vectors of differences within pairs. Direct each pair by its assigned sign and put one point on either side. Each child has $n$ points, and for any included coordinate the change of the average from parent to child is
+\[
+ O\big(\sqrt{K F(K)/n}\big).
+\]
+Repeat in both children to obtain an ordering. Every aligned dyadic block $\{an+1,\ldots,(a+1)n\}$ with $K\le nF(K)$ has mean $O(F(K))$ in that coordinate. Indeed it was included at every split down to this block, and the accumulated errors are bounded by a geometric sum with last term $O(F(K))$.
+
+For a required interval $I$, choose the least dyadic $n\ge\max(r,K/F(K))$. It meets at most two of these aligned blocks. Nonnegativity bounds its mean by $O(nF(K)/r)$, as required. The bound is closed in the product topology. This proves the finite intersection claim and the lemma.
+\end{proof}
+
+\section{Columns for the rotations}
+We use the measure theorem developed in \cite[Theorem 9.1]{Singh} from an approach of Cinna Davis. The properties needed are
+\begin{equation}\label{eq:measure}
+ \dist{vt}\ge b/v\quad(t\in X=\operatorname{supp}\mu),\qquad
+ \int_X \dist{vt}^{-2}\,d\mu(t)\le C_0v\quad(v\ge1).
+\end{equation}
+The upper bounds below take this theorem as an input. We need neither the Hausdorff dimension of $X$ nor Fourier decay. Set
+\[
+ B_K(v,t)=\min(K^2,\dist{vt}^{-2}),\qquad
+ A_j(t,d)=\frac{B_K(jd,t)}{d j^2}.
+\]
+Here $K$ is fixed in the notation $A_j$. Use three families indexed by $K$,
+\begin{align*}
+ V_K(t,d)&=A_1(t,d),\\
+ P_K(t,d)&=\sum_{j\ge1} A_j(t,d),\\
+ Q_K(t,d)&=\left(\sum_{N\le K\ {\rm dyadic}}
+       \max_{N\le j<2N,\,j\le K} A_j(t,d)^{1/2}\right)^2.
+\end{align*}
+All coordinates are continuous, using uniform convergence in $P_K$. The averages required in Lemma~\ref{lem:rounding} hold with $F=1,L,L^2$ respectively. For $P_K$ use \eqref{eq:measure} through $j=K^2$, giving $O(1/j)$ per term, then use $K^2/(dj^2)$ on the tail. For $Q_K$ use Cauchy--Schwarz to get $Q_K\ll L(K)P_K$.
+
+\begin{lemma}\label{lem:column}
+Uniformly on $X$,
+\[
+ \norm{V_K(t,\cdot)}_2+\norm{P_K(t,\cdot)}_2+\norm{Q_K(t,\cdot)}_2\ll_b K.
+\]
+\end{lemma}
+\begin{proof}
+For fixed $j$ and $D\le d<2D$, the points $jdt$ have pairwise distances and distances to zero at least $b/(2jD)$. Ordering by distance from zero gives
+\[
+ \sum_{D\le d<2D} B_K(jd,t)^2
+ \ll_b \sum_{a\ge1}\min(K^4,(jD/a)^4)
+ \ll \min\big((jD)^4,K^3jD\big).
+\]
+After division by $D^2j^4$, summing over dyadic $D$ below and above $K/j$ yields
+\[
+ \sum_d A_j(t,d)^2\ll_b
+ \sum_{D\ {\rm dyadic}}\min\big(D^2,K^3/(Dj^3)\big)\ll K^2/j^2.
+\]
+This settles $V_K$. The triangle inequality in $\ell^4$ gives
+\[
+ \norm{Q_K}_2^{1/2}
+ \le\sum_{N\le K\ {\rm dyadic}}
+   \left(\sum_{N\le j<2N}\sum_d A_j(t,d)^2\right)^{1/4}
+ \ll_b \sum_{N\ {\rm dyadic}}\sqrt K\,N^{-1/4}\ll\sqrt K .
+\]
+
+For $P_K$ a direct sum of the norms would cost a logarithm. Put $H(v)=B_K(v,t)/v$ and let $H_W$ be its restriction to $W\le v<2W$, zero elsewhere. The same spacing argument, with first and second powers of $B_K$, gives
+\[
+ \norm{H_W}_1\ll_b\min(W,K),\qquad
+ \norm{H_W}_2\ll_b K^{3/2}/\sqrt W .
+\]
+The contribution of this shell to $P_K$ is $\sum_{j\ge1}H_W(jd)/j$. For any $J\ge1$ the sum with $j\ge J$ has $\ell^2(d)$ norm at most
+\[
+ \sum_v H_W(v)\left(\sum_{j\mid v,\ j\ge J} j^{-2}\right)^{1/2}
+ \ll J^{-1/2}\norm{H_W}_1 .
+\]
+For $W\le K$ use $J=1$. For $W>K$ use $J=W/K$, and for the remaining $j<J$ use the bound $(1+\log J)\norm{H_W}_2$ by the triangle inequality. The bound for $W>K$ is $O_b(K(1+\log(W/K))\sqrt{K/W})$. Both dyadic sums converge with total $O_b(K)$.
+\end{proof}
+
+\section{From the columns to signs}
+Take the list of Lemma~\ref{lem:rounding} and the least dyadic $K\ge k$. Since $\abs{D_m(x)}\le\min(m,1/(2\dist{x}))$ off the integers, $V_K$ gives \eqref{eq:vec}. The nonzero Fourier coefficients of $f$ have magnitude $2/(\pi\abs j)$ at odd indices and vanish at even indices. Thus
+\begin{equation}\label{eq:parseval}
+ \frac1d\int_{\T}\abs{S_m(u,t,d)}^2\,du
+ =\frac{8}{\pi^2d}\sum_{j\ge1\ {\rm odd}}\frac{\abs{D_m(jdt)}^2}{j^2}
+ \ll P_K(t,d) .
+\end{equation}
+This gives \eqref{eq:sign}.
+
+To prove the strongest bound \eqref{eq:max}, put $\alpha=dt$. Given a remaining length $M\le K$, choose a reduced fraction $p/q$ with $1\le q\le M$ and $\abs{q\alpha-p}\le1/M$ by Dirichlet approximation. Each block of $q$ terms has absolute sum $O(1)$, uniformly in the initial phase. Indeed, the rational orbit is a grid of mesh $1/q$, its sum is bounded, and moving each grid point by at most $1/M\le1/q$ can change signs only at a bounded number of grid points near the two discontinuities. Read $\lfloor M/q\rfloor$ such blocks. Their cost is
+\[
+ O(M/q)\ll \min(K,\dist{qdt}^{-1})/q=\sqrt{d A_q(t,d)} .
+\]
+The new remaining length $M'$ is less than $q$ and at most $M/2$. Repeat. Each successive denominator is smaller, and after two steps it is less than half the previous one, since $M''\le M'/2<q/2$. Each dyadic range therefore occurs at most twice. Adding the costs proves
+\[
+ \sup_{u,\ m\le K}\abs{S_m(u,t,d)}^2/d\ll Q_K(t,d).
+\]
+Lemma~\ref{lem:rounding} finishes the upper bounds since the left side of \eqref{eq:adapt} is at most that of \eqref{eq:max}.
+
+\section{Sharpness}\label{sec:lower}
+The term $1$ follows from $m=d=1$. Any law on at most $r$ angles has an atom of mass at least $1/r$. At that angle $t$ take $d\le k$ with $\dist{dt}\le1/k$ and $m=\lfloor k/4\rfloor$ for $k\ge8$. The geometric sum has magnitude $\gg k$. This gives $\gg k/r$ in \eqref{eq:vec} and by the first term of \eqref{eq:parseval} in all three sign tests. The logarithm in \eqref{eq:sign} is \cite[Theorem 14.2]{Singh} at zero perturbation. It holds even for arbitrary angle laws.
+
+The remaining logarithm squared is forced even with a uniform initial phase. We prove a dyadic estimate in which the angle is arbitrary.
+
+\begin{lemma}\label{lem:odd}
+For every $t\in\T$,
+\[
+ \sum_{\substack{d\le k\\ d\ {\rm dyadic}}}
+ \frac1d\int_\T \max_{m\le k}\abs{S_m(u,t,d)}\,du\gg L(k).
+\]
+\end{lemma}
+\begin{proof}
+We may take $k\ge64$. For each dyadic $H\le k/8$, choose $1\le q\le H$ with $\dist{qt}\le 1/H$. Group the choices by the dyadic interval $[2^a,2^{a+1})$ containing $q$. In each nonempty group keep just the pair $(H,q)$ of largest $H$. The retained pairs satisfy
+\[
+ \sum_{(H,q)} H/q\gg L(k).
+\]
+Indeed a group of $s$ scales has largest $H\ge2^{a+s-1}$, so its retained ratio exceeds $2^{s-2}\ge s/2$.
+
+Assign each pair to the step $d=2^{v_2(q)}$, so that $Q=q/d$ is odd. Fix one step and one class of $a$ modulo $10$. The $Q$'s in this class grow by factors greater than $512$. Put $\delta=1/128$ and take $b_q=\lceil\delta H/Q\rceil$ copies of the block of length $Q$. Even if we use all these copies, they fit since
+\[
+ \sum_q b_q Q\le\sum_q (Q+\delta H)\le(1+\delta)\sum_{H\le k/8\ {\rm dyadic}}H<k.
+\]
+
+Call a block stable at $u$ if all $Q$ points $u+jdt$ for $0\le j<Q$ have distance greater than $1/(32Q)$ from both discontinuities of $f$. For uniform $u$ this fails with probability at most $1/8$ by a union bound. Each stable block has an odd sum. At a given $u$, select the sign of that sum accounting for at least half the total multiplicity of stable blocks. Read all the selected copies, beginning at $u$, in decreasing order of $Q$.
+
+Each copy has exactly the signs it had in the test at $u$. Indeed, the displacement from copies of larger sizes is at most
+\[
+ \sum_{Q'>Q} b_{q'}\dist{q't}
+ \le \sum_{Q'>Q}\frac{1+\delta}{Q'}\le\frac{1+\delta}{511 Q}.
+\]
+Earlier copies of the same size add at most $(b_q-1)/H<\delta/Q$. The total is less than $1/(32Q)$. Thus the maximal absolute sum through $k$ terms is at least half the total stable multiplicity, with the claim trivial if that multiplicity vanishes. Integration gives a lower bound of $(7/16)\sum_q b_q$ in this class. Taking the best of the ten classes gives
+\[
+ \int_\T\max_{m\le k}\abs{S_m(u,t,d)}\,du
+ \gg d\sum_{(H,q)\ {\rm assigned\ to}\ d} H/q .
+\]
+Sum over $d$ to conclude.
+\end{proof}
+
+Average the lemma over any law of $t$. If the left side of \eqref{eq:adapt} is $B$ for this law, Cauchy--Schwarz gives
+$L(k)\ll\sqrt B\sum_{d\ {\rm dyadic}}d^{-1/2}\ll\sqrt B$.
+This proves the lower bounds in \eqref{eq:adapt} and \eqref{eq:max}.
+
+The same maximal lower bound applies when the square wave is replaced, for each $t$ separately, by a sign function constant between at most $J$ discontinuities, with $J$ fixed. Indeed in Lemma~\ref{lem:odd} replace $1/(32Q)$ by $1/(32(J+1)Q)$ and $\delta$ by $1/(128(J+1))$. Replace ten classes by $a$ modulo $\lceil\log_2(1024(J+1))\rceil$. The larger blocks now displace the phase by at most $(1+\delta)/((512(J+1)-1)Q)$, and the union bound loses at most $1/16$. Oddness of the block sum is unchanged. Consequently the lower bound $\gg_J L(k)^2$ in \eqref{eq:adapt} requires no common shape of the sign function.
+
+\paragraph{Step one for the constructed rows.}
+Write $q_n$ for the convergent denominators of a fixed $t\in X$. Since $\dist{q_nt}\le1/q_{n+1}$, the ratios $q_{n+1}/q_n$ are bounded by $1/b$. Also $q_{n+2}\ge2q_n$, and consecutive denominators are coprime. Among the $q_n\le k/2$ there are $\gg_b\log k$ odd ones for sufficiently large $k$. The sums $S_{q_n}(0,t,1)$ at these lengths are odd. Keep a common sign and then every $a$th retained denominator, with fixed $a=a(b)$ large enough that successive retained ratios exceed $R>1+32/b$.
+
+Concatenate one block of each retained length in decreasing order. Their total length is at most $k$. The initial phase of the block of length $q$ differs from zero modulo one by at most $\sum_{q'>q}1/q'\le1/((R-1)q)$, where $q'$ ranges over retained lengths. For $0<j<q$, the distance of $jt$ to either discontinuity is at least $\dist{4jt}/4\ge b/(16q)$. The site $j=0$ is also safe. Thus this phase change preserves every sign. The blocks contribute in the same direction, giving $\sup_{m\le k}\abs{S_m(0,t,1)}\gg_b\log k$. This proves \eqref{eq:max} and the assertion about each single row.
+
+\section{Why many Gaussian components are needed}\label{sec:gaussian}
+A rotation with fixed angle and uniform phase is the sign of
+$X\cos(2\pi nt)+Y\sin(2\pi nt)$ for independent standard Gaussians $X,Y$.
+The following restriction allows much more general processes. Write
+\[
+ M_H(m,d)=\sum_{0\le i,j<m}H((i-j)d).
+\]
+A component is obtained from any even function $R:\Z\to[-1,1]$ with $R(0)=1$ whose correlation matrices on all sets of at most $k$ sites are positive semidefinite. Choose a measurable $f_0:\mathbb R^p\to\{-1,1\}$, and set
+\[
+ H(h)=\psi(R(h)),\qquad \psi(s)=\E[f_0(X)f_0(sX+\sqrt{1-s^2}Y)]
+\]
+for independent standard Gaussian vectors $X,Y$ in $\mathbb R^p$. On each allowed set of sites this gives signs by taking $p$ independent copies with the same covariance $R$ and applying $f_0$ separately at each site. The dimension, function and input may depend on $k$ and the component. In particular the input need not extend to a global covariance.
+
+\begin{theorem}\label{thm:gauss}
+If $G=\sum_i w_i H_i$ is a finite or countable mixture of these components with probability weights and $M_G(m,d)\le Bd$ for $1\le m\le k$ and $1\le d\le2k$, then
+\[
+ \sum_i w_i^{3/2}\ll B^{3/2}/\sqrt k.
+\]
+Consequently a mixture of $r$ components needs $B\gg(k/r)^{1/3}$. A single component needs $B\gg k^{1/3}$.
+\end{theorem}
+
+\begin{proof}
+Orthogonal Hermite expansion gives $\psi(s)=\sum_{j\ge0}a_js^j$ with $a_j\ge0$ and $\sum a_j=1$ by grouping squared coefficients by degree \cite[Section 2.4]{KO}. Let $q$ be the least integer with $\sum_{j\le q}a_j\ge3/4$.
+
+We use a relative form of the argument of Kindler and O'Donnell \cite[Theorems 1.1 and 2.9]{KO}. For $q\ge1$ and $A\ge1$,
+\begin{equation}\label{eq:hermite}
+ \sum_{j>Aq}a_j\gg A^{-1/2}.
+\end{equation}
+Indeed $F(x)=1-\psi(\cos x)$ satisfies $F(\ell x)\le\ell F(x)$ for positive integers $\ell$, by comparing the signs of $f_0(X\cos u+Y\sin u)$ at successive angles. We have $F(q^{-1/2})\gg1$ from the mass at $j\ge q$ and $\cos x\le\exp(-x^2/2)$ on $[0,1]$. Set $\ell=\lceil\sqrt A\rceil$ and $x=1/(2\ell\sqrt q)$. For $j\le Aq$ we have $jx^2\le1/4$ and
+\[
+ 1-\cos^j x\le jx^2/2,\qquad 1-\cos^j(2x)\ge1-e^{-2jx^2}\ge3jx^2/2.
+\]
+Subtracting these low terms in $F(x)\ge F(2x)/2$ leaves a tail at least $F(2x)/6\gg1/\ell$, proving \eqref{eq:hermite}.
+
+We claim for one component with $M_H(m,d)\le Ud$ on the stated ranges and $1\le U\le k/16$ that
+\begin{equation}\label{eq:gain}
+ M_H(k,1)\gg\sqrt{k/U}.
+\end{equation}
+If $q=0$, the degree-zero term alone contributes at least $3k^2/4$, since every power matrix is positive semidefinite by the Schur product theorem. Suppose $q\ge1$. For $1\le h<k$ put $l=\lceil 3\sqrt{Uh}\rceil\le4\sqrt{Uh}\le k$. We first prove
+\begin{equation}\label{eq:separation}
+ 1-\abs{R(h)}\ge \frac{1}{1024qUh}.
+\end{equation}
+The three sites $0,h,2h$ give $1-R(2h)\le4(1-\abs{R(h)})$ by the triangle inequality for representing unit vectors, reversing the middle vector if necessary. On $l$ sites of step $2h$ the same argument gives
+$1-R(2jh)\le4j^2(1-\abs{R(h)})$ for $0\le j<l$. If \eqref{eq:separation} failed, these correlations would be at least $1-1/(16q)$. Hence $H(2jh)\ge(3/4)(15/16)-1/4>1/4$. Then $M_H(l,2h)>l^2/4>2Uh$, a contradiction.
+
+Put $z_h=1-\abs{R(h)}$. Among $0\le h<k$ with $z_h\le y$, two distinct indices $h,h'$ have $z_{h-h'}\le4y$ by the triangle inequality up to signs. By \eqref{eq:separation} their spacing is at least $1/(4096qUy)$. Since zero is included,
+\[
+ \#\{1\le h<k:z_h\le y\}\le4096qUky.
+\]
+Integrating against $j e^{-jy}\,dy$ on the positive half-line gives
+$\sum_{h=1}^{k-1}\abs{R(h)}^j\le4096qUk/j$. For $j>16384qUk$ the sum is at most $1/4$. Therefore the sum of all entries of the $j$th entrywise power on $k$ successive sites is at least $k/2$. All other powers have nonnegative total. Apply \eqref{eq:hermite} with $A=16384Uk$ to prove \eqref{eq:gain}.
+
+Finally, $B\ge1$ and each component of positive weight satisfies the cap with $U=B/w_i$, by nonnegativity of the individual second moments. The weights with $U>k/16$ contribute at most $4\sqrt{B/k}$ to $\sum_i w_i^{3/2}$. For the others, multiply \eqref{eq:gain} by $w_i$ and sum, using $M_G(k,1)\le B$. This gives the claimed bound. For $r$ components use $\sum_i w_i^{3/2}\ge r^{-1/2}$.
+\end{proof}
+
+\paragraph{Scope.}
+Theorem~\ref{thm:gauss} concerns the specified common scalar covariance for the independent copies in each component. It gives no such estimate for arbitrary stationary sign laws. At $B\asymp\log k$ it requires $\gg k/(\log k)^3$ components, while \eqref{eq:sign} uses $O(k/\log k)$. The sharper lower bound for rotations comes from individual resonances. Theorems~\ref{thm:main} and~\ref{thm:gauss} concern lengths through $k$. The global kernel bound for all lengths in \cite[Theorem 14.1]{Singh} has different quantifiers.
+
+\begin{thebibliography}{9}
+\bibitem{KL} S. R. Karingula and S. Lovett, \emph{An elementary proof of the Koml\'os conjecture}, \href{https://arxiv.org/abs/2609.20979}{arXiv:2609.20979}, 2026.
+\bibitem{KO} G. Kindler and R. O'Donnell, \emph{Gaussian noise sensitivity and Fourier tails}, \href{https://www.cs.cmu.edu/~odonnell/papers/gaussian-noise-sensitivity.pdf}{author manuscript}, 2011.
+\bibitem{Singh} D. P. Singh, \emph{Sign sequences with square-root progression discrepancy: counts, local laws and a vector solution}, \href{https://hexagonmath.org/2612.09297v1}{Hexagon 2612.09297v1}, 2026, especially Theorems 9.1 and 14.2.
+\end{thebibliography}
+\end{document}

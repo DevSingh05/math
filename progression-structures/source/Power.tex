@@ -1,0 +1,312 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A power lower bound for rounding on a single sphere}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Rounding on a single sphere]{A power lower bound for rounding on a single sphere}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+Suppose the inner products of a sequence of unit vectors depend only on the lag. Round the vectors to signs by a continuous pair correlation rule valid on their ambient sphere. In every dimension at least three, the largest expected squared progression sum divided by its step grows at least as a fixed power of the sequence length. The dimension, rule and vectors can all vary with the length. In dimensions three through five, positive definiteness alone gives the bound. In higher dimensions the sign condition gives an exponent of one fifth up to a logarithmic factor.
+\end{abstract}
+\maketitle
+
+\section{The finite question}
+Fix integers $N\ge1$ and $D\ge3$. Let $v_0,\ldots,v_{N-1}$ be unit vectors in $\R^D$ with
+\[
+             \langle v_i,v_j\rangle=r(i-j).
+\]
+A rounding rule on this sphere is a continuous function $\phi:[-1,1]\to[-1,1]$ such that for every finite list of unit vectors $u_i$ in $\R^D$ there is a joint law of signs $X_i\in\{-1,1\}$ with
+\[
+                 \E X_i X_j=\phi(\langle u_i,u_j\rangle).
+\]
+The law may depend on the list. There is no requirement on $\phi$ in larger dimensions. Put $K(h)=\phi(r(h))$ and define
+\[
+ V_d(n;K)=\sum_{0\le i,j<n}K((i-j)d),\qquad
+ \B_N(K)=\max_{\substack{d,n\in\N\\(n-1)d<N}}\frac{V_d(n;K)}d ,
+\]
+where $\N$ denotes the positive integers. Thus $V_d(n;K)$ is the expected squared sum on any progression of $n$ sites at step $d$. Singletons give $\B_N(K)\ge1$. All implied constants below are absolute.
+
+\begin{theorem}\label{main}
+For a single kernel as above, uniformly in the dimension, rule and vectors,
+\[
+                      \B_N(K)\gg N^{1/50000}.
+\]
+For $D\ge6$ one has the stronger estimate
+\[
+               \B_N(K)\gg N^{1/5}(\log(2N))^{-3/10}.
+\]
+For $3\le D\le5$ the first estimate holds for every continuous $\phi$ with $\phi(1)=1$ for which the matrices $(\phi(\langle u_i,u_j\rangle))_{i,j}$ are positive semidefinite on this sphere.
+\end{theorem}
+
+The companion draft \cite[Theorems 1 and 6]{Price} treats rules valid in every dimension and gives a qualitative obstruction when the rule can depend on the dimension. For universal rules it proves the bound $N^{1/5}$ for a single kernel. It also shows that a probability mixture over different inputs can attain order $\log(2N)$. Theorem~\ref{main} concerns one input and one rule at each horizon. Its small exponent records explicit scale choices.
+
+The proof uses a median spherical harmonic degree. In higher dimensions the sign condition forces mass well above the median. Either those degrees give large sums at step one or the base orbit nearly returns, which makes the lower degrees add coherently. In the three smaller dimensions an even shift has at most two rotation planes. We separate them by size and obtain either a concentration of frequencies or a nearly linear motion on the time interval of the test.
+
+\section{Spherical polynomials and the orbit}
+The shift $v_i\mapsto v_{i+1}$ for $0\le i<N-1$ preserves Gram matrices. It thus defines an isometry between the corresponding spans and extends to an orthogonal map $U$ of $\R^D$. With $v=v_0$ extend $r$ to all integers by $r(h)=\langle U^h v,v\rangle$. For either sign $\epsilon$ and integer $a\ge1$, the triangle inequality gives
+\begin{equation}\label{shift}
+       1-\epsilon^a r(ah)\le a^2(1-\epsilon r(h)).
+\end{equation}
+
+The sign law makes each correlation matrix positive semidefinite and gives $\phi(1)=1$. Write $P_j$ for the Gegenbauer polynomial of degree $j$ and parameter $(D-2)/2$, normalized by $P_j(1)=1$. The spherical characterization \cite[Theorem 1(a), with $d=D-1$]{sphere} gives
+\begin{equation}\label{decomp}
+           \phi(x)=\sum_{j\ge0}a_jP_j(x),\qquad
+             a_j\ge0,\qquad \sum_{j\ge0}a_j=1.
+\end{equation}
+Each $K_j=P_j\circ r$ is positive definite, so $V_d(n;K_j)\ge0$. We may retain any subset of degrees for a lower bound on $V_d(n;K)$. Fix a median $k$, so that each of $j\le k$ and $j\ge k$ carries at least half the mass. If $k=0$, the constant term gives $V_1(N;K)\ge N^2/2$. Henceforth $k\ge1$.
+
+For $Z$ a coordinate of a uniform unit vector in $\R^{D-1}$, the integral formula \cite[18.10.4]{integral} gives
+\begin{equation}\label{laplace}
+ P_j(\cos t)=\E(\cos t+\ii Z\sin t)^j,\qquad
+ f_D(z)=c_D(1-z^2)^{(D-4)/2}\quad(-1<z<1),
+\end{equation}
+where $f_D$ denotes the density of $Z$. In particular $|P_j|\le1$ on $[-1,1]$. Set
+\[
+                \lambda_j^2=P_j'(1)=\frac{j(j+D-2)}{D-1}.
+\]
+Indeed the equation \cite[Table 18.8.1]{ode}
+\[
+ (1-x^2)P_j''-(D-1)xP_j'+j(j+D-2)P_j=0
+\]
+at $x=1$ gives this identity. Differentiating once gives
+$P_j''(1)=(D-1)\lambda_j^2(\lambda_j^2-1)/(D+1)$.
+
+\begin{lemma}\label{decay}
+For $j\ge1$ and $0<t<\pi$ one has the absolute bounds
+\[
+ |P_j(\cos t)|\ll
+ \begin{cases}
+    (\lambda_j\sin t)^{-2},& D\ge6,\\
+    (j\sin t)^{-1/2},&3\le D\le5 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Suppose $D\ge6$ and put $\alpha=(D-4)/2\ge1$. For $j\le D$, the modulus of the integrand in \eqref{laplace} is at most
+$\exp(-j(1-z^2)\sin^2t/2)$. Use $e^{-x}\le1/x$ and
+$\E(1-Z^2)^{-1}=(\alpha+1/2)/\alpha$ to obtain the bound, since $\lambda_j^2\le2j$.
+
+For $j>D$, extend $f_D$ by zero. Its distributional second derivative is a finite measure of total variation at most $4\sup_{|z|<1}|f_D'(z)|\ll D$. Indeed $c_D\ll\sqrt D$ by integrating on $|z|\le D^{-1/2}$, and $z(1-z^2)^{\alpha-1}$ on $[0,1]$ has maximum at $(2\alpha-1)^{-1/2}$ and is monotone on each side. The variation bound includes the endpoint jumps when $\alpha=1$. Two integrations by parts in \eqref{laplace} now give
+\[
+    |P_j(\cos t)|\ll \frac{D}{(j+1)(j+2)\sin^2t}.
+\]
+This suffices since $\lambda_j^2\asymp j^2/D$ in this range.
+
+For $3\le D\le5$ put $\delta=(j\sin t)^{-1}$. We may assume $\delta<1/2$. The two strips of width $\delta$ at the endpoints have total mass $O(\sqrt\delta)$. On the remaining interval the endpoint values and total variation of $f_D$ are $O(\delta^{-1/2})$. A primitive of the integrand power has modulus at most $1/((j+1)\sin t)$, so one integration by parts suffices.
+\end{proof}
+
+\section{Dimensions at least six}
+Write $A(u)=\sum_{j\ge u}a_j$. We first adapt the rotation argument for the degree tail in \cite[Section 2]{Price}.
+
+\begin{lemma}\label{tail}
+For $D\ge6$ and every integer $T\ge k$,
+\[
+                        A(T+1)\gg\lambda_k/\lambda_T .
+\]
+\end{lemma}
+\begin{proof}
+On a great circle $P_j(\cos t)$ is the characteristic function of a symmetric integer-valued random variable $Y_j$. Indeed it is a positive definite trigonometric polynomial, so its Fourier coefficients are nonnegative and sum to one. Differentiation at zero gives
+\[
+       \E Y_j^2=\lambda_j^2,\qquad
+       \E Y_j^4=\lambda_j^2+3P_j''(1)\le3\lambda_j^4.
+\]
+Consequently
+\begin{equation}\label{small}
+  1-P_j(\cos t)\le\tfrac12\lambda_j^2t^2,\qquad
+  1-P_j(\cos 2t)\ge\tfrac32\lambda_j^2t^2
+                       \quad\text{if }\lambda_j |t|\le1/2.
+\end{equation}
+The first bound holds for all $t$. For the second, use $1-\cos x\ge x^2/2-x^4/24$.
+
+Put $F(t)=1-\phi(\cos t)$. The sign law on successive sites at angular spacing $t$ gives $F(Lt)\le L F(t)$ for every positive integer $L$, by the union bound for sign changes. Choose $s\ll1/\lambda_k$ so that $|P_j(\cos s)|\le1/2$ for all $j\ge k$. For a sufficiently large absolute $C$ take $\sin s=C/\lambda_k$ on $[0,\pi/2]$ when $\lambda_k\ge C$ and use Lemma~\ref{decay}. Otherwise use $s=\pi/2$ and $|P_j(0)|\le\E|Z|\le1/\sqrt{D-1}$. Thus $F(s)\ge1/4$.
+
+Take $L=\ceil{2s\lambda_T}$ and $t=s/L$. Then $L\ll\lambda_T/\lambda_k$ and $\lambda_Tt\le1/2$. Sum \eqref{small} for $j\le T$, bounding the omitted part of $F(t)$ by $2A(T+1)$. This yields
+\[
+      2F(t)\ge F(2t)\ge3\bigl(F(t)-2A(T+1)\bigr).
+\]
+Now $F(t)\ge F(s)/L$ proves the claim.
+\end{proof}
+
+Suppose $\B_N(K)\le b$ for a sufficiently large real $b$. We will obtain a contradiction provided
+\begin{equation}\label{horizonbig}
+                  N\ge C_0 b^5(\log b)^{3/2}
+\end{equation}
+with a sufficiently large absolute $C_0$. Fix a large absolute $J$ and choose
+\[
+       l=\ceil{J^3 b^3\log b},\qquad
+       J^2 b^2\log b\le\lambda_T/\lambda_k\le2J^2 b^2\log b .
+\]
+Such a $T$ exists since consecutive positive $\lambda_j$ have ratio at most two. We take $b$ large enough in terms of $J$ so that $\log l\ll\log b$ with an absolute constant.
+
+Let $C_1$ be the constant in the first bound of Lemma~\ref{decay}. If
+\[
+             \sum_{h=1}^{l-1}\frac{C_1}{\lambda_T^2(1-r(h)^2)}
+                         \le\frac14 ,
+\]
+then for $j>T$ the off-diagonal contribution to $V_1(l;K_j)$ has modulus at most $l/2$. Hence $V_1(l;K)\ge lA(T+1)/2\gg Jb$ by Lemma~\ref{tail}, impossible for large $J$.
+
+Otherwise sort the summands in decreasing order, counting a zero denominator as infinity. By the harmonic sum bound, some rank $s$ has value $\gg1/(s\log l)$. At each of the first $s$ times $h$ we therefore have
+\[
+              1-|r(h)|\ll s\log l/\lambda_T^2 .
+\]
+Choose signs on the corresponding vectors so their inner products with $v$ are nonnegative. Include time zero. Some two of the $s+1$ times have gap $1\le q\le l/s$. The triangle inequality through $v$ gives
+\[
+            1-|r(q)|\ll l\log l/(q\lambda_T^2).
+\]
+Set $p=\ceil{10\sqrt{bq}}$. For $0\le i<p$, \eqref{shift} and $\arccos^2 x\ll1-x$ give
+\[
+   \lambda_k^2\arccos^2 r(2iq)
+      \ll b l\log l\,(\lambda_k/\lambda_T)^2\ll 1/J .
+\]
+Taking $J$ large, \eqref{small} gives $K_j(2iq)\ge1/2$ for $j\le k$. Thus $V_{2q}(p;K)\ge p^2/4>2bq$. Both tests fit \eqref{horizonbig} since $2qp\ll \sqrt b\,l^{3/2}$, with $C_0$ chosen after $J$. This proves the second estimate of Theorem~\ref{main} by taking $b$ a sufficiently small constant times $N^{1/5}(\log(2N))^{-3/10}$.
+
+\section{Dimensions three through five}
+Here we use only positive definiteness. Suppose that $b$ is sufficiently large and
+\begin{equation}\label{finite}
+                    \B_N(K)\le b,\qquad N\ge b^{50000}.
+\end{equation}
+We first find an even shift that brings the orbit close to its starting point. The angles on planes carrying little weight may still be large, so we keep track of both the angles and the weights.
+
+\subsection{An even shift}
+Put $l=\ceil{8b}$. If $|K_j(h)|\le1/(4l)$ for all $1\le h<l$ and $j\ge k$, then $V_1(l;K_j)\ge l/2$ for all those degrees and $V_1(l;K)\ge l/4>b$. Consequently Lemma~\ref{decay} gives an $h$ in this range with
+\[
+                     k\sqrt{1-r(h)^2}\ll b^2 .
+\]
+This includes $|r(h)|=1$. Take $q=2h\ll b$. By \eqref{shift}, $k^2(1-r(q))\le4k^2(1-|r(h)|)\ll b^4$.
+
+A real orthogonal map splits into rotation planes and real eigenspaces of eigenvalues $\pm1$. The even power $U^q$ acts trivially on the latter. Thus for all integers $t$,
+\begin{equation}\label{rot}
+        r(qt)=w_0+\sum_{a=1}^m w_a\cos(t\beta_a),
+        \qquad m\le2,\qquad -\pi\le\beta_a\le\pi ,
+\end{equation}
+where the $w_a$ are squared projection lengths, nonnegative with $\sum_{a=0}^m w_a=1$. Write $M_a=k\sqrt{w_a}$ for $1\le a\le m$. The bound at $t=1$ gives
+\begin{equation}\label{speeds}
+                          M_a|\beta_a|\ll b^2 .
+\end{equation}
+
+Choose the least $X$ among $b,b^{100},b^{10000}$ such that no $M_a$ lies in $(X,X^{100}]$. This is possible because the three intervals are disjoint and there are at most two planes. Denote the indices with $M_a\le X$ by $I$ and those with $M_a>X^{100}$ by $H$. If $X=b^{10000}$, both earlier intervals contain a plane and therefore $H$ is empty. Put
+\[
+             A=\left(\sum_{a\in H}M_a^2\beta_a^2\right)^{1/2},
+            \qquad c_j=j/k\quad(0\le j\le k).
+\]
+An empty sum is zero. We split the degrees $j\le k$ at $c_jA=X^{-11}$. One part has mass at least $1/4$ in \eqref{decomp}.
+
+\subsection{Small displacements concentrate the frequencies}
+Suppose $\sum_{j\le k,\ c_jA\le X^{-11}}a_j\ge1/4$. For each such $j$ the function
+\[
+              P_j\left(w_0+\sum_{a=1}^m w_a\cos s_a\right)
+\]
+is a positive definite trigonometric polynomial on $(\R/2\pi\Z)^m$. Indeed it arises by rotating $v$ independently on its $m$ planes. Its Fourier coefficients are nonnegative, as is seen by testing the positive definite kernel against individual characters and integrating. They sum to one. Thus for an integer vector $Y$ with these coefficients as its law,
+\[
+              K_j(qt)=\E e^{\ii t\sum_a Y_a\beta_a},\qquad
+              \E Y_a^2=\lambda_j^2 w_a\le c_j^2 M_a^2 .
+\]
+The moment identity follows by two differentiations at zero and uses $\lambda_j\le j$.
+
+With probability at least $7/8$, all $|Y_a|\le4c_j M_a$ by the second moment bound. On this event $\bigl|\sum_{a\in H}Y_a\beta_a\bigr|\le 4\sqrt2 X^{-11}$, and $(Y_a)_{a\in I}$ has at most $(8X+1)^2$ possible values. When we mix these laws with weights $a_j$ over the indicated degrees, one tuple carries mass $\gg X^{-2}$ on this event. Fixing that tuple fixes the angle $\gamma=\sum_{a\in I}Y_a\beta_a$. Hence a mass $\gg X^{-2}$ of the frequencies for $K(qt)$ lies within $4\sqrt2 X^{-11}$ of $\gamma$ modulo $2\pi$.
+
+Take $L=\ceil{b^3X^2}$ and $n=\lfloor L/16\rfloor$. By the pigeonhole principle there is $1\le d\le L$ with $d\gamma$ within $2\pi/L$ of $2\pi\Z$. For every frequency $\eta$ in the indicated interval and $0\le i<n$, the distance from $id\eta$ to $2\pi\Z$ is at most
+\[
+                 2\pi n/L+4\sqrt2 L^2 X^{-11}<1/2
+\]
+for large $b$, since $X\ge b$. Thus $\bigl|\sum_{u=0}^{n-1} e^{\ii ud\eta}\bigr|^2\ge n^2/2$ by taking real parts. Integrating this squared sum against the frequency law gives $V_{qd}(n;K)$, with all other contributions nonnegative. Hence
+\[
+       \frac{V_{qd}(n;K)}{qd}\gg\frac{L^2}{X^2 b L}\ge b^2.
+\]
+The test fits because $qdn\ll b^7 X^4\le b^{40007}$. This contradicts \eqref{finite}.
+
+\subsection{Large displacements give a linear term}
+It remains to consider
+\[
+             \sum_{\substack{j\le k\\ c_j A>X^{-11}}} a_j\ge1/4 .
+\]
+Now $H$ is nonempty, so $k>X^{100}$ and $X\le b^{100}$. In $\R^{D-1}$ take mutually orthogonal coordinate planes indexed by $I$ and a unit vector $e$ perpendicular to them. There is room because $2|I|+1\le2m-1\le D-1$. In these coordinates define
+\[
+   S_t=tAe+\bigoplus_{a\in I} M_a\bigl(\cos(t\beta_a)-1,\sin(t\beta_a)\bigr).
+\]
+The following estimate compares the lower degrees with the characteristic function of the projection of $S_t$ onto a random direction.
+
+\begin{lemma}\label{linear}
+Let $z$ be uniform on the unit sphere in $\R^{D-1}$. For $0\le j\le k$ and integers $|t|\le 4X^{34}$ we have
+\[
+          K_j(qt)=\E_z\exp(\ii c_j\langle z,S_t\rangle)+O(X^{-28}).
+\]
+\end{lemma}
+\begin{proof}
+Put $\theta=\arccos r(qt)$. By \eqref{rot},
+\[
+        2k\sin(\theta/2)
+           =\left(\sum_{a=1}^m (2M_a\sin(t\beta_a/2))^2\right)^{1/2}
+           \ll X^{36}
+\]
+by \eqref{speeds}. For $a\in H$ replace $2M_a\sin(t\beta_a/2)$ by $tM_a\beta_a$. Each change is
+\[
+           O\bigl((|t|M_a|\beta_a|)^3/M_a^2\bigr)=O(X^{-92}).
+\]
+The new norm is $\norm{S_t}$. Since $k\theta\ll X^{36}$ and $k>X^{100}$, replacing $2k\sin(\theta/2)$ by $k\theta$ also costs $O(X^{-92})$. Thus $|j\theta-c_j\norm{S_t}|\ll X^{-92}$.
+
+Uniformly for $|Z|\le1$,
+$|\cos\theta+\ii Z\sin\theta-e^{\ii Z\theta}|\ll\theta^2$.
+Both terms have modulus at most one. Taking $j$th powers therefore costs $O(j\theta^2)=O(X^{72}/k)=O(X^{-28})$. Apply \eqref{laplace} and use that $\langle z,S_t\rangle$ has the law of $Z\norm{S_t}$.
+\end{proof}
+
+Take $d=\ceil{X^{14}}$ and $n=\ceil{X^{20}}$, so $dn\le4 X^{34}$. For integers $u,v$ the difference $S_u-S_v$ is obtained from $S_{u-v}$ by rotating each plane through $v\beta_a$ and fixing $e$. By spherical invariance, Lemma~\ref{linear} gives
+\begin{equation}\label{square}
+ V_{qd}(n;K_j)
+  =\E_z\left|\sum_{\ell=0}^{n-1}
+         \exp(\ii c_j\langle z,S_{d\ell}\rangle)\right|^2
+       +O(n^2 X^{-28}).
+\end{equation}
+
+Set $x=\langle z,e\rangle$, $\delta=10^{-5}X^{-2}$ and $J=[1-\delta,1-\delta/2]$. For $x\in J$ all the rotating terms together satisfy
+\[
+    |c_j\langle z,S_t-tAe\rangle|
+        \le 2\sqrt2 X\sqrt{1-x^2}<1/10 .
+\]
+On $J$ the density $f_D$ is $\gg X^{-1}$ for all three dimensions. For any $j$ under consideration, the interval $dc_jA J$ has length at least $10^{-5}X/2$. Consequently a subset of $J$ of length $\gg |J|/n$ satisfies
+\[
+                \operatorname{dist}(dc_j A x,2\pi\Z)\le1/(10n).
+\]
+Indeed the full periods of length $2\pi$ cover at least half the image interval for large $b$, and the required fraction of each period is $1/(10\pi n)$.
+
+This event has probability $\gg X^{-3}/n$. Every phase in \eqref{square} then lies within $1/5$ of $2\pi\Z$, so the squared sum is at least $n^2/2$. We conclude that
+\[
+ V_{qd}(n;K_j)\gg n X^{-3}\gg X^{17},
+\]
+since $n^2 X^{-28}\ll X^{12}$. The degrees used have total mass at least $1/4$. Thus $V_{qd}(n;K)\gg X^{17}$, whereas $bqd\ll b^2 X^{14}\le X^{16}$. The test fits since $qdn\ll b X^{34}\le b^{3401}$. This is the remaining contradiction to \eqref{finite}.
+
+Taking $b=N^{1/50000}$ proves the first bound in dimensions three through five for all sufficiently large $N$. The bound already proved for $D\ge6$ is stronger. Singletons cover the bounded range of $N$ in both estimates, completing the proof of Theorem~\ref{main}.
+
+\begin{thebibliography}{4}
+\bibitem{Price}
+\href{Price.pdf}{How much does rounding cost on arithmetic progressions?}
+Companion research draft, 28 December 2026.
+\bibitem{sphere} T. Gneiting,
+\href{https://arxiv.org/pdf/1111.7077}{Strictly and non-strictly positive definite functions on spheres},
+Bernoulli 19 (2013), 1327--1349. Theorem 1(a).
+\bibitem{integral}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.10\#E4}{Ultraspherical integral representation, equation 18.10.4}.
+\bibitem{ode}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.8}{Differential equations for classical orthogonal polynomials, Table 18.8.1}.
+\end{thebibliography}
+\end{document}

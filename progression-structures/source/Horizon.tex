@@ -1,0 +1,154 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How many angles are needed on N sites?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\title[How many angles?]{How many angles are needed on $N$ sites?}
+\author{Dev Pratap Singh}
+\date{28 December 2026. Research note for review}
+\begin{document}
+\begin{abstract}
+On an interval of $N$ sites, a mixture of $r$ stationary square waves can achieve an expected squared progression sum divided by its step of order $\log(2N)+\sqrt N/r$. This order is optimal. Optimizing the length after sampling raises the logarithm to its square. We average over rotation angles before applying a vector balancing theorem. We also give a lower bound on the number of components for arbitrary universal rounding kernels.
+\end{abstract}
+\maketitle
+\section{A fixed physical interval}
+For $t,u\in\T=\mathbb R/\mathbb Z$, write $f(u)=1$ if $\cos(2\pi u)\ge0$ and $-1$ otherwise. Define
+\[
+ S_m(u,t,d)=\sum_{j=0}^{m-1} f(u+jdt),\qquad
+ D_m(v)=\sum_{j=0}^{m-1}\exp(2\pi i jv).
+\]
+Write $m_d=1+\lfloor(N-1)/d\rfloor$ and $L=\log(2N)$. Let $\E_I$ denote uniform averaging over a consecutive interval $I$ of $r$ indices of a list of angles. All $m,d$ are positive integers.
+\begin{theorem}\label{main}
+For each $N$ there is an infinite list of angles such that simultaneously for all $r,I$,
+\begin{align*}
+\sup_{d\ge1,\,m\le m_d}\ d^{-1}\E_I |D_m(dt)|^2
+    &\asymp 1+\sqrt N/r,\\
+\sup_{d\ge1,\,m\le m_d}\ d^{-1}\E_I \int_\T |S_m(u,t,d)|^2\,du
+    &\asymp L+\sqrt N/r,\\
+\sup_{d\ge1}\ d^{-1}\E_I \int_\T\max_{m\le m_d}|S_m(u,t,d)|^2\,du
+    &\asymp L^2+\sqrt N/r,\\
+\sup_{d\ge1}\ d^{-1}\E_I \sup_{u\in\T,\,m\le m_d}|S_m(u,t,d)|^2
+    &\asymp L^2+\sqrt N/r.
+\end{align*}
+All four lower bounds hold for any probability supported on at most $r$ angles.
+\end{theorem}
+
+The list may depend on $N$. In \cite{Rotations} one list works for all progression lengths $k$, giving an extra term $k/r$ when testing all steps. For an $N$-site interval the longest progression has $N$ terms, but only at step one. Accounting for this dependence on the step saves a square root in the number of angles.
+
+\begin{proof}[Lower bounds]
+Take $k=\lfloor\sqrt N\rfloor$. All steps $d\le k$ and lengths $m\le k$ fit. The heaviest atom has mass at least $1/r$. At its angle choose $d\le k$ by Dirichlet with $\norm{dt}\le1/k$, writing $\norm{\cdot}$ for distance to the nearest integer. Then $|D_{\lfloor k/4\rfloor}(dt)|\gg k$ for $k\ge8$. Parseval in $u$, keeping just the first harmonic, gives the same squared order for the sign sum. This proves the terms $k/r$. Singletons cover small $k$. For the ordinary logarithm use the dyadic test of \cite[Theorem 1]{Price} at $k$, since a square wave at uniform phase is random hyperplane rounding of a plane rotation. For the last two tests use the odd-block argument of \cite[Lemma 4]{Rotations} with lengths and dyadic steps at most $k$. Indeed, if the third test is $B$, averaging that lemma and using Cauchy--Schwarz gives $\log(2k)\ll\sqrt B\sum_{d\ {\rm dyadic}}d^{-1/2}\ll\sqrt B$.
+\end{proof}
+
+\section{An integrated bound}
+Use the angle measure $\mu$ from \cite[Theorem 9.1]{Singh}, developed from an approach of Cinna Davis. On its compact support $X$ we have $\norm{vt}\ge b/v$ for all positive integers $v$, and $\int\norm{vt}^{-2}d\mu(t)\ll v$.
+
+Only $d\le N$ need be considered. For powers of two $D\le N$ and $D\le d<2D$ set $K$ equal to the least power of two at least $2N/D$. Put
+\[
+ A_j(t,d)=\frac{\min(K^2,\norm{jdt}^{-2})}{d j^2},
+ \qquad R_J(t,d)=\sum_{J\le j<2J}A_j(t,d)
+\]
+for dyadic $J\ge1$. Define three nonnegative continuous columns
+\[
+ V=A_1,\qquad P=\sum_J R_J,\qquad
+ Q=\left(\sum_{J\le K}\sqrt{R_J}\right)^2 .
+\]
+Here $P$ converges uniformly. The columns dominate, up to absolute constants, the corresponding normalized tests at this $d$, respectively the vector test, the phase mean for fixed length, and the maximum over phase and length. The first two assertions follow from the geometric sum and Parseval. For the last apply the successive rational approximations of \cite[Section 4]{Rotations}. In each dyadic range at most two blocks of repeated periods are required, each with normalized cost at most a constant times $\sqrt{R_J}$ before squaring. Since $K\ge m_d$ all tests fit. As in that paper the means of $V,P,Q$ are $O(1),O(L),O(L^2)$, using $\int A_j\,d\mu\ll 1/j$ through $K^2$, the uniform tail bound and Cauchy--Schwarz.
+
+\begin{lemma}
+For the columns with these step-dependent cutoffs,
+\[
+               \int\sum_{d\le N}(V^2+P^2+Q^2)\,d\mu\ll N .
+\]
+\end{lemma}
+\begin{proof}
+For fixed $d$, the points $jdt$ with $J\le j<2J$ are separated from one another and zero by $\gg1/(JD)$. Ordering their distances gives
+\[
+ R_J\ll \frac1{DJ^2}\sum_{a\ge1}\min\{K^2,(JD/a)^2\}
+          \ll\min\{D,K/J\}.
+\]
+Since $\int R_J\,d\mu\ll1$, summing the second moments over this shell of $d$ gives at most a constant times $\min\{D^2,DK/J\}$.
+
+There is a complementary bound for large $D$. At fixed $j$ the same spacing, now in $d$, gives
+\[
+ \sum_{D\le d<2D} A_j(t,d)^2
+    \ll \frac1{D^2j^4}\sum_{a\ge1}\min\{K^4,(jD/a)^4\}
+    \ll K^3/(Dj^3).
+\]
+The triangle inequality on the $j$ shell gives the combined estimate
+\[
+       \sum_{D\le d<2D}\int R_J^2\,d\mu
+          \ll \min\{D^2,DK/J,K^3/(DJ)\}.
+\]
+Write $U=(\sum_{J\ge1}\sqrt{R_J})^2$, where the sum is over powers of two. This dominates all three columns. Take the $L^4$ triangle inequality for $\sqrt U$ on the product of $\mu$ and counting measure on the shell, giving
+\[
+ \|\sqrt U\|_4\le\sum_J\left(\sum_{D\le d<2D}\int R_J^2\,d\mu\right)^{1/4}.
+\] For $D\le\sqrt N$ use the first two bounds, splitting at $J=K/D$. For larger $D$ use the third. Raising back to the fourth power gives
+\[
+ \sum_{D\le d<2D}\int U^2\,d\mu\ll
+ \begin{cases}
+     D^2(1+\log(N/D^2))^4,& D\le\sqrt N,\\
+     N^3/D^4,&D>\sqrt N.
+ \end{cases}
+\]
+Both dyadic sums are $O(N)$.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorem~\ref{main}]
+Restrict $\mu$ to the compact subset where the squared norm in the lemma is at most twice its mean, and renormalize. At least half the mass survives. The three column means at each $d$ keep the same bounds by nonnegativity. On the retained set the concatenation of all three columns has Euclidean norm $O(\sqrt N)$.
+
+Here is the fixed-horizon version of the ordering argument of \cite[Lemma 2]{Rotations}. Start with $2^j$ points approximating all the means within one, for $j$ arbitrarily large. Pair the points and apply \cite[Theorem 1.2]{KL} to the differences of their column vectors, divided by a sufficiently large multiple of $\sqrt N$. This orients the pairs so the two halves have sums differing by $O(\sqrt N)$ in every coordinate. Repeat within each half down to singletons. On an aligned dyadic block of size $n$ the average differs from the original average by $O(\sqrt N/n)$ by a geometric sum. Each interval of $r$ indices meets at most two aligned blocks of the least dyadic size at least $r$. Use nonnegativity and pass to a coordinatewise subsequential limit of lists as $j\to\infty$. Continuity of the three columns proves all upper bounds simultaneously.
+\end{proof}
+
+\section{A necessary number of general components}
+Use the notation of \cite{Price}. A component $K_i=\phi_i\circ r_i$ is obtained from a stationary Gram kernel and a continuous sign correlation rule valid in every dimension. Put $V_d(n;K)=\sum_{0\le a,b<n}K((a-b)d)$ and $P_1(N;K)=N^{-1}\sum_{n\le N} V_1(n;K)$. Suppose a countable mixture $K=\sum_i w_i K_i$ with positive weights summing to one satisfies $V_d(n;K)\le Bd$ whenever $(n-1)d<N$.
+
+\begin{theorem}
+We have
+\[
+                B^5\gg N\left(\sum_i w_i^{5/3}\right)^3 .
+\]
+In particular $r$ components require $B\gg N^{1/5}r^{-2/5}$. This supplements the logarithmic lower bound, which has no restriction on the mixture.
+\end{theorem}
+\begin{proof}
+Each $K_i$ individually obeys the same bounds with $A=B/w_i$ by nonnegativity. We claim
+\[
+             P_1(N;K_i)\gg N^{1/3} A^{-2/3}.
+\]
+Averaging the geometric sum as in \cite[Section 3]{Price} shows that $P_1(N;K_i)\gg V_1(l;K_i)$ for every $l\le N$, in particular $P_1(N;K_i)\gg1$. We may thus take $A\le\sqrt N$, with $N$ large. Let $l=\lfloor (N^2/(10^4 A))^{1/3}\rfloor$.
+
+Use a median degree $k$ of $\phi_i$ in its nonnegative power expansion. If $k=0$ the claim follows at once from the constant term. Otherwise put $T=\lceil 10^6 k A l\rceil$. If $\sum_{h=1}^{l-1}|r_i(h)|^T\le1/4$, degrees above $T$ give $V_1(l;K_i)\gg l\sqrt{k/T}\gg\sqrt{l/A}$ by the relative tail lemma of \cite{Price}. This is the claim.
+
+Otherwise the short-gap lemma there gives $q<l$ with $1-|r_i(q)|\le8l/(qT)$. Set $p=\lceil 4\sqrt{Aq}\rceil$. Then $2q(p-1)<N$ by the choice of $l$. For $0\le a<p$ the triangle inequality for the Gram vectors gives
+\[
+           1-r_i(2aq)\le4a^2(1-|r_i(q)|)<1/(4k).
+\]
+Each power of degree at most $k$ therefore contributes at least $3p^2/4$, so $V_{2q}(p;K_i)\ge3p^2/8>2Aq$, impossible.
+
+Now $B\ge P_1(N;K)=\sum_i w_iP_1(N;K_i)\gg N^{1/3}B^{-2/3}\sum_i w_i^{5/3}$. Cube and use convexity for the finite case.
+\end{proof}
+
+The same inequality up to constants holds for the masses of cells in any countable partition of a general mixture if each cell has diameter at most $B/N^2$ in the sup norm on lags $|h|<N$. Indeed replace each cell by any one component in it. This changes each second moment by at most $B$. Apply the theorem with $2B$. Thus even allowing very small changes of correlation, order $\log(2N)$ requires at least a constant times $\sqrt N/L^{5/2}$ cells. For square waves the exact number up to constants is $\sqrt N/L$ by Theorem~\ref{main}. Closing this gap for unrestricted universal rules is a separate question.
+
+\begin{thebibliography}{4}
+\bibitem{KL} S. R. Karingula and S. Lovett, \href{https://arxiv.org/abs/2609.20979}{An elementary proof of the Koml\'os conjecture}, 2026.
+\bibitem{Price} \href{Price.pdf}{How much does rounding cost on arithmetic progressions?} Companion research draft, 28 December 2026.
+\bibitem{Rotations} \href{Rotations.pdf}{One sequence of rotations for all finite lengths}. Companion research draft, 28 December 2026.
+\bibitem{Singh} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Hexagon 2612.09297v1 (2026).
+\end{thebibliography}
+\end{document}

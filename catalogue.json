@@ -3020,15 +3020,15 @@
   {
     "number": 72,
     "slug": "sharp-inner-area",
-    "title": "Sharp inner areas at fixed diameter and circumradius near the disk",
-    "short_title": "Sharp inner areas at fixed diameter and circumradius near the disk",
+    "title": "Sharp inner areas at fixed diameter and circumradius in two ranges",
+    "short_title": "Sharp inner areas at fixed diameter and circumradius in two ranges",
     "scope": "answer",
     "result": "proof",
     "outcome": "Proof",
-    "extent": "Sharp inner area and minimum Cheeger constant at diameter one and circumradius above 1/2 through 27/50",
+    "extent": "The sharp area formula at all depths up to one quarter now reaches radius 0.56, up from 0.54. The Cheeger minimum is explicit through 0.5618 and again from the terminal threshold through the Jung radius.",
     "lean": "part",
-    "method": "analysis",
-    "verification": "Argument and checks",
+    "method": "assisted",
+    "verification": "Computer-assisted",
     "verdict": "Preprint",
     "area": "Convex geometry",
     "topic": "Geometry",
@@ -3037,7 +3037,7 @@
       "Analysis"
     ],
     "origin": "Paper",
-    "teaser": "How much area can remain after removing a boundary layer? The maximizing inner shape also determines the minimum Cheeger constant at fixed diameter and circumradius.",
+    "teaser": "Near a disk the optimal contacts are equilateral. Near the largest circumradius, the optimal triangle has two unit sides. The paper gives a sharp bound in both ranges.",
     "related": [
       "cheeger-nonagon",
       "steiner-matching"
@@ -3047,14 +3047,51 @@
     "supplements": 0,
     "credit": "",
     "evidence": [
-      "The theorem covers diameter one and circumradii greater than one half and at most 27/50. Inner depths range from zero to one quarter. The maximizing outer body can depend on the depth.",
-      "The numerical comparison at 27/50 uses exact rational enclosures and the two area formulas. It illustrates the analytic result. A separate calculation checked the interval signs.",
-      "Separate AI reviews examined the proof and the closest prior bounds. No journal peer review is recorded."
+      "Theorem 1.1 and Theorem 7.1 give sharp inner areas. Corollaries 1.2 and 7.4 determine the minimum Cheeger constant for radii above 1/2 through 0.5618 and from a threshold between 0.57149580470 and 0.57149580471 through the Jung radius.",
+      "For radii from 0.5646918 up to but excluding the Jung radius no Cheeger minimizer has an equilateral triple of circumcircle contacts. The classical nonagon fails throughout the open radius interval.",
+      "Integer interval checks cover 23 boxes for the contact intervals and 559 for the overlap estimate. A separate implementation checked the bounds. Separate AI reviews examined the proofs and prior work. No journal peer review is recorded."
     ],
     "case": null,
-    "lean_link": "https://github.com/DevSingh05/math/blob/7ac09c2e38162b3e67f7ff241c47a2bea61f1b1e/sharp-inner-area/Mixed.lean",
-    "lean_scope": "Erosion.mixed_deficit checks the algebraic stability step from the mixed area, integral and parameter bounds. The geometric construction, integral estimates and Cheeger conclusion remain on paper.",
-    "overlap": "María A. Hernández Cifre studied area at fixed diameter and circumradius before erosion. Alexandre Delyon, Antoine Henrot and Yannick Privat determined the maximum area at fixed diameter and inradius. Ilias Ftouhi, Alba Lia Masiello and Gloria Paoli applied it to inner bodies. Keeping the circumcircle contacts gives a strictly stronger Cheeger lower bound throughout the stated range.",
-    "series": null
+    "lean_link": "https://github.com/DevSingh05/math/blob/c5565a25e423b46b84cb30e0e1dbfe7da0a0c443/sharp-inner-area/v2/Overlap.lean",
+    "lean_scope": "The two algebraic implications in Overlap.lean verify the final stability estimate in Proposition 5.1 given the mixed area and scalar bounds. The geometric arguments, interval programs and Cheeger theorems remain outside Lean.",
+    "overlap": "The first edition covered circumradii through 0.54. The second compares its formulas with the diameter and inradius results of Alexandre Delyon, Antoine Henrot and Yannick Privat, the Cheeger inequalities of Ilias Ftouhi, Alba Lia Masiello and Gloria Paoli, and a bound derived from Beniamin Bogosel’s inner perimeter theorem.",
+    "series": null,
+    "tracked_bound": {
+      "label": "Uniform equilateral range",
+      "symbol": "b",
+      "direction": "lower",
+      "formula": "1/2<R\\le b,\\qquad 0\\le t\\le 1/4",
+      "explanation": "At diameter one these radii admit an equilateral maximizing triple at every listed depth. The tracked endpoint is a proved guarantee. Its optimal value is not asserted."
+    },
+    "bound_versions": [
+      {
+        "edition": "v1",
+        "date": "2026-12-28",
+        "pin": "7ac09c2e38162b3e67f7ff241c47a2bea61f1b1e",
+        "value": "0.54",
+        "previous": null,
+        "change": "First bound",
+        "pdf": "https://github.com/DevSingh05/math/blob/7ac09c2e38162b3e67f7ff241c47a2bea61f1b1e/sharp-inner-area/Inner-Area.pdf",
+        "detail": "The paper gives the exact maximum inner area, its equality cases and the sharp minimum of the Cheeger constant at diameter one and circumradius above one half through 27/50.",
+        "links": {
+          "Proof": "https://github.com/DevSingh05/math/blob/7ac09c2e38162b3e67f7ff241c47a2bea61f1b1e/sharp-inner-area/Inner-Area.tex",
+          "Verification": "https://github.com/DevSingh05/math/blob/7ac09c2e38162b3e67f7ff241c47a2bea61f1b1e/sharp-inner-area/Example.py"
+        }
+      },
+      {
+        "edition": "v2",
+        "date": "2026-12-28",
+        "pin": "c5565a25e423b46b84cb30e0e1dbfe7da0a0c443",
+        "value": "0.56",
+        "previous": "0.54",
+        "change": "Improved bound",
+        "pdf": "https://github.com/DevSingh05/math/blob/c5565a25e423b46b84cb30e0e1dbfe7da0a0c443/sharp-inner-area/v2/Inner-Area.pdf",
+        "detail": "The equilateral range grows from 0.54 to 0.56 for all depths. The paper identifies a second sharp range ending at the Jung radius, proves symmetry breaking and reduces the remaining cases to finitely many candidate areas.",
+        "links": {
+          "Proof": "https://github.com/DevSingh05/math/blob/c5565a25e423b46b84cb30e0e1dbfe7da0a0c443/sharp-inner-area/v2/Inner-Area.tex",
+          "Verification": "https://github.com/DevSingh05/math/blob/c5565a25e423b46b84cb30e0e1dbfe7da0a0c443/sharp-inner-area/v2/Caps.py"
+        }
+      }
+    ]
   }
 ]

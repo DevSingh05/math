@@ -118,6 +118,8 @@ def render_note(r, source, rev, page, route):
         if src == root and slug == 'progression-structures':
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>Update.</strong> The <a href="further/README.md">four new notes</a> extend the results below to longer blocks and unequal eight-letter replacements. The <a href="https://devsingh05.github.io/math/progression-discrepancy/v4/Chords.pdf">fourth edition</a> now gives the general multiplier 1.25661. The original collection follows.</p>'))
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Methods.</strong> <a href="methods/README.md">What pairwise comparisons miss</a> looks at the limits of the numerical bound and a different way to predict the next sign.</p>'))
         done.add(src)
         heading = doc.find('h1').text_content().strip()
 
@@ -146,6 +148,10 @@ def render_note(r, source, rev, page, route):
                 # Keep the original verification note's supplement number.
                 if target == 'progression-structures/further/README.md':
                     dest = main + 'words/'
+                if target == 'progression-structures/methods/README.md':
+                    dest = main + 'words/methods/'
+                if target == 'progression-structures/methods/Steps.md':
+                    dest = main + 'words/neighbours/'
                 if routes.setdefault(dest, target) != target:
                     raise ValueError(f'Route collision for {dest}')
                 if target not in done:

@@ -1,5 +1,7 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<div class="row"><a href="#four-signs">What pairwise tests miss</a><span>Try four signs</span></div>
+<div class="row"><a href="note/words/methods/index.html">The last decimals and a new prediction test</a><span>Methods</span></div>
 <p>Suppose a long word satisfies the square-root bound up to step X. Take sums on overlapping blocks, then repeat with disjoint blocks, choosing the offsets after seeing the signs. For almost all pairs of step and length, the two distributions of scaled sums are close. The length cutoff can be as large as X² divided by log X when the word is sufficiently long. Corollary 2 gives the precise range.</p>
 <div class="row"><a href="note/words/index.html">Read the supplement and its verification notes</a><span>Overview</span></div>
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Near.pdf">A comparison up to nearly quadratic block lengths</a><span>PDF · 5 pp.</span></div>
@@ -105,6 +107,57 @@
 })();
 </script>
 </section>
+<section id="four-signs" class="pairing-lab">
+<style>
+#four-signs .draw{display:grid;grid-template-columns:repeat(3,1fr) 24px 1.15fr;align-items:end;gap:8px;margin:20px 0 16px}
+#four-signs .cell{text-align:center;font:13px/1.4 var(--sans);color:#5c3749}
+#four-signs button.bit,#four-signs output{margin-top:6px;height:58px;width:100%;display:grid;place-items:center;border-radius:11px;line-height:1;font:600 28px var(--mono)}
+#four-signs button.bit[aria-pressed=true]{background:#fff;color:#a01043}
+#four-signs output{background:#88103f;color:white}
+#four-signs .arrow{font:23px/58px var(--sans);text-align:center}
+#four-signs .smallprint{font-size:14px;color:#664155}
+#four-signs .pairs-note{display:flex;flex-wrap:wrap;gap:10px 22px;font:15px/1.5 var(--sans);margin-top:13px}
+#four-signs .pairs-note a{color:#77103b}
+</style>
+<div class="over">A test of the method</div>
+<h2>What can three signs tell you that two cannot?</h2>
+<p>Pick three independent fair signs. Make the fourth the negative of their product. Try changing any of the first three signs below.</p>
+<div class="draw">
+<div class="cell">First<button type="button" class="bit" aria-label="Toggle first sign" aria-pressed="true">+</button></div>
+<div class="cell">Second<button type="button" class="bit" aria-label="Toggle second sign" aria-pressed="true">+</button></div>
+<div class="cell">Third<button type="button" class="bit" aria-label="Toggle third sign" aria-pressed="true">+</button></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="cell">Fourth<output id="fourth" aria-label="Fourth sign">−</output></div>
+</div>
+<div class="numbers" aria-live="polite">
+<div>Total<b id="sum-four">+2</b></div>
+<div>Best linear forecast<b>0</b></div>
+<div>Product rule<b id="forecast-four">−1</b></div>
+</div>
+<p>With any two signs showing, the fourth is still a fair coin if it is hidden. Every pair has the same distribution as two independent coin tosses, and the best linear forecast from all three is zero. Yet the fourth sign is completely determined, and a total of +4 or −4 is impossible.</p>
+<p class="smallprint">This is a four-sign example. The prediction theorem for progressions gives a smaller effect, an improvement in mean squared error when the step is hidden. The unrestricted square-root problem remains open.</p>
+<div class="pairs-note">
+<a href="note/words/methods/index.html">Where the decimals came from</a>
+<a href="https://devsingh05.github.io/math/progression-structures/methods/Methods.pdf">Four proofs (PDF)</a>
+<a href="https://devsingh05.github.io/math/progression-structures/methods/Methods.zip">Source and checks (ZIP)</a>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('four-signs');
+ const buttons=[...root.querySelectorAll('button.bit')], values=[1,1,1];
+ function draw(){
+   const d=-values[0]*values[1]*values[2], s=d+values[0]+values[1]+values[2];
+   root.querySelector('#fourth').textContent=d>0?'+':'−';
+   root.querySelector('#forecast-four').textContent=d>0?'+1':'−1';
+   root.querySelector('#sum-four').textContent=s>0?'+2':'−2';
+   buttons.forEach((b,i)=>{b.textContent=values[i]>0?'+':'−';b.setAttribute('aria-pressed',String(values[i]>0))});
+ }
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>{values[i]*=-1;draw()}));
+ draw();
+})();
+</script>
+</section>
+
 <section class="pairing-links">
 <h2>What happens in an infinite word?</h2>
 <p>Suppose the lead of either colour never exceeds a fixed constant times the square root of the step. Even with the best offsets, there are arbitrarily large steps where at least half the pairs agree, up to any fixed small loss, in the limit inferior along a common sequence of long prefixes. You can choose the offsets again on each prefix.</p>

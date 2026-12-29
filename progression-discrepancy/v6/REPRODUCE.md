@@ -2,7 +2,7 @@
 
 [Paper](Chords.pdf) · [Source](Chords.tex) · [Checksums](SHA256SUMS)
 
-Section 14 changes the upper estimate. The lower estimate uses the graph in the [fourth edition](../v4/REPRODUCE.md). The count of distinct steps uses the rare-digit argument in the [fifth edition](../v5/REPRODUCE.md). The row geometry and the product tables are in the [third edition](../v3/Chords.pdf).
+Section 14 changes the upper estimate. The lower estimate uses the graph in the [fourth edition](https://github.com/DevSingh05/math/blob/ddacced7ed0aff56f23426e63f1710db985e470b/progression-discrepancy/v4/REPRODUCE.md). The count of distinct steps uses the rare-digit argument in the [fifth edition](https://github.com/DevSingh05/math/blob/f95b8e8c03d481201a9754e9f8a20c7301a43f08/progression-discrepancy/v5/REPRODUCE.md). The row geometry and the product tables are in the [third edition](../v3/Chords.pdf).
 
 ## Rational and graph calculations
 

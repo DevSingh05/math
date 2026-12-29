@@ -1,0 +1,989 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[letterpaper,top=1.12in,bottom=1.06in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A lower bound for arithmetic progression discrepancy at large steps},pdfauthor={Dev Pratap Singh}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Progression discrepancy at large steps]{A lower bound for arithmetic progression discrepancy at large steps}
+\author{Dev Pratap Singh}
+\date{29 December 2026, version 5}
+\begin{document}
+\begin{abstract}
+In every red and blue colouring of the nonnegative integers there are arbitrarily large steps $q$ at which one colour leads by more than $1.256618\sqrt q$ on an arithmetic progression. The progression has between $q$ and $Kq$ terms for an absolute constant $K$. We compare three parts of one progression, each split into two. A longer observation of the same walks and a sharper count of rare continued-fraction digits raise the multiplier from $1.25661$ to $1.256618$ while retaining the finite count and density conclusions. The two graph computations are unchanged.
+\end{abstract}
+\maketitle
+
+Colour the nonnegative integers red and blue. Start anywhere, take every $q$th integer, and stop after $m$ terms. How large a lead can one colour have over the other? Encode the two colours by $+1$ and $-1$, and write
+\[
+  S(a,q,m)=\sum_{j=0}^{m-1}x_{a+jq},\qquad
+  D(q)=\sup_{a\ge0,\ m\ge1}|S(a,q,m)|.
+\]
+Erd\H{o}s problem 177 asks how small one can make these discrepancies simultaneously \cite{Bloom}. The question at the square-root scale is whether a single infinite colouring can satisfy $D(q)\le C\sqrt q$ for some finite $C$ and every $q$.
+
+Roth's theorem \cite{Roth} supplies the square-root scale. Finding a large ratio at a small step and finding it for arbitrarily large steps are different requirements. For instance, the finite result of Ivaj1 \cite{Finite} forces a ratio of at least three at some step through eleven in every word of length 211. Here we require many distinct steps at every sufficiently large cutoff. We also bound the number of terms relative to the step.
+
+Theorem~\ref{fifth} gives $1.256618$. We begin with $5/4$. The first twelve sections retain the preceding estimates. Section 13 explains the improvement in this edition.
+
+In a word $x_0,\ldots,x_{N-1}$, call a progression internal if all its indices lie in the word.
+\begin{theorem}\label{main}
+There are absolute integers $K,L$ such that, for all sufficiently large $X$, every word of length $N\ge LX^2$ has more than $X^{1/4+10^{-14}}$ distinct steps $q\le X$ with an internal progression satisfying
+\[
+                  q\le m\le Kq,\qquad |S(a,q,m)|>\tfrac54\sqrt q .
+\]
+For fixed $C\ge1$, if $|S(a,q,m)|\le C\sqrt q$ for every internal progression with $q\le X$ and $N\ge L_CX^2$, at least $c_C X$ steps in $[c_C X,X]$ each have at least $c_C q$ such lengths, each with at least $c_C N$ such starts.
+\end{theorem}
+
+For an infinite word, apply Theorem~\ref{main} to prefixes with $X$ tending to infinity. A bounded set of steps cannot supply the required number of witnesses. Consequently
+\[
+              \limsup_{q\to\infty}\frac{D(q)}{\sqrt q}\ge\frac54 .
+\]
+Sections 8 and 9 raise the bound to $1.2528$ and then $1.2565$. Whether this limsup must be infinite remains open.
+
+\paragraph{Why compare neighbouring blocks?}
+If the partial sum is $y$ at the join and the endpoint heights are $x$ and $z$, the product $(y-x)(z-y)$ measures how the two blocks combine. For two positive increments this product is positive. But if all three heights lie in an interval $[\ell,r]$, the product cannot exceed $(y-\ell)(r-y)$. Near an extreme there is very little room for a second gain.
+
+The equal-length comparison in \emph{Clock} \cite{Clock} uses one pair of successive blocks. The difficulty in combining several such tests is that they all use the same heights. We choose their weights together and prove convexity for a whole path. This permits the use of sixteen pairs while retaining the variance bounds for the interleaved progressions.
+
+\paragraph{Guide to the proof.}
+The finite reductions in \emph{Counts} \cite{Counts}, the continued-fraction estimates in \emph{Six} \cite{Six} and the geometric inequalities in \emph{Fork} \cite{Fork} are included with this paper. Sections 1 and 2 prove the new path inequality. Sections 3 and 4 put it into the finite counting argument. Section 5 gives the computational certificate and Section 6 compares the bounds. Section 7 gives a limit on a single scalar comparison. Section 8 reads the two halves at the same times. Sections 9 through 11 combine the two-way and three-way splits. The related counting problem for words and the vector version of the problem are treated separately in \cite{Endpoint}. Cinna Davis's work on entropy and the spectral criterion \cite{Davis} gives related background.
+\section{The correction on a cyclic path}
+Write $\Delta(x,y,z)=(y-x)(z-y)$ and $C_k(v)=\cos(2\pi kv)$. For coefficients $c_{ij}\ge0$ put
+\[
+ H(v)=1+\sum_{i,j} c_{ij}F_{ij}(v),\qquad
+ F_{ij}=C_i+C_j-1-C_{i+j}.
+\]
+
+Use the following nonzero coefficients. Each ordered pair appears once.
+\[
+\begin{array}{c|rrrrrrrr}
+(i,j)&(1,1)&(1,9)&(2,3)&(2,8)&(2,11)&(3,3)&(3,14)&(4,4)\\
+10^4c_{ij}&579&62&1467&112&1038&96&148&90\\
+(i,j)&(4,8)&(4,11)&(4,13)&(5,5)&(5,10)&(7,7)&(8,8)&(8,9)\\
+10^4c_{ij}&425&147&588&962&747&575&18&407
+\end{array}
+\]
+Thus $\sum c_{ij}=0.7461<3/4$ and $i+j\le17$. We will check $H\ge1/200$ in Section~\ref{checks}. Also $H\le 11/8$, since $F_{ij}=2r(s-r)\le s^2/2$ with $r=\cos(\pi(i+j)v)$ and $s=\cos(\pi(i-j)v)$. For $|v|\le1/48$ each term
+\[
+   F_{ij}(v)=4\sin(\pi i v)\sin(\pi j v)\cos(\pi(i+j)v)
+\]
+is nonnegative.
+
+\begin{lemma}\label{cyclic}
+For any integer $d$ and length $T\ge1$ the following is a convex function of the entire real vector $z$, with indices read modulo $T$,
+\[
+ Q(z)=\frac1T\sum_t\left(z_t^2+\sum_{i,j}c_{ij}
+                      \Delta(z_{t-id},z_t,z_{t+jd})\right).
+\]
+For a vector with entries in $[\ell,r]$, the correction at $t$ is at most
+$\frac34(z_t-\ell)(r-z_t)$.
+\end{lemma}
+\begin{proof}
+Normalize the Fourier coefficients by $1/T$. Then
+$Q(z)=\sum_{k=0}^{T-1}H(kd/T)|\widehat z(k)|^2$. Indeed the three cross terms in the product have lags $id,jd,(i+j)d$ and the remaining term is $-z_t^2$. Positivity of $H$ gives convexity. For the second assertion the product is positive only if the other entries are on opposite sides of $z_t$, in which case it is at most $(z_t-\ell)(r-z_t)$. Sum with the stated coefficients.
+\end{proof}
+
+\section{Retaining the same lane inequalities}
+On the cyclic path let $U_t$ be the reduced cost of a lane inequality at time $t$, with parent height $s_t$ and parent coefficient $\gamma$. We claim for the three affected rows that
+\begin{equation}\label{whole}
+ \frac1T\sum_t\left(U_t+\gamma\sum_{i,j} c_{ij}
+             \Delta(s_{t-id},s_t,s_{t+jd})\right)\le M_0 ,
+\end{equation}
+where $M_0$ is the original bound. The centres are fixed for the entire path.
+
+\paragraph{Rows A and E.} Use the translated pair sums $x,y$, the parameters $\lambda,\rho,M_0$ of the row in \emph{Fork}, $s=x+y$ and $\gamma=16\rho$. The cost with centres $u,v$ is
+\[
+ U=1-|x|-|y|+\tfrac12(x^2+y^2)
+  +(\tfrac12+4\lambda)((x-u)^2+(y-v)^2)+\gamma(s-u-v)^2 .
+\]
+Here the row parameters $(\lambda,\rho,M_0)$ are $(3/5,3/25,1.347424)$ and $(13/5,41/5,10.777513)$ respectively. The four underlying coordinates are the four residue classes at step $4q$ inside a progression of step $q$. Pairing them according to parity gives the two progressions of step $2q$ and adding the pairs gives the original one. The parent contribution in~\eqref{whole} is $\gamma Q((s_t-u-v)_t)$, since translating every height preserves the product. On each product of cells with the signs of $x_t,y_t$ fixed separately at each time, the whole expression is jointly convex in the coordinates and the common centres.
+
+At each of the 50 strip parameter vertices in \emph{Fork}, let $\ell,r$ be the minimum and maximum of $x+y$ among its feasible planar vertices. The rational check \texttt{CheckChords.py} takes the original centres for that parameter vertex and verifies at every feasible planar vertex
+\begin{equation}\label{slack}
+       U+\tfrac34\gamma(s-\ell)(r-s)\le M_0.
+\end{equation}
+There are 186 checks for each of A and E. By Lemma~\ref{cyclic} these bounds prove~\eqref{whole} for every path through the listed vertices, with repetitions allowed. This avoids enumerating paths.
+
+For any fixed strip parameters, first consider a path of planar vertices. As in \emph{Fork}, Sections 2--3, every vertex formula on this path stays feasible and affine with fixed weak signs throughout the same parameter polytope. Interpolate all the formulas and the centres with one convex combination of its parameter vertices. Joint convexity gives~\eqref{whole} for the path. For arbitrary points, apply convexity on the product of their planar cells with the same centres. Thus~\eqref{slack} is needed only at the parameter vertices.
+
+\paragraph{Row F.} Here $s$ is the sum of three coordinates in $[0,1]$, of width at most $b=0.577351$. As in \emph{Clock} take $\gamma=63/8$, $A=\gamma+1/3$ and
+\[
+ U=\tfrac23-\tfrac23\{s\}(1-\{s\})+A(s-v)^2,\qquad
+ v_0=\frac{(1+\gamma)b-2/3}{2A},\qquad M_0=\tfrac23+A v_0^2 .
+\]
+Within any fixed closed unit interval with integer endpoints the fractional part term extends continuously as a convex quadratic. Splitting off $\gamma Q((s_t-v)_t)$ gives joint convexity on each product of such intervals. For $[0,b]$ use $v=v_0$. The two endpoints cost $M_0$ and all products on paths through them are nonpositive. Convexity proves the estimate on the full interval.
+
+Translate by integers and reflect to obtain the other intervals abutting an integer. For an interval within a unit cell interpolate the two abutting intervals and the centres. If it straddles an integer, translate it to $[-a,b-a]$ and split at zero. It suffices to consider paths through $-a,0,b-a$. Interpolate the corresponding paths and centres at $a=0$ and $a=b$, using fixed weak signs. Shorter intervals can be enlarged. This proves~\eqref{whole} with the same normalization of row F as in \emph{Clock}.
+
+\section{From cyclic paths to finite words}
+Use $B=5/4$ and the heights $P_{q,r}(a,t)$ of \emph{Counts}, Section 2. They count the signs with index before $a+t$ and at least $a$ in residue $a+r\bmod q$, with zero extension. More explicitly, for $0\le t<T$ and $0\le r<q$, put
+\[
+  P_{q,r}(a,t)=\sum_{\substack{0\le n<t\\ n\equiv r\bmod q}}x_{a+n},
+  \qquad V_q(T)=\frac{1}{Nq}\sum_{a\in\mathbb Z}\sum_{r=0}^{q-1}
+        \operatorname{Var}_t P_{q,r}(a,t),
+\]
+with uniform $t$. For each anchor $a_0$ coprime to six, use the steps $q=a_0\,2^i3^j$ with $0\le i<7$, $0\le j<5$ and common horizon $T=5184^2 A_0 a_0^2$ for a large integer $A_0$. Each $q$ divides $T$. Set
+\[
+   h=\lfloor q/24\rfloor,\qquad d=hq,\qquad T\ge A_0 q^2 .
+\]
+For $(q,6)=1$ add to $V_q(T)$ the following quantity, with $P_t=P_{q,r}(a,t)$,
+\begin{equation}\label{corr}
+ \frac1{Nq}\sum_{a\in\mathbb Z}\sum_{r<q}
+ \sum_{i,j}\frac{c_{ij}}{T-(i+j)d}
+ \sum_{t=id}^{T-jd-1}\Delta(P_{t-id},P_t,P_{t+jd}).
+\end{equation}
+Denote the result by $V_q^*(T)$ and set $v_q^*=4V_q^*(T)/(B^2q)$. Leave all other steps unchanged. Take $K=5184^2 A_0$. Only the anchor changes in a group, and it appears solely as parent in rows A, E and F at index one.
+
+Call $q$ exceptional if $R_q>B$, where $R_q$ is the maximum of $|S(a,q,m)|/\sqrt q$ on internal progressions with $q\le m\le Kq$. All other steps are called good.
+
+Take the common set $I$ of retained times for a row as in \emph{Fork}. If it is nonempty, replace the entire vector at each missing time by any one retained vector. If it is empty, use zero heights everywhere. Apply~\eqref{whole} to this completed cyclic path. Variances on the completed path are bounded by the corresponding squared errors about the chosen centres. The normalization of the correction is exactly that of the squared parent error.
+
+For good steps, the missing fraction is $O(1/A_0)$ and all normalized heights have bounded range by the crude bound in \emph{Counts}. Completing the path thus changes each variance by $O(1/A_0)$, by the variance formula using pairs. A modified time touches at most three triples per pair $(i,j)$.
+
+The cyclic average differs from the average over the internal triples of~\eqref{corr} by $O(1/A_0)$ since $(i+j)d/T\le17/(24A_0)$. These errors, the boundary starts and the treatment of groups with an exceptional step are as in \emph{Clock}. In particular $ih,jh<q$, so the crude range bound for clipped sums applies to both factors. The row error can be taken as $10^{-6}$ plus the exceptional contribution by choosing $A_0$ and then $L$ sufficiently large.
+
+For the density claim use the lower-quantile construction of \emph{Counts}, Section 9. Under the cap every normalized range is $O_C(1)$. The averaging error at the cyclic boundary of the \emph{completed} paths is absolute, since every completed range has width at most one in the normalization for its step. For the original paths, charge the missing internal triples as in \emph{Clock}, Section 2. In detail, write $eT^2$ for the number of ordered pairs separated by at least $q^2$ whose normalized height difference exceeds one in absolute value. For a fixed lag, at most $4eT$ internal pairs have difference above two. For any such pair at least half the third times are sufficiently far from both endpoints. Each gives a violation, and a violating ordered pair with that third time last is used at most twice. Apply this to each of $id,jd$. The products with either factor above two in modulus cost $O_C(e)$, and all remaining missing triples cost an absolute constant times the missing fraction. The same argument with pairs handles the original variances. Hence the small absolute error remains independent of $C$ and the rest is bounded by the violation frequencies times $O_C(1)$ as required.
+
+\section{Spectral transfer}
+Write $\norm{u}$ for distance to the nearest integer. Use the probability measure
+\[
+ d\nu(\theta)=\frac1N\left|\sum_{n=0}^{N-1}x_n e^{2\pi i n\theta}\right|^2 d\theta
+ \qquad(0\le\theta<1)
+\]
+and the fixed truncation $M=(1600\cdot10^{20})^2$ of \emph{Counts}. With $\alpha=q\norm{q\theta}$ and $g_q=\min(M^2,(2\pi\alpha)^{-2})$, set $g_q^*=g_q H(h\norm{q\theta})$ at the anchors, and $g_q^*=g_q$ otherwise. Then
+\[
+               V_q^*(T)\ge(1-10^{-5})q^2\int g_q^*\,d\nu .
+\]
+Indeed put $z=\exp(2\pi i q\theta)$ and $b=|1-z|$. The two blocks in~\eqref{corr} have lengths $ih,jh$ at step $q$, independently of the residue and time. By Parseval in $a$ and the identity $2xy=(x+y)^2-x^2-y^2$, their product contributes the integral of $F_{ij}(h\norm{q\theta})/b^2$ for $b>0$. At $b=0$ it contributes $ijh^2\ge0$.
+
+When $(Mq+1)b\ge1/32$, the original variance integrand is at least $(1-4\cdot10^{-8})/b^2$ by the estimate in \emph{Clock}, Section 3, taking $A_0\ge10^7(M+1)$. This suffices since $H\ge1/200$ and $q^2g_q\le b^{-2}$. Otherwise $h\norm{q\theta}\le hb/4<1/48$, so $H\ge1$. The old lower bound plus the nonnegative correction then suffices, including at a pole. For the logarithmic estimate we may replace $h\norm{q\theta}$ by $\alpha/24$. The change is $O(\alpha g_q/q)$ since $H$ has bounded derivative. Under the hypothesis $q\int g_q\,d\mu\le H_0+e_q$ of \emph{Clock} the integrated sum from $U$ to $V$ is therefore
+\[
+ \ll\sum_{U\le q\le V}q^{-3/2}\sqrt{H_0+e_q}
+ \ll 1+H_0+\frac1U\sum_{q\le V}e_q.
+\]
+
+\section{The frequency and continued-fraction checks}\label{checks}
+Use $1000W(q)=399,1474,772,1109,772,1474$ for $q=0,1,\ldots,5\bmod6$, respectively. These weights have mean one. For a measure $\mu$ of mass at most one under the preceding hypothesis, the claimed estimate is
+\begin{equation}\label{lower}
+ 2\pi^2\sum_{U\le q\le V}W(q)\int g_q^*\,d\mu
+ \ge 6.864\,\mu(\mathbb T)\log(V/U)
+       -O\left(1+H_0+\frac1U\sum_{q\le V}e_q\right).
+\end{equation}
+There are two finite checks in \texttt{Chords.cpp}. All numerical bounds below are subject to those checks.
+
+\paragraph{An interval table.} Put $Q_*=2^{18}$, $P=10^9$, $D=10^6$. At $j/Q_*$ compute an integer approximating $P C_1(j/Q_*)$ with absolute error below $100$ by the cosine recurrence in \emph{Clock}, Section 4. The only change is $Q_*$. Specifically, reduce by reflection and take
+\[
+ x=\left\lfloor6283185307\,\frac{\min(j,Q_*-j)}{Q_*}\right\rfloor,
+ \quad y=\lfloor x^2/P\rfloor,\quad
+ z_0=P,\quad z_k=\left\lfloor\frac{z_{k-1}y}{P(2k-1)2k}\right\rfloor.
+\]
+Use $\sum_{k=0}^{14}(-1)^kz_k$. The angle error is below $2/P$, and rounding each series term costs at most $5/P$ as in \emph{Clock}.
+
+Use the table at multiples of $j$ modulo $Q_*$ to evaluate $H(j/Q_*)$. The resulting error is below $3\cdot10^{-7}$. The linear interpolation error between two adjacent exact samples is at most
+\[
+ \frac{\|H''\|_\infty}{8 Q_*^2}
+ \le \frac{40\cdot(3/4)\cdot2\cdot17^2}{8 Q_*^2}<10^{-7}.
+\]
+Round down the computed values in units of $1/D$ and subtract four more units. The minimum stored integer is $9528$. Taking the smaller of two neighboring stored values thus bounds $H$ from below throughout their interval after division by $D$. This proves the positivity used above.
+
+For $0<L/D\le R\le U'/D$, use all grid points from $\lfloor DQ_* /(24U')\rfloor$ through $\lceil DQ_* /(24L)\rceil$ inclusive to bound $H(1/(24R))$. The program stores minima over cyclic blocks of lengths $2^k$, obtained from two halves. For an interval of $n$ grid points truncate $n$ to $Q_*$ if needed. The first and last $2^{\lfloor\log_2 n\rfloor}$ points cover it.
+
+\paragraph{Continued fractions.} Use the transitions, notation and twelve residue states of \emph{Six}, Sections 2--4, with $J=311$ intervals on each axis. At a digit $1\le a\le11$ use $1\le m\le18$ for $b=0$ and $1\le b\le18,\ 1\le m<ab$ otherwise. Now $q_n\le q\le216q_n$ and $|q\theta-p|\le18/q_n$, so take $U_0=\max(U,250)$ and $V_0=V/250$. In particular the nearest numerator and distinctness arguments of \emph{Six} apply. The contribution of a pair is
+\[
+ \tfrac12 W(q)R^2
+  \begin{cases}
+    H(1/(24R)),&(q,6)=1,\\
+    1,&(q,6)>1 ,
+  \end{cases}
+ \qquad R=\frac1{q|q\theta-p|}.
+\]
+Use the same outward rounding as in \emph{Clock} to enclose $R$ within $[L/D,U'/D]$. For $b=0$ evaluate $(a+u+w)/m^2$ at both corners. For $b>0$ evaluate
+\[
+ \frac1b\left(\frac1{m+bu}+\frac1{b(a+w)-m}\right)
+\]
+at the upper and lower corners, rounding the reciprocals and division outwards. Hold the resulting lower factor for $H$ fixed on the rectangle.
+
+Multiply the base contribution and both supporting slopes of \emph{Six}, Section 3, by this lower factor for an anchor. Keep the other terms unchanged. Subtract $3.432(\log(a+u)+\log(a+w))$ using the same upper bounds and slope corrections as in \emph{Six}. Take the two separate slope minima only after summation. The program checks a potential in $[-6,0]$ whose change across each edge is at most the resulting lower bound. The run verified $1{,}160{,}652$ vertices and $15{,}228{,}960$ edges. With fewer than $1900$ pairs, the products for the decreasing slopes even before division after multiplying by the rectangle width are bounded by
+\[
+ 1900\cdot1474\cdot(1.5D)\cdot4D^4<2\cdot10^{37},
+\]
+within signed 128-bit range. The other sums and products use the bounds of \emph{Six}, Section 3, with the increased pair count and the additional factor at most $1.5D$.
+
+The second implementation \texttt{ChordsReverse.cpp} uses $J=321$, direct ratios, another cosine calculation and backward propagation. It verified the same target on $1{,}236{,}492$ vertices and $16{,}231{,}248$ edges. See the accompanying file \texttt{ChordsReverse.md} for its bounds. Both runs used undefined-behaviour sanitization.
+
+The potential including the logarithmic correction has oscillation at most $6+3.432\log2<8.38$. When $a\ge12$, use $m=1$ and $1\le m\le\sqrt{T_*/2}$ without duplication as in \emph{Six}. Here $T_*=\min(a+u,V_0/q_n)$. All these terms have $R\ge2$ and hence $H(1/(24R))\ge1$. Through $a=100$ the leading contribution is at least
+\[
+     0.1995 a^2>6.864\log(a+1)+8.38 .
+\]
+For $a>100$ the leading bound $0.1995\cdot100^2$ suffices when $T_*\le10^6$. Beyond that the multiples give at least $0.798\lfloor\sqrt{T_*/2}\rfloor>6.864\log T_*+8.38$. The first and last strict inequalities follow at the initial endpoint and then by comparing derivatives, replacing the floor by its argument minus one. Telescope and use the original initial-loss estimate of \emph{Six} with the uncorrected kernels. The rounding bound of Section 4 gives~\eqref{lower}.
+
+\section{The comparison}
+Use the same rows at the same 35 indices as in \emph{Fork}. Requiring coefficient $W(t)/t$ at index $t$ determines positive row multipliers $y_i$. With $M_i$ the normalized row bounds, the rational check gives
+\[
+ L_0=\frac{31687}{3888000},\qquad
+ L_0+\frac13\sum_i y_i M_i
+  =\frac{13197639750301403064507791509}{14831632575000000000000000000}<0.88984 ,
+\]
+where $L_0$ is the remaining singleton weight, and $L_0+\frac13\sum_i y_i\le1$.
+
+Let $1\le U\le Y$, $2Y\le X$, and $V=Y/5184$. For $U\le V$ put $G=\sum_{U\le q\le V} W(q)\int g_q^*\,d\nu$. The anchor summation in \emph{Clock}, using the transfer, positivity, the row error and~\eqref{lower}, gives
+\begin{align*}
+ (1-10^{-5})G&\le \tfrac{B^2}4\,0.88985\log(Y/U)+O(1+J(Y)/U),\\
+ 2\pi^2G&\ge 6.864\log(Y/U)-O(1+J(Y)/U).
+\end{align*}
+Here $J(Y)$ is the sum of $1+R_q^2$ over exceptional steps up to $2Y$. For $U>V$ the logarithm is bounded. Even allowing the mass loss in \emph{Counts}, Section 10, one has by $\pi^2<9.87$
+\[
+ (1-10^{-5})\frac{6.864}{2\pi^2}\frac{2999}{3000}
+     -\frac{(5/4)^2}4\,0.88985 > 3\cdot10^{-6}.
+\]
+The positive gap gives $\log(Y/U)\ll1+J(Y)/U$. Set $U=1+J(Y)$ when this is at most $Y$. We obtain $Y\ll1+J(Y)$ in either case, implying the fourth-root count by the padding and product argument of \emph{Counts}. Its density argument applies with the rare-violation bounds in Section 3.
+
+For the strict exponent the original good-step bound remains $q\int g_q\,d\nu\le8B^2/(1-10^{-5})<13$. As in \emph{Clock}, positivity gives the upper estimate for the restricted measure in all-good groups. For the other groups the estimate $g_q^*\le(11/8)g_q$ makes their restricted sum $o(1)$ at fixed $Y/U$ by the uncorrected argument in \emph{Counts}, Section 10. The remaining smoothing estimates are unchanged. This proves Theorem~\ref{main} with the stated dependencies.
+
+\paragraph{Verification scope.} The modules \texttt{Chords}, \texttt{ChordsWeights} and \texttt{ChordsCount} check the scalar product bound, charging a family of products, convexity assuming positivity of the quadratic form, scalar transfer identities, the weighted row assembly, numerical margins and the fourth-root count assuming the analytic comparisons. The vertex check and the continued-fraction computation run separately. The Fourier, geometric and counting reductions and the next theorem are written arguments.
+
+\section{A sharp ceiling for scalar quadratic tests}
+The correction used above is a nonnegative spectral multiplier on one path of heights. Even allowing arbitrary finite collections of lags, a scalar quadratic comparison bounded on every binary path has a strict limit on how much it can amplify a frequency.
+
+\begin{theorem}\label{ceiling}
+Let $P$ be continuous, even and nonnegative on $\mathbb R/\mathbb Z$. Suppose for every cyclic sign word $x$ of every period $n$ that
+\[
+ \sum_{k=0}^{n-1}P(k/n)|\widehat x(k)|^2\le1,\qquad
+ \widehat x(k)=\frac1n\sum_{t=0}^{n-1}x_t e^{-2\pi i kt/n}.
+\]
+Then $P(v)\le\pi^2/8$ for every $v$. This constant is sharp even for trigonometric polynomials with $P(0)=1$.
+\end{theorem}
+\begin{proof}
+For $k\not\equiv-k\bmod n$, choose a phase $\phi$ with
+$\frac1n\sum_t|\cos(2\pi kt/n+\phi)|\ge2/\pi$ by averaging in $\phi$. Take the signs of these cosines, choosing either sign at a zero. Projection gives $|\widehat x(k)|\ge2/\pi$. The two terms at $k,-k$ give $1\ge(8/\pi^2)P(k/n)$. Use continuity.
+
+For sharpness let $m\ge3$, put $D_m(v)=m^{-1}\sum_{t=0}^{m-1}e^{2\pi i tv}$ and $c_m=(m\sin(\pi/m)/2)^2$. Take
+\[
+ P_m(v)=|D_m(v)|^2+\frac{c_m}{2}
+       \big(|D_m(v-1/m)|^2+|D_m(v+1/m)|^2\big).
+\]
+By Parseval its test is the average over cyclic windows $y$ of length $m$, allowing repetitions, of
+\[
+  \left|\frac1m\sum_{t<m}y_t\right|^2+
+      c_m\left|\frac1m\sum_{t<m}y_t e^{2\pi i t/m}\right|^2 .
+\]
+For $p$ positive signs the corresponding roots have sum of modulus at most $\sin(\pi p/m)/\sin(\pi/m)$. For a nonzero sum, project on its direction and choose the $p$ largest projections, which can be taken consecutive. The geometric series gives the bound. Since all $m$ roots sum to zero, the display is at most
+\[
+ (2p/m-1)^2+\sin^2(\pi p/m)\le1
+\]
+by $\sin(\pi u/2)\ge u$ on $[0,1]$ with $u=|2p/m-1|$. Now $P_m(0)=1$ and $P_m(1/m)=c_m/2\to\pi^2/8$.
+\end{proof}
+Thus iterating scalar tests subject to this same binary normalization cannot give unbounded pointwise gain. This leaves open comparisons using extra constraints on several paths or on which binary patterns can actually occur.
+
+
+\section{Comparing a progression with its two halves}\label{interlace}
+
+The estimate in Theorem~\ref{main} uses a product of adjacent increments only on the path at the original step. Consider instead the two paths formed by the even and odd terms. Suppose one of these gains in both blocks while the other loses in both. If we observe the three paths at the same times, the combined path can have a negative product even though both individual products are positive. Retaining that sign gives the following improvement.
+
+\begin{theorem}\label{stronger}
+Both conclusions of Theorem~\ref{main} hold with $5/4$ replaced by
+\[
+                         B=\frac{783}{625}=1.2528 .
+\]
+In particular every infinite sequence of signs satisfies
+$\limsup_{q\to\infty}D(q)/\sqrt q\ge 1.2528$.
+\end{theorem}
+
+\subsection{The choice of lags}
+Use the sixteen coefficients of Section 1 and write $C_0=\sum_{i,j}c_{ij}=7461/10000$. At step $q$ put $l_q=q\lfloor q/24\rfloor$. Write $A_q(l)$ for the correction in~\eqref{corr} with $d$ there replaced by the ambient lag $l$. In particular, at step $q$, $A_q(l_{2q})$ uses blocks of $2i\lfloor q/12\rfloor$ and $2j\lfloor q/12\rfloor$ terms.
+
+For $g=\gcd(q,12)$, set
+\[
+ V_q^\dagger=V_q(T)+u_g A_q(l_q)+v_g A_q(l_{2q}).
+\]
+Use the weights $W'(q)$ and proportions in the following table.
+\[
+\begin{array}{c|rrrrrr}
+g &1&2&3&4&6&12\\
+1000W'(q)&1367&762&1070&915&520&518\\
+1000u_g&998&46&55&0&0&0\\
+1000v_g&2&0&0&0&0&0
+\end{array}
+\]
+The mean of $W'$ modulo twelve is one. The lag $l_{2q}$ is shared by the path at step $q$ and both its subprogressions at step $2q$. We will apply the 35 inequalities of Section 6 to the underlying variances and distribute the extra terms among those inequalities.
+
+\subsection{The allocation of the products}
+Write $y_{t,D}$ for the positive multiplier of row type $D$ at index $t$ in the system of \emph{Fork} with target coefficients $W'(t)/t$. These are the coefficients before the common factor $1/3$ from summing over anchors. We index a group by an integer $a$ coprime to six, so $\gcd(at,12)=\gcd(t,12)$.
+
+At $t=1$ retain the ordinary correction on the parent at lag $l_a$ in rows A and F. In row E, with $y=y_{1,\mathrm E}$, $\lambda=13/5$ and $\rho=41/5$, put
+\[
+ e=\frac{0.002 W'(1)}{y\rho},\qquad
+ r=\frac{0.046 W'(2)}{2y\lambda}.
+\]
+In this row give the parent proportions $1-e,e$ at lags $l_a,l_{2a}$, respectively. Give both intermediate paths the correction of proportion $r$ at $l_{2a}$. Indeed $y\rho e=0.002 W'(1)$ is the part transferred from the first parent lag to the second. The contribution on the intermediate step is $y\lambda r=0.046 W'(2)/2$. All remaining terms at that step are ordinary variances.
+
+At $t=3$ use row C and at $t=9,27,81$ use row D. If the selected row has multiplier $y$ and parent coefficient $\rho$, put
+\[
+                     p=\frac{0.055 W'(t)}{ty\rho}
+\]
+on the parent correction with lag $l_{at}$. This accounts for all remaining corrections within the groups. The only corrected steps outside them are odd multiples of $243$. For these, let $u$ be the midpoint of the allowed parent interval $[\ell,b]$. The cyclic estimate
+\[
+              (s-u)^2+0.055 C_0(s-\ell)(b-s)\le (b-\ell)^2/4
+\]
+preserves the single-path bound. The exact calculations check that all the assigned proportions lie in $[0,1]$.
+
+\subsection{A common inequality at three times}
+Use $U$ from Section 2 for row E. Now write $P=(x,y)$ for a point of the strip, $s(P)=x+y$ and $\Gamma=16\rho$. For one of the 50 parameter vertices let $[h,h+1/2]$ be the strip restriction on $s$. Define
+\[
+ S(P)=M_0-U(P)-C_0(1-e)\Gamma(s(P)-h)(h+1/2-s(P)).
+\]
+The last term bounds the part of the parent product taken at the ordinary lag. For every ordered triple $P,Q,R$ of planar vertices in that strip, the rational calculation in \texttt{CheckInterlaced.py} verifies $S(P)\ge0$ and
+\begin{equation}\label{triple}
+\begin{aligned}
+ C_0\big[4\lambda r\,(Q-P)\cdot(R-Q)
+       &+e\Gamma\,\Delta(s(P),s(Q),s(R))\big]\\
+       &\le \frac{S(P)+2S(Q)+S(R)}4 .
+\end{aligned}
+\end{equation}
+Here the dot denotes the ordinary inner product on two real coordinates. In particular the two terms on the left retain their signs.
+
+
+Apply~\eqref{triple} at cyclic times $t-il_{2a},t,t+jl_{2a}$ and sum over $t$ and then over $(i,j)$ with weights $c_{ij}/C_0$. Each of the three time maps is a permutation, so the right side averages to the average of $S$. Adding the ordinary parent contribution bounded above in the definition of $S$ gives the same $M_0$ as before. This checks all paths through the planar vertices with only 4,242 ordered triples.
+
+To pass from these vertices to arbitrary paths we interpolate the full quadratic expression. Write $Q_l$ for the form of Section 1 with lag $l$. If $z,w$ are the two paths after subtracting their constant centres, then the terms with coefficient $4\lambda$ are
+\[
+   4\lambda\left((1-r)\frac1T\sum_t(z_t^2+w_t^2)
+                   +r Q_{l_{2a}}(z)+r Q_{l_{2a}}(w)\right).
+\] The parent terms are
+\[
+        \Gamma\big((1-e)Q_{l_a}(z+w)+e Q_{l_{2a}}(z+w)\big).
+\]
+Each form is convex in the paths and their centres. All remaining terms are convex on the individual sign cells. The interpolation in Section 2 therefore applies to the whole sum. It needs no convexity of $S$.
+
+For the four corrections assigned to rows C and D the check uses common centres at each strip parameter vertex. The inequality tested at the planar vertices is
+\[
+       U(P)+pC_0\Gamma(s(P)-h)(h+1/2-s(P))\le M_0 ,
+\]
+using the parameters of the indicated row. This requires a further $4\cdot186=744$ tests. Sections 1 and 2 give the desired cyclic inequality in each case.
+
+\subsection{Cutting the path and passing to frequencies}
+The common lag counts at most $q/6$ terms per unit of the index at step $q$. Thus a pair spans at most $17q^2/6$ ambient positions. The cyclic boundary loss is still $O(1/A_0)$ in the normalization of Section 3. Both factors of a product count at most $3q$ terms, within the crude estimate of \emph{Counts}, Section 2. Each omitted time can affect at most three triples for each pair of indices. For the density claim, apply the count of at most $4eT$ large differences in Section 3 separately to each fixed lag, with $e$ there denoting the fraction of violating pairs. All errors outside the exceptional terms may therefore be made as small as in that section.
+
+For the spectral estimate keep $\alpha=q\norm{q\theta}$ and define
+\[
+ T_g(\alpha)=1-u_g-v_g+u_g H(\alpha/24)+v_g H(\alpha/6).
+\]
+The exact finite arguments are $\lfloor q/24\rfloor\norm{q\theta}$ and $2\lfloor q/12\rfloor\norm{q\theta}$. Each is below $1/48$ when $(Mq+1)|1-\exp(2\pi i q\theta)|<1/32$. Otherwise the lower bound $1/200$ suffices as in Section 4. The errors from replacing the two arguments by $\alpha/24,\alpha/6$ are at most $\alpha/q$ and $2\alpha/q$ respectively. The integrated error estimate in Section 4 still holds. We use the exact arguments for finite transfer and the displayed $T_g$ in the logarithmic lower bound.
+
+\subsection{The revised certificate}
+In~\eqref{lower} replace $W$ by $W'$, use $g_q T_g(\alpha)$ in the integral, and replace $6.864$ by $6.842$. The proof of this version follows Section 5 with the following changes.
+
+Use the 96 primitive ordered pairs modulo 12, identifying pairs that differ by multiplication by a unit. This gives 24 states since the coordinates of a primitive pair generate the unit ideal. The transition and the linear combination giving the denominator commute with simultaneous scaling. The weights and the choice of lag depend only on the greatest common divisor with twelve.
+
+At each rectangle the forward program takes separate lower bounds for $H(1/(24R))$ and $H(1/(6R))$ by the grid argument of Section 5. It combines them with the nonnegative coefficients in the table, rounding down, and uses the result on the base and each supporting slope. The logarithmic coefficient and its slope both use $6.842/2$. The largest weight and the upper bound $11/8$ on the trigonometric factor remain within the earlier arithmetic bounds. For large digits $R\ge2$ gives $H(1/(24R))\ge1$. Even discarding the second lag at a coprime anchor leaves a weight of $0.998\cdot1.367$. Each other class contributes a weight of at least $0.518$. Thus the lower bound using $0.399$ in Section 5 suffices, and the logarithmic subtraction has decreased.
+
+With grid size $332$, \texttt{Interlaced.cpp} checks 2,645,376 vertices and 34,744,464 directed edges. A second implementation, \texttt{InterlacedReverse.cpp}, uses grid size $347$, direct evaluation of the two corner ratios and a backward pass. It checks 2,889,816 vertices and 37,918,008 edges. Both check all inequalities again after constructing their potentials. The accompanying rounding note gives the error bounds for the second implementation.
+
+\subsection{The new constant}
+The upper comparison improves enough to offset the smaller logarithmic coefficient. With the same normalization as in Section 6 the remaining weight is $16187/1728000$. The exact weighted total is
+\[
+             \frac{62205257941844058584785628993}
+                  {70450254731250000000000000000}<0.882968.
+\]
+We can use $0.88297$ after the small absolute errors. The positive margin for $B=1.2528$ is
+\[
+  (1-10^{-5})\frac{6.842}{2\cdot9.87}\frac{2999}{3000}
+        -\frac{B^2}{4}\,0.88297 > 0.000029 .
+\]
+All weights are positive and bounded, and $8B^2/(1-10^{-5})<13$. The comparison, the restricted-measure argument and the density deduction in Section 6 therefore prove Theorem~\ref{stronger}.
+
+The increase comes from matching the observation times at steps $q$ and $2q$. A rise in one part still leaves the question of what the other part does. The new inequality restricts their joint behaviour, but the resulting multiplier is still a fixed constant.
+
+
+
+\section{Four choices of block lengths}\label{separate}
+In Section 8 we took the same sixteen pairs of lengths at several steps. Here we choose different pairs according to the step. Section 10 then uses a height at step $3d$ twice, once in the split of a progression into three and once as the sum of two progressions of step $6d$. Both comparisons must use the same value of that height at each cut.
+
+\begin{theorem}\label{third}
+Both conclusions of Theorem~\ref{main} hold with $5/4$ replaced by
+\[
+                          B=\frac{2513}{2000}=1.2565 .
+\]
+In particular every infinite sequence of signs satisfies
+$\limsup_{q\to\infty} D(q)/\sqrt q\ge1.2565$.
+\end{theorem}
+
+The proof keeps the 35 indices, the finite horizon and the truncation of Sections 3 and 4. We replace both sides of the logarithmic comparison. Section 11 gives the numerical margins and the change to the counting argument.
+
+\subsection{Products and their coefficients}
+Write $E(v)=H(v)-1$ for the correction in Section 1. Define
+\[
+ A(v)=10^{-5}\sum a_{ij}F_{ij}(v),\qquad
+ D_3(v)=10^{-5}\sum d_{ij}F_{ij}(v).
+\]
+Each line of indices in this table belongs to the coefficients immediately below it. Unlisted coefficients are zero.
+\[
+\begin{array}{c|rrrrrr}
+ (i,j)&(1,2)&(1,7)&(1,16)&(1,17)&(2,2)&(2,4)\\
+ a_{ij}&9381&3272&4353&2314&5202&9446\\
+ (i,j)&(3,3)&(3,9)&(4,9)&(4,10)&(5,5)&(5,10)\\
+ a_{ij}&13098&4242&2475&1453&5420&9441\\
+ (i,j)&(6,6)&(6,9)&(6,11)&(8,8)&(9,9)&\\
+ a_{ij}&3716&4555&14623&6652&22&\\
+ (i,j)&(1,7)&(4,5)&(5,10)&(6,6)&(6,11)&(6,12)\\
+ d_{ij}&1188&269&805&673&328&1480
+\end{array}
+\]
+After scaling, the coefficient sums are $0.99665$ and $0.04743$. For $g=\gcd(q,12)$ and $v=\alpha/24$, the following table gives the weighted multiplier $P_g$ and the weight $W_g$. The mean weight over the twelve residues is one.
+\[
+\begin{array}{c|c|l}
+g & W_g & P_g(v)-W_g\\
+1&1.331&A(v)+0.00136 F_{9,9}(4v)\\
+2&0.758&0.021 W_2 E(v)+0.02567 F_{9,9}(v)\\
+3&1.054&D_3(v)\\
+4&0.958&0\\
+6&0.569&0.017 W_6 E(v)\\
+12&0.567&0
+\end{array}
+\]
+For the unweighted correction at step $q$ divide the last column by $W_g$. Each $F_{ij}$ specifies the corresponding product in~\eqref{corr}. As in Section 8 we use the ordinary lag $l_q$ and a second lag $l_{2q}$ for the term written with $4v$. This matches a single pair $(9,9)$ on the parent with the two intermediate paths. The exact finite arguments are $\lfloor q/24\rfloor\norm{q\theta}$ and $2\lfloor q/12\rfloor\norm{q\theta}$. We replace them by $v$ and $4v$ only in the logarithmic comparison.
+
+\subsection{Transfer and sign of the multipliers}
+The ordinary pairs have $i+j\le18$. At the second lag each block contains at most $3q/2$ terms, so the full span is at most $3q^2$. The cut estimates, including the fixed-lag count of large increments for the density assertion, apply as in Section 8.
+
+The certificate below gives $W_1+A\ge 0.01399$, $D_3\ge-0.089$ and $H\ge1/200$ everywhere. At $g=1$ the inequality $0.01399-4(0.00136)>W_1/200$ keeps the unweighted factor at least $1/200$, even for two unrelated phases. In the other classes use $E\ge-1$, $F_{9,9}\ge-4$ and the displayed bound for $D_3$. Each normalized factor is at most $11/8$, by $F_{ij}\le1/2$ and the coefficient sums. In the near-pole case of Section 4 both exact phases are below $1/48$, where every product correction at its own phase is nonnegative. This proves the same transfer estimate. All derivatives used in removing the floors are absolutely bounded, so the integrated error estimate of Section 4 also carries over.
+
+
+\subsection{A partition for the continued fractions}
+In~\eqref{lower} replace the weighted integrand by $g_q(\theta)P_g(\alpha/24)$ and the constant by $6.848$. We describe the changes to the proof of Sections 5 and 8.
+
+Keep the 24 classes of primitive residue pairs modulo twelve. On each axis use 423 subintervals of $[0,1]$. The knots are the sorted union of the following integers, divided by $10^4$.
+\begin{itemize}
+\item $\lfloor10^4 i/140\rfloor$ for $0\le i\le140$.
+\item $10a+8j$ for integers $j\ge0$ with $10a+8j\le10b$, using
+\[
+\begin{aligned}
+(a,b)\in\{&(270,285),(377,396),(409,425),(556,566),\\
+          &(576,590),(605,644),(702,728),(778,788)\}.
+\end{aligned}
+\]
+\item $x+3j$ for integers $-4\le j\le4$, where $x$ runs over
+\[
+\begin{aligned}
+ 3816,3874,4133,4190,5806,5857,\\
+ 6128,6200,6325,7076,7210,7237 .
+\end{aligned}
+\]
+\end{itemize}
+The extra cuts refine the regions near short periodic continued fractions. For a digit $1\le a\le11$ and intervals $[l_i,r_i]$ and $[l_j,r_j]$, retain the intersection
+\[
+               [l_i,r_i]\cap[1/r_j-a,1/l_j-a]
+\]
+whenever nonempty, including singletons. Use an infinite right endpoint for $l_j=0$. The equivalent test in the second implementation is $(a+l_i)l_j\le1\le(a+r_i)r_j$. Take independent pairs of the retained intervals for $u,w$ as in Section 5.
+
+For $b=0$ use $1\le m\le18$. For $b>0$ use $1\le m<ab$ with $b\le18$ if $a\le3$, and $b\le5$ otherwise. These are subsets of the earlier lists. Each retained pair contributes $P_g(1/(24R))R^2/2$, where $R$ is the approximation ratio in Section 5. The omitted terms are nonnegative. Use a fixed lower bound for $P_g$ on each rectangle and the same supporting slopes, with $6.848/2$ for both the logarithmic charge and its derivative. At large digits $R\ge2$ gives $1/(24R)\le1/48$ and all ordinary corrections are nonnegative. The second lag can cost at most $4(0.00136)$ in class one. The resulting weights are at least $0.567$, so the large-digit comparison of Section 5 with $0.399$ still suffices.
+
+\subsection{Checking the arithmetic}
+For each of $P_g,W_1+A,D_3,H$, the second derivative in absolute value is at most
+\[
+                 80(18^2+0.00136\cdot72^2).
+\]
+Indeed the ordinary coefficients sum to less than one and $i^2+j^2+(i+j)^2\le 2(i+j)^2$. The shared product is $F_{36,36}(v)$ in the limiting expression. The linear interpolation error is less than $2\cdot10^{-7}$ for a grid with at least $2^{17}$ equal parts.
+
+The program \texttt{TightForward.cpp} uses the cosine calculation of Section 5 on $2^{18}$ parts. Each $F_{ij}$ has only three nonconstant cosine terms, giving a sample error below $3.1\cdot10^{-7}$. The computed values satisfy $W_1+A\ge0.014$, $D_3\ge-0.0885$ and $H\ge0.006$ at all grid points. The bounds used above follow by allowing both errors. For the weighted table, round down in millionths and subtract four more units. The minima in classes $1,2,3,6$ are respectively $12986,640192,965815,559415$ in these units.
+
+The forward logarithm calculation in \emph{Six}, Section 3, now uses internal scale $S=10^9$. Round the odd powers upwards, add one unit for the tail and round upwards again to scale $D=10^6$. The tail costs less than one unit because
+\[
+       2S(0.847)^{129}/(129(1-0.847^2))<0.028.
+\]
+The external weights are at most $1000$ since the four corrected classes already include their weights in the table. The decreasing-slope products are at most $1900\cdot1000\cdot(1.9D)\cdot4D^4<1.5\cdot10^{37}$ before division.
+
+The program \texttt{FineReverse.cpp} uses the backward computation of Section 8 on the new partition, expanding each weighted multiplier into cosines. The accompanying rounding note gives the details. Both programs use signed 128-bit arithmetic for the large products, check edge costs before conversion to signed 32-bit integers and reconstruct endpoints in the final scan. Each verified a potential in $[-6,0]$ and every inequality on 4,294,296 vertices and 57,625,176 edges. This proves the stated lower comparison subject to the finite checks.
+
+
+\section{Sharing the three intermediate heights}
+
+Split a progression of step $d$ into three of step $3d$. Each of the
+three is itself the parent of a fork with leaves at step $12d$.
+If all three parent heights are near endpoints of their respective
+intervals, their sum, after normalization, is near an integer. This
+observation lets us use a saving in the forks to improve the bound
+for the split into three.
+
+\paragraph{The common intervals.}
+Put
+\[
+ b=0.577351,\qquad c=1-b,\qquad
+ D_*(z)=\min\{\norm{z},c\}.
+\]
+Truncating the triangle inequality at $c$ gives
+$D_*(\sum_j Y_j)\le\sum_j D_*(Y_j)$. On each closed unit interval
+with integer endpoints, $D_*$ is concave, being the minimum of three
+affine functions.
+
+Fix a start and a residue modulo $d$. Retain common times on which
+each of the $1+3+6+12=22$ paths at steps $d,3d,6d,12d$ has width
+at most $B$ times the square root of its step. Complete all paths
+at each missing time with the same retained vector, using zero paths
+if there is none. Thus all the height identities hold at every time.
+Enclose each of the three heights at step $3d$ in an interval of length
+$B\sqrt{3d}$. Subtract the lower endpoints and divide by this length
+to obtain $Y_j\in[0,1]$. Their sum $S$ has width at most
+$1/\sqrt3<b$.
+
+In each fork use precisely this interval for its parent. The fork
+divides by $B\sqrt{12d}$ and translates the two pair sums as in
+Section 2. Writing $s_j=x_j+y_j$ and $h_j$ for the translated lower
+endpoint, we have
+\[
+ 2(s_j-h_j)=Y_j,\qquad
+ R(s,h)=\min\{s-h,h+\tfrac12-s,c/2\}
+       =\tfrac12 D_*(2(s-h))\quad(h\le s\le h+\tfrac12).
+\]
+
+\paragraph{The extra term in a fork.}
+Use the cost $U$ of Section 2 with
+\[
+ \lambda=\frac{22334183}{8952363},\qquad \rho=\frac95,\qquad
+ \Gamma=16\rho,\qquad \kappa=0.189 .
+\]
+Add $\Gamma\kappa R(s,h)$ and the parent products of~\eqref{whole}
+with $\gamma=\Gamma$ and nonnegative coefficients $b_{ij}$ of sum
+$p=2108000/8952363$. Assume $1+\sum b_{ij}F_{ij}\ge0$ on the circle.
+We claim that suitable common centres give a cyclic average at most
+$M_*=4.386301$.
+
+In the strip construction of \emph{Fork}, Sections 2--3, take
+$p_1=x+\alpha$, $p_2=y+\beta$, $z=h+\alpha+\beta$ and $T_2=0.707107$.
+Keep the vertical and horizontal cuts at
+$\{0,\alpha,T_2\}$ and $\{0,\beta,T_2\}$ respectively. Use the four
+levels
+\[
+        z,\quad z+c/2,\quad z+\tfrac12-c/2,\quad z+\tfrac12
+\]
+for $p_1+p_2$. In the parameter box
+$[0,T_2]^2\times[-1/2,2T_2]$ cut wherever one of these levels equals
+a sum of a vertical and a horizontal cut coordinate. Each feasible
+vertex formula then stays feasible and affine on its parameter
+polytope with fixed weak signs and a fixed affine piece of $R$.
+
+At each parameter vertex the rational check in \texttt{Plateau.py}
+finds centres and a single $\tau\in[0,1/2]$. Write
+$L(P)=M_*-U(P)-\Gamma\kappa R(s(P),h)$. It verifies $L(P)\ge0$ and
+\[
+ p\Gamma\Delta(s(P),s(Q),s(Z))
+ \le \tau L(P)+(1-2\tau)L(Q)+\tau L(Z)
+\]
+for all ordered triples of planar vertices. For a given sum it suffices
+to use the smallest slack. There are 292 parameter vertices, 2,818
+planar vertices and 366,730 triples before grouping equal sums.
+Apply the inequality at the three times of each product, average
+cyclically and sum with weights $b_{ij}/p$. Each position in the triple
+has the same average slack, so $\tau$ drops out.
+
+This proves the claim for vertex paths at the parameter vertices.
+The parent quadratic form is convex by Section 1. The other terms are
+jointly convex in the paths and centres on the indicated cells, where
+the added term is affine. Interpolate the full cyclic cost first over
+the parameter polytope and then over the product of planar cells as in
+Section 2. The two interior cuts ensure that neither interpolation
+crosses a corner of $R$.
+
+\paragraph{The split into three.}
+Give the fork row weight $y$ and the ternary row weight $f$. Averaging
+over the three residues above the fixed residue modulo $d$, the extra
+term contributes at least
+\[
+ \frac{y\Gamma\kappa}{6}\,\mathbb E D_*(S)
+   =\frac{4f}{3}\,\delta\,\mathbb E D_*(S),
+ \qquad \delta=\frac{2y\rho\kappa}{f},
+\]
+where the expectation is over cyclic time. We may therefore subtract
+$\delta D_*(S)$ inside the ternary cost before applying its factor
+$4f/3$. The two extra terms have nonnegative sum and can be dropped
+before restoring any omitted times.
+
+For $w\ge1$ put $A'=w+1/3$. By the reduction for row F in Section 2,
+the modified cost before the factor $4/3$ is bounded by
+\[
+ \tfrac23-\tfrac23\{S\}(1-\{S\})-\delta D_*(S)+A'(S-v)^2
+\]
+plus the parent products with coefficient $w$ when present. On $[0,b]$
+take
+\[
+ v_*=\frac{(1+w)b-2/3-\delta(1-b)/b}{2A'},\qquad
+ M_3(w,\delta)=\frac43\bigl(\tfrac23+A'v_*^2\bigr).
+\]
+Since $D_*(b)=1-b$, the two endpoint costs agree. Products along any
+path through these endpoints are nonpositive. The negative distance
+term is convex on each unit cell, so the entire cyclic cost remains
+convex there provided the parent multiplier is nonnegative.
+The interpolation of Section 2 now applies. Translate and reflect to
+get intervals abutting an integer, then interpolate within a unit cell.
+For a crossing interval $[-a,b-a]$ use vertex paths through $-a,0,b-a$
+and interpolate from $a=0,b$ with fixed weak signs. This proves the
+bound $M_3(w,\delta)$ with variance coefficients $1,w/9$ at $3d,d$.
+
+\paragraph{Thirty rows.}
+Write $W(t)=W_{\gcd(t,12)}$ and solve the 35 equations of \emph{Fork}
+with targets $W(t)/t$ for the multipliers $y_{t,k}$. Keep the even
+rows. At each odd index merge the two fork rows indicated below, with
+$y_t=\sum_k y_{t,k}$ and $\lambda_t=\sum_k y_{t,k}\lambda_k/y_t$
+over the indicated pair.
+\[
+\begin{array}{c|ccccc}
+ t &1&3&9&27&81\\ \hline
+ \text{rows}&\mathrm{A,E}&\mathrm{A,C}&\mathrm{A,D}&\mathrm{A,D}&\mathrm{A,D}\\
+ m_t&0.280&0.033&0.037&0.038&0
+\end{array}
+\]
+This preserves the coefficients at $2t,4t$. At $1$ set
+$\rho_1=(W_1-m_1)/y_1$. At $t=3,9,27,81$ use the fork just proved
+with $\rho=9/5$ and replace the ternary row at $a=t/3$ by the one with
+\[
+ f_a=\frac{W(t)-m_t}{t}-y_t\rho,\qquad
+ w_a=\frac{9m_a}{af_a},\qquad
+ \delta_a=\frac{2y_t\rho\kappa}{f_a}.
+\]
+Indeed the ternary row contributes $m_a/a$ at $a$ and $f_a$ at $t$.
+The rational check verifies all 35 coefficient identities, positivity
+of the row weights, $w_a\ge1$ and the endpoint equalities.
+
+\paragraph{Allocation of the products.}
+Specify a correction by its polynomial in the $F_{ij}$, in units of
+the corresponding variance coefficient. Use lag $l_q$ at step $q$
+unless otherwise stated. In the forks at $t=3,9,27,81$ put
+$D_3/(t y_t\rho)$ on the parent. The check gives the same $\lambda_t$
+and total product coefficient $p$ as above in every case. Since
+$t y_t\rho\ge0.089$ and $D_3\ge-0.089$, the multiplier is nonnegative.
+
+At $1$ put $A/W_1$ on the parent of both the merged fork and the
+ternary row. The other ternary rows have no products. For the merged
+fork only, at the anchor $q$ add the pair $(9,9)$ at lag $l_{2q}$ on
+the parent and each intermediate path with respective coefficients
+\[
+ e=\frac{0.00136}{y_1\rho_1},\qquad
+ r=\frac{0.02567}{2y_1\lambda_1}.
+\]
+With $\Gamma_1=16\rho_1$ the bound for this fork is $M_1=7.705316$.
+Use $U$ with $\lambda_1,\rho_1$ and define
+\[
+ L_1(P)=M_1-U(P)-\frac{0.99665}{W_1}\Gamma_1
+             (s(P)-h)(h+\tfrac12-s(P)).
+\]
+The check verifies $L_1\ge0$ and, for all 4,242 triples of Section 8,
+\[
+ \begin{aligned}
+ 4\lambda_1 r\,(Q-P)\cdot(Z-Q)
+   &+e\Gamma_1\Delta(s(P),s(Q),s(Z))\\
+   &\le [L_1(P)+2L_1(Q)+L_1(Z)]/4 .
+ \end{aligned}
+\]
+The averaging argument of Section 8 applies. Convexity follows from
+$W_1+A\ge0.01399>4eW_1+W_1/200$ and $1-4r>1/200$, even for distinct
+lag arguments.
+
+In row B at $t=2,6,18,54,162$ put $\eta_t E$ on the parent, where
+\[
+ \eta_t=\frac{u_t W(t)}{t y_{t,\mathrm B}\rho_{\mathrm B}},
+ \qquad u_2=0.021,\qquad u_t=0.017\quad(t>2).
+\]
+The check gives $0<\eta_t\le1$ and verifies the bound of row B on
+the 186 planar vertices for each assignment, using the parent allowance
+$0.7461\eta_t\Gamma(s-h)(h+1/2-s)$ with $\Gamma=16\rho_{\mathrm B}$.
+All other even rows are unchanged. These assignments give exactly
+the corrections of Section 9 after weighting. In particular
+$y_1\lambda_1r=0.02567/2$ at index two.
+
+\paragraph{The upper comparison.}
+Outside the groups only classes $3$ and $6$ require corrections,
+respectively $D_3/W_3$ and $0.017E$. Both coefficient sums are below
+one, so the midpoint estimate of Section 8 gives the singleton bound.
+For the coupled rows the union of omitted times involves only 22
+paths. The losses in Sections 3 and 8 therefore change by at most
+absolute factors, including the count of violations for each fixed
+lag in the density argument. Groups containing an exceptional step
+use the same crude bounds.
+
+Let $y_i,M_i$ denote the final row multipliers and bounds. With the
+sum over $t$ taken over the 35 indices, \texttt{Plateau.py} with
+\texttt{--separate} verifies
+\begin{align*}
+ L_0&=1-\frac13\sum_t\frac{W(t)}{t}=\frac{76091}{7776000},
+ \qquad L_0+\frac13\sum_i y_i\le1,\\
+ L_0&+\frac13\sum_i y_i M_i<0.878826754 .
+\end{align*}
+Allowing $10^{-6}$ on each row and singleton thus gives the upper
+coefficient $0.878828$ in the comparison of Section 6.
+
+
+\section{Finishing the large-step estimate}
+We now prove Theorem~\ref{third}. Keep the notation $Y,U,V,J(Y)$ of Section 6, at $B=1.2565$. Suppose $U\le V$. Write
+\[
+ G_3=\sum_{U\le q\le V}\int g_q(\theta)
+             P_{\gcd(q,12)}(q\norm{q\theta}/24)\,d\nu(\theta).
+\]
+The two comparisons just proved give
+\begin{align*}
+ (1-10^{-5})G_3&\le\tfrac{B^2}4\,0.878828\log(Y/U)
+                          +O(1+J(Y)/U),\\
+ 2\pi^2G_3&\ge6.848\log(Y/U)-O(1+J(Y)/U).
+\end{align*}
+Indeed on good steps $q\int g_q\,d\nu\le 8B^2/(1-10^{-5})<13$, while on the other steps we have the bound $9R_q^2$. Thus the error from removing the floors is absorbed by the last terms as in Section 4. With the mass allowance justified below, the difference between the coefficients satisfies
+\[
+ (1-10^{-5})\frac{6.848}{2\cdot9.87}\frac{29999}{30000}
+       -\frac{1.2565^2}{4}\,0.878828>0.000023 .
+\]
+As in Section 6, $Y\ll1+J(Y)$ gives the fourth-root count. With the omissions estimated as in Section 3, the density argument of \emph{Counts}, Section 9, applies.
+
+\subsection{Retaining the strict exponent}
+We specify the changes in Section 10 of \emph{Counts}. Keep $s=2\cdot10^{-13}$ and replace the mass threshold of $A_s$ by $1/30000$. The upper comparison still holds for the restricted measure. On groups of good steps the multipliers are positive, so restriction can only decrease the integrals. The other groups have the same vanishing error at fixed ratio of endpoints, using the upper bound $11/8$ on the unweighted multipliers. The positive margin forces $\nu(A_s)>1/30000$. The two losses tending to zero leave mass greater than $1/31000$ for $A'_s$ and greater than $1/32000$ for the measure $\sigma$.
+
+For the large-digit estimate put $n=\lfloor0.016\log X\rfloor$ and $A_0=2\cdot10^9$ in the notation of that estimate. This parameter is independent of the horizon in Section 3. The two relevant errors are
+\[
+       4^nX^{-0.025}\le X^{-0.002},\qquad
+       \exp(-n/(4A_0))\ll X^{-2\cdot10^{-12}}.
+\]
+The first uses $\log4<1.4$. Both estimates suffice since $8s=1.6\cdot10^{-12}$. The exceptional set therefore has vanishing mass under the smoothed measure $\xi$. On the remaining set at least $n/(4A_0)$ hits are counted, so
+\[
+              \int Z\,d\xi\ge\frac{n}{132000A_0}
+                       >\frac{230\log X}{A_0^2}
+\]
+for sufficiently large $X$. The bad steps contribute $o(1)$ and the good ones at most $130(\log X)/A_0^2$ by the same estimate as in \emph{Counts}. The truncation fixed in Section 4 exceeds what is needed here. This contradiction proves the strict exponent $1/4+10^{-14}$.
+
+\subsection{Verification and scope}
+The final thirty-row calculation is in \texttt{Plateau.py} with the separate-weights option. The earlier thirty-five-row calculation alone gives a weaker constant. A separate program checks the allocation of each variance and product coefficient. Lean verifies selected estimates including the three-residue distance inequality, the weighted sum of the rows and the numerical margins. The Fourier transfer, reduction to finite configurations, interval enclosures in the two graph computations and the asymptotic arguments are not formalized in full.
+
+Theorem~\ref{third} concerns every word. It does not follow from constructing a word in which one can see a very large lead. The accompanying note \emph{Changing a sign word at sparse sites} shows how to create such leads at selected primes while changing every sum on steps divisible by none of those primes by at most four. Whether every colouring must have unbounded normalized discrepancy remains open.
+
+
+\section{A finer charge and a smaller concentration threshold}
+There are two places to look for a little more room in Section 11. The graph used only three decimal places for the charge. Also, the large-digit calculation charged each good step using a bound on its entire range, even though almost all times can be compared directly with a minimum. We retain the same paths, correction polynomials and 35 indices. We change the charge and the amount of mass we can afford to lose.
+
+\begin{theorem}\label{fourth}
+Both conclusions of Theorem~\ref{main} hold with $5/4$ replaced by
+\[
+                B=\frac{125661}{100000}=1.25661.
+\]
+In particular every infinite signing satisfies
+$\limsup_{q\to\infty}D(q)/\sqrt q\ge1.25661$.
+\end{theorem}
+
+\subsection{The graph at finer precision}
+Use the partition and every multiplier of Section 9. Replace the logarithmic coefficient $6.848$ by $27393/4000=6.84825$, including in the supporting slopes. In \texttt{PhaseForward.cpp}, each of the two nonnegative discount terms containing the numerator $27393$ is divided by four before taking the minimum. Rounding down is safe. The subtraction of the logarithmic charge now divides by $8\cdot 1000$ with upward rounding. Equivalently, the half-charge has denominator $8000$. In \texttt{PhaseReverse.cpp} take the logarithm scale to be $27393\cdot250\,M D$ in that program's notation, with the original denominator. Thus the two programs implement the same new rational charge. The grid, cosine and logarithm enclosures, and bounds on intermediate products in Section 9 still apply. In particular the change in the integer numerator uses signed 128-bit multiplication for the discount terms. The large-digit inequalities still use the larger comparison coefficient $6.864$.
+
+Both programs checked all $57{,}625{,}176$ edges on $4{,}294{,}296$ vertices, repeating the final scan with the potential fixed. The two potentials are in $[-6,0]$. These computations replace the lower comparison in Section 11 by the same one with $6.84825$. The row allocation is unchanged, so its upper coefficient remains $0.878828$. The programs, their verification logs and instructions for rerunning them accompany this edition.
+
+\subsection{What a good step costs}
+Use $B=1.25661$ in the definitions of good and exceptional steps. As before $8B^2/(1-10^{-5})<13$. We will need a better estimate on the uncorrected spectral integral. Write $A$ for the large integer controlling the horizon in Section 3, so $K=5184^2 A$. Take $A$ and then $L$ sufficiently large as in Sections 3 and 4, with $A\ge10^6$ and $L\ge10^6 K$.
+
+For one good step $q$ consider the uncorrected variance at the shorter horizon $T=Aq^2$. For a full start and a fixed residue, take a minimizing time $t_0$ of the walk. Every height at distance at least $q^2$ in time from $t_0$ lies within $B\sqrt q$ of the minimum, since the increment has between $q$ and $Aq$ terms. All heights lie within $2B\sqrt q$ by the short-interval estimate in Section 2 of \emph{Counts}. Center at the minimum plus $B\sqrt q/2$. A fraction at most $2/A$ of the times may cost $(3/2)^2$ in units of $B^2q$ instead of $(1/2)^2$. Thus a full start costs at most $1/4+4/A$ in those units. For the at most $2T$ boundary starts the clipped range is at most $2B\sqrt q$, so the variance costs at most one unit. Other starts contribute zero. Section 4 without correction now gives
+\[
+     q\int g_q\,d\nu \le
+       \frac{B^2}{1-10^{-5}}\left(\frac14+\frac4A+\frac{2K}L\right)
+       <\frac25 .
+\]
+This estimate uses only the definition of a good step. It does not assume a separate uniform cap.
+
+\subsection{Finishing the proof}
+Using $\pi^2<9.86960441$, the new comparison has margin
+\[
+ (1-10^{-5})\frac{6.84825}{2\cdot9.86960441}
+       \frac{1499999}{1500000}
+       -\frac{1.25661^2}{4}\,0.878828>\frac1{4000000}.
+\]
+With full mass this gives the logarithmic inequality, fourth-root count and density assertion exactly as in Sections 6 and 11. The fixed-lag exceptions and the comparison of the row costs are unchanged since the same normalized variables and the same products are used. Only the constant in the logarithmic inequality needs to increase.
+
+For the strict exponent keep $s=2\cdot10^{-13}$ and use Section 10 of \emph{Counts} with the changes in Section 11 above. If $\nu(A_s)\le1/1500000$, restriction to the complement retains the displayed proportion of mass. The margin contradicts the restricted comparison, choosing the fixed ratio $W$ large enough first and then $X$ large enough. Hence $\nu(A_s)>1/1500000$. The subsequent losses are $o(1)$, so we may retain successively more than $1/1501000$ on $A'_s$, more than $1/1502000$ in $\sigma$, and more than $1/1503000$ in $\xi$ outside the exceptional set for the digit count.
+
+Keep $n=\lfloor0.016\log X\rfloor$ and the digit cutoff $A_0=2\cdot10^9$, distinct from the horizon constant $A$. The two error estimates in Section 11 are unchanged. Consequently
+\[
+          \int Z\,d\xi\ge\frac{n}{6012000A_0}
+                        >\frac{5\log X}{A_0^2}
+\]
+for sufficiently large $X$. The exceptional steps still contribute $o(1)$. At each good step a hit after smoothing requires $\norm{q\theta}\le2/(A_0q)$ before smoothing, hence $g_q\ge A_0^2/(16\pi^2)$ there. By the new good-step estimate and the same truncation as in Section 11, all good steps together contribute at most
+\[
+ \frac{(2/5)16\pi^2}{A_0^2}\sum_{X^{0.28}\le q\le X^{0.34}}\frac1q
+ \le\frac{(2/5)16\pi^2}{A_0^2}\,0.063\log X
+ <\frac{4\log X}{A_0^2}.
+\]
+This is a contradiction. The exponent therefore remains $1/4+10^{-14}$. Applying the finite result to successive prefixes proves the assertion about arbitrarily large steps.
+
+The new Lean files check the numerical margin, the variance bookkeeping from the stated range bounds, the conditional fourth-root reduction and the digit arithmetic. The graph and analytic reductions remain separate checks. Whether the multiplier must be unbounded is open.
+
+
+\section{A longer horizon and a sharper count of rare digits}
+
+\begin{theorem}\label{fifth}
+Both conclusions of Theorem~\ref{main} hold with $5/4$ replaced by
+\[
+                      B=1.256618.
+\]
+In particular, for every infinite signing, there are arbitrarily
+large $q$ for which one progression of between $q$ and $Kq$ terms
+has absolute sum greater than $1.256618\sqrt q$.
+\end{theorem}
+
+The graph of Section 12 and all thirty rows of Section 10 stay
+fixed. Two small errors in the comparison can be made arbitrarily
+small by following the same walks for longer. This alone recovers
+a fourth-root count at the new multiplier. To keep the strict gain
+in the exponent we also need to work with much less spectral mass.
+A different exponential moment in the continued-fraction argument
+makes this possible.
+
+\subsection{Making the two errors small}
+
+Use $B=1.256618$ in the definitions of good and exceptional steps.
+Put $\epsilon=10^{-9}$. In the upper comparison of Section 10
+allow $\epsilon$ on each row and singleton, in addition to the
+exceptional contribution. This is possible for the following reasons.
+
+For good steps the cost of completing the finitely many paths and
+changing cyclic products to internal products is $O(1/A)$, with
+$A$ the horizon parameter and $K=5184^2 A$. The cost of starts
+at the boundary is $O(K/L)$. For the density statement use the
+lower quantile of \emph{Counts}, Section 9. With quantile parameter
+$\xi_0$ the fraction omitted on a path is at most
+$\xi_0+2e/\xi_0$ when $2/A\le\xi_0/2$, with $e$ the violation
+frequency on the path. In the two-copy variance formula and in
+each product with fixed lags, the omitted terms with normalized
+increments at most two cost $O(\xi_0)$ plus a constant times
+$e/\xi_0$, summed over the paths. Larger increments cost $O_C(e)$
+by the third-time argument of Section 3. The completed paths have
+normalized range at most one. Thus we can first choose $\xi_0$
+small absolutely, then $A$ large absolutely, then $L$ or $L_C$
+large enough for the boundary costs. The constants multiplying
+the violation frequencies may depend on $C$ and these fixed choices.
+The total weight bound in Section 10 gives an upper coefficient
+of at most
+\[
+                 0.878826754+\epsilon=0.878826755.
+\]
+
+For the transfer, increase $A$ if necessary before choosing $L$
+or $L_C$, requiring $A\ge10^{10}(M+1)$ with $M$ unchanged.
+Write $m=T/q$, $b=|1-\exp(2\pi i q\theta)|$, $M'=Mq$ and
+$H$ for the normalized multiplier at the exact lags. If
+$(M'+1)b\ge1/32$, the geometric sum divided by $m$ has modulus
+at most $64/10^{10}$. The corrected variance integrand is at least
+\[
+       \frac{H-(64/10^{10})^2}{b^2}
+          \ge (1-\epsilon)Hq^2g_q,
+\]
+since $H\ge1/200$ by Section 9. Otherwise take $k=8\lceil M'\rceil$.
+Then $k\le m/2$, $kb\le1/4$, and the length-$k$ geometric sum has
+modulus at least $4M'$. For the walk of geometric sums the
+two-copy argument of \emph{Counts}, Section 2, gives
+\[
+            8m^2\operatorname{Var}\ge(m-k)m(4M')^2.
+\]
+Hence the variance is at least $(M')^2\ge q^2g_q$. The correction
+is nonnegative in this range and contributes at least
+$(H-1)q^2g_q$, also at a pole. This proves the transfer with
+factor $1-\epsilon$ everywhere.
+
+In particular $8B^2/(1-\epsilon)<13$. The estimate for removing
+the floors is unchanged. On a good step the comparison with the
+minimum from Section 12 still gives
+\[
+ q\int g_q\,d\nu\le\frac{B^2}{1-\epsilon}
+                  \left(\frac14+\frac4A+\frac{2K}L\right)<\frac25
+\]
+for $A\ge10^6$ and $L\ge10^6 K$. We impose these lower bounds too.
+
+\subsection{How much mass is available?}
+
+Put $\beta=65\cdot10^{-9}$. Using $\pi^2<9.86960441$ gives
+\[
+ (1-\epsilon)(1-\beta)\frac{6.84825}{2\cdot9.86960441}
+          -\frac{1.256618^2}{4}\,0.878826755>3\cdot10^{-9}.
+\]
+For full mass this proves the logarithmic comparison of Section 6
+and the density assertion by the argument of Section 11. For the
+strict exponent suppose there are at most $X^{1/4+10^{-14}}$
+exceptional steps. Keep $s=2\cdot10^{-13}$ and the arcs $A_s$ of
+\emph{Counts}, Section 10. If $\nu(A_s)\le\beta$, restriction to
+the complement retains mass at least $1-\beta$. The restricted
+comparison of Sections 11 and 12 applies. The graph estimate scales
+with the mass, the upper integrands are nonnegative and the error
+from the omitted groups still tends to zero at fixed ratio $W$.
+The displayed margin gives a contradiction on taking $W$ large
+enough first and then $X$ sufficiently large. Thus $\nu(A_s)>\beta$.
+
+The two discarded masses in forming $A'_s$ and then $\sigma$ are
+$o(1)$ as before. The smoothed measure $\xi$ formed using
+$Q=\lfloor X^{3/4-7s}\rfloor$ has density $O(X^{8s})$. Even after
+one more loss of $o(1)$ we retain mass at least $64\cdot10^{-9}$.
+
+\subsection{A different exponential moment}
+
+Take $n=\lfloor0.017\log X\rfloor$, $A_0=4\,100\,000\,000$
+independent of $A$, and set
+\[
+ Z(t)=\#\{X^{0.28}\le q\le X^{0.34}:\norm{qt}\le 1/(A_0q)\}.
+\]
+As in \emph{Counts}, Section 10, stop at the first convergent
+denominator at least $X^{0.28}$. The Lebesgue probability of
+overshooting $X^{0.29}$ is $O(X^{-0.01}\log X)$. Conditional
+on a stopping prefix without this overshoot, the probability of
+passing $X^{0.34}$ in the next $n$ digits is at most
+$4^n X^{-0.025}\le X^{-0.001}$, since $\log4<1.4$.
+
+Let $I_j$ indicate that the next digit is at least $A_0$, and
+let $S$ count these events over the $n$ trials. For every prefix
+the conditional probability is at least $1/A_0$ by the digit
+formula of \emph{Counts}. The conditional expectation of $4^{-I_j}$
+is therefore at most $1-3/(4A_0)$. Iterating this bound and
+applying Markov's inequality gives
+\[
+ \Pr(S<n/(4A_0)\mid\text{stopping prefix})
+   \le \exp\left(\left(\frac{\log4}4-\frac34\right)\frac{n}{A_0}\right)
+   \le \exp(-0.4n/A_0)\ll X^{-1.65\cdot10^{-12}}.
+\]
+All three exponents beat $8s=1.6\cdot10^{-12}$, so the discarded
+set costs $o(1)$ under $\xi$. Each counted digit gives a distinct
+hit. For sufficiently large $X$,
+\[
+       \int Z\,d\xi\ge64\cdot10^{-9}\frac{n}{4A_0}
+                       >1.1\frac{\log X}{A_0^2}.
+\]
+The exceptional steps cost $o(1)$ by the same density estimate,
+since $8s+1/4+10^{-14}<0.28$. At a good step a hit after smoothing
+requires $\norm{q\theta}\le1.001/(A_0q)$ before smoothing, since
+$A_0q^2/Q=o(1)$ uniformly. Hence $g_q\ge A_0^2/(4\pi^2(1.001)^2)$
+there, well within the truncation. As $\sigma\le\nu$, all good
+steps together cost at most
+\[
+ \frac{(2/5)\,4\pi^2(1.001)^2}{A_0^2}
+         \sum_{X^{0.28}\le q\le X^{0.34}}\frac1q
+ \le\frac{(2/5)\,4\pi^2(1.001)^2}{A_0^2}\,0.063\log X
+ <\frac{\log X}{A_0^2}.
+\]
+This contradiction proves the strict count and completes the proof
+of Theorem~\ref{fifth}.
+
+The change in the multiplier is small. In fact with the two
+coefficients $6.84825$ and $0.878826754$ kept fixed, even a
+lossless comparison of this form would stop below $1.256619$.
+A proof of unboundedness would need a further ingredient.
+The files \texttt{LongHorizon.lean}, \texttt{Tilt.lean} and \texttt{DigitTest.lean}
+check selected inequalities in this section. The analytic reductions
+and graph certificates are separate from the formal checks.
+
+
+\begin{thebibliography}{10}
+\bibitem{Bloom} Thomas F. Bloom, \href{https://www.erdosproblems.com/177}{Erd\H{o}s problem 177}.
+\bibitem{Roth} K. F. Roth, \href{https://doi.org/10.4064/AA-9-3-257-260}{Remark concerning integer sequences}, Acta Arithmetica 9 (1964), 257--260.
+\bibitem{Finite} Ivaj1, \href{https://github.com/Ivaj1/erdos-177-discrepancy/blob/main/docs/finite.md}{Sharp finite thresholds and the constant 3}, technical note, 2026.
+\bibitem{Davis} Cinna Davis, \href{https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/entropy/}{Entropy for progression discrepancy}, 2026.
+\bibitem{Endpoint} Dev Pratap Singh, \href{https://hexagonmath.org/2612.09297v1}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}, Hexagon 2612.09297v1 (2026).
+\bibitem{Counts} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-discrepancy/background/Counts.pdf}{Counting large progression sums at every cutoff}, supporting note, 2026.
+\bibitem{Six} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-discrepancy/background/Six.pdf}{A multiplier of 1.216 at large steps}, supporting note, 2026.
+\bibitem{Fork} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-discrepancy/background/Fork.pdf}{Four lanes in two successive splits}, supporting note, 2026.
+\bibitem{Clock} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-discrepancy/background/Clock.pdf}{Two consecutive blocks on the same walk}, supporting note, 2026.
+\end{thebibliography}
+\end{document}

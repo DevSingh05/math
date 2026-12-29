@@ -1,0 +1,589 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={All prime dilations of a square-root word}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[All prime dilations]{All prime dilations of a square-root word}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Every bounded word whose progression sums at each step $d$ are at
+most $C\sqrt d$ in absolute value has vanishing correlation with
+bounded multiplicative functions, uniformly in both words and
+functions of growing length. In particular the best agreement
+with any multiplicative sign sequence is asymptotically one half,
+if arbitrarily long admissible words exist. The new step in the
+argument is a finite-cover comparison on the modular surface. It
+permits the use of every rational projective correspondence at once
+in the shearing argument of Lindenstrauss. We deduce the rational
+affine transversal conjecture for measures with inverse-square
+moments and the resulting multiplicative orthogonality conjecture.
+This is a restriction on individual signings, with no assumption
+on their word growth.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+
+A complex word $(x_1,\dots,x_N)$ is admissible for $C\ge1$ if
+$|x_j|\le1$ and
+\[
+      \left|\sum_{j=0}^{m-1} x_{a+jd}\right|\le C\sqrt d
+       \qquad (a,d,m\ge1,\ a+(m-1)d\le N).
+\]
+Write $\M$ for the multiplicative functions $f:\N\to\C$ with
+$|f(n)|\le1$. We require $f(ab)=f(a)f(b)$ only for coprime arguments.
+
+\begin{theorem}\label{main}
+For each fixed $C$ one has
+\[
+     \lim_{N\to\infty}\sup_{x\ \mathrm{admissible\ for}\ C,\ f\in\M}
+          \frac1N\left|\sum_{n=1}^N x_n f(n)\right|=0.
+\]
+\end{theorem}
+
+For signs the fraction of agreements differs from $1/2$ by half
+the absolute normalized correlation, in absolute value. This applies
+in particular to the Liouville function. Conversely, for any sign
+sequence which agrees with some multiplicative sign function on
+a proportion at least $1/2+\delta$ of arbitrarily long prefixes,
+even allowing the function to change, the discrepancy ratio
+$D_x(d)/\sqrt d$ is unbounded along arbitrarily large $d$.
+Indeed a bound at all sufficiently large steps also gives a bound at
+each smaller step by splitting a progression into residue classes.
+This does not decide whether a single unrestricted signing obeys
+a square-root bound at all steps.
+
+Let $\A$ be the countable group of maps $t\mapsto at+r$ with
+$a\in\Q_{>0}$ and $r\in\Q$. An affine transversal is a subset of
+the irrationals in $[0,1)$ meeting each $\A$-orbit at most once.
+Distances $\|t\|$ below are to the nearest integer.
+
+\begin{theorem}\label{transversal}
+If a finite positive measure $\mu$ on $\T=\R/\Z$ satisfies
+\begin{equation}\label{moment}
+             \int_{\T}\|d\theta\|^{-2}\,d\mu(\theta)\le K d
+                       \qquad(d\ge1)
+\end{equation}
+with $K<\infty$, then $\mu$ is carried by countably many compact
+affine transversals.
+\end{theorem}
+
+Both assertions were formulated for signs or spectral measures in
+\cite[Section 19]{count}, where they were deduced conditionally from
+a recurrence hypothesis. Cinna Davis \cite{davis} had studied the
+translation part of the problem, including the passage beyond a
+fixed finite set of primes, by proposing to apply the proof of
+Lindenstrauss's theorem to an infinite restricted product. The
+discrepancy argument uses the geodesic-limit method of Einsiedler,
+Fishman and Shapira \cite{efs}. The issue in the conditional
+argument was the applicability of the measure rigidity step to
+all primes simultaneously.
+
+Here we prove the missing rigidity statement on the real surface
+itself. We use Lindenstrauss's real-leaf results \cite{lin} and
+his shearing method. Every comparison of conditional measures is
+made on an ordinary finite cover. We then take the intersection of
+countably many full-measure sets \emph{before} selecting nearby points.
+The last two sections give the deductions, following \cite{count}.
+
+\section{Leaf measures on finite covers}
+
+Use $H=\HH$, $\Gamma=\Ga$, $X=\Gamma\backslash H$. Write
+\[
+ a_t=\begin{pmatrix}e^{-t}&0\\0&e^t\end{pmatrix},\qquad
+ u_s=\begin{pmatrix}1&s\\0&1\end{pmatrix},\qquad
+ A=\{a_t:t\in\R\},\qquad U=\{u_s:s\in\R\}.
+\]
+We act on the right. Thus $u_s a_t=a_t u_{e^{2t}s}$.
+The rational projective group $G=\GL$ is viewed inside $H$
+by normalizing determinants. Say that $x,y$ are related if
+$x=\Gamma h,\ y=\Gamma gh$ for some $g\in G$.
+
+\begin{theorem}\label{rigid}
+If an $A$-invariant probability $\nu$ on $X$ has almost all its
+$A$-ergodic components of positive time-one entropy, then either
+$\nu$ is Haar or there is a compact set $K_0\subset X$ of positive
+$\nu$-measure with no distinct related points.
+\end{theorem}
+
+This implies the projective Hecke rigidity hypothesis of \cite{count}
+by inversion of the quotient. In fact $g\notin\Gamma$ cannot fix
+a point in the correspondence, since $\Gamma gh=\Gamma h$ implies
+$g\in\Gamma$. In particular a return with primitive determinant
+greater than one is a return to a distinct point.
+
+We recall precisely which results on leaf measures are used. They
+apply to $\Gamma\backslash H$ and finite covers, equivalently using
+$\mathrm{SL}_2(\R)$ with lattices containing the centre.
+The $U$-orbits are free almost everywhere for any $A$-invariant
+probability. Indeed almost every $x$ returns arbitrarily close to
+itself at times $a_{-n}$, $n\to\infty$. An equality $xu_s=x$
+with $s\ne0$ would give nontrivial stabilizers tending to the
+identity at those returns, impossible by local injectivity on a
+compact neighbourhood.
+
+Write $\lambda_x$ for the $U$-leaf measure in the coordinate
+$s\mapsto xu_s$. These are nonzero locally finite measures,
+normalized by their mass in the unit ball. By
+\cite[Theorem 3.6 and Lemma 3.7]{lin} they vary measurably,
+the origin belongs to their support, and on a conull set
+\[
+      \lambda_{xu_s}\ \propto\ (\cdot-s)_*\lambda_x
+\]
+whenever both points are in that set. Here proportionality always
+means up to a strictly positive scalar. In flow boxes the conditional
+probabilities on open plaques are the corresponding normalized
+restrictions of $\lambda_x$. Uniqueness gives
+\[
+              \lambda_{x a_t}\ \propto\ (e^{2t}\cdot)_*\lambda_x
+\]
+almost surely for each fixed $t$, so simultaneously for integer
+$t$. We will only need integer times for this identity.
+
+\begin{lemma}\label{compare}
+For any $A$-invariant probability $\nu$ on $X$, there is a conull
+Borel set $X_0$ such that if $x,y\in X_0$ are related then
+$\lambda_x=\lambda_y$. Moreover if $x\ne y$ they cannot be on the
+same $U$-orbit.
+\end{lemma}
+
+\begin{proof}
+Fix $g\in G$. The subgroup $\Delta=\Gamma\cap g^{-1}\Gamma g$
+has finite index in both lattices. Indeed a primitive integral
+representative of $g$ of determinant $D$ conjugates elements
+congruent to the identity modulo $D$ into integral matrices,
+and the inverse has a primitive representative of the same
+determinant. On $Y=\Delta\backslash H$ we have two finite covers
+\[
+       p(\Delta h)=\Gamma h,\qquad q(\Delta h)=\Gamma gh
+\]
+commuting with all right translations. Lift $\nu$ uniformly over
+the sheets of each, obtaining $\nu_p,\nu_q$. For each projection
+the image of any null set for that lift is null downstairs, by
+the uniform weights and finiteness of the fibres. The lifts are
+$A$-invariant. Put $\xi=(\nu_p+\nu_q)/2$.
+
+We give details of the comparison, since the two lifts need not
+be equivalent. For $i=p,q$ the density $r_i=d\nu_i/d\xi$ is
+invariant almost everywhere under the map $T:y\mapsto ya_{-1}$.
+On a single $\xi$-conull set each $r_i$ agrees at any two points
+on the same $U$-orbit. To see this, approximate $r_i$ in $L^1(\xi)$
+by continuous compactly supported functions. Their forward Birkhoff
+averages under $T$ converge to their conditional expectations on
+the invariant sigma field. These agree at points on the same
+$U$-orbit where the limits exist, since the forward distances
+tend to zero and the functions are uniformly continuous in the
+quotient metric from a left invariant Riemannian metric. The
+conditional expectations converge in $L^1$ to $r_i$. Take a
+subsequence converging almost everywhere. This is the usual
+contracting-leaf argument of Hopf.
+
+In a $U$-flow box on $Y$, disintegration therefore gives the same
+plaque probability for $\nu_i$ and $\xi$ at $\nu_i$-almost every
+point. Indeed multiplying by $r_i$ changes the transverse weight
+only. Thus the corresponding leaf measures agree there locally.
+Also the $U$-leaf measure of $\nu_i$ at $y$ agrees locally with the
+leaf measure of $\nu$ at $i(y)$ since the cover lifts the plaque
+probabilities unchanged. Use countably many boxes on which the
+projection is one-to-one. Here local agreement means proportionality
+on some neighbourhood of zero. It implies agreement on the entire
+line as follows. For $\nu_i$-almost every $y$ there is an integer
+$j$ such that these three measures are proportional on
+$(-1/j,1/j)$. Return under $a_{-n}$ infinitely often to the same
+measurable set of local agreement at this radius, by recurrence
+and countable union over $j$. Scaling at these returns gives
+proportionality at $y$ on $(-e^{2n}/j,e^{2n}/j)$. Since every
+interval about zero has positive mass, the proportionality constants
+are consistent. The resulting measures are equal by normalization.
+
+Consequently for each projection $i$ the exceptional set of $y$
+where the lifted comparison fails has $\nu_i$-measure zero.
+Remove its image under $i$ downstairs. For a remaining pair
+$p(y),q(y)$ both comparisons hold at the \emph{same} $y$ and
+both give the leaf measure of $\xi$ there.
+
+For the last assertion suppose $q(y)=p(y)u_s$ with $g\notin\Gamma$.
+At the backward returns of $p(y)$ to a compact set, the two
+projections of $ya_{-n}$ approach one another. The cover $p$
+is proper, so a subsequential limit has equal projections,
+which is impossible for this $g$. Remove the null set of
+nonrecurrent points. Intersect over the countable group $G$,
+taking Borel conull sets throughout, to obtain $X_0$.
+\end{proof}
+
+
+\section{Shearing on the modular surface}
+
+\begin{proof}[Proof of Theorem~\ref{rigid}]
+Assume that $\nu$ is not $U$-invariant. By \cite[Proposition 4.3]{lin}
+the set on which $\lambda_x$ is not Haar has positive measure.
+We recall two other consequences of the real-leaf theory.
+
+First, almost surely a non-Haar $\lambda_x$ has no nonzero
+translation taking it to a proportional measure, as in
+\cite[Lemma 7.3]{lin}. For clarity, its projective group of
+translations is closed by continuity of translation on measures
+and nonvanishing of the limit measure. If discrete and nontrivial,
+the smallest positive period scales by $e^2$ under $a_1$, impossible
+by recurrence. If the group is the whole line the multiplier is
+a continuous positive character, of the form $s\mapsto e^{cs}$.
+The parameter $c$ scales by $e^{-2}$, so by recurrence it is zero.
+These tests are measurable, for example by using a metric on
+projective Radon measures and minimizing over compact intervals
+of possible periods bounded away from zero. In the full-group
+case a compactly supported continuous test positive near zero
+determines the multiplier at one.
+
+Second, write $B_r=(-r,r)$ and
+\[
+             E_\rho=\{x:\lambda_x(B_1)>2\lambda_x(B_\rho)\}.
+\]
+Then $\nu(E_\rho)\to1$ as $\rho\downarrow0$ by
+\cite[Corollary 7.7]{lin} on the modular surface itself, that is,
+with trivial auxiliary group. Equivalently one can use
+\cite[Theorem 7.6 and Proposition 4.1]{lin} there. The leaf
+measures are infinite almost surely. Any mass at zero divided
+by the mass of $B_1$ tends to zero on scaling the ball to
+arbitrarily large radii. This ratio has unchanged distribution
+at the radii $e^{2n}$ by invariance, so the atom is absent.
+
+We can now work with the normalized restriction $\nu_0$ to the
+non-Haar set. This restriction is invariant under $a_1$, by scaling.
+Its leaf measures agree almost surely with the original ones,
+by the invariant-density and enlargement argument in
+Lemma~\ref{compare}. All conull properties just proved therefore
+hold for $\nu_0$. No recurrence assumption for a second group
+has been made.
+
+Here and below assume the conull sets for the leaf identities
+include the simultaneous comparisons of Lemma~\ref{compare}.
+Fix $\epsilon_0=10^{-3}$. Choose $\rho\in(0,1)$ sufficiently small
+that $E_\rho$ has $\nu_0$-measure arbitrarily close to one.
+By Lusin's theorem choose a compact set $K_1$ with $\nu_0$-measure
+arbitrarily close to one on which $\lambda_x$ is continuous in the
+vague topology, with no projective translation periods, and all
+leaf identities valid. By the leafwise maximal inequality
+\cite[Theorem A.1]{lin}, applied to $\mathbf1_{X\setminus K_1}$,
+there is a Borel $K_2\subseteq K_1$ still of measure arbitrarily
+close to one such that for $x\in K_2$ and every $r>0$,
+\begin{equation}\label{max}
+  \lambda_x\{s\in B_r:xu_s\notin K_1\}
+                       \le \tfrac1{10}\lambda_x(B_r).
+\end{equation}
+The hypotheses are the free orbits almost everywhere, the
+Besicovitch property on the line, and the uniform expansion by
+$a_1$ preserving $\nu_0$. A bound initially given on closed
+balls gives this one by increasing limits.
+
+Make the choices so that $\nu_0(X\setminus(K_2\cap E_\rho))<\epsilon_0/4$.
+By Birkhoff and Markov there are a positive-measure set $K_3$
+and $n_0$ such that every $x\in K_3$ satisfies, for $N\ge n_0$,
+\begin{equation}\label{time}
+  \#\{1\le n\le N:xa_{-n}\notin K_2\cap E_\rho\}
+                         \le\epsilon_0 N.
+\end{equation}
+Indeed the limiting frequency is below $\epsilon_0/2$ on a
+positive-measure set. Require $K_3\subset K_1$ and require the
+integer-time scaling identities there for every integer time.
+
+We claim that distinct related pairs in $K_3$ cannot be arbitrarily
+close. Suppose otherwise. Take such pairs $x,x'$ with distances
+tending to zero and write
+\[
+           x'=xg,\qquad g=\begin{pmatrix}a&b\\c&d\end{pmatrix}
+                                        \longrightarrow I .
+\]
+We choose the small real displacement, which need not belong to
+the rational group. The simultaneous vanishing of $c$ and $a-d$
+would give a $U$-displacement, excluded by Lemma~\ref{compare}.
+Put
+\[
+       L=-\log|a-d|,\qquad Q=-\tfrac12\log|c|,\qquad
+       \tau=\min(L,Q),
+\]
+allowing $+\infty$ at zero. Thus $\tau$ is finite and tends to infinity.
+
+Choose an integer $t\in[\tau/8,\tau/4]$ with
+$|L-(Q-t)|>\tau/32$, where the separation test is automatic
+if either parameter is infinite. At least $\tau/16-3$ integers
+remain. Write
+\[
+       z=\min(L,Q-t),\qquad j=\lfloor z/2\rfloor,\qquad r=e^{2j}.
+\]
+One may simultaneously require
+\begin{equation}\label{good}
+       xa_{-t},x'a_{-t}\in K_2,\qquad xa_{-(t+j)}\in E_\rho .
+\end{equation}
+Indeed $z\in[3\tau/4,\tau]$ and
+$t+j=\lfloor\min(t+L/2,(Q+t)/2)\rfloor$.
+The function inside the floor increases at rate at least $1/2$,
+so the integer map has multiplicity at most two. All indices lie
+between $1$ and $\lfloor\tau\rfloor$ for large $\tau$. The three
+bad sets thus cost at most $4\epsilon_0\tau$ choices by~\eqref{time}.
+
+Let $y=xa_{-t}$ and $y'=x'a_{-t}$. They are still related and
+have exactly the same normalized leaf measure. By scaling,
+$\lambda_y(B_r)>2\lambda_y(B_{\rho r})$. Thus by~\eqref{max}
+we may choose $s$ with $\rho r\le |s|<r$ for which $yu_s$ and
+$y'u_s$ are both in $K_1$. They too are related and have equal
+leaf measures.
+
+The displacement between these final points is given by
+\[
+  u_{-s}a_t g a_{-t}u_s
+       =\begin{pmatrix}
+          a-ce^{2t}s& be^{-2t}+(a-d)s-ce^{2t}s^2\\
+          ce^{2t}&d+ce^{2t}s
+         \end{pmatrix}.
+\]
+Since $r\in[e^{z-2},e^z]$, one of $(a-d)s$ and $ce^{2t}s^2$
+has magnitude between $\rho^2 e^{-4}$ and one, while the other
+has magnitude at most $e^{-\tau/32}$. The terms $ce^{2t}s$
+and $ce^{2t}$ tend to zero because $|ce^{2t}|\le e^{-2z}$.
+After passing to a subsequence the displacement thus converges
+to $u_v$ with $v\ne0$, while $yu_s$ and $y'u_s$ converge in
+$K_1$ to $w$ and $wu_v$. By continuity these last two points have
+equal leaf measures. The leaf translation identity contradicts the
+absence of projective translation periods on $K_1$.
+
+The claim gives a positive-measure compact set without distinct
+related points, by covering with countably many sufficiently small
+balls and using inner regularity. This proves the required alternative
+when $\nu$ fails $U$-invariance. If it fails invariance under the
+lower unipotents, apply the same argument after the automorphism
+$g\mapsto(g^{-1})^{\mathsf T}$, preserving the integer and
+rational projective groups and reversing the diagonal flow.
+Invariance under both unipotents implies invariance under the
+whole group they generate, hence Haar measure.
+\end{proof}
+
+
+\section{From the surface back to frequencies}
+
+\begin{proof}[Proof of Theorem~\ref{transversal}]
+Normalize $\mu$ to a probability, replacing $K$ by $K/\mu(\T)$ and ignoring the trivial zero case.
+Recall the geometric input of \cite[Section 19, subsections on
+the geodesic limit and its entropy]{count}. In the right quotient
+$H/\Gamma$ put
+\[
+     z_t(\theta)=a_{-t}u_\theta\Gamma,\qquad
+     \eta_T=\frac1T\int_0^T(z_t)_*\mu\,dt .
+\]
+These averages are tight. Their weak limits along integers tending
+to infinity are $A$-invariant, have time-one entropy at least one
+in natural units and dominate no positive multiple of Haar probability.
+Only~\eqref{moment} is required in that argument. To recall the
+estimates, Dirichlet approximation gives $\mu(I)\le4K\sqrt{|I|}$
+on short arcs. The probability of a lattice with a vector shorter
+than $\epsilon<1$ is at most
+$\sum_{1\le d<\epsilon e^t} K d\,\epsilon^2 e^{-2t}\le K\epsilon^4$,
+against Haar mass of order $\epsilon^2$. The entropy bound in
+\cite{count} uses a countable partition at the local injectivity
+scale, with uniformly small entropy tails from this cusp estimate.
+Its length-$n$ names on each initial horocycle have mass $O(e^{-n})$
+by the arc bound and expansion $e^{2n}$. Averaging yields the
+stated lower bound. These inputs precede the conditional part of
+\cite{count}.
+
+For such a limit $\eta$, the positive-entropy $A$-ergodic components
+carry positive total weight by entropy decomposition. Normalize
+that restriction. It cannot be Haar. Applying
+Theorem~\ref{rigid} by inversion gives a compact set $K_0$ of
+positive $\eta$-measure with no distinct pair
+$h\Gamma,hg\Gamma$ for $g\in G$.
+
+For $g\in G$ write $D(g)$ for the determinant of a primitive
+integral representative of positive determinant. This is unchanged
+under either multiplication by $\Gamma$. There are only finitely
+many double cosets of bounded determinant by integer normal form.
+Each corresponding relation is closed because it is the joint
+image of two finite covers, either one proper.
+The height-one double coset is $\Gamma$. For each integer $m>1$
+choose an open $V_m\supseteq K_0$ containing no pair with
+$1<D(g)\le m$, possible by compactness. Choose $T_m\ge m$ on
+the limiting subsequence with $\eta_{T_m}(V_m)\ge\eta(K_0)/2$.
+
+For $\theta\in[0,1)$ let
+\[
+        w_m(\theta)=\frac1{T_m}\int_0^{T_m}
+                       \mathbf1_{V_m}(z_t(\theta))\,dt ,
+\]
+and put $w_m=0$ elsewhere on $\R$. Given $B(\theta)=a\theta+r$
+in $\A$ take $\lambda_B=\frac12\log a$ and $g_B=a_{\lambda_B}u_r$,
+represented projectively by $\left(\begin{smallmatrix}1&r\\0&a\end{smallmatrix}\right)$.
+Then
+\[
+       z_{t-\lambda_B}(B\theta)=a_{-t}u_\theta g_B\Gamma,
+       \qquad
+       g_{B_i}^{-1}g_{B_j}=g_{B_j\circ B_i^{-1}} .
+\]
+For distinct $B_i,B_j$ taking an irrational $\theta$ into
+$[0,1)$, this last element has height greater than one.
+Indeed a positive-slope affine map giving an integral unimodular
+projective class must be translation through an integer, and a
+nonzero such translation cannot keep a point in $[0,1)$.
+
+For any finite list of distinct $B_i$, once $m$ exceeds the finitely
+many heights, at most one of the points $z_{t-\lambda_{B_i}}(B_i\theta)$
+with $B_i\theta\in[0,1)$ can belong to $V_m$ at any $t$. Integrating
+and moving each time interval back gives
+\[
+          \sum_i w_m(B_i\theta)
+           \le 1+\frac2{T_m}\sum_i|\lambda_{B_i}|
+                          \qquad(\theta\notin\Q).
+\]
+View $\mu$ on $[0,1)$ and put
+$\widetilde\mu=\sum_{B\in\A}c_B B_*\mu$ for positive summable
+$c_B$. This measure is quasi-invariant and nonatomic.
+Take a weak-star subsequential limit $w$ of $w_m$ in
+$L^\infty(\widetilde\mu)$. It vanishes off $[0,1)$ up to null
+sets, $0\le w\le1$ and $\int w\,d\mu\ge\eta(K_0)/2$.
+Composition with each $B$ is weak-star continuous, by change
+of variables and the Radon--Nikodym theorem. Thus
+$\sum_i w(B_i\theta)\le1$ for all finite lists on a common
+$\A$-invariant conull Borel set of irrationals, by countability.
+
+Choose $c>0$ so that $\{w>c\}$ in this conull set and in $[0,1)$
+has positive $\mu$-measure. Each orbit meets this set in fewer
+than $1/c$ points. Ordering these points by size, some fixed rank
+has positive measure and meets each orbit at most once. Ranks are
+Borel since the group is countable and acts freely on irrationals.
+Inner regularity now supplies a compact affine transversal of positive
+measure. Since the argument applies to every restriction of positive
+measure, take countable unions approaching the supremum of their
+possible masses. Their union must have full measure, or a compact
+transversal in the complement would increase the supremum.
+\end{proof}
+
+\begin{corollary}\label{translate}
+For every $\epsilon>0$ there is a compact subset $E$ of the
+irrationals of measure at least $\mu(\T)-\epsilon$ such that
+only finitely many maps $B\in\A$ satisfy $E\cap B E\ne\varnothing$.
+\end{corollary}
+\begin{proof}
+Take a finite union $F$ of compact transversals losing less than
+$\epsilon/2$. Each point of $F$ has only finitely many images
+in $F$ under $\A$. Enumerate the group and discard points with
+any return beyond the first $m$ entries. Their measure tends
+to zero by continuity from above. Pass to a compact subset.
+\end{proof}
+
+In particular all rational differences in $E$ have a common
+bounded denominator. This yields the rational-translation selection
+used in \cite{davis}, while also controlling dilations.
+
+
+\section{Multiplicative orthogonality}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose a sequence of admissible words, extended by zero to $\Z$,
+has correlations bounded away from zero at lengths $N\to\infty$.
+With $\widehat x(t)=\sum_n x_n\ee^{2\pi i nt}$, pass to a weak
+limit $\mu$ of $N^{-1}|\widehat x(t)|^2dt$. It is nonzero by
+Cauchy--Schwarz. Multiply $\widehat x$ by the geometric sum
+$\sum_{j<m}\ee^{2\pi i jdt}$. The new coefficients are bounded
+by $C\sqrt d$ and supported in an interval of length at most
+$N+md$. Thus the squared geometric sum integrates against $\mu$
+to at most $C^2d$. Average over $1\le m\le M$ and apply Fatou
+as $M\to\infty$. The pointwise limit away from the poles is
+$2/|1-\ee^{2\pi i dt}|^2$ and at the poles is infinity.
+This proves~\eqref{moment} with $K=2\pi^2C^2$.
+
+Fix small $\epsilon>0$. Apply Corollary~\ref{translate} with loss
+$\epsilon^2$. For distinct primes $p,q$ sufficiently large, the sets
+$pE,qE$ on the circle are disjoint, since a relation would have slope
+$p/q$. Also $t\mapsto pt$ is injective on $E$ by excluding the
+finitely many prime denominators of nonzero rational differences.
+Choose a finite set of such primes $\mathcal P$ with
+$\Lambda=\sum_{p\in\mathcal P}1/p$ as large as desired.
+Both properties persist on an open neighbourhood of $E$, by compactness.
+Take a smooth cutoff $0\le\psi\le1$ there, equal to one on $E$,
+and define $\widehat y=\psi\widehat x$, $z=\mathbf1_{[1,N]}y$.
+Then $\|z\|_2\le\|y\|_2\le\sqrt N$ and
+\[
+ \limsup_{N\to\infty} N^{-1/2}\|x-z\|_2\le\epsilon,\qquad
+ \|y-z\|_2=O_\psi(1).
+\]
+The first bound is weak convergence and Parseval. For the second,
+convolution with the Fourier coefficients of $\psi$ bounds the tail
+at distance $s$ by the sum of their absolute values beyond distance
+$s-1$, which is square summable in $s$.
+
+For $D_p y(n)=y(pn)$ we have
+$\widehat{D_p y}(t)=p^{-1}\sum_{j<p}\widehat y((t+j)/p)$,
+with $j$ starting at zero. At most one summand is nonzero.
+The norm squared is therefore $\|y\|_2^2/p$ and these dilates
+are mutually orthogonal by disjoint support.
+
+For completeness put $\omega(n)=\sum_{p\in\mathcal P}\mathbf1_{p\mid n}$.
+Counting multiples gives $\sum_{n\le N}(\omega(n)-\Lambda)^2
+\le N\Lambda+O_{\mathcal P}(1)$ and
+$\sum_{n\le N}(\sum_{p\in\mathcal P}\mathbf1_{p^2\mid n})^2\le2N$
+since $\sum_{p}p^{-2}<1$. The standard prime-divisor argument
+\cite{bsz,alr,count} gives
+\begin{align*}
+ \Lambda\left|\sum_{n\le N} z_n f(n)\right|
+ &\le \left|\sum_{m\le N}f(m)
+                  \sum_{p\in\mathcal P}f(p)z_{pm}\right|
+          + N\sqrt{\Lambda+o(1)}+ 2\sqrt2\,N\\
+ &\le 2N\sqrt{\Lambda}+2\sqrt2\,N+o_{\mathcal P,\psi}(N).
+\end{align*}
+Indeed replacing $\Lambda$ by $\omega(n)$ costs the first error by
+Cauchy--Schwarz. Replacing $f(pm)$ by $f(p)f(m)$ is exact unless
+$p\mid m$, costing the second error. For the last line replace $z$
+in the inner sum by $y$, at cost $O_{\mathcal P,\psi}(\sqrt N)$,
+and use orthogonality. The cutoff and primes are fixed before taking
+$N$ to infinity. The normalized correlation for $x$ thus has limit
+superior at most
+$\epsilon+2/\sqrt\Lambda+2\sqrt2/\Lambda$.
+Letting $\Lambda$ grow and then $\epsilon$ decrease proves the claim.
+\end{proof}
+
+The same proof permits $f(an+b)$ with fixed integer $a\ge1$ and
+$0\le b\le BN$ for fixed $B$. Put $x_n$ at position $an+b$ and
+zero elsewhere. A progression of step $d$ samples a progression
+of original step $d/\gcd(a,d)$ or only zeroes. Its bound remains
+$C\sqrt d$ and the length grows by a bounded factor.
+
+\begin{thebibliography}{9}
+\bibitem{lin} Elon Lindenstrauss,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p03.pdf}{Invariant measures and arithmetic quantum unique ergodicity},
+Annals of Mathematics 163 (2006), 165--219.
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy},
+Section 19, December 2026.
+\bibitem{davis} Cinna Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/b477e801e4749d6a256cd3a1a571ff78faf7f231/research/erdos-177-discrepancy/RATIONAL.md}{Rational translates and approximate block dimension},
+research note, 12 December 2026.
+\bibitem{efs} Manfred Einsiedler, Lior Fishman and Uri Shapira,
+\href{https://arxiv.org/abs/0908.2350}{Diophantine approximations on fractals}, Geometric and Functional Analysis 21 (2011), 14--35.
+\bibitem{bsz} Jean Bourgain, Peter Sarnak and Tamar Ziegler,
+\href{https://doi.org/10.1007/978-1-4614-4075-8_5}{Disjointness of Moebius from horocycle flows}.
+\bibitem{alr} El Houcein el Abdalaoui, Mariusz Lema\'nczyk and Thierry de la Rue,
+\href{https://arxiv.org/abs/1301.0134}{On spectral disjointness of powers for rank-one transformations and M\"obius orthogonality}.
+\end{thebibliography}
+\end{document}

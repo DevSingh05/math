@@ -1,0 +1,593 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How long can a linear rule predict every sign?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\title[Short linear rules]{How long can a linear rule predict every sign?}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Suppose all internal arithmetic progressions of step $d$ in a sign
+word have absolute sum at most $C\sqrt d$. Its length-$n$ windows
+span the full space on every block of length
+$O_C((n\log\log(10n))^{3/2})$. We compare two translated
+Hankel matrices, then use a product of nonnegative Fourier
+multipliers to test many possible periods without using their least
+common multiple. We deduce lower bounds for Fourier mass on partitions
+of the circle. These are restrictions on a single word, including
+a word drawn from a family of zero entropy. The determinant
+and Fourier estimates hold even if the progression bound is
+assumed only in mean square for a stationary law.
+\end{abstract}
+\maketitle
+
+\section{Window rank}
+
+Call a finite word $x_0,\ldots,x_{L-1}$ admissible for $C\ge1$ if
+\begin{equation}\label{cap}
+ \left|\sum_{j=0}^{m-1}x_{a+jd}\right|\le C\sqrt d
+ \quad\text{whenever }d,m\ge1,\quad 0\le a\le a+(m-1)d<L.
+\end{equation}
+Write $u(n)=\log\log(10n)$ and use natural logarithms.
+
+\begin{theorem}\label{windows}
+There is an absolute $K$ such that if $x$ is an admissible sign word
+and $L\ge K C(nu(n))^{3/2}$, then its overlapping length-$n$ windows
+span $\R^n$. The same holds on every subblock of the stated length.
+In particular an $h$ by $h$ Hankel matrix $(x_{i+j})_{0\le i,j<h}$
+of an admissible word has rank
+$\gg_C h^{2/3}/u(h)$.
+\end{theorem}
+
+A failure of spanning means that some nontrivial linear relation
+holds at every placement of the window. In a recent note Davis
+\cite{davis} proves full spanning at length $O(C^4 n^2)$ by
+bounding the operator norm of a square Hankel matrix. We instead
+use the arithmetic of an exact relation. A related reduction to
+roots of unity in the study of cosine polynomials appears in
+Sahasrabudhe's work, as recorded in \cite[Lemma 4.1]{bedert}.
+We give a different bound on the required length, allowing repeated
+roots. The estimates below do not settle whether there is a single
+infinite signing obeying~\eqref{cap} for all steps.
+
+\section{Two translated matrices}
+
+\begin{lemma}\label{power}
+Suppose an integer word, $|x_j|\le B$ with $B\ge1$,
+is the restriction of a nonzero bi-infinite rational sequence with
+minimal recurrence of order $r$ and primitive integral characteristic
+polynomial $P$, of positive leading coefficient and nonzero constant
+term. Write $\mathfrak M(P)$ for the Mahler measure, the absolute
+leading coefficient times the product of $\max(1,|\alpha|)$ over
+the roots with multiplicity. For $1\le k\le L-2r+1$,
+\[
+                 \mathfrak M(P)^k\le(2B\sqrt r)^r .
+\]
+No bound is needed outside the given word.
+\end{lemma}
+
+\begin{proof}
+Write $A$ for the rational matrix advancing the column of $r$
+consecutive values one step. It is invertible. Form
+$H=(x_{i+j})_{0\le i,j<r}$ and $H'=(x_{i+j+k})_{0\le i,j<r}$,
+so $H'=A^k H$. The first $r$ state columns are independent. Otherwise
+a nonzero polynomial of degree below $r$ kills the initial state,
+hence all its translates under the invertible $A$. Taking the first
+coordinate then contradicts minimality. Thus $\det H\ne0$.
+
+If $a$ is the leading coefficient of $P$, the polynomial
+\[
+ R(Y)=\operatorname{Res}_X(P(X),Y-X^k)
+      =a^k\prod_{\alpha}(Y-\alpha^k)
+\]
+is primitive. Indeed, up to sign it is the determinant of multiplication
+by $P$ on the free module with basis $1,X,\ldots,X^{k-1}$ modulo
+$X^k-Y$. Modulo any prime $p$, $P$ remains nonzero. Over $\mathbb F_p(Y)$
+it cannot have a common root with $X^k-Y$, since any root of $P$
+is algebraic over $\mathbb F_p$ whereas $Y$ is transcendental.
+Thus the determinant is nonzero modulo $p$.
+
+Now
+\[
+        \det(YH-H')=(\det H)\prod_\alpha (Y-\alpha^k)
+\]
+is a nonzero integral polynomial proportional to $R$, so the factor
+of proportionality is a nonzero integer. Its Mahler measure is
+therefore at least $\mathfrak M(R)=\mathfrak M(P)^k$.
+By Jensen's formula this measure is at most the supremum on
+$|Y|=1$, which is at most $(2B\sqrt r)^r$ by Hadamard's inequality.
+\end{proof}
+
+\begin{corollary}\label{roots}
+For signs in Lemma~\ref{power}, if $L\ge K_0 r\log^4(2r)$
+with an absolute $K_0$, all the roots of $P$ are roots of unity.
+\end{corollary}
+\begin{proof}
+By Voutier's effective lower bound \cite{voutier}, every irreducible
+factor of degree $s\le r$ with a nonzero root which is not a root
+of unity has logarithmic Mahler measure $\gg 1/\log^3(2r)$.
+Use $\log\mathfrak M>\tfrac14(\log\log s/\log s)^3$ for $s\ge3$,
+and the elementary positive gap in bounded degree for $s=1,2$
+by finiteness at bounded height. Mahler measure multiplies, and
+every other integral factor has measure at least one. Apply
+Lemma~\ref{power} at $k=L-2r+1$.
+\end{proof}
+
+\section{Testing all the periods together}
+
+\begin{lemma}\label{filters}
+Suppose a sign word of length $L$ extends to a bi-infinite
+sequence annihilated by $\prod_{i=1}^s (S^{q_i}-1)$, where $S$
+is the shift, $s\ge1$ and $q_i\ge1$ are integers, repetitions allowed.
+Put $Q=\sum_i q_i$. If $L\ge8Q$, some step $q_i$ admits an
+internal progression of length at most $\lfloor L/(4Q)\rfloor$
+with absolute sum at least
+\[
+                       \frac{L}{16 Q^{3/2}}\sqrt{q_i}.
+\]
+\end{lemma}
+\begin{proof}
+Put $m=\lfloor L/(4Q)\rfloor$. Define the Laurent polynomials
+\[
+ F_i(z)=m^{-2}\sum_{a,b=0}^{m-1}z^{(a-b)q_i},
+ \qquad R(z)=1-\prod_{i=1}^s(1-F_i(z)).
+\]
+On the unit circle $F_i$ is a squared modulus between zero and one.
+Hence
+\[
+            0\le R^2\le R\le \sum_i F_i .
+\]
+Each $1-F_i$ is divisible by $z^{q_i}-1$ in the Laurent ring.
+On the bi-infinite extension $R(S)$ thus acts as the identity.
+Its range of shifts is at most $(m-1)Q$ in either direction.
+
+Now apply $R(S)$ to the zero extension $y$ of the word. There are
+at least $L/2$ positions where the output is the original sign.
+If $D_i$ is the largest absolute sum on internal progressions of
+step $q_i$ and length at most $m$, Parseval gives
+\[
+ \frac L2\le\|R(S)y\|_2^2
+    \le\sum_i\left\|\frac1m\sum_{a=0}^{m-1}S^{a q_i}y\right\|_2^2
+    \le \frac{2L}{m^2}\sum_i D_i^2 .
+\]
+Indeed each average has support in an interval of length at most
+$L+(m-1)q_i\le 2L$, and the nonzero summands form an internal
+progression. Hence $\max_i D_i^2/q_i\ge m^2/(4Q)$.
+Use $m\ge L/(8Q)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{windows}]
+If the windows fail to span, choose a nonzero rational relation by
+row reduction. Remove its leading and trailing zeroes, trimming those
+positions from the respective ends of the word. The remaining interval
+has length at least $L-n$, and the relation holds at every placement
+there with both end coefficients nonzero. Its order is positive
+because the entries are signs. It extends the trimmed word uniquely
+to a rational bi-infinite recurrence, with minimal order $r<n$.
+Increasing the absolute constant $K$ covers the threshold of
+Corollary~\ref{roots}, since $\log^4(2r)=O(\sqrt r)$.
+
+Write $P=\prod_i\Phi_{q_i}$ with multiplicity, where $\Phi_q$
+is the cyclotomic polynomial. Thus $\sum_i\varphi(q_i)=r$ and
+the product of differences in Lemma~\ref{filters} annihilates
+the extension. We have
+\[
+                    Q=\sum_i q_i\ll r u(r).
+\]
+Indeed $q/\varphi(q)\ll\log\log(10q)$ by Mertens' product theorem,
+separating primes below and above $\log(10q)$ in the Euler product.
+For the larger primes the sum of reciprocals is bounded by the
+number of prime divisors divided by $\log(10q)$. In particular
+$\varphi(q)\le r$ implies $q\ll r^2$, giving the stated estimate.
+Lemma~\ref{filters} now contradicts~\eqref{cap} for sufficiently
+large $K$. Finally take $n$ a sufficiently small constant times
+$h^{2/3}/u(h)$, rounding down. The first $h$ signs suffice for
+full spanning, and the windows used are in the first $n$ columns
+of the Hankel matrix. This proves the rank assertion for large $h$,
+and smaller $h$ follow by adjusting the constant.
+\end{proof}
+
+
+
+
+\section{Predicting signs with a rule chosen after seeing the data}
+
+\begin{theorem}\label{guess}
+Let $x$ be an admissible sign word of length $N$ and $y$ any sign
+word of the same length whose length-$n$ windows fail to span $\R^n$.
+Put $Z=C(nu(n))^{3/2}$. Then
+\[
+            \left|\sum_{j<N}x_j y_j\right|
+                      \ll Z\log(2+N/Z).
+\]
+In particular, if $C$ is fixed and $n=o(N^{2/3}/u(N))$, every
+such guess agrees with $x$ at $N/2+o(N)$ sites uniformly over
+the choice of rule and word.
+\end{theorem}
+\begin{proof}
+We may assume $N$ is larger than a sufficiently large constant
+times $Z$. Trim $n$ sites at both ends. As in
+Theorem~\ref{windows} through Corollary~\ref{roots}, $y$ on
+the interior obeys a fixed recurrence with total $Q\ll nu(n)$.
+These steps do not use a progression bound on the guessed signs.
+
+Take a consecutive interval of $h$ sites in the trimmed part.
+For $m=\lfloor h/(4Q)\rfloor$ in Lemma~\ref{filters}, suppose
+$h\ge8Q$. On this interval let $v$ be the restriction of $y$,
+zero elsewhere. Let $w$ be the restriction of $x$ to any consecutive
+subinterval leaving at least $h/4$ sites on either side, also zero
+elsewhere. Then $R(S)v=v$ on the support of $w$. Self-adjointness
+and the sum-of-squares estimate of Lemma~\ref{filters} give
+\[
+    |\langle w,v\rangle|
+       =|\langle R(S)w,v\rangle|
+       \le (2h C^2 Q/m^2)^{1/2}\sqrt h
+       \ll C Q^{3/2} \ll Z .
+\]
+Crucially the bound does not depend on $h$.
+
+Use the middle part of the trimmed word first, leaving a quarter
+on each side, rounded up. In each remaining end interval of length
+$l$ use its inner half, leaving the outer $\lceil l/2\rceil$ sites.
+For this estimate take the interval of length $h=2l$ starting
+at the same end of the trimmed word. The chosen half leaves at
+least $h/4$ sites on each side. Continue until the remaining
+end intervals have length $O(Z)$, large enough that each previous
+application had $h\ge8Q$. There are $O(\log(2+N/Z))$ estimates
+and the uncounted sites, including the originally trimmed sites,
+cost $O(Z)$. This proves the claim.
+\end{proof}
+
+
+For periodic guesses of period $q$ the direct estimate
+$C q^{3/2}$ follows by grouping into residue classes. The theorem
+above allows simultaneous periods, even with polynomial weights
+and no bound on the recurrence outside the sample.
+
+\section{Determinants for the signs}
+
+For a word of length $N$ write
+\[
+  d\nu(t)=\frac1N\left|\sum_{j=0}^{N-1}x_j e^{2\pi ijt}\right|^2dt
+          \qquad(t\in\T=\R/\Z),
+  \qquad
+  G_n(\nu)=\left(\int e^{2\pi i(j-i)t}\,d\nu(t)\right)_{0\le i,j<n}.
+\]
+For a stationary law on signings, write $\nu$ instead for the
+coordinate spectral probability, so that $\int e^{2\pi ijt}\,d\nu$
+is the expected product of signs at positions zero and $j$.
+
+\begin{theorem}\label{det}
+Let $h=\lceil K C(nu(n))^{3/2}\rceil$ with $K$ as in
+Theorem~\ref{windows}, enlarged to ensure $h\ge n$.
+For every admissible sign word of length $N\ge h$,
+\[
+            \det G_n(\nu)\ \ge\ 4^{n-1}(2h)^{-n}.
+\]
+For every stationary law supported on signings with the cap, the
+same bound holds with $h$ in place of $2h$.
+\end{theorem}
+\begin{proof}
+For a block of length $h$ form the matrix $V$ with all ordinary
+length-$n$ windows as rows. It has rank $n$. Some square submatrix
+has nonzero determinant, which is divisible by $2^{n-1}$ by
+subtracting its first row from the others. Cauchy--Binet gives
+$\det(V^*V)\ge4^{n-1}$. Split the long word into $\lfloor N/h\rfloor$
+disjoint full blocks and a remainder. By expansion, $N G_n(\nu)$
+is the sum of outer products of all length-$n$ windows of the zero
+extension, including those crossing the boundary. It dominates the sum
+of the $V^*V$ over full blocks. Concavity of log determinant applied
+to their average proves the result since $\lfloor N/h\rfloor/N\ge
+1/(2h)$. In the stationary case apply concavity to one random
+block, using $\E[V^*V]=(h-n+1)G_n(\nu)$.
+\end{proof}
+
+\section{Fourier mass down to short arcs}
+Here and below $C$ is fixed, and all error terms are uniform over the
+word, its length above the threshold, and the location of the partition.
+
+\begin{theorem}\label{arc}
+Let $I_1,\ldots,I_k$ be a partition of the circle into equal arcs.
+For every $\epsilon>0$ and all sufficiently large $k$,
+\begin{align}
+   \prod_j\big(\nu(I_j)+k^{-A}\big)
+                   &\ge k^{-(5/2+\epsilon)k}
+        && (N\ge k^{3/2+\epsilon}),\label{soft}\\
+   \prod_j\nu(I_j) &\ge k^{-(4+\epsilon)k}
+        && (N\ge k^{3+\epsilon}).\label{hard}
+\end{align}
+In the first line $A>0$ is arbitrary and fixed, and the threshold
+can also depend on $A$. Both estimates hold for the stationary
+spectral probabilities of Theorem~\ref{det}, without any $N$.
+\end{theorem}
+
+For example, the second estimate replaces the exponent $900$
+in the asymptotic form of the arc product test of \cite{davis} by
+$4+\epsilon$. In the first estimate the addition of a very small
+mass to each arc allows a shorter word and a better exponent.
+The estimates control the geometric mean. They give no separate
+polynomial lower bound for every single arc.
+
+
+\begin{proof}
+Take $s=\lceil B\log k\rceil$ for~\eqref{soft},
+or $s=\lceil B k\log k\rceil$ for~\eqref{hard}, with fixed $B$
+large in terms of $A$ or, in the second case, an absolute constant.
+Put
+\[
+ b=\lceil k\log k\rceil,\quad M=\lceil bs\log k\rceil,\quad
+ n=M+bs,\quad m=\lfloor M(1/k-2/b)\rfloor-1 .
+\]
+For large $k$, $km/n\to1$, and $n=k^{1+o(1)}$ or $k^{2+o(1)}$
+respectively. Thus Theorem~\ref{det} applies at the required word
+lengths. In each arc choose $m$ different points $v$ of the grid
+$M^{-1}\Z/\Z$ at distance at least $1/b$ from its ends.
+This is possible by counting grid points. With
+$D_j(t)=j^{-1}\sum_{a=0}^{j-1} e^{2\pi iat}$, put
+\[
+           P_v(t)=\sqrt M D_M(t-v)D_b(t-v)^s .
+\]
+Each polynomial has degree below $n$. Its Haar squared norm is at
+most one since $|D_b|\le1$. On the full $M$-grid it equals $\sqrt M$
+at $v$ and vanishes elsewhere. Consequently the Haar Gram matrix
+of the $km$ polynomials is at least $\tfrac12$ times the identity.
+Indeed, for any degree-below-$n$ polynomial the mean square on
+the grid is at most twice its Haar mean square since $n<2M$ and at
+most two coefficients are added per residue. Apply this to an
+arbitrary linear combination. Complete the column matrix of
+coefficients by any Haar-orthonormal basis of the orthogonal
+complement to form a square matrix $V$. Thus $|\det V|^2\ge2^{-km}$.
+
+For the points $v$ belonging to $I_j$, at any point $t$ we have
+\[
+          \sum_{v\in I_j}|P_v(t)|^2
+             \le M\big(\mathbf1_{I_j}(t)+4^{-s}\big),
+\]
+where the sum uses just the chosen points. Indeed the sum of
+$|D_M(t-v)|^2$ over the entire grid is one, and off the arc the
+geometric sum bound gives $|D_b(t-v)|\le1/2$.
+The arithmetic-geometric mean inequality bounds the product of
+the $m$ squared norms in $L^2(\nu)$ by
+$((M/m)(\nu(I_j)+4^{-s}))^m$. Each complementary column costs at
+most $n$ by Cauchy--Schwarz on its coefficients. Thus Hadamard on
+$V^*G_n(\nu)V$ gives
+\[
+  2^{-km}\det G_n(\nu)
+   \le n^{n-km}(M/m)^{km}
+                \prod_{j=1}^k(\nu(I_j)+4^{-s})^m .
+\]
+By Theorem~\ref{det},
+$\log\det G_n(\nu)\ge-(3/2+o(1))n\log n$.
+Since $M/m=(1+o(1))k$ and $(n-km)/m=o(k)$, taking logarithms
+gives a lower bound for the log of the regularized product of
+\[
+               -k\log k-(3/2+o(1))k\log n .
+\]
+In the first case choose $B$ so $4^{-s}\le k^{-A}$.
+In the second take $B=10$. Removal of all added masses loses
+at most $k2^{k-1}4^{-s}$ in the product by telescoping, negligible
+even compared with $k^{-5k}$. This proves both claims.
+\end{proof}
+
+
+
+\section{A common relation when some windows are exceptional}
+
+We strengthen the determinant estimate to a mean-square hypothesis.
+For a stationary process the individual paths need not obey a common
+bound on every progression. The issue is that a bad relation selected
+from the data may have different periods for different paths.
+We first show that words which mostly obey a fixed space of constraints
+all obey one common constraint on their interiors.
+
+\begin{lemma}\label{common}
+Let $V\subseteq\R^n$ be a subspace of codimension $k\ge1$. Let
+$h\ge 16n^{3/2}$ and consider all sign words of length $h$ with
+fewer than $k$ windows of length $n$ outside $V$. On deleting $n$
+sites at each end, each word extends to a bi-infinite rational
+recurrence of order $<n$. The least common multiple of all their
+minimal characteristic polynomials has degree $<n$.
+\end{lemma}
+\begin{proof}
+All the windows of any one word span a space of dimension at most
+$n-k+(k-1)<n$. As in the proof of Theorem~\ref{windows}, a rational
+relation gives an extension of the trimmed word, and its minimal
+polynomial has degree below $n$. There are at least $H=h-3n+1\ge h/2$
+interior windows. Any $n$ consecutive windows of the extension span
+the space of length-$n$ restrictions of all solutions of its minimal
+recurrence, by the same state-column argument as in
+Lemma~\ref{power}. In particular the extension is unique among those
+of order below $n$, since the difference of two is killed by the
+product recurrence and vanishes on at least $2n$ sites.
+
+For a monic polynomial $P$ with nonzero constant term let $W(P)$
+be the space of length-$n$ restrictions of its real bi-infinite
+solutions. Its dimension is $\min(n,\deg P)$, and
+\[
+         W(P)+W(Q)=W(\operatorname{lcm}(P,Q)).
+\]
+Indeed before restriction the intersection is the solution space
+for the gcd by B\'ezout, and equality of the sum follows by dimension
+and inclusion. Start with $P=1$ and adjoin the minimal polynomials
+$Q$ of all the extensions, in any order, by taking least common
+multiples. Consider one move, with $P$ the old polynomial, and put
+\[
+ R=\operatorname{lcm}(P,Q)/P,\quad t=\deg R,\quad
+ \Delta=\dim(V+W(P)+W(Q))-\dim(V+W(P)).
+\]
+For $t=0$ the increase is zero. Otherwise $1\le t<n$. Modulo
+$V+W(P)$, the sequence of all length-$n$ windows of the
+chosen extension satisfies the recurrence $R$. Indeed applying
+$R(S)$ to the extension produces a solution of $P$, and taking
+windows commutes with shifts. The span of the quotient sequence
+has dimension $\Delta$. Since the recurrence runs in both
+directions, every $t$ consecutive terms span the same space.
+
+Each of $\lfloor H/t\rfloor$ disjoint runs of $t$ interior
+windows therefore contains at least $\Delta$ windows outside $V$.
+Consequently $\Delta\le 2kt/H$. Stop at the first degree at least
+$n$, or after exhausting the list. If the degree reaches $n$,
+it is then below $2n$ because the last increment is below $n$.
+Summing the dimension costs gives a total increase of less than
+$4kn/H<k$, impossible since now $W(P)=\R^n$. This proves the lemma.
+In fact this argument only requires $H\ge4n$ and the earlier
+extension step.
+\end{proof}
+
+
+\begin{theorem}\label{mean}
+Let $x$ be a stationary sign process for which
+\[
+             \E\left|\sum_{j<m}x_{jd}\right|^2\le C^2d
+                                  \qquad(m,d\ge1).
+\]
+For $h$ as in Theorem~\ref{det}, taking the absolute constant $K$
+sufficiently large, and every subspace $V\subseteq\R^n$ of
+codimension $k\ge1$,
+\[
+  \mathbb P\{(x_0,\ldots,x_{n-1})\notin V\}\ge k/(2h).
+\]
+The determinant lower bound $4^{n-1}(2h)^{-n}$ and both arc
+estimates in Theorem~\ref{arc} hold under this hypothesis.
+\end{theorem}
+\begin{proof}
+If the probability is smaller, the expected number of exceptions
+in an $h$-block is below $k/2$. With probability greater than
+$1/2$ the block is in the list of Lemma~\ref{common}. By
+Corollary~\ref{roots}, applied to each extension separately on the
+trimmed block, their common polynomial has only roots of unity.
+Consequently one fixed list of periods, of total $Q\ll nu(n)$,
+works in Lemma~\ref{filters} for all the successful blocks.
+
+Use the same operator on the zero-extended trimmed block for
+\emph{all} outcomes, with $L=h-2n$ and $m=\lfloor L/(4Q)\rfloor$.
+The mean squared norm of its output is at least $L/4$. The upper
+estimate in the proof of that lemma is now at most
+$2LC^2 Q/m^2$ in expectation. Indeed each clipped sum has
+mean square at most $C^2 q_i$ by stationarity, without conditioning
+on success. This is impossible for large enough $K$.
+
+Draw $n$ windows independently from the one-window distribution
+and place them as rows in a matrix $B$. Conditioning on the
+previous rows gives probability at least $n!/(2h)^n$ of full rank.
+By the determinant expansion and independence,
+$\E|\det B|^2=n!\det G_n(\nu)$. On full rank $|\det B|\ge2^{n-1}$,
+as before. The determinant and arc conclusions follow.
+\end{proof}
+
+The proof also gives the mean-square version for a finite random
+sign word if every internal progression satisfies the mean-square
+hypothesis. For the window assertion take a uniformly random full
+window in a specified $h$-block, independently of the word.
+For the determinant assertion first select the block uniformly among
+disjoint $h$-blocks, and use the same argument inside it.
+The expected spectral matrix of the zero-extended whole word dominates
+this full-window matrix times $\lfloor N/h\rfloor(h-n+1)/N\ge1/4$.
+Thus the determinant bound loses at most $4^n$, which does not change
+the two arc exponents.
+
+\section{A vector example that fails the new test}
+The regularized estimate can distinguish measures even when
+every single arc already has a polynomial lower bound.
+
+\begin{corollary}\label{vector}
+For every $p>5/2$ there is a symmetric probability $\sigma_p$
+of full support satisfying
+\[
+ \int\|dt\|^{-2}\,d\sigma_p(t)\ll_p d,\qquad
+          \sigma_p(I)\gg_p |I|^p
+\]
+for all integers $d\ge1$ and arcs $I$. Here $\|u\|$ means
+distance to the nearest integer. No such example constructed below
+can be the coordinate spectrum of a stationary sign process obeying
+a fixed square-root bound even in mean square.
+\end{corollary}
+\begin{proof}
+Use a symmetric probability $\sigma$ supported on a fixed bounded
+continued-fraction alphabet and satisfying the first displayed
+estimate, as constructed in \cite[Part II]{count}, following
+the approach of Davis. The support is coverable by
+$O(v^{-\delta})$ intervals of length $v$ for some $\delta<1$.
+For completeness, at each stage a fixed proportion of every continued
+fraction cylinder is discarded, since the conditional density of
+the tail is bounded below by an absolute constant. The ratio of
+a retained child length to its parent is bounded below by a
+positive constant depending on the alphabet. Thus for $\delta$
+slightly below one the sum of the $\delta$th powers of the retained
+child lengths is at most the $\delta$th power of the parent length.
+Stop each branch at its first length below $v$ to get the cover.
+
+Use the dyadic lifts of \cite[Sections on lifts and arc masses]{count}.
+At $q=2^j$, $j\ge0$, put $\eta_q$ equal to the law of
+$(T+J)/q$ for $T$ of law $\sigma$ and $J$ independently uniform
+on $0,\ldots,q-1$. For $g=\gcd(q,d)$ one has
+\[
+ \int |1-e^{2\pi idt}|^{-2}\,d\eta_q(t)
+  =\frac{q}{g}\int|1-e^{2\pi i(d/g)t}|^{-2}\,d\sigma(t)
+  \ll qd .
+\]
+Indeed the relevant phases are uniformly distributed over the
+$q/g$ roots of a point on the circle, and the identity follows
+by expanding the squared geometric sum and averaging over these roots.
+Give $\eta_q$ weight proportional to $q^{1-p}$. The first bound
+follows by geometric summation, as $p>2$. The second follows by
+using a single $q$ with $2/|I|\le q<4/|I|$, since the grid always
+has a point in $I$.
+
+Fix $0<\alpha<1$ with $1+\alpha(p-1)>5/2$. On the equal partition
+into $k$ arcs, all supports from $q\le k^\alpha$ together meet
+at most
+\[
+       O\left(\sum_{q\le k^\alpha,\ q=2^j}
+                   q(k/q)^\delta\right)
+       =O(k^{\delta+\alpha(1-\delta)})=o(k)
+\]
+arcs, by the covering estimate. The other lifts have total weight
+$O(k^{-\alpha(p-1)})$. Choose $A>1+\alpha(p-1)$.
+By the arithmetic-geometric mean inequality the regularized masses
+on the remaining $k-o(k)$ arcs have geometric mean at most
+$O(k^{-1-\alpha(p-1)})$. Every omitted factor is at most two.
+This contradicts~\eqref{soft} for small enough $\epsilon$.
+\end{proof}
+
+For $p=3$ these examples pass the earlier arc product test with
+room to spare for large $k$. Their covariance on integer translates
+is realized by the unit vectors
+$(\cos(2\pi nt),\sin(2\pi nt))$ in $L^2(\sigma_p;\R^2)$.
+The geometric sum formula gives the square-root bound for those
+vectors. The obstruction above concerns sign processes with a mean-square cap.
+It does not cover all vector constructions.
+
+\begin{thebibliography}{9}
+\bibitem{davis} Cinna Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/19f8714f5ed506475194cf7ad2372417f972e8fc/research/erdos-177-discrepancy/arc-mass.md}{Fourier mass in every arc for a finite sign word}, research note, 27 December 2026.
+\bibitem{bedert} Benjamin Bedert,
+\href{https://arxiv.org/abs/2407.16075}{An improved lower bound for a problem of Littlewood on the zeros of cosine polynomials}, Lemma 4.1, following J. Sahasrabudhe.
+\bibitem{voutier} Paul Voutier,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa74/aa7417.pdf}
+{An effective lower bound for the height of algebraic numbers},
+Acta Arithmetica 74 (1996), 81--95.
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}
+{Sign sequences with square-root progression discrepancy}, 2026.
+\end{thebibliography}
+\end{document}

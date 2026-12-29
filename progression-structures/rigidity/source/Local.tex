@@ -1,0 +1,327 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Local tests using shifted multiplicative functions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\U}{\overline{\mathbb D}}
+\title[Local tests]{Local tests using shifted multiplicative functions}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Can the values of the Liouville function at two consecutive sites
+predict signs with square-root progression bounds? We prove that
+every continuous rule using finitely many shifted multiplicative
+functions has vanishing correlation on long intervals around
+a typical site, weighting sites logarithmically. The
+test takes a maximum over intervals, competing words and polynomial
+phases of any fixed degree. We use a theorem of Frantzikinakis and
+Host on the structure of logarithmic limits and a direct proof of
+spectral singularity by counting reduced fractions.
+\end{abstract}
+\maketitle
+
+\section{A maximum over nearby intervals}
+
+Let $\U=\{z\in\C:|z|\le 1\}$. Fix multiplicative functions
+$f_1,\ldots,f_\ell:\N\to\U$, so $f_i(ab)=f_i(a)f_i(b)$ whenever
+$\gcd(a,b)=1$. Fix a nonnegative integer $r$ and a continuous map
+$F:\U^{\ell(2r+1)}\to\U$. Put
+\[
+    b(n)=F\big((f_i(n+t))_{1\le i\le\ell,\ |t|\le r}\big),
+\]
+extending the functions by zero on nonpositive integers. In particular
+$b(n)$ can be $\lambda(n)\lambda(n+1)$, with $\lambda$ the Liouville
+function. When the inputs take values in finite sets, every rule on
+those sets has a continuous extension, by using disjoint bumps.
+
+For $C\ge1$ let $W_h(C)$ consist of complex words
+$x=(x_0,\ldots,x_{h-1})\in\U^h$ with
+\[
+ \left|\sum_{j=0}^{m-1}x_{u+jd}\right|\le C\sqrt d
+  \qquad(d,m\ge1,\quad 0\le u\le u+(m-1)d<h).
+\]
+Write $e(t)=\exp(2\pi i t)$. Fix an integer $k\ge 0$. For a
+positive integer $H$, define
+\[
+ M_H(n)=\sup\left|\frac1h\sum_{j<h}x_j b(s+j)e(P(j))\right|,
+\]
+where $j$ starts at zero and the supremum runs over
+\[
+    s\le n<s+h,\qquad H\le h\le s,\qquad
+    x\in W_h(C),\qquad P\in\R[t],\quad\deg P\le k .
+\]
+Here $s,h$ are positive integers and the empty supremum is zero.
+
+\begin{theorem}\label{main}
+For each fixed choice of the functions, $F,r,C,k$,
+\begin{equation}\label{max}
+    \lim_{H\to\infty}\limsup_{N\to\infty}
+       \frac1{\log N}\sum_{n\le N}\frac{M_H(n)}n=0 .
+\end{equation}
+The same assertion holds if $e(P(j))$ is replaced by $v(R^j z)$,
+taking the supremum over all $z$ in a fixed compact nilmanifold
+with fixed translation $R$ and continuous $v$ into $\U$.
+\end{theorem}
+
+For a fixed finite list of rules one may maximize over the list as
+well, since the maximum is at most the sum of the individual maxima.
+For sign inputs and sign predictions, the excess of the fraction
+correct over one half is at most $M_H(n)/2$ in each eligible
+interval, taking $P=0$. On a fixed finite alphabet and window, we can thus
+choose the best sign rule after seeing the word. This argument does not give uniformity over the
+multiplicative functions themselves.
+
+\begin{corollary}\label{prefix}
+With the same fixed data, put
+\[
+     A_L=\sup_{x\in W_L(C),\ \deg P\le k}
+       \left|\frac1L\sum_{j<L}x_j b(1+j)e(P(j))\right|.
+\]
+Then $(\log N)^{-1}\sum_{L\le N} A_L/L\to0$. In particular for
+each $\delta>0$ the cutoffs $L$ with $A_L>\delta$ have logarithmic
+density zero. Also
+\[
+ \lim_{N\to\infty}\sup_{x\in W_N(C),\ \deg P\le k}
+     \frac1{\log N}\left|\sum_{j<N}\frac{x_j b(1+j)e(P(j))}{1+j}\right|=0 .
+\]
+\end{corollary}
+\begin{proof}
+From a prefix of length $L\ge 2H$ take its rightmost
+$\lfloor L/2\rfloor$ sites, and repeat on the remaining prefix
+until fewer than $2H$ sites remain. Every block taken has length
+between $H$ and its first site. A restricted word still obeys the
+bound and translating a polynomial preserves the degree bound.
+Consequently $L A_L\le 2H+\sum_{n\le L}M_H(n)$.
+Sum against $L^{-2}$ and use $\sum_{L\ge n}L^{-2}\le 2/n$
+and~\eqref{max}, taking $N\to\infty$ before $H\to\infty$.
+The last claim follows by summation by parts, since each partial
+sum through $L$ is at most $L A_L$ in absolute value.
+\end{proof}
+
+We do not obtain $A_L\to0$ at every cutoff for shifted products.
+The question of existence of an infinite signing with the stated
+progression bounds also remains open here.
+
+\section{An elementary spectral test}
+
+For an invertible measure-preserving transformation $T$ and
+$g\in L^2$ let $\mu_g$ be its spectral measure on $\T=\R/\Z$,
+so $\int e(jt)\,d\mu_g(t)=\int(g\circ T^j)\overline g$.
+Write $\|t\|$ for distance to the nearest integer.
+
+\begin{lemma}\label{sing}
+If $\|\sum_{j<m}g\circ T^{jd}\|_2^2\le B d$ for all positive
+integers $d,m$, then $\mu_g$ is atomless and singular to Haar measure.
+\end{lemma}
+\begin{proof}
+Average the squared geometric sum on the spectral side over lengths
+$m=1,\ldots,M$. It tends pointwise to $2/|1-e(dt)|^2$ off the
+poles and to infinity at the poles. Fatou's lemma gives
+\[
+                  \int \|dt\|^{-2}\,d\mu_g(t)\le 2\pi^2 B d .
+\]
+Rational atoms are excluded. An irrational atom also contradicts
+the bound, by infinitely many $d$ with $\|dt\|\le 1/d$.
+
+Suppose $\mu_g\ge c\mathbf1_E\,dt$ for some $c>0$ and measurable
+set of length $a>0$. Choose $0<\eta<1/4$ and a finite union $J$
+of intervals with $|J\mathbin\triangle E|<a\eta/100$.
+For all sufficiently large $Q$ at least $aQ^2/10$ reduced fractions
+$p/d$ in $J$ have $1\le d\le Q$, counting modulo one. Indeed
+M\"obius inversion gives the count
+$3|J|Q^2/\pi^2+O_J(Q\log(2Q))$ by summing
+$|J|d+O_J(1)$ before imposing coprimality.
+Discard those within $\eta/Q^2$ of the boundary, losing $O_J(1)$
+by the spacing $Q^{-2}$. The intervals of radius $\eta/Q^2$
+around the others are disjoint in $J$ and together meet $E$
+in length at least $a\eta/10$. On each such interval
+$\|dt\|\le\eta/Q$ for its own denominator. Thus
+\[
+    \sum_{d\le Q}\int\|dt\|^{-2}\,d\mu_g(t)
+          \ge \frac{ca Q^2}{10\eta} .
+\]
+Taking $\eta$ sufficiently small and then $Q$ large contradicts
+the summed upper bounds. This proves singularity.
+\end{proof}
+
+\section{The logarithmic limit}
+
+Use the left shift on $Y=(\U^\ell)^\Z$ and write $y$ for the
+point formed by the fixed multiplicative functions. Denote the
+shift by $S$ and write $b(n)=b_0(S^n y)$, with $b_0$ continuous.
+For any weak limit of the measures
+\[
+      \frac{1}{\sum_{n\le N}1/n}
+         \sum_{n\le N}\frac{\delta_{S^ny}}n ,
+\]
+the resulting system is a joint logarithmic Furstenberg system
+in the sense of Frantzikinakis and Host. In fact all the required
+correlations, including those with conjugates, converge along the
+chosen subsequence by continuity of the cylinder functions.
+By \cite[Theorem 1.5]{fh} this system is a factor of a system
+whose ergodic components are almost surely products of an inverse
+limit of ergodic nilsystems and a Bernoulli system.
+
+\begin{lemma}\label{join}
+Take any stationary joint law of a sequence $w\in\U^\Z$, a point
+$y'$ with one of the preceding limiting laws, and a point $z$ in
+a fixed compact nilmanifold with translation $R$. The dynamics are
+the two shifts and $R$. Suppose almost surely every finite interval
+of $w$ belongs to the corresponding $W_h(2C)$. Then
+\[
+                       \E\big[w_0 b_0(y')v(z)\big]=0 .
+\]
+\end{lemma}
+\begin{proof}
+Lift the law to include the extension given by \cite{fh}, sampling
+its point conditionally on $y'$ and independently of the other
+variables given $y'$. This preserves invariance by equivariance of
+conditional distributions. Decompose the lifted law into ergodic
+components. Almost every component projects to an ergodic component
+of the extension, by uniqueness of ergodic decomposition. The
+progression bounds persist on almost every component as well.
+
+Work on one such component. Denote the inverse limit part of the
+extension by $Z$ and the Bernoulli part by $B_0$. The joint system
+of $Z$ and $z$ is still an inverse limit of ergodic nilsystems.
+Indeed at each finite stage this is an ergodic invariant law for a
+translation on a product nilmanifold. It is Haar on a subnilmanifold
+by the orbit-closure theorem \cite[Theorem 1]{leib} and unique
+ergodicity of minimal niltranslations \cite[Proposition 1.1]{ars},
+applied at a generic point. Here we use nilmanifolds $G/\Gamma$
+for nilpotent Lie groups with discrete cocompact subgroup, allowing
+disconnected groups.
+
+This joint system has entropy zero. On each finite stage a fixed
+translation by $a$ has iterates with Lipschitz constants growing at
+most polynomially, by the matrices $\operatorname{Ad}(a)^n$ in
+a right-invariant frame and nilpotence. Thus polynomially many
+balls suffice at each fixed orbit resolution. Zero entropy passes
+to inverse limits. The Bernoulli coordinate is independent of this
+entire joint system. To see this take any finite partition of one
+Bernoulli symbol, giving iid labels $U_j$, and any finite partition
+of the joint system, giving labels $V_j$. For a block of length $m$
+the mutual information between the two lists of labels is zero.
+Indeed $k$ consecutive such blocks have mutual information at least
+$k$ times this amount by independence of the $U$ blocks and
+subadditivity of conditional entropy. It is at most the entropy of
+the $km$ labels $V_j$, which is $o(k)$ for fixed $m$. Varying the
+partitions and block lengths proves independence.
+
+On each ergodic nilsystem the spectrum splits into discrete and
+Lebesgue parts by \cite[Theorem 1.4]{ars}, with the rotation case
+elementary. The same absence of singular continuous spectrum holds
+on the inverse limit by density of the finite stages, and on its
+product with $B_0$. Indeed a centered cylinder function of the
+Bernoulli shift has only finitely many nonzero correlations and
+hence absolutely continuous spectrum. Tensoring it with a function
+on the inverse limit convolves the spectral measures. Constants
+and such centered cylinders span a dense subspace on $B_0$, and
+the sum of the pure point and absolutely continuous spectral spaces
+is closed.
+
+It follows that $\overline{b_0(y')v(z)}$ has only discrete and
+absolutely continuous spectral parts. The spectral measure of $w_0$
+is singular continuous by Lemma~\ref{sing} on the same component.
+Mutually singular spectral measures give orthogonal vectors by the
+spectral theorem. Integrating the resulting zero over the components
+proves the lemma.
+\end{proof}
+
+\section{Selecting intervals}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+It suffices to prove the nilmanifold assertion. For polynomial phases
+use the torus of $k+1$ coordinates storing the successive forward
+differences of $P$ modulo one at time zero. The map $A$ adding
+each next coordinate to its predecessor simultaneously, fixing the
+last, advances time by one. Reading the exponential of the first
+coordinate gives $e(P(j))$ at time $j$. This is a niltranslation
+by $(0,1)$ on
+\[
+  (\R^{k+1}\rtimes_A\Z)/(\Z^{k+1}\rtimes_A\Z).
+\]
+Indeed each commutator step on the vector subgroup applies a factor
+of $A-I$, which is nilpotent.
+
+Suppose the assertion fails. For some $\delta>0$ there are
+$H,N\to\infty$ for which the sites $n\le N$ with $M_H(n)>\delta$
+have total weight $\sum 1/n\ge\delta\log N$, since the maximum
+is bounded by one. Choose a witnessing interval for each such site
+and retain disjoint intervals greedily by decreasing length, skipping
+each interval that meets one already retained. For a retained
+$I=[s,s+h)$, every discarded witness meeting it and assigned to it
+has length at most $h$. Its start $s'$ satisfies $2s'>s$ since its
+length is at most $s'$. All sites of these witnesses therefore lie
+in $[s-h,s+2h)$ and above $s/2$. Including $I$, their weight is at
+most $6h/s$. Thus the retained intervals obey
+\[
+                 \sum_I h/s\ge (\delta/6)\log N .
+\]
+They lie in $[1,2N]$, since every witness starts at most at $N$
+and has length at most its start.
+
+For each retained interval choose a witnessing word $x$, starting
+point $z_I$ and a constant phase $\xi_I$ such that
+$\xi_I\sum_{j<h}x_j b(s+j)v(R^j z_I)>\delta h$ is real and positive.
+For $0\le j<h$ set
+\[
+       w_{s+j}=\xi_I\frac{s+j}{s+h}x_j,\qquad
+       z_{s+j}=R^j z_I .
+\]
+On each retained interval $w$ obeys the cap with constant $2C$ by
+summation by parts along any progression, since the weights are
+increasing and bounded by one. Put $w=0$ off the retained intervals
+and use an arbitrary uninterrupted $R$-orbit on each remaining gap.
+With these arrays, which can change at each pair $H,N$, we have
+\[
+    \sum_{n\le 2N}\frac{w_n b(n)v(z_n)}n
+          >\delta\sum_I\frac h{s+h}\ge \frac{\delta^2}{12}\log N .
+\]
+
+Take a weak limit along a subsequence of the joint empirical laws
+of $(S^n w,S^n y,z_n)$ weighted by $1/n$ through $2N$, normalized
+to total mass one. The total weight of the endpoints of the retained
+intervals is $O(\log(2N)/H)$, as each $1/s$ is at most $2/H$ times
+the weight of its interval. Fixed-radius neighbourhoods of all the
+endpoints thus have vanishing normalized weight. The limit is
+stationary, since shifting logarithmic weights costs $O(1)$ before
+normalization and the $R$-orbit rule fails only at boundaries.
+By closedness every fixed finite window satisfies the required cap
+almost surely in the limit. Intersect these countably many events. Lemma~\ref{join} now contradicts the positive lower bound,
+since the tested observable is continuous.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{fh} Nikos Frantzikinakis and Bernard Host,
+\href{https://arxiv.org/abs/1804.08556}{Furstenberg systems of bounded
+multiplicative functions and applications}, Theorem 1.5.
+\bibitem{ars} Ethan Ackelsberg, Florian K. Richter and Or Shalom,
+\href{https://arxiv.org/abs/2307.07213}{On the maximal spectral type
+of nilsystems}, Proposition 1.1 and Theorem 1.4.
+\bibitem{leib} Alexander Leibman,
+\href{https://people.math.osu.edu/leibman.1/papers/ron.pdf}{Ergodic
+components of an extension by a nilmanifold}, Theorem 1.
+\end{thebibliography}
+\end{document}

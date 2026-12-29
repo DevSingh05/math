@@ -1,0 +1,357 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.10in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Concentration in short windows}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Concentration in short windows]{How often can a sign window lie in a small space?}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+For a stationary sign process with the square-root progression bound
+in mean square, the probability that a length-$n$ window belongs
+to a prescribed $r$-dimensional subspace is
+$O_C(r n^{-2/3}\log\log(10n))$. The proof uses overlapping runs of
+windows to extract a common recurrence on an event of high local
+concentration. The argument applies also to finite words. If we
+choose the space after seeing the word, the expected largest fraction
+of windows it captures among $\lfloor n/4\rfloor$ consecutive starts
+is $O(r\sqrt{C/n})$. For this second bound we choose a different
+averaging length for each possible period.
+\end{abstract}
+\maketitle
+\section{The estimate}
+
+A word can have full window rank even when a few windows account for
+nearly all of its probability. We give a quantitative bound on this
+concentration under just the mean-square hypothesis of
+\cite{windows}. It concerns exact membership, with no approximation.
+
+For $C\ge1$ let a random sign word satisfy
+\begin{equation}\label{ms}
+         \E\left|\sum_{j<m}x_{a+jd}\right|^2\le C^2d
+\end{equation}
+on every internal progression. Write $u(n)=\log\log(10n)$ and
+denote length-$n$ windows by $X_t=(x_t,\ldots,x_{t+n-1})$.
+
+\begin{theorem}\label{mass}
+There is an absolute $K$ with the following properties. Fix a real
+subspace $V\subseteq\R^n$ of dimension $r$.
+\begin{enumerate}
+\item For a stationary sign process satisfying~\eqref{ms},
+\[
+                \PP(X_0\in V)\le K C^{2/3}r u(n)n^{-2/3}.
+\]
+\item For a finite random word of length at least $2n$ satisfying
+\eqref{ms}, the same estimate holds at a uniformly random internal
+start, sampled independently of the word.
+\item In a deterministic word satisfying the pointwise cap, every
+interval of $\lfloor n/4\rfloor$ internal starts contains at most
+$K C^{2/3}r u(n)n^{1/3}$ windows in $V$, for $n\ge4$.
+\end{enumerate}
+\end{theorem}
+
+The exponent $2/3$ in (i) improves on the $1/2$ obtained from
+the spectral arc bound by projection. It allows conditioning on any
+event of positive probability at the expense of dividing the upper
+bound by that probability.
+
+\section{Overlapping runs in the quotient}
+
+We give the proof for $n\ge8$ and $r\ge1$, as zero-dimensional
+spaces contain no sign window and the remaining bounded values of $n$
+are immediate. Set
+\[
+        H=\lfloor n/4\rfloor,\qquad l=n-2H,\qquad m=n-H.
+\]
+Take $H$ consecutive starts, translating their first position to zero.
+Call a window a hit when $X_t\in V$. For $0<\eta\le1$ suppose there
+are at least $\eta H$ hits and $\eta H\ge4r$.
+
+Some set of $r+1$ hit windows is linearly dependent. Since their
+entries are integral, there is a rational relation with both first
+and last coefficients nonzero after discarding unused indices.
+If the earliest and latest indices in this relation are $i,j$, it
+gives a recurrence of order $j-i<H$ on the interval $[i,n+j)$.
+Indeed applying the relation at the $n$ corresponding coordinates
+gives its consecutive instances with starting sites $i$ to $n+i-1$.
+In particular the common central word $x_H,\ldots,x_{n-1}$ of length
+$m$ extends to a bi-infinite rational recurrence of order below $H$.
+The extension is unique among these orders, since two such extensions
+differ by a recurrence of order below $2H$ and agree for $m\ge 2H$
+places. Write $Q$ for the minimal monic polynomial of this extension.
+All the restrictions from offsets $H$ through $n-H-1$ of our hit
+windows belong to the same space $V'$ of dimension at most $r$,
+the projection of $V$ to those coordinates. These restrictions are
+length-$l$ windows on the extension with consecutive possible starts
+$H,\ldots,2H-1$.
+
+\begin{lemma}\label{joint}
+For fixed $V,n,\eta$ as above, the least common multiple $P$ of the
+minimal polynomials of all such central words has degree at most
+$2r/\eta$.
+\end{lemma}
+\begin{proof}
+For a monic real polynomial $B$ with nonzero constant term define
+$W(B)$ as the space of length-$l$ restrictions of its bi-infinite
+solutions. As in \cite{windows},
+\[
+       \dim W(B)=\min(l,\deg B),\qquad
+       W(B)+W(Q)=W(\operatorname{lcm}(B,Q)).
+\]
+The latter follows by taking the sum before restriction and using
+B\'ezout to identify the intersection. Start with $B=1$ and add the
+finitely many $Q$ successively by least common multiple, retaining
+the name $B$ for the polynomial before a given addition.
+
+Let $t=\deg(\operatorname{lcm}(B,Q)/B)$ and let $\Delta$ be the
+increase in $\dim(V'+W(B))$. If $t=0$ then $\Delta=0$.
+Otherwise $t\le\deg Q<H$. Modulo $V'+W(B)$ the sequence of all
+length-$l$ windows of the chosen extension obeys the order-$t$
+recurrence $\operatorname{lcm}(B,Q)/B$, since applying this
+polynomial in the shift to the extension produces a solution of $B$.
+Its total span in the quotient has dimension $\Delta$:
+the full sequence of windows spans $W(Q)$ by minimality of $Q$.
+Every $t$ consecutive images span that same quotient subspace,
+since the recurrence is invertible. Thus at most $t-\Delta$ images
+in each such run can be zero.
+
+Count all runs of $t$ starts which meet the $H$ positions, using
+the extension at both boundaries. There are $H+t-1$ runs. Each hit
+among the $H$ contributes a zero image in exactly $t$ runs. Consequently
+\[
+               t\eta H\le (H+t-1)(t-\Delta),\qquad
+               \Delta\le (1-\eta/2)t .
+\]
+Stop upon first reaching degree $l$ or upon exhausting the list.
+If the degree reaches $l$, the total degree $R$ at this point is
+less than $l+H$. In this case summing the displayed estimate alone
+could lose the overshoot. We instead use the fact that at the last
+step before crossing, the degree $R_0<l$ satisfied
+\[
+      R_0\le r+(1-\eta/2)R_0,\qquad R_0\le 2r/\eta\le H/2.
+\]
+The next increase is below $H$ so a crossing is impossible, since
+$l\ge2H$. The same estimate for the final degree proves the lemma.
+\end{proof}
+
+\section{The upper tail of the hit density}
+
+\begin{proof}[Proof of Theorem~\ref{mass}]
+Let $Y$ be the fraction of hits among the $H$ consecutive starts, on
+a fixed segment of a random word satisfying~\eqref{ms}. We claim the
+uniform tail bound
+\begin{equation}\label{tail}
+    \PP(Y\ge\eta)\le K_0 C^2 (r u(n))^3/(n^2\eta^3)
+           \qquad (0<\eta\le1)
+\end{equation}
+with absolute $K_0$. Assume $\eta\ge A C^{2/3} r u(n)n^{-2/3}$
+for a sufficiently large absolute $A$. Otherwise the claim is trivial
+by increasing $K_0$. In particular $\eta H\ge4r$.
+If there are no words meeting this threshold we are done, so let
+$P$ be the common polynomial of Lemma~\ref{joint}, $s=\deg P$.
+Then $1\le s\le 2r/\eta$. Each individual minimal polynomial dividing
+$P$ has only roots of unity, by the translated Hankel determinant and
+Mahler measure estimate of \cite{windows}. Indeed that estimate applies
+to the $m$ signs of each central word when $m\ge K_1 s\log^4(2s)$,
+which holds for large $A$ since $\log^4(2s)\ll\sqrt s$ and
+$s\le (2/A)n^{2/3}$ for $n\ge8$. Writing $P$ as a product of cyclotomic
+polynomials with orders $q_1,\ldots,q_b$, including repetitions, one has
+\[
+          Q=\sum_i q_i\ll s u(s)\ll (r/\eta)u(n)
+\]
+by the totient estimate of \cite{windows}.
+
+Use the same filter as there, now on the zero extension $z$ of the
+central word, \emph{including on outcomes where $Y<\eta$}. With
+$M=\lfloor m/(4Q)\rfloor$ put
+\[
+ F_i(w)=M^{-2}\sum_{a,b=0}^{M-1}w^{(a-b)q_i},\qquad
+ R(w)=1-\prod_i(1-F_i(w)).
+\]
+Here $m\ge8Q$ by the choice of $A$. Since $1-R$ is divisible
+by $P$ in the Laurent ring, $R(S)z$ agrees with the original signs
+on at least $m/2$ sites on every outcome with $Y\ge\eta$,
+where $S$ is the shift. On the unit circle $0\le R^2\le\sum_i F_i$.
+By Parseval and the cap on each clipped progression in expectation,
+\[
+ \tfrac12 m\,\PP(Y\ge\eta)\le\E\|R(S)z\|_2^2
+       \le\sum_i\E\Big\|M^{-1}\sum_{a<M}S^{a q_i}z\Big\|_2^2
+       \le\frac{2m C^2 Q}{M^2}.
+\]
+Thus $\PP(Y\ge\eta)\ll C^2 Q^3/m^2$, as required.
+
+Integrating the minimum of the right side of~\eqref{tail} and
+one gives $\E Y\ll C^{2/3}r u(n)n^{-2/3}$ by splitting where
+the two bounds coincide. This proves (i) by stationarity. For (ii)
+cover the full set of starts by length-$H$ runs with overlap at
+most two and sum the estimates. For (iii) apply the estimate of
+$\E Y$ to the point mass at the given word.
+\end{proof}
+
+One further interpretation uses the entropy of the window.
+If its possible values are listed in order of decreasing probability
+then their first $r$ entries have total probability
+$O(C^{2/3}r u(n)n^{-2/3})$, by using their span as $V$.
+This argument concerns exact matches. It makes no comparable assertion
+at a fixed nonzero fraction of Hamming error.
+
+
+
+\begin{corollary}
+For a list of $r$ prescribed length-$n$ words the probability bound in
+Theorem~\ref{mass} (i) and (ii) improves to $O(C^{2/3}r n^{-2/3})$.
+\end{corollary}
+\begin{proof}
+It suffices to consider a single word and $n\ge8$. With the same
+$H$, write $p$ for the least positive period of the word, allowing
+$p=n$. Let $M$ count occurrences among our $H$ starts.
+If $M\ge2$, then $p<H$, since any gap between two starts is
+a period. Even one occurrence makes the common central interval
+$[H,n)$ periodic with period $p$. Hence on $M\ge2$, at least
+$\lfloor n/(2p)\rfloor$ signs of step $p$ from the fixed position
+$H$ are all equal. By~\eqref{ms} it follows that
+$\PP(M\ge2)\ll C^2p^3/n^2$. On every outcome consecutive
+occurrences are separated by at least $p$, so
+\[
+    \E M/H\le 1/H+\min(1/p,O(C^2p^2/n^2))\ll C^{2/3}n^{-2/3}.
+\]
+This also holds trivially when $p\ge H$. Conclude as above and sum
+over the list.
+\end{proof}
+
+\section{Choosing the space after seeing the word}
+
+Suppose an observer sees a whole run of windows and then looks for
+an $r$-dimensional space containing as many of them as possible.
+We can allow even $r$ to depend on the data by counting the fraction
+of hits per dimension.
+
+\begin{theorem}\label{adaptive}
+Assume~\eqref{ms} and $n\ge8$. Take any fixed $H=\lfloor n/4\rfloor$
+consecutive internal starts and translate their first position to zero.
+Put
+\[
+      Z=\sup_{\substack{V\subseteq\R^n\ \text{linear}\\ \dim V>0}}
+          \frac{\#\{0\le t<H:X_t\in V\}}{H\dim V}.
+\]
+Then for $\lambda>0$,
+\[
+        \PP(Z\ge\lambda)\ll\min\left(1,\frac{C^2}{n^2\lambda^4}\right),
+        \qquad \E Z\ll\sqrt{C/n}.
+\]
+In particular the probability that the matrix with these $H$ windows
+as rows has rank at most $r$ is $O(C^2r^4/n^2)$ for $r\ge1$.
+\end{theorem}
+
+The key is to control the price of testing many possible periods.
+Write $W(q)=q/\varphi(q)$, with $\varphi$ Euler's totient.
+
+\begin{lemma}\label{totient}
+For $s\ge1$ we have $\displaystyle\sum_{\varphi(q)\le s} W(q)^3\ll s$.
+\end{lemma}
+\begin{proof}
+For $X\ge1$, expand $W(q)^5$ as a product over the primes dividing
+$q$, writing each factor as one plus its excess over one.
+Counting multiples of each resulting squarefree divisor gives
+\[
+  \sum_{q\le X} W(q)^5
+    \le X\prod_p\left(1+\frac{(1-1/p)^{-5}-1}{p}\right)\ll X .
+\]
+The product converges because each excess inside this last product
+is $O(p^{-2})$. This handles $q\le s$. On
+$2^js<q\le 2^{j+1}s$ with $j\ge0$ and $\varphi(q)\le s$ we have
+$W(q)>2^j$, so $W(q)^3\le2^{-2j}W(q)^5$. Sum over $j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{adaptive}]
+It suffices to consider $A\sqrt{C/n}\le\lambda\le1$ with a large
+absolute $A$. The supremum is attained, since we may replace any
+space containing a window by the span of its hits. On $Z\ge\lambda$
+choose a maximizing space of dimension $r$ and set $\eta=\lambda r$.
+Then $\eta\le1$ and $\eta H\ge4r$. By Lemma~\ref{joint}, the central
+word on $[H,n)$ has a rational recurrence extension of degree at most
+\[
+                        s=\lceil 2/\lambda\rceil .
+\]
+Here we use the lemma only for the chosen outcome. Its polynomial
+can change with the outcome. Since $s\le(3/A)\sqrt{n/C}$,
+the length $m=n-H$ exceeds the threshold for roots of unity
+in~\cite{windows}, as in the proof of Theorem~\ref{mass}.
+Thus the minimal polynomial is a product of cyclotomic factors
+of orders $q_i$, counted with multiplicity, with
+$\sum_i\varphi(q_i)\le s$.
+
+Before any data are seen, assign to each $q$ with $\varphi(q)\le s$
+the length
+\[
+            M_q=\left\lfloor\frac{m\varphi(q)}{4sq}\right\rfloor
+                     \ge \frac{m\varphi(q)}{8sq}.
+\]
+Indeed $\varphi(q)^2\ge q/2$ by taking prime powers separately,
+so $W(q)\le 2s$ on this list and $m\ge16s^2$ for large enough $A$.
+On a successful outcome use the filter from Theorem~\ref{mass},
+now with length $M_{q_i}$ in the factor of order $q_i$.
+Its range of shifts on either side is at most
+$\sum_i M_{q_i}q_i\le m/4$. The divisibility and pointwise
+Fourier inequalities are unchanged.
+
+Let $z$ be the central word extended by zero. Since $q$ can occur
+at most $s/\varphi(q)$ times, Parseval gives on every outcome
+\[
+ \frac m2\,\mathbf1_{\{Z\ge\lambda\}}
+ \le\sum_{\varphi(q)\le s}\frac{s}{\varphi(q)}
+    \left\|\frac1{M_q}\sum_{a<M_q}S^{aq}z\right\|_2^2.
+\]
+All averages on the right are now fixed. Each expected squared norm
+is at most $2mC^2q/M_q^2$ by clipping and~\eqref{ms}. Therefore
+\[
+ \PP(Z\ge\lambda)
+    \ll\frac{C^2s^3}{m^2}\sum_{\varphi(q)\le s}W(q)^3
+    \ll\frac{C^2s^4}{m^2}
+\]
+by Lemma~\ref{totient}. This proves the tail bound. Integrating it
+gives the expectation. If the matrix has rank at most $r$, its row
+space witnesses $Z\ge1/r$, proving the last assertion.
+\end{proof}
+
+\begin{corollary}
+For any infinite random sign sequence obeying~\eqref{ms} and each
+$\epsilon>0$, almost surely for all sufficiently large $n$,
+\[
+     \operatorname{rank}(x_{i+j})_{0\le i,j<n}
+       \gg_\epsilon \frac{\sqrt{n/C}}{(\log n)^{1/4+\epsilon}} .
+\]
+\end{corollary}
+\begin{proof}
+For $n=2^j$ the first $\lfloor n/4\rfloor$ rows alone have rank
+above $\sqrt{n/C}\,j^{-1/4-\epsilon}$ except on an event of
+probability $O(j^{-1-4\epsilon})$, by Theorem~\ref{adaptive}.
+The exceptional probabilities are summable. Apply Borel--Cantelli
+and use the nesting of the square matrices between dyadic sizes.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{windows}
+Dev Pratap Singh, \href{Windows.pdf}{How long can a linear rule predict every sign?},
+companion research draft.
+\end{thebibliography}
+\end{document}

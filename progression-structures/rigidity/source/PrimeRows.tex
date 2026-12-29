@@ -1,0 +1,307 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Prime rows of a single word}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\A}{\mathcal A}
+\newcommand{\PP}{\mathcal P}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Prime rows]{Prime rows of a single word and rules reading prime factors in order}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Read a sign word in rows, each row taking one arbitrary residue
+class at a prime step. Under a square-root bound for progression sums,
+some fixed finite list of prime steps forces the rows to resist
+approximation by matrices of small relative rank. One can select
+that list from a prescribed sequence using only boundedly many trials.
+As a consequence these words have vanishing correlation with bounded
+outputs of fixed-size matrix products reading the prime factorization
+from left to right. The matrices need not commute.
+\end{abstract}
+\maketitle
+
+\section{A test on rows}
+
+As in \cite{rational}, a complex word $x=(x_1,\ldots,x_N)$ is
+admissible if $|x_n|\le1$ and its sum on every internal progression
+of step $d$ has modulus at most $C\sqrt d$, with $C$ fixed.
+Extend it by zero to $\Z$. Group a finite set $\PP$ of primes into
+disjoint nonempty batches $B$, with $\max B\le2\min B$ in each.
+Write
+\[
+ \Lambda_B=\sum_{p\in B}1/p,\qquad
+ \Lambda=\sum_B\Lambda_B,\qquad
+ M_B=\lceil N/\min B\rceil.
+\]
+Assume $\Lambda\ge1$. Choose \emph{any} $1\le r_p\le p$ and make
+a matrix of rows for each batch, padded at the end with zeroes,
+\[
+               X_B(p,j)=x_{r_p+pj},\qquad p\in B,\quad 0\le j<M_B .
+\]
+Given a test matrix $V_B$ of the same size with $|V_B(p,j)|\le1$,
+define
+\[
+  R=\frac1\Lambda\sum_B\Lambda_B\frac{\operatorname{rank}V_B}{|B|},
+  \qquad
+  A=\frac{1}{N\Lambda}
+        \sum_B\sum_{p\in B}\left|\sum_{j<M_B}
+                         X_B(p,j)\overline{V_B(p,j)}\right| .
+\]
+
+\begin{theorem}\label{rows}
+Prescribe any sequence of such lists with batches, the smallest
+prime tending to infinity. For every $\epsilon>0$ there exist
+$J,N_0$ such that for every admissible word of length $N\ge N_0$
+at least one of the first $J$ lists has
+\[
+                             A\le\sqrt{2R}+\epsilon
+\]
+simultaneously for all choices of the residues and test matrices.
+On that same list, whenever the test rows are zero on the padding
+we have the stronger estimate
+\[
+                        A\le\sqrt{2R/(1+R)}+\epsilon .
+\]
+\end{theorem}
+
+For real sign words take $V_B$ to be sign guesses on each occupied
+part of a row, with arbitrary bounded entries on the padding.
+For example if $R\le1/32$, the fraction of agreements over all
+occupied entries is at most $5/8+\epsilon$ after enlarging $N_0$,
+using that the number of entries counted with multiplicity is
+$N\Lambda+O_{\PP}(1)$. Taking $V_B=X_B$ gives
+$R\ge 1-o(1)$ as $\epsilon$ decreases and the word-length
+threshold increases. Thus the zero-padded row matrices themselves
+must have almost full relative rank in this weighted average. No assumption is made on how many different
+admissible words of the given length there are.
+
+\begin{proof}
+If the theorem fails, take a sequence of words with $N\to\infty$
+failing respectively on all the first $1,2,3,\ldots$ lists.
+Pass to a weak limit $\mu$ of $N^{-1}|\widehat x|^2dt$ on $\T$.
+As in \cite[final section]{rational} this finite measure satisfies
+the inverse-square moment bound.
+For a small $\eta>0$ choose a compact set $E$ of irrational
+frequencies losing at most $\eta^2$ of its mass, such that only
+finitely many rational affine maps carry any point of $E$ into
+$E$. This is the finite-return corollary of \cite{rational},
+with the empty set allowed if $\mu=0$. Fix one prescribed
+list with all primes sufficiently large that on $E$ the maps
+$\theta\mapsto p\theta$ are injective modulo one and have disjoint
+images for different $p$. These properties persist on an open
+neighbourhood. Choose a smooth cutoff $\psi$ supported in it,
+with $0\le\psi\le1$ and $\psi=1$ on $E$. With
+$\widehat y=\psi\widehat x$ we have
+\[
+        \|y\|_2\le\sqrt N,\qquad
+        \limsup_{N\to\infty} N^{-1/2}\|x-y\|_2\le\eta.
+\]
+For every choice of the offsets, the full rows
+$Y_p=(y_{r_p+pj})_{j\in\Z}$ are mutually orthogonal and have
+squared norms $\|y\|_2^2/p$, by the dilation identity in
+\cite{rational} applied separately to the translates of $y$.
+
+The error on replacing all the $X$ entries in the sum by $Y$
+entries, before division by $N\Lambda$, is at most
+\[
+   \sum_{n=1}^N |x_n-y_n|\,\omega(n)+o(N),
+   \qquad \omega(n)=\sum_{p\in\PP}\mathbf1_{n\equiv r_p\bmod p}.
+\]
+Indeed the finitely many padded rows cost $O_{\PP,\psi}(\sqrt N)$
+since the $\ell^2$ norm of $y$ outside $[1,N]$ is $O_\psi(1)$
+by rapid decay of the convolution kernel. By pairwise coprimality
+and counting residue classes,
+$\sum_{n\le N}\omega(n)^2\le N(\Lambda^2+\Lambda)+O_\PP(1)$
+uniformly in the offsets. Cauchy--Schwarz thus costs at most
+$\sqrt2\,\eta+o(1)$ after normalization.
+
+In each batch project in $\ell^2(\Z)$ onto the span of the
+zero-extended rows of $V_B$. Call this projection $P_B$.
+Bessel's inequality for the normalized full $Y$ rows gives
+\[
+        \sum_{p\in B} p\|P_B Y_p\|_2^2
+                                    \le N\operatorname{rank}V_B ,
+\]
+also valid if $y=0$. Thus by Cauchy--Schwarz the batch contributes
+at most
+\[
+  \sqrt{N\operatorname{rank}V_B}\sqrt{M_B\Lambda_B}
+   \le N\Lambda_B\sqrt{2\operatorname{rank}V_B/|B|}+O_\PP(1),
+\]
+using $|B|\le 2\min(B)\Lambda_B$. Sum by concavity of the
+square root.
+
+For the sharper bound put $a_p=p\|P_B Y_p\|_2^2/N$, so
+$0\le a_p\le1$ and $\sum_{p\in B}a_p\le r_B=\operatorname{rank}V_B$.
+The zero-padded test row has norm at most $\sqrt{N/p+1}$,
+so the batch now contributes at most
+$N\sum_{p\in B}\sqrt{a_p}/p+O_{\PP}(1)$.
+If $h_B=\sum_{p\in B}a_p/p$, then
+\[
+       h_B\le r_B/\min B,\qquad
+       \Lambda_B-h_B\ge (|B|-r_B)/(2\min B).
+\]
+Consequently $h_B/\Lambda_B\le 2r_B/(|B|+r_B)$.
+Apply Cauchy--Schwarz with weights $1/p$ and then concavity
+of $x\mapsto\sqrt{2x/(1+x)}$ on $[0,1]$ across batches.
+With $\sqrt2\,\eta<\epsilon$ both conclusions now hold for
+all sufficiently long words of the chosen subsequence, a contradiction.
+\end{proof}
+
+
+\section{Reading the factors in increasing order}
+
+Fix an integer $r\ge1$. For each prime $p$ and exponent $a\ge1$
+choose a complex $r$ by $r$ matrix $M_{p,a}$.
+Let $u,v$ be a row and a column of the corresponding size.
+Define
+\[
+              f(n)=u\!\!\prod_{\substack{p^a\parallel n\\a\ge1}}
+                              M_{p,a}\ v
+\]
+in increasing order of the primes, with empty product the identity.
+Assume only $|f(n)|\le1$ for all $n\ge1$. In particular the
+matrices may fail to commute and need not have bounded norms.
+
+\begin{corollary}\label{matrix}
+For every fixed matrix size $r$ and admissibility constant $C$,
+\[
+      \lim_{N\to\infty}
+          \sup_{x,f}\frac1N\left|\sum_{n=1}^N x_n f(n)\right|=0 ,
+\]
+where $x$ ranges over admissible words and $f$ over the rules above.
+\end{corollary}
+
+In particular the rule can be a finite-state machine which receives
+the successive pairs $(p,a)$ in order and returns a bounded output
+depending on the final state. The state transitions may depend on the
+actual prime and its exponent. For instance one may test whether two
+consecutive distinct prime divisors in sorted order are both from
+an arbitrary set of primes. The rule may change with the word, subject
+only to the fixed state bound.
+
+\begin{proof}
+Fix a batch size $K$ and threshold $L\ge1$. Group consecutive primes
+above a dyadic cutoff $P$ in batches of exactly $K$, starting over
+in each dyadic interval $[2^j,2^{j+1})$. Discard fewer than $K$
+primes left at the end of each interval. This discards finite
+reciprocal mass. Take finitely many batches with total
+$\Lambda\ge L$. Repeat for $P$ tending to infinity, with
+$K/P\le1/L$ throughout, giving the prescribed lists for
+Theorem~\ref{rows}.
+
+Fix one of these lists for which the bound of the theorem holds on
+the given word. Use $r_p=p$, writing $m=j+1$ for the column index.
+Set $V_B(p,j)=\overline{f(pm)}$ if $m$ is coprime to all primes in
+$B$ and zero otherwise. For the nonzero columns the row dependence
+is linear in the entries of $\overline{M_{p,1}}$. Indeed
+all prime factors of $m$ lie strictly below or strictly above
+the batch, so their matrix products on either side are independent
+of $p\in B$. Thus $\operatorname{rank}V_B\le r^2$.
+
+Counting multiples as in the usual prime-divisor argument gives,
+with $\omega(n)=\sum_{p\in\PP}\mathbf1_{p\mid n}$,
+\[
+ \left|\sum_{n\le N}(\omega(n)-\Lambda)x_nf(n)\right|
+                     \le N\sqrt{\Lambda+o(1)}.
+\]
+Dropping all terms $n=pm$ for which $m$ has a prime divisor in
+the same batch as $p$ costs at most
+\[
+            N\sum_B \Lambda_B^2 \le N\Lambda K/P .
+\]
+The remaining sum has modulus at most $N\Lambda A$.
+It follows that
+\[
+     \frac1N\left|\sum_{n=1}^Nx_n f(n)\right|
+       \le L^{-1/2}+L^{-1}+\sqrt{2}\,r/\sqrt K+\epsilon+o(1).
+\]
+Only finitely many lists are needed for fixed $K,L,\epsilon,C$,
+so all counting errors tend to zero uniformly over those choices.
+Take the limit superior, then let $K,L$ grow and $\epsilon$ decrease.
+\end{proof}
+
+
+\section{The Gram matrix of all the rows at once}
+
+For signs we obtain a stronger property, without grouping the
+primes at all. On $\ell^2(\Z)$ define a unit-scale row
+\[
+      Z_p=\sqrt{p/N}\,(x_{r_p+pj})_{j\in\Z},
+                 \qquad 1\le r_p\le p.
+\]
+
+\begin{corollary}\label{orthogonal}
+For any prescribed sequence of finite prime lists with smallest
+prime tending to infinity and reciprocal mass $\Lambda\ge1$,
+and every $\epsilon>0$, there are $J,N_0$ such that each
+admissible sign word of length $N\ge N_0$ admits a list among
+the first $J$ with the following property. Simultaneously for
+every choice of offsets one can find an orthonormal family $e_p$
+in $\ell^2(\Z)$ with
+\[
+     \frac1\Lambda\sum_{p\in\PP}\frac{\|Z_p-e_p\|_2^2}{p}
+                         \le\epsilon .
+\]
+In particular let $G_{pq}=\langle Z_p,Z_q\rangle$ and let $D$
+be the diagonal matrix with entries $1/(p\Lambda)$. Then
+\[
+     \|D^{1/2}(G-I)D^{1/2}\|_{\rm tr}
+        \le (2+\epsilon)\sqrt\epsilon .
+\]
+Here $\|\cdot\|_{\rm tr}$ is the sum of singular values. The list
+may also be required to pass Theorem~\ref{rows} with the same
+$\epsilon$ under any prescribed grouping as in that theorem.
+\end{corollary}
+
+\begin{proof}
+Use exactly the contradiction sequence and cutoff from
+Theorem~\ref{rows}, now with sign words. The full rows $Y_p$
+are mutually orthogonal. Set $W_p=\sqrt{p/N}\,Y_p$.
+Their common norm is $\alpha=\|y\|_2/\sqrt N\in[1-\eta-o(1),1]$.
+Since $\|Z_p\|_2^2=1+O_{\PP}(N^{-1})$,
+\begin{align*}
+ \sum_{p\in\PP}\frac{\|Z_p-W_p\|_2^2}{p}
+    &= \sum_{p\in\PP}
+       \frac{\alpha^2-\|Z_p\|_2^2+
+               2\Re\langle Z_p,Z_p-W_p\rangle}{p}\\
+    &\le o(1)+\frac2N\sum_{n=1}^N|x_n-y_n|\omega(n)\\
+    &\le (2\sqrt2\,\eta+o(1))\Lambda .
+\end{align*}
+The second line uses the actual signs in $Z_p$. Taking
+$e_p=W_p/\alpha$ and shrinking $\eta$ proves the first assertion.
+For the trace bound use the operators $A,B$ whose columns are
+$Z_p/\sqrt{p\Lambda}$ and $e_p/\sqrt{p\Lambda}$ respectively,
+with the convention that $A^*A=D^{1/2}G D^{1/2}$.
+Then $\|A-B\|_{\rm HS}\le\sqrt\epsilon$,
+$\|A\|_{\rm HS}=1+o(1)$ and $\|B\|_{\rm HS}=1$.
+Expand the difference of their Gram matrices and use
+Cauchy--Schwarz for the product of two Hilbert--Schmidt operators.
+Increase $N_0$ if necessary, since there are only finitely many
+lists to consider. The same choice of small $\eta$ makes the
+earlier rank test valid simultaneously.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\bibitem{rational} Dev Pratap Singh,
+\href{Rational.pdf}{All prime dilations of a square-root word},
+companion research draft.
+\end{thebibliography}
+\end{document}

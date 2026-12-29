@@ -1,0 +1,717 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The price of entropy near its maximum in progression discrepancy}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{D_{\rm KL}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Entropy near its maximum]{The price of entropy near its maximum\\ in progression discrepancy}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+For an arbitrary summable reciprocal-square envelope, the loss
+needed to achieve entropy within $\epsilon$ of full entropy is
+at most $\epsilon^{-1/2}$ times a power of a logarithm.
+Already one step requires a factor of order $\epsilon^{-1/2}$.
+We use an information bound for a sorting argument and count
+the outputs of a biased rounding procedure. A second-order change
+to a running-sum filter controls the total cost of these biases. A matching lower bound for the two budgets used in this method follows from the maxima of eight subintervals.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+For a two-sided signing $x$ define
+\[
+ D_x(d)=\sup_{a\in\Z,\ k\ge1}\left|\sum_{j=0}^{k-1}x_{a+jd}\right|.
+\]
+The entropy of a nonempty closed, shift-invariant family of signings
+is $\lim_N N^{-1}\log p(N)$ where $p(N)$ counts its distinct words
+of length $N$. Use natural logarithms. For $0<\epsilon\le1/2$ let
+$K(\epsilon)$ be the infimum of the constants $K$ such that for every
+nonempty $E\subseteq\N$ and every positive $g$ on $E$ with
+$S=\sum_{d\in E}g(d)^{-2}<\infty$ there is such a family of entropy
+at least $\log 2-\epsilon$ satisfying
+\[
+                   D_x(d)\le K\sqrt S g(d)\qquad(d\in E)
+\]
+for all its members.
+\begin{theorem}\label{main}
+With absolute constants,
+\[
+      \epsilon^{-1/2}\ll K(\epsilon)
+         \ll\epsilon^{-1/2}\big(\log(2/\epsilon)\big)^{3/2}.
+\]
+\end{theorem}
+
+Korsky's reciprocal-square theorem \cite{korsky} gives one signing,
+and Davis \cite{davis} gives positive entropy for some absolute $K$.
+The block argument of \cite{high} gives all entropy rates strictly
+below $\log 2$. Our purpose is quantitative control as that rate rises.
+The question of a single signing with $D_x(d)=O(\sqrt d)$ over all
+steps remains open. Its envelope is outside this theorem.
+
+For the lower bound take $E=\{1\}$, $g(1)=1$. Necessarily $K\ge1$.
+For $L=\lceil 2K^2\rceil+1$ independent signs their sum $W$ satisfies
+$\E W^2=L$ and $\E W^4\le3L^2$. Cauchy--Schwarz gives
+$\PP(|W|\ge\sqrt{L/2})\ge1/12$. Thus the fraction of acceptable
+length-$N$ words is at most $(11/12)^{\lfloor N/L\rfloor}$ by
+testing disjoint blocks. The claimed lower bound follows.
+
+\section{Geometry of one block}\label{geometry}
+
+In this section $m$ is the block dimension. We need uniform
+constants even for large $m$. For each positive integer $r$ let
+$s_1,\ldots,s_J$ be the list in $\R^m$ of all sums of $r^2$ sign
+vectors divided by $r$, with repetitions. The uniform law on the
+list tends to standard Gaussian at fixed $m$, and every unit
+projection has left tail at $-t$ bounded by $\exp(-t^2/2)$ for
+$t>0$, by the exponential moment estimate for signs.
+
+For each $j$ let $h_j$ be a convex combination of support functions
+\[
+              h_{S_j}(v)=\max_{i\in S_j}v\cdot s_i,
+                       \qquad |S_j|\ge j.
+\]
+For a probability vector $\beta$ on $1,\dots,J$ put
+$h(v)=\sum_j\beta_jh_j(v)$, the support function of a nonempty compact convex
+set $C$. Use $\KL(\beta\|u_J)=\sum_j\beta_j\log(J\beta_j)$ for
+relative entropy against the uniform distribution.
+
+\begin{lemma}\label{block}
+There exist absolute constants $\lambda>0,\kappa>0,p_0>0$ such
+that, for every $m$, all sufficiently large $r$ depending only on
+$m$, and $\KL(\beta\|u_J)\le\kappa$,
+\[
+                       \PP(\xi\in\lambda C)\ge p_0
+\]
+for each random vector $\xi=(\xi_1,\dots,\xi_m)$ whose coordinates
+are martingale differences, satisfy $|\xi_i|\le2$ and have
+conditional second moments at least $1/2$.
+\end{lemma}
+
+We give the details controlling the full sphere of directions. Let
+$G$ be standard normal in $\R^m$. For any $L$-Lipschitz functional
+$Z(G)$,
+\begin{equation}\label{gausstail}
+   \PP(Z\le\E Z-t)\le\exp(-2t^2/(\pi^2 L^2))\qquad(t>0).
+\end{equation}
+For a smooth functional, use an independent $G'$ and interpolate
+along $G\cos\theta+G'\sin\theta$, $0\le\theta\le\pi/2$.
+At each point the velocity is an independent standard Gaussian.
+Jensen estimates the exponential moment of $Z(G')-Z(G)$ by
+the average exponential moment of $\pi/2$ times the directional
+derivative, at most $\exp(s^2\pi^2L^2/8)$ at parameter $s$.
+Jensen again allows replacement of $Z(G')$ by its mean.
+Optimize in $s$ and use smooth approximation for general Lipschitz
+functions.
+
+Fix a nonempty compact set $A$ of unit vectors and continuous
+$b:A\to[1,\infty)$. Fix a vector $v$ with norm at most one. Put
+\[
+                 Z_j(G)=\sup_{t\in A}
+                   \frac{G\cdot(t-v)-h_j(t)}{b(t)} .
+\]
+For now suppose each $h_j$ comes from one subset.
+For any $\eta>0$ choose $r$ sufficiently large at fixed $m$
+to couple a uniform entry $Y$ of the list with $G$ so that
+$\PP(\|G-Y\|>\eta)\le\eta$. This follows from the central limit
+theorem and weak convergence. Write $p=j/J$.
+On an event of probability at least $p-\eta$,
+\[
+                \sup_{t\in A}\frac{G\cdot t-h_j(t)}{b(t)}
+                          \le\eta .
+\]
+The supremum here is 1-Lipschitz. When $p>2\eta$,
+\eqref{gausstail} bounds its mean above by
+$\eta+O(\sqrt{\log(2/p)})$.
+For $p\le2\eta$, take $\eta\le e^{-m}/2$ and use instead
+$h_j(t)\ge-\sqrt{2\log(1/p)}$ and $\E\|G\|\le\sqrt m$.
+Since $\E|G\cdot v|\le1$, we get in both cases
+\begin{equation}\label{rough}
+                    \E Z_j\le C_1\sqrt{\log(e/p)}
+\end{equation}
+with an absolute constant. Convexity in the support data gives
+the same bound for mixtures.
+
+There is a stronger estimate for $b\equiv1$ when $v$ is unit,
+$A\subseteq\{t:\|t-v\|\le d\}$ and $d$ is small. For pure subsets,
+$Z_j$ has Lipschitz constant at most $d$, and
+$Z_j+G\cdot v\le\eta$ with probability at least $p-\eta$.
+For $p\ge3\eta$, exclude a further probability $\eta$ using
+\eqref{gausstail} for $Z_j$ itself to get
+\begin{equation}\label{fine}
+        \E Z_j\le\eta+O(d\sqrt{\log(1/\eta)})
+                       -\Phi^{-1}(p-2\eta),
+\end{equation}
+where $\Phi$ is the standard normal distribution function. The same
+holds for mixtures. In this bound $\eta$ can be fixed independently
+of $m$ and $r$ by taking $r$ sufficiently large for both couplings.
+
+
+
+For arbitrary unit $t,u$ one also has, for $p\ge3\eta$,
+\begin{equation}\label{pair}
+          \frac{h_j(t)+h_j(u)}2
+              \ge Q_{t,u}(p-2\eta)-\eta,
+\end{equation}
+where $Q_{t,u}$ is the quantile function of
+$\max(t\cdot G,u\cdot G)$. For pure subsets
+$G\cdot t\le h_j(t)+\eta$, $G\cdot u\le h_j(u)+\eta$
+holds jointly with probability at least $p-\eta$.
+Averaging the two thresholds can only increase this probability.
+Indeed the half-sum and half-difference of the two projections are
+independent, so after conditioning on the half-sum we are centring an
+interval under a symmetric Gaussian law. This proves~\eqref{pair}
+and convex combinations preserve it. As in \cite{high},
+\[
+                   \int_0^1 Q_{t,u}(x)\,dx
+                              =\|t-u\|/\sqrt{2\pi}.
+\]
+
+Here is the averaging detail for these bounds. When $\KL(\beta\|u_J)\le
+\kappa\le1$, the entropy inequality gives
+\[
+   \sum_j\beta_j\log(eJ/j)
+     \le 2\kappa+2\log\left(J^{-1}\sum_{j=1}^J(eJ/j)^{1/2}\right)
+     \ll1 .
+\]
+This is Jensen applied with weights $\beta_j$.
+Also $\|\beta-u_J\|_1\le\sqrt{2\kappa}$ by Pinsker's inequality.
+Thus the terms $p<3\eta$ contribute at most
+$O((\eta+\sqrt\kappa)^{1/2})$ to the averaged upper bound
+\eqref{rough} or to the potential negative part in~\eqref{pair},
+by Cauchy--Schwarz. On $p\ge3\eta$ the shifted quantiles in
+\eqref{fine} and \eqref{pair} have magnitude
+$O(\sqrt{\log(1/\eta)})$ by the scalar Gaussian tails.
+There the uniform average approximates the integral from $\eta$
+to $1-2\eta$, with error $O(\sqrt{\log(1/\eta)}/J)$ by monotonicity.
+The omitted quantile integrals have size $O(\sqrt\eta)$ using
+their bounded second moments. Passing to $\beta$ costs at most
+$O(\sqrt{\kappa\log(1/\eta)})$.
+
+It follows that for every $\tau>0$ one can fix $d>0$ small,
+then $\kappa$ small and $r$ sufficiently large at fixed $m$, so that
+\begin{align}
+     h(t)+h(u)&\ge 2\|t-u\|/\sqrt{2\pi}-\tau,\label{avgpair}\\
+     \E\sup_{t\in A}(G\cdot(t-v)-h(t))&\le\tau
+       \quad\text{if $\|v\|=1$, $A\subseteq\{\|t-v\|\le d\}$},\label{local}\\
+     \E\sup_{t\in A}\frac{G\cdot t-h(t)}{b(t)}&\le C_2
+                         \quad\text{for arbitrary $A,b$ as above.}\label{global}
+\end{align}
+Indeed choose the fixed $\eta$ for \eqref{fine} and \eqref{pair}
+first, then take $d$ small enough. Each supremum with $h$ is at
+most the corresponding weighted sum of suprema.
+We may demand any smaller error in \eqref{avgpair} after fixing $d$,
+using a new coupling with smaller $\eta$.
+
+\begin{proof}[Proof of Lemma~\ref{block}]
+For every convex function $F$ of at most polynomial growth,
+\[
+                          \E F(\xi)\le \E F(C_3G)
+\]
+with $C_3=2/\E|G_1|$. Indeed, starting at the last coordinate,
+conditional convexity allows replacement by an independent uniform
+sign times two. Independent symmetric signs times two are in turn
+conditional means of $C_3G$ given the signs. For every unit $v$ the
+projection $X=v\cdot\xi$ has mean zero, second moment at least $1/2$
+by the martingale property, and fourth moment at most $3C_3^4$.
+There are absolute $c,p_*>0$ such that
+$\PP(X\le-c)\ge p_*$. Indeed
+$(\E X^2)^3\le(\E|X|)^2\E X^4$ gives a positive lower bound on the
+mean of the negative part, so Cauchy--Schwarz after dropping the
+portion below a small threshold suffices.
+
+Choose $\tau$ sufficiently small in terms of these constants.
+Fix the resulting $d$ and then an absolute $a>0$ with
+$a<\min(\tau,d/10)$. Require the error in~\eqref{avgpair} to be
+less than $a$. The set $A=\{t:\|t\|=1,\ h(t)\le a\}$, if nonempty,
+has diameter at most $d$ by~\eqref{avgpair}. Fix $v\in A$.
+Equation~\eqref{local} gives
+\[
+ \E\sup_{t\in A}\xi\cdot(t-v)\le C_3(\tau+a).
+\]
+This supremum is nonnegative. Thus except on an event of probability
+at most $p_*/4$ it is less than $c/2$, taking $\tau$ sufficiently
+small. On $A'=\{t:\|t\|=1,\ h(t)\ge a\}$, use~\eqref{global}
+with $b(t)=h(t)/a$, giving
+\[
+             \E\sup_{t\in A'} \xi\cdot t/h(t)\le C_3(C_2/a+1).
+\]
+The expectation of the positive part is bounded by this plus
+$C_3/a$, by retaining any one direction to control the negative part.
+Take an integer $\lambda$ so large that the probability of exceeding $\lambda$
+is less than $p_*/4$. Empty sets impose no test.
+Finally, with $d,a,\lambda$ fixed, take the error in~\eqref{avgpair}
+smaller than $c/(2\lambda)$ as well. Thus $\lambda h(t)\ge -c/4$
+everywhere. On $v\cdot\xi\le-c$, outside the two exceptional events,
+we have $\xi\cdot t\le\lambda h(t)$ on both $A$ and $A'$.
+If $A$ is empty use just the far test. Separation proves the lemma
+with $p_0=p_*/2$.
+\end{proof}
+
+\section{A splitting lemma with many outputs}
+For a finitely supported probability $F$ of mean $\mu$ and linear map
+$A:\R^m\to\R^l$, write $I(F,A)$ for the mutual information of
+the uniform list index $i$ and $Z-\lambda A s_i$, where $Z$ has
+law $F$ independently. Use the constants and list from Lemma~\ref{block}.
+
+Suppose $u_1,\dots,u_N\in\R^l$, where $N$ is divisible by $m$.
+Each consecutive block of $m$ directions gives a map $A$ by using
+them as columns. Assume $I(F,A)\le\kappa$ for all these maps.
+Prescribe shifts $|q_j|\le1/4$ depending arbitrarily on all
+preceding signs. Let $v_j$ be the random signs drawn successively with
+$\PP(v_j=\epsilon\mid v_1,\dots,v_{j-1})=(1-\epsilon q_j)/2$
+for $\epsilon=\pm1$. We claim
+\begin{equation}\label{split}
+  \PP\left(\mu+\sum_{j=1}^N(q_j+v_j)u_j\in
+                    \operatorname{conv}\operatorname{supp} F\right)
+                      \ge p_0^{N/m}.
+\end{equation}
+
+Induct on the number of blocks. For the last block with map $A$,
+at each $z$ sort the $J$ entries $F(z+\lambda A s_i)$ in
+decreasing order and place their $j$th largest value divided by
+$J$ at $(z,e_j)$, using the standard basis of $\R^J$.
+This enlarged law $F'$ has mean $(\mu,\beta)$ by symmetry.
+The distribution $\beta$ of the rank is within relative entropy
+$\kappa$ of uniform. Indeed if we record $Z-\lambda A s_i$
+together with $i$, then sorting the conditional indices at each
+$z$ preserves their entropy. Averaging their sorted distributions
+can only increase entropy by concavity. Thus
+$\log J-H(\beta)\le I(F,A)$.
+
+For each earlier block map $B$ the new map $(B,0)$ satisfies
+$I(F',(B,0))\le I(F,B)$. Here are details. The original channel
+for $B$ may equally record $Z-\lambda B s_i-\lambda A s_k$
+together with an independent uniform $k$. Its mutual information
+about $i$ is unchanged. At each fixed output position, the vector
+of masses over $k$, for each input $i$, is merely permuted by the
+sorting. Each conditional entropy is therefore unchanged. The
+mixture over $i$ of these sorted vectors majorizes the original
+mixture, since the $j$ largest entries of a sum total at most the
+sum of the corresponding largest-$j$ totals. The unconditional
+output entropy can only decrease by concavity under majorization.
+The sorted channel has precisely the enlarged law for the earlier
+block, which proves the assertion.
+
+By induction on $F'$, with the stated probability for the preceding
+blocks, the earlier point $(w,\beta)$ is a convex combination of
+enlarged support points. From each point $(z,e_j)$ used in it,
+at least $j$ displacements $\lambda A s_i$ lead back to the
+original support. Use the corresponding convex combination of
+support functions on the indices $i$ of those displacements,
+with the same weights as the representation of $(w,\beta)$.
+It defines a compact convex $C$ as in Lemma~\ref{block},
+with $w+\lambda A C$ contained in the original convex hull.
+The conditional last block $(q_j+v_j)$ meets the hypotheses of
+Lemma~\ref{block}, giving probability at least $p_0$ for completion.
+This proves~\eqref{split}.
+
+Here and below $H$ of a discrete law denotes its Shannon entropy.
+All uses of entropy in the sorting argument concern finite distributions.
+
+
+
+\section{Rounding in a convex body}
+
+We use a probabilistic form of the translation criterion of
+Korsky \cite[Section 3]{korsky}. A compact convex body $\mathcal K$
+in $\R^N$ carries a symmetric density $f$, with square root having
+square-integrable weak first derivatives. Suppose
+\begin{equation}\label{fisher}
+                 \|\partial_j\sqrt f\|_2^2\le c_4/m
+                         \qquad(1\le j\le N),
+\end{equation}
+for sufficiently small absolute $c_4$. For coordinate directions and
+the sign law above,
+\begin{equation}\label{continuous}
+                  \PP(q+v\in\mathcal K)\ge p_0^{N/m}.
+\end{equation}
+
+To verify this, round the density to a symmetric mesh of width
+$\omega$ tending to zero through reciprocal integers chosen so that
+all the displacements by the fixed list are on the mesh. Write $F$
+for the resulting discrete law. For each block expose its input as
+$m r^2$ independent bits, using the list of Section~\ref{geometry}.
+By the entropy chain rule the mutual information with the output is
+at most the sum, over the bits, of the mutual information of that
+bit with the output conditional on every other bit. Indeed the bits
+are independent and extra conditioning decreases conditional entropy.
+At a single bit the two output laws are translates by $2\lambda/r$
+in one coordinate. If the laws have masses $a,b$ at some output, the
+corresponding information term is
+\[
+ \tfrac12\left(a\log\frac{2a}{a+b}
+                      +b\log\frac{2b}{a+b}\right)
+          \le\frac{(a-b)^2}{2(a+b)}
+          \le(\sqrt a-\sqrt b)^2
+\]
+by $\log t\le t-1$ and continuity at zero. Summation gives at most
+the squared Hellinger distance in the convention without $1/2$.
+Rounding commutes almost surely with these mesh translations and
+does not increase this distance, by Cauchy--Schwarz on each cell.
+The fundamental theorem of calculus and Cauchy--Schwarz, or smooth
+approximation, give a bound
+$(2\lambda/r)^2\|\partial_j\sqrt f\|_2^2$ before rounding.
+Thus the block information is at most $4\lambda^2 c_4\le\kappa$.
+Apply~\eqref{split} to each mesh. The convex hull of its support is
+within $\sqrt N\omega$ of $\mathcal K$ and each sign string gives
+the same point on every mesh. This proves~\eqref{continuous}.
+
+Suppose also
+\[
+  \mathcal K\subseteq\{x:\|P x\|_\infty\le1/4,\
+                             \|P x\|_2^2\le N/m\}
+\]
+for a strictly lower triangular matrix $P$. Take $x=q+v$ with
+$q_j$ given by $(Px)_j$ clipped to $[-1/4,1/4]$.
+On success clipping has no effect, so $(I-P)x=v$.
+Under the biased sign law let $L(v)=\prod_j(1-q_jv_j)$ be its
+likelihood ratio to the fair law. Conditional on previous signs
+the mean of the next factor is $1+q_j^2$. Consequently
+\[
+       \E_{\rm biased} \left[L(v)\exp(-\textstyle\sum_j q_j^2)\right]
+                  \le 1.
+\]
+By Cauchy--Schwarz,
+\[
+ \PP_{\rm biased}(\text{success})^2\le
+ \PP_{\rm fair}(\text{success})\,
+        \E_{\rm biased}\big[\mathbf1_{\rm success}L(v)\big]
+ \le \PP_{\rm fair}(\text{success})e^{N/m}.
+\]
+At least $2^N\exp(-C_5N/m)$ distinct sign outputs therefore occur,
+with $C_5=1+2\log(1/p_0)$.
+
+\section{A density with an energy constraint}
+
+Here are conditions sufficient to construct such a body for given
+linear tests $|b\cdot x|\le1$ and matrix $P$. Let $Q$ be real
+symmetric positive definite and write $\Sigma=Q^{-1}$. The following
+hypotheses suffice with small absolute $c_6>0$ and large absolute $C_6$:
+\begin{align}
+ Q_{jj}+\sum_i P_{ij}^2+\sum_b b_j^2
+        \exp\!\big(-1/(8b^\top\Sigma b)\big)&\le c_6/m,
+                                                    \label{columns}\\
+              \tr(P\Sigma P^\top)&\le N/(C_6 m). \label{energy}
+\end{align}
+Zero rows are always omitted.
+
+For clarity we give the density argument, incorporating the extra
+energy constraint. Use the cutoff $h(t)$ equal to one on
+$|t|\le1/2$, equal to $\cos^2(\pi(|t|-1/2))$ on $1/2<|t|\le1$
+and zero elsewhere. Put $R=(N/m)^{1/2}\ge1$.
+Use the list $\mathcal L$ comprising the $b$, rows of $4P$, and
+$e_j/U$ for a sufficiently large box size $U$.
+Normalize the density
+\[
+        f(x)\propto \exp(-x^\top Qx/2)
+           h(\|Px\|_2/R)\prod_{a\in\mathcal L} h(a\cdot x).
+\]
+Its support is in the desired compact convex body, and all the factors
+are even and log-concave. Integration by parts as in
+\cite[equation (5)]{korsky} gives, with $\phi=-\log h$ on $(-1,1)$,
+\[
+ 4\|\partial_j\sqrt f\|_2^2
+  =Q_{jj}+\sum_{a\in\mathcal L} a_j^2\E_f\phi''(a\cdot x)
+                 +\E_f\partial_{jj}\phi(\|Px\|_2/R).
+\]
+This follows by integrating the second derivative of $f$ along lines
+in direction $j$. The cutoffs have continuous first derivatives
+vanishing at the outer endpoints, with bounded piecewise second
+derivatives. The radial cutoff is constant near the origin.
+Products of the cutoffs with the respective logarithmic second
+derivatives are bounded, so the identity is valid on the positive
+interior with the zero exterior ignored.
+
+After removing one linear cutoff the law of $a\cdot x$ is proportional
+to a centred normal density of variance $a^\top\Sigma a$ times an
+even log-concave function. Whiten by $Q^{1/2}$ and apply Pr\'ekopa's
+theorem to the other variables, as in \cite{korsky}. Thus
+$\E_f\phi''(a\cdot x)\le 2\pi^2\exp(-1/(8a^\top\Sigma a))$
+by comparing $1/2<|t|<1$ with $|t|\le1/2$ via translation by $1/2$
+towards zero and using $h\phi''=2\pi^2$ on the outer intervals.
+The same marginal argument after removing the radial cutoff implies
+that then the second moment of $\|Px\|_2$ is at most
+$\tr(P\Sigma P^\top)$, since reweighting by a decreasing function
+of the absolute value can only decrease a second moment.
+By \eqref{energy}, restoring the radial cutoff retains at least half
+the mass. For $0\le t<1$ both $h(t)\phi''(t)$ and $h(t)\phi'(t)/t$
+are bounded by an absolute constant off the joins, with the latter
+taken as zero near zero. The Hessian formula for a radial function
+therefore gives
+\[
+             \E_f\partial_{jj}\phi(\|Px\|_2/R)
+                     \ll \|Pe_j\|_2^2/R^2 .
+\]
+Taking $U^{-2}\le c_6/m$ and using~\eqref{columns} now proves
+\eqref{fisher}.
+
+
+
+\section{A second-order filter and the progression tests}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+For an integer $m\ge2$, take a large multiple $N$ of $m$. Set
+\[
+ w_d=(S g(d)^2)^{-1}\quad(d\in E),\qquad
+ \alpha_d=\theta w_d/m,\qquad
+ G(z)=\prod_{d\in E,\ d\le N}
+       \frac{1-z^d}{1-(1-\alpha_d)z^d}.
+\]
+Here $\theta>0$ is a small absolute constant, so
+$\sum\alpha_d\le\theta/m$. We use the change
+\[
+               P(z)=(1-G(z))^2,\qquad T(z)=1-P(z)=G(z)(2-G(z)).
+\]
+As usual we identify these series with causal convolutions, and
+use the same notation $P$ for the strictly lower triangular
+compression to the first $N$ coordinates. All boundary integrals
+below use normalized Haar measure on the unit circle. Each factor
+in $G$ is bounded by $(1-\alpha_d)^{-1/2}$ since
+$|1-rz|^2=(1-r)^2+r|1-z|^2$ on the circle. Thus
+$\|G\|_\infty\le e^{\theta/m}$, and every subproduct satisfies the
+same estimate. In particular
+\[
+     \int |P|=\int|1-G|^2\le e^{2\theta/m}-1\ll\theta/m,
+      \qquad \int |P|^2\ll\theta/m .
+\]
+The first estimate uses $G(0)=1$. Squaring the defect supplies
+the $L^1$ control at the same cost as the squared $L^2$ control.
+For each $d\in E$, $d\le N$, cancelling its numerator as in
+\cite{korsky} gives
+\begin{equation}\label{running}
+       \int\frac{|T(z)|^2}{|1-z^d|^2}\ll\alpha_d^{-1}.
+\end{equation}
+Indeed $2-G$ and the other factors are bounded, and
+$\int |1-(1-\alpha_d)z^d|^{-2}\le\alpha_d^{-1}$.
+
+Write $F:\C^N\to L^2(\T)$ for the Fourier isometry that maps
+$x$ to $\sum_{j=0}^{N-1}x_j z^j$. Let $Q$ be the compression
+through $F$ of multiplication by $\theta/m+|P|$. This is real
+symmetric by reflection symmetry. Its diagonal entries are
+$O(\theta/m)$, and $\Sigma=Q^{-1}\le (m/\theta)I$.
+The column norms squared of $P$ are at most $\int |P|^2$.
+In addition
+\[
+      P\Sigma P^\top\le F^* |P| F .
+\]
+Indeed for finite vectors $x,y$, the squared modulus of
+$\langle y,Px\rangle=\langle Fy,P(z)Fx\rangle$ is at most
+$\langle y,F^*|P|Fy\rangle\langle x,Qx\rangle$
+by weighted Cauchy--Schwarz. Take the supremum after division by
+$\langle x,Qx\rangle$. Taking traces yields
+$\tr(P\Sigma P^\top)\ll N\theta/m$. Thus for $\theta$ small the
+energy bound holds and the first two costs in~\eqref{columns} take
+at most half its budget.
+
+\paragraph{The progression rows.}
+Extend the input $x$ by zero off $[0,N)$ and retain the full output
+$y=Tx$. For each tested step $d$ let $p_n=\sum_{j\ge0}y_{n-jd}$
+and take $B$ the least power of two at least $\alpha_d^{-1}$.
+Use Korsky's dyadic partition on each residue class starting at
+its first nonnegative site, including full blocks of $B$ sites
+meeting $[0,N)$. Record the mean of $p_n$ on each block. Recursively
+split it and record half the difference of the means on the two
+halves, right minus left. At scale $s=B/2,B/4,\ldots,1$, this is
+the average on the right half of $(p_n-p_{n-sd})/2$.
+For each scale including $s=B$, write $A$ for the rows being
+recorded before normalization. We have
+\[
+                  \|A\|_2^2\ll s,\qquad \sum_A A_j^2\ll1
+                    \quad\text{for each column }j.
+\]
+At the root the impulse response has squared norm $O(B)$
+by~\eqref{running}. Otherwise the response is the convolution
+by $T$ of half the sum of $s$ distinct coordinate vectors and
+has squared norm $O(s)$ since $\|T\|_\infty=O(1)$.
+At each scale the rows are means over disjoint sets of $s$ sites
+of translates of this response. Convexity and Cauchy--Schwarz
+give the two estimates, respectively.
+
+Write $L=\log(2m)$ and impose the rows $b=A/t_s$ with
+\[
+ t_s=K\sqrt{BL}\ \min\{1,(ms/B)^{1/4}\},
+\]
+where $K$ is sufficiently large in terms of $\theta$ and absolute
+constants only. Their contribution to the last sum of
+\eqref{columns} at scale $s$ is at most
+\[
+         O\left(t_s^{-2}\exp(-c\theta t_s^2/(ms))\right) .
+\]
+There are $O(L)$ scales with $ms\ge B$, contributing in total
+$O(1/(K^2 B))$. For the finer scales put $r=B/(ms)>1$.
+They contribute at most a constant times
+\[
+        \frac1{K^2 BL}\sum_r \sqrt r\,
+                           \exp(-c\theta K^2 L\sqrt r)
+                    \ll\frac1{K^2 B}
+\]
+since $r$ doubles. Summing over $d$ costs $O(\theta/(K^2m))$.
+This meets~\eqref{columns}.
+
+We therefore obtain at least $2^N\exp(-C_5N/m)$ distinct outputs
+whose first $N$ entries are signs and which meet the indicated tests.
+Recovering $p_n$ for $0\le n<N$ needs just one signed row per
+scale. Hence
+\[
+   |p_n|\le\sum_s t_s\ll \sqrt{B}\,L^{3/2}
+                   \ll\sqrt{mS}\,g(d)\big(\log(2m)\big)^{3/2}.
+\]
+A progression sum is a difference of two such prefixes, allowing
+the empty prefix. Steps larger than $N$ only impose singleton
+bounds, automatic as $\sqrt S g(d)\ge1$.
+
+Finally choose $m=\max(2,\lceil C_5/\epsilon\rceil)$. Pass
+to a stationary limit as in \cite{davis}. For clarity, choose
+a uniform successful word of length $N$ and an independent
+uniform origin in it, extending arbitrarily outside. A weak
+subsequential limit along multiples of $m$ is stationary and
+supported on the required closed family. Its length-$l$ block
+entropy is at least $l(\log 2-\epsilon)$ for each fixed $l$.
+Indeed apply subadditivity to disjoint blocks of length $l$
+at each of the $l$ offsets with at most $2l$ boundary sites.
+Add the inequalities and use concavity over the uniform origins,
+losing at most $2l^2\log(2)/N$ in the block entropy.
+This proves the upper bound.
+\end{proof}
+
+
+
+\section{All the logarithmic loss is forced by these budgets}
+
+There is a limitation of the last approach even without a causality
+condition or a choice of filter. It is relevant already for $E=\{1\}$.
+The two budgets below are what gave the small information and the
+small likelihood-ratio cost, respectively. The following lower bound
+matches the scale of our construction under those budgets.
+
+\begin{theorem}\label{limitation}
+Let $N\ge m$. Let $X$ in $\R^N$ have a compactly supported density
+$f$ with $\sqrt f$ in the first Sobolev space. Let $Y$ be any random
+vector on the same probability space with almost surely every
+interval sum bounded by $K$ in absolute value. Suppose, for fixed $B>0$,
+\[
+  \sum_{j=1}^N\|\partial_j\sqrt f\|_2^2\le BN/m,\qquad
+  \E\|X-Y\|^2\le BN/m .
+\]
+Then for all sufficiently large $m$ depending on $B$,
+\[
+                           K\gg_B\sqrt m\,(\log m)^{3/2}.
+\]
+In particular take $Y=(I-P)X$ as above.
+\end{theorem}
+
+\begin{proof}
+Put $J=N^{-1}\sum_j\|\partial_j\sqrt f\|_2^2$ and
+$E_0=N^{-1}\E\|X-Y\|^2$. We prove the more general estimate
+\begin{equation}\label{trade}
+ K\ge\frac{L^{3/2}}{640\sqrt J}-2\cdot8^L\sqrt{E_0}
+ \qquad (L\ge1,\ 8^L\le N)
+\end{equation}
+for any integer $L$, without imposing the two upper bounds.
+Here $J>0$ since a nonzero compactly supported Sobolev function
+cannot have zero gradient. Use all complete consecutive
+blocks of length $8^L$, discarding a final fragment. They cover
+$D\ge N/2$ positions. Subdivide each into eight children and
+continue down to singletons. For an internal interval $I$ of
+length $s$ define $b_I$ to have values $8/s$ on children 1 and 8,
+values $-8/s$ on children 3 and 4, and zero elsewhere.
+These vectors are orthogonal since each totals zero and any
+larger intersecting vector is constant on its support.
+Their squared norms are $32/s$. Thus, putting
+$J_I=\|\partial_{b_I}\sqrt f\|_2^2$, Bessel's inequality gives
+\begin{equation}\label{bessel}
+          \sum_I |I| J_I \le32 NJ .
+\end{equation}
+
+Let $p_i=\sum_{j=1}^i X_j$ and $M_I=\max_{i\in I}p_i$.
+Write $I_j$ for child $j$ of $I$ and put $Z_I=M_{I_2}-M_{I_6}$.
+Translating $X$ by $t b_I$ translates $Z_I$ by $2t$ exactly,
+since the prefix displacements on these two children are constant.
+Write $a_I=\E|Z_I|$. Then
+\begin{equation}\label{osc}
+                  a_I\sqrt{J_I}\ge1/10 .
+\end{equation}
+Indeed $a_I>0$ by absolute continuity, since any equality of two
+different prefix sums lies in a hyperplane. The interval
+$[-4a_I,4a_I]$ has probability at least $3/4$, but at most $1/4$
+under translation with $t=5a_I$. Thus the total variation of the
+two laws of $X$ is at least $1/2$. It is at most $5a_I\sqrt{J_I}$
+by Cauchy--Schwarz applied to a difference of squares and the
+directional Sobolev translation bound. This gives~\eqref{osc}.
+
+We also have
+\[
+          M_I-\tfrac18\sum_{j=1}^8 M_{I_j}\ge |Z_I|/8 .
+\]
+Multiplying by $|I|$ and summing telescopes to a weighted sum over
+the root blocks $R$ of their maximum minus their mean. The range of
+$p_i$ in such a block is at most $K+\sum_{j\in R}|X_j-Y_j|$.
+Thus
+\[
+       \frac18\sum_I |I|a_I
+              \le DK+8^L\sqrt N\,(\E\|X-Y\|^2)^{1/2}
+              = DK+8^LN\sqrt{E_0}.
+\]
+On the other hand the internal nodes have total weight $DL$.
+By~\eqref{bessel}, \eqref{osc} and Jensen for the inverse square root,
+\[
+       \sum_I |I|a_I \ge \frac{DL}{10}
+                  \left(\frac{32NJ}{DL}\right)^{-1/2}.
+\]
+Combining and using $D\ge N/2$ yields~\eqref{trade}.
+Take $L=\lfloor\log_8 m\rfloor$ and use the two budgets.
+\end{proof}
+
+There is a substantial gap between the energy budget of this method
+and one that could permit $K=O(\sqrt m)$. Indeed if $J\le B/m$
+and $K\le A\sqrt m$, fix $L$ so that $L^{3/2}>640(A+1)\sqrt B$.
+Then~\eqref{trade} gives $E_0\ge m/(4\cdot 8^{2L})$ as soon as
+$N\ge8^L$. Even if $E_0=O(m^{1-\delta})$ for any fixed
+$0<\delta\le1$, the full logarithmic loss follows for $N\ge m$
+by taking $L=\lfloor(\delta/2)\log_8 m\rfloor$.
+
+The obstruction concerns a continuous distribution before rounding.
+For sign words themselves the extra logarithms at step one are
+avoidable. Indeed the symmetric walk on the integers $[-R,R]$
+killed on exiting has positive eigenvector
+$\cos(\pi j/(2R+2))$ with eigenvalue $\cos(\pi/(2R+2))$.
+Starting at zero, the survival probability through $N$ steps
+is at least that eigenvalue to power $N$, since the eigenvector
+is bounded above by one. All such paths give signs with interval
+sums bounded by $2R$, and they extend in both directions inside
+the same strip. This gives entropy at least $\log2-O(R^{-2})$.
+
+\begin{thebibliography}{9}
+\bibitem{davis} Cinna Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/entropy/}
+{The entropy threshold for progression discrepancy}.
+\bibitem{korsky} Samuel Korsky,
+\href{https://hexagonmath.org/pdf/2612.00414v1}
+{The Sharp Exponent for Arithmetic Progression Discrepancy},
+Sections 2--3.
+\bibitem{high} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/joint/HighEntropy.pdf}
+{Rounding with entropy arbitrarily near the maximum}.
+\end{thebibliography}
+\end{document}

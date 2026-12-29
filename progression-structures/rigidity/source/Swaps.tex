@@ -1,0 +1,575 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How many bits recover a sign after prime swaps?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Prime swaps]{How many bits recover a sign after prime swaps?}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Imagine seeing the prime factorization of a position in a sign word,
+except that some primes come in pairs and we cannot tell which
+exponent belongs to which prime. For words satisfying a square-root
+progression bound we give an exact threshold for prediction from these
+data. When the prediction advantage vanishes, we determine how much
+communication recovers it. The answer under a fixed bit limit is
+given by the distribution of conditional information. With an
+expected bit limit the answer is obtained by paying for the cheapest
+orientations first. For consecutive primes the two limits give a
+normal distribution and a piecewise linear function, respectively.
+\end{abstract}
+\maketitle
+
+\section{Withholding prime labels}
+
+Fix $C\ge1$. A word $x_1,\ldots,x_N$ is admissible if $|x_n|\le1$
+and the modulus of the sum on every internal arithmetic progression
+of step $d$ is at most $C\sqrt d$. We may also allow at most $u_N$
+cuts into consecutive admissible pieces for any fixed $u_N=o(N)$.
+All statements about prediction of signs assume $x_n\in\{-1,1\}$.
+As usual, these restrictions give no assertion that admissible sign
+words exist at arbitrarily large lengths.
+
+Fix disjoint prime pairs $(p_i,q_i)$ with $p_i<q_i$. In the first
+$j$ pairs, reveal the two exponents of $n$ without their order. Keep
+every other prime label and exponent. Let $\mathcal C_{j,N}$ denote
+the resulting partition of $1,\ldots,N$. For instance, with pairs
+$(2,3)$ and $(5,7)$ the four integers $20,28,45,63$ form one
+cell if $N\ge63$. Swapping the labels of $2$ and $3$ exchanges
+$2^2$ with $3^2$, and swapping $5$ and $7$ exchanges the other factors.
+
+\begin{theorem}\label{swap}
+Suppose $\sum_i1/q_i=\infty$. For every $j_N\to\infty$,
+\begin{equation}\label{cancel}
+ \sup_{x,f}\frac1N\sum_{A\in\mathcal C_{j_N,N}}
+                   \left|\sum_{n\in A}x_n f(n)\right|\to0,
+\end{equation}
+where $x$ ranges over the complex words above and $|f|\le1$ with
+$f(ab)=f(a)f(b)$ for coprime $a,b$.
+If $\sum_i1/q_i<\infty$, the displayed average has positive lower
+limit for every sequence of sign words, uniformly over all twists
+$|f|=1$, even without admissibility or multiplicativity.
+\end{theorem}
+
+For $f=1$ and signs, the best probability of guessing $x_n$ given
+the entire word and the revealed data for a uniform $n$ equals one
+half plus half the average in~\eqref{cancel} at this $x,f$. Choose
+the majority sign separately in each cell. The divergence condition
+holds, for instance, for consecutive primes paired from the beginning,
+by divergence of the reciprocal prime sum and $p_{i+1}>q_i$.
+
+\section{Paying to recover the missing labels}
+
+At level $j$ write $n=dm$ where $d$ contains exactly the prime powers
+from the first $j$ pairs and $m$ is coprime to them. Both players
+know $N$, the word, the pairs and the unordered exponents. Alice
+also knows $d$ and Bob knows $m$. The index $n$ is uniform on
+$\{1,\ldots,N\}$. After communicating in either direction Bob
+guesses the sign. The protocol is a binary tree with the next speaker
+or termination determined by the common data and transcript.
+Computations are unrestricted. Shared and private random coins are
+allowed, independent of the input. Protocols may depend on the word.
+
+Define advantage as twice the probability of success minus one, or
+equivalently the expected product of the target and guessed signs.
+Let $A_{N,j}(b)$ be the supremum of advantage with a worst-case limit
+of $b$ bits. Let $A^{\rm av}_{N,j}(b)$ denote the supremum with at
+most $b$ bits in expectation over both input and coins. Termination
+is required almost surely.
+
+Take independent geometric exponents $V_p$ for the primes in the first
+$j$ pairs, with $\Pr(V_p=a)=(1-1/p)p^{-a}$ for $a=0,1,\ldots$.
+Let $D=\prod_p p^{V_p}$ and let $B=B(D)$ be the set of values after
+swaps. The information in bits of the realized orientation is
+\[
+ I_j=I_j(D)=\log_2(Ds_B),\qquad s_B=\sum_{d\in B}1/d .
+\]
+Indeed its conditional probability given $B$ is $1/(Ds_B)$.
+Define a function of a nonnegative real budget $b$ by
+\[
+ F_j(b)=\sup\{\E g(D):0\le g\le1,\quad \E[g(D)I_j]\le b\}.
+\]
+This is the fraction of inputs one could afford if each orientation
+cost exactly its information. Taking the smallest costs first and
+randomizing at the boundary is optimal. To see this, if the budget
+is below the total cost, choose a cutoff $t$ where
+$\E[I_j\mathbf1_{I_j<t}]\le b\le\E[I_j\mathbf1_{I_j\le t}]$
+and spend the budget at or below $t$. Moving any spending above $t$
+cannot increase the mass purchased. At zero budget take all free
+inputs.
+
+For the communication results let the admissible sign words have
+lengths tending to infinity along a sequence on which
+\begin{equation}\label{weak}
+ \tau_N=\frac1N\left|\sum_{n=1}^N x_n e^{2\pi i nt}\right|^2dt
+                    \ \longrightarrow\ \tau
+         \quad\text{weakly on }\T=\R/\Z.
+\end{equation}
+Such a subsequence always exists. All inner limits below run along
+these lengths. We say a quantity tends to $a$ in the iterated limit
+if the limit as $j\to\infty$ of the limit superior as $N\to\infty$
+of its absolute difference from $a$ is zero.
+
+\begin{theorem}\label{coding}
+If $\sum_i1/q_i=\infty$, then
+\begin{align}
+ \lim_{j\to\infty}\limsup_{N\to\infty}
+     \sup_{b\in\Z_{\ge0}}\big|A_{N,j}(b)-\Pr(I_j\le b)\big|&=0,\label{fixed}\\
+ \lim_{j\to\infty}\limsup_{N\to\infty}
+     \sup_{b\in\R_{\ge0}}\big|A^{\rm av}_{N,j}(b)-F_j(b)\big|&=0.
+     \label{avg}
+\end{align}
+Both limiting performances are attainable with messages from Alice
+to Bob alone.
+\end{theorem}
+
+\begin{corollary}\label{normal}
+For consecutive primes paired from the beginning, put
+\[
+ \theta_i=\frac{p_i+q_i-2}{p_iq_i-1},\qquad
+ \lambda_j=\sum_{i\le j}\theta_i,\qquad
+ s_j^2=\sum_{i\le j}\theta_i(1-\theta_i).
+\]
+Both $\lambda_j$ and $s_j^2$ equal $\log\log q_j+O(1)$ in natural
+logarithms. For fixed $z\in\R$ and $\beta\ge0$ the optimal success
+probabilities in the iterated limit are
+\[
+ \begin{array}{ll}
+ \text{at most }\lfloor\lambda_j+z s_j\rfloor\text{ bits on every input}
+       & (1+\Phi(z))/2,\\
+ \text{at most }\beta\lambda_j\text{ bits in expectation}
+       & (1+\min(\beta,1))/2 ,
+ \end{array}
+\]
+where $\Phi$ is the standard normal distribution function.
+\end{corollary}
+
+At the central budget, rounding down, a fixed limit gives success
+$3/4$. An average limit of $\lambda_j$ gives success tending to one.
+The order of limits matters here. If all primes through $N$ have
+already been paired, Alice knows $n$ itself and can simply send
+its sign. Theorem~\ref{swap}, which involves no communication,
+allows unrestricted simultaneous growth.
+
+\section{Weighted rows of a finite prime partition}
+
+Allow any finite set $S$ of primes. Put
+$Q=\prod_{p\in S}p$, $\alpha=\prod_{p\in S}(1-1/p)$ and let
+$\mathcal D$ be the positive integers supported on $S$, including one.
+Every $n\ge1$ has a unique factorization $dm$ with $d\in\mathcal D$
+and $(m,Q)=1$. Partition $\mathcal D$ into arbitrary nonempty cells
+$B$. For uniform $n\le N$ the law of $d$ tends in total variation to
+$\Pr(D=d)=\alpha/d$. Indeed for a fixed $d$ there are
+$\alpha N/d+O_Q(1)$ eligible cofactors by periodicity, and rows
+$d>R$ have total probability at most $\sum_{d>R,\ d\in\mathcal D}1/d$.
+This tail tends to zero since $\sum_{d\in\mathcal D}1/d=1/\alpha$.
+This is the geometric model from Section 2 when $S$ consists of
+paired primes.
+
+\begin{lemma}\label{rank}
+Assume~\eqref{weak} for admissible complex words, allowing the cuts
+of Section 1. For every $\varepsilon>0$ there is a finite
+$J=J(\tau,\varepsilon)$ with the following property for each fixed
+$S$ and partition. On the rows of each $B$ take a table $v(d,m)$
+bounded by one in modulus for all positive coprime cofactors,
+including $dm>N$. Suppose the table has rank at most $r_B$ on
+each finite rectangle and vanishes outside a set of rows
+$T_B\subseteq B$. Write $a_B=\min T_B$, omitting empty sets. Then
+\begin{equation}\label{bound}
+ \frac1N\left|\sum_{n\le N} x_n v(d,m)\right|
+ \le \varepsilon+\sqrt J\sum_B\alpha
+     \left(\frac{r_B}{a_B}\sum_{d\in T_B}\frac1d\right)^{1/2}
+       +o_N(1).
+\end{equation}
+Here $n=dm$ throughout. The error is uniform in the tables, ranks
+and row sets. One may also use a sum of tables supported on disjoint
+entries, adding their rank terms with just one $\varepsilon$, provided
+that at each fixed row cutoff only boundedly many tables are active
+uniformly in $N$.
+\end{lemma}
+
+\begin{proof}
+Extend $x$ by zero on $\Z$ and write $\widehat x(t)=\sum_n x_n e^{2\pi i nt}$.
+With $\|t\|$ denoting distance to the nearest integer, we have
+\[
+                \int\|h t\|^{-2}\,d\tau(t)\le 2\pi^2 C^2 h
+                         \qquad(h\ge1).
+\]
+Indeed for fixed step $h$ and length $l$, the squared modulus of
+the corresponding geometric sum integrates against $\tau$ to at
+most $C^2 h$. Apply Parseval before taking the limit, observing
+that at most $O_{h,l}(1+u_N)$ starts near the boundaries cost
+$l^2$ each. Average over $1\le l\le L$ and use Fatou. The limiting
+integrand is $2/|1-e^{2\pi i ht}|^2$ away from the poles and
+infinity at them.
+
+By the affine transversal theorem \cite[Theorem 2]{rational},
+$\tau$ is carried by countably many compact sets of irrational
+points, on each of which
+\[
+       du-ev\in\Q,\quad d,e\in\N,\quad d,e\ge1
+                 \quad\Longrightarrow\quad d=e,\quad u=v .
+\]
+Take disjoint such compacts $F_1,\ldots,F_J$ losing mass at most
+$\varepsilon^2$, by disjointizing and using inner regularity.
+This choice precedes the choice of $S$. If $\tau=0$ the conclusion
+is immediate by Cauchy--Schwarz.
+
+Fix $S$ and a cutoff $R$ on the rows. Choose smooth cutoffs
+$0\le\psi_i\le1$ equal to one on $F_i$, with disjoint supports.
+For each $i$ we can make the support so small that multiplication by
+each $1\le d\le R$ is injective modulo one there, and the sets
+\[
+ d\,\operatorname{supp}\psi_i+h/Q
+        \qquad(1\le d\le R,\ 0\le h<Q)
+\]
+are pairwise disjoint on the circle. These finitely many separation
+conditions hold on the compact itself, including separation from
+its nontrivial translates by multiples of $1/d$ for injectivity.
+They therefore persist on an open neighbourhood.
+Set $\widehat y_i=\psi_i\widehat x$. Parseval and~\eqref{weak} give
+\[
+ \sum_i\|y_i\|_2^2\le N,\qquad
+ \left\|x-\sum_i y_i\right\|_2
+                    \le(\varepsilon+o_N(1))\sqrt N.
+\]
+Also $\|\mathbf1_{\Z\setminus[1,N]}y_i\|_2=O_{\psi_i}(1)$,
+since the convolution kernel decreases rapidly and its absolute
+tails are square summable.
+
+For each $y=y_i$ the infinite rows
+\[
+               \sqrt d\,(y_{dm})_{m\in\Z,\ (m,Q)=1}
+                       \qquad(1\le d\le R)
+\]
+are orthogonal, each with squared norm $\alpha\|y\|_2^2$.
+Before the coprimality restriction the Fourier transform of
+$(y_{dm})_m$ is $d^{-1}\sum_{a=0}^{d-1}\widehat y((t+a)/d)$.
+At most one summand is nonzero, so the unscaled squared norm is
+$\|y\|_2^2/d$. For the restriction expand $\mathbf1_{(m,Q)=1}$
+in characters modulo $Q$. In every inner product each nontrivial
+character translates the Fourier support off the other support,
+including on the diagonal. The constant term is $\alpha$, proving
+the assertion.
+
+Discard the tail $d>R$ at the cost given above. On all remaining
+entries together substitute $\sum_i y_i$ for $x$, at normalized cost
+at most $\varepsilon+o_N(1)$ by Cauchy--Schwarz. This cost applies
+once even for a sum of tables on disjoint entries. In a given
+nonempty $T=T_B\cap[1,R]$ use columns $1\le m\le N/a_B$ with
+$(m,Q)=1$. For each $y=y_i$, adding entries $dm>N$ costs
+$O_{R,\psi_i}(\sqrt N)$ before normalization, by Cauchy--Schwarz
+and the tail bound on $y_i$. On the full rectangle the matrix
+$Y=(\sqrt d\,y_{dm})$ has operator norm at most
+$\sqrt\alpha\|y\|_2$ by the row identity. The matrix
+$V=(v(d,m)/\sqrt d)$ has rank at most $\min(r_B,R)$ and
+\[
+                 \|V\|_F^2\le(\alpha N/a_B+O_Q(1))\sum_{d\in T}1/d .
+\]
+By singular value decomposition the modulus of the sum of entrywise
+products is at most
+$\|Y\|_{\rm op}\sqrt{\min(r_B,R)}\,\|V\|_F$.
+After division by $N$ this gives at most
+\[
+ \frac{\|y\|_2}{\sqrt N}\,\alpha
+       \left(\frac{r_B}{a_B}\sum_{d\in T}\frac1d\right)^{1/2}
+       +o_N(1)
+\]
+uniformly, using the cap $R$ on the rank for the error term.
+Sum over the finitely many active cells and tables, then over $i$,
+using $\sum_i\|y_i\|_2\le\sqrt{JN}$. Let $R\to\infty$ after
+the inner limit to absorb the omitted tail.
+\end{proof}
+
+\section{The threshold without messages}
+
+\begin{proof}[Proof of Theorem~\ref{swap}]
+If cancellation fails, take a sequence witnessing failure and pass
+to a common limit~\eqref{weak}. Choose a phase on each cell of
+$\mathcal C_{j_N,N}$ to realize the sum of moduli as one correlation.
+For any fixed $j$ and all sufficiently large $N$, the phase is
+constant within every cell of $\mathcal C_{j,N}$, since the later
+partitions only merge cells. Take $S$ to consist of the first $j$
+pairs and group rows by unordered exponents. The test table within
+each $B$ is $f(d)f(m)$ times a function of $m$ alone. Extend the
+latter arbitrarily within the unit disk where necessary. Its rank
+is at most one. By~\eqref{bound} and Cauchy--Schwarz the normalized
+correlation is bounded by
+\[
+ \varepsilon+\sqrt{J\Delta_j}+o_N(1),\qquad
+            \Delta_j=\alpha\sum_B\frac1{\min B},
+\]
+using $\sum_B\alpha s_B=1$. In the geometric model $\Delta_j$
+is the probability of choosing the least member of its cell.
+By total variation this is also the natural density of the least
+representatives when grouped by $(B,m)$ on the positive integers.
+This requires the larger exponent to be on the smaller prime in
+every unequal pair. In particular $(V_{p_i}=0,V_{q_i}\ge1)$ must
+never occur, giving
+\[
+ \Delta_j\le\prod_{i\le j}(1-(1-1/p_i)/q_i)
+       \le\exp\left(-\tfrac12\sum_{i\le j}1/q_i\right).
+\]
+Take $N$ to infinity, then $j$ to infinity, then $\varepsilon$
+to zero. This contradicts failure.
+
+Conversely let $\sum_i1/q_i<\infty$ and put
+$\mathcal P=\{q_i:i\ge1\}\cup\{p_i:q_i\le2p_i\}$.
+Its reciprocal sum is finite. The number of integers in $(N/2,N]$
+divisible by none of these primes is
+\[
+           \frac N2\prod_{p\in\mathcal P}(1-1/p)+o(N),
+\]
+with a positive coefficient of $N$. Use the Chinese remainder theorem
+for finitely many primes and bound the discarded proportion by the
+tail of the reciprocal sum. Any swap changing such an integer
+multiplies it by a factor greater than two. Thus these integers
+are singletons at every level, giving the claimed lower bound.
+\end{proof}
+
+The argument also permits giving away $n$ modulo any fixed integer
+$h$ in the divergent case. Each row dependence beyond $f(d)$ then
+uses only $d\bmod h$ at fixed $B$, so the rank is at most $h$.
+More generally, at each fixed level one may use arbitrary tables
+of rank $r_j$ per cell provided $r_j\Delta_j\to0$ and the tests
+at growing levels admit such bounded representations at every
+fixed earlier level eventually. This last criterion works with
+any sequence of finite prime sets and row partitions, using the
+corresponding $\Delta_j$ at each level.
+
+\section{A fixed maximum number of bits}
+
+Fix the random coins. In each cell of common knowledge, a leaf
+of a deterministic protocol restricts the inputs to a rectangle.
+Indeed a bit from Alice restricts rows and one from Bob restricts
+columns. The leaf contributes a row indicator times a function of
+Bob's input, so at most $2^b$ leaves give rank at most $2^b$.
+We may complete protocols on impossible inputs by defining missing
+branches and cutting the tree at the bit limit. For a variable
+length protocol the table of outputs at any one depth $b$, with
+zero elsewhere, likewise has rank at most $2^b$. One can define
+the players' moves arbitrarily on histories never reached by a
+valid pair. The tables for different terminal depths are disjoint.
+All estimates below are uniform in the coins and so hold after
+averaging.
+
+For any fixed partition as in Section 3, let $I(D)=\log_2(Ds_B)$.
+Here the common information is the cell $B$, Alice knows $d$ and
+Bob knows $m$.
+For all $t>0$ we obtain the bounds
+\begin{equation}\label{two}
+ \Pr(I<b)-o_N(1)\le A_{N,j}(b)
+ \le\Pr(I<b+t)+\varepsilon+\sqrt J\,2^{-t/2}+o_N(1),
+\end{equation}
+where $j$ denotes the chosen partition and the errors are uniform
+in $b$. For the lower estimate, the rows with $I(d)<b$ each have
+conditional mass greater than $2^{-b}$. There are fewer than $2^b$
+such rows in the cell. Name each separately and reserve one message
+for all others. Bob then knows the sign exactly or guesses by a fair
+coin. Total variation gives the claimed lower bound.
+
+For the upper estimate, charge the event $I(d)<b+t$ at full value.
+On the other rows $T_B$ of each cell use~\eqref{bound}. Since
+$a_B s_B\ge 2^{b+t}$ on nonempty sets,
+\[
+      \alpha\left(\frac{2^b}{a_B}
+                   \sum_{d\in T_B}1/d\right)^{1/2}
+                        \le 2^{-t/2}\alpha s_B.
+\]
+Summing proves~\eqref{two}. The same proof works with $b$ depending
+on $B$ if the two probabilities are changed accordingly.
+
+For swaps, $I_j$ is a sum of independent pair contributions, since
+each $s_B$ factors. Equal exponents contribute zero. A difference
+of $a>0$ contributes $\log_2(1+(p/q)^a)$ when the larger exponent
+is on $p$ and $\log_2(1+(q/p)^a)$ otherwise.
+With $L_j=\sum_{i\le j}1/q_i$ one has
+\begin{equation}\label{small}
+        \sup_u\Pr(u\le I_j\le u+t)\ll
+                   (1+t)/\sqrt{1+L_j}\qquad(t\ge0).
+\end{equation}
+Indeed the event $(V_p,V_q)=(0,1)$ has probability
+$w=(1-1/p)(1-1/q)/q\ge1/(3q)$ and gives a contribution greater
+than one. The event $(0,0)$ has probability at least $w$ and
+gives zero. With probability $2w$ we can therefore draw a fair
+coin between these two possibilities, using the residual law
+otherwise. Do this independently at each pair. The number $K$
+of coins selected has mean at least $2L_j/3$ and variance at most
+its mean. Condition on the selected positions and all residual
+values. In an interval of length one the subsets of heads form an
+antichain since adding a head increases the sum by more than one.
+A uniformly random maximal chain meets this family at most once,
+and each member has chance at least
+$\binom K{\lfloor K/2\rfloor}^{-1}$ of appearing on the chain.
+Hence the probability for the fair coins is at most
+$2^{-K}\binom K{\lfloor K/2\rfloor}\ll (1+K)^{-1/2}$.
+Chebyshev's inequality for $K$ and covering by unit intervals
+prove~\eqref{small}.
+
+Take $t=(1+L_j)^{1/4}$ in~\eqref{two}. By~\eqref{small} both
+probabilities there differ from $\Pr(I_j\le b)$ by $o_j(1)$
+uniformly in $b$. Take the limits in the stated order with
+$\varepsilon,J$ fixed, then let $\varepsilon$ tend to zero.
+This proves~\eqref{fixed}.
+
+\section{Paying only for the bits actually sent}
+
+\begin{proof}[Proof of~\eqref{avg}]
+The main issue is that the number of bits can depend on the
+orientation, the cofactor and the whole transcript. Write $T$ for
+this number and fix $0<\delta<1$ and $H>0$. We claim that every
+protocol has advantage at most
+\begin{align}
+ &\Pr_N\{T\ge(1-\delta)I_j(d)\}+\Pr(I_j<H)
+       +\varepsilon+\sqrt J\,E_{\delta,H}+o_N(1),
+          \label{variable}\\
+ &E_{\delta,H}=\sum_{l\ge0}
+       2^{-(\max\{H,l/(1-\delta)\}-l)/2}.\notag
+\end{align}
+Here $\Pr_N$ is the actual law of the input and coins. The other
+probability uses the geometric model. After discarding the first
+two events, fix the coins and take the table of terminal depth $l$.
+Keep only rows where $I_j(d)\ge H$ and $l<(1-\delta)I_j(d)$.
+Multiplying by this row indicator preserves the rank bound $2^l$.
+On rows $d\le R$ only $l\le\log_2(R/\alpha)$ can contribute,
+so the disjoint-table assertion in Lemma~\ref{rank} applies.
+The calculation after~\eqref{two} at each depth gives
+exactly the series in~\eqref{variable}. For fixed $\delta$
+this series tends to zero as $H\to\infty$ by comparison with
+$\sum_l 2^{-l\delta/(2(1-\delta))}$.
+
+For fixed $j$, $I_j(d)$ has uniformly negligible tails in first
+moment under the actual and geometric laws as the row cutoff grows.
+Indeed $I_j(d)\le\log_2(d/\alpha)$ and
+$\sum_{d\in\mathcal D}\log(2d)/d<\infty$ by finite geometric
+products. Thus both probabilities and expected costs of any
+selection $0\le g(d)\le1$ differ between the two laws by $o_N(1)$
+uniformly over selections. Take $g(d)$ to be the actual conditional
+probability of the first event in~\eqref{variable}, setting it to
+zero on impossible rows. If $\E_N T\le b$, this selection costs at
+most $b/(1-\delta)+o_N(1)$ under the geometric law. Consequently
+the first term of~\eqref{variable} is at most
+$F_j(b/(1-\delta))+o_N(1)$ uniformly in $b$. To justify the
+small change of budget, use the following uniform continuity bound.
+A selection at budget $u+h$ may give up at most
+$\Pr(0<I_j<r)+h/r$ of its mass to fit budget $u$, by first
+dropping all positive costs below $r$ and then reducing the
+remaining positive part proportionally if necessary. Send $h$
+to zero before $r$.
+
+By rescaling a selection,
+$F_j(b/(1-\delta))\le F_j(b)+\delta$.
+Also $I_j\to\infty$ in probability by~\eqref{small}. Thus in the
+iterated limit the upper error is at most
+$\delta+\varepsilon+\sqrt J\,E_{\delta,H}$. Let $H$ grow and then
+$\varepsilon,\delta$ decrease.
+
+For the reverse inequality choose a selection with geometric cost
+at most $b$ and mass arbitrarily close to $F_j(b)$. On row $d$,
+Alice selects it with probability $g(d)$ and sends one bit saying
+whether she did so. On selection she names the row using a binary
+prefix code with lengths $l_d=\lceil I_j(d)\rceil$ in its cell.
+Indeed $\sum_{d\in B}2^{-l_d}\le1$. Order the code lengths from
+shortest to longest and place consecutive half-open intervals of
+length $2^{-l_d}$ inside $[0,1)$, starting at zero. Each left
+endpoint is an integer multiple of the interval length, so its
+first $l_d$ binary digits specify that interval unambiguously,
+using terminating expansions. Bob then knows the sign
+exactly. On failure he uses a fair coin. Under the actual law the
+advantage is at least $F_j(b)-o_N(1)$ up to the arbitrary selection
+error, and the expected cost is at most $b+2+o_N(1)$.
+For large $N$ use this protocol with shared probability $b/(b+3)$,
+otherwise guessing with no communication. The budget is respected.
+The loss is at most $3F_j(b)/(b+3)+o_N(1)$ in the supremum.
+This tends uniformly to zero in the iterated limit, since for
+bounded $b$ we have $F_j(b)\le\Pr(I_j\le H)+b/H$ for every
+$H>0$, and for large $b$ we use $F_j(b)\le1$.
+\end{proof}
+
+
+This expected cost result needs only $I_j\to\infty$ in probability,
+and so applies to any sequence of the partitions of Section 3 with
+$\Delta_j\to0$. Indeed at most $2^H$ rows of each cell have conditional
+probability greater than $2^{-H}$. Each has unconditional mass at
+most $\alpha/\min B$, giving $\Pr(I_j<H)\le2^H\Delta_j$. No nesting
+of these partitions is required in the iterated limit.
+
+\section{Why consecutive pairs give a normal window}
+
+\begin{proof}[Proof of Corollary~\ref{normal}]
+Let $K_j$ count unequal pairs of exponents in the geometric model.
+The probability of equality is
+$(1-1/p)(1-1/q)/(1-1/(pq))$, so $K_j$ is a sum of independent
+Bernoulli variables of means $\theta_i$. We have
+\[
+            \E |I_j-K_j|\ll\sum_{i\le j}(1/p_i-1/q_i)\le 1/2 .
+\]
+Indeed, conditional on an unordered unequal pair, let $r\ge1/2$
+be the probability that the larger exponent is on $p$. The
+conditional mean absolute deviation from one bit is
+\[
+ r\log_2(2r)+(1-r)\log_2\frac1{2(1-r)}
+       \le \frac{3}{2\log 2}(2r-1)
+\]
+by $\log x\le x-1$. After weighting by the probability of inequality
+and averaging, $2r-1$ contributes
+$\Pr(V_p>V_q)-\Pr(V_p<V_q)=(q-p)/(pq-1)\ll1/p-1/q$ by geometric
+summation. The reciprocal differences for consecutive pairs sum to
+at most $1/2$ by inserting the omitted gaps.
+
+Now $\theta_i=1/p_i+1/q_i+O(1/(p_i q_i))$ and
+$\sum_i\theta_i^2<\infty$. Mertens' reciprocal prime estimate
+\cite{mertens} proves the asymptotics for $\lambda_j,s_j^2$.
+The Lindeberg central limit theorem applies to the centered summands
+of $K_j$ since they are bounded and the total variance tends to
+infinity. The bounded mean error above therefore gives
+$(I_j-\lambda_j)/s_j\Rightarrow\mathcal N(0,1)$.
+Apply~\eqref{fixed}, noting that the floor moves the normalized
+cutoff by at most $1/s_j$.
+
+Finally $\E|I_j/\lambda_j-1|\to0$ by the same mean error and the
+variance estimate. Thus $|\E[g(D)I_j]/\lambda_j-\E g(D)|=o(1)$
+uniformly in the selections. This bounds $F_j(\beta\lambda_j)$
+from above by $\min(\beta,1)+o(1)$. The constant selection
+$\min(1,\beta\lambda_j/\E I_j)$ gives the matching lower bound.
+Use~\eqref{avg} to finish.
+\end{proof}
+
+The verification file \texttt{Communication.lean} checks the
+decomposition of a deterministic binary protocol into at most
+$2^b$ products and the spare-message inequality for integer weights.
+The latter applies to swap cells after clearing denominators.
+The spectral, probabilistic and limiting arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{rational} Dev Pratap Singh,
+\href{Rational.pdf}{All prime dilations of a square-root word},
+companion research draft.
+\bibitem{mertens} Terence Tao,
+\href{https://terrytao.wordpress.com/2013/12/11/mertens-theorems/}
+{Mertens' theorems}, 2013, equation (2).
+\end{thebibliography}
+\end{document}

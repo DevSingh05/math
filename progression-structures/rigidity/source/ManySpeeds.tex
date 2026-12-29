@@ -1,0 +1,506 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.10in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Reading one sign word at many speeds}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Many speeds]{Reading one sign word at many speeds}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Read one word at speeds $D$ through $2D-1$. At each speed keep a full
+block of consecutive signs. We show that under a common square-root cap
+the combined record has effective linear dimension at least a constant
+times $D^{3/2}$. The observer can know the time modulo any fixed integer,
+can choose the alignments and can discard all but a specified positive
+fraction of the speeds. For prime speeds we can keep just one residue
+per prime and change it on a sublinear number of intervals. Group the
+columns by interval, phase and prime band $[R,2R)$. For any fixed
+$\beta>0$, in groups accounting for all but a vanishing fraction of
+the entries we can choose $\gg_\beta\log R$ primes on which every
+sign pattern occurs with frequency at least $R^{-\beta}$.
+The argument uses the rational affine transversal theorem of the
+companion paper and assumes a limiting spectral measure.
+\end{abstract}
+\maketitle
+
+\section{The record}
+
+Call $x_0,\ldots,x_{N-1}$ admissible when $|x_j|\le1$ and on every
+internal progression of step $d$ its sum has modulus at most $C\sqrt d$,
+where $C\ge1$ is fixed.
+Take a sequence of admissible words at lengths $N\to\infty$ such that
+\[
+        \mu_N=N^{-1}|\widehat x|^2\,dt\longrightarrow\mu
+             \quad\text{weakly on }\T,\qquad
+        \widehat x(t)=\sum_{n=0}^{N-1}x_n\ee^{2\pi int}.
+\]
+Such a subsequence always exists by compactness. In particular one can
+start with \emph{any} single infinite signing satisfying the cap and
+take a subsequence of its prefixes. If all its correlations have limits,
+one can take all prefixes.
+
+For $D\ge1$ choose any nonempty
+$\mathcal D\subseteq[D,2D)\cap\N$, let $m=|\mathcal D|$ and set
+$b=\sum_{d\in\mathcal D}d$. Extend the word by zero outside its interval.
+Choose offsets $a_d\in\Z$ and form the single vector
+\[
+             V(n)=\big(x_{dn+a_d+r}\big)_{d\in\mathcal D,\ 0\le r<d}
+                    \in\C^b .
+\]
+The offsets can be unrelated at different speeds. For a positive integer
+$L$ let $\Pi_0,\ldots,\Pi_{L-1}$ be orthogonal projections in $\C^b$ of
+rank at most $k$. The projection used at $n$ can depend on $n\bmod L$.
+
+\begin{theorem}\label{main}
+Given $\epsilon>0$ there is $\delta>0$, depending only on $\mu,C,\epsilon$,
+with the following property. For each $D,L$ and all sufficiently large
+$N$ along that sequence, if $k\le\delta m\sqrt D$, then
+\begin{equation}\label{record}
+               \sum_{n\in\Z}\|\Pi_{n\bmod L}V(n)\|^2\le\epsilon mN .
+\end{equation}
+The speed list, offsets and projections may all be chosen after seeing
+the word.
+\end{theorem}
+
+For signs the energy before projection is exactly $mN$, because each
+speed partitions the zero-extended word. The case of one speed
+corresponds to the earlier aligned-block dimension bound of Davis \cite{davis}
+and its finite-prime version in \cite{fibre}. For many
+speeds one cannot encode all the aligned blocks with the same small
+set of coefficients. For example with $\mathcal D=[D,2D)\cap\N$
+one needs $\gg D^{3/2}$ dimensions to retain one percent of their
+total energy, even with distinct projection spaces on different
+phases. The order of quantifiers is important. No uniform rate in
+the modulus $L$ is asserted.
+
+\begin{proof}
+We have
+\begin{equation}\label{hyp}
+             \int\|ht\|^{-2}\,d\mu(t)\le 2\pi^2 C^2 h
+                    \quad(h\ge1).
+\end{equation}
+Here $\|u\|$ means distance to the nearest integer. Indeed for $s$ fixed,
+the squared geometric sum of length $s$ and step $h$ integrates against
+$\mu_N$ to at most $(1+sh/N)C^2 h$, by Parseval and clipping.
+Pass to the limit, average in $s$ and apply Fatou. Thus every interval
+of length $u$ has mass $\ll_C\sqrt u$ by Dirichlet approximation.
+
+Fix $\eta>0$ small and apply the affine transversal theorem
+\cite[Theorem 2]{rational}. Choose disjoint compact sets
+$F_1,\ldots,F_J$ carrying all but $\eta$ of $\mu$, each meeting
+every orbit of $t\mapsto at+r$, $a\in\Q_{>0}$, $r\in\Q$ in at most
+one point, and containing only irrationals. Here we use representatives
+in $[0,1)$. This choice uses only $\mu$ and $\eta$. Now fix $D,L$.
+For each $j$, the map $t\mapsto Ldt\bmod1$ is injective on $F_j$
+for every $D\le d<2D$, and the images for distinct $d$ are disjoint.
+Indeed any equality gives an affine relation. If the two points coincide,
+irrationality forces the speeds to be equal. These properties persist
+on sufficiently small neighbourhoods $U_j$ by compactness, since there
+are only finitely many maps and nontrivial rational shifts to exclude.
+Take the neighbourhoods pairwise disjoint and let $\psi_j$ be a continuous
+cutoff in $[0,1]$ supported in $U_j$ and equal to one on $F_j$.
+
+On $\Z$ write $y_j$ for the inverse Fourier transform of
+$\psi_j\widehat x$. Then
+\[
+        \limsup_N N^{-1}\big\|x-\sum_{j\le J}y_j\big\|_2^2
+                           \le\eta .
+\]
+Applying the record map to any square summable sequence multiplies
+its total squared norm by exactly $m$. In particular no factor of $L$
+or $D$ is lost in estimating the error.
+
+For fixed $j$ and phase $s\bmod L$, write $V_j(n)$ for the record
+of $y_j$. For any coefficients $c_{d,r}$, the subsampling formula
+gives the exact identity
+\begin{align}
+ &\frac1N\sum_{n\equiv s\bmod L}
+         \left|\sum_{d,r} c_{d,r} y_j(dn+a_d+r)\right|^2\notag\\
+ &\qquad=\sum_d\frac1{Ld}\int_{\T}
+           \left|\sum_{r<d}c_{d,r}\ee^{-2\pi irt}\right|^2
+                      |\psi_j(t)|^2\,d\mu_N(t).             \label{exact}
+\end{align}
+Indeed for each $d$ start with the filtered sequence
+$\sum_r c_{d,r}y_j(\cdot+a_d+ds+r)$, whose Fourier transform has
+the displayed polynomial factor and an irrelevant phase.
+Sampling at stride $Ld$ averages the Fourier transform over the
+$Ld$ preimages. At most one summand can be nonzero, so squared norm
+is divided by $Ld$. Distinct speeds now have disjoint Fourier supports
+and are orthogonal. The subsampling formula follows for general
+$\ell^2$ sequences by density from finitely supported sequences.
+
+For each $d$ and every polynomial $P(t)=\sum_{r<d}v_r\ee^{-2\pi irt}$
+we have
+\[
+                    \int|P|^2\,d\mu\ll_C\sqrt d\sum_{r<d}|v_r|^2 .
+\]
+Partition the circle into $d$ equal arcs. The sum of the suprema of
+$|P|^2$ there is at most $d\|P\|_2^2+2\|P\|_2\|P'\|_2$ in Haar norms.
+Use Parseval and the arc bound as in \cite{fibre}. With $D,L,j$ fixed
+the integrals against $|\psi_j|^2\,d\mu_N$ converge to the corresponding
+ones against $|\psi_j|^2\,d\mu$ uniformly for unit coefficient vectors,
+since each matrix has finitely many entries. Thus~\eqref{exact} is at
+most $A_C/(L\sqrt D)$ for unit vectors and sufficiently large $N$,
+uniformly in all offsets. Use an orthonormal basis of the range of each
+projection and add over $s$, to get
+\[
+               \sum_n\|\Pi_{n\bmod L}V_j(n)\|^2
+                      \le A_C kN/\sqrt D .
+\]
+By the triangle inequality the upper limit of the square root of the
+left side of~\eqref{record} divided by $\sqrt{mN}$ is at most
+$\sqrt\eta+J\sqrt{A_C k/(m\sqrt D)}$. Choose $\eta<\epsilon/9$
+and then $\delta$ so $J\sqrt{A_C\delta}<\sqrt\epsilon/3$.
+The strict margin gives the finite assertion.
+\end{proof}
+
+
+\section{Primes and arbitrary choices of one residue}
+
+Can one keep just a single residue class at each speed? We can for primes,
+by using a range of sizes together. This yields a second assertion, with a
+separate uniform consequence for all finite words.
+
+Let $P=2^j$ and take the primes $p$ with $P\le p<P^2$. Put
+$\mathcal P_R=[R,2R)\cap\{\text{primes}\}$ for $R=2^l$ with
+$j\le l<2j$, and write $s_R=|\mathcal P_R|$.
+Prescribe a finite integer $L=L(P)\ge1$ and an integer bound
+$B_P(N)\ge1$ with $B_P(N)/N\to0$ for each fixed $P$.
+On each band partition the integer times $0\le n\le\lfloor N/R\rfloor$
+into a family $\mathcal I_R$ of at most $B_P(N)$ consecutive intervals.
+On each interval $I$ choose one residue $0\le a_{p,I}<p$ for each
+$p\in\mathcal P_R$. The observer tests $x_{pn+a_{p,I}}$ against
+numbers $w_{p,n}\in\C$ of modulus at most one, supplied on the whole
+rectangle of primes and times of that band. The columns are
+$(w_{p,n})_{p\in\mathcal P_R}$. The observer sees the word before
+choosing partitions, residues and tests. Taking $B_P(N)=1$ keeps
+one residue per prime throughout.
+
+\begin{theorem}\label{prime}
+Suppose for each $R$, each $I\in\mathcal I_R$ and each phase
+$s\bmod L$ the columns with $n\in I$ and $n\equiv s\bmod L$
+lie in a linear space of dimension at most $k_R=o(s_R)$.
+Then
+\begin{equation}\label{pbound}
+   \lim_{j\to\infty}\limsup_{N\to\infty}
+   \sup_{\mathcal I,a,w}\frac1N
+      \sum_R\sum_{I\in\mathcal I_R}\sum_{p\in\mathcal P_R}
+       \left|\sum_{\substack{n\in I\\ pn+a_{p,I}<N}}
+                         x_{pn+a_{p,I}}\overline{w_{p,n}}\right|=0 ,
+\end{equation}
+where $x$ runs along any sequence of admissible words with a limiting
+spectral measure and the supremum is over partitions, residues and
+tests as specified. An empty supremum is zero.
+For sign tests the same result holds under the alternative hypothesis that
+the family of columns at each band, interval and phase has VC dimension
+$o(\log R)$. All growth bounds are uniform in the allowed choices.
+\end{theorem}
+
+Here VC dimension is the maximum size of a set of primes on which
+the columns exhibit all possible sign assignments. The spaces may vary
+between bands, intervals and phases and can be selected separately for every $N$.
+The requirement that the test be supplied on a rectangle can be met by
+using predictions also at the positions that do not enter the comparison.
+
+See also \cite{rows} for a different rank estimate on prime rows,
+including quantitative dependence on the relative rank. Here the
+extra phase information and the shattering assertion are important.
+We give the proof carefully because one cannot simply take a common
+spectral limit and assume its compact transversals give disjoint
+neighbourhoods uniformly in growing speeds.
+
+\begin{proof}
+First assume the rank hypothesis. On each interval multiply each
+row of the test by a constant of modulus one so its correlation on
+that interval is nonnegative real. This preserves the dimension
+bounds. Choose $\eta,F_1,\ldots,F_J$ as in the proof of
+Theorem~\ref{main}. For each fixed $P$ choose smooth cutoffs
+as there, ensuring disjointness for all the speeds
+$p\in[P,P^2)$ at once, using the prescribed $L$. Let
+$z=\sum_{j\le J} y_j$. As before,
+\[
+                 \limsup_{N\to\infty}\|x-z\|_2^2/N\le\eta.
+\]
+Uniformly in the choices of the offsets, the error this causes in the whole
+expression before the limit of~\eqref{pbound} is $O(\sqrt\eta)+o(1)$
+as $N\to\infty$ at fixed $P$. For $0\le i<N$ let $I_p(i)$ be the
+interval of the band of $p$ containing $\lfloor i/p\rfloor$ and put
+$w(i)=\sum_{P\le p<P^2}\mathbf1_{i\equiv a_{p,I_p(i)}\bmod p}$,
+with the sum over primes. For two distinct primes, the two residues
+are simultaneously constant on a partition of $[0,N)$ into at most
+$2B_P(N)$ intervals. Count the simultaneous congruences on each such
+interval by the Chinese remainder theorem, with error at most one.
+Counting a single congruence for each diagonal term gives
+\[
+           \frac1N\sum_{0\le i<N}w(i)^2
+                 \le\Lambda+\Lambda^2+O_P(B_P(N)/N),
+               \qquad \Lambda=\sum_{P\le p<P^2}1/p .
+\]
+The normalized error is at most
+$N^{-1}\sum_{i<N} w(i)|x_i-z(i)|$, with $i\ge0$. Apply
+Cauchy--Schwarz and use $\Lambda\to\log 2$ by Mertens' theorem.
+Each single band has reciprocal sum of order $1/\log P$, so
+combining the bands is what gives the comparison positive weight
+in the limit.
+
+Write $K_j$ for the convolution kernel of the smooth cutoff $\psi_j$.
+Then $y_j=K_j*x$ and $\sum_h |h|\,|K_j(h)|<\infty$.
+For fixed $P$ padding the inner sums for $y_j$ to every $n\in I$
+costs $O_{P,L,\psi}(1)$ in total. Indeed
+$\sum_{i\notin[0,N)}|y_j(i)|\le\sum_h |h|\,|K_j(h)|$ by counting
+the sites that cross an endpoint under translation by $h$.
+Each prime samples any one site at most once even when its residue
+changes.
+
+We now localize the orthogonality calculation to one interval.
+Fix $j,R$ and write $I=[a,b)$ in integer times. Put
+\[
+       y_{j,p,I}=K_j*(x\mathbf1_{[pa,pb)}),\qquad
+       v_I(n)=(y_{j,p,I}(pn+a_{p,I}))_{p\in\mathcal P_R}.
+\]
+For each prime, replacing $y_j$ by $y_{j,p,I}$ costs at most
+$\sum_h |h|\,|K_j(h)|$ in absolute error summed over $n\in I$.
+This follows by the same endpoint count, now for sites inside
+$[pa,pb)$ reached from outside. Summing these costs gives
+$O_{P,L,\psi}(B_P(N))=o(N)$ at fixed $P$.
+
+Although the inputs to the filter differ between primes, the
+filtered sequences still have Fourier support in $U_j$. The
+calculation of~\eqref{exact} with one coefficient per speed gives,
+for every phase $s$ and unit vector $c$,
+\[
+     \sum_{n\equiv s\bmod L}|\langle c,v_I(n)\rangle|^2
+           = \sum_{p\in\mathcal P_R}|c_p|^2
+                   \frac{\|y_{j,p,I}\|_2^2}{Lp} \le \frac{|I|}{L}.
+\]
+Indeed the filter is an $\ell^2$ contraction and the input has
+squared norm at most $p|I|$. Restrict the left side to $n\in I$,
+sum over orthonormal bases of the test spaces and then over phases.
+This bounds the projected energy by $k_R|I|$. The test energy
+is at most $s_R|I|$. Cauchy--Schwarz and summation over $I$ bound
+the resulting correlation divided by $N$ on this band by
+\[
+                 \frac{s_R}R\sqrt{k_R/s_R}(1+R/N).
+\]
+Sum first over $R$, using $\sum_R s_R/R\le 2\Lambda$, and then over
+the fixed $J$ pieces. Let $N$ tend to infinity, then $P$ to infinity
+and finally $\eta$ to zero.
+
+For sign tests the families under the VC hypothesis can be replaced
+by small lists. We include the elementary estimate. At one band,
+interval and phase choose a maximal set of columns separated by more than
+$\delta s_R$ Hamming distance, for any fixed $0<\delta<1$.
+Let its cardinality be $M$. For $M\ge2$, a sample with replacement
+of $u=\lceil 3\log(M)/\delta\rceil$ coordinates distinguishes every
+pair with positive probability, by the union bound. If $v\ge1$ is
+the VC dimension and $u\ge v$, the Sauer--Shelah bound gives
+$M\le(eu/v)^v$. For completeness the number of distinct restrictions
+to $u$ coordinates is at most $\sum_{i\le v}\binom ui$ by induction:
+on dropping the last coordinate, the restrictions having two extensions
+have VC dimension at most $v-1$. The binomial bound follows by evaluating
+$(1+v/u)^u$. If $u<v$ we already have $\log M<v$. Thus in all cases
+$\log M\ll_\delta v$ for nonempty families, since
+$\log M/v\le\log((5e/\delta)\log M/v)$ in the main case.
+Consequently $M=R^{o(1)}=o(s_R)$ by the prime number theorem.
+Replace each test column by a nearest list member. The resulting
+space has dimension at most $M$, and the error in~\eqref{pbound}
+is $O(\delta\Lambda)+o(1)$. Let $\delta$ decrease to zero.
+\end{proof}
+
+\section{How often does each sign pattern occur?}
+
+Suppose now that $x$ consists of signs. Restrict each band to
+$0\le n<\lfloor N/(2R)\rfloor$, so every entry is internal.
+For an interval $I\in\mathcal I_R$ and a phase $s\bmod L$ write
+\[
+    E_{R,I,s}=\{n\in I:0\le n<\lfloor N/(2R)\rfloor,\
+                                      n\equiv s\bmod L\}.
+\]
+We call a nonempty such set a cell. Each of its times supplies a
+column $(x_{pn+a_{p,I}})_{p\in\mathcal P_R}$.
+
+\begin{theorem}\label{frequent}
+Fix $\beta>0$, let $\alpha=\min(1/2,\beta/4)$ and set
+$v_R=\lceil(\alpha/16)\log R\rceil$. Call a cell good if there
+is a set of $v_R$ primes in $\mathcal P_R$ on which every one
+of the $2^{v_R}$ patterns occurs on at least an $R^{-\beta}$
+fraction of the times in the cell. Along any sequence of admissible sign words with a
+limiting spectral measure, with $L(P)$ and $B_P(N)$ as above,
+\begin{equation}\label{bad}
+    \lim_{j\to\infty}\limsup_{N\to\infty}\sup_{\mathcal I,a}
+         \frac1N\sum_R s_R
+          \sum_{\substack{I,s\\ E_{R,I,s}\ \mathrm{bad}}}
+                      |E_{R,I,s}|=0 .
+\end{equation}
+Here a bad cell is a nonempty one that is not good. The prime
+coordinates may depend on the cell.
+\end{theorem}
+
+Thus the exceptional fraction tends to zero when cells are weighted
+by the number of sign entries they contain. For example one can
+divide the times into intervals of any prescribed length tending
+to infinity with $N$, with a final shorter interval allowed.
+
+\begin{lemma}\label{packing}
+For all sufficiently large $R$ depending on $\beta$, in a bad cell
+at least $7/8$ of the columns, counted with repetitions, lie within
+Hamming distance $s_R/8$ of a list of at most
+$M=\lfloor R^\alpha\rfloor$ columns.
+\end{lemma}
+\begin{proof}
+Give the columns their empirical law, obtained by drawing a uniform
+time in the cell. Suppose no such list exists. Draw $M$ columns in
+succession, each time conditioning this law on being farther than
+$s_R/8$ from all columns already drawn. At each step the allowed
+set has probability greater than $1/8$. Thus, given the earlier
+draws, any event of empirical probability $p$ has conditional
+probability at most $8p$.
+
+Independently sample $u=\lceil32\log M\rceil$ prime coordinates
+uniformly with replacement. The probability that two of the drawn
+columns agree on the whole sample is at most
+$M^2\exp(-u/8)=o(1)$, by their separation and the union bound.
+For $v=v_R$ and large $R$ we have
+\[
+    \sum_{i=0}^v\binom ui\le(eu/v)^v<M ,
+\]
+since $v/\log M\to1/16$, $u/\log M\to32$ and
+$\log(512e)/16<1$.
+
+Given the coordinate sample, on every set of $v$ distinct sampled
+primes choose one pattern of empirical probability below $R^{-\beta}$.
+Such a pattern exists because the cell is bad. There are at most
+$\binom uv<M$ choices of a set. The probability that any of the
+$M$ columns realizes any chosen pattern is at most
+$8M^2R^{-\beta}=o(1)$, by independence of the coordinate sample
+from the successive draws. Consequently there is a sample on which
+the $M$ columns are distinct but shatter no $v$ coordinates.
+Repeated coordinates cannot help shattering. The Sauer--Shelah bound
+in the proof of Theorem~\ref{prime} now gives fewer than $M$
+distinct restrictions, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frequent}]
+On each bad cell use the list from Lemma~\ref{packing} to predict
+the covered columns, taking a nearest list member. Use the zero
+vector at all other times, including the rest of the rectangle.
+The test space on each interval and phase has dimension at most
+$\lfloor R^\alpha\rfloor=o(s_R)$. On every covered column the
+sum of the products of actual and predicted signs is at least
+$3s_R/4$. Thus the sum in~\eqref{pbound} before taking suprema
+and limits dominates $21/32$ times the corresponding normalized
+number of entries in bad cells in~\eqref{bad}. Apply
+Theorem~\ref{prime}.
+\end{proof}
+
+\begin{corollary}\label{vc}
+Under the hypotheses of Theorem~\ref{frequent}, for every sufficiently
+large $P$ and all sufficiently long words along the sequence,
+every allowed choice of intervals and residues has a good cell.
+In particular with one interval per band and
+$\beta=1$, there is a band and a common phase in which at least
+$(\log R)/64$ primes are shattered. Every pattern on those primes
+occurs on at least a $1/R$ fraction of the times in that cell.
+\end{corollary}
+\begin{proof}
+For fixed $P$ the normalized number of entries in all cells is
+\[
+       \frac1N\sum_R s_R\lfloor N/(2R)\rfloor
+       \ge \tfrac12\Lambda-O_P(1/N).
+\]
+Use $\Lambda\to\log 2$ and~\eqref{bad}.
+\end{proof}
+
+
+\section{A finite menu independent of the word}
+
+The previous statements have a spectral limit in their quantifiers.
+The following form is uniform for all sufficiently long finite words.
+One chooses a probability on finitely many scales before being given
+the word. The same probability works against every admissible word.
+
+\begin{theorem}\label{menu}
+Prescribe $k_R=o(s_R)$, the moduli $L(P)$, interval bounds
+$B_P(N)=o_P(N)$ as above, VC bounds $b_R=o(\log R)$ and
+$\beta>0$. For every $\epsilon>0$ and $P_0\ge1$ there are
+$N_0$ and a probability on finitely many dyadic $P\ge P_0$ such that
+for every admissible sign word of length $N\ge N_0$, except with
+probability at most $\epsilon$ over the scale,
+\begin{enumerate}
+\item the supremum in~\eqref{pbound} is at most $\epsilon$,
+simultaneously for the tests of ranks $k_R$ and the sign tests
+of VC dimensions at most $b_R$, and
+\item the supremum in~\eqref{bad} is at most $\epsilon$ and
+there is a good cell for every allowed choice of intervals and
+residues.
+\end{enumerate}
+Thus the prime pattern conclusion holds at some scale for every
+sufficiently long word. Similarly one can demand~\eqref{record}
+at $D=P$, $L=L(P)$ with $k\le \theta_D m\sqrt D$ for any
+prescribed $\theta_D\to0$.
+\end{theorem}
+
+\begin{proof}
+For each finite admissible sign word record an infinite binary
+sequence, indexed by dyadic scales starting at $P_0$. Set the bit
+to one if any of the requested conclusions at that scale fails.
+Use arbitrary conventions for scales beyond the word. Let $K$
+be the compact set of subsequential limits along lengths tending
+to infinity, taking the product topology. If $K$ is empty, all
+sufficiently large lengths have no words to test.
+
+Otherwise each sequence in $K$ is eventually zero. Indeed pass to
+the defining sequence of words, then to a further subsequence with
+a spectral limit. The preceding theorems show that every sufficiently
+large fixed scale has bit zero eventually along this subsequence.
+For the VC version one may take a common bound $\epsilon/2$ before
+testing failure at $\epsilon$.
+
+For every probability on $K$ the expected bit tends to zero by
+bounded convergence. The expected value of each fixed bit is continuous
+in the probability. Compactness of the probability space in the weak
+topology supplies a finite list of bits so that for every probability
+some bit on the list has expectation below $\epsilon$. Only finitely
+many binary strings on this list occur in $K$, so finite minimax gives
+a probability on the list for which every such string has average
+below $\epsilon$. No other string can occur at arbitrarily large
+lengths by the definition of $K$. This proves the theorem.
+\end{proof}
+
+\paragraph{Limits.}
+The shattering conclusion gives every pattern of the chosen primes
+in a common phase, and all starts in the comparison are internal.
+The primes themselves can vary with the word and the scale. The
+dimension estimates need neither positive entropy nor a substitution
+rule. They do not show that an unrestricted square-root signing is
+impossible.
+
+\begin{thebibliography}{9}
+\bibitem{rows} Dev Pratap Singh, \href{PrimeRows.pdf}{Prime rows of a single word and rules reading prime factors in order}, companion draft.
+\bibitem{rational}
+Dev Pratap Singh, \href{Rational.pdf}{All prime dilations of a square-root word},
+companion research draft.
+\bibitem{fibre}
+Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}{How much of a sign word remains unknown after one is told the entire dyadic phase?}
+\bibitem{davis}
+Cinna Davis, \href{https://github.com/1337isnot1337/solved-conjectures/blob/b477e801e4749d6a256cd3a1a571ff78faf7f231/research/erdos-177-discrepancy/RATIONAL.md}{Rational translates and approximate block dimension}, 12 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,325 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Large steps forced by multiplicative prediction}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Large steps and prediction]{Large steps forced by multiplicative prediction}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Suppose a multiplicative function predicts a sign sequence with
+persistent advantage. On any cutoffs with bounded logarithmic
+average of a root mean square of discrepancy ratios, steps with
+discrepancy at least $d^{1-\delta}$ must supply a definite part
+of the sum of squares at every intermediate power scale.
+We prove a zero-entropy alternative for the frequencies left
+outside all affine transversals.
+\end{abstract}
+\maketitle
+\section{Where must the large steps be?}
+
+For a sequence $|x_n|\le1$ on the positive integers let $D(d)$ be
+the supremum of the moduli of its sums along all finite progressions
+of step $d$. Put
+\[
+ B(y)=\frac1y\left(\sum_{d\le y}D(d)^2\right)^{1/2},\qquad
+ \rho=\limsup_{N\to\infty}\sup_{f\in\M}
+       \frac1N\left|\sum_{n\le N}x_n f(n)\right|,
+\]
+where $\M$ consists of all complex functions bounded by one in
+modulus and multiplicative on coprime arguments. Thus $B(y)$ uses
+the squared ratios $D(d)^2/d$ with weights $d/y^2$.
+For signs, agreement on at least $1/2+\epsilon$ of the positions
+of arbitrarily long prefixes with multiplicative signs implies
+$\rho\ge 2\epsilon$.
+
+\begin{theorem}\label{spikes}
+Let $X\to\infty$ along any sequence with
+\begin{equation}\label{budget}
+           \int_1^X B(y)\frac{dy}{y}\le K\log X
+\end{equation}
+for a fixed finite $K$. Put $c_x=1$ for real sequences and $c_x=2$
+otherwise. For any fixed $0<\delta,\gamma<1$, uniformly over
+$X^\gamma\le Y\le X$, writing $m=\lfloor Y\rfloor+1$, we have
+\begin{equation}\label{needed}
+ \frac1{m^2}\!
+  \sum_{\substack{d<m\\D(d)\ge d^{1-\delta}}}
+               (1-d/m)D(d)^2\ \ge\ \frac{\rho^2}{6c_x}-o(1).
+\end{equation}
+In particular for any fixed $0<\delta<1$,
+\[
+  \sum_{\substack{d\le X\\ D(d)\ge d^{1-\delta}}}
+       \frac{D(d)^2}{d^2}\ge(\rho^2/c_x-o(1))\log X .
+\]
+\end{theorem}
+
+Consequently if $\rho>0$ and $D(d)\ll d^{1-\epsilon}$ for some
+$\epsilon>0$, then
+\[
+      \frac1{\log X}\int_1^X B(y)\frac{dy}{y}\longrightarrow\infty,
+ \qquad
+      \frac1{\log X}\sum_{d\le X}\frac1d
+             \left(\frac{D(d)}{\sqrt d}\right)^2
+                         \longrightarrow\infty .
+\]
+For the first conclusion otherwise take the bounded subsequence and
+$0<\delta<\min(1,\epsilon)$, so only finitely many steps in
+\eqref{needed} contribute. The second follows by Cauchy--Schwarz
+since $\int_1^X B(y)^2dy/y\le\frac12\sum_{d\le X}D(d)^2/d^2$.
+We make no assertion of divergence for all signings.
+
+For $\rho>0$ under~\eqref{budget}, every such $Y$ has a
+contributing step larger than $Y/\log^2 X$ for large $X$.
+Indeed integrating over $[z,2z]$ gives $B(z)\le2K\log X$
+for $1\le z\le X/2$. Take $z=Y/\log^2 X$. Smaller steps give
+$O_K(Y^2/\log^2 X)$ to the unnormalized sum.
+In particular the maximum discrepancy through $X$ is at least
+$X^{1-o(1)}$ along these cutoffs.
+
+\section{The part outside all transversals}
+
+Pass along lengths achieving $\rho$ to a weak limit $\mu$ on
+$\T=\R/\Z$ of
+\[
+      N^{-1}\left|\sum_{n\le N}x_n e^{2\pi i nt}\right|^2 dt.
+\]
+Every $D(d)$ is finite under our hypothesis. For complex $x$ use the estimate of
+\cite[final section]{rational}, applying Parseval at each fixed
+step and averaging the lengths. For real $x$ we save a factor two.
+The resulting estimate is
+\begin{equation}\label{inv}
+ A_d(\mu):=\int\|d\theta\|^{-2}\,d\mu(\theta)\le c_x\pi^2 D(d)^2,
+\end{equation}
+where the norm is distance to the nearest integer.
+
+Here is a direct proof for both cases. Use the zero extension of
+the prefix, and at each starting site take the $l$ partial sums
+with lengths $0,\ldots,l-1$ at step $d$. Their diameter is at most
+$D(d)$. Two independently uniform choices of length have expected
+squared difference at most $D(d)^2$, and in the real case at most
+$D(d)^2/2$ since the variance is bounded by the mean squared
+distance from the midpoint of the range. Sum over the at most
+$N+ld$ relevant starting sites, divide by $N$ and apply Parseval.
+Let $N$ tend to infinity first. The squared geometric sum for the
+difference of the two lengths, averaged over both choices, integrates
+against $\mu$ to at most $c_xD(d)^2/2$. As $l\to\infty$ the integrand
+tends to infinity at $d\theta\in\Z$ and otherwise to
+$2/|1-e^{2\pi i d\theta}|^2\ge1/(2\pi^2\|d\theta\|^2)$.
+Fatou proves~\eqref{inv}. In particular
+$\mu$ gives no mass to rational points.
+
+Call a compact subset of the irrationals in $[0,1)$ a transversal
+if it meets each orbit of the maps $t\mapsto at+b$,
+$a\in\Q_{>0},\ b\in\Q$, at most once. Take a countable union
+of transversals $F$ maximizing $\mu(F)$, by joining a sequence of
+unions approaching the supremum. Let $\sigma=\mu|_{F^c}$ and
+$w=\sigma(\T)$. Every transversal has $\sigma$-mass zero,
+so in particular $\sigma$ is nonatomic. We claim that
+\begin{equation}\label{res}
+                               w\ge\rho^2.
+\end{equation}
+For any $\epsilon>0$ the finite-return argument of
+\cite{rational} gives a compact subset of $F$ of mass at least
+$\mu(F)-\epsilon$ meeting its image under only finitely many
+rational affine maps. For all sufficiently large primes,
+multiplication modulo one on this compact is injective and the
+images are pairwise disjoint. The last proof in \cite{rational}
+applies with a discarded squared norm of at most
+$(w+\epsilon+o(1))N$. Explicitly, choose any finite set of these
+primes of reciprocal sum $\Lambda$, then localize by a smooth cutoff
+supported in a neighbourhood preserving injectivity and disjointness
+for that list. The prime-divisor estimate gives
+\[
+     \rho\le\sqrt{w+\epsilon}+2/\sqrt{\Lambda}+2\sqrt2/\Lambda.
+\]
+First let $\Lambda$ grow and then $\epsilon$ decrease.
+This proves~\eqref{res}. We may now suppose $w>0$.
+
+\section{Zero entropy of the remaining frequencies}
+
+Write $\tau=\sigma/w$.
+For $X$ on the prescribed sequence and $M=\lfloor\log X\rfloor$,
+let $\mathcal I_M$ be the equal partition of $[0,1)$ into
+$\lceil e^{2M}\rceil$ intervals. We show that its Shannon entropy
+in natural units satisfies
+\begin{equation}\label{little}
+                    H_\tau(\mathcal I_M)=o(M).
+\end{equation}
+
+Use unimodular lattices
+$z_t(\theta)=\left(\begin{smallmatrix}e^t&e^t\theta\\0&e^{-t}\end{smallmatrix}\right)\Z^2$,
+write $\lambda_t=(z_t)_*\tau$ and let
+$\eta_M=M^{-1}\int_0^M\lambda_t\,dt$. Denote the shortest
+nonzero vector length by $\ell$. The change from pointwise bounds
+in \cite[Section 19]{count} is to integrate in time first.
+For $0<u<1$ a vector shorter than $u$ requires a denominator
+$1\le d<u e^t$ with $\|d\theta\|<u e^{-t}$. By~\eqref{inv},
+\[
+ \lambda_t\{\ell<u\}\le
+       \min\{1,c u^4 B(u e^t)^2\},\qquad c=c_x\pi^2/w.
+\]
+Let $\beta_M$ be the law of $B(e^t)$ for uniform $0\le t\le M$.
+It has first moment at most $2K$ for large $X$, by~\eqref{budget}.
+Using $B(y)=0$ below one and shifting the time interval by
+$\log u$ gives
+\[
+ \eta_M\{\ell<u\}\le
+       \int\min\{1,c u^4 b^2\}\,d\beta_M(b)\le 2K\sqrt c\,u^2 .
+\]
+This gives tightness by Mahler compactness. At any weak limit $\eta$
+of the flow averages, pass to a further subsequence on which
+$\beta_M$ converges weakly to $\beta$, possible by the first moment
+bound. Then $\int b\,d\beta\le2K$. The open-set inequality and
+bounded continuity of the integrand give
+\[
+       \eta\{\ell<u\}\le\int\min\{1,c u^4 b^2\}\,d\beta(b)=o(u^2).
+\]
+Indeed after division by $u^2$ the integrand tends to zero and
+is bounded by $\sqrt c\,b$. Thus $\eta$ is flow invariant by
+time averaging and dominates no positive multiple of Haar
+probability, whose corresponding cusp mass has order $u^2$.
+
+Write $T$ for the time-one map of the expanding diagonal flow.
+Every such $\eta$ has $h_\eta(T)=0$. Otherwise restrict to its
+positive-entropy flow components and normalize. Theorem 3 of
+\cite{rational} gives a positive-mass compact without distinct
+projectively Hecke-related points. The shifted averages in the
+proof of Theorem 2 there then give a transversal of positive
+$\tau$-mass, impossible. That extraction uses only this compact,
+the convergence of the averages and the nonatomic irrational
+input measure. It uses no pointwise discrepancy estimate.
+
+For clarity we give the transfer of this entropy conclusion.
+Fix a convergent subsequence and take the partition $\mathcal P$
+from the entropy proof in \cite[Section 19]{count}, with
+$\eta$-null boundaries. Its shells at $\ell\asymp2^{-j}$ have
+$O(2^{6j})$ atoms, with one additional bounded shell. Put
+$\xi=\int_0^1\lambda_s\,ds$ and
+$\mathcal P^r=\bigvee_{0\le i<r}T^{-i}\mathcal P$.
+On each fixed initial curve $z_s(\theta)$, $0\le s\le1$, every
+length-$M$ name restricts $\theta$ to a bounded number of intervals
+of length $O(e^{-2M})$. Indeed, split the initial curve into a
+fixed number of short pieces. Within one piece the true upper
+unipotent connector is initially inside the uniqueness radius.
+Its displacement grows by $e^2$ per step, while $\ell^2$ decreases
+by at most a factor $e^2$. The partition gives a connector smaller
+than $e^{-4}$ times the uniqueness radius at every common symbol.
+Induction identifies the two connectors, bounding the displacement
+at the last step. This is the geometric part of the partition proof.
+Each name therefore meets $O(1)$ cells of $\mathcal I_M$ for fixed
+$s$. Conditional entropy and then concavity in $s$ give
+\[
+          H_\tau(\mathcal I_M)\le H_\xi(\mathcal P^M)+O(1).
+\]
+
+For each fixed $r$, $H_{\eta_M}(\mathcal P^r)\to H_\eta(\mathcal P^r)$.
+Indeed $(T^i)_*\eta_M$ for $i<r$ has cusp bound $O_r(u^2)$
+with the earlier parameter dependence, so the entropy tails from
+shells $j\ge J$ are $O_r(\sum_{j\ge J}(1+j)2^{-2j})$.
+Merge the tails before taking finite joins, then let $J$ grow.
+Also $(T^i)_*\xi\le M\eta_M$ for $0\le i<M$, so the single-symbol
+entropies for these measures are $O(\log(2M))$ uniformly.
+Indeed the first $\lceil\log_2(2M)\rceil$ shells have polynomially
+many atoms in $M$, and beyond them use shell masses $O(M2^{-2j})$.
+Splitting names into blocks of length $r$ at all $r$ offsets
+and using concavity gives
+\[
+ rH_\xi(\mathcal P^M)
+  \le M H_{\eta_M}(\mathcal P^r)+O(r^2\log(2M)).
+\]
+Divide by $rM$, take the limit superior and then let $r$ grow.
+The right side tends to zero in these limits since $h_\eta(T)=0$.
+This proves~\eqref{little} along every convergent subsequence of
+averages, hence along the original cutoffs.
+
+\section{Many close pairs at each scale}
+
+\begin{proof}[Proof of Theorem~\ref{spikes}]
+Fix $T_0>1$ and $X^\gamma\le Y\le X$. Let $G$ be the set of
+$\theta$ admitting some $1\le d<m$ with
+\[
+             \|d\theta\|\le T_0/m,\qquad D(d)<d^{1-\delta}.
+\]
+Every cell of $\mathcal I_M$ meeting $G$ has measure
+$O_{w,T_0}(Y^{-2\delta})$ under $\tau$. In fact take the witnessing
+$d$ at a point of the cell. Throughout that cell the distance is
+at most $T_0/m+d e^{-2M}\le(T_0+e^2)/Y$. Apply~\eqref{inv} and
+$D(d)^2\le Y^{2-2\delta}$.
+Thus~\eqref{little} implies
+\[
+ \tau(G)\big(2\delta\gamma\log X-O_{w,T_0}(1)\big)\le
+              H_\tau(\mathcal I_M)=o(\log X).
+\]
+
+For irrational $\theta$ outside $G$, order the $m$ points
+$j\theta\bmod1$, $0\le j<m$, cyclically. Fix a positive integer
+$L<m/2$. For $1\le k\le L$ the $m$ clockwise arc lengths from each
+point to its $k$th successor sum to $k$. By Jensen the sum of their
+inverse squares is at least $m^3/k^2$. Discard lengths exceeding
+$T_0/m$, at cost at most $m^3/T_0^2$ for each $k$. All the retained
+unordered pairs are distinct across both starts and $k$, since
+$L<m/2$. For a pair with absolute index difference $d$ the distance
+$\|d\theta\|$ is at most its clockwise length. Thus
+$D(d)\ge d^{1-\delta}$ for every retained pair. There are at
+most $m-d$ pairs with this index difference. Integrating over
+$\sigma$ outside $G$ gives
+\[
+ (w-o(1))m^3\left(\sum_{k=1}^L k^{-2}-L/T_0^2\right)
+ \le \sum_{\substack{d<m\\D(d)\ge d^{1-\delta}}}
+                     (m-d)c_x\pi^2 D(d)^2 .
+\]
+Use~\eqref{res}. Take the limit inferior uniformly in $Y$ first,
+then let $T_0$ and finally $L$ tend to infinity. The sum of inverse
+squares is $\pi^2/6$, giving~\eqref{needed}.
+
+For the last assertion integrate with respect to $dY/Y$ from
+$X^\gamma$ to $X$. On $[m-1,m)$ its mass is
+$(1+o(1))/m$ uniformly over full intervals in the range.
+Thus a given step contributes at most $D(d)^2$ times
+\[
+ (1+o(1))\sum_{m>d}\frac{1-d/m}{m^3}
+     = (1+o(1))\left(\frac1{6d^2}+O(d^{-3})\right)
+\]
+by integral comparison, also allowing the two end intervals.
+For any fixed finite number of initial steps this cost is bounded
+independently of $X$. Take the initial cutoff large enough that
+the relative error for later steps is arbitrarily small. Divide by
+$\log X$, let $X$ tend to infinity and then let $\gamma$ and the
+relative error decrease to zero.
+\end{proof}
+
+All arguments above apply also to a sequence of finite words of
+growing lengths with a common envelope $D(d)$, using the corresponding
+limsup of the best correlations. One can even allow $o(N)$ consecutive
+pieces obeying the envelope internally. In the Parseval step for each
+fixed progression length and step, only $o(N)$ sums cross the cuts,
+and each such sum has modulus at most its length.
+
+\begin{thebibliography}{9}
+\bibitem{rational} Dev Pratap Singh, \href{Rational.pdf}{All prime dilations of a square-root word}, companion research draft.
+\bibitem{count} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, Section 19.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,316 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={When the tile lengths and the clock disagree}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Tile lengths and clocks]{When the tile lengths and the clock disagree}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Suppose a signing is assembled from a bounded number of tiles
+at each level and the tile lengths use finitely many growth rates
+in a common base. Suppose also that an odometer with countably
+many cuts specifies the product of the signs at a fixed set of
+offsets. We find a fixed multiplier $p$ such that almost every
+multiple of $p$ has infinite discrepancy. The number of exceptions
+through $pX$ is at most a constant times $(1+\log X)^{\omega(m)}$,
+where $\omega(m)$ counts the primes dividing the base. Digit-sum
+parity in every even base attains this order. The proof uses no
+spectral hypothesis.
+\end{abstract}
+\maketitle
+
+\section{Two restrictions on the same word}
+
+For a signing $x=(x_n)_{n\ge0}$ put
+\[
+ D_x(d)=\sup_{a\ge0,\ k\ge1}
+                  \left|\sum_{j=0}^{k-1}x_{a+jd}\right|,
+ \qquad (P_Ax)_n=\prod_{a\in A} x_{n+a},
+\]
+where $A$ is a finite nonempty set of nonnegative integers.
+We impose two conditions.
+
+\begin{enumerate}
+\item At each level $j\ge0$ there are at most $r$ nonempty sign
+words, and each next-level word is a concatenation of current
+words. Some tail of $x$ is tiled by the words of level $j$ for
+each $j$. The lengths $\ell_{j,i}$ satisfy
+\[
+       H\ell_{j,i}=e_{j,i}+\sum_{a\in\mathcal A}
+                          w_{j,i,a}m^{\lfloor aj\rfloor},
+            \qquad w_{j,i,\max\mathcal A}>0 ,
+\]
+with fixed integers $H\ge1$, $m\ge2$, a fixed finite nonempty
+set $\mathcal A$ of positive real numbers, and uniformly bounded
+integer errors and coefficients. This includes bounded perturbations
+of the exponents by clearing a fixed denominator as in \cite{moving}.
+\item Let $K$ be any inverse limit of finite cyclic groups with
+the usual rotation by one. There are a closed countable set
+$D\subset K$ with empty interior, a continuous function
+$F:K\setminus D\to\{-1,1\}$ and $b\in K$ such that
+\[
+               (P_Ax)_n=F(b+n)\qquad(n\ge0,\ b+n\notin D).
+\]
+The values at the cuts are unrestricted.
+\end{enumerate}
+
+Write $d_{(m)}$ for the largest divisor of $d$ coprime to $m$.
+
+\begin{theorem}\label{main}
+Under these two conditions there are positive integers $p,B$
+such that
+\[
+             d_{(m)}>B\qquad\Longrightarrow\qquad D_x(pd)=\infty .
+\]
+Consequently
+\[
+      \#\{1\le d\le X:D_x(pd)<\infty\}
+                       \ll_{m,B} (1+\log X)^{\omega(m)}
+\]
+for the chosen parameters, and the steps of infinite discrepancy
+have lower density at least $1/p$.
+\end{theorem}
+
+For an adjacent pair $A=\{0,1\}$ one can take $p=1$ if the
+names of regular orbits are aperiodic. For general $A$ in the
+aperiodic case it suffices to use the order of a permutation of
+$2^{\max A-\min A}$ states described below. The periodic case
+uses the period of a lift instead.
+
+The two conditions have different effects. The tiling alone gives
+unbounded discrepancy ratios by \cite{moving}. The clock condition
+alone allows all steps separately to have finite bounds on the
+full profinite clock when $|A|\ge2$, by \cite{clock}. We use the
+fact that the first condition limits which cyclic factors can occur
+and the second can force many of them, one step at a time.
+
+\section{A limit carrying both structures}
+
+Call $z\in K$ regular if $z+\Z$ misses $D$. These points are dense
+by the Baire theorem. Let $Z$ be the closure of the two-sided names
+$(F(z+i))_{i\in\Z}$ of regular points. As proved in \cite[Section 3]{clock},
+$Z$ is minimal under the shift and is either a finite orbit or contains
+distinct names agreeing off a finite set. Briefly, the closure of the
+graph over the regular points is minimal since a closed invariant
+subsystem projects onto $K$ and each regular point has only one lift.
+If every fibre is a singleton the coding is continuous and periodic.
+Otherwise, triples consisting of one base point and two lifts differing
+at zero form a nonempty compact space. Shift a triple by $i$ whenever
+its names differ at $i$. On a minimal compact set for these partial
+shifts, the projection is a countable compact subset of $D$, hence
+has an isolated point. Every partial orbit reaches the fibre over that
+point. Since the partial shifts have clopen domains, a finite subcover
+shows that this projection is finite. For infinite $K$ the action is
+free and the two lifts can therefore differ at only finitely many sites.
+For finite $K$ the cut set is empty.
+
+Fix a regular point $z$. For each $j$ choose a tiling of a tail
+at level $j$. Choose $n_j$ at least $j$ sites past its starting
+point with $b+n_j\to z$, possible by density of every forward tail.
+At $n_j$ centre a window of radius $j$ and record the signs and
+all tile markings down to level zero, using fixed choices of the
+expansions. Markings consist of the tile type and the offset within
+it. Take a subsequential limit on all fixed windows and levels.
+The resulting two-sided marked sequence has compatible tilings,
+and its product name is the name at $z$, since the latter orbit
+avoids the closed cut set and $F$ is continuous there.
+
+Take a minimal subsystem of the marked orbit closure and denote
+its sign projection by $Y$, with left shift $T$. It is minimal,
+$P_A Y=Z$ by minimality of $Z$, and every progression of step
+$d$ in $Y$ has absolute sum at most $D_x(d)$. This construction
+does not require a single tiling of $x$ to realize all levels,
+or any bound on the discrepancies.
+
+\begin{lemma}\label{cyclic}
+There is a constant $B_0$ such that if $Y$ has a continuous phase
+modulo $Q$ and $\gcd(Q,m)=1$, then $Q\le B_0$. A phase is a map
+to $\Z/Q\Z$ increasing by one under $T$.
+\end{lemma}
+\begin{proof}
+Adapt the odd-base argument of \cite{moving}. At every sufficiently
+high level a fixed interior window in a tile determines the phase
+there by continuity, as the minimum length tends to infinity.
+Subtracting its offset gives a starting phase for each occurring
+tile type. Thus along any directed cycle in the graph of occurring
+adjacencies, the total length is divisible by $Q$. Every level has
+a cycle with at most $r$ edges. Its length multiplied by $H$ has
+the form
+\[
+                c+\sum_{a\in\mathcal A} u_a m^{\lfloor aj\rfloor}
+\]
+for a tuple from a fixed finite list, with $u_{\max\mathcal A}>0$.
+Choose a fixed $j_1\ge1$ making every such expression positive
+there, and let $B_0$ be the largest of these values.
+
+If $Q>B_0$, choose arbitrarily large $j$ with all
+$\lfloor aj\rfloor\equiv\lfloor aj_1\rfloor\bmod\varphi(Q)$,
+where $\varphi$ is Euler's totient. Indeed take $j=j_1+Lh$ with
+$L$ divisible by $\varphi(Q)$ times all rational-rate denominators.
+For the irrational rates use simultaneous returns of $aLh$ near
+zero modulo $\varphi(Q)$, by subtracting widely separated terms
+of a convergent subsequence on the product torus. Each irrational
+$aj_1$ is strictly inside a unit interval. Euler's theorem now
+makes the cycle expression congruent to its value at $j_1$ for
+the same tuple, strictly between zero and $Q$. This contradicts
+divisibility, proving the lemma.
+\end{proof}
+
+\section{Recovering the phase from a single finite bound}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose first that $Z$ is finite. The map $P_A$ on two-sided
+sequences has fibres of size at most $2^{\max A-\min A}$, since
+the product recurrence solves for either endpoint. Thus $Y$ is
+also finite. With $p$ a common period, every step $pd$ repeats
+one sign indefinitely in $Y$, as required.
+
+Otherwise lift two distinct names agreeing outside a finite set
+to $y,y'\in Y$ and put $u_i=y_i y'_i$. After subtracting $\min A$
+from the offsets, which merely reindexes the products, put
+$s=\max A-\min A$ using the original offsets. Both tails of $u$
+satisfy the recurrence with product one. For $s>0$ its update on
+$s$ consecutive signs is a permutation by reversibility. Take $p$
+to be its order. For $s=0$ take $p=1$, since both tails then equal
+one. Thus each tail is $p$-periodic, but $u$ itself cannot be
+$p$-periodic, since its product is not identically one. On some
+residue $a\bmod p$ the mask is nonconstant. Compare the decimations
+\[
+                     (y_{a+pj})_{j\in\Z},\qquad
+                     (y'_{a+pj})_{j\in\Z}
+\]
+and negate the second if necessary to make them agree on the
+left. The two sequences are distinct. Each generates a minimal
+shift, since the translates of any minimal $T^p$-component cover
+$Y$, and decimation intertwines $T^p$ with the left shift.
+The two minimal shifts coincide by taking a common limit far to
+the left. Denote this shift by $W$.
+
+Suppose $D_x(pd)<\infty$. All sums on step $d$ in $W$ are
+then bounded by $D_x(pd)$. If the decimations agree on the right
+as well, this is impossible for $d$ larger than the span of their
+differences. Indeed the continuous doubled height
+$h=-\min_j S_j-\max_j S_j$, where $S_0=0$ and
+$S_{j+1}=S_j+w_{jd}$ for $w\in W$, obeys
+$h(T^d w)-h(w)=2w_0$ by \cite[Section 2]{clock}. The two height
+sequences agree far out on both tails, but there is a residue with
+exactly one different increment. Here $T$ also denotes the shift
+on $W$.
+
+In the remaining case they are opposite on the right. After a
+common translation the decimations agree for $i<0$ and are opposite
+for $i\ge l$, with fixed $l\ge0$. For $d>3l$ the splice lemma
+of \cite[Section 2]{clock} gives a phase modulo $2d$ on $W$.
+This lemma requires finiteness only at step $d$.
+
+Pull back the phase to a phase $\theta$ for $T^p$ on the minimal
+$T^p$-component $Y_0$ of $y$ by the chosen decimation.
+The distinct translates of $Y_0$ are disjoint and clopen, with
+number $c\mid p$. The continuous difference
+$\theta(T^c w)-\theta(w)$ is invariant under $T^p$ and hence a
+constant $v\in\Z/(2d)\Z$. Thus $(p/c)v=1$ and in particular
+$pv=c$ modulo $2d$. The formula
+\[
+       \Pi(T^i w)=i+p\theta(w)\pmod{2d}
+              \qquad(w\in Y_0,\ 0\le i<c)
+\]
+gives a phase on all of $Y$. At the last component it increments
+by one precisely because $pv=c$. This calculation needs no
+division by $p$ modulo $2d$.
+
+Reduce this phase modulo $d_{(m)}$. Lemma~\ref{cyclic} forces
+$d_{(m)}\le B_0$. Enlarging $B_0$ to allow the finite initial
+exceptions proves the implication of Theorem~\ref{main}. Every
+remaining $d\le X$ has the form $b\prod_{q\mid m}q^{a_q}$
+with $b\le B$, the product over distinct primes and
+$0\le a_q\le\log X/\log q$. This gives the count and then
+the density bound.
+\end{proof}
+
+\section{Sharpness in every even base}
+
+Fix any even $m\ge2$ and let $x_n=(-1)^{s_m(n)}$ for the sum
+$s_m(n)$ of the base-$m$ digits of $n$. At $m=2$ this is the
+Thue--Morse signing. It meets the tiling hypothesis with two
+tiles of length $m^j$ at each level, since
+\[
+                   x_{m^j b+a}=x_b x_a
+                         \qquad(0\le a<m^j).
+\]
+On the $m$-adic odometer take $A=\{0,1\}$, $b=0$ and the
+single cut $-1$. If $k$ digits at the low end are maximal
+before the first nonmaximal digit, addition of one changes
+the digit sum by $1-(m-1)k$. Thus the adjacent product is
+$(-1)^{1+k}$, a continuous rule off the cut.
+
+The regular names are aperiodic. Indeed, if all regular names had
+a common period $q>0$, the rule would have equal values
+at $n=m^j-1$ and $n+q$ by approximating these points with regular
+points. For $j$ larger than the greatest integer $a$ with
+$m^a\mid q$, the trailing counts are $j$ and $a$, respectively.
+Taking $j$ of opposite parity gives a contradiction. By minimality,
+a periodic name would force all names to have one common period.
+
+In this example a cycle of at most two edges has length $m^j$
+or $2m^j$. Thus every phase order coprime to $m$ equals one.
+Furthermore the two distinct lifts over one clock point supplied
+by the ambiguity argument in \cite[Section 3]{clock} can differ
+at just one site, since an orbit meets $-1$ at most once.
+For the adjacent product this gives a splice with $l=0$ and
+$p=1$. The proof above therefore gives the exact criterion
+\[
+              D_x(d)<\infty
+             \quad\Longleftrightarrow\quad d\mid m^j
+                                \text{ for some } j\ge0 .
+\]
+For sufficiency, each step-$m^j$ row is a copy of $x$ up to sign.
+The pairs $x_{2i},x_{2i+1}$ cancel since $m$ is even, giving
+$D_x(m^j)\le2$. Split a step-$d$ progression into its residue
+classes modulo $m^j$ when $d\mid m^j$. There are at most $m^j/d$
+of them. The number of such $d\le X$ is of order
+$(1+\log X)^{\omega(m)}$ for fixed $m$, since one may choose the
+prime exponents independently up to
+$\lfloor\log X/(\omega(m)\log q)\rfloor$ for each prime $q\mid m$.
+This proves sharpness of the exception count. The general
+square-root problem has neither structural hypothesis imposed here
+and remains open.
+
+The file \texttt{Collision.lean} checks selected finite statements
+about the exponent returns, phase transport between components,
+the single mismatch, the encoding count and two divisibility tests
+in the example. The topological arguments and the theorem as a
+whole are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{moving} Dev Pratap Singh,
+\href{Moving.pdf}{Bounded errors in a hierarchy of sign words},
+companion research draft.
+\bibitem{clock} Dev Pratap Singh,
+\href{ClockCuts.pdf}{Which odometers allow bounded progression sums at every fixed step?},
+companion research draft.
+\end{thebibliography}
+\end{document}

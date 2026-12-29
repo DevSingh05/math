@@ -1,0 +1,623 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Can a rule reading all the sampled angles turn the vector construction into signs?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\V}{\mathcal V}
+\title[Signs from sampled angles]{Can a rule reading all the sampled angles\\ turn the vector construction into signs?}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Sampling a slope from the vector construction for progression
+discrepancy gives a random plane rotation whose progression sums
+have mean square $O(d)$ at step $d$. We allow a countable list of
+these rotations, all rational subdivisions of their angles, a clock
+at every integer modulus and a single arbitrary measurable rule
+reading the slopes and the whole record. No nonzero finite-valued
+output can have this mean-square bound. Its squared discrepancy
+ratios even diverge in logarithmic average. The proof combines
+convergents in residue classes with an obstruction to finite-valued
+functions at a logarithmically weakened Sobolev threshold. Conversely countably many unit directions suffice in mean square, with a sharp logarithmic cost of approximating the two signs.
+\end{abstract}
+\maketitle
+
+\section{The experiment}
+
+Write $e(t)=\exp(2\pi i t)$, and write $\|t\|$ for distance to
+the nearest integer. Start with a random slope $\alpha$ of the
+law $\sigma$ constructed in \cite[Part II]{count}, following the
+approach of Cinna Davis \cite{davis}. With $u$ uniform modulo one,
+independently, the complex process $e(u+n\alpha)$ has unit modulus
+and
+\[
+       \E\left|\sum_{j<m}e(u+jd\alpha)\right|^2
+       \le\frac14\int\|d\alpha\|^{-2}\,d\sigma(\alpha)\ll d .
+\]
+Both real coordinates can be observed, and we can repeat the entire
+experiment independently as often as we please. Could some rule
+turn this information into signs with the same bound?
+
+To state our result let $\lambda$ be normalized Hausdorff measure on
+the numbers $\alpha=[0;a_1,a_2,\ldots]$ with $1\le a_i\le A$,
+where $A$ is fixed and the Hausdorff dimension $\delta$ is at least
+$0.99$. Use $\lambda^\pm$ for the average of $\lambda$ and its
+reflection about $1/2$. The law $\sigma$ is absolutely continuous
+with respect to $\lambda^\pm$ for the same sufficiently large alphabet $A$ used to construct $\sigma$,
+by its construction as a normalized restriction followed by
+symmetrization. Our list $\boldsymbol\alpha=(\alpha_i)_{i\ge1}$
+can have any law whose finite marginals are absolutely continuous
+with respect to the corresponding products of $\lambda^\pm$.
+
+Use uniform initial phases independent of the slopes. Besides the
+ordinary angles we allow coherent divisions by every positive
+integer. Precisely, use the compact abelian group
+\[
+       G=\widehat{\Q}^{\,\N}\times\widehat{\Q/\Z},
+\]
+where the hats denote character groups of discrete groups. A point
+$z$ is a list of homomorphisms $z_i:\Q\to\T=\R/\Z$ and a clock
+$z_*:\Q/\Z\to\T$. The latter is equivalently a residue at every
+modulus, compatible under reduction. Give $G$ Haar probability and
+advance it at each time by $\omega$ defined by
+\[
+      \omega_i(r)=r\alpha_i\bmod1,\qquad \omega_*(b)=b.
+\]
+The observed phases $z_i(1)+n\alpha_i$ are ordinary rotations.
+Every point on any of the trajectories, past or future, is known
+from the slopes and $z$. Other independent random choices may be
+included in the slope parameter and held fixed for all time.
+
+\begin{theorem}\label{result}
+For any measurable $F$ with finite range in $\C$, put
+$X_n=F(\boldsymbol\alpha,z+n\omega)$ and
+\[
+           B(d)^2=\sup_{m\ge1}\E\left|\sum_{j<m}X_{jd}\right|^2 .
+\]
+Unless $X_0=0$ almost surely,
+\[
+               \lim_{L\to\infty}\frac1{\log L}
+                      \sum_{d\le L}\frac{B(d)^2}{d^2}=+\infty .
+\]
+\end{theorem}
+
+The supremum here is outside the expectation. The obstruction
+therefore survives averaging over both the starting phases and the
+slopes before choosing a length. The theorem concerns this class of
+models. Whether a single unrestricted signing can have discrepancy
+$O(\sqrt d)$ remains open.
+
+\section{Convergents in the right residue classes}
+
+For a frequency $\beta$ put
+\[
+       E_L(\beta)=\sum_{d\le L}\frac1{d^2\|d\beta\|^2},
+\]
+using infinity at a pole. The key estimate is the following.
+
+\begin{lemma}\label{price}
+For $\lambda^\pm$-almost every $\alpha$, simultaneously for all
+integers $a\ne0$, $b$, $c>0$ with $\gcd(a,b,c)=1$,
+\[
+ \liminf_{L\to\infty}\frac{E_L((a\alpha+b)/c)}{\log L}
+              \gg_A \frac{H}{1+\log H},\qquad H=|a|c.
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to consider $\lambda$ and $a>0$ by reflection and
+negation. We first justify the needed equidistribution. For any
+fixed positive integer $H$ the even convergent pairs $(p_{2n},q_{2n})$
+of almost every $\alpha$ are equidistributed among the primitive
+pairs modulo $H$, those whose coordinates together are coprime
+to $H$.
+
+Here are details for this particular law. Group the digits into
+pairs. A word of $n$ pairs has matrix $g$ equal to the product of
+the digit matrices $\left(\begin{smallmatrix}0&1\\1&a_j\end{smallmatrix}\right)$
+in order. Its second column is the convergent pair. Write $(u,q)$
+for its bottom row and $K$ for the compact digit set. Use the
+conformal formula from \cite[Part II, the conformal measure]{count}
+\[
+         \lambda(gE)=\int_E(ut+q)^{-2\delta}\,d\lambda(t),
+                   \qquad E\subseteq K ,
+\]
+where $g$ acts by its fractional linear map. Because $0\le u\le q$,
+the conditional law of the remaining tail on each cylinder $gK$
+is comparable to $\lambda$ with a common constant. The shift $S$
+by two digits therefore admits an invariant probability $\nu$
+comparable to $\lambda$. Indeed each $S^n_*\lambda$ is comparable
+by summing over prefixes. Take a weak limit of Ces\`aro averages
+on the compact digit space, where $S$ is continuous. The same
+conditional comparison holds for $\nu$ on every cylinder.
+
+On the product with the uniform law on $\mathrm{SL}_2(\Z/H\Z)$
+use $(x,h)\mapsto(Sx,hg_1(x))$ with $g_1$ the first pair matrix.
+This preserves the product and is ergodic. To see it, for an
+invariant set of positive measure choose an initial group element
+$h$ and successively longer cylinders on which its conditional
+probability tends to one, by martingale convergence. At the end
+of each cylinder the group element is fixed. On a subsequence this
+terminal element is the same. The common lower comparison on the
+tails and invariance force the corresponding section of the set
+to have full measure. Every reachable section does too, by the
+same comparison on each positive-probability cylinder. All sections
+are reachable. The pair matrices are $L_i U_j$, the elementary lower
+and upper shears of parameters $i,j\in\{1,\ldots,A\}$. Taking
+quotients gives the unit shears, and the semigroup is a group by
+finiteness. These shears generate the whole group, by elimination
+over prime powers and the Chinese remainder theorem. In detail,
+a primitive column over a prime power has a unit coordinate, so
+shears and the signed swap reduce it to $(1,0)$ by first making
+one coordinate one and then the other zero. The signed swap itself
+is a product of three shears. Parameters supported on one prime
+power can be chosen by the Chinese remainder theorem. This also
+proves transitivity on primitive columns. The ergodic theorem,
+starting at the identity group element, proves the asserted
+equidistribution.
+
+A convergent pair $(p,q)$ is useful if it lies in the lattice
+\[
+        \{(c v-bd,ad):v,d\in\Z\}.
+\]
+This is a condition modulo $H$, since the lattice has index $H$.
+Its basis matrix has entries of gcd one. Smith normal form has
+diagonal $(1,H)$, so exactly $\varphi(H)$ primitive pairs modulo
+$H$ lie in it. The frequency of useful pairs is at least
+$\varphi(H)/H^2$. At each one,
+\[
+ d=q/a,\qquad
+ d(a\alpha+b)/c-v=(q\alpha-p)/c,\qquad
+ d\|d(a\alpha+b)/c\|\le 1/H.
+\]
+The last inequality uses $|q\alpha-p|\le1/q$.
+The denominators of the even convergents are strictly increasing
+and $q_{2n}\le(A+1)^{2n}$. Thus among the first
+$\lfloor\log L/(2\log(A+1))\rfloor$ pairs each useful pair
+contributes at least $H^2$ at a different step $d\le L$.
+The liminf is at least $\varphi(H)/(2\log(A+1))$.
+Finally $H/\varphi(H)\le 1+\log_2 H$ by bounding the $j$th
+distinct prime divisor below by $j+1$ in the Euler product.
+Countability gives the simultaneous assertion.
+\end{proof}
+
+\section{Combining different slopes}
+
+We give a short estimate for the wide alphabets used here.
+It avoids needing a numerical Fourier exponent from the general
+theorem of Jordan and Sahlsten \cite{js}.
+
+\begin{lemma}\label{mix}
+For independent samples from $\lambda^\pm$,
+any real linear combination of finitely many samples using at least
+two nonzero coefficients has an absolutely continuous law.
+\end{lemma}
+
+\begin{proof}
+Write $\widehat\lambda(\xi)=\int e(\xi t)\,d\lambda(t)$ for real
+$\xi$. We show that
+\begin{equation}\label{poly}
+                    |\widehat\lambda(\xi)|\ll_A |\xi|^{-1/20}
+                        \qquad(|\xi|\ge2).
+\end{equation}
+Put $R=|\xi|^{1/3}$. Partition $K$ by the first even prefixes
+$g$ with bottom right entry $q\ge R$. As recalled in
+\cite[Part II, the conformal measure]{count}, $R\le q\ll_A R$,
+each such cylinder has mass comparable to $R^{-2\delta}$, and
+$\lambda(I)\ll_A |I|^\delta$ for intervals. The bottom rows
+$(u,q)$ are distinct since $u/q$ encodes the reversed continued
+fraction of specified length parity. By conformality
+\[
+ \widehat\lambda(\xi)=\int F(t)\,d\lambda(t),\qquad
+ F(t)=\sum_g (ut+q)^{-2\delta}e(\xi g(t)).
+\]
+On $[0,1]$ we have $|F|\ll_A1$ and $|F'|\ll_A R$ because
+$g'(t)=(ut+q)^{-2}$ and the number of terms is $O_A(R^{2\delta})$.
+
+Expand $\int_0^1 |F|^2\,dt$ over ordered pairs $g,g'$,
+writing $(v,s)$ for the second bottom row. For
+$\max(|u-v|,|q-s|)\le R^{3/4}$ there are $O(R^{3/2})$
+choices of the second prefix per first one, costing
+$O_A(R^{3/2-2\delta})$ in total. Otherwise the derivative of the
+phase difference divided by $2\pi$ has magnitude
+\[
+ |\xi|\,\left|(ut+q)^{-2}-(vt+s)^{-2}\right|
+             \asymp_A |(u-v)t+q-s|.
+\]
+The set where the last expression is smaller than $R^{3/8}$ has
+length $O(R^{-3/8})$. Indeed if the slope is less than
+$R^{3/4}/2$ in magnitude the constant dominates, and otherwise
+use the slope. Off this set split into a bounded number of
+intervals on which the phase derivative is monotone. Its derivative
+has numerator of degree at most three upon clearing denominators,
+with a constant first derivative also allowed.
+The first derivative bound for oscillatory integrals gives a
+saving $O_A(R^{-3/8})$ on each interval. This follows directly
+by integration by parts, since the reciprocal derivative has
+variation of this order, and the amplitude has supremum and total
+variation $O(R^{-4\delta})$. Consequently
+$\int_0^1 |F|^2\,dt\ll_A R^{-3/8}$.
+
+On a partition into equal intervals of length comparable to $R^{-2}$,
+the oscillation of $|F|^2$ per interval is $O_A(R^{-1})$.
+Comparing the two integrals cell by cell gives
+\[
+ |\widehat\lambda(\xi)|^2\le\int|F|^2\,d\lambda
+         \ll_A R^{2(1-\delta)} R^{-3/8}+R^{-1}.
+\]
+This proves~\eqref{poly}. The interval estimate also gives
+\[
+         \int_{-U}^U |\widehat\lambda(t)|^2\,dt\ll_A U^{1-\delta}
+                  \qquad(U\ge1)
+\]
+by majorizing the indicator by a Gaussian, taking its Fourier
+transform and summing over dyadic distances starting at $1/U$.
+Both estimates hold for the reflected law and for any fixed nonzero
+rescaling, with changed constants. The product of two such transforms
+is square integrable, by applying the decay estimate to one factor
+and the integral estimate to the other on dyadic intervals.
+Plancherel proves the claim for two samples. Convolution preserves
+absolute continuity.
+\end{proof}
+
+\begin{lemma}\label{lebesgue}
+For Lebesgue-almost every $\beta$,
+$E_L(\beta)/\log L\to\infty$.
+\end{lemma}
+\begin{proof}
+For almost every $\beta$ there are $\gg\log L$ initial continued
+fraction denominators at most $L$, by the ergodic theorem for the
+Gauss map with invariant probability $dt/((1+t)\log2)$, since
+$\log(1+a_1)$ is integrable and $q_{j+1}\le(1+a_{j+1})q_j$.
+Each positive-index convergent contributes at least $a_{j+1}^2$,
+by $|q_j\beta-p_j|\le1/q_{j+1}$. The digits have infinite second
+moment. Apply the same ergodic theorem to their squares truncated
+at any fixed height, then let the height increase.
+\end{proof}
+
+\section{A finite alphabet cannot pay the Fourier cost}
+
+\begin{proof}[Proof of Theorem~\ref{result}]
+Suppose the normalized sum has finite liminf. Expand
+$F(\boldsymbol\alpha,\cdot)$ on $G$ with coefficients $c_\chi$,
+depending measurably on the parameters. A character $\chi$ uses
+finitely many rational numbers $r_i$ and a clock coordinate
+$b\in\Q/\Z$. Its frequency is
+$\beta_\chi=\sum_i r_i\alpha_i+b$ modulo one. Conditional Parseval
+and then averaging the number of terms from one to $M$ give
+\[
+ \E\sum_\chi |c_\chi|^2\|d\beta_\chi\|^{-2}\le 2\pi^2 B(d)^2 .
+\]
+Indeed use Fatou as $M\to\infty$. The averaged squared geometric sum
+tends to $2/|1-e(d\beta_\chi)|^2$ off the poles and to infinity at
+a pole. A zero coefficient always contributes zero. Summing in $d$
+and using Fatou again along the bounded subsequence gives
+\[
+     \E\sum_\chi |c_\chi|^2
+               \liminf_{L\to\infty}\frac{E_L(\beta_\chi)}{\log L}
+                        <\infty.
+\]
+Hence all pure clock coefficients vanish, since rational frequencies
+have poles. All characters using two or more nonzero $r_i$ vanish
+by Lemmas~\ref{mix} and~\ref{lebesgue}, since the finite marginals
+are absolutely continuous relative to the products. This argument
+does not require the coefficients to be independent of the angles.
+
+The remaining frequencies have the form $(a\alpha_i+b')/c$ with
+$r_i=a/c$, $b=b'/c\bmod1$ and $\gcd(a,b',c)=1$. Since
+$|a|c\ge |r_i|$, by Lemma~\ref{price} almost every parameter
+choice satisfies
+\begin{equation}\label{finite}
+             \sum_\chi |c_\chi|^2
+                    \frac{|r_i|}{\log(2+|r_i|)}<\infty
+                   \qquad\text{for every }i.
+\end{equation}
+Here one uses that $t/(1+\log t)$ is increasing for $t\ge1$,
+with Parseval covering $|r_i|\le1$.
+
+Fix such a choice and translate the $i$th coordinate by the
+homomorphism $r\mapsto rh\bmod1$, writing $F_h$ for the result.
+For real $r$,
+\[
+       \int_0^{1/2}\frac{|e(rh)-1|^2}{h^2\log(2/h)}\,dh
+                       \ll 1+\frac{|r|}{\log(2+|r|)} .
+\]
+For $|r|\ge4$, integrate first through $1/\sqrt{|r|}$ using
+$\log(2/h)\ge\tfrac12\log |r|$ and
+$|e(rh)-1|\le\min(2,2\pi |r|h)$. The rest costs $O(\sqrt{|r|})$.
+Bounded $r$ are immediate. Thus~\eqref{finite} and Parseval give
+\[
+               \int_0^{1/2}\frac{\|F_h-F\|_2^2}{h^2\log(2/h)}\,dh
+                                  <\infty .
+\]
+Write $P(h)$ for the Haar probability that $F_h\ne F$. Finite
+range implies $P(h)\ll_F \|F_h-F\|_2^2$. It also gives continuity
+of $P$ by translation continuity in $L^2$ applied to each level set.
+If $P(t)>0$ at some $t>0$ then for all small positive $h$, putting
+$k=\lfloor t/h\rfloor$, we have
+\[
+                kP(h)\ge P(kh)\ge P(t)/2
+\]
+by the union bound. So $P(h)\gg h$ near zero, contradicting the
+displayed integral. Hence all such translations fix $F$ in $L^2$.
+Each coefficient with $r_i\ne0$ must vanish. Applying this to every
+$i$ leaves no coefficients at all.
+\end{proof}
+
+The same argument permits an observation with any square-integrable
+range up to~\eqref{finite}. In particular if $X_0$ is a sign in
+an arbitrary stationary joining with this angle experiment, and
+the sign process has $B(d)^2=O(d)$, the posterior probability of
+a plus sign given the experiment cannot take only finitely many
+values unless it is one half almost surely. Conditional expectation
+commutes with the dynamics and contracts the squared norms of
+progression sums, so the theorem applies to twice that probability
+minus one.
+
+
+\section{A countable set of directions suffices}
+
+The finite alphabet in Theorem~\ref{result} matters. We give
+a positive result and the sharp price of approximating the two signs. For the first slope take the law $\sigma$
+above and put $U=z_1(1)$. The target sign is
+\[
+           S(U)=\begin{cases}
+                    1&0\le U<1/2,\\
+                   -1&1/2\le U<1.
+                 \end{cases}
+\]
+The other slopes, if used, must still satisfy the finite-marginal
+condition. For any square-integrable output $F$ of the experiment,
+write
+\[
+                      P(F)=\sup_{d\ge1} B(d)^2/d .
+\]
+
+\begin{theorem}\label{approx}
+For all sufficiently small $\varepsilon>0$ the following hold.
+\begin{enumerate}
+\item Some $F$ of unit modulus takes just countably many values
+almost surely, agrees exactly with $S(U)$ outside a set of probability
+at most $\varepsilon/4$ and has $P(F)\ll_\sigma\log(1/\varepsilon)$.
+\item Every output with $\E\min\{|F-1|^2,|F+1|^2\}\le\varepsilon$ satisfies
+$P(F)\gg_A\log(1/\varepsilon)$, even allowing arbitrary complex values and arbitrary choices of the nearer sign.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $w=\varepsilon/8$. On $[0,1/2)$ set $f(t)=1$ up to $1/2-w$.
+On the remaining interval use
+\[
+     f(t)=e\left(\tfrac12 C\left(\frac{t-1/2+w}{w}\right)\right),
+\]
+where $C$ is the middle-thirds Cantor staircase from zero to one.
+Extend by $f(t+1/2)=-f(t)$. This continuous function is constant
+on countably many intervals covering almost every point, has unit
+modulus, mean zero and the required agreement. It can also be
+modified on the null complement to take only countably many values
+everywhere. The staircase is H\"older with exponent
+$\gamma=\log2/\log3>1/2$, since intervals of length at most
+$3^{-j}$ meet at most two level-$j$ Cantor intervals in positive
+length, each carrying variation $2^{-j}$.
+
+Set $F=f(U)$ and denote its circle Fourier coefficients by $b_k$.
+For $0<h\le w$ the nonzero differences $f(t+h)-f(t)$ occur on
+a set of length $O(w)$ and have magnitude $O((h/w)^\gamma)$.
+For $w<h\le1/2$ the corresponding set has length $O(h)$. Hence
+\[
+ \sum_{k\ne0}|k|\,|b_k|^2
+       \ll\int_0^{1/2}\!\int_{\T}
+         \frac{|f(t+h)-f(t)|^2}{h^2}\,dt\,dh
+       \ll 1+\log(1/w).
+\]
+The first inequality is Parseval, integrating the $k$th term at
+least from $1/(4|k|)$ to $1/(2|k|)$. By the defining moment estimate
+of the vector law and the geometric sum bound,
+\[
+  B(d)^2\le\tfrac14\sum_{k\ne0}|b_k|^2
+                \int\|dk\alpha\|^{-2}\,d\sigma(\alpha)
+            \ll_\sigma d\sum_{k\ne0}|k|\,|b_k|^2 .
+\]
+This proves the first claim, with squared error at most $\varepsilon$.
+
+For the converse assume $P(F)<\infty$. Repeat the proof of
+Theorem~\ref{result} through the elimination of all pure clock
+coefficients and all terms using more than one slope. Now keep the
+stronger bound with $\varphi(H)$ in the proof of Lemma~\ref{price}.
+For fixed parameters write $f=F(\boldsymbol\alpha,\cdot)$ and
+define
+\[
+     E=\sum_\chi \varphi(|a|n)|\widehat f(\chi)|^2,
+              \qquad \E E\ll_A P(F).
+\]
+Here each surviving character uses a single coordinate
+$i$ and has $r_i=a/n\ne0$, $b=b'/n$ in the clock, where
+$n\ge1$ is the least common denominator of the two fractions.
+All estimates from now on are on the compact group $G$.
+
+At least half the parameter choices have
+$\|f-s\|_2^2\le2\varepsilon$, where $s$ is a nearest sign at
+each point. Fix such parameters. We will show
+$E\gg \log(1/\varepsilon)$, and may suppose
+$E\le\log(1/\varepsilon)$. Let $R=\varepsilon^{-1/32}$.
+Since $\varphi(H)\gg\sqrt H$, the total squared Fourier mass
+with $H=|a|n>R$ is $O(E/\sqrt R)=o(1)$. For each $c\le R$
+let $m_c$ be the mass with $H\le R$ and $n=c$. Retain those
+$c$ with $m_c\ge\varepsilon^{1/8}$. Their total mass is at least
+$1/2$ for small $\varepsilon$, by $\|f\|_2\ge1-\sqrt{2\varepsilon}$.
+For each retained $c$ put
+\[
+       E_c=\sum_{\chi:\,c\mid n}
+                 (n/c)^{-1/4}\varphi(|a|n)|\widehat f(\chi)|^2 .
+\]
+We claim that
+\begin{equation}\label{each}
+             E_c\gg c^{1/4}\sqrt{m_c}\log(1/\varepsilon).
+\end{equation}
+This suffices, since
+\[
+       \sum_c c^{-1/4} E_c\le
+                E\sup_{n\ge1}\frac{\#\{c:c\mid n\}}{n^{1/4}}
+                     \ll E
+\]
+by the elementary divisor bound, and $\sum_c\sqrt{m_c}\ge1/\sqrt2$.
+Integration in the parameters then proves the theorem.
+
+\subsection*{Keeping the denominators divisible by a chosen integer}
+
+For each prime power $p^e$ exactly dividing $c$ let $H_p$ be
+the subgroup of the character group consisting of characters
+whose denominators have $p$-valuation at most $e-1$, counting all
+coordinates and the clock. Take an independent uniform translation
+$w_p$ on its annihilator in $G$. For $\tau_w$ denoting translation,
+put
+\[
+       \Delta=\prod_{p\mid c}(1-\tau_{w_p}),\qquad
+       D=2^{\#\{p:p\mid c\}}.
+\]
+For $c=1$ take the identity. This operator uses $D$ signed
+translates. By character orthogonality and the double annihilator
+identity its multiplier vanishes unless $c\mid n$, in which case
+its expected squared modulus is $D$. Fix translations for which
+$g=\Delta f$ has squared mass at least $m_c$ on the frequencies
+defining $m_c$. Also $v=\Delta s$ is integer valued,
+$|v|\le D$ and $\|g-v\|_2^2\le2D^2\varepsilon$.
+
+Write $g_h$ for simultaneous translation by $r\mapsto rh$ on
+every slope coordinate, leaving the clock unchanged. For every
+\[
+                 \varepsilon^{1/2}\le h\le\varepsilon^{1/8}
+\]
+some $1\le k\le\lceil 4c/h\rceil$ satisfies
+$\|g_{kh}-g\|_2^2\ge m_c$. Indeed the selected frequencies have
+$1/c\le|r_i|\le R$ and $hR<1/2$, so the modulus of the average of
+$e(kr_i h)$ over this range of $k$ is at most $1/8$.
+Thus $\|v_{kh}-v\|_2^2\gg m_c$ by the error bound.
+Here $D\le c\le R$, and in the whole range we have
+$D^2\varepsilon=o(hm_c/(cD^2))$ by the chosen exponents.
+The union bound gives
+\[
+     \Pr(v_h\ne v)\ge k^{-1}\Pr(v_{kh}\ne v)
+                         \gg \frac{hm_c}{cD^2}.
+\]
+On this event the difference has modulus at least one.
+Outside a set of measure $O(D^2\varepsilon)$ both errors
+$|g-v|$ and $|g_h-v_h|$ are at most $1/4$. Hence
+\begin{equation}\label{lower}
+            \|g_h-g\|_4^2\gg\frac{\sqrt{hm_c}}{\sqrt c D}.
+\end{equation}
+
+\subsection*{An upper bound in the fourth moment}
+
+For a dyadic $K=2^j$, $j\in\Z$, let $E_{c,K}$ denote the part
+of $E_c$ where $K\le|r_i|<2K$. For any fixed $i$,
+\begin{equation}\label{inverse}
+ \sum_{\substack{\chi\text{ using only }i\text{ and the clock}\\ c\mid n,\ K\le |r_i|<2K}}
+       \frac{(n/c)^{1/2}}{\varphi(|a|n)^2}
+                   \ll\frac1{K\varphi(c)^2}.
+\end{equation}
+In fact $W(l)=l/\varphi(l)$ satisfies
+$\sum_{l\le x}W(l)^2\ll x$ by expanding over squarefree divisors
+and using $\prod_p(1+(W(p)^2-1)/p)<\infty$. Thus the sum of
+$1/\varphi(|a|)^2$ on $Kn\le|a|<2Kn$ is $O(1/(Kn))$.
+For fixed $n$ there are at most $n$ clock choices per $a$.
+Use $\varphi(uv)\ge\varphi(u)\varphi(v)$ twice, first on $|a|n$
+and then on $n=c l$. The remaining series
+$\sum_l W(l)^2/l^{3/2}$ converges, proving~\eqref{inverse}.
+
+Let $u_i$ be the part of $g_h-g$ on this band using $i$.
+By Hausdorff--Young and H\"older, for any positive weights $w_\chi$,
+\[
+       \|u_i\|_4^2\le
+       \left(\sum|\widehat u_i(\chi)|^{4/3}\right)^{3/2}
+         \le\left(\sum w_\chi|\widehat u_i(\chi)|^2\right)
+                                      \left(\sum w_\chi^{-2}\right)^{1/2}.
+\]
+Use $w_\chi=(n/c)^{-1/4}\varphi(|a|n)$ on the indicated band.
+The multiplier of $\Delta$ has modulus at most $D$ and the
+increment costs $O(\min(1,Kh))$. Given the clock, the $u_i$
+are independent and centered since every slope frequency is
+nonzero. Thus $\|\sum_i u_i\|_4^2\ll\sum_i\|u_i\|_4^2$.
+Indeed expand the fourth power conditionally, discarding each
+term with an index appearing just once, and integrate the remaining
+pair terms by Cauchy--Schwarz. Write $g^{[K]}$ for the band in $g$.
+By~\eqref{inverse},
+\[
+      \|(g^{[K]})_h-g^{[K]}\|_4^2
+       \ll\frac{D^2\min(1,Kh)^2}{\sqrt K\,\varphi(c)} E_{c,K}.
+\]
+The estimates can first be applied to finite Fourier sums and
+then passed to the limit, since the same bounds hold for tails.
+
+Take square roots, apply the triangle inequality and multiply by
+$h^{-1/4}$. On dyadic $h$ the resulting sum has kernel
+$\min(1,Kh)/(Kh)^{1/4}$, summable over dyadic products $Kh$.
+The convolution inequality on $\ell^2(\Z)$ gives
+\[
+   \sum_{h\ {\rm dyadic}>0}h^{-1/2}\|g_h-g\|_4^2
+                          \ll D^2 E_c/\varphi(c).
+\]
+There are $\gg\log(1/\varepsilon)$ dyadic $h$ in the range of
+\eqref{lower}. Combining gives~\eqref{each}, since
+$\varphi(c)/(\sqrt c D^3)\gg c^{1/4}$ by the elementary divisor
+bound $D\le\#\{l:l\mid c\}=c^{o(1)}$ and the product bound
+of Lemma~\ref{price}.
+\end{proof}
+In particular one can preserve the square-root scale in mean square
+with a countable alphabet whose closure contains a full circle.
+This result allows the constant to depend on the chosen error.
+It does not bound every individual progression after the slope and
+phase have been drawn.
+
+
+\begin{corollary}
+In any stationary joining of the angle experiment with a signing
+$Y$ satisfying $B_Y(d)^2\le C^2 d$ for all $d$, the probability
+of error of any sign prediction for $Y_0$ using the experiment is
+at least $c_A\exp(-C_A C^2)$ for positive constants $c_A,C_A$.
+\end{corollary}
+\begin{proof}
+Take $F$ to be the conditional expectation of $Y_0$ given the
+experiment. By stationarity and contraction in $L^2$, $P(F)\le C^2$.
+The optimal error $p$ satisfies
+\[
+     \E(1-|F|)^2\le \E(1-|F|)=2p.
+\]
+Apply Theorem~\ref{approx} with $\varepsilon=2p$ for small
+positive $p$. The case $p=0$ is excluded by taking
+$\varepsilon\downarrow0$. Decrease $c_A$ to cover larger errors.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{count} Dev Pratap Singh,
+\href{https://hexagonmath.org/2612.09297v1}
+{Sign sequences with square-root progression discrepancy},
+Part II, the vector construction.
+\bibitem{davis} Cinna Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/}
+{One coloring for every common difference}, project notes.
+\bibitem{js} Thomas Jordan and Tuomas Sahlsten,
+\href{https://arxiv.org/abs/1312.3619}{Fourier transforms of Gibbs
+measures for the Gauss map}.
+\end{thebibliography}
+\end{document}

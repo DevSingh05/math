@@ -1,0 +1,417 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Can every pair of digits vote on the sign?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Pair interactions between digits]{Can every pair of digits vote on the sign?}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{abstract}
+Assign a phase to each possible value of each digit of the position.
+Assign another phase to every possible joint value at every pair of
+digits. Multiply all the phases. We prove that the correlation
+of such a rule with a bounded word satisfying square-root progression
+bounds tends to zero uniformly in all the tables. They may depend on
+the entire word. In particular, after identifying positions with their
+base-$p$ digits for any fixed prime $p$, the Gowers $U^3$ norm tends
+to zero. The progression hypothesis uses ordinary arithmetic with
+carries. The norm uses addition without carries.
+\end{abstract}
+\maketitle
+
+\section{Two ways to add}
+
+On $0,\ldots,p^k-1$ ordinary addition and addition of digit
+vectors are quite different. In base two, for example, increasing
+$7$ by one gives $8$, while toggling the lowest digit gives $6$.
+We give a consequence for the second operation of a hypothesis
+on the first.
+
+Fix radices $m_i\ge2$, $i\ge0$, put $M_0=1$,
+$M_i=\prod_{j<i}m_j$, and let $b_i(n)=\lfloor n/M_i\rfloor\bmod m_i$.
+Write $e(t)=\exp(2\pi i t)$ on $\T=\R/\Z$. A table rule has the form
+\begin{equation}\label{rules}
+ f(n)=e\left(c+\sum_i f_i(b_i(n))
+                   +\sum_{i<j} f_{ij}(b_i(n),b_j(n))\right)
+\end{equation}
+with arbitrary $\T$-valued tables, finitely many in each instance.
+There is no uniform bound on their number or on the distance
+between two interacting digits.
+
+Call a word $x_0,\ldots,x_{N-1}$ admissible for $C$ if
+$|x_n|\le1$ and every internal progression of step $d$ has
+sum of modulus at most $C\sqrt d$.
+\begin{theorem}\label{main}
+For every fixed $C$ and radix sequence,
+\[
+           \lim_{N\to\infty}\sup_{x,f}
+        \frac1N\left|\sum_{n<N}x_n\overline{f(n)}\right|=0
+\]
+over admissible words and table rules. The same holds if
+$o(N)$ cuts into internally admissible intervals are allowed,
+with a prescribed sublinear budget.
+\end{theorem}
+
+For binary digits and sign tables this includes every quadratic
+polynomial over $\mathbb F_2$ read as a sign. There are
+$2^{1+k+\binom{k}{2}}$ different such rules on $k$ digits.
+Their best agreement with an admissible signing tends to one half.
+The theorem applies in particular to blocks of adjacent digits
+grouped into larger digits according to any fixed grouping.
+
+\begin{corollary}\label{gowers}
+Let $p$ be any fixed prime and $N=p^k$. Identify the word with
+$F:\mathbb F_p^k\to\C$ by $F(b(n))=x_n$. Uniformly over the same
+admissible words,
+\[
+ \|F\|_{U^3}^8=
+ \E_{u,h_1,h_2,h_3}\prod_{\omega\in\{0,1\}^3}
+  \mathcal C^{|\omega|}
+  F\left(u+\sum_{i=1}^3\omega_i h_i\right)
+                         \longrightarrow0 .
+\]
+All four vectors are independent and uniform, and $\mathcal C$
+denotes conjugation.
+\end{corollary}
+
+\begin{proof}
+By the inverse theorem of Tao and Ziegler \cite[Theorem 1.11]{tz},
+a fixed positive lower bound on $U^3$ gives a fixed positive
+correlation in modulus with $e(P)$, where $P$ takes values in
+$\T$ and has all third additive differences zero. Such a $P$ has
+the form inside~\eqref{rules}, including in characteristic two.
+Indeed put $\Delta_v P(u)=P(u+v)-P(u)$. Each second difference
+is constant. For $v_i$ supported in the $i$th coordinate, expand
+$\prod_i(1+\Delta_{v_i})P$ at zero. The terms of orders zero,
+one and two give the constant, the single tables and the pair
+tables, and all other terms vanish. This contradicts
+Theorem~\ref{main}.
+\end{proof}
+
+The eight corners need not be a progression in ordinary integers.
+For signs this says that the product on a random digit cube is
+asymptotically equally likely to be plus or minus. It supplies
+a necessary test on every admissible word. We do not establish
+that such words of signs exist at arbitrarily large lengths.
+
+\section{A spectral input}
+
+We use the following consequence of \cite[Theorem 2]{labels}.
+Let $K=\varprojlim\Z/M_i\Z$ be the odometer with addition by
+one and Haar probability. Let $G$ be a compact metrizable abelian
+group. On $K\times G$ use product Haar probability and the map
+\[
+              (b,g)\longmapsto(b+1,d_b+A_b g)
+\]
+for measurable translations and automorphisms depending on $b$.
+In any stationary joining with a sequence almost surely obeying
+the above progression cap on every finite interval, every bounded
+measurable function of $(b,g)$ is orthogonal to the coordinate
+of that sequence.
+
+For clarity, the proof uses the following precise extension of
+the finite-prime version in \cite{labels}. Let
+$\mathcal D=\bigcup_i M_i^{-1}\Z/\Z$. The coordinate spectrum of
+the capped sequence is atomless and carried by a countable union
+of transversals for translations by $\mathcal D$, by the geometric
+sum argument and the rational transversal theorem of
+\cite[Theorem 2]{rational}. At fixed base $p$, or whenever only
+finitely many primes occur, the earlier finite-prime theorem of
+\cite[Section 19]{count} suffices. The proof of
+\cite[Theorem 2]{labels} uses only that all odometer characters
+have frequencies in $\mathcal D$, that the cyclic factors exhaust
+the odometer and that every transversal has Haar measure zero.
+The last property follows from infinitely many disjoint translates.
+The subgroup argument there takes place in $q\Z$ for a single
+finite stage $q=M_i$. Its last step uses that the image of a Haar
+null set under multiplication by a fixed integer is still Haar null.
+Thus the result there about unitaries permuting orthogonal summands
+applies unchanged with this $\mathcal D$. Here the summands in
+each fibre are the individual characters of $G$. Every spectral
+measure of the affine system is purely atomic on the countable
+union of transversals. Mutual singularity proves the stated
+orthogonality in a joining.
+
+\section{Following a carry}
+
+For each length in a putative counterexample, absorb a constant
+phase into the rule so that the correlation is real and positive.
+Choose $n$ uniformly from the word. The digits of $n$ define a
+point $b$ of $K$. Form the following record for every $i$ and
+every digit value $a$ in that position:
+\[
+                L_{i,a}(b)=\sum_{j>i} f_{ij}(a,b_j).
+\]
+Thus $L$ lies in a fixed countable product $G_0$ of copies of $\T$.
+The tables may vary with the length. Take a subsequence on which
+every entry of every fixed table converges, using zero for a missing
+table. The records themselves need not converge as functions of
+$b$. Take weak limits of their joint laws instead.
+
+Include an independent uniform $u\in\T$. Store the phase
+$V=u+\arg(f(n))/(2\pi)\bmod1$ and the whole sequence
+$w=(e(u)x_{n+j})_{j\in\Z}$, extending $x$ by zero. The new phase
+is uniform and independent of $(b,L)$. The correlation is the
+expectation of $w_0 e(-V)$.
+
+When advancing by one, only finitely many digits change except
+at the single all-maximal point. Write $J$ for the changed digits
+and $b'=b+1$. There is a translation $D(b)$ on $G_0$ given by
+\[
+ D_{i,a}(b)=\sum_{\substack{j>i\\j\in J}}
+                  (f_{ij}(a,b'_j)-f_{ij}(a,b_j)).
+\]
+The rule for advancing the record is
+\begin{align*}
+        b'&=b+1,\qquad L'=L+D(b),\\
+        V'&=V+d(b)+\chi_b(L),\\
+ \chi_b(L)&=\sum_{i\in J}(L_{i,b'_i}-L_{i,b_i}),\\
+ d(b)&=\sum_{i\in J}(f_i(b'_i)-f_i(b_i))
+                  +\sum_{j\in J}\sum_{i<j}
+                (f_{ij}(b'_i,b'_j)-f_{ij}(b'_i,b_j)).
+\end{align*}
+For each pair we change the lower digit first and then the
+higher digit. This accounts for both changes even if both digits
+participate in the carry. The important feature is that $\chi_b$
+is a character, and the update of $L$ itself is a translation.
+In these formulas the finite records use the current tables and
+the limiting map uses the limiting entries.
+
+The joint law of $b,L,V,w$ has a weak subsequential limit by
+compactness. It is stationary for the displayed update and the
+left shift of $w$. Indeed the base marginal tends to Haar by
+counting residues. A carry beyond the first $j$ digits has
+limiting probability $1/M_j$. On the complement of this clopen
+exception each fixed output coordinate uses only finitely many
+table entries and the updates converge uniformly. Test continuity
+on finitely many coordinates and then let $j$ grow. The finite
+averages change by $O(1/N)$ for a fixed bounded test under the
+one-step shift of the sampling interval. The exceptional base
+point is null. Every fixed progression inequality passes to the
+limit almost surely since only a vanishing fraction of starts can
+meet an end or a cut at a given fixed distance. Take the countable
+intersection. The correlation remains positive, and $V$ remains
+Haar independent of $(b,L)$.
+
+\section{The conditional group of records}
+
+The law of $L$ given $b$ need not initially be Haar. We include
+the reduction because an arbitrary invariant law of an affine
+system would not by itself justify use of the spectral input.
+
+Disintegrate the whole joining over the ergodic component of
+$(b,L)$, which is an invariant function of $(b,L)$ alone.
+The conditional laws are stationary, and $V$ is still independent
+and uniform. On almost every component the base is Haar since
+translation by one is uniquely ergodic. Fix such a component
+and write $\nu_b$ for its conditional law of $L$.
+For each character $\psi:G_0\to\T$ put
+\[
+                   a_\psi(b)=\int e(\psi(l))\,d\nu_b(l).
+\]
+Since $\nu_{b+1}$ is the translate of $\nu_b$ by $D(b)$,
+$|a_\psi|$ is constant almost surely. If this constant is nonzero,
+$e(\psi(L))/a_\psi(b)$ is invariant. Ergodicity makes it constant,
+and its conditional expectation is one. Thus $e(\psi(L))$ is fixed
+by $b$ in this case. All assertions hold simultaneously off one
+null set since the dual is countable.
+
+Let $H_0$ be the closed subgroup of $G_0$ annihilated by all the
+characters with nonzero coefficient. For almost every $b$, choose
+$l_0(b)$ in the support of $\nu_b$ measurably. For instance refine
+successive finite Borel partitions of diameters tending to zero,
+each time taking the first subcell of positive mass. The nested
+closures determine a support point. The measure $\nu_b$ is
+supported on $l_0(b)+H_0$ by the fixed character values.
+It is invariant under $H_0$ since translation by any of its elements
+preserves every Fourier coefficient. It is therefore Haar on this
+coset.
+
+In coordinates $(b,h,V)$, $h=L-l_0(b)$, we now have product Haar
+law on $K\times H_0\times\T$. The fibre translation on $H_0$ is
+$l_0(b)+D(b)-l_0(b+1)\in H_0$. The linear part of the fibre map is
+\[
+                     (h,V)\mapsto(h,V+\chi_b(h)),
+\]
+an automorphism of $H_0\times\T$. All other terms depend only on
+$b$. The spectral input applies on this component, so
+$\E[w_0 e(-V)]=0$ there. Integration gives the required
+contradiction and proves Theorem~\ref{main}.
+
+The proof uses the pointwise cap when passing to the individual
+components. A bound only on the average of the squared progression
+sums in the original joining need not persist with the same
+constant there.
+
+
+\section{Larger tables}
+
+\begin{theorem}\label{more}
+Fix a collection $\mathcal H$ of nonempty finite sets of digit
+positions. Suppose each pair of distinct positions belongs
+to only finitely many members of $\mathcal H$. The conclusion
+of Theorem~\ref{main} holds for every phase
+\[
+              e\left(c+\sum_{S\in\mathcal H}F_S(b|_S)\right)
+\]
+with arbitrary tables of which only finitely many are nonzero
+in each instance.
+\end{theorem}
+\begin{proof}
+For each $i,a$ store the sum over $S$ containing $i$ of the value
+of $F_S$ on the current digits with digit $i$ set to $a$.
+During a carry the record at $i$ can change only because of
+sets containing $i$ and some changed digit different from $i$.
+There are finitely many such sets, fixed once $i$ and the
+changed positions are known. The update of the record is thus
+a translation depending only on the clock and finitely many
+tables.
+
+Use the same expression $\chi_b(L)$ as before. Every set with
+exactly one changed position contributes its correct increment.
+For sets meeting the changed positions at least twice, subtract
+the sum of their single-position increments and add their true
+increment. These corrections involve only finitely many tables
+by the hypothesis on pairs. They depend on the clock alone.
+All formulas therefore have the same form as in the proof of
+Theorem~\ref{main}. On a bounded carry, each output coordinate
+uses only a fixed finite set of digits and tables. The same
+compactness and coset arguments give the conclusion.
+\end{proof}
+
+For example take disjoint finite blocks of positions, of unbounded
+sizes if desired. Allow an arbitrary table on each whole block
+and also arbitrary tables on all pairs of individual positions.
+The theorem applies. It does not include the collection of all
+triples. Adjoining all pairs and singletons preserves its hypothesis,
+so Corollary~\ref{gowers} also applies to the product of the input
+word with any such phase, uniformly in the tables.
+
+\section{Fifteen signs at a time}
+
+\begin{corollary}\label{patterns}
+Take any fixed set $S$ of at most fifteen distinct points in
+$\mathbb F_2^d$. Apply a uniformly random affine map
+$A:\mathbb F_2^d\to\mathbb F_2^k$ to all of them. For an
+admissible sign word on $2^k$ positions the joint law of the
+signs at their images tends to the uniform law on $\{-1,1\}^S$,
+uniformly in the word. One may first multiply the word by
+any sign rule of Theorem~\ref{more}.
+\end{corollary}
+
+\begin{proof}
+By Fourier inversion on the sign cube it suffices to bound
+$\E_A\prod_{v\in S'} F(Av)$ for each nonempty $S'\subseteq S$.
+Choose $w\in S'$. There is a linear map to $\mathbb F_2^3$
+whose kernel avoids all the nonzero differences $v-w$, $v\in S'$.
+Indeed in dimension at least four there are at least fifteen
+nonzero vectors and at most fourteen forbidden vectors.
+Quotient by the span of an unused one and repeat. In dimension
+at most three embed. Assign each $v\ne w$ to one of three classes
+by choosing a coordinate where the image of $v-w$ is one.
+For each class $i$ the affine functional $\ell_i$ given by one
+plus this coordinate is zero on the class and one at $w$.
+
+At the $i$th step replace the uniform affine map $A$ by
+$A+h_i\ell_i$ with $h_i$ independent uniform in $\mathbb F_2^k$.
+Average first in $h_i$ and use Cauchy--Schwarz in $A$ and the
+previous shifts, removing the factors at the $i$th class since
+they are independent of $h_i$ and bounded by one.
+Expanding the square gives two shifts. Absorb the first into $A$
+and retain their difference as the new uniform shift.
+At each surviving vertex its existing factors have been doubled,
+the second copy translated by that shift times $\ell_i(v)$.
+After three steps only $w$ remains. Since every $\ell_i(w)=1$,
+the eighth power of the absolute moment is at most
+$\|F\|_{U^3}^8$. Apply Corollary~\ref{gowers} and Theorem~\ref{more}.
+\end{proof}
+
+For the sixteen vertices of $\mathbb F_2^4$ all proper nonempty
+moments therefore vanish in the limit. If a prescribed sign pattern
+is $\alpha$, its probability is
+\[
+ 2^{-16}\left(1+\|F\|_{U^4}^{16}\prod_v\alpha_v\right)+o(1).
+\]
+Indeed the full moment is exactly the fourth Gowers norm to the
+sixteenth power, defined as in Corollary~\ref{gowers} with four
+directions. This identifies the only possible remaining dependence
+on this cube. We have no proof here that the parity bias goes to zero.
+
+\section{An exact experiment on five binary digits}
+
+At $N=32$ let $x$ be a sign word and put
+\[
+ Q(x)=\max_{a,d,l}
+       \frac{1}{d}\left|\sum_{j<l} x_{a+jd}\right|^2
+\]
+over internal progressions. The minimum of $Q$ is $16/3$.
+Among the $950$ minimizers all possible distances to the closest
+quadratic sign rule occur. Here distance counts mistakes.
+\[
+\begin{array}{c|rrrrrrr}
+ \text{distance}&0&1&2&3&4&5&6\\ \hline
+ \text{number of words}&26&8&228&76&360&176&76
+\end{array}
+\]
+This small example illustrates why a finite optimum alone can
+give a misleading picture of prediction. The numbers come from
+two finite computations, independent of the limiting proofs.
+
+In \texttt{DigitFrontier.py} identify minus signs with ones and
+reduce the $32$ coordinate unit vectors modulo the binary span
+of the constant, five digits and ten pair products. The sixteen
+generators are independent by evaluation at weights zero, one and
+two. Breadth-first search from zero in the quotient, adding one
+reduced unit vector per edge, therefore gives the exact distance
+of all $2^{16}$ classes. The largest distance is six.
+To find the minimum separately at each distance, extend prefixes
+one sign at a time. At each step size store the largest positive
+and negative leads ending at the new site, allowing the empty
+sum. Update either lead by the new signed increment and truncate
+below at zero. Discard prefixes of squared ratio greater than nine.
+All seven reported minima lie below that cutoff, so none is
+affected by this pruning. Fix the first sign and use global
+negation to double the counts.
+
+The independent program \texttt{Direct.py} lists every relevant
+progression as a bit mask, rejects extensions when one of the
+completed masks violates $16/3$, verifies equality for every
+survivor, and tries all $65\,536$ quadratic rules on each one.
+This gives the same table. The extremizers are finite words,
+with no claim about their extendibility.
+
+\begin{thebibliography}{9}
+\bibitem{labels} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/joint/Labels.pdf}{A recurrence obstruction for permuted Fourier coordinates}.
+\bibitem{rational} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}{All prime dilations of a square-root word}.
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, Section 19, including the earlier contributions of Cinna Davis.
+\bibitem{tz} Terence Tao and Tamar Ziegler,
+\href{https://arxiv.org/abs/1101.1469}{The inverse conjecture for the Gowers norm over finite fields in low characteristic}, Theorem 1.11.
+\end{thebibliography}
+\end{document}

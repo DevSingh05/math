@@ -1,0 +1,574 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Reconstructing signs from a sparse set without progressions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\newcommand{\ee}{\mathrm e}
+\newcommand{\C}{\mathbb C}
+\title[Sparse observations]{Reconstructing signs from a sparse set\\ without progressions}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Take a stationary sequence with square-root bounds on its arithmetic
+progression sums in mean square. The entire sequence can be recovered
+by linear prediction from noisy observations at a set of future times
+with gaps tending to infinity and no three-term arithmetic progression.
+One such set works for any given countable family of processes.
+We also give a randomized finite result. To guess all but a fixed
+small fraction of the signs of a word of length $N$ in expectation,
+we need at most $N^{1-\delta}$ observations, even with gaps at least
+$N^\delta$ and noise variance up to $N^\delta$. The proof combines
+continued-fraction estimates, an analytic filter and a version of
+Behrend's construction. A Gaussian example shows why further
+restrictions on sums of several sample indices can prevent recovery.
+\end{abstract}
+\maketitle
+\enlargethispage{4pt}
+\section{The prediction problem}
+
+Read a line of signs at equally spaced positions. If the lead of either
+sign at step $d$ is always at most $C\sqrt d$, how much of the line
+can one recover by sampling a few positions that avoid being equally
+spaced? The results below apply whether or not any one infinite line
+meets the bound. They give necessary conditions for such a line.
+
+Write $\T=\R/\Z$, $e(t)=\exp(2\pi i t)$ and $\|t\|$ for distance to
+the nearest integer. For a stationary real process $(X_j)_{j\in\Z}$
+suppose $\E X_0^2\le1$ and
+\begin{equation}\label{ms}
+             \E\left|\sum_{j=0}^{m-1}X_{jd}\right|^2\le C^2d
+                          \qquad(d,m\ge1)
+\end{equation}
+for some $C\ge1$. A noise sequence $Z$ has bound $V$ if for every
+finitely supported real vector $a$,
+\begin{equation}\label{noise}
+             \E\left|\sum_j a_j Z_j\right|^2\le V\sum_j a_j^2.
+\end{equation}
+Centered uncorrelated errors of variance at most $V$ are one example.
+No independence from the signal is needed.
+
+\begin{theorem}\label{infinite}
+For any countable family of processes satisfying~\eqref{ms}, with
+possibly different constants, there is one set $P\subset\N$ with
+successive gaps tending to infinity and no three distinct terms in
+arithmetic progression, with the following property. For every member
+of the family, every integer $k$, every cutoff $M$ and every noise
+sequence with some finite bound in~\eqref{noise},
+\[
+       X_k\in\overline{\operatorname{span}}^{L^2}
+                    \{X_n+Z_n:n\in P,\ n>M\}.
+\]
+In fact one can use the same sequence of coefficients for all the
+processes and noises, at each target $k$. The coefficient norms tend
+to zero in $\ell^2$.
+\end{theorem}
+
+The set can satisfy the following additional conditions. For
+distinct variables $n_i$ in $P$ consider an equation
+\begin{equation}\label{eq}
+                 \sum_{i=1}^r a_i n_i=h,
+       \qquad a_i\in\Z\setminus\{0\},\quad h\in\Z .
+\end{equation}
+For any fixed equation in any of the following classes, a tail of
+$P$ has no solution.
+\begin{enumerate}
+\item $h\ne0$ or $\sum a_i\ne0$.
+\item The sum of coefficients is zero and precisely one has a
+different sign from the rest.
+\end{enumerate}
+In particular this holds for every fixed equation on two or three
+distinct variables. At $h=0$ the first class includes sum-free
+constraints. The second class forbids a point from being a fixed
+positive rational weighted average of other points. We do not
+claim this for the equation $n_1+n_2=n_3+n_4$.
+
+Chandgotia and Weiss \cite[Theorem 2, Corollary 4 and Remark 11]{cw}
+showed that a set predicting for \emph{all} stationary zero-entropy
+binary processes must have bounded gaps. Time reversal exchanges past
+and future. Our result concerns a class defined by~\eqref{ms}, and
+the set in Theorem~\ref{infinite} is chosen for a countable family.
+In fact the randomized scheme below works almost surely for each
+fixed process, with the null set allowed to depend on the process.
+
+\begin{corollary}
+If $\E X_0^2>0$ in Theorem~\ref{infinite}, then for every integer $k$,
+\[
+               \sum_{n\in P}|\E X_n X_k|^2=\infty .
+\]
+For signs, independent flips with any fixed probability less than
+one half still permit recovery.
+\end{corollary}
+\begin{proof}
+Take the inner product of the approximants with $X_k$. Square
+summability would force convergence to zero by Cauchy--Schwarz.
+For flips with probability $p$ divide the observations by $1-2p$.
+The difference from the true signs has zero conditional mean and
+bounded conditional variance, with conditionally independent errors.
+\end{proof}
+
+\begin{theorem}\label{finite}
+Fix $C\ge1$ and $0<\epsilon<1$. There is $\delta\gg\epsilon/C^2$
+such that for all sufficiently large $N$ the following scheme exists.
+Choose a random set $P_N\subseteq\{1,\ldots,N\}$ of size at most
+$N^{1-\delta}$, gaps at least $N^\delta$, containing no three-term
+progression of distinct integers. Take real linear estimates
+$\widetilde x_k$ from the readings $x_n+Z_n$, $n\in P_N$. For every
+sign word $x_1,\ldots,x_N$ with
+\[
+  \left|\sum_{j<m} x_{a+jd}\right|\le C\sqrt d
+\]
+on all internal progressions, and noise with bound $N^\delta$,
+\[
+              \frac1N\sum_{k=1}^N\E|\widetilde x_k-x_k|^2
+                                    \le\epsilon .
+\]
+The law of the design, including the coefficients, is independent of
+the underlying word and noise. The expectation includes the design.
+The same statement holds for a random word of signs satisfying the
+cap only in mean square on each internal progression.
+\end{theorem}
+
+Rounding by sign makes at most $\epsilon N$ expected mistakes.
+The set may be required to avoid any fixed finite list of the
+equations above, at the expense of the threshold on $N$.
+There is no assertion that one draw works for all words, or
+that the sampling power $\delta$ stays positive as the error
+tends to zero.
+
+\section{A small neighbourhood carrying the spectrum}
+
+Use the coordinate spectral measure $\mu$ in the stationary setting,
+so $\int e(jt)\,d\mu(t)=\E X_j X_0$. For the finite setting take
+\[
+    d\mu(t)=N^{-1}\E\left|\sum_{n=1}^N x_n e(nt)\right|^2\,dt .
+\]
+Both are symmetric of mass at most one. We will use a large integer
+$N$ also as a free parameter in the stationary case.
+
+\begin{lemma}\label{concentrate}
+Let $u=1/H$ for a fixed integer $H\ge200$. For sufficiently large
+$N$ there is a symmetric Borel set $G\subset\T$, depending only
+on $N,u$, with
+\[
+      \mu(G^c)\ll C^2u,\qquad
+      |G+[-N^{-1/3},N^{-1/3}]|\le N^{-u/400}.
+\]
+Here and below implied constants are absolute unless indicated.
+\end{lemma}
+\begin{proof}
+This is a form of the large-digit argument in
+\cite[Section 10]{counts}. Take $D=\lfloor N^{1/8}\rfloor$.
+For $1\le d\le D$,
+\begin{equation}\label{hit}
+               \mu\{t:\|dt\|\le 2u/d\}\ll C^2u^2/d .
+\end{equation}
+Indeed take $m=\lfloor d/(16u)\rfloor$. On that set the geometric
+sum of length $m$ at $dt$ has modulus at least $m/2$ by real parts.
+Its squared integral is at most $C^2d$ in the stationary case.
+In the finite case it is at most $(1+md/N)C^2d$ by Parseval,
+since the coefficients after multiplication are clipped progression
+sums of the zero extension. Here $md\le N$ for large $N$.
+
+Put $l=\lfloor(\log N)/32\rfloor$ and let $G$ consist of points
+with fewer than $lu/4$ hits in~\eqref{hit}. Markov gives
+$\mu(G^c)\ll C^2u$. Points in the stated neighbourhood have
+fewer than $lu/4$ hits at the narrower threshold $u/d$,
+since $d^2 N^{-1/3}\le u$ for $N$ sufficiently large.
+
+To bound the Lebesgue measure of the latter event write
+$t=[0;a_1,a_2,\ldots]$ and denote the denominators of the convergents
+by $q_j$, with $q_{-1}=0$, $q_0=1$. Given the first $j$ digits the
+probability of $a_{j+1}\ge h$ is $(1+r)/(h+r)$ for $r=q_{j-1}/q_j$,
+between $1/h$ and $2/h$. This follows by integrating the density
+proportional to $(1+rz)^{-2}$ for the remaining tail $z\in(0,1)$.
+Consequently the conditional expectation of $\sqrt{1+a_{j+1}}$
+is at most $1+\sum_{h\ge1}h^{-3/2}\le4$. Since
+$q_{j+1}\le(1+a_{j+1})q_j$, the probability of $q_l>N^{1/8}$
+is at most $4^l N^{-1/16}$.
+
+Put $I_j=\mathbf1_{a_{j+1}\ge H}$. The conditional expectation
+of $2^{-I_j}$ is at most $1-u/2$. Iterating and using Markov gives
+\[
+         \PP\bigg(\sum_{j=0}^{l-1}I_j<lu/4\bigg)
+              \le 2^{lu/4}(1-u/2)^l\le e^{-lu/4}.
+\]
+When $q_l\le D$, each counted digit gives a hit at $d=q_j$ because
+$\|q_jt\|<1/q_{j+1}\le u/q_j$. These denominators are distinct,
+including the case $q_1=1$ since then $I_0=0$.
+The two probabilities add up to at most $N^{-u/400}$ for large $N$.
+\end{proof}
+
+\section{A predictor with small coefficients}
+
+\begin{lemma}\label{predict}
+Set $b=u/20000$. For any fixed integer $J\ge1$, all sufficiently
+large $N$ admit a polynomial
+\[
+          P(t)=\sum_{j=J}^{\lfloor\sqrt N\rfloor} c_j e(jt)
+                          \quad(c_j\in\R)
+\]
+depending only on $N,u,J$ such that
+\[
+         \int|1-P|^2\,d\mu\ll C^2u,\qquad
+                   \sum_j c_j^2\le N^{-36b}.
+\]
+\end{lemma}
+\begin{proof}
+Write $E$ for the neighbourhood in Lemma~\ref{concentrate}, and
+define for $|z|<1$
+\[
+       F(z)=\int_E\frac{e(t)+z}{e(t)-z}\,dt,\qquad
+       L(z)=\frac{F(z)}{\lambda+F(z)},\qquad
+       \lambda=N^{-10b}.
+\]
+The real part of $F$ is the Poisson integral of $\mathbf1_E$, so it
+is nonnegative. Thus $|L|^2\le\Re L\le1$. If $L(z)=\sum_{j\ge0}l_jz^j$
+then $l_j$ are real by symmetry. Integrate on concentric circles and
+let the radii increase to one to obtain
+\[
+        \sum l_j^2\le L(0)\le |E|/\lambda\le N^{-40b}.
+\]
+At radius $r=1-N^{-5/12}$ the Poisson kernel has integral
+$O((1-r)N^{1/3})=o(1)$ outside $[-N^{-1/3},N^{-1/3}]$, by
+bounding it by a constant times $(1-r)/\|t\|^2$ there. Hence
+$\Re F(r e(t))\ge1/2$ on $G$ and $|1-L(r e(t))|\le2\lambda$
+there. Retain only the displayed powers, taking $c_j=r^j l_j$.
+The first $J$ terms cost at most $\sqrt J N^{-20b}$ uniformly.
+The tail costs at most $r^{\lfloor\sqrt N\rfloor}/(1-r)=o(1)$
+since $|l_j|\le1$. Using $|L|\le1$ off $G$ proves the result.
+\end{proof}
+
+For a stationary process, $\sum c_j X_{k+j}$ therefore estimates
+$X_k$ with mean square error $O(C^2u)$. In the finite case extend
+the word by zero. The sum of the expected squared errors over all
+integer sites, divided by $N$, is precisely the integral in
+Lemma~\ref{predict}, by Parseval and symmetry. Thus the same
+estimate holds for the mean error over the original word.
+
+\section{Thinning the observations}
+
+We give a filter on the sample indices with a variance estimate
+valid for \emph{any} deterministic real or complex coefficients.
+For a fixed integer $R\ge4$ call a subset of $[1,N]\cap\Z$
+suitable if its gaps are at least $N^b$, it has size at most
+$N^{1-b}$ and it avoids all equations~\eqref{eq} in the two
+specified classes on distinct indices with
+$\sum |a_i|\le R$, $|h|\le R$.
+\begin{lemma}\label{thin}
+For all sufficiently large $N$ there
+are random real weights $w_1,\ldots,w_N$ and an event $\mathcal B$
+with $\PP(\mathcal B)=o(1)$, depending only on $N,u,R$, such that
+on $\mathcal B^c$ their support is suitable. Always
+$|w_n|\le N^{3b}$, and for arbitrary complex $v_n$,
+\begin{equation}\label{variance}
+      \E\left|\sum_{n=1}^N (w_n-1)v_n\right|^2
+                         \le N^{6b}\sum_{n=1}^N |v_n|^2.
+\end{equation}
+The weights in this estimate are the original ones, before
+discarding bad draws.
+\end{lemma}
+\begin{proof}
+The first random choice deals with affine averages. Take a prime
+$N<p<2N$ and a subset $A$ of $\Z/p$ of density $\eta=p^{-o(1)}$
+with no solution of
+\[
+               s x=\sum_{i=1}^r a_i x_i,\qquad
+      a_i\ge1,\quad \sum a_i=s\le R,
+\]
+except $x=x_1=\cdots=x_r$. Here $R$ is fixed. For completeness
+use Behrend's sphere construction \cite{behrend}. Take
+$l=\lfloor\sqrt{\log p}\rfloor$ digits in base
+$q=\lfloor(p/(2R))^{1/l}\rfloor$ with each digit in
+$[0,\lfloor(q-1)/R\rfloor]$. Choose a most numerous level of
+the sum of squared digits. Its size is at least
+$(q/R)^l/(1+lq^2)=p^{1-o(1)}$. There is neither wraparound
+modulo $p$ nor a carry in the equation. A positive weighted
+average of vectors on a sphere can belong to that sphere only
+when they are all equal, by the squared distance identity.
+
+Choose $a,c$ independently uniform in $\Z/p$ and let
+$W_n=\eta^{-1}\mathbf1_A(an+c)$. The $W_n$ are pairwise independent
+of mean one, since distinct indices give an invertible linear map
+on the pair of parameters. Include $a=0$ in $\mathcal B$. Otherwise
+the selected indices obey the required exclusions on affine averages.
+
+Independently choose $t$ uniformly in $\T$. Put $z_0=1/(2R+2)$,
+$h_0=N^{-2b}$ and take the periodic tent
+\[
+       M(z)=h_0^{-1}\max(1-\|z-z_0\|/h_0,0),\qquad
+       w_n=W_n M(nt).
+\]
+Its integral is one and the sum of the absolute values of its
+Fourier coefficients is $1/h_0$. Indeed before translation the tent
+is the convolution of two copies of the normalized indicator of
+$[-h_0/2,h_0/2]$, so the coefficients are nonnegative, summable
+by Parseval, and sum to the value at zero.
+
+When an equation~\eqref{eq} holds on the support, putting
+$k=\sum a_i$ gives $\|ht-kz_0\|\le R h_0$. If $h=0$ and
+$0<|k|\le R$ this is impossible for large $N$. For all
+$1\le|h|\le R$ and $|k|\le R$ include those events in
+$\mathcal B$ at total cost $O_R(h_0)$. Also discard all events
+$\|jt\|\le2h_0$ with $1\le j\le 2N^b$. Their total cost is
+$O(N^{-b})$. Two selected indices then have distance greater
+than $2N^b$, which gives both the size and gap requirements.
+The uniform weight bound follows from $\eta^{-1}=N^{o(1)}$.
+
+Finally condition on $t$. The sum with coefficients
+$(W_n-1)M(nt)v_n$ has mean zero and expected squared modulus at
+most $\eta^{-1} h_0^{-2}\sum |v_n|^2$. For the remaining sum use
+the Fourier expansion
+\[
+     \sum_n(M(nt)-1)v_n
+        =\sum_{l\ne0}\widehat M(l)\sum_n v_n e(lnt).
+\]
+Each inner sum has $L^2(dt)$ norm $(\sum|v_n|^2)^{1/2}$ by
+orthogonality. The triangle inequality bounds the squared norm
+of this term by $h_0^{-2}\sum |v_n|^2$.
+Since $(1+\eta^{-1})h_0^{-2}\le N^{6b}$ for large $N$, the two
+bounds prove~\eqref{variance}.
+\end{proof}
+
+\section{One sample for many guesses}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Take $J=1$ in Lemma~\ref{predict}. On a good draw of
+Lemma~\ref{thin} observe the support of $w$, and estimate by
+\[
+                \widetilde x_k=
+            \sum_{j:\, k+j\le N} c_j w_{k+j}(x_{k+j}+Z_{k+j}),
+\]
+using the same readings for every $k$. On a bad draw observe
+nothing and return zero. Use $\delta=b$.
+
+The unthinned noiseless error has mean square $O(C^2u)$ averaged
+over the target sites. The extra squared error from thinning,
+before the noise, has expectation on the good event at most its
+unrestricted expectation with the original weights. By
+\eqref{variance} this is at most $N^{6b}\sum c_j^2\le N^{-30b}$
+at each site. By~\eqref{noise}, conditional on a good design, the
+noise term has mean square at most $N^{7b}\sum c_j^2\le N^{-29b}$.
+The error on a bad draw contributes $o(1)$ to the expectation.
+The square of a sum of three terms is bounded by three times the sum
+of their squares. Taking $H$ the ceiling of a sufficiently large
+absolute multiple of $C^2/\epsilon$, then $N$ sufficiently large,
+proves the assertion with $b\gg\epsilon/C^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{infinite}]
+We describe a common randomized procedure in stages. At stage $i$
+let $M$ be the previous deterministic endpoint, initially zero.
+Take $J=2M+2i+3$, and use the preceding construction with $N$
+large, for each of the targets $|k|\le i$. All indices $k+j$
+used then lie in $(2M+i,N]$. Set
+$R=(i+4)(M+1)$, fixed before choosing $N$. Retain just the
+indices used by some target, and take no indices on a bad draw.
+Increase $N$ so that $N^b>i$, and let $N$ be the new endpoint.
+
+Use a value of $u$ small enough and then an endpoint large enough
+to make the expected squared error for the noiseless observations
+at most $2^{-i}$ at each target for every process with $C\le i$.
+This follows from the stationary form of Lemma~\ref{predict} and
+the very same thinning estimate after taking expectations in the
+process. The bad draw costs at most $\PP(\mathcal B)$ since
+$\E X_k^2\le1$. Also ensure that every squared coefficient norm
+is at most $2^{-i}$ by the deterministic estimate $N^{-30b}$.
+
+For each fixed process and target, the sum over sufficiently late
+stages of these expected errors is finite. Thus for almost every
+design the mean square errors over that process tend to zero.
+Intersect the resulting countably many full-measure sets.
+Every noise sequence with finite bound then works for the same
+design by~\eqref{noise}. These conclusions persist when any
+finite initial segment of the samples is discarded. If desired,
+the set can be made infinite even if all processes are identically
+zero by adding one index $N$ to any empty stage, with coefficient
+zero. A singleton with $N>R$ satisfies all within-stage exclusions.
+
+We check the arithmetic constraints for the union $P$.
+Fix~\eqref{eq} with $|h|,\sum |a_i|\le B$ and use only stages
+with $i+4\ge B$. In a putative solution, take the variables of the
+latest occupied stage. The equation on them has right side of
+absolute value at most $B(M+1)\le R$, since all earlier variables
+are at most $M$. Hence this new right side and the sum of the
+coefficients in this stage must both vanish. If the original
+equation is a weighted average, no nonempty proper sublist of
+its coefficients sums to zero. The entire equation must then occur
+within a single stage, where it is excluded. In the first class of
+equations, discard the latest stage. The earlier variables would
+still have to solve an equation with the original right side and
+the original sum of coefficients. Repetition is impossible, since
+at least one of these two numbers is nonzero. For the three-term
+progression equation one can take $B=4$, so every stage is covered.
+Gaps tend to infinity by the within-stage and between-stage bounds.
+\end{proof}
+
+\section{Why not forbid every short linear relation?}
+
+The construction tolerates a wide range of forbidden triples. One
+might try to make every fixed homogeneous linear relation disappear
+on a tail. There is an obstruction to that extension of the
+mean-square theorem, even if one abandons linear prediction and
+observes the samples without noise.
+
+\begin{theorem}\label{impossible}
+There exists a centered stationary real Gaussian process of variance
+one satisfying~\eqref{ms}, and a fixed integer $k\ge2$, with the
+following property. Suppose the gaps in $P\subset\N$ tend to infinity
+and, after removing a finite initial segment, any two lists of $2k$
+elements of $P$ having the same sum agree as multisets. Repeated
+elements in a list are allowed. Then
+\[
+ \lim_{M\to\infty}
+    \inf_{g}\E\left|X_0-g\big((X_n)_{n\in P,\ n>M}\big)\right|^2=1,
+\]
+where the infimum is over all measurable predictors.
+\end{theorem}
+
+In particular a tail avoiding each fixed nontrivial homogeneous
+integer relation on distinct variables cannot suffice for this
+process. In fact only finitely many coefficient patterns arise by
+subtracting two lists of length $2k$ and collecting terms. The
+example is a Gaussian process. This obstruction does not settle
+the corresponding strengthening for signs.
+
+\begin{proof}
+We use one feature of the construction of the vector solution in
+\cite[Part II, construction of the measure and Fourier decay]{vector},
+following the strategy of Cinna Davis. It supplies a symmetric
+probability $\sigma$ on $\T$ and a finite measure $\nu$ such that
+\[
+  \int\|dt\|^{-2}\,d\sigma(t)\ll d,\qquad
+  \sigma\le\nu,\qquad
+  |\widehat\nu(n)|\ll(1+|n|)^{-\alpha}
+\]
+for some $\alpha>0$. Specifically, the constructed $\sigma$ is a
+symmetrized normalized restriction of Hausdorff probability on a
+bounded continued-fraction alphabet of dimension greater than $1/2$.
+Take $\nu$ to be a sufficiently large multiple of that Hausdorff
+probability plus its reflection. Its polynomial decay is due to
+Jordan and Sahlsten \cite[Corollary 1.4]{js}. We need no polynomial
+decay for the restricted measure $\sigma$ itself.
+
+Use the stationary centered Gaussian process with covariance
+$\widehat\sigma(i-j)$ between sites $i,j$. This covariance is real
+and positive semidefinite by integration of squared trigonometric
+polynomials. The geometric sum estimate and the first displayed
+bound give~\eqref{ms}. Fix an integer $k\ge2$ with $1/k<\alpha$
+and omit the initial segment of $P$ in the hypothesis.
+
+For either $S=P$ or $S=P+P$,
+\begin{equation}\label{sparse}
+           \#(S\cap [v,v+L])\ll_k (1+L)^{1/k}
+                  \qquad(v\in\R,\ L\ge1).
+\end{equation}
+Indeed choose one representation of each element of $P+P$ as a
+pair. If there are $m$ elements in the interval, the $m^k$ ordered
+lists of $k$ such elements give at most $kL+1$ integer sums, each
+with multiplicity at most $(2k)!$ by the common multiset property.
+The same reasoning holds for $P$ by padding both lists identically.
+
+It follows that for finitely supported complex coefficients on either
+$S$ we have
+\[
+           \int\left|\sum_{n\in S}c_n e(nt)\right|^2\,d\nu(t)
+                      \ll \sum_{n\in S}|c_n|^2 .
+\]
+Indeed the absolute row sums of the Gram matrix are bounded by
+summing $O(2^{j/k}2^{-j\alpha})$ at distances in $[2^j,2^{j+1})$,
+and one can use $2|c_m c_n|\le|c_m|^2+|c_n|^2$. For
+$F(t)=\sum_{n\in P}c_n e(nt)$ apply the same bound to $F^2$.
+Each pair sum has at most two ordered representations, again
+by padding. Thus
+\[
+                 \|F\|_{L^4(\nu)}^2\ll\sum_{n\in P}|c_n|^2 .
+\]
+
+For coefficients supported on $P\cap(M,\infty)$ we now have
+\begin{equation}\label{isometry}
+     \int |F|^2\,d\sigma=(1+o(1))\sum_n|c_n|^2
+                        \qquad (M\to\infty)
+\end{equation}
+uniformly. Approximate the bounded density $d\sigma/d\nu$ by a
+trigonometric polynomial $Q$ in $L^2(\nu)$. The fourth moment
+bound makes the error in the integral at most a constant times
+the approximation error times $\sum|c_n|^2$. For fixed $Q$, the
+Fourier coefficients of $Q\nu$ still decay with exponent $\alpha$.
+The off-diagonal absolute row sums for this measure tend uniformly
+to zero as the minimum gap on the tail grows, by the convergent
+dyadic sum above. The diagonal entries are $\int Q\,d\nu$,
+arbitrarily close to one. This proves~\eqref{isometry}.
+
+Finally $\sum_{n\in P}|\widehat\sigma(n)|^2<\infty$ by the
+upper Gram bound for $\nu$, applied by duality to $d\sigma/d\nu$.
+Thus the inner product of any $F$ supported on the tail with the
+constant one in $L^2(\sigma)$ is $o(1)\|F\|_{L^2(\sigma)}$ by
+Cauchy--Schwarz and~\eqref{isometry}. Equivalently the projection
+of $X_0$ on the closed linear span of the observed variables tends
+to zero in norm. For a centered jointly Gaussian family that
+projection is the conditional expectation. Indeed the residual is
+jointly Gaussian with every finite list of observations and
+uncorrelated with them, hence independent of their generated
+sigma field. This proves the theorem.
+\end{proof}
+
+\section{What the result leaves open}
+
+In any stationary signing satisfying the pointwise bound,
+we can recover a sign using only a sparse set of remote future
+signs even after a fixed rate of independent noise. Yet short
+linear recurrences on consecutive sites have poor agreement by
+\cite{windows}. The sparse estimators may have very large delays
+and their observed sites need not lie in a short window. The two
+restrictions are therefore consistent as far as these arguments
+show. Neither rules out an unrestricted signing.
+
+The file \texttt{SparseRead.lean} checks selected finite steps,
+including the weighted sphere identity, the effect of pairwise
+orthogonality and scalar inequalities in the filter and
+continued-fraction estimates. It also checks a row sum inequality
+and a finite counting inequality in the Gaussian example.
+The analytic construction and the
+limiting argument remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{cw} Nishant Chandgotia and Benjamin Weiss,
+\href{https://arxiv.org/abs/1911.04935}{Predictive sets},
+Theorem 2, Corollary 4 and Remark 11.
+\bibitem{behrend} Felix A. Behrend,
+\href{https://doi.org/10.1073/pnas.32.12.331}{On sets of integers
+which contain no three terms in arithmetical progression},
+Proceedings of the National Academy of Sciences 32 (1946), 331--332.
+\bibitem{counts} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-discrepancy/background/Counts.pdf}{Counting large progression sums at every cutoff},
+Section 10.
+\bibitem{windows} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/Windows.pdf}{How long can a linear rule predict every sign?},
+2026.
+\bibitem{vector} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/erdos-177/Endpoint-Counting.pdf}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution},
+Part II.
+\bibitem{js} Thomas Jordan and Tuomas Sahlsten,
+\href{https://arxiv.org/abs/1312.3619}{Fourier transforms of Gibbs
+measures for the Gauss map}, Corollary 1.4.
+\end{thebibliography}
+\end{document}

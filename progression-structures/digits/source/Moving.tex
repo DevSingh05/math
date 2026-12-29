@@ -1,0 +1,315 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Bounded errors in a hierarchy of sign words}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Bounded errors at several rates]{Bounded errors in a hierarchy of sign words}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Suppose the lengths of a bounded number of types of sign words
+at each level are bounded integer combinations of powers of a
+common integer, up to a bounded additive error and a fixed
+denominator. The exponents may grow at any finite list of positive
+real rates with bounded fluctuations. We show that long enough
+pieces of these words always violate a prescribed square-root
+progression bound, even if we forbid small steps.
+The proof uses the parities of the running sums to move the
+boundaries between the words. At odd bases, the parities alone
+lead to a contradiction.
+\end{abstract}
+\maketitle
+
+\section{A local obstruction}
+
+At each level $j\ge0$ take at most $r$ nonempty finite words
+of signs, called tiles. Each tile of level $j+1$ is a concatenation
+of level-$j$ tiles, with no restriction on how the rules change
+from one level to the next. Let $\ell_{j,i}$ be the length of
+tile $i$ at level $j$. Fix integers $m\ge2$, $H\ge1$ and
+a finite nonempty set $\mathcal A$ of positive real numbers.
+Put $a_*=\max\mathcal A$. Suppose
+\begin{equation}\label{length}
+ H\ell_{j,i}=\sum_{a\in\mathcal A}w_{j,i,a} m^{h_{j,i,a}}
+                              +\epsilon_{j,i},
+   \qquad w_{j,i,a_*}>0,
+\end{equation}
+with integer coefficients, nonnegative integer exponents and
+a fixed bound on
+\[
+             |w_{j,i,a}|,\quad |h_{j,i,a}-aj|,\quad
+             |\epsilon_{j,i}|.
+\]
+In particular the error in the length is allowed to change with
+both the tile and the level. We keep the common base. For example
+the assumption on the exponents does not permit replacing integer
+powers by arbitrary real powers.
+
+\begin{theorem}\label{local}
+Fix $C>0$ and a positive integer $d_0$. There exist $j_0$ and $W$
+such that every interval of $W$ signs in any concatenation of
+level-$j$ tiles, $j\ge j_0$, contains an arithmetic progression of
+step $d\ge d_0$ with an absolute sum greater than $C\sqrt d$.
+Both $j_0$ and $W$ may be chosen uniformly for fixed parameters
+and bounds in~\eqref{length}, including $r$.
+\end{theorem}
+
+If for each level some tail of a signing $x$ can be tiled at
+that level, the theorem applies to every sufficiently late
+interval of $W$ signs. In particular
+\[
+                  \limsup_{d\to\infty}D_x(d)/\sqrt d=\infty,
+\]
+where $D_x(d)$ is the supremum of the absolute sums over all
+finite progressions of step $d$. Changing signs to satisfy
+the prescribed bound requires at least one change in each
+disjoint interval of length $W$ there. This gives a positive
+fraction of changes, with no explicit estimate of that fraction.
+
+We use the exact length theorem of \cite{bands} and the idea of
+moving cuts from \cite{errors}. The extra arithmetic here lets us
+move all the cuts using the phase at just one sufficiently high
+level in the even case. Our argument for bounded errors concerns
+the discrepancy of the tiled signing itself. It does not establish
+the full correlation statement of \cite{bands} for perturbed lengths.
+
+\section{Obtaining a common hierarchy}
+
+Choose an integer $u\ge0$ so large that
+$h_{j,i,a}+u\ge\lfloor aj\rfloor$ throughout. On multiplying
+\eqref{length} by $m^u$ the difference
+$h_{j,i,a}+u-\lfloor aj\rfloor$ is nonnegative and bounded, so
+its power of $m$ can be absorbed in the coefficient.
+Use $H$ and $w$ for the new denominator and coefficients. Put
+\[
+    M_{j,i}=\sum_{a\in\mathcal A}w_{j,i,a}m^{\lfloor aj\rfloor},
+    \qquad e_{j,i}=M_{j,i}-H\ell_{j,i},\qquad |e_{j,i}|\le E .
+\]
+The model length $M_{j,i}$ is positive at all sufficiently high
+levels. The actual lengths are comparable with $m^{a_*j}$
+uniformly, since the leading coefficient is a positive integer,
+the other rates are smaller and all coefficients are bounded.
+Thus there is a uniform bound $b$ on the number of children
+per parent.
+
+Suppose Theorem~\ref{local} fails. Take counterexamples with
+both the tested level and the interval length tending to infinity.
+These may come from different hierarchies. Fix a choice of expansion
+for each parent. At every fixed level there are only finitely many
+possible dictionaries, coefficient lists and expansion rules,
+since the lengths there are bounded. Pass diagonally to a subsequence
+on which all these data eventually agree at every fixed level.
+
+Expand each counterexample down to level zero. View the interval
+from its midpoint, recording at each site the sign, and for each
+level within the expansion the tile label and position in that
+tile. Take a further diagonal limit over finite windows and finite
+sets of levels. We obtain a two-sided marked signing with complete,
+compatible tilings at every level, since these conditions are
+closed at each fixed pair of consecutive levels. All its
+progressions of step $d\ge d_0$ obey the bound. Each smaller step
+obeys $C d_0^{3/2}\sqrt d$ by splitting the progression according
+to the index modulo $d_0$.
+
+Take a minimal closed shift-invariant subsystem of the marked
+orbit closure. Its sign projection is minimal, and the same bounds
+hold on it by closedness. Retain only occurring tiles and occurring
+adjacencies at each level of this subsystem. The directed graph
+on the tiles, with these adjacencies as arrows, is strongly connected.
+Indeed every occurring label occurs ahead of each occurrence of
+any other label by minimality.
+
+By the dyadic phase lemma of \cite[Section 1]{phase}, for each
+$P=2^k$ the sign projection has a continuous phase modulo $P$
+which increases by one per site. This uses only finite discrepancy
+on all powers of two. The phase can be read from a fixed finite
+window of signs. For sufficiently large $j$, read it at a fixed
+interior position in each tile and subtract that position to get
+a starting phase $s_i$ determined by its label. Then
+\begin{equation}\label{phase}
+              s_l-s_i\equiv\ell_{j,i}\pmod P
+                 \qquad\text{on every arrow }i\to l .
+\end{equation}
+In particular every directed cycle has total length divisible by
+$P$, whether or not that entire cycle occurs in a tiling.
+
+\section{Odd bases}
+
+Suppose $m$ is odd. Each level has a directed cycle of at most
+$r$ edges. Its total length multiplied by $H$ has the form
+\begin{equation}\label{cycle}
+             c+\sum_{a\in\mathcal A}u_a m^{\lfloor aj\rfloor},
+                  \qquad u_{a_*}>0,
+\end{equation}
+for an integer tuple $(c,(u_a)_a)$ in a fixed finite list.
+Choose $j_1\ge1$ sufficiently large that every tuple gives
+a positive value at $j_1$. Choose $P=2^k$ greater than all
+these finitely many values.
+
+There are arbitrarily large $j$ for which all
+$\lfloor aj\rfloor$ agree with $\lfloor aj_1\rfloor$ modulo $P$.
+To see this, set $j=j_1+Lh$ with $L$ a multiple of $P$ times
+a common denominator of the rational rates, taking denominator
+one when there are none. The rational
+coordinates agree automatically. For the irrational rates take
+arbitrarily large $h$ for which all $aLh$ are arbitrarily close
+to multiples of $P$. This follows by taking widely separated
+terms of a convergent subsequence of the simultaneous multiples
+modulo $P$. Each $aj_1$ for such a rate is strictly inside a
+unit interval, so sufficiently close returns give the claimed
+congruences.
+
+Since $m^P\equiv1\pmod P$, expression~\eqref{cycle} at a late
+return is congruent to its value for the same tuple at $j_1$.
+That value lies strictly between zero and $P$, contradicting
+\eqref{phase}. In particular, if $m$ is odd and $x$ has the
+stated tail tilings, some dyadic step must have infinite
+discrepancy. Otherwise the same marked limit using expanding
+intervals from $x$ inherits finite bounds at each dyadic step
+and gives the contradiction just proved.
+
+\section{Even bases}
+
+Suppose $m$ is even. Choose $P=2^k$ greater than
+$(2r+b+3)(E+1)$. From some level on, every $M_{j,i}$ is
+divisible by $P$. For a parent $i$ with children $i_1,\ldots,i_t$
+the difference
+\[
+ M_{j+1,i}-\sum_{h=1}^t M_{j,i_h}
+         =e_{j+1,i}-\sum_{h=1}^t e_{j,i_h}
+\]
+is divisible by $P$ and has magnitude at most $(b+1)E<P$.
+Thus both model lengths and errors add exactly over children.
+
+Choose a level so late that all these properties and~\eqref{phase}
+hold there and above, and all subsequent lengths multiplied by
+$H$ exceed $2rE$. At that level put $p_i=-Hs_i$ modulo $P$.
+Then $p_l-p_i\equiv e_{j,i}$ modulo $P$ on every arrow $i\to l$.
+Fix one reference label. To each label $i$ take a simple directed
+path from the reference label and sum the errors on its edges,
+charging the initial vertex on each edge. The resulting integer
+$u_i$ is congruent to $p_i$ minus the reference value and satisfies
+$|u_i|\le rE$. Therefore
+\[
+                   u_l-u_i=e_{j,i}\qquad(i\to l)
+\]
+as integers. Indeed both sides are congruent and their difference
+has modulus at most $(2r+1)E<P$. Add $rE$ to all the $u_i$ to
+obtain potentials in $[0,2rE]$, taking $E$ integral.
+
+At each higher level give each parent the potential of its first
+child. The displayed equality propagates, since summing the child
+differences up to the first child of the next parent telescopes
+and the errors add. All potentials stay in $[0,2rE]$.
+
+In a marked point repeat every sign $H$ times. Move each cut at
+each retained level to the right by the potential of the tile
+following that cut. No cuts cross. The new lengths are precisely
+$H\ell_{j,i}+e_{j,i}=M_{j,i}$. The moved word depends only on
+the original tile and its successor, so there are at most $r^2$
+types. These pairs also specify the new expansion rules. The
+last child pairs with the first child of the next parent.
+The parent cuts still coincide with the appropriate child cuts
+because they underwent the same displacement.
+
+The repeated signing still satisfies a square-root bound. Split
+a progression of step $d$ according to the position inside each
+repeated sign. There are at most $H$ parts, each reading a
+progression of original signs of step $d/\gcd(d,H)$.
+On the other hand the positive half of the repeated signing now
+admits tail tilings obeying the exact length formula of
+\cite[Section on noninteger rates]{bands}. Starting at a later
+level only introduces bounded integer factors into the coefficients,
+since $\lfloor a(j+j_0)\rfloor-\lfloor aj\rfloor$ is bounded and
+nonnegative for fixed $j_0$. This contradicts that theorem and
+finishes the proof.
+
+\section{Irregular choices of levels}
+
+For a single hierarchy the conclusion also holds if the
+exponents are $a t_j+O(1)$, where $t_j\to\infty$ has bounded
+upward increments. Indeed choose an integer $D$ larger than
+every upward increment. The first crossings of $Dn$ occur
+at strictly increasing levels for large $n$ and have
+$t_j=Dn+O(1)$. Keep just these levels, composing expansions.
+The theorem applies to rates $Da$, and every later original
+tile is itself a concatenation of tiles at the first retained
+level beyond the theorem's threshold.
+
+\section{A finite test and an example}
+
+For rational input parameters, including the rates, the proof gives
+a terminating search for $W$ and $j_0$. Try $j=1,2,\ldots$ in order.
+List every choice of dictionaries and rules through level $j$
+satisfying the given bounds. There are finitely many possibilities
+at each stage. For each one test all intervals of $j$ sites in
+concatenations of level-$j$ tiles. At most $j$ nonempty tiles meet
+such an interval. Test the sums by squaring, so all comparisons
+can be made exactly. Stop when every tested interval has a
+violating progression. The same test then holds at every higher
+level by expansion. If the search never stopped, its sequence of
+failed tests would give precisely the marked limit above. That
+argument only needs the rules through the tested level. This
+proves termination with $W=j_0=j$ at the first success. No
+practical running time is asserted.
+
+For an example with three rates let $\mathbf1$ be the column of
+five ones, $e_i$ the coordinate columns and $v_i=e_i-e_5$ for
+$i\le4$. Take lengths
+\[
+       4\cdot 6^{8j}\mathbf1
+       +6^{\lfloor\pi j\rfloor}v_1
+       +6^{\lfloor\sqrt{2}j\rfloor}v_2+v_3 .
+\]
+The final $v_3$ is a bounded error. The initial lengths are
+$5,5,5,4,1$. To see that such a hierarchy exists, set
+$\lambda_0=6^8$, take $\lambda_1,\lambda_2$ to be the ratios
+of the respective powers at levels $j+1$ and $j$, and set
+$\lambda_3=\lambda_4=1$. Use the child-count matrix, with
+parents as rows,
+\[
+    \lambda_0\mathbf1\mathbf1^\top/5+
+       \sum_{i=1}^4\lambda_i v_i(e_i^\top-\mathbf1^\top/5).
+\]
+It acts by the stated multipliers on the basis
+$\mathbf1,v_1,\ldots,v_4$. Since all multipliers are one modulo
+five, subtracting the identity shows its entries are integers.
+Each entry is at least $6^8/5-4\cdot6^4>0$. Any initial signs and
+any order of the indicated children at each level give the same
+local obstruction.
+
+\begin{thebibliography}{9}
+\bibitem{bands} Dev Pratap Singh,
+\href{Bands.pdf}{A spectral obstruction to sign words built at several rates},
+companion research draft.
+\bibitem{errors} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/individual/Errors.pdf}
+{Moving cuts to absorb bounded length errors}.
+\bibitem{phase} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}
+{How much of a sign word remains unknown after one is told the entire dyadic phase?}
+\end{thebibliography}
+\end{document}

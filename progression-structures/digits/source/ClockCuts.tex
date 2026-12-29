@@ -1,0 +1,378 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Which odometers allow bounded progression sums at every fixed step?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\newcommand{\Zh}{\widehat{\mathbb Z}}
+\newcommand{\Sig}{\{-1,1\}}
+\title[Odometers with countably many cuts]{Which odometers allow bounded progression sums\\ at every fixed step?}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Suppose an odometer tells us whether to keep or reverse a sign at
+the next site. Its rule is continuous outside a closed countable
+set of cuts. Can the signs have bounded sums at each fixed arithmetic
+step, with the bound allowed to depend arbitrarily on the step?
+This is possible exactly when the odometer has every finite cyclic
+quotient, and then a single cut suffices. We prove the same
+classification for products at any fixed set of two or more offsets,
+using finitely many cuts in the construction. A finite change of a
+product sequence forces the entire profinite phase, while countability
+of the cut set forces such a change for an aperiodic product name by a compactness argument.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+An odometer $K$ is an inverse limit of finite cyclic groups, with
+successive orders dividing the next and dynamics $z\mapsto z+1$.
+We allow a finite cyclic group. The odometer is \emph{full} if
+every positive integer divides some order. Equivalently it then
+admits every finite cyclic rotation as a continuous factor, since
+a continuous finite-valued map factors through some finite stage.
+In that case it is canonically isomorphic to the profinite integers
+$\Zh=\varprojlim_q\Z/q\Z$ by reduction to every modulus.
+
+For a sequence of signs $x=(x_n)_{n\ge0}$ put
+\[
+ D_x(d)=\sup_{a\ge0,\ l\ge1}\left|\sum_{j=0}^{l-1}x_{a+jd}\right|,
+ \qquad (P_A x)_n=\prod_{a\in A}x_{n+a},
+\]
+where $A$ is a finite nonempty set of nonnegative integers.
+A rule consists of a closed countable set $D\subset K$ with empty
+interior and a continuous function $F:K\setminus D\to\Sig$.
+Given $b\in K$, require
+\begin{equation}\label{rule}
+              (P_A x)_n=F(b+n)\qquad(n\ge0,\ b+n\notin D).
+\end{equation}
+At visits to $D$ no condition is imposed. For $A=\{0,1\}$,
+this is just $x_{n+1}=F(b+n)x_n$ off the cuts.
+
+\begin{theorem}\label{main}
+There exist a rule, an initial point and a signing obeying
+\eqref{rule} with $D_x(d)<\infty$ for every $d\ge1$ if and only if
+$K$ is full and $|A|\ge2$. In the positive case at most
+$\max A-\min A$ cuts suffice, and the chosen forward orbit avoids
+them all. In the negative case every such signing has
+$D_x(d)=\infty$ for arbitrarily large $d$.
+\end{theorem}
+
+In particular no such rule on the dyadic integers works, even
+allowing a different finite bound for each step. On the full
+odometer, a single cut works for $A=\{0,1\}$. The distinction
+between individual bounds and the bound $C\sqrt d$ is important.
+For this last bound the moving-cuts theorem of \cite{splices}
+excludes all the rules here, since on an infinite odometer a
+countable set is missed by almost every entire orbit. The present
+classification of separate finiteness uses no spectral hypothesis.
+
+\section{A splice forces all periods}
+
+Let $T$ denote the left shift. A minimal sign shift $Y$ is a
+nonempty closed invariant set in $\Sig^\Z$ on which every orbit
+is dense. Write $D_Y(d)$ for the common supremum over all elements
+of $Y$, all integer starts and all positive lengths. A phase
+modulo $q$ is a continuous map to $\Z/q\Z$ increasing by one under
+$T$. A full phase is such a map to $\Zh$. These maps are onto
+by density of the integers. When every modulus is available the
+phases can be made compatible by setting each to zero at a common
+reference point. Indeed they then agree under reduction on the
+orbit of that point and hence everywhere.
+
+\begin{lemma}\label{splice}
+Suppose $x,y\in Y$ agree for $i<0$ and are opposites for $i\ge L$.
+If $d>3L$ and $D_Y(d)<\infty$, there is a phase modulo $2d$.
+In particular, if all steps have finite discrepancy, such a pair
+forces a full phase.
+\end{lemma}
+
+\begin{proof}
+We adapt the splice argument of \cite{splices} to arbitrary moduli.
+For $z\in Y$ set $S_0=0$ and $S_{j+1}=S_j+z_{jd}$ on $\Z$.
+Use the doubled centred height
+\[
+               h(z)=-\min_j S_j-\max_j S_j .
+\]
+The extrema are attained since the walk is bounded and integral.
+This is a continuous integer-valued function. Indeed among finite
+legal words maximize the sum of the ranges of the $d$ residue
+walks, counting the empty sum at each residue. Extension of the
+word can only increase each corresponding range, so all are fixed
+once a maximizer is included. By minimality every sufficiently
+long central block contains a maximizer. Its residue walk through
+zero therefore already sees both extrema.
+
+Reindexing gives $h(T^d z)=h(z)+2z_0$. Also $-Y=Y$ since every
+legal block occurs arbitrarily far to the right of $x$ and its
+negative then occurs in $y$. Thus $h(-z)=-h(z)$. Put
+$h_i=h(T^i x)$ and $g_i=h(T^i y)$. They agree sufficiently far
+to the left and are opposite sufficiently far to the right, by
+continuity. Propagating from each side in steps of $d$ gives
+\[
+             h_i=g_i\quad(i<d),\qquad h_i=-g_i\quad(i\ge L).
+\]
+Hence $h_i=0$ for $L\le i<d$.
+
+The pattern $h_i\bmod4$ changes by two upon translation by $d$,
+so its least period divides $2d$ and cannot be $d$. Any other
+proper divisor is at most $2d/3$. A period that small is impossible
+because the zero stretch has length $d-L>2d/3$. Thus the least
+period is $2d$. The continuous factor recording this pattern
+over $Y$ is its single finite orbit by minimality, as required.
+\end{proof}
+
+\begin{lemma}\label{product}
+Suppose $Y$ has finite discrepancy at every step. If $Z=P_A Y$
+contains two distinct names agreeing off a finite set, then $Y$
+and $Z$ have full phases. For $|A|=1$ such names are impossible.
+\end{lemma}
+\begin{proof}
+For clarity we give the reduction of \cite{splices} and the
+passage from a power of the shift to the full phase. No two
+distinct elements of $Y$ agree off a finite set. Indeed choose
+$d$ larger than the span of the differences and use the doubled
+height above. Heights agree far out on both sides, but each
+residue contains at most one differing increment. Thus there are
+no differences. This proves the singleton assertion.
+
+Translate the offsets to have minimum zero, and put $r=\max A>0$.
+A name in $Z$ has at most $2^r$ lifts, since the product equation
+solves in either direction from $r$ consecutive signs. For lifts
+$x,y$ of our pair, the mask $u_i=x_i y_i$ has product one at all
+sufficiently positive and sufficiently negative indices. The
+update of $r$ consecutive mask signs is a permutation, since it
+solves for either end. Thus the two tails are periodic with a
+common period $p$, for example $p=(2^r)!$.
+
+For any residue $a\bmod p$ the decimation $(x_{a+pj})_{j\in\Z}$
+belongs to a minimal shift. Indeed the translates of a minimal
+$T^p$-component cover $Y$, and decimation intertwines $T^p$ and $T$.
+Such shifts have finite discrepancy at every step by testing
+multiples of $p$ in $Y$. Multiply the corresponding decimation of
+$y$ by a constant sign to agree on the left. Its minimal shift is
+then the same by taking a common limit on that tail. The two are
+identical or form a splice. If all were identical, the original mask
+would be periodic and its product one everywhere, contrary to the
+distinct names. On a residue giving a splice, shift it to apply
+Lemma~\ref{splice}. We obtain a full phase $\theta$ for $T^p$ on
+the component $Y_0$ of $x$ by pullback.
+
+Let $c$ be the number of distinct translates of $Y_0$. They are
+disjoint, clopen and permuted cyclically, with $c\mid p$. On $Y_0$
+the function $\theta(T^c z)-\theta(z)$ is continuous and
+$T^p$-invariant, hence a constant $v\in\Zh$. Therefore
+$(p/c)v=1$. Reducing modulo $p/c$ forces $c=p$. Set
+\[
+                 \Pi(T^i z)=i+p\theta(z)
+                 \qquad(z\in Y_0,\ 0\le i<p).
+\]
+This is a full phase on $Y$.
+
+Finally if $x',y'$ lie in a common fibre of $P_A$, choose
+$n_j$ such that $T^{n_j}x'\to y'$. Then $n_j\to\Pi(y')-\Pi(x')$
+in $\Zh$. The finite set of phases over this fibre is mapped
+into itself by translation by that difference, by taking limit
+points on each lift. Such a translation is zero because $\Zh$
+is torsion-free. Indeed $kv=0$ with $k>0$ gives $v=0\bmod q$ by
+reducing modulo $kq$ for every $q$. Thus the phase descends to
+$Z$, continuously by compactness.
+\end{proof}
+
+\section{Countable ambiguity forces a finite change}
+
+Form the compact graph $\Gamma\subset K\times\Sig^\Z$ by taking
+the closure of
+\[
+         \big(z,(F(z+j))_{j\in\Z}\big)
+               \qquad(z+\Z\text{ disjoint from }D).
+\]
+These regular base points are dense by the Baire theorem. Over
+each there is only the displayed name, by continuity. The graph
+is minimal under addition of one and the shift. Any nonempty
+closed invariant subset projects onto $K$ and therefore contains
+all the regular lifts. Write $Z$ for its projection to the names.
+
+\begin{lemma}\label{ambiguous}
+Either $Z$ is a finite orbit or $Z$ contains distinct names
+agreeing off a finite set.
+\end{lemma}
+\begin{proof}
+If all lifts are unique, the name depends continuously on the
+base point by compactness. Its zeroth coordinate factors through
+one finite cyclic quotient. This gives the first alternative, also
+covering finite $K$ since then $D$ is empty.
+
+Otherwise, shifting a difference to time zero gives a nonempty
+compact space
+\[
+ S=\{(z,u,v):(z,u),(z,v)\in\Gamma,\ u_0\ne v_0\}.
+\]
+Its projection is contained in $D$ by continuity off $D$. For
+$i\in\Z$ use the map
+\[
+              (z,u,v)\mapsto(z+i,T^i u,T^i v)
+                  \quad\text{whenever }u_i\ne v_i .
+\]
+These partial shifts have clopen domains in $S$ and inverses given
+by the shifts of opposite sign. Choose a minimal nonempty compact
+subset $S_0$ invariant under all of them, by intersection along
+descending chains. Every partial orbit is dense in $S_0$, since
+its closure is invariant by openness of the domains.
+
+The projection $D_0$ of $S_0$ is compact and countable. It has an
+isolated point $z_*$ by the Baire theorem. Every partial orbit
+meets the relatively open set over $z_*$. The sets of triples in
+$S_0$ that reach it by the shift $i$ therefore form an open cover.
+By compactness a finite list of these shifts suffices. Consequently
+$D_0$ is finite, contained in the corresponding list of $z_*-i$.
+For any triple of $S_0$, all differing indices $i$ have $z+i\in D_0$.
+Since $K$ is infinite, the integers act freely on it. Thus there
+are finitely many such indices, including zero.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{main}]
+Assume $D_x(d)<\infty$ at every step. As in \cite{splices},
+choose $n_j\to\infty$ with $b+n_j$ tending to a regular point.
+After taking a subsequence the signs centred at $n_j$ converge
+on every finite window to a two-sided signing. Its product name
+is the regular name there by~\eqref{rule}, and each discrepancy
+bound passes to every element of its orbit closure. Choose a
+minimal subsystem $Y$ of that closure. Then $P_A Y=Z$ by minimality
+of the graph projection.
+
+The finite-orbit alternative is impossible. The map $P_A$ has
+finite fibres by the recurrence in Lemma~\ref{product}, so $Y$
+would be finite and periodic, contradicting the bound at a period.
+Lemma~\ref{ambiguous} now gives a finite change. Lemma~\ref{product}
+forces $|A|\ge2$ and gives a full phase for $Z$.
+
+This phase, pulled back to $\Gamma$, is constant on every fibre
+over $K$. Indeed iterate two lifts over the same point towards
+a regular base point, where their limit names must agree.
+The difference of the phases stays constant under iteration and
+so vanishes. By compactness we obtain a continuous full phase
+on $K$. Thus $K$ is full. Finally $D_x(d)\le jD_x(jd)$ for every
+positive integer $j$ by splitting a progression. An infinite value
+at any step gives infinite values at arbitrarily large steps.
+\end{proof}
+
+\section{Building the signs with a finite group of masks}
+
+\begin{proof}[Sufficiency in Theorem~\ref{main}]
+Work on $K=\Zh$ with $b=0$. First assume $\min A=0$ and put
+$r=\max A>0$. Let $G$ be the finite group under pointwise
+multiplication of two-sided sign masks $h$ such that
+\[
+                          \prod_{a\in A} h_{n+a}=1
+                              \qquad(n\in\Z).
+\]
+Any $r$ consecutive values can be chosen freely and determine
+the whole mask. In particular $|G|=2^r$, and all masks share a
+common period $p$ by the permutation argument of Lemma~\ref{product}.
+At any fixed site $s$, exactly half the masks have value $-1$.
+Indeed multiplication by one such mask exchanges the two classes.
+
+Use place values $M_0=1$, $M_{i+1}=b_i M_i$ with
+$b_i=|G|(i+2)$ for $i\ge0$. Every positive integer divides some
+$M_i$, so these digits also describe the full odometer.
+Label the $b_i$ digit values at place $i$ by elements of $G$,
+each equally often, with zero labelled by the identity.
+For an ordinary integer $j\ge0$, let $U_j\in G$ be the product
+of the labels of its digits. Only finitely many factors can differ
+from the identity. Define
+\[
+                    x_{pj+s}=U_j(s)\qquad(0\le s<p).
+\]
+
+For a fixed coordinate $s$ and step $d$, choose $i$ with $d\mid M_i$.
+In each aligned block of $M_{i+1}$ consecutive $j$'s, starting at
+a multiple of $M_{i+1}$, every residue modulo $d$ sums to zero
+for $U_j(s)$. Indeed fix the lower digits, and vary digit $i$
+through all its values while the higher digits stay fixed. The
+residue is constant and the signs balance. Only two partial end
+blocks can contribute to a progression of step $d$. Finally
+split any progression in $x$ of step $d$ by residues modulo $p$.
+In a given residue it reads the corresponding coordinate sequence
+with step $d/\gcd(d,p)$, proving finiteness.
+
+The quotient $V(j)=U_{j+1}U_j^{-1}$ extends continuously to
+$\Zh\setminus\{-1\}$. In fact addition of one changes only
+the digits through the first nonmaximal digit, which exists and
+is locally determined there. All higher labels cancel. For
+$n=pj+s$ and $a\in A$, set $c_a=\lfloor(s+a)/p\rfloor$. By
+periodicity of the masks,
+\[
+ x_{n+a}=U_j(s+a)\prod_{i=0}^{c_a-1}V(j+i)(s+a).
+\]
+In the product over $a$, all the factors involving $U_j$ cancel
+by its defining mask condition. The remaining product defines
+$F(n)$ on the odometer. Here the residue $s$ is locally constant
+and $j=(n-s)/p$ is continuous on its residue class, by the
+homeomorphism of $\Zh$ onto $p\Zh$ given by multiplication by $p$.
+An undefined factor can occur only at $n=s-p(i+1)$ for
+$0\le i<c_a$, hence only among $-r,\ldots,-1$. Take this finite
+set as $D$. This proves~\eqref{rule} with no cut on the forward orbit.
+
+For general $A$ apply the construction to $A-\min A$ and evaluate
+its rule at $n+\min A$. The cut set translates accordingly and
+remains strictly negative on the embedded integers.
+\end{proof}
+
+\section{One cut and an explicit large lead}
+
+For $A=\{0,1\}$ the masks are the two constant signs and we can
+take $p=1$. Use the same proof with any even radices whose place
+values eventually contain each divisor. Label a digit $t$ by
+$(-1)^t$. The resulting sign is determined by the parity of the
+sum of the digits. The rule for passing to the next sign reverses
+it exactly when the number of trailing maximal digits is even.
+Its only cut is $-1$.
+
+For a concrete example begin with an empty list of radices.
+At round $n=1,2,\ldots$ append the even radix $2(n+1)$,
+then append one copy of the entire list as it now stands.
+The place values eventually contain every divisor. If $i$ is the
+list length just before a copying step, the two successive blocks
+of $i$ radices are identical. For $1\le j\le M_i$ write
+\[
+               j(M_i-1)=(j-1)M_i+(M_i-j).
+\]
+The upper $i$ digits spell $j-1$ and the lower $i$ spell its
+digitwise complement, since $M_i-j=(M_i-1)-(j-1)$.
+The total digit sum is therefore $\sum_{a<i}(b_a-1)$, of parity $i$.
+Thus $M_i$ signs in succession along step $M_i-1$ are all
+$(-1)^i$. This gives $D_x(M_i-1)\ge M_i$ infinitely often, even
+though every $D_x(d)$ is finite. The unrestricted square-root
+question remains open.
+
+The file \texttt{ClockCuts.lean} checks selected parts of the
+period argument, the finite return cover and its consequence for
+discrepancies of names, and several finite calculations with the
+mask construction. The construction of the minimal systems and
+the classification as a whole are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{splices} Dev Pratap Singh,
+\href{Splices.pdf}{What can change at a cut in a sign sequence?},
+companion research draft, 29 December 2026.
+\end{thebibliography}
+\end{document}

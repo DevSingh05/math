@@ -1,0 +1,511 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A spectral obstruction to sign words built at several rates}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Sign words built at several rates]{A spectral obstruction to sign words built at several rates}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Tr}{\mathcal T}
+\begin{document}
+\begin{abstract}
+A sign sequence satisfying square-root progression bounds cannot
+be built from a bounded number of tiles at each level when their
+lengths are bounded integer combinations of finitely many growing
+powers of a common base, with a fixed denominator and a leading
+term of comparable size. The rules may change at every level.
+We separate the levels where a rational translation affects each
+term of a position. A smooth Fourier filter reduces all remaining
+positions to boundedly many columns in a cyclic matrix. Spectral
+separation forces a coordinate vector into the column space, while
+a field automorphism rules this out. We prove the stronger conclusion
+of vanishing correlation with bounded words satisfying the progression
+bounds.
+\end{abstract}
+\maketitle
+
+\section{A rule that may change at every level}
+
+Fix integers $m\ge2$, $H,r\ge1$ and a finite nonempty set
+$\mathcal A$ of positive integers. Write $a_*=\max\mathcal A$.
+At level $j\ge0$ there are at most $r$ nonempty finite sign words,
+called tiles. Specify a writing of each tile of the next level as
+a concatenation of current tiles. Suppose the length $\ell_{j,i}$
+of tile $i$ at level $j$ satisfies
+\begin{equation}\label{length}
+ H\ell_{j,i}=\sum_{a\in\mathcal A} w_{j,i,a}m^{aj},
+ \qquad |w_{j,i,a}|\le B,\qquad w_{j,i,a_*}>0,
+\end{equation}
+where the $w$ are integers and $B$ is fixed. It suffices to have
+this formula from some level onwards. After enlarging the bound
+we may start there by absorbing its powers of $m$ into the coefficients.
+In particular lengths are comparable to $m^{a_*j}$ and the number
+of children of any tile is bounded by a constant $b$.
+No fixed substitution, letter frequencies or compatibility of
+different tilings of the same sequence is assumed.
+
+Call $y_0,\ldots,y_{N-1}$ admissible for $C$ if $|y_j|\le1$ and
+all its internal progression sums of step $d$ have modulus at most
+$C\sqrt d$. We use complex values for these comparison words.
+
+\begin{theorem}\label{main}
+Suppose that for each fixed level, some tail of an infinite sign
+sequence $x$ is a concatenation of tiles at that level. For every
+fixed $C$,
+\[
+ \lim_{N\to\infty}\ \sup_{\substack{u\ge0\\y\text{ admissible for }C}}
+       \frac1N\left|\sum_{j=0}^{N-1} x_{u+j}\overline{y_j}\right|=0 .
+\]
+In particular, writing $D_x(d)$ for the supremum of the absolute
+sums on all finite progressions of step $d$, we have
+\[
+                  \limsup_{d\to\infty} D_x(d)/\sqrt d=\infty.
+\]
+\end{theorem}
+
+Indeed if the ratio were bounded for all sufficiently large $d$,
+splitting into subprogressions would bound it at every smaller
+step as well. Taking $y$ to be the tested segment gives a contradiction.
+
+For example the theorem covers any primitive substitution on any
+finite alphabet with any fixed nonempty coding strings, whenever
+its length column after a fixed power and a finite initial stage
+is a sum of growing powers of $m$ with distinct integer exponents
+and fixed rational coefficient columns, the leading column positive.
+In particular it covers all rates $m^{aj}$ and $m^{bj}$, $a>b>0$,
+with no normality hypothesis. Three or more rates are allowed too.
+The earlier critical argument \cite{critical,flexible} covers $a=2b$
+and also allows scales outside this setting. The paper \cite{normal}
+treated unequal rates under a hypothesis on the limiting frequencies.
+Our argument retains the cyclic dependence idea of \cite{critical}
+and the separated scales of \cite{scalar}, but works directly with
+the positions of individual signs. It also uses the separation
+by rational translations in \cite{count}, following work of
+Cinna Davis \cite{davis}. Nothing here shows that all possible
+sign sequences have these tilings.
+
+\section{A translation singles out one coordinate}
+
+Write $e(t)=\exp(2\pi i t)$ and $\T=\R/\Z$. Suppose the correlation
+in Theorem~\ref{main} stays bounded away from zero along some
+sequence. Use normalized polynomials
+\[
+ X_N(t)=N^{-1/2}\sum_{j<N} x_{u+j}e(Hjt),\qquad
+ Y_N(t)=N^{-1/2}\sum_{j<N} y_j e(Hjt).
+\]
+Pass to weak limits of $|X_N|^2dt$, $|Y_N|^2dt$ and
+$X_N\overline{Y_N}\,dt$, denoted by $\sigma,\mu,\eta$ respectively.
+Then $\eta(\T)\ne0$ and for every Borel set $A$
+\begin{equation}\label{CS}
+             |\eta|(A)\le\sqrt{\sigma(A)\mu(A)} .
+\end{equation}
+For instance the limiting matrix measure is positive, giving the
+inequality first for $|\eta(A)|$ and then for total variation by
+Cauchy--Schwarz over a partition.
+
+Two properties of $\mu$ are needed. First $\mu(I)\ll_{C,H}|I|^{1/2}$
+on arcs. Second, it is carried by countably many Borel sets each
+meeting every orbit of the translations by $\Z[1/m]/\Z$ in at
+most one point. Indeed before the equal-weight lift through
+$t\mapsto Ht$, Parseval for each progression length, averaging
+lengths and then Fatou give the inverse square estimate
+$\int\|dt\|^{-2}\,d\mu_{\rm original}(t)\le2\pi^2 C^2d$ as
+in \cite{rational}. Here $\|\cdot\|$ is distance to an integer.
+The lift inherits the estimate up to a factor $H^2$, since
+$\|Hdt\|\le H\|dt\|$. The arc bound follows by Dirichlet
+approximation with denominator at most $|I|^{-1/2}$ and the
+separation, after normalizing the nonzero lifted measure to a probability, follows from \cite[Theorem 19.1]{count} for the
+primes of $m$. This part uses the finite-prime theorem alone.
+
+Fix $k\ge1$, write $L=m^k$, and put $M=m^n$.
+For each fixed integer $h\ne0$ we have
+\begin{equation}\label{overlap}
+ \lim_{n\to\infty}\limsup_{N\to\infty}
+       \int |X_N(t+h/(ML))Y_N(t)|\,dt=0 .
+\end{equation}
+Here all word-length limits run along the chosen subsequence.
+To see this, take finitely many of the separating sets losing
+less than $\epsilon$ of $\mu$. Every point of their union has
+finitely many returns to the union under this translation group.
+Enumerate the group. Discarding points that return beyond its first
+$R$ elements loses arbitrarily little mass for large $R$.
+Take a compact subset $E$ of what remains with
+$\mu(\T\setminus E)<2\epsilon$. Thus only finitely many group
+elements send any point of $E$ back to $E$. The translates
+$E+h/(ML)$ for distinct $n$ are disjoint on a tail, because
+the translation differences are nonzero and tend uniformly to zero
+there. Consequently $\sigma(E+h/(ML))\to0$. For each $n$ split
+the integral using a continuous cutoff equal to one on $E$,
+supported on a small neighbourhood of $E$. Cauchy--Schwarz and
+weak convergence bound its limit superior by
+$\sqrt{\sigma(E+h/(ML))}+\sqrt{2\epsilon}$ after shrinking the
+neighbourhood. Let $\epsilon$ decrease to zero.
+
+Multiply $\overline{Y_N}$ by a continuous function $g$ of modulus
+at most one. We will take $N\to\infty$ first and then let $g$
+approach the conjugate polar phase of $\eta$ in $L^1(|\eta|)$,
+so $g\eta\to|\eta|$ in variation. This lets the surviving
+coordinate be positive.
+
+\section{Separating the levels in one position}
+
+Take $n,k$ positive multiples of $p=\operatorname{lcm}(\mathcal A)$.
+We shall fix $k$ large, then take $n$ arbitrarily large. For each
+$a\in\mathcal A$ mark the following consecutive levels of the
+expansion, where level $j$ specifies a child of a tile at level
+$j+1$:
+\[
+                   n/a\le j<(n+k)/a .
+\]
+These intervals are disjoint for all sufficiently large $n$.
+Use the finite list of distinct positive rational numbers
+$\mathcal R=\{a'/a:a,a'\in\mathcal A\}$ and put
+\[
+          z=z_n(t)=(m^{cn}t\bmod 1)_{c\in\mathcal R}.
+\]
+The coordinate $z_1=Mt$ will be special. In arguments of functions
+of $z$, let $\mathbf e_1$ denote its unit direction.
+
+In the tested word use complete tiles at level
+$\max_a (n+k)/a$. For fixed $n,k$ the number of signs omitted from
+the two ends is bounded independently of $N,u$, by the tail assumption.
+Choose the specified expansions inside each complete tile.
+The physical exponent $Hj'$ of each site $j'$ is the sum of the
+starting exponent of its top tile, the contributions of its
+successive child choices, and its final offset in a bottom tile.
+At level $j$ the contribution is a sum
+$\sum_{a'} b_{j,a'}m^{a'j}$ from the preceding siblings with
+$|b_{j,a'}|\le bB$. At a marked level $j=n/a+i$ this is
+$\sum_{a'} b_{j,a'}m^{a'i}m^{(a'/a)n}$.
+
+Group the sites by the types of the top and bottom tiles of their
+path in each marked interval, giving at most
+$J=r^{2|\mathcal A|}$ groups. For each group $\alpha$ remove all
+its marked choices. For every choice of the remaining path, the
+missing paths can be filled independently in their respective
+intervals. Their combined exponential sum is a Laurent polynomial
+$W_\alpha(z)$ in the characters $e(z_c)$, by the displayed formula
+for a marked level. At fixed $k$ the list of these polynomials
+ranges over a finite set as $n$ varies. It depends on the expansion
+rules and coefficients at the marked levels. Use zero for impossible
+groups.
+
+Let $E_{\alpha,N}(t)$ be the normalized sum on the remaining paths,
+with the bottom sign and the remaining exponent, including the
+common initial offset to the first complete tile. Then
+\begin{equation}\label{factor}
+ X_N(t)=\sum_{\alpha=1}^J W_\alpha(z_n(t))E_{\alpha,N}(t)
+                                      +o_{N\to\infty}(1)
+\end{equation}
+in $L^2(dt)$ at fixed $n,k$. Moreover $\|E_{\alpha,N}\|_2\le1$.
+Indeed choose one fixed filling of the marked intervals for each
+possible group. It maps the remaining paths injectively into actual
+sites and adds the same exponent to all their remaining exponents.
+Parseval gives the bound. In particular there is no estimate here
+on the condition number of a product of matrices.
+
+Remove the common initial offset from $E_{\alpha,N}$ temporarily.
+Every remaining exponent has, modulo $ML$, a representative of
+absolute value at most $D M$ for an integer $D$ independent of
+$n,k,N$. All complete top lengths are multiples of $ML$ after
+multiplication by $H$. For each rate $a'$ the unmarked contributions
+with $a'j\ge n+k$ vanish modulo $ML$. All those with $a'j<n$
+sum in absolute value to at most $bB M/(m^{a'}-1)$ since $a'$
+divides $n$. The bottom offset is bounded. This proves the assertion.
+
+The initial offset might itself occupy any residue. Record one
+integer $l_0\in[0,L)$ such that this offset modulo $ML$ lies in
+$[l_0 M,(l_0+1)M)$. We may thus use a set $I$ of $2D+5$
+consecutive integers around $l_0$ so that for every exponent $u$
+of every $E_{\alpha,N}$ we have
+\begin{equation}\label{band}
+  u/(ML)\equiv(l+v)/L\pmod1,\qquad l\in I,\quad |v|\le1/2 .
+\end{equation}
+Pass to a subsequence of word lengths fixing $l_0$ for every
+$n$ under consideration by a diagonal choice. This does not
+change any of the initial weak limits.
+
+For each fixed signed integer $h$, a shift by $h/(ML)$ changes
+$z_1$ by $h/L$. It leaves every coordinate $c>1$ fixed modulo one
+for large $n$ since $cn$ is integral and $cn\ge n+k$. Changes
+to coordinates $c<1$ tend uniformly to zero. Thus in the shifted
+version of~\eqref{factor} we can use
+$W_\alpha(z_n(t)+(h/L)\mathbf e_1)$ instead of
+$W_\alpha(z_n(t+h/(ML)))$ with $L^2$ error tending to zero
+as $N$ then $n$ grow. This follows from the norm bound on the
+remaining paths and finiteness of the polynomial list at fixed $k$.
+
+\section{A smooth filter for the remaining paths}
+
+Choose $k$ so large that $L>J(2D+5)$.
+Fix a smooth nonnegative function $\chi$ supported in
+$(-1/2,1/2)$ with positive integral and $\|\chi\|_\infty\le1$.
+For $s=0,\ldots,L-1$ define a smooth periodic function by
+\[
+ G_s((l+v)/L)=e(sl/L)\chi(v)\qquad
+                (l\in\Z,\ -1/2\le v\le1/2).
+\]
+Its absolutely summable Fourier series uses only frequencies
+$h\equiv s\bmod L$, by translation through $1/L$. Write the
+coefficients as $b_h$, using the residue of $h$ to specify the
+function. In particular $b_0=\int\chi>0$.
+For any polynomial $E=E_{\alpha,N}$,~\eqref{band} gives the
+exact identity
+\begin{equation}\label{filter}
+ \sum_{h\equiv s\bmod L} b_h E(t+h/(ML))
+             =\sum_{l\in I}e(sl/L)E_{\alpha,l,N}(t),
+       \qquad \|E_{\alpha,l,N}\|_2\le1 .
+\end{equation}
+Indeed for the term of exponent $u$ one multiplies by
+$G_s(u/(ML))$. The polynomial indexed by $l$ retains just the
+terms in that band multiplied by $\chi(v)$. Terms at a common
+endpoint have zero weight.
+
+Form the $L$ by $J|I|$ matrix
+\[
+    A_{s,(\alpha,l)}(z)=e(sl/L)W_\alpha(z+(s/L)\mathbf e_1).
+\]
+Write $e_0$ for the first coordinate vector in $\C^L$.
+
+Label a scale $n$ by its finite list of polynomials and $I$.
+Let $\Gamma_n$ be the image of $|\eta|$ under the map
+$t\mapsto(\text{label},z_n(t))$. Consider any weak limit $\Gamma$
+of the averages of $\Gamma_{pj}$ for $1\le j\le R$ as $R\to\infty$,
+ignoring the finitely many initial scales where the marked intervals
+may overlap. We claim that
+\begin{equation}\label{need}
+                 e_0\in\operatorname{im} A(z)
+                  \quad\text{for $\Gamma$-almost every labelled }z.
+\end{equation}
+
+To prove this, multiply the sums of translates of $X_N$ with
+coefficients $b_h$ in each residue class by $g\overline{Y_N}$
+and push forward against $dt$ to the labelled coordinates.
+By~\eqref{overlap} the only surviving term in the iterated limit
+$N\to\infty$, $g\eta\to|\eta|$, $n\to\infty$ is $h=0$.
+The vanishing assertion holds in total variation for each
+nonzero translated term in this order of limits. For $h=0$ use
+weak convergence at fixed $n,g$, then the indicated approximation.
+On the other hand the shifted factorization and~\eqref{filter}
+express the same vector of measures, up to vanishing errors, as
+$A(z)$ times the vector of pushforwards of
+$E_{\alpha,l,N}g\overline{Y_N}\,dt$.
+Each of these measures has variation at most one. All passages
+through the series are justified by $\sum_h|b_h|<\infty$ and
+the uniform norm bounds at fixed $k$.
+
+More explicitly, for every fixed $n$ take weak subsequential limits
+of these latter measures in $N$, then along the approximating
+functions $g$, using bounded variation. The error in the resulting
+measure identity tested on continuous functions of sup norm one
+is bounded by a quantity tending to zero with $n$, from the
+nonzero translates and the replacements of the phases. Now
+average over $n=pj$ and pass along a further subsequence defining
+$\Gamma$. The matrix is continuous on each of finitely many labels.
+Thus $b_0 e_0\Gamma=A\Lambda$ for a vector of finite complex measures
+$\Lambda$. Taking the absolutely continuous parts with respect to
+$\Gamma$ gives~\eqref{need}.
+
+\section{Distinct rates and algebraic relations}
+
+After dropping the label and dividing by the positive total mass,
+the limiting law is invariant under
+\[
+                   (z_c)_c\mapsto(m^{cp}z_c)_c.
+\]
+The multipliers are distinct integers at least two.
+
+\begin{lemma}\label{zero}
+For an invariant probability under a diagonal map on a torus with
+distinct integer multipliers at least two, a nonzero Laurent
+polynomial in the characters vanishes with probability zero on
+the event that all the coordinates are irrational.
+\end{lemma}
+\begin{proof}
+If false, choose a smallest subset of coordinates on which some
+polynomial has a positive-mass zero set with those coordinates
+irrational. Project to that subset, and take an irreducible
+nonunit factor $P$ with the same property. A singleton subset
+is impossible because an atom of an invariant measure is periodic
+by recurrence. Write $X_i=e(z_i)$, and $d_i$ for the multipliers.
+By recurrence there is some $v>0$ for which $P$ and
+$P((X_i^{d_i^v})_i)$ both vanish with positive probability on
+that event. Then $P$ divides the second polynomial. Otherwise
+regard them as polynomials in the last variable over the field
+of the others, stripping off monomial factors. They are coprime
+by irreducibility and Gauss's lemma, so clearing a B\'ezout identity
+gives a nonzero polynomial relation on the smaller set, impossible.
+
+In the fraction field of the Laurent ring modulo $P$, every set
+of all but one coordinates is algebraically independent, since
+$P$ involves every variable. The field is finite over each
+corresponding rational function field. The power substitution
+induces an injection of the field into itself. Indeed its image
+on the ring still has full transcendence degree, as the powers of
+any such independent set remain independent. A nonzero kernel
+would lower that degree, or one can again eliminate the last
+variable between $P$ and a second independent relation.
+By the tower formula the index of the image is
+$\prod_{i\ne j}d_i^v$ for every omitted coordinate $j$.
+Here the finite extension degree over the rational function
+field cancels with its identical counterpart in the image.
+The displayed indices cannot all agree.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Suppose $z_1$ is irrational on an event of positive $\Gamma$-mass.
+Restrict to a positive part with a fixed label, fixed set of
+irrational coordinates and fixed rational values of all remaining
+coordinates, possible by countability. Over the rational function
+field in the characters of those irrational coordinates consider
+the matrix $A$. The automorphism $X_1\mapsto e(1/L)X_1$ cycles
+its rows up to nonzero column factors $e(-l/L)$.
+If $e_0$ were in the image over that field, applying the
+automorphism and undoing the row shift would put every coordinate
+vector in the image. There are fewer columns than rows.
+Thus the rank increases on adjoining $e_0$. Some minor witnessing
+this increase is a nonzero Laurent polynomial. All minors of
+that size without the new column vanish identically.
+Lemma~\ref{zero} for the projected invariant law implies that
+the witnessing minor is nonzero almost everywhere on our event.
+This contradicts~\eqref{need}. In particular the first coordinate
+of the limiting law must be supported on rational points.
+
+But the probability $\lambda=|\eta|/|\eta|(\T)$ satisfies
+$\lambda(I)\ll |I|^{1/4}$ by~\eqref{CS}. In base $m^p$, with
+entropy in units of $\log(m^p)$, the first $R$ digits have entropy
+at least $R/4-O(1)$. For each fixed $q$, split the digit string
+into disjoint length-$q$ blocks at each possible offset. Summing
+subadditivity over the $q$ offsets and using concavity gives
+entropy at least $q/4-o(1)$ for the first $q$ digits of
+$m^{pj}t$ with $t$ drawn from $\lambda$ and $j$ uniform on
+$1,\ldots,R$. The two end fragments per offset cost at most
+$2q$ digits. If the limiting law is countably supported, take a
+fixed number $F$ of points carrying more than $9/10$ of its mass.
+Open balls of radius $m^{-pq}$ around them meet at most $4F$
+digit cells and eventually carry at least $7/8$ of the mass
+along the subsequence. Thus the same entropy is at most
+$1+\log_{m^p}(4F)+q/8$. Take $q$ sufficiently large to contradict
+the lower bound. This proves the theorem.
+\end{proof}
+
+\section{Noninteger rates}
+
+\begin{theorem}\label{real}
+Both conclusions of Theorem~\ref{main} continue to hold for any
+finite nonempty set $\mathcal A$ of positive real numbers, replacing
+$m^{aj}$ in~\eqref{length} by $m^{\lfloor aj\rfloor}$.
+\end{theorem}
+\begin{proof}
+All tile sizes at one level remain comparable and the child counts
+remain bounded. A change of the initial level only multiplies
+each coefficient by one of finitely many integer powers of $m$.
+Use all positive integers $n$ and fix an integer $k$ sufficiently
+large. Mark the levels with $n\le aj<n+k$, now starting at
+$\lceil n/a\rceil$ and ending just before $\lceil(n+k)/a\rceil$.
+These intervals are again disjoint on a tail. For unmarked low
+powers the sum is still $O(M)$ uniformly in $k$, since
+$\lfloor a'j\rfloor$ takes each integer value at most
+$1+\lceil 1/a'\rceil$ times. In the marked interval for $a$,
+\[
+   0\le\lfloor a'j\rfloor-\lfloor(a'/a)n\rfloor
+                 \le (a'/a)k+1.
+\]
+Thus the finite list of polynomials works with coordinates
+$z_{n,c}=m^{\lfloor cn\rfloor}t\bmod1$. Once more only $c=1$
+undergoes a nontrivial limiting shift, with $h/L$ the exact
+change there. The proof through~\eqref{need} goes through with
+averages over all $n$.
+
+For the zero-set argument add to the state at $n$ the one-sided
+record, starting at $n$, of all the integers
+\[
+          d_{n,c}=m^{\lfloor c(n+1)\rfloor-\lfloor cn\rfloor}.
+\]
+They range over a finite alphabet. The state map shifts the
+record and multiplies each coordinate by the corresponding first
+entry. It is continuous on the product of the record space and
+the torus. Take the same averages, retaining this record as
+well. After forgetting the polynomial label the joint limit is
+invariant under this map. Every product over $v$ consecutive
+multipliers in coordinate $c$ is between $m^{cv-1}$ and
+$m^{cv+1}$, also in every limiting record. For sufficiently large
+$v$ the products are therefore larger than one and pairwise
+distinct.
+
+Lemma~\ref{zero} still holds for the torus coordinates. In the
+proof take a sufficiently long positive-measure return, keeping
+the record as part of the dynamical system. Restrict this return
+to one of the finitely many length-$v$ records of positive return
+mass. The products just described now take the place of $d_i^v$
+in the proof. In the singleton case a return to an irrational
+atom under a fixed multiplication larger than one is impossible
+as well. This proves the needed zero-set assertion, including
+after projection to any subset of the torus coordinates.
+The column-space argument is unchanged. For the last entropy
+step use all shifts of base $m$, that is, $p=1$.
+\end{proof}
+
+Bounded integer perturbations of the exponents can also be used.
+Multiply the entire length formula by a fixed large power of $m$
+to absorb the perturbations in the integer coefficients.
+
+\section{What the obstruction uses}
+
+The argument also applies to a sequence of finite sign words of
+growing lengths if, for every fixed level, all but $o(N)$ sites
+are covered by a single consecutive run of complete tiles at that
+level. End errors then cost $o(1)$ in normalized $L^2$.
+In the comparison word one may allow $o(N)$ cuts between segments
+obeying the same cap. Indeed only $o(N)$ starts cross a cut at
+any fixed step and length in the Parseval estimate.
+
+More generally, the contradiction used only translation separation
+for the comparison spectrum and positive digit entropy for the
+normalized variation of a putative nonzero cross measure.
+In particular a positive power arc bound of any exponent suffices
+in place of the displayed one. The current argument requires
+finitely many growth rates in a common base and a bounded number
+of interfaces. It does not address arbitrary lengths or arbitrary
+zero-entropy words.
+
+\begin{thebibliography}{9}
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, Section 19.
+\bibitem{davis} Cinna Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/}{One coloring for every common difference}, with the working notes on rational translates.
+\bibitem{critical} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/individual/Critical.pdf}{A two-rate obstruction for sign substitutions at the square-root threshold}.
+\bibitem{flexible} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/individual/Flexible.pdf}{Changing the rule at every scale in the critical length problem}.
+\bibitem{normal} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/individual/Normal.pdf}{A normality obstruction at unequal rates}.
+\bibitem{scalar} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/equal-eight/Scalar.pdf}{Two rates of dilation and a scalar product of masks}.
+\bibitem{rational} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}{All prime dilations of a square-root word}.
+\end{thebibliography}
+\end{document}

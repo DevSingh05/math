@@ -1,0 +1,274 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={What happens when a group of digits changes?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Changing a group of digits]{What happens when a group of digits changes?}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{abstract}
+Write positions in any integer base. Vary a group of adjacent digits,
+keeping all others fixed, and place the possible readings in a column.
+For every infinite signing with square-root progression bounds,
+the columns span the full space on long runs of scales. For each
+fixed run length the set of starting scales has lower density at
+least one half. This remains true if the signing is replaced by
+any bounded sequence that can predict it with a persistent advantage.
+The choice of where to start numbering the positions can change at
+every scale. The proof uses separation from rational translations
+to turn a relation between rows into concentration on a finite set
+of frequencies.
+\end{abstract}
+\maketitle
+
+\section{A test on any word}
+
+Consider first the binary case. At a chosen digit $n$,
+pair every position whose digit is zero with the position obtained
+by changing it to one. The two entries in a pair are $2^n$ places
+apart. If all these pairs agree, or all are opposite, the two rows
+of the resulting array are linearly dependent. We shall see that
+neither possibility can persist in every short run of digit positions.
+The same argument works with any fixed number of rows.
+
+Fix integers $m,L\ge2$. At scale $n\ge0$ put $M=m^n$.
+For a word $x_0,\dots,x_{N-1}$ with $|x_j|\le1$, choose any integer
+offset $u$ and take all full blocks
+$[u+bLM,u+(b+1)LM)$ contained in $[0,N)$, $b\in\Z$.
+Form an array of $L$ rows by putting in each column the entries
+\[
+     (x_{u+bLM+r+aM})_{0\le a<L}\qquad(0\le r<M).
+\]
+There is one column per pair $(b,r)$. For $L=m^k$ and $u=0$
+this changes just the digits $n$ through $n+k-1$ of the index,
+with the units digit numbered zero.
+Define
+\[
+ q_n(x;N)=\min_{\substack{u\bmod LM\\\sum |c_a|^2=1}}
+ \frac1N\sum_{b,r}\left|\sum_{a<L}c_a x_{u+bLM+r+aM}\right|^2.
+\]
+Thus $q_n=0$ means a rank defect for at least one offset. We
+allow complex coefficients. For an infinite sequence let
+$q_n^*(x)=\limsup_{N\to\infty}q_n(x;N)$, using prefixes.
+
+\begin{theorem}\label{main}
+Suppose that for some fixed $C$ and arbitrarily long prefixes of
+$x$, one can choose words $y$ of the same length, $|y_j|\le1$,
+with
+\[
+ \left|\sum_{\text{any internal progression of step }d} y_j\right|
+    \le C\sqrt d,\qquad
+ \frac1N\left|\sum_{j<N}x_j\overline{y_j}\right|\ge\rho>0 .
+\]
+Then for every fixed $m,L$ and positive integer $R$,
+\begin{equation}\label{density}
+ \lim_{\epsilon\downarrow0}\liminf_{K\to\infty}
+ \frac1K\#\{0\le n<K:\min_{0\le i<R}q_{n+i}^*(x)>\epsilon\}
+                       \ge\frac12 .
+\end{equation}
+In fact one can replace the limit superior defining $q_n^*$ by
+limits along one common subsequence of the given prefixes.
+\end{theorem}
+
+In particular take an infinite signing obeying the square-root
+cap and use $y=x$. For every $R$, starts of runs of $R$ scales
+where all offsets have full row rank on sufficiently long prefixes
+have lower density at least $1/2$. For a fixed scale, once there
+are enough independent columns for each offset, they remain in all
+longer prefixes. In the binary two-row example, both kinds of
+pairs must occur for every offset at every scale of such a run.
+
+Conversely suppose a proposed sign predictor has deficient rank
+at some offset on a set of scales meeting every interval of $R$
+successive scales, for a fixed $R$. Here a defect is required on
+all sufficiently long prefixes for each such scale. Then even its
+best absolute normalized correlation with words under a fixed
+square-root cap tends to zero. This allows completely arbitrary
+dependence on the other digits. For example one can assign signs
+freely at all positions having zeroes in a specified set of binary
+digits with bounded gaps, then extend to all positions by ignoring
+those digits. None of these assignments can give a persistent
+prediction advantage.
+
+\section{Testing the rows against a second word}
+
+Use $X_N,Y_N$ as in \cite[Section 2]{bands}, with $H=1$,
+$u=0$ there. After taking a subsequence, let $\sigma,\mu,\eta$
+be the limits of the two squared moduli and the cross measure.
+Write $e(t)=\exp(2\pi i t)$ on $\T=\R/\Z$.
+The proof of the translation estimate in that section applies
+unchanged to arbitrary $x$ bounded by one, for each fixed integer
+$L$ here. Indeed it requires only that the translates by
+$h/(LM)$ are eventually disjoint on a large compact part of
+$\mu$ for each fixed $h\ne0$. Use the separating sets for all
+primes dividing $mL$ as in \cite{count}. We obtain
+\begin{equation}\label{sep}
+ \lim_{n\to\infty}\limsup_{N\to\infty}
+       \int|X_N(t+h/(LM))Y_N(t)|\,dt=0\qquad(h\ne0).
+\end{equation}
+We have $\eta\ne0$ and $|\eta|\ll\mu$ by Cauchy--Schwarz.
+Restrict $|\eta|$ to a positive part with bounded density relative
+to $\mu$ and normalize to get a probability $\lambda$.
+Thus $\lambda\le C_1|\eta|$ and $\lambda(I)\ll |I|^{1/2}$ on arcs.
+
+Along a further common subsequence take limits $q_n$ of
+$q_n(x;N)$ for every $n$, fixing the minimizing offsets $u_n$
+and taking limiting unit vectors $c^{(n)}$ as well. Write
+$P_n(t)=\sum_{a<L}c^{(n)}_a e(-at)$.
+We claim
+\begin{equation}\label{cost}
+             \int |P_n(Mt)|\,d\lambda(t)
+                             \le C_1 L\sqrt{q_n}+o_{n\to\infty}(1).
+\end{equation}
+
+Indeed let $F$ be a smooth function supported inside $(0,1/L)$
+with values in $[0,1]$, extended periodically with period one.
+Define
+\[
+ Z_N(t)=\frac1{\sqrt N}\sum_{j<N} x_j
+          \sum_{a<L} c_a^{(n)}
+          F\left(\frac{j-u_n-aM}{LM}\right)e((j-aM)t).
+\]
+Within a full block each coefficient after collecting is the
+corresponding row combination times $F(r/(LM))/\sqrt N$.
+The partial end blocks have a bounded number of terms at fixed
+$n$, so $\limsup_N\|Z_N\|_2\le\sqrt{q_n}$. Replacing the
+minimizing vector by its limit costs $o(1)$ by Cauchy--Schwarz.
+Expand $F$ in its absolutely convergent Fourier series. Then
+\[
+ Z_N(t)=\sum_{h\in\Z}\widehat F(h)e(-hu_n/(LM))
+                  P_n(Mt+h/L)X_N(t+h/(LM)).
+\]
+Multiply by $\overline{Y_N}$ and test by continuous functions
+bounded by one. The total error from $h\ne0$ tends to zero in the
+order of limits in~\eqref{sep}, since $|P_n|\le\sqrt L$. The
+variation of the limiting $h=0$ term is
+$\widehat F(0)\int |P_n(Mt)|\,d|\eta|$.
+It is at most $\sqrt{q_n}+o_n(1)$ by Cauchy--Schwarz.
+Since the integrals are uniformly bounded, taking
+$\widehat F(0)$ arbitrarily close to $1/L$ proves~\eqref{cost}.
+
+\section{A relation uses up several digits}
+
+Let $t$ have law $\lambda$ and let $D_i$ be the $i$th base-$m$
+digit after the point, choosing the expansion ending in zeroes
+when there is a choice. Use units of $\log m$ for entropy.
+With $h_j=H(D_{j+1}\mid D_1,\ldots,D_j)$, $0\le h_j\le1$,
+the arc bound gives
+\[
+                         \sum_{0\le j<K}h_j\ge K/2-O(1).
+\]
+Fix a large integer $T$. We show that for some $\epsilon_T>0$
+all sufficiently late indices $n$ with $q_n\le\epsilon_T$ satisfy
+\begin{equation}\label{cheap}
+        \sum_{j=n}^{n+T-1} h_j\le 2+\log_m(4L).
+\end{equation}
+
+If not, take $n\to\infty$ with $q_n\to0$ violating~\eqref{cheap}.
+Pass to a subsequence where $P_n$ converges uniformly to a
+polynomial with unit coefficient norm and the laws of $Mt\bmod1$
+converge weakly. By~\eqref{cost} the limit law lies on the zero
+set of that polynomial, of size at most $L-1$. Open balls of
+radius $m^{-T}$ around those points meet at most $4L$ digit cells
+of length $m^{-T}$ and eventually carry mass at least $1-1/T$.
+The entropy of the $T$ digits starting at $n+1$ is therefore
+at most $1+\log_m(4L)+T/T$. Conditioning on preceding digits
+can only decrease it. This proves~\eqref{cheap}.
+
+For $T>R$, take the earliest sufficiently late index $n<K$
+with $q_n\le\epsilon_T$, mark $[n,n+T)$, and repeat at the earliest
+such index outside the intervals already marked. There are at most
+$K/T+1$ intervals. Every start $s<K$ whose next $R$ scales contain
+a bad index is covered by those intervals extended $R$ places
+to the left, up to $O_T(1)$ initial and $O(R)$ final exceptions.
+The sum of the $h_s$ over these starts is thus at most
+\[
+       (K/T+1)(R+2+\log_m(4L))+O_T(1).
+\]
+Each remaining start costs at most one. The lower bound on the
+total entropy now gives~\eqref{density} by first letting $K$
+and then $T$ tend to infinity. This proves Theorem~\ref{main}.
+
+\section{A finite test independent of the word}
+
+\begin{corollary}
+Fix $C,\rho,m,R$ as in Theorem~\ref{main} and a nonempty finite
+list of row counts $L$. Fix $\delta>0$ and a lower cutoff $n_0$.
+There are $\epsilon>0$, $N_0$ and a probability distribution
+on a finite set of scales $n\ge n_0$, chosen without the word,
+such that the following holds. For every bounded word $|x_j|\le1$
+of length $N\ge N_0$ passing the correlation hypothesis at that
+length, a sampled scale $n$ has probability at least $1/2-\delta$
+of satisfying $q_{n+i}(x;N)>\epsilon$ for all $0\le i<R$
+and all the listed row counts simultaneously.
+\end{corollary}
+
+\begin{proof}
+The theorem's proof works for a sequence of unrelated finite words
+of increasing lengths throughout. It works also for the minimum
+over finitely many $L$. Indeed on a sequence of bad scales take
+a subsequence with the same offending $L$, and in the entropy
+bound use the largest $L$. Pass to one common subsequence for
+all the offsets, vectors and limiting measures.
+
+Following the finite selection argument of \cite{many}, put
+$z_n=\min_{L,\,0\le i<R}q_{n+i}(x;N)$ and let $K_0$ be the
+compact set of all limiting records in $[0,1]^{\N_0}$ along such
+words with lengths tending to infinity. If it is empty there
+is nothing to prove. For each record the continuous tests
+\[
+         f_k(z)=\frac1k\sum_{n=n_0}^{n_0+k-1}\min(1,k z_n)
+\]
+have limit inferior at least $1/2$, by the density conclusion
+with a fixed threshold followed by decreasing that threshold.
+Hence for every probability on $K_0$ some test has integral above
+$1/2-\delta/4$ by Fatou. These open conditions cover the compact
+space of probabilities, so finitely many suffice.
+
+By finite-dimensional convex separation some convex combination
+of the selected tests is above $1/2-\delta/4$ everywhere on $K_0$.
+Indeed the compact convex set of simultaneous integrals misses the
+closed orthant where every component is at most this threshold.
+A separating functional must have nonnegative coefficients and
+can be normalized to sum to one. The combination is above
+$1/2-\delta/2$ on all sufficiently long tested words, by passage
+to limits. Use its weights to choose a test, then take a uniform
+scale from the test. If $k_*$ is the largest index used, set
+$\epsilon=\delta/(2k_*)$. A scale with $z_n\le\epsilon$
+contributes at most $\delta/2$. The assertion follows.
+\end{proof}
+
+The order of limits matters. The result gives no bound on the
+word length needed to see the independent columns at a given scale.
+The square-root problem for arbitrary signings remains open.
+
+\begin{thebibliography}{9}
+\bibitem{many} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/rigidity/ManySpeeds.pdf}{Reading one sign word at many speeds}.
+\bibitem{bands} Dev Pratap Singh, \href{Bands.pdf}{A spectral obstruction to sign words built at several rates}, companion research draft.
+\bibitem{count} Dev Pratap Singh, \href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, Section 19, including the earlier work of Cinna Davis.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,493 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={What can change at a cut in a sign sequence?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\title[Cuts in a sign sequence]{What can change at a cut in a sign sequence?}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+Suppose two sign sequences in the same minimal shift agree on the
+left and are opposites on the right. If every step has finite
+discrepancy, the locations of all such changes belong to a single
+orbit of the dyadic phase. Even the pattern of agreement across the
+intervening sites is fixed up to translation. We extend the argument
+to products of signs at a fixed set of offsets. Combined with
+spectral separation it rules out recurrences driven by cuts in
+connected fibres over an arbitrary odometer, under a finite return
+condition. The argument separates a topological obstruction with
+no growth assumption from the use of a square-root bound.
+\end{abstract}
+\maketitle
+
+\section{The change of sign}
+
+Let $T$ be the left shift and $Y$ a nonempty minimal closed
+shift-invariant set of two-sided sequences of signs. Write
+\[
+ D_Y(d)=\sup_{x\in Y,\,a\in\Z,\,m\ge1}
+               \left|\sum_{j<m} x_{a+jd}\right|
+\]
+with sums starting at $j=0$. Assume first just that $D_Y(d)$ is
+finite at every positive integer $d$. It is enough in this section
+to assume this at powers of two. We use the continuous phase
+$\pi:Y\to\Z_2$ of \cite[Section 1]{fibre}, where $\Z_2$ is the
+compact group of dyadic integers and $\pi(Tx)=\pi(x)+1$.
+
+Call $(x,y)$ in $Y$ a splice if $x_i=y_i$ sufficiently far to the
+left and $x_i=-y_i$ sufficiently far to the right. Its profile is
+the sequence $(x_i y_i)_{i\in\Z}$. For instance a splice with no
+intervening sites has a profile consisting of a single change from
+plus to minus.
+
+\begin{theorem}\label{splicing}
+No distinct pair in $Y$ agrees off a finite set. Every splice has
+$\pi(x)=\pi(y)$. If $(x,y),(x',y')$ are two splices, there is an
+ordinary integer $s$ such that
+\[
+         \pi(x')=\pi(x)+s,\qquad
+         x'_i y'_i=x_{i+s} y_{i+s}\quad(i\in\Z).
+\]
+If both pairs agree for all $i<0$ and are opposite for all $i\ge L$,
+with $L\ge0$, then $|s|\le L$.
+\end{theorem}
+
+\begin{proof}
+Recall the height construction. For $d$ a power of two and $x\in Y$
+let $S_0=0$, $S_{j+1}=S_j+x_{jd}$ on $\Z$, and put
+\[
+ H_d(x)=-\min_j S_j,\qquad R_d(x)=\max_j S_j-\min_j S_j.
+\]
+Both functions are continuous. Indeed choose a finite word maximizing
+the sum of the ranges over its $d$ residue classes, including the
+empty partial sum in each range. Extension can only increase each
+range after identifying the corresponding classes. Every sufficiently
+long central word contains a maximizer by minimality, so the extrema
+of the central walk are already attained there. Reindexing gives
+\[
+ H_d(T^d x)=H_d(x)+x_0,\qquad R_d(T^d x)=R_d(x).
+\]
+If two sequences agree on both tails, their heights agree far out
+on both sides by continuity. Take $d$ larger than the intervening
+length. Along any one residue row there is at most one differing
+increment, so that increment must agree too.
+
+For completeness $(-1)^{H_d(T^i x)}$ changes sign on shifting $i$
+by $d$. Its least period is $2d$, since every proper divisor divides
+$d$. There is only one orbit of these periodic sequences by
+minimality. Measure the shift of each sequence relative to the same
+reference point of $Y$ at all $d$. The resulting phases modulo
+$2d$ agree under reduction on the dense orbit of that point and
+hence everywhere. They give $\pi$. More generally every continuous
+$T^{2d}$-invariant function is a function of $\pi\bmod 2d$, as is
+seen on that same dense orbit.
+
+A splice implies $-Y=Y$, since language blocks recur arbitrarily far
+to the right. The difference $\pi(-x)-\pi(x)$ is constant by
+minimality and is killed by two, so it is zero. Since
+$H_d(-x)=R_d(x)-H_d(x)$ and both heights have the same parity, $R_d$
+is even. Define the integer height
+\[
+                  h_d=H_d-R_d/2.
+\]
+It changes sign under negation and its increment at $T^d$ is still
+$x_0$. Its parity is a function of $\pi\bmod 2d$ and reverses after
+$d$ steps.
+
+For a splice write $h(i)=h_d(T^i x)$ and $g(i)=h_d(T^i y)$.
+The phases of $x,y$ agree because their left tails agree.
+Choose integers $b\le e$ such that the signs agree below $b$ and
+are opposite from $e$ onwards. Continuity gives $h=g$ far to the
+left, and $h=-g$ far to the right. Propagating by the increments,
+\[
+       h(i)=g(i)\quad(i<b+d),\qquad
+       h(i)=-g(i)\quad(i\ge e).
+\]
+Thus $h(i)=0$ on $[e,b+d)$. For $e-d\le i<b+d$ one has
+$h(i)=g(i)$ and $h(i+d)=-g(i+d)$, so
+\[
+        2h(i)=-x_i-y_i,\qquad
+        x_i y_i=2\big(h(i)\bmod 2\big)-1.                \tag{1}
+\]
+
+Shift both splices together so that one can take $b=0,e=L$ for
+both, increasing $L$ if necessary. For every $d>L$ choose a signed
+representative $s_d$ of $\pi(x')-\pi(x)$ modulo $2d$ with
+$|s_d|\le d$. Both parity patterns vanish on $[L,d)$.
+If $L<s_d\le d$, then the parity at $d-1$ for $x'$ equals that
+at $s_d-1+d$ for $x$, which is odd. This is impossible. Exchange the
+splices to handle a negative shift. Hence $|s_d|\le L$. A fixed
+integer $s$ recurs at unbounded powers of two, so the phase
+difference equals $s$ in $\Z_2$. For each $i$ take $d$ so large
+that (1) applies at $i$ for the second pair and $i+s$ for the first.
+This proves the profile assertion.
+\end{proof}
+
+\section{Which factors can have two names differing at finitely many sites?}
+
+Fix a finite nonempty $A\subset\Z$. Read only the products
+\[
+         (P_A x)_n=\prod_{a\in A} x_{n+a}.
+\]
+Call two distinct sequences a finite-change pair if they agree
+off a finite set. A standard name for such a pair is homoclinic.
+
+\begin{theorem}\label{products}
+Suppose $D_Y(d)<\infty$ at every step. The factor $Z=P_A Y$ has
+a continuous dyadic phase $\pi_Z$ satisfying $\pi_Z(P_A x)=\pi(x)$.
+The phases of all finite-change pairs in $Z$ are contained in a
+finite union of ordinary integer orbits in $\Z_2$. For each $z\in Z$
+at most $2^{\max A-\min A}$ names in $Z$, counting $z$ itself,
+agree with $z$ outside a finite set. For $A=\{0,1\}$
+one orbit suffices and all nonempty difference sets are translates
+of one fixed finite set of odd size.
+\end{theorem}
+
+\begin{proof}
+After a shift suppose $\min A=0$. Put $r=\max A$, with the case
+$r=0$ immediate. Given the product sequence, $r$ consecutive signs
+determine every sign by solving for the two endpoints successively.
+In particular every fibre has at most $2^r$ elements.
+
+For any finite-to-one factor of $Y$ the phase descends. Indeed if
+$x,y$ are in one fibre over $z$, choose $n_j$ with $T^{n_j}x\to y$.
+Then $T^{n_j}z\to z$ and $n_j\to\pi(y)-\pi(x)$ in $\Z_2$.
+Translating the finite nonempty set of phases over $z$ by this
+difference sends it into itself, by taking limit points of
+$T^{n_j}$ on each lift of $z$. Such a translation is zero by
+torsion-freeness. The descended map is continuous by compactness.
+
+If $P_Ax,P_Ay$ agree on both tails, put $u_i=x_i y_i$.
+On each tail the products of the $u$'s are one. The update of
+the $r$ consecutive signs there is a permutation on $2^r$ states,
+since one can recover the first sign from the rest and the next
+one. Fix a common period $p$ for all its cycles, for instance
+$p=(2^r)!$. Both tails of $u$ are $p$-periodic.
+
+For $0\le a<p$ consider the sequences
+$x^{(a)}=(x_{a+pj})_{j\in\Z}$ and $y^{(a)}$ defined similarly.
+There are only finitely many possible minimal subshifts containing
+these decimations. Indeed $T^p$ has at most $p$ minimal components
+on $Y$, by taking a minimal set and all its translates, whose union
+is $Y$. Decimation on each component is a factor map intertwining
+$T^p$ and $T$. All the resulting shifts have finite discrepancy
+at each step, by using the original step multiplied by $p$.
+
+Negate $y^{(a)}$ if necessary to get agreement with $x^{(a)}$ on
+the left. They now belong to the same minimal subshift, since the
+two orbit closures intersect by agreement on a half-line. They are
+either identical or form a splice, by Theorem~\ref{splicing}.
+If all residues give identical pairs after these sign choices, $u$
+is globally $p$-periodic. Its products, one on the tails, are then
+one everywhere. Thus a genuine finite change requires a splice in
+at least one residue.
+
+Fix the $T^p$ component of $x$ and the residue $a$. For any choice
+of dyadic phase $\pi_a$ on the corresponding decimated shift,
+\[
+                 \pi(x)-p\pi_a(x^{(a)})
+\]
+is continuous and $T^p$-invariant, hence constant on that component.
+The splice theorem therefore gives one integer orbit of possible
+phases for this choice. There are only finitely many choices.
+
+For the bound on the class of one name, fix $z=P_A x$. Given
+$P_Ay$ agreeing with $z$ off a finite set, extend the left-tail
+mask $x_i y_i$ periodically to the whole line. Multiply $y$ by
+that mask to give $v$, so $v$ agrees with $x$ on the left.
+This preserves the product sequence since the periodic mask has
+products one everywhere. We do not assume $v\in Y$. For each
+residue $a$, its decimation $v^{(a)}$ does belong to the same
+minimal subshift as $x^{(a)}$, by agreement on the left as above.
+The right-tail mask $x_i v_i$ is one of at most $2^r$ periodic
+possibilities, since the periodic extensions satisfy the product
+recurrence and are determined by $r$ signs. This mask determines
+$v$ uniquely. On a residue where it is plus, the two decimations
+are identical. Where it is minus, Theorem~\ref{splicing} gives a
+unique profile since the first sequence in the splice is fixed,
+so its phase difference from itself is zero and the only possible
+integer shift is zero. This proves the class bound.
+
+When $A=\{0,1\}$ we may take $p=1$. Each changed position records
+a switch of the splice profile, which switches an odd number of
+times. The translation assertion follows from Theorem~\ref{splicing}.
+\end{proof}
+
+\section{A spectral obstruction on finite fibres}
+
+We record the separate ingredient needed when there are almost
+no changes in a fibre. An odometer here is an inverse limit of
+finite cyclic rotations by one. Its orders may involve infinitely
+many different primes. Finite cyclic rotations are allowed as well.
+
+\begin{lemma}\label{finite}
+Let an invertible probability preserving system on a standard
+probability space project to an odometer, with conditional measures
+supported on at most $r$ points almost surely, for some fixed
+$r<\infty$. It has no sign observable $f$ with
+\[
+         \left\|\sum_{j<m} f\circ T^{jd}\right\|_2^2
+                   \le C^2 d\qquad(m,d\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Write $U$ for composition with $T$ and $\mu$ for the spectral
+probability of $f$ on $\T=\R/\Z$. Averaging over lengths and applying
+Fatou gives
+\[
+        \int \|dt\|^{-2}\,d\mu(t)\le 2\pi^2 C^2d,
+\]
+where $\|u\|$ denotes distance to the nearest integer. Indeed the
+squared geometric sums have mean over lengths tending to
+$2/|1-\exp(2\pi i dt)|^2$ off their poles and infinity at a pole.
+This excludes any atom, using infinitely many $d$ with
+$\|dt\|\le1/d$ at each irrational $t$.
+
+By the all-prime transversal theorem \cite[Theorem 2]{rational},
+some compact $E$ of positive $\mu$-measure meets each coset of
+$\Q/\Z$ at most once. This extends the finite-prime input in
+\cite{fibre}. In the spectral space of $U$ over $E$, choose $r+1$
+orthonormal functions. This is possible by splitting $E$ into
+positive-mass pieces and projecting $f$. Multiplication by any
+nonconstant odometer character shifts the spectral support by a
+nonzero rational, making it disjoint from $E$. Therefore all the
+pairwise inner products conditional on the odometer are the original
+constants. Indeed every nonconstant Fourier coefficient is zero,
+and characters on the finite quotients determine conditional
+expectations. This gives $r+1$ orthonormal functions in a space
+of dimension at most $r$, impossible.
+\end{proof}
+
+\section{Moving cuts over an odometer}
+
+Let $R$ be a minimal homeomorphism of a compact metric space $B$.
+Suppose $\kappa:B\to K$ is a continuous factor onto an odometer
+with connected fibres, so $\kappa(Rb)=\kappa(b)+1$. Let
+$D\subset B$ be closed with empty interior, and let
+$F:B\setminus D\to\{-1,1\}$ be continuous. Think of $D$ as the
+cuts at which a choice of sign can change. We require
+\begin{equation}\label{return}
+ \text{for Haar-almost every }z\in K,\quad
+   \#\{n\in\Z:R^n b\in D\}<\infty
+          \quad\text{for every } b\in\kappa^{-1}(z).
+\end{equation}
+The order of the quantifiers matters. A typical orbit alone would
+miss the cuts in many examples even if the exceptional orbits that
+meet them return infinitely often.
+
+\begin{theorem}\label{cuts}
+Choose any $b\in B$ and any finite nonempty
+$A\subseteq\{0,1,2,\ldots\}$. Suppose a one-sided sign sequence
+obeys
+\begin{equation}\label{read}
+            \prod_{a\in A} x_{n+a}=F(R^n b)
+        \qquad(n\ge0,\ R^n b\notin D).
+\end{equation}
+No condition is imposed at visits to $D$. Under~\eqref{return},
+\[
+            \limsup_{d\to\infty}\frac{D_x(d)}{\sqrt d}=\infty .
+\]
+Here $D_x(d)$ uses every finite progression of step $d$ in $x$.
+\end{theorem}
+
+For example take $B=K\times\T$,
+$R(z,t)=(z+1,t+\alpha)$ for any irrational $\alpha$. This is
+minimal since the return times to a cyclic class contain an entire
+arithmetic progression, on which the second coordinate is dense.
+Choose any closed set of cuts contained in $K\times E$ for a finite
+subset $E$ of the circle. The signs on the complementary arcs can
+depend continuously on the odometer reading. The conclusion applies
+in particular to the rule
+\[
+                  x_{n+1}=F(z+n,t+n\alpha)x_n
+\]
+away from the cuts, with either initial sign. More generally one can
+take graphs of finitely many continuous functions $t=\phi_i(z)$
+as cuts, provided~\eqref{return} holds. One sufficient test is
+that each graph meets each orbit at most once, equivalently
+$\phi_i(z+n)-\phi_i(z)\ne n\alpha$ in $\T$ for every $z$ and
+nonzero integer $n$. For example the functions may have images in
+a fixed scaled Cantor set $E$ with $E-E$ of Lebesgue measure zero,
+taking $\alpha$ outside the null union of the preimages of $E-E$
+under all nonzero integer multiples. A Cantor set of this kind is
+given by sums $\sum_{k\ge1} e_k 5^{-k}$ with $e_k\in\{0,1\}$,
+since its differences use only three digits at each scale.
+
+\begin{proof}
+Suppose the limsup is finite. After enlarging $C$ we have
+$D_x(d)\le C\sqrt d$ at all steps, since any progression of a
+smaller step can be split into finitely many of a fixed large
+multiple of that step.
+
+Let $\Gamma$ be the closure of the graph of the two-sided names
+$(F(R^j c))_{j\in\Z}$ at base points $c$ whose entire orbits avoid
+$D$. Such points form a dense set by the Baire theorem. Each has
+a unique lift to $\Gamma$, by continuity at every coordinate.
+This is a minimal system under $R\times T$. Indeed any nonempty
+closed invariant subset projects onto $B$, so contains all these
+unique lifts, which are dense. This use of the graph of regular
+names is related to almost one-to-one extensions as in
+\cite{dd}. Write $Z$ for the projection of $\Gamma$ onto the
+space of names.
+
+There is a minimal sign shift $Y$ with $D_Y(d)\le C\sqrt d$
+and $P_A Y=Z$. To see this, center $x$ successively at times
+$n_j\to\infty$ with $R^{n_j}b$ tending to any point whose orbit
+avoids $D$. Take a two-sided limit of the centered signs. Every
+finite progression retains its bound and by~\eqref{read} the
+product sequence in the limit is the name at this point.
+Choose a minimal subsystem of the orbit closure of the limiting
+sign sequence. Its product image must equal $Z$ by minimality.
+
+Apply Theorem~\ref{products}. The map sending $(c,z')\in\Gamma$
+to $\pi_Z(z')$ descends to a continuous map on $B$. Indeed two
+lifts over the same point become arbitrarily close along iterates
+approaching a point of unique lift, by compactness. Their phase
+difference is invariant, so is zero. Since the fibres of $\kappa$
+are connected and $\Z_2$ is totally disconnected, this map has
+the form $\varphi\circ\kappa$, with $\varphi:K\to\Z_2$ continuous.
+Its pushforward of Haar probability is invariant under addition of
+one, hence is Haar probability on $\Z_2$ by testing every finite
+quotient. In particular it is atomless.
+
+For almost every $z\in K$, condition~\eqref{return} holds and
+$\varphi(z)$ is outside the finitely many countable orbits in
+Theorem~\ref{products}. Every $c\in\kappa^{-1}(z)$ now has a
+unique lift to $\Gamma$. Indeed distinct names over $c$ could
+differ only at the finitely many visits to $D$, which would
+give a forbidden finite-change pair. The projection of the graph
+over this fibre to the fibre is therefore a continuous bijection
+of compact Hausdorff spaces. Its inverse is continuous. The name
+is constant on the whole fibre by connectedness.
+
+Finally take the compact nonempty invariant set of pairs $(c,y)$
+with $y\in Y$ and $(c,P_A y)\in\Gamma$. Take an invariant
+probability there by averaging the iterates of a point, then project
+to $(\kappa(c),y)$. Its first marginal is Haar measure on $K$.
+Over almost every $z$ the possible $P_A y$ have just been shown
+to be a single name. This leaves at most
+$2^{\max A-\min A}$ possible $y$. The coordinate sign satisfies the
+hypothesis forbidden by Lemma~\ref{finite}. This contradiction
+proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{generic}
+In the example $B=K\times\T$ with finitely many continuous graphs
+as cuts, it suffices that for each $i,j$ and nonzero integer $n$
+the closed coincidence set
+\[
+       \{z\in K:\phi_i(z+n)-\phi_j(z)=n\alpha\}
+\]
+have empty interior. In this case $D_x(d)=\infty$ for some
+step $d$ and hence for arbitrarily large steps.
+\end{corollary}
+\begin{proof}
+Assume merely finiteness at every step and repeat the proof up
+to the construction of $\varphi$, using the finite bound for
+each step when passing to the limit. Every fibre
+of $\varphi$ has Haar measure zero and so has empty interior.
+By the Baire theorem a dense set of $z$ avoids the countably
+many coincidence sets and all the exceptional phase values of
+Theorem~\ref{products}. Over each such $z$ every orbit meets
+the cuts at most once. Thus the name is constant over each of
+these circle fibres, by the same unique-lift argument.
+If $F(z,t)$ and $F(z,t')$ differed at two points off the cuts,
+the difference would persist over an open neighbourhood of $z$,
+a contradiction. Hence $F$ is constant off the cuts in each
+circle fibre. In fact this constant varies continuously with $z$,
+since each circle has some point outside its finitely many cuts.
+It factors through a finite cyclic quotient by compactness.
+Every regular name is therefore periodic with the same period,
+so $Z$ is finite, contradicting its dyadic factor. Finally,
+$D_x(d)\le kD_x(kd)$ by splitting into residue classes.
+\end{proof}
+
+This corollary uses only finiteness at every step. It applies
+to a residual set of choices of the graphs in the uniform
+topology. For each $i,j,n$ and each member of a countable basis
+of nonempty open sets, requiring the equality to fail somewhere
+in that open set is open and dense. For density one may perturb
+one graph on a clopen neighbourhood of one point. If $i=j$,
+the two arguments $z,z+n$ are distinct and can be separated by
+clopen sets, or the equality already fails by irrationality.
+
+\begin{corollary}\label{connected}
+The unbounded ratio conclusion of Theorem~\ref{cuts} still holds if $B$ has an invariant probability
+$\lambda$ with $\lambda(D)=0$ and, for Haar-almost every $z$,
+the finite-visit condition in~\eqref{return} holds on a dense
+connected subset of $\kappa^{-1}(z)$.
+\end{corollary}
+\begin{proof}
+For almost every $z$ every point of the specified connected subset
+has a unique name. The name varies continuously on the subset.
+Indeed every convergent subsequence of names at points approaching
+one of its members must converge to the unique name there, since
+the graph is closed. These names are therefore constant on the
+subset. By continuity of $F$ off $D$ and density, $F$ is constant
+on the part of the fibre outside $D$.
+
+Take the invariant probability on pairs in the last paragraph of
+the proof with first marginal $\lambda$. Such a lift exists since
+the pair space projects onto $B$. For example approximate $\lambda$
+by finite atomic probabilities, lift those atom by atom, take a
+weak limit and then average its iterates. Now almost every orbit
+misses $D$, and for almost every $z$ the preceding constancy holds
+over every $z+n$ simultaneously. The product name is thus determined
+almost surely over the odometer. Lemma~\ref{finite} again applies.
+\end{proof}
+
+For example take $B=K\times\T^2$ with translation by $(1,\alpha)$,
+where one and the two coordinates of $\alpha$ are rationally
+independent. Take cuts contained in $K\times S$ for a finite union
+$S$ of boundaries of small Euclidean discs on the torus. The
+exceptional points on the torus that visit $S$ infinitely often
+form at most a countable set. Indeed the translated circles in the
+countable family $S-n\alpha$ have finite pairwise intersections
+unless they coincide, and each circle occurs with only finite
+multiplicity by irrationality. Removing a countable set from the
+two-torus leaves a dense path-connected subset. To see this in the
+plane covering the torus, connect two lifts by two segments via
+an intermediate point avoiding the countably many forbidden lines.
+Haar probability gives the required invariant law. This example
+allows arbitrary values at the visits in~\eqref{read}, even for
+an orbit selected in advance.
+
+The proof gives two different reasons for a coding to fail. If
+different names over the same point persist at many phases, the
+parities obstruct the coding even with no specified growth of
+$D_Y(d)$. Once the name is determined by the odometer, the spectral
+argument uses the square-root bound. Neither argument establishes
+the required structure for an arbitrary colouring.
+
+\begin{thebibliography}{9}
+\bibitem{fibre} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}
+{How much of a sign word remains unknown after one is told the entire dyadic phase?},
+Section 1.
+\bibitem{rational} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}
+{All prime dilations of a square-root word}, Theorem 2, research draft.
+\bibitem{dd} Tomasz Downarowicz and Fabien Durand,
+\href{https://www.mathinfo.u-picardie.fr/fdurand/Papiers/du10.pdf}
+{Factors of Toeplitz flows and other almost 1-1 extensions over group rotations}.
+\end{thebibliography}
+\end{document}

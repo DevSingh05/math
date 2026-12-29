@@ -1,0 +1,610 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={When two steps occupy the same interval}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Two steps on the same interval]{When two steps occupy the same interval}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+\begin{abstract}
+Under a square-root cap we force simultaneous exact leads on
+ordinary progressions with both physical endpoints shared across a
+positive fraction of the steps in a dyadic interval. Two large groups
+of steps take opposite signs. For many adjacent pairs, switching
+between the two steps at equal physical intervals permits an exact
+gain of order $\sqrt d$ per pair of intervals, for as many pairs as
+desired. We also give an unconditional classification for two fixed
+steps, with linear growth in the number of switches when the two
+steps have different exponents of two. The gain with switches does not settle the question for one
+unchanging step.
+\end{abstract}
+\maketitle
+
+\section{The same endpoints}
+
+Let $x$ be a signing of the nonnegative integers. For $d\mid M$
+put
+\[
+       P_d(a,M)=\sum_{0\le j<M/d}x_{a+jd}.
+\]
+The half-open physical interval is $[a,a+M)$. The next site
+after this progression would be $a+M$. The cap in question is
+\begin{equation}\label{cap}
+       |P_d(a,M)|\le C\sqrt d\qquad (a\ge0,\ d,M\ge1,\ d\mid M)
+\end{equation}
+for a fixed $C\ge1$.
+
+\begin{theorem}\label{whole}
+Assume~\eqref{cap}. There are constants $c>0$ and an integer
+$H\ge2$ depending only on $C$ with the following property.
+For every sufficiently large integer $D$, put
+$J=[D,2D)\cap\Z$ and $L=\operatorname{lcm}(1,\ldots,2D)$.
+There are integers $(b_d)_{d\in J}$ and a fixed residue $r\bmod L$
+such that for each $n\ge1$ a set of positive lower density of
+integers $M$, all divisible by $L$, works for every word
+$w_0,\ldots,w_n\in\{0,1\}$. For each such $M$ and word there are
+arbitrarily late common starts $a\equiv r\bmod L$ with
+\begin{equation}\label{rows}
+ P_d(a+iM,(j-i)M)=b_d(w_j-w_i)
+       \quad(d\in J,\ 0\le i<j\le n).
+\end{equation}
+We have $|b_d|\le C\sqrt d$. At least $cD$ disjoint intervals of
+$H$ consecutive steps in $J$ each contain a step with $b_d\ge c\sqrt D$
+and one with $b_d\le-c\sqrt D$. In particular at least $cD$
+indices $d,d+1\in J$ satisfy
+$|b_d-b_{d+1}|\ge c\sqrt D$, decreasing $c$ as necessary.
+\end{theorem}
+
+In \cite{clocks}, different rows can receive different binary words
+with the restriction that all their checkpoint locations are distinct.
+Here we put \emph{all} the rows at exactly the same checkpoints and
+use one binary word. In every interval, every row reads its own
+arithmetic progression without moves. The common residue means
+that all repeats at any fixed step stay in the same residue for that
+step. There is no upper bound here on the first available $M$.
+
+\section{What a switch can do}
+
+For two positive steps $d,e$ and a common multiple $M$ define
+\[
+     W_{d,e}(a,M,k)=\sum_{i=0}^{k-1}
+       \big(P_d(a+2iM,M)+P_e(a+(2i+1)M,M)\big).
+\]
+Starting at $a$, take $M/d$ jumps of size $d$, then $M/e$ jumps
+of size $e$, and repeat that pair $k$ times. Count the sign at the
+departure of every jump.
+
+\begin{corollary}\label{linear}
+Under~\eqref{cap}, at every sufficiently large $D$ there are at
+least $cD$ adjacent pairs $(d,d+1)$ in $[D,2D)$ for which, for
+each $k$, a positive lower density of widths $M$ allow a common
+start $a$ with
+\[
+                  |W_{d,d+1}(a,M,k)|\ge ck\sqrt D
+\]
+simultaneously. The two possible jumps differ by one.
+Allowing the two jumps to differ by at most $H$, we can even
+force \emph{each} of the $2k$ constituent ordinary sums to be
+at least $c\sqrt D$ for at least $cD$ ordered pairs at once.
+\end{corollary}
+\begin{proof}
+Take the word $0,1,0,1,\ldots,0$. Each pair of intervals gives
+$b_d-b_e$. For the last assertion choose first a step of large
+positive $b_d$ and then one of large negative $b_e$ within
+each of the indicated intervals of $H$ steps.
+\end{proof}
+
+There is also a dichotomy with no cap assumption. Write $\nu_2(d)$
+for the exponent of two dividing $d$.
+
+\begin{theorem}\label{two}
+For any fixed positive steps $d,e$ the following hold.
+\begin{enumerate}
+\item If $\nu_2(d)\ne\nu_2(e)$, then for every signing $x$ and
+every $k\ge1$, a positive lower density of common multiples $M$
+admit arbitrarily late starts $a$ with
+\[
+                  |W_{d,e}(a,M,k)|\ge\tfrac12\sqrt{2k-1}.
+\]
+\item If $\nu_2(d)=\nu_2(e)$, one periodic signing has
+$W_{d,e}(a,M,k)=0$ identically for all $a,M,k$ as above.
+\end{enumerate}
+\end{theorem}
+
+In particular any fixed two consecutive steps force unbounded
+scores under this rule. The distinction from the original question
+is exact. At one unchanged step the right side of~\eqref{rows}
+telescopes, even when the number of blocks tends to infinity.
+
+\section{A proof for two arbitrary steps}
+
+We prove Theorem~\ref{two} first. In the equal case let $b=2^{\nu_2(d)}$
+and use $x_i=(-1)^{\lfloor i/b\rfloor}$. Either jump reverses the
+sign. The two jump counts have the same parity, hence their sum is even.
+
+For the unequal case put $l=\operatorname{lcm}(d,e)$. Use any
+shift-invariant probability on the compact space of two-sided limits
+of translates of $x$ about origins going to infinity. Existence follows
+by averaging translates on that space. Let $T$ be the shift and $U$
+composition with $T$ on $L^2$. Write $f$ for the sign at zero,
+$\sigma$ for its spectral probability on the unit circle, so
+$\|P(U)f\|_2^2=\int |P(z)|^2\,d\sigma(z)$.
+Every finite pattern seen with positive probability occurs
+arbitrarily late in $x$.
+
+Write $M=ml$ and set
+\[
+ u=z^l,\qquad A=\sum_{i<l/d}z^{id},\qquad B=\sum_{i<l/e}z^{ie}.
+\]
+All such sums start at zero. The polynomial for the switched score is
+\[
+ \Phi_m(z)=(A+u^m B)
+         \left(\sum_{i<m}u^i\right)\left(\sum_{j<k}u^{2mj}\right).
+\]
+For $u\ne1$ this gives
+\begin{equation}\label{poly}
+  (1-u)\Phi_m=A+(B-A)\sum_{j=1}^{2k-1}(-1)^{j-1}u^{mj}
+                              -B u^{2km}.
+\end{equation}
+Let $\psi(z)$ be the limit of the averages of $|\Phi_m(z)|^2$
+over $1\le m\le N$ as $N\to\infty$, allowing infinity. At $u=1$,
+$A,B$ are nonnegative, each either zero or its number of terms.
+If $\sigma$ gives positive mass there to $A+B>0$ the mean square
+grows at least quadratically in $m$, proving the claim directly.
+Otherwise $A=B=0$ there almost everywhere.
+
+For $u\ne1$ the limit exists by averaging the powers of $u$.
+Put $F=(A-B)/(1-u)$, extended by zero at $u=1$. If $u$ is not
+a root of unity or has order greater than $2k$, all distinct powers
+in~\eqref{poly} are orthogonal on averaging. Thus
+\[
+ \psi=\frac{|A|^2+|B|^2}{|1-u|^2}+(2k-1)|F|^2.
+\]
+If $u$ has even order $s\le2k$, a fraction $1/s$ of $m$ have
+$u^m=-1$, giving $\psi\ge 4k^2|F|^2/s$. In particular
+\begin{equation}\label{even}
+       \psi\ge(2k-1)|F|^2
+            \qquad (u\text{ not a root of odd order}).
+\end{equation}
+
+We claim $\int\psi\,d\sigma\ge (2k-1)/4$. We may assume it
+is finite. Then $F\in L^2(\sigma)$, since the only orders not
+covered by the first equality are at most $2k$ and $F$ is
+bounded there. By the spectral theorem $g=F(U)f$ satisfies
+\[
+        g-U^lg=(A-B)(U)f .
+\]
+The right side takes odd integer values because $l/d$ and $l/e$ have
+different parity. Thus for every odd $r\ge1$, $g-U^{lr}g$
+is odd integer-valued and has norm at least one. Truncate $F$
+to the set $u^r=1$. Its vector is $U^{lr}$-invariant. The triangle
+inequality, or $|1-u^r|\le2$, gives
+\[
+             1\le 4\int_{u^r\ne1}|F|^2\,d\sigma .
+\]
+Let $r$ run through the products of the first $j$ odd positive
+integers as $j\to\infty$. The domains decrease to the set in
+\eqref{even}, proving the claim.
+
+Finally restrict the integral to $|1-u|\ge\epsilon$ for small
+fixed $\epsilon>0$. By monotone convergence we may retain more than
+$\lfloor(2k-1)/4\rfloor$ of the integral of $\psi$ since
+$(2k-1)/4$ is not integral. On this domain $|\Phi_m|^2$ is uniformly
+bounded by~\eqref{poly}, so the restricted mean squares average
+to the restricted integral of $\psi$. A positive lower density
+of $m$ have restricted mean square above that integer threshold.
+For these $m$ the full mean square exceeds it too, and an integer
+score has square at least $(2k-1)/4$ on a positive-measure set.
+This proves Theorem~\ref{two}.
+
+\section{A linear gain for fixed steps without a cap}
+
+We now improve the growth in Theorem~\ref{two} when the constant
+can depend on the signing. The proof needs a different argument.
+
+\begin{theorem}\label{anylinear}
+If $\nu_2(d)\ne\nu_2(e)$, then for every signing $x$ there is
+$\delta=\delta(x,d,e)>0$ such that for every $k\ge1$ a positive
+lower density of common multiples $M$ admit arbitrarily late
+starts $a$ with
+\[
+                     |W_{d,e}(a,M,k)|\ge\delta k.
+\]
+\end{theorem}
+
+The key observation concerns alternating sums of a bounded function
+at equally spaced times. Let $S$ be an invertible ergodic system on
+a standard probability space and write $R$ for its action on
+functions by composition. Let $V$ be the closed linear span in
+$L^2$ of the eigenfunctions with eigenvalues of odd finite order.
+
+\begin{lemma}\label{alternate}
+For a bounded real function $F\notin V$ there is a constant
+$\epsilon>0$ such that for each $k\ge1$ a positive lower density
+of $m$ satisfy
+\[
+                 \left\|\sum_{j=0}^{2k-1}(-1)^j R^{jm}F
+                                      \right\|_\infty\ge\epsilon k.
+\]
+\end{lemma}
+
+\begin{proof}
+If $F$ is not measurable on the factor generated by all Host--Kra
+factors, its conditional law there is nonconstant on a set of
+positive measure. Two separated intervals both have conditional
+probabilities bounded below by a positive constant on a common
+set of positive measure, by countable selection. Use the
+replacement and recurrence argument of \cite[Section 3]{clocks}
+with slopes $1,\ldots,2k$ and indicators alternating between the
+two intervals. The absolute-mean replacement there applies to
+arbitrary bounded functions in an ergodic system. For a positive
+lower density of $m$, a set of positive measure realizes these
+interval visits. Shifting back by $m$ and taking the separation
+of the intervals proves the claim in this case.
+
+If $F$ has a nonzero projection onto an eigenfunction of eigenvalue
+$\lambda$ outside the odd roots of unity, take $m$ with
+$|\lambda^m+1|<1/(4k)$. These have positive density by periodicity
+or equidistribution. On this projection the alternating sum has
+multiplier of modulus at least $k$, by comparison term by term
+with $1$. The $L^2$ norm gives the required lower bound.
+
+In the remaining case $F$ is measurable on the factor generated
+by the Host--Kra factors, but does not lie in the closed span of
+all eigenfunctions. By the inverse limit theorem
+\cite[Theorem 10.1]{hk} there is an ergodic nilsystem factor onto
+which the projection of $F$ does not lie in that span. Choose one
+of least step $s$, necessarily at least two. We give the details
+of the argument on that factor because it permits bounded measurable
+functions with no regularity assumption.
+
+Write the system as $G/\Gamma$ with Haar probability and left
+translation by $a$. We use the standard reduction and notation of
+Ackelsberg, Richter and Shalom \cite[Remark 2.1, Proposition 2.2,
+Lemma 3.1 and Section 4]{ars}. The group is generated by $a$
+and its identity component $G^0$, the lattice has trivial normal
+core, and the final group $G_s$ of the lower central series is
+compact, connected and central. The functions invariant by $G_s$
+descend to the lower-step quotient. By minimality of $s$ some
+nontrivial character $\chi$ of $G_s$ gives a nonzero vertical
+component $P$ of the projection of $F$, so $P(ux)=\chi(u)P(x)$
+for $u\in G_s$ in $L^2$. Both projections commute with the
+translation and contract the essential supremum, the second by
+integration against a character of modulus one.
+
+For this character there is a sequence $h_m$ tending to the identity
+such that the commutators $[a,h_m]=a^{-1}h_m^{-1}ah_m$ are central
+and $\chi([a,h_m])^m=-1$. Indeed for $s\ge3$ the homomorphism
+$h\mapsto\chi([a,h])$ on the connected group $G_{s-1}$ is nontrivial
+by the commutator argument of \cite[Section 4]{ars}, applied after
+quotienting by $\ker\chi$. Equivalently that argument shows that
+the image in the remaining circle is the full circle. For $s=2$
+use $G^0$. If the character of the commutator were trivial on
+$G^0$, it would be trivial on $G$ by generation. For any
+$\gamma\in\Gamma$ the function $g\mapsto\chi([g,\gamma])$ then
+descends to an invariant continuous character on $G/\Gamma$,
+since the commutators of lattice elements lie in $\Gamma\cap G_2$
+and commutators are central. It must be constant. Hence for
+\emph{every} $y\in G$, $g\mapsto\chi([g,y])$ also descends and
+is invariant. This contradicts nontriviality on $G_2=[G,G]$.
+In either case the nontrivial continuous homomorphism on the
+connected Lie group has nonzero differential. Along one
+one-parameter subgroup it reads $\exp(2\pi i t)$ after rescaling,
+so take $t=1/(2m)$.
+
+Writing $P_m(x)=P(h_m x)$, centrality gives
+\[
+ \sum_{j=0}^{2k-1}(-1)^j P(a^{jm}h_m x)
+                 =\sum_{j=0}^{2k-1}P_m(a^{jm}x).
+\]
+The functions $P_m$ tend to $P$ in $L^2$, by continuity of
+translation on $L^2$. Rotate $P$ by a constant of modulus one
+so its real part exceeds some $b>0$ on a set of positive measure.
+For fixed $k$, multiple recurrence as in \cite[Section 3]{clocks}
+gives a positive lower density of $m$ where all $2k$ iterates
+at times $jm$ belong to this set on a set of measure at least
+$\beta_k>0$. The sum on the right differs in $L^2$ from the
+corresponding sum for $P$ by at most $2k\|P_m-P\|_2$, less than
+$kb\sqrt{\beta_k}$ for sufficiently large $m$. Thus its essential
+supremum is at least $kb$. Left translation preserves Haar measure.
+The two contractions therefore give the claim for $F$.
+\end{proof}
+
+\subsection*{Recovering bounded primitives from one test}
+
+Use an ergodic shift law as in the proof of Theorem~\ref{two},
+and put $R=U^l$. Here $R$ need not be ergodic. Use $A,B$ also for
+$A(U)f,B(U)f$ respectively, put $H=A-B$ and for a function $Z$
+let $Z_n=\sum_{i<n}R^i Z$. The switched score as a function on
+this shift space is
+\[
+       X_{m,k}=B_{2km}+\sum_{j=1}^{2k-1}(-1)^{j-1}H_{jm}.
+\]
+Indeed each odd-numbered physical block, numbering from one,
+contributes a correction $H$ on top of reading at step $e$.
+
+Suppose for some fixed $k_0\ge1$ and some finite $K$ the set
+$\{m:\|X_{m,k_0}\|_\infty>K\}$ has lower density zero.
+Choose a sequence of cutoffs along which its proportion tends to
+zero. The $R$-invariant projections $A^*,B^*$ obey
+$A^*+B^*=0$, since projecting $X_{m,k_0}$ gives
+$k_0m(A^*+B^*)$. In fact both are zero. The functions $A^*,B^*$
+are respectively $l/d,l/e$ times the orthogonal projections of
+$f$ onto the $U^d$- and $U^e$-invariants, by averaging over the
+finite cycle on the $U^l$-invariant space. Take the inner product
+with $f$.
+
+For fixed $n$ the difference $X_{m+n,k_0}-X_{m,k_0}$ equals
+\[
+ R^{2k_0m}B_{2k_0n}
+   +\sum_{j=1}^{2k_0-1}(-1)^{j-1}R^{jm}H_{jn}.
+\]
+Its norm is bounded in $m$ for this fixed $n$ and is at most
+$2K$ except on a vanishing fraction along our cutoffs. Apply
+$R^{-m}$ and average over $m$. The limit in $L^2$ has essential
+supremum at most $2K$. By the mean ergodic theorem it is $H_n$
+plus terms given by projecting $Z_{jn}$ onto the invariants of
+$R^{j-1}$ for $j\ne1$. For any nonzero integer $t$, the projection
+of $Z_b$ onto the $R^t$-invariants has norm at most
+$|t|\,\|Z\|_\infty$ in $L^\infty$ when $Z^*=0$. Indeed, all complete
+cycles cancel in the projected sum. This proves that $H_n$ is
+uniformly bounded in $n$. Applying $R^{-2k_0m}$ instead gives a
+uniform bound for $B_{2k_0n}$, hence for all $B_n$.
+
+\begin{proof}[Proof of Theorem~\ref{anylinear}]
+If the preceding supposition fails, every $k$ and every finite
+threshold already have a positive lower density of successes.
+Otherwise write $H=F-RF$ and $B=Q-RQ$ for bounded real primitives,
+using the limsup of the bounded forward sums. We get
+\[
+          X_{m,k}=\sum_{j=0}^{2k-1}(-1)^j R^{jm}F
+                     +Q-R^{2km}Q .
+\]
+On each ergodic component for $R$, $F$ is outside the odd-order
+space $V$. Indeed $F-R^rF$ is odd integer-valued for every odd
+$r$, whereas any finite sum of odd-order eigenfunctions is
+invariant under some such $R^r$. Consequently $F$ has $L^2$
+distance at least $1/2$ from every such sum. There are only
+finitely many components, since the invariant subspace for
+$U^l$ is spanned by at most $l$ eigenfunctions of the ergodic
+shift. Apply Lemma~\ref{alternate} on one component.
+The bounded remainder costs at most $2\|Q\|_\infty$, giving the
+claim for sufficiently large $k$. For the finitely many smaller
+$k$ use Theorem~\ref{two} and decrease $\delta$. As before, any
+strict lower threshold reached on a positive-measure set gives
+arbitrarily late starts in the original word.
+\end{proof}
+
+
+\section{Why nearby steps give opposite leads}
+
+We prove Theorem~\ref{whole}. Use the two-sided limit system again,
+now marking each site by its residue modulo $L$ before taking the
+limits. Choose an ergodic invariant measure $\mu$. The cap passes
+to all points of this system. Write $\mathcal Z$ for the factor
+generated by all Host--Kra factors, including the clock.
+We use two facts established in \cite[Section 2]{clocks}.
+First, for every $d$ there are finite-valued real heights $g_d$
+such that
+\[
+  U^dg_d-g_d=f,\qquad |g_d|\le2C\sqrt d,\qquad
+  \E[g_d\mid\mathcal Z]=0.
+\]
+In the cyclic spectral space of $f$ the height $g_d$ is represented
+by $(z^d-1)^{-1}$. Indeed the construction takes a bounded
+primitive and subtracts its projection onto the $U^d$-invariants.
+Projection to the cyclic space commutes with $U^d$, so the remaining
+orthogonal component must vanish. The spectrum of $f$ is atomless.
+The conditional centring in \cite{clocks} uses the singular continuous
+spectrum of these primitives and the spectral types of nilsystems.
+
+Second, with $J=[D,2D)\cap\Z$,
+\begin{equation}\label{energy}
+                     \sum_{d\in J}\|g_d\|_2^2\gg_C D^2.
+\end{equation}
+To recall the calculation, take $Q=\lfloor D/2\rfloor$,
+$l=\lfloor D/(100C)\rfloor$, $d=D+Q+u-v$ with independent uniform
+$0\le u,v<Q$. The average correlation $\E_{u,v}\int fU^{hd}f$
+for $0<h<l$ is bounded in absolute value by $C^2h/Q^2$ by
+factoring the double sum into two ordinary progressions of step $h$.
+The mean squared norm of $\sum_{i<l}U^{id}f$ is at least
+$l-C^2l^3/Q^2\ge l/2$. Each such norm squared is at most
+$4\|g_d\|_2^2$, and the probability of a given $d$ is at most
+$1/Q$.
+
+Here is the extra constraint for overlapping intervals.
+For $d,e$ in $J$ and $h=|e-d|>0$ we have
+\begin{equation}\label{near}
+             |\langle g_d,g_e\rangle|\ll_C \sqrt{Dh}.
+\end{equation}
+Indeed, $|1-z^h|\le |1-z^d|+|1-z^e|$ gives
+\[
+ \frac1{|1-z^d|\,|1-z^e|}
+  \le\frac1{|1-z^h|}\left(\frac1{|1-z^d|}
+                                +\frac1{|1-z^e|}\right).
+\]
+Integrate against the common spectral measure and apply
+Cauchy--Schwarz, using the height bounds also at step $h$.
+
+Let $p$ be the conditional distribution of the whole finite
+vector $(g_d)_{d\in J}$ given $\mathcal Z$. Choose two independent
+vectors $s,t$ from $p$ at the same factor point, then average over
+that point. Put $Y_d=(t_d-s_d)/\sqrt D$. These variables obey
+\[
+  |Y_d|\le B:=8C,\qquad
+  \E Y_dY_e=\frac2D\langle g_d,g_e\rangle,\qquad
+              \E\sum_{d\in J}|Y_d|\ge\alpha D
+\]
+for some $\alpha=\alpha(C)>0$. The identity uses conditional
+centring, and the last bound follows from~\eqref{energy} and
+$Y_d^2\le B|Y_d|$.
+
+Partition $J$ into intervals $I$ of a fixed length $H$, ignoring
+at most $H-1$ steps. By~\eqref{near},
+\[
+ \E\left|\frac1H\sum_{d\in I}Y_d\right|
+ \le \left(\frac{B^2}{H}+O_C(\sqrt{H/D})\right)^{1/2}.
+\]
+Choose $H\ge2$ sufficiently large in terms of $C$, then $D$
+sufficiently large, so this is at most $\alpha/4$ and
+$BH\le\alpha D/4$. Hence some pair $s,t$ of positive joint
+probability gives
+\begin{equation}\label{diff}
+    \sum_I\left(\sum_{d\in I}|Y_d|-
+                      \left|\sum_{d\in I}Y_d\right|\right)
+                               \ge\alpha D/2 .
+\end{equation}
+Each parenthesis is twice the smaller of the positive and negative
+totals on $I$, and at most $BH$. Thus at least
+$\alpha D/(4BH)$ intervals have parenthesis at least
+$\alpha H/4$. Each contains entries at least $\alpha/8$
+and at most $-\alpha/8$. Telescoping between those entries gives
+an adjacent difference of absolute value at least $\alpha/(4H)$.
+Take $b_d=t_d-s_d$.
+
+\section{Realizing the whole vector at one checkpoint}
+
+There is a set $B_0$ of positive measure in $\mathcal Z$ where
+both vector values $s,t$ have conditional probability at least
+some $\eta>0$. Indeed their joint probability in the preceding
+selection is the integral of the product of the two conditional
+probabilities. Restrict $B_0$ to a single clock value $r$ of
+positive measure.
+
+Apply \cite[Section 3]{clocks} with the $n+1$ distinct nonzero
+slopes $L,2L,\ldots,(n+1)L$. At each slope use just one indicator
+of a vector event, either $g=s$ or $g=t$, where $g=(g_d)_{d\in J}$.
+The two events may have very small probabilities. Only positivity
+is required. Explicitly, for each choice $A_0,\ldots,A_n$ of
+these events the difference
+\[
+ \int\ind_{B_0}\prod_{i=0}^n U^{(i+1)Lm}\ind_{A_i}
+ -
+ \int\ind_{B_0}\prod_{i=0}^n
+                  U^{(i+1)Lm}\E[\ind_{A_i}\mid\mathcal Z]
+\]
+tends to zero in Ces\`aro mean of its absolute value as $m$ varies.
+By multiple recurrence the second integral is bounded below by
+a common positive constant on a set of positive lower density,
+as proved there by applying Szemer\'edi's theorem to $B_0$.
+Discard a density-zero exception for each of the finitely many
+words. The first integral is then positive for every word at the
+remaining $m$.
+
+Put $M=Lm$ and start the observations at the first checkpoint,
+so the clock still shows $r$. The difference of two $d$-heights
+is exactly the sum at step $d$ between the checkpoints, since
+$d\mid M$. This gives~\eqref{rows}. The sums and the clock specify
+conditions on finitely many sites, hence occur arbitrarily late
+in $x$. Using the word $0,1$ shows in particular that the $b_d$
+are integers of absolute value at most $C\sqrt d$.
+
+\section{What survives on one fixed step}
+
+A rectangular reading of the switched blocks gives a quantitative
+test on ordinary progressions. For a width $M$ and start $a$
+realizing the alternating word $0,1,0,1,\ldots,0$ of length
+$2k+1$ in Theorem~\ref{whole}, put
+\[
+                  Y_t=\sum_{j=0}^{k-1}x_{a+t+2jM},
+                               \qquad 0\le t<M .
+\]
+These are intact progressions of step $2M$. From any of the large
+$b_d$ we have $\sum_{t<M,\ d\mid t}Y_t=kb_d$, so immediately
+\[
+   \frac{D_x(2M)}{\sqrt{2M}}\gg_C
+                        k\left(\frac D M\right)^{3/2},
+       \qquad  M\gg_C D k^{2/3},
+\]
+where $D_x(q)$ denotes the supremum of absolute ordinary scores of
+step $q$, and the second bound uses the cap.
+
+There is also a lower bound on the number of distinct starting
+sites. At least
+\[
+                          c_C\, k^2 D^3/M^2
+\]
+of the $M$ sites have $|Y_t|\ge c_C kD^{3/2}/M$. For example if
+$M$ is at most a constant times $D k^{2/3}$ this forces a positive
+fraction to have an absolute score comparable to $\sqrt M$.
+The constant in this example can depend on the width bound.
+
+To see this, put $U_r=\sum_{t<M,\ r\mid t}Y_t$ for $1\le r\le2D$.
+The individual block bounds give $|U_r|\le C k\sqrt r$ even
+outside $J$. Define
+\[
+ V_s=\sum_{q\mid s}\frac{\mu_{\rm ar}(q)}q\,U_{s/q},
+                  \qquad U_d=\sum_{q\mid d}\frac1q\,V_{d/q},
+\]
+where $\mu_{\rm ar}$ is the arithmetic M\"obius function.
+Thus $|V_s|\ll_C k\sqrt s$. In the second formula the terms
+with $q>Q$ cost $O_C(k\sqrt d/\sqrt Q)$. Take $Q$ sufficiently
+large in terms of $C$. For each of the $\gg_C D$ large terms
+$|U_d|\gg_C k\sqrt D$ there must then be some $q\le Q$ with
+$|V_{d/q}|\gg_C k\sqrt D$. Each such $s=d/q$ serves at most
+$Q$ choices of $d$. Hence
+\[
+                          \sum_{s\le 2D}s|V_s|^2\gg_C k^2D^3.
+\]
+Every denominator in this range divides $M$. With
+$\widehat Y(\theta)=\sum_{t<M}Y_t\exp(2\pi i t\theta)$, the
+quantity $sV_s$ is the sum of $\widehat Y(j/s)$ over the
+reduced fractions modulo one with denominator exactly $s$.
+This follows by M\"obius inversion from the unrestricted sum $sU_s$.
+Those frequency sets are disjoint on the $M$-grid. Cauchy--Schwarz
+and Parseval now give
+\[
+             \sum_{s\le 2D}s|V_s|^2\le M\sum_{t<M}|Y_t|^2 .
+\]
+Take the constant in the threshold small enough that sites below it
+account for at most half the required energy. Since $|Y_t|^2\le
+2C^2M$, the stated count follows.
+
+This reduction identifies the remaining loss. The construction
+gives no upper estimate on $M$ as a function of $k$. The lower
+bound for the normalized score on one intact progression can
+therefore tend to zero even as the gains from switching grow.
+
+\paragraph{Checks.}
+The file \texttt{Switch.lean} checks finite identities for the
+switch, the spectral estimates at an odd period and an even
+resonance, the alternating expansion, the phase cancellation and
+parts of the selection and repayment argument.
+The spectral theorem, conditional measures and multiple recurrence
+are used in the written proof.
+
+\begin{thebibliography}{3}
+\bibitem{ars} Ethan Ackelsberg, Florian K. Richter and Or Shalom,
+\href{https://arxiv.org/abs/2307.07213}{On the maximal spectral type of nilsystems}.
+\bibitem{hk} Bernard Host and Bryna Kra,
+\href{https://annals.math.princeton.edu/2005/161-1/p08}{Nonconventional ergodic averages and nilmanifolds}.
+\bibitem{clocks} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/checkpoints/Clocks.pdf}{Two exact heights at equally spaced checkpoints},
+research draft, 29 December 2026.
+\end{thebibliography}
+\end{document}

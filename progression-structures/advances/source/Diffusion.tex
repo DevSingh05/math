@@ -1,0 +1,610 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Orthogonality to arbitrary stationary Gaussian inputs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Gaussian inputs]{Orthogonality to arbitrary stationary Gaussian inputs}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{document}
+\begin{abstract}
+No bounded nonzero function of a stationary Gaussian path has a
+square-root progression bound in mean square. This holds even after
+translating its spectrum by any constant. As a consequence, almost
+surely every bounded observation of a fixed Gaussian process, chosen
+in advance, has vanishing correlation with all long sign words
+satisfying the square-root bound. We allow polynomial modulation.
+The argument uses long stretches of branching in a spectral measure,
+flattening under addition and a count of rational points after a local
+change of coordinates. It does not decide whether an arbitrary
+two-colouring can satisfy the bound.
+\end{abstract}
+\maketitle
+
+\section{Two statements}
+
+Write $\e(t)=\exp(2\pi i t)$, $\T=\R/\Z$. Let $S$ denote the shift of
+a real jointly stationary Gaussian process with one or countably
+many coordinates at each integer time. We allow arbitrary spectral
+type, including atoms. The spectral measure $\mu_F$ of $F\in L^2$
+has moments $\int \e(ht)\,d\mu_F(t)=\E[\overline F(F\circ S^h)]$.
+
+\begin{theorem}\label{gauss}
+For any bounded complex measurable function $F$ of the entire
+two-sided path with $\E|F|^2>0$, and every $\xi\in\T$,
+\[
+        \sup_{q,l\ge1}\frac1q\,\E
+                \left|\sum_{j=0}^{l-1}\e(jq\xi)F\circ S^{jq}\right|^2
+                   =\infty.
+\]
+\end{theorem}
+
+Let $\mathcal W_N(C)$ denote the sign words $x_0,\ldots,x_{N-1}$
+with $|\sum_{j<l}x_{a+jd}|\le C\sqrt d$ on every internal arithmetic
+progression, including all positive integer steps $d$.
+
+\begin{theorem}\label{sample}
+Fix a bounded complex observation $b$ of the Gaussian path.
+For almost every path $g$, simultaneously for every finite $C>0$
+and integer $s\ge0$,
+\[
+   \lim_{N\to\infty}
+   \sup_{\substack{x\in\mathcal W_N(C)\\Q\in\R[t],\ \deg Q\le s}}
+    \left|\frac1N\sum_{i=0}^{N-1}x_i\, b(S^ig)\,\e(Q(i))\right|=0 .
+\]
+An empty supremum is zero.
+\end{theorem}
+
+For instance, if $b$ takes values $\pm1$, the fraction of agreement
+with \emph{any} such word is $1/2+o(1)$ uniformly. The word can
+be chosen after seeing the path. Thus a signing with persistent
+prediction advantage on this typical path has unbounded
+$D(d)/\sqrt d$ on ordinary progressions. The steps can be taken
+arbitrarily large by splitting a small step into a fixed number of
+larger steps.
+
+The earlier argument \cite{finite} for arbitrary stationary Gaussian
+inputs used the finite range of the output to force a quantitative
+tail in its Hermite expansion. For a bounded function this tail
+can be very small. We obtain a qualitative tail and then choose
+the scale of the rational approximation test \emph{after} learning
+how much mass it contains. This removes the restrictions on the
+input spectrum in the orthogonality theorem of \cite{dust}.
+
+\section{What has to be contradicted}
+
+Suppose Theorem~\ref{gauss} fails. The translate $\mu$ of $\mu_F$
+by $\xi$ then satisfies
+\begin{equation}\label{inv}
+                \int \dist{qt}^{-2}\,d\mu(t)\le Bq\qquad(q\ge1)
+\end{equation}
+for a finite constant $B$. Indeed average the squared geometric sums
+over their lengths and use Fatou's lemma, as in \cite{finite}.
+Every interval of length $u$ has mass $O_B(\sqrt u)$, by taking
+$q\le\lceil1/\sqrt u\rceil$ with $\dist{qt}\le\sqrt u$ at its centre
+and using~\eqref{inv}. Also, for $U\ge1$ and $\alpha,\beta>0$,
+\begin{equation}\label{cost}
+  \mu\{t:\exists\,1\le q\le\alpha U,\ \dist{qt}\le\beta/U\}
+                  \ll B\alpha^2\beta^2,
+\end{equation}
+by summing $Bq(\beta/U)^2$.
+
+Our contradiction will use $\alpha=1$, $\beta$ arbitrarily small.
+We first prepare two facts on the real line at a local scale. In
+the first one, many independent terms make Fourier coefficients
+small in aggregate. In the second, a measure with that property
+pays at least a constant times $\beta$ for the test in
+\eqref{cost}, with a constant independent of $\beta$.
+
+\section{Adding local distributions}
+
+The use of the inverse theorem builds on \cite{return}. We use base two logarithms for dyadic scales and entropy. Write
+$I_j(t)$ for the half-open cell of length $2^{-j}$ containing $t$
+on $[0,1)$. Fix $\epsilon=1/1000$.
+
+\begin{lemma}\label{flatten}
+Let $\sigma$ be a symmetric probability on $\T$ and $\eta$ a symmetric
+nonatomic probability with $\eta\le C_0\sigma$ and
+$\limsup H_j(\eta)/j>0$, where $H_j$ denotes dyadic entropy.
+There are a fixed integer $k\ge1$, a fixed $c>0$ and pairs
+$(s,m)$ with $s,m\to\infty$ with the following property.
+There is a symmetric Borel set $A=A_{s,m}$ with $\eta(A)\ge c$.
+In each cell $I$ of level $s$ meeting $A$ in positive $\sigma$-mass,
+restrict $\sigma$ to $A\cap I$, normalize, and rescale $I$ to
+$[0,1)$. The resulting law $v$ satisfies, for any fixed $P>2k+1$,
+\[
+         \sum_{|n|\le 2^m}|\widehat v(n/P)|^{2k}
+                   \ll_{P,k}2^{\epsilon m},
+ \qquad \widehat v(w)=\int \e(-wu)\,dv(u).
+\]
+\end{lemma}
+
+\begin{proof}
+We may first replace $\sigma$ by its nonatomic part normalized
+to mass one, increasing $C_0$ accordingly. At the end remove all
+atoms of the original $\sigma$ from the selected set. This preserves
+the normalized local laws and the $\eta$-mass.
+
+We find windows with branching on most blocks of a prescribed
+large size. For $t$ sampled from $\eta$ consider the bounded sequence
+\[
+  z_j(t)=\min\left(K,\log_2\frac{\sigma(I_j(t))}
+                                      {\sigma(I_{j+1}(t))}\right).
+\]
+The expectation of the untruncated sum of the first $n$ terms is
+at least $H_n(\eta)$ by nonnegativity of relative entropy.
+The expected loss per term is $O(C_0 2^{-K})$, since the
+$\sigma$-mass of children having ratio to parent less than
+$2^{-u}$ is at most $2^{1-u}$. Fix $K$ large enough to preserve
+a positive upper average. Average the laws of the one-sided string
+$(z_{s+i})_{i\ge0}$ over $0\le s<n$ along a suitable subsequence
+and take a weak limit on the compact product. This is a stationary
+law of positive mean.
+
+Put $\theta=\epsilon/10$. By the ergodic theorem the limiting
+time average exceeds $2a$ on an invariant event $E$ of positive
+probability for some $a>0$. For every sufficiently large $D$,
+conditional on $E$, the probability that the first $D$ terms
+sum to at most $aD$ is less than $\theta/2$. By stationarity
+and Markov's inequality, for every $l\ge1$ the probability that at
+least $(1-\theta)l$ out of $l$ consecutive disjoint $D$-blocks
+have sum greater than $aD$ is at least $\PP(E)/2$ under the
+limiting law. This is an open condition. Thus for each such $D,l$
+there are arbitrarily large starting indices $s$ with $\eta$-mass
+at least $c_0=\PP(E)/4$ of such paths. Discard dyadic points.
+The selected set is symmetric since the dyadic cells are
+permuted by reflection off their endpoints and the measures
+are symmetric and nonatomic.
+
+Set $m=Dl$. Discard any level-$s$ cell in which the selected paths
+have conditional $\sigma$-mass less than $c_0/(2C_0)$. The resulting
+set $A$ has $\eta(A)\ge c_0/2$. In the rescaled interval each retained
+path has conditional probability from parent to child, measured
+\emph{before} restriction to the selected paths, at most $2^{-aD}$
+at all but $\theta l$ of the $D$-block steps.
+
+We use the inverse theorem of Shmerkin \cite[Theorem 2.2]{sh}
+for the counting $L^2$ norm. For any $\delta>0$ and arbitrarily
+large lower cutoff for $D$ it supplies a fixed $D$ above that
+cutoff and $\gamma>0$. If $u,w$ are probabilities on
+$[0,1)\cap 2^{-m}\Z$, $l$ sufficiently large, and
+\[
+                \|u*w\|_2\ge 2^{-\gamma m}\|u\|_2
+\]
+for ordinary convolution on the line, there are a subset of
+the support of $w$ of mass at least $2^{-\delta m}$ and a set
+$S\subset\{0,\ldots,l-1\}$ with
+\[
+               D|S|\le \log_2(\|u\|_2^{-2})+\delta m .
+\]
+After a single translation into $[0,1)$, at each step outside $S$
+the subset occupies at most one child of each occupied parent in
+the tree of $D$-blocks.
+
+Take $w$ to be $v$ discretized at left endpoints at depth $m$.
+An original parent intersects at most two translated parents.
+Thus off $S$ at most four original children per original parent
+are used by that subset. For a fixed set of at most $\theta l$
+exceptional steps on a path, its permitted descendants have
+total conditional mass, before restriction, at most
+$(4\cdot 2^{-aD})^{l-|S|-\theta l}$ when the exponent is positive.
+This follows by summing over children from the bottom up,
+using the bound one at unrestricted steps. There are at most
+$2^l$ choices of exceptional steps. Normalization costs at most
+$2C_0/c_0$. Fix $\delta<\min(\theta,a\theta/4)$ and take the
+lower cutoff for $D$ sufficiently large. If $|S|\le(1-2\theta)l$
+the resulting bound is strictly less than $2^{-\delta m}$ for
+large $l$. Consequently either the convolution gains the indicated
+factor or $\|u\|_2^2\le 2^{-(1-3\theta)m}$.
+
+Apply this repeatedly on the cyclic grid, starting with a point mass
+and adding $w$ at each step. Folding a convolution on the line back
+to the grid costs at most $\sqrt2$ in norm, and cyclic convolution
+with a probability never increases the norm. Hence for a fixed
+$k>2/\gamma$ the cyclic $k$th power has squared norm at most
+$2^{-(1-3\theta)m}$ for large $m$. The ordinary sum of $k$ independent
+samples from $v$ falls within $k2^{-m}$ of the corresponding sum
+of left endpoints. Its cell masses on the line therefore have
+sum of squares $O_k(2^{-(1-3\theta)m})$ by Cauchy--Schwarz.
+Finally use the Fej\'er kernel of order $2^{m+1}+1$ on a circle
+of circumference $P$. It majorizes the desired Fourier sum up to
+a factor two after integration against two independent copies of
+this sum law at their difference. Its kernel is bounded by
+$O_P(2^m(1+2^m|t|)^{-2})$ on $[-k,k]$. Summing by pairs of cells
+and using Cauchy--Schwarz at each cell difference proves the lemma.
+\end{proof}
+
+\section{A rational approximation test inside a short interval}
+
+Let $r=2k$, $P>4r+10$ fixed, $M=2^m$ and $Q=M^{1/4}$.
+Consider a probability $\lambda$ on $[0,r]$ with
+\begin{equation}\label{lone}
+                 \sum_{|n|\le M}|\widehat\lambda(n/P)|
+                                   \le C_1 M^\epsilon .
+\end{equation}
+The sum of $r$ independent samples from any $r$ of the laws in
+Lemma~\ref{flatten} has this property by H\"older's inequality.
+Their level-$s$ cells need not coincide.
+
+\begin{lemma}\label{test}
+Suppose $\Lambda\subset\R^2$ is a lattice of covolume one whose
+shortest nonzero vector has length at least a fixed $\tau>0$.
+For fixed $0<\beta<1/4$ and all sufficiently large $m$,
+\[
+   \lambda\{u:\exists (x,y)\in\Lambda,\quad
+                   Q/2\le x\le Q,\quad |y+xu|\le\beta/Q\}
+                            \ge c_1\beta
+\]
+with $c_1>0$ independent of $\beta$ and of $\Lambda$. The cutoff
+may depend on $\tau,r,C_1,P,\beta$.
+\end{lemma}
+
+\begin{proof}
+Choose smooth nonnegative functions $\phi$ supported inside $(1/2,1)$
+and $\psi$ supported inside $(-2,r+2)$, both bounded by one, with
+$\int\phi>0$ and $\psi=1$ on $[-1,r+1]$.
+Put
+\[
+ A_n=Q^{-2}\sum_{(x,y)\in\Lambda_{\rm prim}}
+        \phi(x/Q)\psi(-y/x)\e(n y/(Px)),
+\]
+summing only where $x>0$. We claim the uniform estimate
+\begin{equation}\label{grid}
+ A_n=\frac{\int_0^\infty t\phi(t)\,dt}{\zeta(2)}
+           \int_\R\psi(u)\e(-nu/P)\,du+O_{\tau,r,P}(Q^{-1/25})
+       \qquad (|n|\le Q^{21/10}).
+\end{equation}
+
+Here are details of the exponential sum estimate. Choose a basis
+of bounded length in terms of $\tau$. A shortest vector has bounded
+length by the planar lattice point theorem, and the other basis
+vector can be shortened along the first. Use M\"obius inversion
+over positive common divisors $d$ in these coordinates. The number
+of possible points at scale $R=Q/d$ is $O_\tau((1+R)^2)$, with
+a constant also depending on $r$. It is zero for $d\gg_{\tau,r}Q$.
+So $d>Q^{1/20}$ costs $O_{\tau,r}(Q^{-1/20})$ after normalization.
+For each smaller $d$ it suffices to compare the unrestricted sum,
+normalized by $R^2$, to its area integral at scale $R$. The exterior
+weight is the M\"obius coefficient divided by $d^2$, and extending
+the main term to infinity costs $O(Q^{-1/20})$. For $|n|\le Q^{1/2}$
+the error is $O((1+|n|)/R)$ by integration over fundamental cells.
+The area integral follows by the substitution $u=-y/x$.
+
+For $Q^{1/2}<|n|\le Q^{21/10}$ the integral itself is $O(1/|n|)$.
+Choose two primitive basis directions $(a,b)$, each extendible to
+a bounded basis, with $|a|$ bounded below and their determinant
+of absolute value one. Indeed start with a basis whose first
+horizontal component is bounded below in modulus, and add or
+subtract the first vector from the second if necessary.
+At each $u$ in the support of $\psi$ at least one of the two
+quantities $|b+au|$ is bounded below, by the determinant.
+Partition the $u$ interval into a bounded number of subintervals
+with such a choice, using the level crossings of two linear functions.
+Along a line of lattice points in the chosen direction,
+$(x,y)=(x_0+at,y_0+bt)$, the third derivative of $ny/(Px)$ is
+\[
+              \frac{6na^2(bx-ay)}{Px^4}.
+\]
+Its modulus is comparable to $\omega=|n|/R^3$. The restrictions
+$x\in[R/2,R]$ and $-y/x$ in the relevant subinterval cut an interval
+of length $O(R)$ on that line, and the amplitude has bounded variation.
+
+For completeness the third derivative estimate on any such interval
+is
+\[
+             O\big(R\omega^{1/6}+R^{1/2}\omega^{-1/6}\big).
+\]
+For the unweighted sum use differencing with $H=\lfloor\omega^{-1/3}\rfloor$
+shifts. Cauchy--Schwarz after averaging $H$ translates of the
+zero-extended summands bounds its square by
+\[
+ O\left(R^2/H+(R/H)\sum_{h=1}^{H}
+              \{R(h\omega)^{1/2}+(h\omega)^{-1/2}\}\right).
+\]
+Indeed $H\le R$, $\omega=o(1)$ and the phase difference at shift $h$
+has second derivative of fixed sign and modulus comparable to
+$h\omega$. The second derivative bound inside the braces follows
+by deleting where the first derivative is within $\sqrt{h\omega}$
+of an integer. There are $O(1+Rh\omega)$ such intervals, each
+of length $O((h\omega)^{-1/2})$. On each intervening interval
+the sum costs $O((h\omega)^{-1/2})$ by summation by parts using the
+monotone successive phase differences $v$ and the variation of
+$(1-\e(v))^{-1}$ between the cuts. Rounding the ends costs at
+most a constant per interval. This proves the estimate, and another
+summation by parts restores the amplitude.
+
+There are $O(R)$ lines. After normalization the bound is
+$O(\omega^{1/6}+|n|^{-1/6})=O(Q^{-1/12})$ since
+$R\ge Q^{19/20}$. This proves~\eqref{grid}.
+
+Take a smooth bump $0\le \chi\le1$ supported in $(-1,1)$ with
+positive integral. At each primitive centre $-y/x$ put the bump
+$\chi((u+y/x)Q^2/\beta)$ weighted by $\phi(x/Q)\psi(-y/x)$ and
+periodize with period $P$. On $[0,r]$ only the original copies
+can contribute. Distinct primitive centres with positive $x\le Q$
+are separated by $Q^{-2}$ by the determinant bound. Thus the sum of
+these bumps is at most the indicator in the lemma. Its Fourier
+coefficient at $n$ is
+\[
+                   \frac{\beta}{P}
+               \widehat\chi(n\beta/(PQ^2)) A_n .
+\]
+In integrating against $\lambda$ the tail $|n|>Q^{21/10}$ costs
+$o_\beta(1)$ by rapid decay and the trivial uniform bound on $A_n$.
+The error of~\eqref{grid} on the other terms is
+$O_\beta(Q^{-1/25} M^\epsilon)=o_\beta(1)$ by~\eqref{lone}.
+The main term is
+\[
+       \frac{\int t\phi(t)\,dt}{\zeta(2)}
+         \cdot\beta\int\chi +o_\beta(1)
+\]
+by Fourier inversion, since the convolution of $\psi$ with the
+rescaled bump is constant on $[0,r]$. All errors are uniform in
+the indicated measures and lattices. This proves Lemma~\ref{test}.
+\end{proof}
+
+\section{A uniform tail for a fixed bounded observation}
+
+For the first Gaussian space take the real Hilbert space of centred
+Gaussian linear coordinates and their $L^2$ limits. The shift is an
+orthogonal operator on it. Use the usual spectral resolution of its
+complexification. Write $F_n$ for the symmetric tensor representing
+the degree-$n$ Hermite component of $F$ and $\rho_n$ for the scalar
+spectral measure of this tensor for the separate resolutions on all
+$n$ coordinates. Thus $\rho_n$ is permutation invariant and has
+mass $\|F_n\|^2$. If $\sigma$ is a symmetric probability dominating
+the spectral type of the first space, then
+\begin{equation}\label{resolution}
+      \rho_n\ll\sigma^{\otimes n},
+      \qquad \mu=\sum_{n\ge1}(\xi+\Sigma_n)_*\rho_n,
+      \qquad \Sigma_n(t)=\sum_{j=1}^n t_j\bmod1 .
+\end{equation}
+The constant term vanishes since $\mu$ has no atoms. These facts
+follow from the Hermite isometry as in \cite[Section 2]{finite}.
+The inner product of degree-$n$ normalized Hermite polynomials of
+two standard normals is their correlation to power $n$, giving the
+tensor identification by polarization. Product spectral domination
+follows first on simple tensors and then by density. The first
+space is separable, and a dominating probability is obtained by a
+weighted sum of spectral probabilities of its unit basis vectors.
+
+For symmetric $A\subset\T$ Borel let $N_A$ denote the number of
+entries of a tuple in $A$. The next assertion is qualitative.
+It works even if the high-degree tails decrease faster than any
+fixed exponential.
+
+\begin{lemma}\label{tail}
+Fix $v>0$ and a positive integer $r$. There are $b>0$ and a finite
+$J$ depending on $F,v,r$ such that, for every symmetric $A$,
+\[
+      \sum_n\rho_n\{N_A\ge1\}\ge v
+       \quad\Longrightarrow\quad
+        \sum_{n\le J}\rho_n\{N_A\ge r\}\ge b .
+\]
+\end{lemma}
+\begin{proof}
+Otherwise, by summability of $\|F_n\|^2$, there are such $A_j$
+for which the entire tail with $N_{A_j}\ge r$ tends to zero.
+The associated spectral projections $P_j$ preserve the real space.
+Pass to a subsequence converging weakly as operators to a positive
+contraction $P$. For fixed $n$,
+\[
+  \int z^{N_{A_j}}\,d\rho_n
+    =\left\langle F_n,(I-P_j+zP_j)^{\otimes n}F_n\right\rangle
+    \longrightarrow
+     \left\langle F_n,(I-P+zP)^{\otimes n}F_n\right\rangle
+\]
+for real $0\le z\le1$, by simple tensor approximation. This gives
+coefficientwise convergence by interpolation.
+
+Map the first space isometrically into two independent copies by
+$h\mapsto(P^{1/2}h,(I-P)^{1/2}h)$. This maps the original observation
+to a bounded observation of two Gaussian families, with the same
+law. Indeed one can evaluate the same function on the image of its
+Gaussian coordinates, which have the same joint law. Its degree-$n$
+tensor is the image of $F_n$ by the tensor isometry. The coefficient
+of $z^i$ on the right is the squared norm having degree $i$ in the
+first family and $n-i$ in the second. Thus the image has first-family
+degree less than $r$, with squared norm at degrees at least one
+at least $v$ by dominated convergence over $n$.
+
+Condition on the full second family and on finitely many independent
+standard coordinates of the first. The result is bounded, and for
+almost every second-family input it is a polynomial of degree less
+than $r$ in these finite coordinates. A polynomial bounded almost
+everywhere under a full Gaussian law is constant. Exhausting the
+first family by a basis gives a contradiction.
+\end{proof}
+
+\section{From local laws to the progression test}
+
+Choose $n_*$ with $\rho_{n_*}$ of positive mass. Its first marginal,
+normalized to a probability $\eta_0$, has
+\[
+                H_j(\eta_0)\ge j/(2n_*)-O_{F,B}(1).
+\]
+Indeed by~\eqref{resolution} and the arc bound the translated sum
+has entropy at least $j/2-O_{F,B}(1)$. Given the $n_*$ cell indices
+it uses at most $n_*+2$ cells. Use subadditivity and permutation
+symmetry. A purely atomic probability has $H_j=o(j)$ by first
+retaining a finite set of atoms of mass arbitrarily close to one.
+It follows by the entropy bound for mixtures that the nonatomic
+part of $\eta_0$ has positive mass and, after normalization,
+positive upper entropy per level. Symmetrize this part to get
+$\eta$, and choose the dominating $\sigma$ in~\eqref{resolution}
+so that $\eta\le2\sigma$, by mixing in $\eta$ with weight $1/2$.
+
+Use Lemma~\ref{flatten}. For every resulting set $A$,
+$\rho_{n_*}\{N_A\ge1\}$ is bounded below uniformly since $A$ is
+symmetric and $\eta(A)\ge c$. Apply Lemma~\ref{tail} with $r=2k$.
+Thus for each pair $(s,m)$ one can choose $r\le n\le J$ such that
+the event that the first $r$ coordinates belong to $A$ has
+$\rho_n$-mass at least a fixed $b_0>0$, by permutation symmetry
+and a union bound. We emphasize that $k,J,b_0$ are all fixed before
+choosing the parameter $\beta$ of Lemma~\ref{test}.
+
+Put $R=2^s$. Approximate $d\rho_n/d\sigma^{\otimes n}$ by its
+conditional average on products of dyadic cells of level $s$.
+This changes the measure by $o(1)$ in total variation, uniformly
+for the finite set of possible $n$, by martingale convergence.
+Now restrict to the indicated event. On each product of cells the
+approximating law after normalization is a product, using the
+restriction of $\sigma$ to $A$ for the first $r$ entries. Fix all
+the remaining entries. The translated sum has the form
+\[
+                     t=t_0+u/R\bmod1,\qquad u\sim\lambda,
+\]
+where $t_0$ includes the left endpoints of the first $r$ cells
+and $\lambda$ satisfies~\eqref{lone} uniformly.
+
+Consider the determinant-one lattice
+\[
+     \Lambda_{t_0}=\left\{
+        (q/\sqrt R,\sqrt R(qt_0-p)):p,q\in\Z\right\}.
+\]
+If it has a nonzero vector shorter than $\tau<1$, take one with
+$q>0$ since a nonzero vertical vector has length at least $\sqrt R$.
+Every $t$ above then has $q\le\tau\sqrt R$ and
+$\dist{qt}\le(1+r)\tau/\sqrt R$. Thus the total mass in such
+conditional laws is at most $O(B(1+r)^2\tau^4)+o(1)$, by
+\eqref{cost},~\eqref{resolution} and the total variation estimate.
+Fix $\tau$ so small that for large $s$ the remaining mass is at
+least $b_0/2$.
+
+For every fixed $0<\beta<1/4$, Lemma~\ref{test} on this remaining
+mass gives, with $U=Q\sqrt R$,
+\[
+     \mu\{t:\exists\,1\le q\le U,\ \dist{qt}\le\beta/U\}
+                    \ge (b_0/2)c_1\beta-o(1) .
+\]
+Indeed $y+xu=\sqrt R(qt-p)$ up to the choice of lift of $t$.
+But~\eqref{cost} bounds this by $O(B\beta^2)$. Take $\beta$ small
+enough first and then $m,s$ large. The contradiction proves
+Theorem~\ref{gauss}.
+
+\section{An observer who may see the full path}
+
+\begin{proof}[Proof of Theorem~\ref{sample}]
+First suppose that the first Gaussian space has continuous spectrum.
+Its shift is weakly mixing. To recall why, on each positive Hermite
+degree the product spectral resolution gives a sum of independent
+continuous spectral types as a dominating measure. The resulting
+convolution has no atoms. Thus on centred $L^2$ there is a sequence
+of shift powers converging weakly to zero, by the mean-square
+Fourier coefficient test and separability.
+
+Use the empirical limit argument of \cite{dust}. For almost every
+path the empirical measures of the joint Gaussian path and the
+sequence of its bounded observations converge to their joint law.
+This follows from ergodicity on a countable convergence-determining
+class. Suppose the claim fails for some positive integer $C$ and
+some degree $s$. Choose words and polynomials witnessing this on
+a subsequence. Extend each word arbitrarily to the whole line and
+adjoin the phase coordinates
+\[
+                 z_j(i)=\e(\Delta^jQ(i)),\qquad 0\le j\le s
+\]
+where $\Delta Q(i)=Q(i+1)-Q(i)$. Take a joint empirical limit
+along a further subsequence, using tightness. This is stationary,
+with dynamics $z_j'=z_j z_{j+1}$ and $z_s'=z_s$. The word process
+$Y$ satisfies every fixed progression bound almost surely by testing
+finite windows. The observation remains a function of the Gaussian
+path by the prescribed marginal. We have
+$\E[Y_0 b(G) z_0]\ne0$.
+
+Pass to an ergodic component with this correlation nonzero. The
+Gaussian and observation marginal stays the same by ergodicity.
+The phase process is independent of it. Indeed induct downwards
+from $j=s$, where the top coordinate is constant. Given independence
+of the higher coordinates $w$, the conditional expectation of
+$z_j^a$ given $(G,w)$, for $a\in\Z$, transforms by multiplication
+by $z_{j+1}^a$. After subtracting its average over $G$, the remainder
+would be a fixed vector of the tensor product of the centred Gaussian
+shift with the unitary on $w$ given by shifting and multiplying by
+$z_{j+1}^{-a}$. This tensor product has powers converging weakly
+to zero on the same subsequence, so the remainder vanishes. Use
+Fourier uniqueness at each step.
+
+On this component $Y_0$ has singular spectrum. Indeed~\eqref{inv}
+holds for its spectral measure and implies singularity by the
+inverse-moment lemma of \cite{dust}. The spectral measure of $z_0$
+is either Lebesgue or supported on finitely many points. On a
+generic orbit its autocorrelations are those of a polynomial phase.
+If some nonconstant coefficient of degree at least two is irrational,
+Weyl's theorem gives zero at nonzero lags. Otherwise the sequence
+is a linear phase times a periodic one.
+
+In the Lebesgue case the spectral measure of $b(G)z_0$ is absolutely
+continuous by independence, ruling out correlation. In the other
+case it suffices to consider a single unit-modulus phase
+eigenfunction $z$ of frequency $\xi$ in the finite expansion.
+Project $Y_0$ onto the closed subspace of functions $zF(G)$. This
+projection equals $z\,\E[\overline zY_0\mid G]$ by independence.
+It has a bounded Gaussian coefficient, and the subspace reduces
+the shift. Hence the projected process has the same mean square
+upper bounds by contraction. Theorem~\ref{gauss} makes the
+projection zero. This applies also to conjugate phase and observation,
+contradicting the nonzero correlation.
+
+Finally, the atomic and continuous parts of the first Gaussian
+space give independent Gaussian families. The system of the atomic
+part has pure point spectrum, by the Hermite decomposition.
+Approximate any bounded observation in $L^1$ by finite sums of
+products of a bounded observation of the continuous part and an
+eigenfunction of the atomic part. Along a typical orbit each
+eigenfunction contributes a constant times a linear phase, absorbed
+in the arbitrary polynomial. For approximants with $L^1$ errors
+at most $2^{-j}$, the time averages of the absolute errors converge
+almost surely to limits with expectations at most $2^{-j}$, by the
+ergodic theorem. Those limits tend to zero almost surely by
+summability. This proves the claim, including the purely atomic
+case by using the trivial one-point continuous system.
+\end{proof}
+
+\paragraph{Verification scope.}
+The accompanying file \texttt{Diffusion.lean} checks finite
+inequalities in the branching argument, cyclic smoothing, the
+frequency count and the final contradiction. The inverse theorem,
+Gaussian decomposition, exponential sum bounds and limiting
+arguments remain written proofs. The unrestricted question of
+Erd\H{o}s~177 remains open.
+
+\begin{thebibliography}{9}
+\bibitem{sh} Pablo Shmerkin,
+\href{https://arxiv.org/abs/1907.07121}{$L^q$ dimensions of self-similar measures, and applications: a survey}, Theorem 2.2.
+\bibitem{finite} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/individual/Gaussian.pdf}{Sign codings of arbitrary stationary Gaussian processes and square-root progression discrepancy}.
+\bibitem{dust} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Dust.pdf}{Gaussian inputs with very thin spectra}.
+\bibitem{return} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/checkpoints/Returns.pdf}{How often can a long sign block have a near copy?}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,479 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Changing the exact score on an intact progression}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Changing an exact score]{Changing the exact score on an intact progression}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\lab}{\mathcal L}
+\newcommand{\sg}{\{-1,1\}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{abstract}
+At a typical step and length, disclose the residue of the start
+and the exact running scores at both ends of the progression. Also
+disclose where moving a reading one site to the right would change
+its sign in two fixed windows. Under a common square-root bound
+the original signs in those windows still have asymptotically
+the law of independent fair signs. The key is recurrence of the
+two endpoint scores as the start advances. We use this to add
+a diverging number of units to a large score without changing
+the step, length or residue. The extra score may be small compared
+with the square root of the step.
+\end{abstract}
+\maketitle
+
+\section{Keeping the step and length}
+
+Write $x_0,\ldots,x_{N-1}\in\sg$ and
+\[
+ S(a,d,l)=\sum_{j<l}x_{a+jd},\qquad
+ H_d(a)=\sum_{\substack{n<a\\0\le n,\ n\equiv a\bmod d}}x_n .
+\]
+We assume throughout that $C\ge1$ is fixed and that
+\begin{equation}\label{cap}
+              |S(a,d,l)|\le C\sqrt d
+\end{equation}
+on every internal arithmetic progression, with positive step and
+length. Thus this paper studies a condition needed by a putative
+counterexample to unbounded normalized discrepancy.
+
+Here is one way to improve a score. Starting at $a$, read $l$
+terms. If the first $r$ signs are negative and the $r$ signs
+immediately following the progression are positive, advance the
+start by $rd$. The score on the new intact progression of the same
+length is exactly $2r$ greater. We can force this behaviour even
+starting with large scores, and prescribe both ends much more
+precisely. All intervals of indices below contain integers only.
+
+\begin{theorem}\label{main}
+Put $B=1.25805$. There are absolute $K$ and constants $L,c>0$
+depending on $C$, and an integer $R=R_C(X)$ tending to infinity
+with $R\le X^{1/4}$, with the following properties.
+Let $X$ be sufficiently large and $N\ge LX^2$. There are at
+least $cX$ steps $cX\le d\le X$, each with at least $cd$ lengths
+$d\le l\le Kd$, for which both assertions hold.
+\begin{enumerate}
+\item At least $cN$ starts satisfy
+\[
+                  |S(a,d,l)|> B\sqrt d+4R .
+\]
+\item One can fix a residue modulo $d$, a direction $\sigma=\pm1$,
+and two integers $u,v$ with $\sigma(v-u)>B\sqrt d$.
+Every prescription of the $7R$ signs just after reaching each
+of these two heights occurs. Precisely, we may prescribe arbitrary
+signs at $a+jd$ and $a+(l+j)d$ for $0\le j<7R$, requiring
+\[
+                 H_d(a)=u,\qquad H_d(a+ld)=v.
+\]
+There are at least $cN/(d^2 2^{28R})$ such starts $a$ in that
+residue for each prescription. At all of them the list of
+agreements with the immediate right neighbours in the two
+windows can be kept the same across all prescriptions.
+\end{enumerate}
+\end{theorem}
+
+In particular choose $0\le r\le7R$, prescribe $-\sigma$ on
+the first $r$ sites of the first window and $\sigma$ on the
+first $r$ sites of the second. On one row we then get
+\[
+          \sigma S(a+jd,d,l)=\sigma(v-u)+2j
+                      \qquad(0\le j\le r).
+\]
+Every single advance helps. This differs from the separated
+blocks of \cite{clocks}, where successive positive leads can be
+repaid exactly in the intervening gaps. Here every one of the
+$l$ readings counts and there is no one-site move.
+
+One may also prescribe $2R$ signs straddling each new endpoint,
+from index $-R$ to $R-1$ relative to the endpoint. Put
+$a'=a+6Rd$. Independently choose integers $-R\le i,j\le R$
+and demand
+\[
+   H_d(a')=u-\sigma(2R+2i),\qquad
+   H_d(a'+ld)=v+\sigma(2R+2j).
+\]
+These requirements are simultaneous with the prescribed signs.
+At each end the $R$ prescribed signs just before the endpoint
+contribute a sum $s$ with $|s|\le R$, of parity $R$. Subtract it
+from the desired change to obtain an integer of absolute value
+at most $5R$ and parity $5R$, attainable on the remaining $5R$
+sites. This gives exact scores in a whole interval of the
+permitted parity, at the same step and length.
+
+\section{What the two endpoint heights reveal}
+
+Fix $0<\alpha<1$, $K\ge1$ and $N\ge (K+1)X^2$. To state the
+intermediate result take $d$ uniform in $[\alpha X,X]$ and
+$l$ uniform in $[1,KX]$, independently. Use a cyclic reading
+modulo $N$ with a uniform origin $a$. The heights $H_d$ still
+use the ordinary prefix starting at zero, with the argument
+reduced modulo $N$. Write
+\[
+     Y(a)=(x_a,x_{a+ld}),\quad
+     M(a)=(x_a x_{a+1},x_{a+ld}x_{a+ld+1}),\quad
+     V(a)=(H_d(a),H_d(a+ld)).
+\]
+For fixed $w\ge1$ let $Y_{[w]}, M_{[w]}$ be the lists of
+these pairs at $a+jd$ for $0\le j<w$. The label
+\[
+       J(a)=\left(a\bmod d,\ \ind_{\{a+(l+w)d<N\}}\right)
+\]
+keeps track of internal starts. Write $\mathcal L$ for law and
+$U_w$ for the uniform law on pairs of sign words of length $w$.
+For probability measures on a finite set we use total variation
+distance, half the sum of absolute differences.
+
+\begin{theorem}\label{law}
+Uniformly over the words satisfying \eqref{cap}, for every fixed
+$w$,
+\[
+  \E_{d,l}\TV\left(
+   \lab_a(J,V,M_{[w]},Y_{[w]}),\
+   \lab_a(J,V,M_{[w]})\otimes U_w\right)=o(1).
+\]
+\end{theorem}
+
+This is an average conditional estimate. It allows rare heights
+where the signs can be highly predictable. The two heights
+already determine the exact score at an internal start. The
+labels $M$ specify precisely which signs would change under a
+unit move. If one uses these labels to decide in advance which
+of the two sites to read at each position, the chosen signs
+obey the same conclusion by flipping the indicated coordinates.
+We will use the original sites throughout.
+
+\subsection{Separating the two windows}
+
+First omit $J,V$. For every fixed $b$ we claim that
+\begin{equation}\label{free}
+ \E_{d,l}\TV\big(\lab_a(M_{[b]},Y_{[b]}),
+                     \lab_a(M_{[b]})\otimes U_b\big)=o(1).
+\end{equation}
+Expand on the finite sign cube. For one window consider a monomial
+\[
+    F_d(a)=\prod_{j<b}x_{a+jd}^{s_j}
+                          (x_{a+jd}x_{a+jd+1})^{t_j},
+       \qquad s_j,t_j\in\{0,1\}.
+\]
+If some $s_j=1$ then
+\begin{equation}\label{odd}
+                   \E_d|\E_a F_d(a)|=o(1).
+\end{equation}
+This follows from the cube estimate and the progression argument
+of \cite[Sections 3--4]{ordinary}. Here is the adjustment for
+the adjacent products. At a slot with $s_j=1$ the entry is just
+$x_n$ or $x_{n+1}$, with $n=a+jd$. At all other slots it suffices
+that the function of $n$ be bounded by one. Discard cyclic wraps
+at cost $O_b(X/N)$, using a common interval of starts, then
+partition it into intervals of lengths between the size of the
+step interval and twice that size. On each rectangle take the
+sign of the inner average as a weight on $d$. The Cauchy--Schwarz
+argument of \cite[Section 4]{ordinary} for the forms $d$ and
+$a+jd$ bounds the weighted average by a constant depending on $b$
+times the cyclic $U^b$ norm of the selected single-sign entry on
+its interval of arguments, padded by zeroes. Indeed the directions
+$(1,0)$ and $(-j,1)$ remove the weight and the other slots one at
+a time on a cyclic group of order comparable to $X$ and coprime
+to $b!$, as there. This norm tends uniformly to zero by the
+theorem in \cite[Section 3]{ordinary}. The same proof applies
+with any fixed additional number of empty slots.
+
+Let $G_d$ be another such monomial, possibly with all its $s_j$
+zero. For $F_d$ with at least one $s_j=1$, we have
+\[
+             \E_{d,l}|\E_a F_d(a)G_d(a+ld)|=o(1).
+\]
+Indeed, take a fixed integer $m$ and group the lengths into
+packages $l=l_0+jb$, $0\le j<m$, by residue modulo $b$,
+discarding $O(bm)$ leftovers. Translate the origin by $-jbd$.
+The Gram matrix of $F_d(a-jbd)$ has diagonal one. Every
+off-diagonal inner product is $o(1)$ on average in absolute value
+over $d$ by \eqref{odd}, since the slots are disjoint. For each
+package the average absolute correlation is bounded by
+\[
+   \frac1m\left(m+\sum_{i\ne j}
+        |\E_a F_d(a-ibd)F_d(a-jbd)|\right)^{1/2}.
+\]
+To see this, choose signs on the correlations, collect the first
+factors and use Cauchy--Schwarz against $G_d(a+l_0d)$. The bound
+is independent of $l_0$. The limsup after averaging is at most
+$m^{-1/2}$. Let $m$ increase. If only the other window has a
+nonzero $s_j$, exchange windows and use negative translations.
+These are all the nonconstant coefficients in the sign variables
+in \eqref{free}, proving the claim.
+
+\subsection{A planar walk and a score table}
+
+For an integer $b\ge2$ take independent uniform pairs of signs
+$Y_0,\ldots,Y_{2b-1}$. Put $P_j=\sum_{i<j}Y_i$.
+The number $D_b$ of different positions $P_0,\ldots,P_{b-1}$
+satisfies
+\begin{equation}\label{range}
+                         \E D_b\ll b/\log(2b).
+\end{equation}
+For completeness the return probability at time $2n$ is
+$p_n=\binom{2n}n^2/16^n\ge1/(4n)$ for $n\ge1$ by induction,
+since $p_{n+1}/p_n=(2n+1)^2/(2n+2)^2\ge n/(n+1)$. On the event
+that $P_i$ is a new position for $i<b$, the expected number of
+visits there through time $i+b$ including the initial one is
+$\gg\log(2b)$. The event depends only on the previous increments.
+Visits charged to different new positions are disjoint, with at
+most $2b$ available times. This proves \eqref{range}.
+
+Give each $0\le j<b$ a deterministic label $m_j$ from an alphabet
+of size $L$. Fix a nonempty product $\chi$ of coordinates of a
+length-$w$ window of sign pairs. For $b>w$ put
+$Z_j=\chi(Y_j,\ldots,Y_{j+w-1})$. Then
+\begin{equation}\label{table}
+ \frac1b\E\sum_{v,m}
+  \left|\sum_{j<b}\ind_{\{P_j=v,\ m_j=m\}}Z_j\right|
+             \ll\sqrt{\frac{Lw}{\log(2b)}}.
+\end{equation}
+There are at most $L D_b$ nonempty cells. The expectation of the
+sum of the squares of the inner sums is at most $2wb$. In the
+expansion any pair of indices at distance at least $w$ contributes
+zero by conditioning just before the later window. For a closer
+pair the sum over cells has absolute value at most one.
+Cauchy--Schwarz and \eqref{range} give \eqref{table}.
+In this argument the starting position can be given an arbitrary
+random translation, even one chosen after seeing the entire path.
+Translating positions just permutes the cells of the table.
+
+\subsection{Reading the table on the actual row}
+
+For the total variation estimate of Theorem~\ref{law}, by Fourier
+inversion on the finite sign cube it suffices to test each
+nonempty $\chi$ against an arbitrary function $F$ of
+$J,V,M_{[w]}$ bounded by one. We may choose $F$ separately for
+each $d,l$ after seeing the whole word. Its correlation with
+$\chi(Y_{[w]})$ is unchanged on averaging the translated
+correlation over $a+jd$ for $0\le j<b$, with $b>w$ fixed.
+
+Except on a fraction $O(bX/N)$ of origins, the label $J$ is
+constant during these $b$ readings, neither end passes the seam,
+and
+\[
+             V(a+jd)=V(a)+\sum_{i<j}Y(a+id).
+\]
+Thus, for each such $a$, the absolute translated average is at most
+the table sum in \eqref{table} divided by $b$, with $Y_i=Y(a+id)$
+and the label at $j$ equal to the $w$ consecutive masks starting
+there. The arbitrary translation $V(a)$ and label $J(a)$ have
+disappeared. The table expression is bounded by one and depends
+only on $b+w$ readings. By \eqref{free} at that length, its
+expectation averaged over $d,l$ changes by $o(1)$ if we generate
+the masks first and then take independent fair sign pairs.
+Conditional on the masks, \eqref{table} applies with $L=4^w$.
+Letting $b$ increase after taking a limsup in $X$ proves
+Theorem~\ref{law}.
+
+\section{Adding to the earlier score}
+
+Use the density conclusion of \cite[Theorem 8]{bound} with
+$L$ increased to at least $K+1$. For at least $c_0X$ steps
+$d\in[c_0X,X]$ there are at least $c_0d$ lengths $d\le l\le Kd$
+at which a fraction $c_0$ of starts give an internal sum larger
+in modulus than $B\sqrt d$. Here $c_0>0$ depends on $C$.
+Take $\alpha=c_0$ in Theorem~\ref{law}.
+
+Fix any positive integer $R$ and let $w=256R^2$.
+At all but $o(X^2)$ pairs $(d,l)$, the distances in
+Theorem~\ref{law} at $w$ and $7R$ tend uniformly to zero,
+by Markov's inequality. Discard these exceptional pairs.
+Decreasing the constants by a fixed factor still leaves at least
+$cX$ steps with at least $cd$ lengths each. Fix one surviving
+pair. For some $\sigma=\pm1$, at least $c_0/3$ of the starts
+have $J$ indicating an internal window and $\sigma S>B\sqrt d$.
+Only $O(wX/N)$ of the original fraction can be lost to the
+extra margin around the right endpoint.
+
+In the product law at $w$ the change in directed score upon
+advancing by $wd$ is distributed as the sum of $2w$ independent
+fair signs, independently of the initial heights. The largest
+atom is $\binom{2w}w/4^w\le1/\sqrt{w+1}$ by induction. The
+interval $[-4R,4R]$ contains at most $4R+1$ possible values.
+Thus the probability of an increase greater than $4R$ is at
+least $1/4$. Intersecting with the preceding event and using
+the total variation estimate leaves at least $c_0/24$ of the
+actual starts for sufficiently large $X$. Advancing is injective
+and the new progression is internal. This gives the first assertion.
+
+For the second assertion use $7R$ in place of $w$. A cell now
+records $J,V,M_{[7R]}$. Call it deficient if one sign pattern
+has less than half its uniform share. The total mass of deficient
+cells is $o(1)$, since each costs at least $2^{-14R-1}$ times
+its mass in total variation for fixed $R$. Among internal cells
+with the required lead the number of possibilities is at most
+\[
+               d(2C\sqrt d+1)^2 2^{14R}
+\]
+by \eqref{cap}. One nondeficient cell has mass at least
+$c'_C d^{-2}2^{-14R}$. Each prescription on that cell therefore
+has the stated number of starts. The constants in the conclusions
+are independent of $R$. Take successive sufficiently large
+thresholds for $R=1,2,\ldots$, each at least $R^4$, to obtain
+the claimed function $R_C(X)$. This proves Theorem~\ref{main}.
+
+The argument allows the extra gain $4R$ to diverge arbitrarily
+slowly. It gives no improvement in the limiting multiplier beyond
+the one used as input. The missing scale is visible in the proof.
+Keeping the endpoint heights fixed costs little for a fixed number
+of signs because a planar random walk revisits its earlier states.
+To force an arbitrarily large multiplier by prescribing a run of
+positive advances, its length would have to exceed every fixed
+multiple of $\sqrt d$.
+
+\section{The size of the missing estimate}
+
+Here is a way to quantify the limit of the argument. At a pair
+$d,l$ let $\delta$ be the distance in Theorem~\ref{law} with
+$w=1$. Put $Q(a)=H_d(a+ld)-H_d(a)$ with cyclic arguments and
+$p_s=\Pr_a(Q=s)$. Then
+\begin{equation}\label{atoms}
+         \max_s p_s \ll \delta + \frac{Cd^{3/2}}{N}.
+\end{equation}
+Indeed let $p_s^+$ and $p_s^-$ be the masses at $s$ with sign
+pairs $(-1,1)$ and $(1,-1)$ respectively. Each of the sums of
+$|p_s^\pm-p_s/4|$ over $s$ is at most $2\delta$, by forgetting
+labels. The shift $a\mapsto a+d$ preserves counting measure.
+Except on at most $2d$ seam crossings it changes $Q$ by the
+second sign minus the first. At the seam a change has size at
+most $4C\sqrt d$ in absolute value.
+
+In fact the ordinary score $Q$ need not have a single parity at
+wrapped starts. To compare upward and downward flows, for each
+$s$ use the set of integers of parity $s$ strictly above $s$.
+Every regular transition enters this set precisely in the upward
+case at $s$, and leaves it precisely in the downward case at
+$s+2$. A seam crossing can affect $O(C\sqrt d)$ such tests,
+taking only $s$ in $[-2C\sqrt d-2,2C\sqrt d]$, which covers
+the support and its shift by two. It follows that
+\[
+          \sum_s |p_s^+-p_{s+2}^-|\ll Cd^{3/2}/N .
+\]
+The triangle inequality gives the bound in \eqref{atoms} for
+$\sum_s|p_s-p_{s+2}|$ and hence for every atom by telescoping.
+
+One might hope to make the error in Theorem~\ref{law} much smaller
+by a quantitative version of the pattern estimate. To see what
+would be needed, take $N\ge 2C^2X^2$ as well. Squaring the running
+height after each reading and summing over each full residue row
+gives
+\[
+       \E_a H_d(a)x_a
+          = -\tfrac12+\frac1{2N}\sum_{r<d}
+                 \left(\sum_{n<N,\ n\equiv r\bmod d} x_n\right)^2
+          \le -\tfrac14.
+\]
+The product law would give zero, so
+\[
+                \delta\ge 1/(8C\sqrt d).
+\]
+Consequently any proof giving $o(1/\sqrt d)$ for this error
+under the cap would already contradict the existence of the
+signing. The argument above gives only $o(1)$ on average.
+
+\section{One start that works for many lengths}
+
+The first assertion of Theorem~\ref{main} counts starts separately
+for each length. The next result keeps the start fixed while
+many different lengths gain together.
+
+\begin{corollary}\label{cluster}
+Under the hypotheses of Theorem~\ref{main}, decreasing $c$ and
+letting $R$ grow more slowly if necessary, at least $cX$ steps
+$cX\le d\le X$ have the following property. For each such $d$
+there is a direction $\sigma=\pm1$ and there are at least
+$cN2^{-7R}$ starts $a$, each with at least $cd$ lengths
+$d\le l\le Kd$, such that
+\[
+     \sigma S(a+jd,d,l)\ge \sigma S(a,d,l)+2j/3
+                      >B\sqrt d+2j/3
+                     \qquad(0\le j\le 7R).
+\]
+All these progressions are internal. At each advance the directed
+score for each of the chosen lengths either stays put or gains two.
+\end{corollary}
+
+\begin{proof}
+First keep $R$ fixed and put $w=7R$. Use the surviving pairs
+from the proof of Theorem~\ref{main}. At each retained step $d$
+keep a list of $m\gg_C d$ lengths with the same direction $\sigma$,
+by taking the more frequent choice. For each length, the event
+that $J$ indicates an internal window and $\sigma S(a,d,l)>B\sqrt d$
+has probability at least $c_0/3$. It is determined by $J,V$.
+
+In the product law of Theorem~\ref{law}, require all $w$ signs in
+the left window to equal $-\sigma$. In the right window let $P_j$
+count the signs equal to $\sigma$ among its first $j$ readings.
+The probability that $3P_j\ge j$ for every $j\le w$ is at least
+$1/3$. Indeed, starting with credit $s\ge0$, let $A_n(s)$ count
+the words of $n$ fair choices which keep the credit nonnegative,
+adding two for a match and subtracting one otherwise. Set
+$A_n(-1)=0$. For $s\ge0$ we have
+\[
+  A_0(s)=1,\qquad A_{n+1}(s)=A_n(s+2)+A_n(s-1),\qquad
+  A_n(s)\ge 2^n\big(1-(2/3)^{s+1}\big).
+\]
+The inequality follows by induction since
+$\tfrac12((2/3)^2+(2/3)^{-1})=35/36$. Take $s=0$.
+The score gain after $j$ advances is exactly $2P_j$.
+
+Thus each length has at least $c_0 N2^{-w}/18$ successful starts
+in the actual word for sufficiently large $X$, by total variation.
+All successes use the same pool of starts with the required left
+window. This pool has size at most $2N2^{-w}$ by the same estimate
+at any one retained length. Starts succeeding for fewer than
+$c_0m/72$ lengths account for at most $c_0mN2^{-w}/36$ incidences.
+Since no start accounts for more than $m$, at least
+$c_0N2^{-w}/36$ starts succeed for at least $c_0m/72$ lengths.
+The constants are independent of $R$, so the same diagonal
+choice as in Theorem~\ref{main} finishes the proof.
+\end{proof}
+
+The file \texttt{Cluster.lean} checks the prefix count, the
+increment formula, the loss in total variation and the double count.
+
+
+\paragraph{Checks.}
+The file \texttt{Wings.lean} checks finite estimates for the
+return calculation, the occupation table, endpoint changes,
+the probability bound, selection of a common cell and the variation estimate.
+The file \texttt{Cluster.lean} checks the finite survival count, changes in score and double counting argument. The transfer of pattern statistics and the asymptotic argument
+remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{ordinary} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/cubes/Ordinary.pdf}{Ordinary progressions seen through a digit rule}.
+\bibitem{clocks} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/checkpoints/Clocks.pdf}{Two exact heights at equally spaced checkpoints}.
+\bibitem{bound} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-discrepancy/v6/Chords.pdf}{A lower bound for arithmetic progression discrepancy at large steps}.
+\end{thebibliography}
+\end{document}

@@ -414,7 +414,7 @@ class Edition:
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
             expected = {INTERPOLATION: (11, 18, 7, 8, 24, 21), JACOBI: (7, 13, 6, 4, 10, 11),
                         JOINT_TWISTS: (11, 19, 10, 16, 25, 11),
-                        SELMER_FOUR: (11, 24, 8, 7, 15, 15),
+                        SELMER_FOUR: (18, 30, 12, 8, 20, 18),
                         CONDUCTORS: (11, 24, 5, 12, 17, 18), SPIN_FAMILIES: (9, 11, 8, 16, 24, 4),
                         SEL_PRESCRIPTION: (10, 18, 5, 19, 24, 10), SHARP_SUPPORT: (10, 14, 7, 17, 24, 10),
                         PAIRED_SHA: (8, 14, 5, 13, 18, 15), JACOBI_TOWERS: (7, 11, 7, 2, 9, 8),

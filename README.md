@@ -8,7 +8,7 @@ The [numbered index](CONTENTS.md) covers 81 entries across eight subjects. Filte
 
 | Question | Where to start |
 | --- | --- |
-| Which curves have a bounded Selmer gap across all twists? | [A four-torsion criterion and sharp rates](https://devsingh05.github.io/math/results/selmer-four/) · [Source](selmer-four/) |
+| Which curves have a bounded Selmer gap across all twists? | [A four-torsion criterion over all number fields · v2](https://devsingh05.github.io/math/results/selmer-four/) · [Source](selmer-four/) |
 | How far apart can Selmer dimensions be under a common twist? | [Two exact ranges at fixed support size](https://devsingh05.github.io/math/results/joint-twists/) · [Source](joint-twists/) |
 | How often does the mod p Selmer group stay unchanged? | [Conductor asymptotic and action law](https://devsingh05.github.io/math/results/selmer-conductors/) · [Source](selmer-conductors/) |
 | Can one ramified prime suffice over the rationals at every power of two? | [A sequence of curves and simultaneous realizations](https://devsingh05.github.io/math/results/spin-families/) · [Source](spin-families/) |

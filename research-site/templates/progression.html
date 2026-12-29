@@ -18,15 +18,21 @@
 @media(max-width:415px){#proof-margin .mp-line{grid-template-columns:1fr}}
 </style>
 <h2 id="mp-title">Where did the extra digit come from?</h2>
+<p><strong>New in the sixth edition.</strong> Using every doubling lowers the upper estimate. At 1.258050 the sixth edition succeeds. Try the fifth at the same multiplier. The no-loss option uses the fifth edition’s coefficients. <a href="read/index.html#statement-8">Read Theorem 8</a>.</p>
 <p>The two editions use the same graph. The proof needs its lower estimate to beat its upper estimate, even after setting some mass aside for the count of distinct steps. Move the proposed multiplier, then change the error estimates.</p>
 <div class="mp-select" role="group" aria-label="Comparison estimates">
 <button type="button" aria-pressed="false" data-mode="4">Fourth edition</button>
-<button type="button" aria-pressed="true" data-mode="5">Fifth edition</button>
+<button type="button" aria-pressed="false" data-mode="5">Fifth edition</button>
+<button type="button" aria-pressed="true" data-mode="6">Sixth edition</button>
 <button type="button" aria-pressed="false" data-mode="0">No losses</button>
 </div>
-<label for="mp-number">Multiplier <output id="mp-value" for="mp-number">1.256618</output></label>
-<input type="range" id="mp-number" min="1256606" max="1256622" step="1" value="1256618">
-<div class="mp-scale"><span>1.256606</span><span>1.256622</span></div>
+<div class="mp-select" role="group" aria-label="Set multiplier">
+<button type="button" data-number="1256618">Try 1.256618</button>
+<button type="button" data-number="1258050">Try 1.258050</button>
+</div>
+<label for="mp-number">Multiplier <output id="mp-value" for="mp-number">1.258050</output></label>
+<input type="range" id="mp-number" min="1256606" max="1258055" step="1" value="1258050">
+<div class="mp-scale"><span>1.256606</span><span>1.258055</span></div>
 <div class="mp-line">
 <div>Lower estimate<b id="mp-low"></b></div>
 <div>Upper estimate<b id="mp-high"></b></div>
@@ -41,9 +47,10 @@
  const settings={
   '4':[99999n,100000n,1499999n,1500000n,878828000n,'The fourth edition allows a transfer loss of one part in 100,000 and reserves one part in 1,500,000 of the mass.'],
   '5':[999999999n,1000000000n,999999935n,1000000000n,878826755n,'Longer walks reduce the transfer loss to one part in a billion. The new digit estimate needs only 65 parts in a billion of the mass.'],
+  '6':[999999999n,1000000000n,999999935n,1000000000n,876827001n,'The transfers and the count of digits use the fifth edition’s estimates. Overlapping groups reduce the upper coefficient to 0.876827001.'],
   '0':[1n,1n,1n,1n,878826754n,'This is a hypothetical comparison with the same two coefficients. Taking every loss to zero still leaves a ceiling below 1.256619.']
  };
- let mode='5';
+ let mode='6';
  function draw(){
   const [a,b,c,d,r,note]=settings[mode], n=BigInt(q('number').value);
   const l=a*c*27393n*100000000n, s=b*d*4000n*2n*986960441n;
@@ -60,6 +67,7 @@
    buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
    draw();
  }));
+ area.querySelectorAll('button[data-number]').forEach(btn=>btn.addEventListener('click',()=>{q('number').value=btn.dataset.number;draw()}));
  q('number').addEventListener('input',draw);
  draw();
 })();

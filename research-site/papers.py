@@ -239,12 +239,13 @@ class Edition:
         return '['+refs+(', '+m[1] if m[1] else '')+']'
 
     def rank_display(self, m):
-        # The rank argument uses explicit tags, outside the numbered equation counter.
-        tag = re.search(r'\\tag\{(R\d+)\}\s*$', m[1])
+        # The rank and path arguments use explicit tags outside the ordinary counter.
+        tag = re.search(r'\\tag\{(R\d+|45\.[123])\}\s*$', m[1])
         if not tag:
             return m[0]
         number = tag[1]
-        link = f'<a id="eq-{number}" href="#eq-{number}">({number})</a>'
+        anchor = number.replace('.', '-')
+        link = f'<a id="eq-{anchor}" href="#eq-{anchor}">({number})</a>'
         return (self.block('<div class="numbered">') + r'\[' + m[1][:tag.start()] + r'\]' +
                 self.block('<div class="numbers">'+link+'</div></div>'))
 
@@ -307,6 +308,8 @@ class Edition:
                                   r'\subsection{Consequences of Theorem 1}')
                 tex = re.sub(r'\\\[(.*?)\\\]', self.rank_display, tex, flags=re.S)
                 tex = re.sub(r'\((R\d+)\)', r'\\hyperlink{eq-\1}{(\1)}', tex)
+                if self.source.parent.name == 'v24':
+                    tex = re.sub(r'\(45\.([123])\)', r'\\hyperlink{eq-45-\1}{(45.\1)}', tex)
         elif self.slug == NIEUWLAND:
             tex = tex.replace(r'\maketitle', '').replace(r'\smallskip', '')
             tex = re.sub(r'\\includegraphics\[[^]]+\]\{shadows\.pdf\}', self.picture, tex)
@@ -382,7 +385,7 @@ class Edition:
         tex = re.sub(r'\\(ref|eqref)\{([^}]+)\}',self.reference,tex)
         tex = re.sub(r'\\cite(?:\[([^\]]*)\])?\{([^}]+)\}',self.cite,tex)
         tex = re.sub(r'\{\\rm\s+([^{}]+)\}',r'{\\mathrm{\1}}',tex)
-        if self.slug == INTERPOLATION and self.source.parent.name in ('v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19', 'v20', 'v21', 'v22', 'v23'):
+        if self.slug == INTERPOLATION and self.source.parent.name in ('v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19', 'v20', 'v21', 'v22', 'v23', 'v24'):
             # The extra TeX column spacing has no MathML equivalent here.
             tex = tex.replace(r'{c|rr@{\qquad}c|rr}', '{c|rrc|rr}')
         result = pandoc(macros+'\n\n'+tex)
@@ -431,10 +434,11 @@ class Edition:
             numbers = doc.xpath('.//div[@class="numbers"]/a/@id')
             ordinary = [f'eq-{i}' for i in range(1, equations+1)]
             ranks = [f'eq-R{i}' for i in range(1, tagged+1)]
-            if self.slug == INTERPOLATION and self.source.parent.name in ('v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19', 'v20', 'v21', 'v22', 'v23'):
+            if self.slug == INTERPOLATION and self.source.parent.name in ('v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19', 'v20', 'v21', 'v22', 'v23', 'v24'):
                 # Section 7 resumes the ordinary numbering after (R1) to (R8).
-                assert (equations, tagged) == (10, 8)
-                assert numbers == ordinary[:6] + ranks + ordinary[6:]
+                path_tags = [f'eq-45-{i}' for i in range(1, 4)] if self.source.parent.name == 'v24' else []
+                assert (equations, tagged) == (10, 8 + len(path_tags))
+                assert numbers == ordinary[:6] + ranks[:8] + ordinary[6:] + path_tags
             else:
                 assert numbers == ordinary + ranks
         if self.slug in REED_MULLER_PAPERS or self.slug in AMSART_PAPERS or self.slug == PROGRESSION:

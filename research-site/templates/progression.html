@@ -1,3 +1,70 @@
+<section class="lab" id="proof-margin" aria-labelledby="mp-title">
+<style>
+#proof-margin{margin:32px 0;padding:clamp(16px,4vw,28px);border-radius:14px;background:#eff6f3;color:#143c34;font:16px/1.5 var(--sans,system-ui);border:1px solid #c2ded5}
+#proof-margin h2{margin:2px 0 12px;line-height:1.16;font-size:clamp(23px,4vw,31px)}
+#proof-margin p{font:inherit;margin:10px 0}
+#proof-margin .mp-select{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+#proof-margin button{min-height:44px;padding:8px 13px;border:1px solid #81a89d;color:#104339;background:white;border-radius:30px;font:600 14px var(--sans,system-ui);cursor:pointer}
+#proof-margin button[aria-pressed=true]{background:#105e4b;color:white;border-color:#105e4b}
+#proof-margin :focus-visible{outline:3px solid #ad5721;outline-offset:3px}
+#proof-margin label{font-weight:600;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#proof-margin input{width:100%;accent-color:#105e4b;height:28px;margin:5px 0}
+#proof-margin output{font:600 22px/1.2 var(--mono,monospace)}
+#proof-margin .mp-scale{display:flex;justify-content:space-between;font-size:13px;margin-bottom:20px}
+#proof-margin .mp-line{padding:15px 0 10px;border-block:1px solid #b7d1c8;display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14px}
+#proof-margin .mp-line b{display:block;font:600 clamp(16px,2.8vw,24px)/1.5 var(--mono,monospace)}
+#proof-margin .mp-mode{font-size:14px}
+#proof-margin #mp-answer{font-weight:600}
+@media(max-width:415px){#proof-margin .mp-line{grid-template-columns:1fr}}
+</style>
+<h2 id="mp-title">Where did the extra digit come from?</h2>
+<p>The two editions use the same graph. The proof needs its lower estimate to beat its upper estimate, even after setting some mass aside for the count of distinct steps. Move the proposed multiplier, then change the error estimates.</p>
+<div class="mp-select" role="group" aria-label="Comparison estimates">
+<button type="button" aria-pressed="false" data-mode="4">Fourth edition</button>
+<button type="button" aria-pressed="true" data-mode="5">Fifth edition</button>
+<button type="button" aria-pressed="false" data-mode="0">No losses</button>
+</div>
+<label for="mp-number">Multiplier <output id="mp-value" for="mp-number">1.256618</output></label>
+<input type="range" id="mp-number" min="1256606" max="1256622" step="1" value="1256618">
+<div class="mp-scale"><span>1.256606</span><span>1.256622</span></div>
+<div class="mp-line">
+<div>Lower estimate<b id="mp-low"></b></div>
+<div>Upper estimate<b id="mp-high"></b></div>
+</div>
+<p id="mp-answer" role="status"></p>
+<p class="mp-mode" id="mp-explain"></p>
+<p class="mp-mode">The comparison uses the rational upper bound 9.86960441 for π². The two estimates are rounded for display. A failed comparison leaves the proposed multiplier undecided. <a href="read/index.html#statement-7">Read Theorem 7</a>.</p>
+<script>
+(function(){
+ const area=document.querySelector('#proof-margin'), q=id=>area.querySelector('#mp-'+id);
+ const buttons=Array.from(area.querySelectorAll('button[data-mode]'));
+ const settings={
+  '4':[99999n,100000n,1499999n,1500000n,878828000n,'The fourth edition allows a transfer loss of one part in 100,000 and reserves one part in 1,500,000 of the mass.'],
+  '5':[999999999n,1000000000n,999999935n,1000000000n,878826755n,'Longer walks reduce the transfer loss to one part in a billion. The new digit estimate needs only 65 parts in a billion of the mass.'],
+  '0':[1n,1n,1n,1n,878826754n,'This is a hypothetical comparison with the same two coefficients. Taking every loss to zero still leaves a ceiling below 1.256619.']
+ };
+ let mode='5';
+ function draw(){
+  const [a,b,c,d,r,note]=settings[mode], n=BigInt(q('number').value);
+  const l=a*c*27393n*100000000n, s=b*d*4000n*2n*986960441n;
+  const u=n*n*r, t=4000000000000000000000n, margin=l*t-u*s;
+  q('value').value=(Number(n)/1e6).toFixed(6);
+  q('low').textContent=(Number(l)/Number(s)).toFixed(11);
+  q('high').textContent=(Number(u)/Number(t)).toFixed(11);
+  q('answer').textContent=(margin>0n?'Positive margin of ':'The comparison falls short by ')+Math.abs(Number(margin)/Number(s*t)).toFixed(11)+'.';
+  q('answer').style.color=margin>0n?'#07533d':'#8b3720';
+  q('explain').textContent=note;
+ }
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+   mode=btn.dataset.mode;
+   buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
+   draw();
+ }));
+ q('number').addEventListener('input',draw);
+ draw();
+})();
+</script>
+</section>
 <section id="sparse-changes">
 <h2>What changes at a different step?</h2>
 <p>Suppose every finite block of a colouring occurs again arbitrarily late, and its discrepancy is finite at each step. Change a sparse set of signs to raise the maximum lead at step 11 by ten. How much must change elsewhere?</p>

@@ -52,7 +52,7 @@ PAPERS = {
     SPECTRUM: ('66', 'The first binary Reed–Muller weight congruent to two modulo four above five halves of the minimum', '28 December 2026', 'Combinatorics'),
     COVERING: ('65', 'Generalized covering radii of Reed–Muller codes at constant rate', '28 December 2026', 'Combinatorics'),
     INTERPOLATION: ('62', 'Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients', '28 December 2026', 'Combinatorics'),
-    PROGRESSION: ('64', 'A lower bound for arithmetic progression discrepancy at large steps', '28 December 2026', 'Combinatorics'),
+    PROGRESSION: ('64', 'A lower bound for arithmetic progression discrepancy at large steps', '29 December 2026', 'Combinatorics'),
     JACOBI: ('63', 'A sharp index bound for signed Jacobi sums', '28 December 2026', 'Number theory'),
     NIEUWLAND: ('61', 'The minimum Nieuwland number among tetrahedra', '28 December 2026', 'Geometry'),
     STEINER: ('60', 'A sharp matching bound for the Steiner lengths of tetrahedral faces', '25 December 2026', 'Geometry'),
@@ -409,6 +409,7 @@ class Edition:
                             'v2': (11, 16, 4, 5, 11, 9),
                             'v3': (17, 25, 5, 5, 13, 9),
                             'v4': (18, 29, 6, 5, 14, 9),
+                            'v5': (20, 33, 7, 5, 15, 9),
                         }.get(self.source.parent.name, (8, 9, 3, 4, 8, 9))}
             assert counts == expected[self.slug], (self.slug, counts)
             if self.slug in AMSART_PAPERS:

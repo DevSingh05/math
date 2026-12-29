@@ -1,0 +1,500 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={All fixed Gowers norms on the digits of a square-root word}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Uniformity on digit cubes]{All fixed Gowers norms on the digits of a square-root word}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\bbF}{\mathbb F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Hh}{\mathcal H}
+\begin{document}
+\begin{abstract}
+For every fixed prime $p$ and every fixed positive integer $s$,
+words of length $p^k$ obeying square-root progression bounds have
+Gowers $U^s$ norm tending to zero on their base-$p$ digit vectors.
+In particular all sixteen signs on a random binary four-dimensional
+affine cube become independent and fair in the limit. We prove a
+spectral exclusion for successive compact abelian extensions by
+studying equivariant fields of bounded operators. This treats
+correlations with arbitrary finite-alphabet phase tables involving
+boundedly many digits per table, including all cubic interactions.
+The unrestricted discrepancy question remains open.
+\end{abstract}
+\maketitle
+
+\section{Every fixed number of directions}
+
+A complex word $x=(x_0,\dots,x_{N-1})$ is admissible for $C$ if
+$|x_j|\le1$ and
+\[
+       \left|\sum_{j=0}^{l-1}x_{a+jd}\right|\le C\sqrt d
+ \quad(l,d\ge1,\quad 0\le a\le a+(l-1)d<N).
+\]
+All suprema below are uniform in the word for each fixed $C$.
+One may allow any prescribed $o(N)$ cuts into consecutive pieces
+obeying the same condition internally.
+
+\begin{theorem}\label{uniform}
+Fix a prime $p$, write $N=p^k$ and index the word by
+$F:\bbF_p^k\to\C$, giving $F(b)$ the value at the position with
+base-$p$ digits $b$, units digit first. For every fixed $s\ge1$,
+\[
+  \sup_x \|F\|_{U^s(\bbF_p^k)}\longrightarrow0
+                                 \qquad(k\to\infty).
+\]
+Here
+\[
+  \|F\|_{U^s}^{2^s}=\E_{u,h_1,\dots,h_s}
+    \prod_{\omega\in\{0,1\}^s}\mathcal C^{|\omega|}
+      F\left(u+\sum_{j=1}^s\omega_j h_j\right)
+\]
+uses independent uniform vectors, addition in the vector space
+and complex conjugation $\mathcal C$.
+\end{theorem}
+
+The hypothesis uses ordinary addition, including carries. The norm
+uses addition without carries. No rate in $s$ or $k$ is claimed.
+The earlier pair-table argument \cite{pairs} gave $s=3$ and left
+the parity of all sixteen signs in the binary four-dimensional
+case undetermined.
+
+\begin{corollary}\label{patterns}
+For $p=2$, fix $d\ge1$. For any admissible sign words of lengths
+$2^k$, the signs on a uniformly random affine image of $\bbF_2^d$
+converge jointly to independent fair signs. In particular each of
+the $65\,536$ patterns on sixteen vertices has probability
+$2^{-16}+o(1)$ when $d=4$.
+\end{corollary}
+
+\begin{proof}
+Write the map as $u+\sum_j\omega_jh_j$. For each nonempty subset
+of vertices take the product moment of their signs, inserting
+constant functions one on the other vertices. Its absolute value
+is bounded by $\|F\|_{U^d}$ by the Gowers Cauchy--Schwarz inequality.
+Indeed the multilinear cube average is bounded by the product
+of the $U^d$ seminorms of its vertex functions, and all these
+seminorms are at most one here. Fourier inversion on the finite sign
+cube proves the claim. Restricting to injective maps gives the same
+limit since the probability of dependence of the directions is
+$O_d(2^{-k})$.
+\end{proof}
+
+For the more general table result let $m_i\ge2$ be fixed integer
+radices, $M_0=1$, $M_i=\prod_{j<i}m_j$,
+$b_i(n)=\lfloor n/M_i\rfloor\bmod m_i$, and $e(t)=\exp(2\pi i t)$.
+For a fixed integer $q\ge2$ put $A=q^{-1}\Z/\Z\subset\T=\R/\Z$.
+
+\begin{theorem}\label{tables}
+Suppose only finitely many primes divide the radices. Fix an
+integer $r\ge1$. For every $N$ choose any finite collection of
+tables $f_S$ with values in $A$, on sets of digit positions $S$
+of size at most $r$. Then
+\[
+ \sup_{x,(f_S)}\frac1N\left|\sum_{n<N}x_n
+       e\left(-\sum_S f_S(b(n)|_S)\right)\right|
+                          \longrightarrow0 .
+\]
+The tables, their number and their positions may depend arbitrarily
+on the word. No bound on the number of tables using the same pair
+is needed.
+\end{theorem}
+
+This assumes a fixed finite phase group. The earlier result
+\cite{pairs} treats arbitrary circle phases for pairs and for
+certain families of larger sets. Here the key point is that
+the digit calculation produces a succession of group extensions.
+The actual limiting law may be singular relative to the formal
+product of all the coordinate groups. We handle each extension
+with its own conditional measure.
+
+\section{A rigidity lemma for operator fields}
+
+Fix a countable subgroup $\D\subset\T$. A transversal for $\D$
+is a Borel set $E$ whose distinct points never differ by an element
+of $\D$. Fix an atomless probability $\lambda$ carried by such
+an $E$. On $\Hh=L^2(\lambda)$ let $V$ denote multiplication by
+$\zeta(t)=e(t)$, and write $M_f$ for multiplication by $f$.
+The vector one is cyclic for the integer powers of $V$.
+All systems below are invertible probability-preserving systems on standard probability spaces.
+An operator field is weakly measurable and essentially bounded
+in operator norm. Adjoints and products are again measurable,
+by separability and expansion in a countable basis.
+
+Say that an ergodic system $(Y,R)$ has property $(*)$ for $V$ when
+every operator field $B_y$ on $\Hh$ satisfying
+\[
+                     B_{Ry}=V^*B_yV
+\]
+almost everywhere is a fixed multiplication operator. The one-point
+system has $(*)$, since the commutant of $V$ consists of multiplication
+operators. Indeed a commuting operator acts on every Laurent polynomial
+in $\zeta$ by multiplication by its value on the constant one.
+Boundedness and density extend this to all of $L^2(\lambda)$.
+
+Consider an ergodic extension
+\begin{equation}\label{extension}
+        (y,g)\longmapsto(Ry,g+\tau(y))
+                \quad\text{on }Y\times G
+\end{equation}
+with product measure, $G$ compact metrizable abelian with Haar law
+and $\tau$ measurable. Characters of $G$ are written multiplicatively.
+Assume that every eigenvalue of this extension lies in $e(\D)$.
+
+\begin{lemma}\label{twist}
+If $Y$ has $(*)$, $\chi$ is a nontrivial character of $G$ and
+\begin{equation}\label{twisted}
+              B_{Ry}=\chi(\tau(y))V^*B_yV,
+\end{equation}
+then $B_y=0$ almost everywhere.
+\end{lemma}
+\begin{proof}
+The scalar cancels in each of the three products
+\[
+     B_y^*B_y=M_a,\qquad B_yB_y^*=M_b,\qquad B_yVB_y^*=M_c.
+\]
+Thus the displayed equalities with fixed multipliers follow from
+$(*)$, with $a,b\ge0$. Suppress $y$ temporarily. Since $M_a$
+commutes with $V$ we have
+\[
+ M_cM_c^*=BV M_a V^*B^*=B M_a B^*=M_b^2,\qquad
+ M_c B=BV M_a=B M_a V=M_b B V .
+\]
+Set $\phi=c/b$ on $\{b>0\}$ and $\phi=1$ elsewhere. Then
+$|\phi|=1$ and
+\begin{equation}\label{intertwine}
+                         B V=M_\phi B .
+\end{equation}
+In fact the range of $B$ vanishes on $\{b=0\}$ by $BB^*=M_b$,
+so cancellation on $\{b>0\}$ suffices.
+
+Let $u_y=B_y1$, choosing a jointly measurable representative
+$u(y,t)$. For almost every $y$ and all $j\in\Z$,
+\[
+ \int \phi(t)^j |u_y(t)|^2\,d\lambda(t)
+              =\langle B_yV^j1,B_y1\rangle
+              =\int \zeta(t)^j a(t)\,d\lambda(t),
+\]
+using inner products linear in the first argument. By Fourier
+uniqueness the pushforwards under $\phi$ and $\zeta$ of these
+two weighted measures are equal. In particular
+$\phi(t)\in e(E)$ almost everywhere for the measure
+$|u(y,t)|^2\,dy\,d\lambda(t)$, with $dy$ denoting the base law.
+By \eqref{twisted} and \eqref{intertwine},
+\[
+        u(Ry,t)=\chi(\tau(y))\frac{\phi(t)}{\zeta(t)}u(y,t).
+\]
+For almost every $t$ where the section in $y$ has positive
+$L^2$ norm, the function $u(y,t)\overline{\chi(g)}$ is therefore
+a nonzero eigenfunction of \eqref{extension}, of eigenvalue
+$\phi(t)/\zeta(t)$. Since $\phi(t)$ and $\zeta(t)$ belong to
+$e(E)$, the transversal property forces this eigenvalue to be one.
+This contradicts ergodicity because the function has mean zero
+over $g$. So $u=0$, and \eqref{intertwine} and cyclicity force
+$B=0$ almost everywhere.
+\end{proof}
+
+\begin{lemma}\label{induct}
+Property $(*)$ passes from $Y$ to \eqref{extension}.
+\end{lemma}
+\begin{proof}
+For an equivariant field on $Y\times G$, integrate against
+$\overline{\chi(g)}$ in the fibre. These weak operator integrals
+are bounded fields and satisfy \eqref{twisted} with the conjugate
+character, by changing variables. The nonconstant coefficients
+vanish by Lemma~\ref{twist}. The constant coefficient is a fixed
+multiplier by $(*)$ on $Y$. Apply Fourier uniqueness to the
+matrix entries on a countable basis.
+\end{proof}
+
+\section{Revealing the group coordinates one at a time}
+
+Call a tower a finite succession of ergodic extensions of the form
+\eqref{extension}, starting at a point. Assume the eigenvalues of
+the final system lie in $e(\D)$, hence so do those of each factor.
+
+\begin{theorem}\label{exclude}
+Every spectral measure of a tower is purely atomic on any countable
+union of transversals for $\D$.
+\end{theorem}
+\begin{proof}
+If not, project away the atoms and restrict to one transversal
+carrying positive mass. The cyclic spectral theorem then supplies
+an atomless probability $\lambda$ as above and a linear isometry
+$I:\Hh\to L^2(\text{tower})$ with $I(Vh)=(Ih)\circ T$, where
+$T$ is the top transformation. For every successive factor $Y$
+we show that
+\begin{equation}\label{cond}
+          \E[(Ih)\overline{(Ik)}\mid Y]=\langle h,k\rangle
+                            \qquad(h,k\in\Hh).
+\end{equation}
+This holds at a point by isometry. Assume it holds at $Y$ and
+write $Y\times G$ for the next stage. By Lemma~\ref{induct},
+$Y$ has $(*)$. For a nontrivial character $\chi$ of the new
+coordinate $g$ set
+\[
+       \langle B_y h,k\rangle
+          =\E[(Ih)\overline{(Ik)}\,\overline{\chi(g)}\mid Y](y).
+\]
+This indeed defines an operator field of norm at most one.
+Conditional Cauchy--Schwarz and \eqref{cond} give the bound on
+a common conull set for a countable dense rational complex subspace
+stable under $V,V^{-1}$. Extend by continuity, using $L^1$
+convergence of the products for each fixed pair. Conditional
+expectation commutes with the shift, giving
+\[
+       \langle B_{Ry}h,k\rangle
+          =\overline{\chi(\tau(y))}\langle B_yVh,Vk\rangle .
+\]
+Lemma~\ref{twist} forces $B_y=0$. These are exactly the nonconstant
+Fourier coefficients in $g$ of the product conditioned on $Y\times G$.
+Fourier uniqueness for integrable functions and \eqref{cond} give
+the identity one stage higher. At the top, two orthogonal unit
+vectors must each have images of modulus one almost everywhere
+whose pointwise product with conjugation is zero. This is impossible.
+\end{proof}
+
+The proof also gives \eqref{cond} for an isometric copy in any
+further system projecting to the tower. The same argument works
+at a countable increasing inverse limit by martingale convergence.
+For the application we need only finite towers.
+
+\begin{lemma}\label{torsion}
+Fix a finite nonempty set $S$ of primes and put
+$\D=\Z[1/\prod_{p\in S}p]/\Z$. Suppose each fibre group has only
+characters of finite orders supported on $S$. Then all eigenvalues
+of the tower are in $e(\D)$.
+\end{lemma}
+\begin{proof}
+Induct on the stages. For an eigenfunction at the next stage choose
+a nonzero Fourier coefficient $a_\chi(y)$ in the added coordinate.
+If its eigenvalue is $\xi$, then
+$a_\chi(Ry)\chi(\tau(y))=\xi a_\chi(y)$. The modulus is constant
+and positive almost everywhere by ergodicity of the base.
+Raising to the order of $\chi$ gives a base eigenfunction.
+The assertion follows since those orders have prime divisors only
+in $S$.
+\end{proof}
+
+For an almost surely capped stationary sequence $w$ the spectral
+measure $\nu$ at zero is singular to every tower of
+Lemma~\ref{torsion}. Indeed, the squared modulus of a geometric
+sum of length $l$ at $dt$ integrates against $\nu$ to at most
+$C^2 d$. Average in $l$ and apply Fatou to obtain
+\[
+          \int \|dt\|^{-2}\,d\nu(t)\le 2\pi^2 C^2 d,
+\]
+with $\|t\|$ denoting distance to the nearest integer. At a pole
+the average diverges, and otherwise its limit is
+$2/|1-e(dt)|^2$. Atoms are impossible since for each $t$ and
+integer $N$ some $1\le d\le N$ has $\|dt\|\le 1/N$.
+The finite-prime theorem of \cite[Theorem 19.1]{count} now
+puts $\nu$ on a countable union of $\D$-transversals, after
+normalization if nonzero. Apply Theorem~\ref{exclude}. In
+particular in every stationary joining of the sequence with the
+tower, the coordinate at zero is orthogonal to every tower function.
+This extends the use of transversals for a single affine system
+in \cite{labels}. The finite-prime input suffices throughout.
+
+\section{Tables, records and carries}
+
+We recall why ergodic invariant laws of translation extensions
+can be used even if their fibre distributions are not initially
+Haar. Suppose a factor has the coordinates $y,g$, with
+$(y,g)\mapsto(Ry,g+\tau(y))$, for a compact metrizable abelian
+group $G$, under any ergodic invariant probability. Disintegrate
+over $y$, writing $\nu_y$ for the conditional law. Each coefficient
+$\int\chi(g)\,d\nu_y(g)$ has constant modulus by translation and
+base ergodicity. If nonzero, the quotient of $\chi(g)$ by the
+coefficient is invariant, hence equals one since it has conditional
+mean one. Thus all such characters are fixed on the support.
+Let $H$ be the intersection of their kernels. Almost surely
+$\nu_y$ is supported on one coset of $H$, since the dual is
+countable. It is invariant under $H$ by Fourier uniqueness,
+and hence Haar on this coset. Choose a measurable point in the
+support by taking nested refining finite Borel partitions of
+vanishing mesh and choosing successively the first positive-mass
+subcell. The closures determine a support point. Subtract this
+point to obtain product Haar coordinates with fibre $H$ and a new
+translation depending measurably on $y$. In the case $qG=0$
+the same identity holds for $H$.
+
+\begin{proof}[Proof of Theorem~\ref{tables}]
+Pass to a sequence of counterexamples. The normalized correlations
+have a nonzero limit along a subsequence. Missing tables have
+value zero. At the sampled position $n$ store all the digits
+$b=b(n)$ and the following elements of $A$ for every finite
+set $P$ of at most $r$ positions and every assignment $a$ on $P$:
+\[
+          L_{P,a}=\sum_{S\supseteq P} f_S(b^{P=a}|_S).
+\]
+Here $b^{P=a}$ replaces the digits on $P$ by $a$.
+For $P=\varnothing$ this is the entire phase. Though there are
+countably many records, their ranges are fixed finite groups.
+The digits have the odometer dynamics of adding one with carries.
+
+If the changed set of digits is $J$ and the new digits are $b'$,
+then the increment of $L_{P,a}$ is exactly
+\begin{equation}\label{update}
+  \sum_{\substack{\varnothing\ne Q\subseteq J\setminus P\\
+                         |P|+|Q|\le r}}
+    \quad\sum_{R\subseteq Q}(-1)^{|Q|-|R|}
+              L_{P\cup Q,(a,b'|_R,b|_{Q\setminus R})}.
+\end{equation}
+For an individual table containing $P$, take the product of the
+operators given by the identity plus the change in digit $j$ for
+$j\in (J\cap S)\setminus P$. Expanding and subtracting the
+identity gives exactly the terms with $Q\subseteq S$. Sum over
+tables to prove the formula. The increment depends only on the
+clock and on strictly larger records.
+
+Take the empirical law of $b,L$ and the whole sequence
+$w=(x_{n+j})_{j\in\Z}$, extending by zero, with $n$ uniform below
+$N$. A weak subsequential limit exists in the compact product.
+It is stationary for the clock, \eqref{update} and the left shift
+of $w$. Indeed the clock marginal tends to Haar by counting each
+residue. Carries beyond the first $l$ digits have limiting
+probability $1/M_l$. Off these clopen exceptional sets each
+fixed output coordinate is a continuous function of finitely many
+input coordinates. Telescoping the empirical average costs $O(1/N)$
+for each bounded test. Let $l$ tend to infinity after taking the
+limit on finite-coordinate tests. The unique infinite carry is null.
+The system is invertible almost surely by undoing the translations
+in decreasing order of $|P|$. Every fixed internal progression
+constraint holds almost surely in the limit, including with
+$o(N)$ cuts since at fixed step and length the fraction crossing
+cuts or ends tends to zero. Intersect over the countable list
+of constraints.
+
+Pass to ergodic components of the joint law. On almost every one,
+the clock marginal is still Haar, the progression cap holds and
+the record factor is ergodic. Starting with the odometer, reveal
+the sets $P$ in decreasing order of size, adding all records of
+the same size together. Each stage before the reduction to Haar
+is a translation by \eqref{update}. The preceding argument
+replaces each successive fibre law by Haar on a closed subgroup
+of exponent dividing $q$. The clock itself is a compact abelian
+rotation whose character orders divide the $M_j$'s. Thus the
+factor is a tower of Lemma~\ref{torsion}, using all primes of
+$q$ and the radices. On almost every ergodic component the
+correlation of $w_0$ with $e(L_{\varnothing})$ must vanish
+by Theorem~\ref{exclude} and its application above. But the
+integral of $w_0 e(-L_\varnothing)$ is the nonzero limiting
+correlation. This is a contradiction.
+\end{proof}
+
+\section{From tables to arbitrary fixed Gowers norms}
+
+\begin{proof}[Proof of Theorem~\ref{uniform}]
+The case $s=1$ follows from the estimate of the ordinary sum on
+each piece. Let $s\ge2$ and $r=s-1$. By the inverse theorem of
+Tao and Ziegler \cite[Theorem 1.11]{tz}, failure gives a sequence
+with correlations bounded away from zero in modulus against
+$e(P)$, where $P:\bbF_p^k\to\T$ has all $(r+1)$-fold additive
+differences zero. Subtract $P(0)$, which does not change the modulus.
+
+For completeness all the values now belong to $p^{-r}\Z/\Z$.
+Indeed let $D$ be translation by any one vector minus the identity.
+Then $(1+D)^p=1$, and hence $pD$ is a sum of terms of degrees
+at least two in $D$ with integer coefficients. By induction
+$p^rD$ is a sum of terms of degrees at least $r+1$. Apply this to
+$P$ and evaluate at zero. To express $P$ by tables, write each
+input as the sum of its coordinate vectors $v_i$. Expand
+$\prod_i(1+D_{v_i})P$ at zero, where $D_{v_i}$ is the corresponding
+difference. A term indexed by a subset of size at most $r$
+depends only on those digits and takes values in the same group.
+All other terms vanish. Theorem~\ref{tables} with $q=p^r$
+now contradicts the correlation.
+\end{proof}
+
+The same conclusion holds after multiplying the word by arbitrary
+tables of any fixed bounded arity and a fixed common denominator,
+since the two sets of tables can be combined using the larger arity
+and a common multiple of the denominators. The proofs do not
+permit the dimension of the tested cube to grow with the word.
+Even complete independence on random cubes of every fixed dimension
+does not here produce an ordinary arithmetic progression with
+unbounded discrepancy ratio.
+
+The accompanying \texttt{Towers.lean} verifies selected algebraic
+steps in the operator identities and the eigenfunction calculation,
+a finite inclusion--exclusion identity for the changes in a table,
+and the divisibility for powers of a difference. The limiting,
+spectral and inverse theorem arguments are written proofs.
+
+\subsection*{Why fifteen signs did not suffice}
+
+One can make every proper subpattern of a four-dimensional binary
+cube asymptotically fair while the full product stays identically
+one. Here is a comparison that uses no progression hypothesis.
+For $r=3$ or $4$, group $rt$ input digits into $t$ disjoint groups
+of $r$. Use the signing
+\[
+             f_{r,t}(b)=(-1)^{\sum_{j=0}^{t-1}
+                           \prod_{i=1}^{r} b_{rj+i}} ,
+\]
+numbering these input bits from one. Sample a random affine map
+from the sixteen vertices into the input digits. Each digit on
+the vertices is an independent uniform affine form, chosen from
+$32$ possibilities.
+
+For a nonempty set of vertices $A$, its product moment is $c_A^t$,
+where $c_A$ is the same moment for a single group. For $r=3$ the
+simultaneous ones of the three forms make either an empty set or
+an affine subspace of size at least two. Thus the full product
+is always plus. But every pair of distinct vertices is obtainable
+as this set, by three independent affine equations. So for
+nonempty proper $A$ a pair crossing its boundary makes the
+product negative with positive probability. The all-zero forms
+give positive product, so $|c_A|<1$. Fourier inversion now gives
+the uniform limiting law on patterns with an even number of minus
+signs. For $r=4$ every singleton can be obtained instead. Hence
+even the full law tends to uniform. Its full product is negative
+on one group exactly when the four linear parts are independent,
+an event of probability $15\cdot14\cdot12\cdot8/16^4$.
+
+The program \texttt{CubeLaw.py} counts the one-group law on all
+$65\,536$ patterns, takes the Walsh transform, raises each
+coefficient to power $t$ and inverts, using integer arithmetic
+before the final display. It gives both the full variation
+distance from uniform and that after dropping the last vertex.
+These laws are illustrations. Neither family has the required
+progression bound, since even its sum at step one over the
+whole word is $(2^r-2)^t$.
+
+\begin{thebibliography}{9}
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, Section 19,
+including the earlier work of Cinna Davis on rational translates.
+\bibitem{pairs} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/digits/Pairs.pdf}{Can every pair of digits vote on the sign?}
+\bibitem{labels} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/joint/Labels.pdf}{A recurrence obstruction for permuted Fourier coordinates}.
+\bibitem{tz} Terence Tao and Tamar Ziegler,
+\href{https://arxiv.org/abs/1101.1469}{The inverse conjecture for the Gowers norm over finite fields in low characteristic}, Theorem 1.11.
+\end{thebibliography}
+\end{document}

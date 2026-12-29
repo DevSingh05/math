@@ -1,0 +1,540 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={What digit uniformity and sparse prediction allow}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Prediction without small discrepancy]{What digit uniformity and sparse prediction allow}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\begin{abstract}
+There is a zero-entropy law of signs with finite discrepancy at
+every fixed step, arbitrarily high digit uniformity, asymptotically
+orthogonal rows when a group of digits changes, and recovery from
+noisy observations on a single lacunary set. Nevertheless, for all
+but $X^{6/7+o(1)}$ steps $d\le X$, every pattern of $X$ signs has
+its exact fair frequency along the step, giving a progression with
+lead $X$. The construction identifies a limitation of these tests
+for the square-root case of Erd\H{o}s problem 177.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+For a two-sided signing $x$ put
+\[
+ D_x(d)=\sup_{a\in\Z,\ l\ge1}
+        \left|\sum_{j=0}^{l-1} x_{a+jd}\right|.
+\]
+Can one have $D_x(d)\le C\sqrt d$ for all positive integers $d$?
+Several necessary conditions look difficult to reconcile. On some
+sets the signs must behave as if they were independent, while on
+others very few observations suffice to predict all the signs.
+We show that those particular requirements coexist even with a
+separate finite bound at each fixed step and a small set of possible
+words. The size of the finite bounds matters.
+
+\begin{theorem}\label{main}
+There is a stationary law of two-sided signs with the following
+properties. The constants in (i) are uniform over the support.
+The frequency and digit conclusions hold simultaneously almost
+surely for the nonnegative half of the signing. In (ii)--(iv)
+one can start the length-$N$ observation at any index of absolute
+value at most $\exp(\sqrt N)$, with uniform convergence. Digit
+positions are reckoned from the start of the observation.
+\begin{enumerate}
+\item $D_x(d)\le\exp(O(d))$ for all $d$.
+The number of words of length $N$ in the support is at most
+$\exp(O(N^{61/64}))$.
+\item For every sufficiently large integer $X$, all but
+$X^{6/7+o(1)}$ steps $d\le X$ satisfy, for \emph{every}
+$w\in\{-1,1\}^X$,
+\[
+ \lim_{N\to\infty}\frac1N
+  \#\{0\le a<N:(x_{a+jd})_{0\le j<X}=w\}=2^{-X}.
+\]
+In particular $D_x(d)\ge X$ at these steps, also on the
+nonnegative half.
+\item For every fixed prime $p$ and every fixed $s\ge1$, the
+Gowers $U^s$ norm of the first $p^k$ signs as a function of their
+base-$p$ digit vectors tends to zero. The same signing has
+vanishing correlation with every bounded-order version of the
+digit phase rules in \cite{pairs}. More precisely, for any
+fixed mixed radices and any fixed $r$, take finitely many arbitrary
+unit complex tables, each depending on at most $r$ digit positions.
+The normalized correlation with the product tends to zero uniformly
+in all the tables and their positions. One may even allow tables
+from a fixed collection of finite sets in which each set of $r$
+positions is contained in only finitely many members.
+\item For each fixed $m,L\ge2$ and all sufficiently large $n$,
+put $M=m^n$. Arrange the signs in columns
+$(x_{u+bLM+r+aM})_{0\le a<L}$ for $0\le r<M$ and all full
+blocks of length $LM$ at offset $u$, as in \cite{digits}.
+For every offset, the Gram matrix of the $L$ rows divided by
+the number of columns tends to the identity as the prefix length
+tends to infinity.
+\item There is a sequence of positive indices $t_j$ with
+$t_{j+1}/t_j\to\infty$ from whose every tail all signs can be
+linearly recovered in mean square. This still holds if the
+observations are $x_{t_j}+Z_{t_j}$ with
+\begin{equation}\label{noise}
+      \E\left|\sum_i c_i Z_i\right|^2\le V\sum_i |c_i|^2
+\end{equation}
+for every finite coefficient vector and some finite $V$.
+The same coefficients work for every such noise law. For each
+fixed nontrivial integer linear equation on distinct indices,
+even with a constant term, some tail contains no solution.
+\end{enumerate}
+\end{theorem}
+
+We also give a finite version of the sampling property below.
+All sixteen signs on a random affine four-dimensional binary cube
+are asymptotically fair and independent. The same independence
+holds on any fixed configuration
+of distinct points over $\mathbb F_p$ for each prime $p$.
+The theorem does not give an example satisfying the square-root
+bound or all its known consequences. The last section shows precisely
+how badly this model fails a separate spectral test.
+
+\section{Choosing place values}
+
+Let $M_0=1$ and recursively choose positive integers
+\[
+              T_j=B_jM_j,\qquad M_{j+1}=2R_j T_j .
+\]
+Take $R_0=1$ and $B_0$ sufficiently large. For $j\ge1$ choose
+\begin{equation}\label{growth}
+ R_j=M_j^3,\qquad M_j^4\le B_j\le 2M_j^4 .
+\end{equation}
+Here $M_j$ is a place value. In the description of (iv)
+the unrelated test step was denoted by $M$.
+
+We impose three requirements on $B_j$. First every positive
+$d\le (\log M_j)/20$ divides $B_j$, with natural logarithms.
+Also require $q_j=2^{\lceil2\log_2 M_j\rceil}$ to divide $B_j$.
+Finally for $2\le m\le j$, $1\le h\le j$, $n\ge0$ and
+$1\le l\le 2R_j$ we require
+\begin{equation}\label{avoid}
+                     |h m^n-l B_j M_j|\ge M_j .
+\end{equation}
+These choices are possible. The least common multiple of the
+integers through $u$ is at most $2^{4u}$ for $u\ge1$.
+Indeed, up to the next power of two use
+$\operatorname{lcm}(1,\ldots,2v)\mid
+\operatorname{lcm}(1,\ldots,v)\binom{2v}{v}$, which follows by
+examining the prime powers in $(v,2v]$. Thus the required multiple
+for the small divisors is at most $M_j^{1/5}$. Including $q_j$
+still leaves $\gg M_j^{9/5}$ choices. There are
+$O(j^2\log M_j)$ relevant triples $m,h,n$ in \eqref{avoid},
+since a violation gives $h m^n=O(M_j^8)$. For each triple
+the integer $l B_j$ lies within distance strictly less than one
+of $hm^n/M_j$, so has at most two possible values. Each positive
+such value has $M_j^{o(1)}$ divisors by the elementary divisor
+bound recalled in Section 4. This bounds the number of excluded
+choices of $B_j$ per triple. The choices therefore exist on making
+$B_0$ large, since $M_{j+1}\ge M_j^8$.
+
+\section{The law}
+
+Let $z$ be a uniform point of the inverse limit of the cyclic
+groups of orders $M_j$. Its independent digits $b_j(z)$ are uniform
+on $[0,2R_j B_j)\cap\Z$. Write
+\[
+ a_j(z)=b_j(z)\bmod B_j,\quad
+ c_j(z)=\lfloor b_j(z)/B_j\rfloor,\quad
+ A(z)=(a_0(z),a_1(z),\ldots).
+\]
+Conditional on $z$, assign independent fair signs $\xi$ to the
+countable list of distinct labels $A(z+n)$, $n\in\Z$, using the
+same sign at identical labels. Define
+\begin{equation}\label{model}
+ X_n=\xi_{A(z+n)}
+       (-1)^{\sum_j(c_j(z+n)-c_j(z))}.
+\end{equation}
+The sum is finite almost surely simultaneously for every $n$,
+since a carry past digit $j-1$ has probability at most $|n|/M_j$
+for fixed $n$. The conditional randomization is measurable, for
+example by assigning signs on first occurrence in a fixed
+enumeration of $\Z$. Translation of all indices translates the
+uniform phase and merely changes a common sign in the conditional
+law. Thus the law is stationary.
+
+A block of length $M_{j+1}$ starting at a position where the
+phase is zero modulo $M_{j+1}$ consists of $2R_j$ consecutive
+copies of one word of length $T_j$, with signs alternating
+between copies. The lower digits repeat and $c_j$ increases by
+one on moving to the next copy.
+
+Given $d$, take the first $j\ge1$ with $d\le(\log M_j)/20$.
+Then $d\mid T_j$. All complete blocks of length $M_{j+1}$ at
+the indicated phase boundaries sum to zero on each residue modulo
+$d$. The two partial blocks cost at most $2 M_{j+1}$, which is
+$\exp(O(d))$ by minimality of $j$ and \eqref{growth}.
+This holds for all finite progressions and passes to the
+support, as every violation is open.
+
+For $M_j\le N<M_{j+1}$ and $j\ge2$, an $N$-block is specified
+by the offset modulo $M_j$ and one word of length $T_{j-1}$
+per intersected $M_j$-block. The logarithm of the number of
+possibilities is therefore
+\[
+       O(\log M_j+(N/M_j+2)T_{j-1})
+          =O(\log N+N/R_{j-1})=O(N^{61/64}),
+\]
+since $N<4M_j^8\le 4^9M_{j-1}^{64}$.
+This proves (i) and zero topological entropy.
+\section{When can two labels agree?}
+
+Let $\Delta$ be the set of positive integers $d$ for which
+$A(z+d)=A(z)$ is possible at some phase. For any $d<M_{j+1}$
+the digits at levels $j+1$ and above do not change unless there
+is a carry into digit $j+1$. Such a carry changes $a_{j+1}$
+since $B_{j+1}\ge2$. Thus every such $d\in\Delta$ has the form
+\begin{equation}\label{sumset}
+           d=\sum_{i=0}^{j} l_i T_i,\qquad |l_i|<2R_i.
+\end{equation}
+The contribution below digit $j$ is a difference of two numbers
+in $[0,M_j)$ and hence has magnitude less than $M_j$.
+If $M_j\le d<M_{j+1}$ then $1\le l_j<2R_j$. In particular
+\eqref{avoid} implies that for every fixed $h\ge1$, $m\ge2$,
+\begin{equation}\label{nocollision}
+                   hm^n\notin\Delta\quad\text{for all large }n .
+\end{equation}
+
+For $M_j\le Y<M_{j+1}$ the number of lower lists in
+\eqref{sumset} is at most
+\[
+  \prod_{i<j}4R_i\le M_j^{3/7+o(1)} ,
+\]
+by $M_{i+1}\ge M_i^8$ and summing the resulting geometric series
+of logarithms. The top coefficient has $O(1+Y/M_j^5)$ choices.
+Using $M_j\le Y<4M_j^8$ now gives
+\begin{equation}\label{few}
+                        |\Delta\cap[1,Y]|\le Y^{3/7+o(1)} .
+\end{equation}
+A length-$X$ progression can have a repeated label only when
+$ld\in\Delta$ for some $1\le l<X$. For $d\le X$, each such
+product through $X^2$ has $X^{o(1)}$ divisors, giving the
+$X^{6/7+o(1)}$ exceptional count. Here we use the elementary
+divisor bound, obtained for each $\epsilon>0$ by bounding
+$k+1\le p^{\epsilon k}$ at all sufficiently large primes and
+absorbing a constant at each of the remaining primes.
+
+\section{Averaging independent signs that are reused}
+
+In every interval of length $N$, each particular label occurs
+at most $N^{3/7+o(1)}$ times, uniformly in the phase. Indeed the distances
+from its first occurrence in the interval to the others lie
+in $\Delta$, so this follows from~\eqref{few}.
+
+We use the following elementary concentration observation. If
+a real statistic of the independent labels changes by at most
+$c_i$ when label $i$ is flipped, its conditional variance is at
+most $\sum_i c_i^2$. Indeed the martingale of the statistic as
+the signs are revealed has orthogonal increments bounded by the
+corresponding $c_i$. Moreover these increments are conditionally
+fair signs times a number of magnitude at most $c_i$. By
+$\cosh t\le\exp(t^2/2)$ and iteration the probability of
+deviation above $v$ in absolute value is at most
+$2\exp(-v^2/(2\sum_i c_i^2))$, using Markov at
+$\pm v/(\sum_i c_i^2)$. Constant statistics cause no error.
+
+Fix any finite list of integer offsets, and take the mean of
+any fixed function of the corresponding signs in $[-1,1]$
+over starts $b+u j$, $0\le j<N$, with $u\ge1$ fixed.
+If $w_i$ is the number of times label $i$ occurs in this whole
+list of readings, counting multiplicity, the variation under
+one flip is at most $2w_i/N$. Here $\sum_i w_i=O(N)$ and
+$\max_i w_i\le N^{3/7+o(1)}$ by the interval estimate.
+The sum of squares of the variations is at most $N^{-4/7+o(1)}$.
+For a threshold $N^{-1/50}$ the deviation probability is at most
+$2\exp(-N^{4/7-1/25+o(1)})$. Since $4/7-1/25>1/2$,
+Borel--Cantelli gives almost sure convergence of the difference
+from the conditional mean to zero uniformly over
+$|b|\le\exp(N^{13/25})$. Here $13/25$ is strictly between
+$1/2$ and $4/7-1/25$. This extra room absorbs changes from sample
+count to window length by a fixed factor. This works simultaneously
+for all integer offsets and progressions of starts and all
+indicators of sign patterns, by countability.
+
+Outside the exceptional steps of Section 4 the conditional
+probability of every $X$-sign pattern is $2^{-X}$ at every start,
+which proves (ii). In fact for (iv), by~\eqref{nocollision},
+there are no repeated labels in any of the displayed columns
+once $n$ is large enough. For each fixed offset $u$ and $r$,
+apply the preceding observation to starts spaced by $LM$.
+It follows that all $2^L$ column patterns have limiting frequency
+$2^{-L}$, proving more than the Gram matrix claim.
+
+\section{Digit uniformity}
+
+First fix $p$ prime and put $N=p^k$. Identify $N$ successive
+sites with $\mathbb F_p^k$ by their digits. Send $r$ distinct
+points of a finite-dimensional space over $\mathbb F_p$ into
+these sites by a uniform affine map. We even allow
+$r\le(\log_2 N)/100$. Any two distinct formal points give
+independent uniform sites, so the probability of a label collision
+over the maps is at most $r^2 N^{-4/7+o(1)}$. With no such collision,
+the signs of the images are conditionally independent and fair
+under the randomization of the labels.
+
+For each pattern let the statistic be its probability over the
+affine maps given the word. Flipping a label occurring $w_i$ times
+in the observed interval changes this by at most $r w_i/N$, by
+the union bound over the $r$ images, each marginally uniform.
+The sum of squares of these variations is at most $N^{-4/7+o(1)}$.
+Apply the preceding concentration estimate to all patterns, all
+starting indices of magnitude at most $\exp(\sqrt N)$ and all
+configurations of at most $(\log_2 N)/100$ points. There are at
+most $\exp(O_p((\log N)^2))$ choices of patterns and configurations,
+since we can restrict to the affine span of at most $r$ points,
+of dimension at most $r-1$. Restriction of a uniform affine map
+to that span remains uniform. The union bound is still summable.
+By Borel--Cantelli, eventually the pattern probabilities differ
+from $2^{-r}$ by at most $N^{-1/50}+r^2 N^{-4/7+o(1)}$.
+Even after summing over the $2^r$ patterns this tends to zero.
+
+In particular the signed product on a random affine $s$-cube
+has mean tending to zero for every fixed $s\ge1$. This is exactly
+the $2^s$th power of the Gowers norm, since the signs are real.
+Countability allows all $p,s$ simultaneously.
+
+\subsection*{Tables of any fixed order}
+
+The table test needs an argument that permits arbitrary radix
+sequences, even ones chosen after seeing the infinite signing.
+Take any fixed $r\ge1$ and integers
+$1=P_0\mid P_1\mid\cdots\mid P_r\mid R$. Write
+$m_i'=P_i/P_{i-1}$. Fix $0\le h<R/P_r$ and form the arrays
+\[
+       x(u_1,\ldots,u_r,k)
+          =X_{v+\sum_{i=1}^r P_{i-1}u_i+P_r h+Rk},
+      \qquad 0\le u_i<m_i',\quad 0\le k<K .
+\]
+Here $v$ is the start of the observation. For any product $F$
+of functions bounded by one in modulus, each missing at least
+one of the $r+1$ variables, repeated Cauchy--Schwarz gives
+\begin{align*}
+ \left|\E_{u,k} x(u,k) F(u,k)\right|^{2^{r+1}}
+ \le \E_{u^0,u^1}\left|\E_k
+     \prod_{\omega\in\{0,1\}^r}
+         x(u_1^{\omega_1},\ldots,u_r^{\omega_r},k)\right|^2 .
+\end{align*}
+All averages are uniform. Indeed group the factors by a missing
+variable, choosing one if several are missing. First average
+in $u_1$, then apply Cauchy--Schwarz in the other variables,
+removing the factors missing $u_1$. Expand the resulting square
+with two independent copies of $u_1$. Repeat in $u_2,\dots,u_r$
+and finally in $k$. Complex conjugation has no effect on the
+signs.
+
+For each fixed choice of the integer parameters and each pair
+$u^0,u^1$, the inner average differs by $o(1)$ from its
+conditional mean as $K\to\infty$ by Section 5, uniformly for
+$|v|\le\exp(\sqrt{R(K+1)})$ at fixed $R$.
+At each $k$ the conditional expectation of the product vanishes
+unless a pair of labels agrees. For two distinct formal vertices
+choose $i$ where their bits differ and condition on every variable
+except the second vertex's copy of $u_i$. Its site then has
+$m_i'$ possibilities in an interval of length $P_i$. The
+frequency bound of Section 5 gives collision probability at most
+$O(P_i^{1/2}/m_i')=O(P_{i-1}P_i^{-1/2})$. Jensen's inequality
+and the union bound give the limiting upper bound
+\[
+                        O_r\left(\sum_{i=1}^r P_{i-1}P_i^{-1/2}\right)
+\]
+on the displayed power of the correlation. This holds
+simultaneously for all the countably many integer choices.
+
+Now fix any mixed radix sequence as in \cite{pairs}. Let the
+allowed digit sets form a fixed collection of finite subsets such
+that each set of $r$ distinct positions belongs to finitely many
+members of the collection. Choose the place values $P_i$ in
+order, taking each sufficiently large compared to its predecessor.
+Only finitely many allowed tables can meet every one of these
+$r$ groups, since there are only finitely many ways to choose
+one digit in each. Take a place value $R$ beyond all the digits
+in those tables. For fixed intermediate digits $h$, each table
+now misses at least one group among $u_1,\ldots,u_r,k$.
+Thus the bound applies to every product of unit phases on the
+tables. Average over $h$ and discard an incomplete last block,
+at cost $O(R/N)$. Taking each $P_{i-1}P_i^{-1/2}$ arbitrarily
+small proves (iii) on one common event. It does not require
+countably many choices of radix sequences or collections.
+
+\section{Sparse prediction}
+
+For each integer $k$ assign infinitely many positive stages $j$ to
+it by choosing a deterministic sequence $k_j$ taking every integer
+infinitely often with $|k_j|\le j$. Put $t_j=2 T_j+k_j$, omitting
+a fixed initial segment if necessary. The ratio $t_{j+1}/t_j$
+tends to infinity by~\eqref{growth}. Thus for every fixed
+integer linear equation with nonzero coefficients a tail admits
+no solution on distinct indices. Indeed in any such solution the
+largest term eventually exceeds the sum of the absolute values
+of all other terms and the constant.
+
+For every $j$ the two signs $X_{t_j}$ and $X_{k_j}$ agree
+except with probability at most $1/R_j$, because translation by
+$2T_j$ preserves the sign within any aligned $M_{j+1}$-block.
+The exceptions are summable. For a fixed target $k$, take means
+of arbitrarily many observations at late stages assigned to $k$.
+The true sign errors tend to zero in mean square by Jensen's
+inequality, and the mean square of the noise average is at most
+$V$ divided by the number of observations by~\eqref{noise}.
+This proves (v).
+
+\begin{theorem}\label{finite}
+There is an absolute $b>0$ such that for every sufficiently large
+$N$ a deterministic set $P_N\subset[0,N)\cap\Z$ of size at most
+$N^{1-b}$, gaps at least $N^b$ and with no three distinct terms
+in progression permits the following recovery. Given the values
+of any length-$N$ word $x$ in the support plus noise satisfying
+\eqref{noise} with $V=N^b$, fixed linear estimators obey
+\[
+           \frac1N\sum_{k<N}\E|\widetilde x_k-x_k|^2
+                                           \ll N^{-b}.
+\]
+One set and one family of estimators work simultaneously for
+every such word. The set may be required to avoid any fixed finite
+list of equations in the two classes of \cite[Section 1]{sparse}.
+\end{theorem}
+
+\begin{proof}
+Use the thinning lemma of \cite[Section 3]{sparse} with a sufficiently
+small fixed $0<b<1/1000$. We recall exactly what is needed.
+For $N$ sufficiently large it provides nonnegative weights
+$w_n\le N^{3b}$ with
+\[
+      \E\left|\sum_n(w_n-1)c_n\right|^2
+                                  \le N^{6b}\sum_n|c_n|^2
+\]
+for arbitrary fixed coefficients. With probability tending to
+one, their support has all the stated size, spacing and arithmetic
+properties. The construction there is on $[1,N]$. To retain the
+inhomogeneous exclusions on $[0,N)$ one can instead use it through
+$N-1$ with the same bound parameter $N$ and ignore site zero.
+This entails no change in the variance bound for vectors
+supported on $[1,N)$.
+
+Take $M_j\le N<M_{j+1}$ and put $m=\lfloor N^{1/50}\rfloor$,
+$T=T_{j-1}$. At each target $k$ use the $m$ readings
+$k+2Ti$ for $1\le i\le m$, choosing instead $k-2Ti$ if necessary
+to stay inside $[1,N)$. This is possible since
+$2mT/M_j=m/R_{j-1}\ll N^{1/50-3/64}$.
+The probability that their total weight falls below $m/2$ is
+at most $4N^{6b}/m$ by the variance bound. Hence we can fix
+one realization with a suitable support on which only
+$O(N^{6b}/m)$ of the targets as a fraction have this deficiency,
+by Markov's inequality. Use zero there. At the remaining targets
+average the sampled readings in the list without weights. There
+are at least $m/(2N^{3b})$ of them, so the mean squared noise
+cost is at most $2N^{4b}/m$. Every word in the support has an
+alignment into alternating blocks as in Section 3. Outside the
+$O(2mT/M_j)$ fraction of targets whose lists can cross a boundary
+of this alignment, all readings in a list have the right sign
+before noise. At the others the noiseless error is at most two.
+Combining proves the bound.
+\end{proof}
+
+The repeated blocks giving these predictions are also the source
+of very large leads. Already a step of $2T_j$ gives a constant
+progression of $R_j$ terms, with
+$R_j/\sqrt{2T_j}\gg\sqrt{M_j}$. Part (ii) shows that large
+discrepancy is much more widespread. Thus replacing the square-root
+cap by the combination of digit uniformity, small complexity,
+finite discrepancy at each step and sparse prediction would lose
+essential information.
+
+\section{A condition the model fails}
+
+There is a particularly strong failure of the rational translation
+test from \cite[Section 19]{count}, building on work of Cinna
+Davis. Write $\sigma$ for the coordinate spectral probability with
+Fourier coefficients $\E X_0 X_n$. Put
+$q_j=2^{\lceil2\log_2 M_j\rceil}$. Then
+\begin{equation}\label{rigid}
+         \|\sigma(\,\cdot+1/q_j)-\sigma\|_{\rm TV}
+                     \le 4\pi M_j/q_j\longrightarrow0.
+\end{equation}
+Thus even a single Borel set meeting each orbit of the dyadic
+translations in at most one point has zero measure under $\sigma$.
+Indeed its translates by the distinct $1/q_j$ are disjoint,
+while their measures tend to the measure of the set. A stationary
+sign law with a pointwise square-root bound would instead give full
+mass to a countable union of such sets by \cite[Theorem 19.1]{count}
+and the geometric sum estimate. Accordingly the model shows a
+limitation of digit and prediction tests, while leaving the
+spectral separation condition available for a contradiction.
+
+To prove~\eqref{rigid}, put $e(t)=\exp(2\pi i t)$ and
+\[
+ F_i(t)=(2R_i)^{-1/2}\sum_{b=0}^{2R_i-1}(-1)^b e(bT_i t),
+                 \qquad P_j=\prod_{i<j}F_i .
+\]
+We first have $|P_j|^2dt\to\sigma$ weakly as $j\to\infty$.
+In fact all frequencies of $P_j$ are distinct, in $[0,M_j)$,
+by mixed radix uniqueness. Its squared modulus integrates to one.
+For a fixed $0\le n<M_j$ the Fourier coefficient at $n$ of
+$|P_j|^2$ equals $\E X_0 X_n$. The latter expectation is the
+average of the signed label coincidences over the $M_j$ initial
+residues. Any carry to level $j$ would change $a_j$. Without
+that carry a coincidence means that all the $a_i$, $i<j$,
+are the same for the two residues. Write those residues as
+$\sum_{i<j}(a_i M_i+c_i T_i)$ and
+$\sum_{i<j}(a_i M_i+c'_i T_i)$. Their difference is $n$ exactly
+when $\sum_{i<j}(c'_i-c_i)T_i=n$, and their sign product is
+$(-1)^{\sum_{i<j}(c'_i-c_i)}$. Each pair of $c$ lists has
+$\prod_{i<j}B_i$ free choices of the common $a$ list. Division
+by $M_j$ gives exactly the Fourier expansion asserted.
+
+For fixed $j\ge1$ pass to any weak limit $\nu_j$ of
+$\prod_{i=j}^{l-1}|F_i|^2dt$ as $l\to\infty$. The same uniqueness
+gives a probability measure, invariant under translation by $1/q_j$
+since $q_j$ divides every $T_i$ for $i\ge j$. Thus
+$\sigma=|P_j|^2\nu_j$. The frequencies in $[0,M_j)$ remain
+orthonormal in $L^2(\nu_j)$ since $q_j\ge M_j$ and every nonzero
+difference is smaller than $q_j$. Consequently
+\[
+      \|P_j(\cdot+1/q_j)-P_j\|_{L^2(\nu_j)}
+                         \le 2\pi M_j/q_j .
+\]
+Both polynomials have norm one. The difference of squares
+and Cauchy--Schwarz give~\eqref{rigid}.
+
+\begin{thebibliography}{9}
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, Section 19, including the earlier contributions of Cinna Davis.
+\bibitem{pairs} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/digits/Pairs.pdf}{Can every pair of digits vote on the sign?}, 2026.
+\bibitem{digits} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/digits/Digits.pdf}{What happens when a group of digits changes?}, 2026.
+\bibitem{sparse} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/digits/SparseRead.pdf}{Reconstructing signs from a sparse set without progressions}, 2026.
+\end{thebibliography}
+\end{document}

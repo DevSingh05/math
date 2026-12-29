@@ -1,0 +1,470 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={What a tower of compact groups can learn from the signs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Compact towers]{What a tower of compact groups can learn from the signs}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\e}{\mathrm e}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\begin{abstract}
+We extend the operator argument for abelian towers to arbitrary
+compact homogeneous spaces and countable ordinal heights. In an
+ergodic distal system, the continuous part of every spectral measure
+vanishes on a transversal for its eigenvalue group. We give the
+conditional version as well. A sign process with square-root bounds
+in mean square has fair signs conditional on an entire distal observer
+with only rational eigenvalues. A list of fewer than order $\sqrt n$
+guesses chosen by this observer has vanishing chance of predicting
+$n$ signs at a fixed advantage. The new step replaces a scalar
+normalizer by a finite-rank Gram matrix of translates and recovers an
+eigenfunction from each atom of the resulting moment problem.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Write $e(t)=\exp(2\pi i t)$ on $\T=\R/\Z$. All probability spaces
+are standard, and the transformations are invertible and preserve
+the probability measure. Let $\D$ be a countable subgroup of $\T$.
+A transversal for $\D$ is a Borel subset of $\T$ with no two distinct
+points differing by an element of $\D$.
+
+We use the tower definition of a distal system, starting with a point
+and taking compact homogeneous extensions at successor stages and
+increasing inverse limits at limit stages, up to a countable ordinal.
+Specifically, each extension of $(Y,R)$ has the form
+\begin{equation}\label{ext}
+                 (y,z)\mapsto(Ry,\tau(y)z)
+                   \qquad(z\in K/L)
+\end{equation}
+for $K$ a compact metrizable group, $L$ a closed subgroup and
+$\tau:Y\to K$ measurable. Use the product with the invariant
+probability on $K/L$. We need no commutativity. For the relation
+to measurable homogeneous extensions see \cite[Theorem 1.6]{jt}.
+
+\begin{theorem}\label{main}
+Let $(X,T)$ be ergodic and distal, with eigenvalues in $e(\D)$.
+Then the restriction of every spectral measure on $X$ to a countable
+union of transversals for $\D$ is purely atomic.
+
+More generally let $(\Omega,S)$ be any extension of $X$. If $v$
+has atomless spectral measure carried by a single transversal,
+and $f,g$ are in the closed linear span of all its integer translates,
+then
+\begin{equation}\label{cond}
+               \E[f\overline g\mid X]=\langle f,g\rangle .
+\end{equation}
+\end{theorem}
+
+Here the inner product is linear in its first argument.
+The abelian case and the single-operator argument are in
+\cite{towers}, following the earlier odometer argument of \cite{labels}. The point of allowing a compact group such as
+a noncommutative finite permutation group is that its modes can mix
+under a unitary matrix. The conditional statement controls the
+quality of predictions even with the whole record of the observer.
+
+\section{A matrix of operators}
+
+Normalize the nonzero spectral measure of $v$ to a probability
+$\lambda$ on a transversal $E$ and let $\Hh=L^2(\lambda)$.
+Let $V$ act by multiplication by $\zeta(t)=e(t)$, and write
+$M_a$ for multiplication by $a$. Say a factor $(Y,R)$ has
+property $(*)$ if every essentially uniformly bounded weakly
+measurable operator field on $\Hh$ with
+\[
+                          B_{Ry}=V^* B_y V
+\]
+is a fixed multiplication operator almost everywhere.
+The point has this property since a commuting operator acts on
+Laurent polynomials in $\zeta$ by multiplication by its value at
+one. By density and boundedness this holds on the entire space.
+Operator products are measurable by separability, using a
+countable orthonormal basis.
+
+Fix a step~\eqref{ext}, with $Y$ satisfying $(*)$. Choose a
+column $a(z)$ of $d$ orthonormal functions on the fibre, orthogonal
+to constants, transforming by unitary matrices:
+\[
+                        a(\tau(y)z)=W(y)a(z).
+\]
+Such columns of bounded continuous functions together with constants
+have uniformly dense linear span in $C(K/L)$, by Peter--Weyl on
+$K$ followed by averaging on the right over $L$ and splitting
+the resulting finite-dimensional invariant spaces.
+\begin{lemma}\label{twist}
+Assume~\eqref{ext} is ergodic with eigenvalues in $e(\D)$.
+Suppose $B_1(y),\ldots,B_d(y)$ are bounded measurable operator
+fields with
+\[
+            B_i(Ry)=\sum_{l=1}^d W_{il}(y)V^*B_l(y)V .
+\]
+Then all the fields vanish almost everywhere.
+\end{lemma}
+
+\begin{proof}
+For every bounded measurable $r$ on the circle, unitarity and
+commutation of $M_r$ with $V$ show that
+\[
+                  \sum_i B_i(y)^*M_r B_i(y)
+\]
+is equivariant and hence a fixed multiplication operator.
+Use the vectors
+\[
+          u_j(y,t)=\big((B_i(y)V^j1)(t)\big)_{i=1}^d,
+                             \qquad j\in\Z .
+\]
+Choose jointly measurable representatives, possible by strong
+measurability of the individual $L^2$ vectors.
+The Gram matrix of the $u_j$ at almost every $(y,t)$ is independent
+of $y$ and Toeplitz:
+\begin{equation}\label{gram}
+                \langle u_j(y,t),u_k(y,t)\rangle=g_{j-k}(t).
+\end{equation}
+Indeed integration in $t$ against $r$ gives the matrix element of
+the displayed multiplier on the pair $(V^j1,V^k1)$, independent
+of $y$ and depending only on $j-k$. Take countably many tests
+$e(nt)$ and use Fourier uniqueness in $L^1$. One can take $g_j$
+to be the integral in $y$ of $\langle u_j,u_0\rangle$.
+
+In particular the matrix has rank at most $d$ at almost every $t$.
+Thus for such $t$ there is a unique finite positive measure $\rho_t$
+on the unit circle with at most $d$ atoms such that
+\[
+                  g_j(t)=\int w^j\,d\rho_t(w).
+\]
+In fact pick any good $y$ for this $t$. The shift $u_j\mapsto u_{j+1}$
+extends to a unitary on their finite-dimensional span by
+\eqref{gram}. Take the spectral measure of $u_0$ for this unitary.
+Fourier uniqueness proves independence of the choice of $y$.
+The measures form a measurable family by their moments, uniform
+approximation by Laurent polynomials and the monotone class theorem.
+
+Let $M_b$ be the multiplier obtained with $r=1$. By~\eqref{gram},
+\[
+         \int \rho_t\,d\lambda(t)=\zeta_*(b\lambda)
+\]
+as finite positive measures, since both sides have the same moments.
+It follows that for almost every $t$ all atoms of $\rho_t$ belong to
+$e(E)$. Also $t\in E$ almost surely.
+
+Fix such a $t$ for which all the identities hold for almost every
+$y$, and suppose $w$ is an atom. Keep this $t$ and this $w$ fixed.
+The vector
+\[
+       u(y)=\lim_{J\to\infty}J^{-1}\sum_{j=0}^{J-1}
+                                       w^{-j}u_j(y,t)
+\]
+exists almost everywhere in $y$ by the unitary description. Its
+squared norm is $\rho_t(\{w\})>0$. By the field equation,
+\[
+      u_j(Ry,t)=\overline{\zeta(t)} W(y)u_{j+1}(y,t),
+ \qquad
+      u(Ry)=w\overline{\zeta(t)} W(y)u(y).
+\]
+Consequently $\langle u(y),a(z)\rangle$ is a nonzero eigenfunction
+on the extension, of eigenvalue $w/\zeta(t)$. Both phases belong
+to $e(E)$, so the transversal condition forces the eigenvalue to
+be one. This is impossible since the function has zero fibre mean
+and the extension is ergodic. We conclude that $\rho_t=0$ almost
+everywhere. By~\eqref{gram} every $u_j$ vanishes, and the cyclicity
+of one for $V$ proves the lemma.
+\end{proof}
+
+\section{Induction through the tower}
+
+First $(*)$ passes to the extension~\eqref{ext}. Given an
+equivariant field $B(y,z)$ on that extension, integrate it
+against $a_i(z)$ in the fibre. The weak integrals satisfy the
+lemma's matrix equation by the change of variables $z'=\tau(y)z$.
+All nonconstant coefficients vanish. The constant coefficient
+is a fixed multiplier by $(*)$ on $Y$. Apply density on the fibre
+to each matrix entry in a countable orthonormal basis.
+At an increasing limit, take conditional expectations of matrix
+entries on successive factors in a countable cofinal sequence.
+These define bounded equivariant fields by linearity and the
+uniform bound, checked on a countable dense subspace. Each is a
+constant field, equal to the unconditional mean. By martingale
+convergence the limit field is that same multiplier.
+Thus $(*)$ holds at every stage.
+
+To prove~\eqref{cond}, use the cyclic spectral theorem to write
+the span in question as the range of an isometry
+$I:\Hh\to L^2(\Omega)$ satisfying $I(Vh)=(Ih)\circ S$.
+The identity holds at a point. Assuming it on $Y$, define
+operator fields there by
+\[
+ \langle B_i(y)h,k\rangle=
+       \E[a_i(z)(Ih)\overline{(Ik)}\mid Y](y).
+\]
+Conditional Cauchy--Schwarz bounds the right hand side by
+$\|a_i\|_\infty\|h\|\|k\|$ almost surely. Work first on a common
+conull set for a countable dense rational complex subspace invariant
+by $V$ and its inverse, then extend by continuity. The field identities
+hold for arbitrary fixed $h,k$ by $L^1$ convergence.
+Equivariance of conditional expectation gives exactly the matrix
+equation in Lemma~\ref{twist}. Hence all the displayed coefficients
+are zero. By uniform density in $C(K/L)$ the product conditioned on
+the next stage has only its constant fibre coefficient, proving
+\eqref{cond} there. At limits apply martingale convergence to the
+integrable products.
+
+Finally if some spectral measure on $X$ gives continuous mass to
+a countable union of transversals, restrict its continuous part to
+a single transversal of positive mass by spectral projection. Apply
+\eqref{cond} on $\Omega=X$ to two orthogonal unit vectors in that
+atomless cyclic space. Each must be unimodular almost everywhere,
+yet their pointwise product with conjugation vanishes. This proves
+Theorem~\ref{main}.
+
+\section{How much can the entire observer predict?}
+
+Suppose a real stationary sign sequence $Z$ is coupled stationarily
+to an ergodic distal system $X$ whose eigenvalues are roots of unity.
+No generation assumption is needed. Suppose
+\begin{equation}\label{cap}
+          \E\left|\sum_{j=0}^{l-1}Z_{jd}\right|^2\le C^2d
+                      \qquad(d,l\ge1).
+\end{equation}
+The cap in the original problem implies~\eqref{cap} for any stationary
+limit of translates. The following is a relative version of the
+earlier fibre estimate in \cite{fibre}.
+
+\begin{corollary}\label{prediction}
+Given the whole observer, each $Z_j$ is conditionally fair.
+For every fixed $0\le\delta<1/2$ and almost every value of the
+observer, the largest conditional probability that a list of
+$m_n=o(\sqrt n)$ guessed words comes within $\delta n$ mistakes
+of $(Z_0,\ldots,Z_{n-1})$ tends to zero. Neither $Z$ nor the
+joining needs to be ergodic.
+\end{corollary}
+\begin{proof}
+Write $U$ for the shift on the joining and $f=Z_0$.
+The spectral probability $\mu$ of $f$ satisfies
+$\int\|dt\|^{-2}\,d\mu(t)\le 2\pi^2 C^2d$ by averaging the
+squared geometric sum in length and applying Fatou. Here $\|\cdot\|$
+on the circle denotes distance to an integer.
+For an arc of length $1/n$, Dirichlet approximation at its centre
+with denominator at most $\sqrt n$ gives
+$\mu(I)\ll_C n^{-1/2}$. In particular the measure is atomless.
+By the rational transversal theorem of \cite{rational}, it is
+carried by a countable union of transversals for $\D=\Q/\Z$.
+If all eigenvalue orders are supported on a fixed finite set of
+primes the corresponding finite-prime theorem of \cite[Section 19]{count}
+suffices. By Theorem~\ref{main} the spectrum is singular to every
+spectral measure from $X$, so $\E[f\mid X]=0$.
+
+For $P(t)=\sum_{j<n} v_j e(jt)$ we have
+\[
+      \int |P|^2 d\mu\ll_C\sqrt n\sum_{j<n}|v_j|^2 .
+\]
+Indeed on the partition into $n$ equal arcs the sum of the suprema
+of $|P|^2$ is at most $n\|P\|_2^2+2\|P\|_2\|P'\|_2$ by total
+variation, using circle Haar measure in the norms. Make the
+transversals disjoint and denote the corresponding projections of
+$f$ by $h_i$. For each $i$, \eqref{cond} gives
+$\E[|P(U)h_i|^2\mid X]=\|P(U)h_i\|_2^2$, where $P(U)=\sum_j v_j U^j$.
+Thus for $h=\sum_{i\le J}h_i$,
+\[
+       \E[|P(U)h|^2\mid X]
+                      \ll_C J\sqrt n\sum_{j<n}|v_j|^2 .
+\]
+These bounds hold simultaneously on a common conull set for all
+$n,J$ and vectors $v$ by first taking rational complex vectors.
+
+Take $0<\epsilon<1-2\delta$. On the event
+$\sum_{j<n}|U^j(f-h)|^2\le\epsilon^2 n$, any successful sign guess
+$v$ has $|P(U)h|\ge(1-2\delta-\epsilon)n$. A union bound over a
+list of $m_n$ guesses now gives conditional probability of success
+at most
+\[
+     O_{C,\delta,\epsilon}(J m_n/\sqrt n)+
+     \PP\left(\sum_{j<n}|U^j(f-h)|^2>\epsilon^2n\mid X\right).
+\]
+For fixed $J$ put $a_J=\E[|f-h|^2\mid X]$. By conditional Markov
+and equivariance, the second term is at most
+\[
+     \frac1{\epsilon^2 n}\sum_{j<n} a_J\circ T^j
+              \longrightarrow\frac{\|f-h\|_2^2}{\epsilon^2}
+                   \quad\text{almost surely}.
+\]
+Here we use the ergodic theorem on the observer $X$. On the common
+full-measure set for all $J$, first let $n$ and then $J$ increase.
+The last bound tends to zero by orthogonal convergence.
+\end{proof}
+
+\section{Profinite fibres}
+
+At every successor stage of an ergodic distal tower one may use
+\emph{any} profinite $K$, including finite permutation groups, and
+the resulting system has only roots of unity as eigenvalues if
+one starts at a point. For a finite homogeneous fibre of size $r$,
+a unimodular eigenfunction of eigenvalue $\xi$ has fibre product
+an eigenfunction of eigenvalue $\xi^r$ downstairs, since the map
+permutes the $r$ points. For a profinite homogeneous space $K/L$,
+take a decreasing cofinal sequence of open normal subgroups $N_i$
+of $K$ with trivial intersection. The finite quotients $K/(N_i L)$
+generate the fibre, since $L$ is closed. Some projection of any
+nonzero eigenfunction onto a finite-fibre factor is nonzero and
+has the same eigenvalue. At a limit stage project to an earlier
+stage in the same way.
+
+Consequently an observer may consist of arbitrarily many successive
+finite-state records. Each permutation of a record can depend
+measurably on all earlier records. For an ergodic tower with these
+laws the entire record still satisfies Corollary~\ref{prediction}.
+The proof does not apply to an unrestricted measurable observer.
+In particular the argument does not prove that all possible
+square-root signings belong to a distal system, or that their
+discrepancy ratios must be unbounded.
+
+\section{A machine can retain a state between predictions}
+
+One can combine the tower theorem with the digit calculation
+of \cite{towers}. Fix arbitrary integer radices $m_i\ge2$ and
+write $b(n)$ for the mixed-radix digits of $n$, least significant
+first. Take a fixed finite abelian group $A$, a fixed positive
+integer $r$ and a finite set $S$ of states. For each length $N$
+choose a finite family of $A$-valued tables $F_J$ on digit
+positions $J$ with $|J|\le r$, and put
+\[
+                  a_n=\sum_J F_J(b(n)|_J).
+\]
+The following also allows a fixed finite list of separate readings
+by taking a product group. Read them in ordinary chronological
+order, starting at any state and using arbitrary maps
+\[
+       s_{n+1}=D(s_n,a_n),\qquad v_n=G(s_n,a_n),\qquad |v_n|\le1.
+\]
+The update need not be invertible. For example the machine
+can multiply a succession of permutations, in order, by using the
+current permutation as its state. It can also forget the state at
+every designated reset symbol.
+
+\begin{theorem}\label{reader}
+For complex words $x_0,\ldots,x_{N-1}$ bounded by one in modulus
+with sums of modulus at most $C\sqrt d$ on every internal progression
+of step $d$, one has
+\[
+           \sup_{x,F_J,D,G,s_0}\frac1N
+              \left|\sum_{n<N} x_n\overline{v_n}\right|
+                                   \longrightarrow 0 .
+\]
+Here $C$ is fixed. One can allow $o(N)$ cuts between internally
+admissible segments and $o(N)$ arbitrary resets of the machine,
+with prescribed sublinear budgets.
+\end{theorem}
+\begin{proof}
+Suppose a sequence of normalized correlations has a nonzero limit.
+Pass to a fixed transition rule by finiteness and a limiting output
+rule by compactness. Use the digit record of \cite{towers}, storing
+for each $|P|\le r$ and assignment $u$ on $P$ the value
+\[
+        L_{P,u}=\sum_{J\supseteq P} F_J(b^{P=u}|_J),
+\]
+where the digits on $P$ are replaced by $u$.
+In particular $L_{\varnothing}=a_n$. When the digits change on
+a finite set $I$, the increment in $L_{P,u}$ is a sum of mixed
+differences over nonempty $Q\subseteq I\setminus P$. The summand
+for $Q$ uses only the records with index $P\cup Q$ because all
+other tables have zero mixed difference. The formula follows
+by expanding the product of the identity plus each single digit
+change. Thus records at one size evolve by translations determined
+by the clock and strictly larger sizes.
+
+Sample a uniform position and take a stationary subsequential limit
+of all records, the state sequence and the comparison word, taking
+two-sided windows and filling beyond the word arbitrarily.
+The argument of \cite{towers} applies also with the present radices.
+A carry beyond the first $k$ digits costs limiting probability
+$1/\prod_{i<k}m_i$, and fixed windows at boundaries or resets have
+asymptotically negligible probability. Hence the digit update,
+table evolution, state rule and internal progression cap all hold
+almost surely in the limit. The clock and record dynamics are
+invertible almost everywhere, by undoing the clock change and the
+translations in decreasing order of size.
+
+Work in almost any ergodic component. The clock is an odometer
+with its Haar law. Adding each size of record produces an ergodic
+translation extension by a closed subgroup of a countable product
+of finite groups, with Haar law after recentering, by the conditional
+character argument of \cite{towers}. Call the resulting profinite
+tower $Y$, with transformation $R$. Given its state $y$, let $S_y$
+be the support of the conditional distribution of the machine state
+at time zero. By stationarity and invertibility of $R$,
+$D(\cdot,a_0(y))$ maps $S_y$ onto $S_{Ry}$. Their cardinalities
+are equal almost everywhere since one cannot increase and they
+have the same law. Thus each map is a bijection between the
+supports, whose size is constant by ergodicity. All past and
+future machine states are determined by $y$ and the current state.
+Moreover the probability of the realised state given $y$ is now
+invariant, so it is constant almost surely by ergodicity. The
+conditional law is therefore uniform on the support.
+
+After numbering the supports in a fixed order this is a finite
+homogeneous extension by permutations. The observer consisting
+of the records and the machine has only rational eigenvalues
+by the preceding section. Its spectral measures are singular to
+the comparison coordinate on this component by Theorem~\ref{main}
+and the argument in Corollary~\ref{prediction}, which applies
+equally to complex words for this orthogonality conclusion.
+Therefore the limiting correlation vanishes on each such component,
+a contradiction.
+\end{proof}
+
+For this application all primes are permitted by the rational
+transversal result. If the radices use only finitely many primes,
+the finite-prime theorem suffices with the additional prime factors
+of the exponent of $A$ and $|S|!$. Indeed a character of each
+record group has order dividing the exponent, so raising the
+corresponding coefficient of an eigenfunction to that power gives
+an eigenfunction on the preceding stage. The last finite extension
+uses the fibre product calculation.
+
+The file \texttt{Distal.lean} checks selected finite identities
+for the unitary matrix, the Toeplitz comparison, eigenvalue
+separation, finite fibres and the error inequality. The
+disintegration, spectral and limiting arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{towers} Dev Pratap Singh,
+\href{Towers.pdf}{All fixed Gowers norms on the digits of a square-root word},
+companion research draft.
+\bibitem{labels} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/joint/Labels.pdf}{A recurrence obstruction for permuted Fourier coordinates}.
+\bibitem{fibre} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}{How much of a sign word remains unknown after one is told the entire dyadic phase?}.
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, Section 19, with earlier work of Cinna Davis.
+\bibitem{rational} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}{All prime dilations of a square-root word}.
+\bibitem{jt} Asgar Jamneshan and Terence Tao,
+\href{https://arxiv.org/abs/2010.00574}{An uncountable Mackey--Zimmer theorem}, Theorem 1.6.
+\end{thebibliography}
+\end{document}

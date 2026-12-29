@@ -1,0 +1,288 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Prediction after removing every repeated sign}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Removing identical readings]{Prediction after removing every repeated sign}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\begin{abstract}
+Consider a stationary signing satisfying square-root progression
+bounds in mean square. An observer may know that two positions
+always have the same sign, or always have opposite signs. Count
+all such copies as one reading. Even after deleting the entire
+class of the target sign, the target is linearly recoverable from
+a sparse set of future readings with arbitrarily small squared
+coefficient norm. The readings can be spaced with growing gaps and
+contain no three distinct terms in arithmetic progression.
+In particular pairwise uncorrelated underlying signs, reused
+according to a clock, cannot realize the bound.
+\end{abstract}
+\maketitle
+
+\section{The test}
+
+Let $Z=(Z_i)_{i\in\Z}$ be a stationary process of signs with
+\begin{equation}\label{cap}
+  \E\left|\sum_{j=0}^{l-1} Z_{jd}\right|^2\le C^2d
+                                      \qquad(l,d\ge1).
+\end{equation}
+Take a stationary joining with an ergodic distal observer $Y$
+with rational eigenvalues in the sense of \cite{distal}.
+The trivial observer is allowed. Let $K$ be its periodic factor.
+For almost every observer record $y$ write
+\[
+                     c_{ij}(y)=\E[Z_i Z_j\mid Y=y].
+\]
+By \cite[Theorem 1]{matches} all these correlations depend only
+on the periodic factor. The signs are conditionally fair.
+Put $i\sim_y j$ if $|c_{ij}(y)|=1$. This is an equivalence
+relation. The conditional signs are equal up to a known multiplier
+within each class. Two unrelated positions that simply happen
+to have the same realized sign are not identified.
+
+\begin{theorem}\label{main}
+There is a deterministic set $P$ of positive integers with gaps
+tending to infinity and no three distinct terms in arithmetic
+progression, with the following property for almost every $y$.
+Take any $k\in\Z$, any cutoff $M$, and forbid any finite set of
+classes, for instance the class of $k$. From each remaining class
+meeting $P\cap(M,\infty)$ keep just one such index, arbitrarily.
+There exist finite real linear combinations of the retained
+readings converging in conditional mean square to $Z_k$, whose
+squared coefficient norms tend to zero. In particular
+\begin{equation}\label{diverge}
+               \sum_{j\ \mathrm{retained}} |c_{kj}(y)|^2=\infty.
+\end{equation}
+\end{theorem}
+
+Indeed a convergent sum in~\eqref{diverge} would imply by
+Cauchy--Schwarz that the inner products of the predictors with
+$Z_k$ tend to zero instead of one. The squared norm condition
+also permits conditionally centred noise with a bounded covariance operator under
+the conditional law. No independence of that noise from the
+signs is needed.
+
+Thus a representation by repeated copies, with known signs,
+of conditionally pairwise uncorrelated unknown signs is impossible.
+The argument requires no freedom to prescribe values on a
+progression. It applies also if a finite set of other classes is
+needed to explain each sign's conditional correlations. Compare
+the different pointwise test in \cite{labels}.
+
+\section{A second law with exactly the same repetitions}
+
+Denote a clock reading by $z\in K$. Realize the periodic factor as
+an inverse limit of finite cyclic clocks with addition by one and
+uniform probability. This follows by taking nested finite subgroups
+exhausting the rational eigenfrequencies, identifying each cyclic
+factor by a unit eigenfunction for a generator, and choosing
+compatible origins. A finite clock is allowed.
+
+Order $\Z$ by a fixed enumeration. In each class select its first
+index $r$ and let $\sigma_i(z)=c_{ir}(z)$ for the class of $i$.
+All choices are measurable since there are countably many tests.
+Now, given $z$, place an independent fair sign in each class and
+multiply it at site $i$ by $\sigma_i(z)$. Denote the new signing
+by $W$. Its conditional covariance is
+\[
+  \E[W_iW_j\mid z]=
+  \begin{cases}
+       c_{ij}(z),&i\sim_z j,\\
+       0,&\text{otherwise}.
+  \end{cases}
+\]
+It is stationary because the class relation and the relative signs
+within each class are equivariant under the shift. Changing the
+representatives only relabels and flips the independent signs.
+
+We claim that the coordinate spectral measures $\mu$ of $Z$ and
+$\nu$ of $W$ are mutually singular. For the first, geometric sums
+and~\eqref{cap} give
+$\int\|dt\|^{-2}\,d\mu(t)\le2\pi^2 C^2d$, where the norm is
+distance to the nearest integer. This follows by averaging in
+length and using Fatou, as in \cite{towers}. Thus $\mu$ has no
+atoms by Dirichlet approximation. It is carried by countably
+many transversals for rational translations by
+\cite[Theorem 2]{rational}. It would suffice to use transversals
+for the multiplier group of clock characters if the clock is infinite.
+
+The number of classes is almost surely constant by ergodicity
+of the clock. Number them in order of their representatives.
+The first-degree span of the independent signs with clock-dependent
+coefficients is a Hilbert space of sections with a countable or
+finite orthonormal basis in each fibre. The shift permutes these
+basis vectors up to signs. It contains $W_0$. By the permuted
+coordinate theorem \cite[Theorem 2]{perm} its spectrum is purely
+atomic on the countable union just used. For an infinite clock
+with arbitrarily many primes use the proof as explained in
+\cite[Section 2]{pairs}. Only the group of clock characters,
+the finite cyclic stages and nullity of a transversal are needed.
+For a finite clock the same argument works on a rational
+transversal, which is Haar null. Alternatively after one circuit
+the signed permutation on each fibre splits into finite cycles
+and bilateral shifts, with only atomic and absolutely continuous
+spectrum. Taking finitely many roots preserves this property.
+This proves the claim.
+
+\section{A sparse filter that discards the second law}
+
+We give the spectral step for \emph{any} symmetric probability
+$\nu$ singular to the coordinate spectrum $\mu$ of a process
+as in~\eqref{cap}. We will approximate the value one on $\mu$
+and zero on $\nu$, with frequencies in the same sparse set at
+every target. The polynomial and sampling lemmas in
+\cite[Sections 2--3]{sparse} are used before combining repeated
+observations.
+
+For any $\epsilon>0$ first take a fixed Laurent polynomial $Q$
+with real coefficients such that
+\[
+         \|1-Q\|_{L^2(\mu)}+\|Q\|_{L^2(\nu)}<\epsilon.
+\]
+Indeed approximate the indicator of a separating set in
+$L^2(\mu+\nu)$ by trigonometric polynomials, taking a symmetric
+separating set by intersection with its reflection. Average the
+approximant with its conjugate reflection to obtain real coefficients.
+Let its exponents be in $[-D,D]$.
+
+For $u$ the reciprocal of a large integer set $b=u/20000$.
+For a chosen lower cutoff $J$ and sufficiently large $N$, the
+polynomial lemma in \cite{sparse} gives a real-coefficient sum
+$A(t)$ of powers $e(jt)$, $J\le j\le\sqrt N$, with
+\[
+       \|1-A\|_{L^2(\mu)}\ll C\sqrt u,\qquad
+       \|\widehat A\|_2^2\le N^{-36b},\qquad \|A\|_\infty\le2 .
+\]
+The final assertion follows from the proof there. Before removing
+the first $J$ terms and truncating at $\lfloor\sqrt N\rfloor$
+the analytic quotient at radius $1-N^{-5/12}$ is bounded by one.
+Both removals cost $o(1)$ uniformly for fixed $u,J$.
+For $B=QA$ we obtain
+\begin{align*}
+ \|1-B\|_{L^2(\mu)}&\le\epsilon+O(\|Q\|_\infty C\sqrt u),\\
+ \|B\|_{L^2(\nu)}&\le2\epsilon,\qquad
+ \|\widehat B\|_2^2\le\|Q\|_\infty^2 N^{-36b},
+\end{align*}
+using Parseval against ordinary circle measure in the last estimate.
+The order of choices is important. First choose $Q$, then $u$
+to make the error small, and only afterwards $N$.
+
+At stage $i\ge1$, let $M_0$ be the previous endpoint, initially
+zero. Choose the errors above at most $2^{-i}$, then choose
+$J>2M_0+i+D+1$. For each $|k|\le i$ the polynomial $e(kt)B(t)$
+now has frequencies in $(2M_0,N]$ for large $N$. Apply the same
+random thinning weights of \cite[Section 3]{sparse} to all these
+polynomials, with the equation cutoff at least four. Except on an
+event of probability $o(1)$ the support has gaps at least $N^b$
+and contains no three distinct terms in arithmetic progression.
+At each target the expected squared $L^2(\mu+\nu)$ change is at
+most
+\[
+               2N^{6b}\|Q\|_\infty^2 N^{-36b}.
+\]
+This follows by applying the variance estimate there pointwise
+in $t$ and integrating. Taking $N$ sufficiently large gives one
+good draw with change in norm at most $2^{-i}$ at every target.
+Require $N^b>i$ and $J>2M_0+2i+D+1$ as well.
+
+Use just the union of the actual thinned polynomial supports
+for the targets at this stage, and proceed with endpoint $N$. In the union $P$
+the gaps tend to infinity. A three-term progression crossing stages
+could have two terms in the last stage. To avoid this possibility
+take the equation cutoff in that stage to be $4(M_0+1)$, fixed
+before $N$ is chosen. After moving earlier terms to the other
+side the coefficients on the last stage have nonzero sum, the
+right side has modulus at most $4M_0$, and the thinning lemma
+forbids the equation. A singleton term beyond $2M_0$ also
+cannot be the largest term of a progression with both earlier
+entries at most $M_0$.
+
+Consequently for each $k$ we have real coefficients $a_{i,n,k}$
+on the successive finite stages of $P$, writing
+$F_{i,k}(t)=\sum_n a_{i,n,k}e(nt)$, such that
+\[
+        \sum_{i\ge\max(1,|k|)}
+        \big(\|F_{i,k}-e(kt)\|_{L^2(\mu)}^2+
+                         \|F_{i,k}\|_{L^2(\nu)}^2\big)<\infty.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The two norms squared are the mean squared error in predicting
+$Z_k$ from $Z_n$ and the mean squared size of the same combination
+of the $W_n$. In the first case condition on $Y$, in the second
+on its periodic factor. By summability, outside one null set for
+all $k$ both conditional quantities tend to zero.
+
+For a class $B$ define
+\[
+                d_{i,B}=\sum_{n\in B} a_{i,n,k}\sigma_n(z).
+\]
+By independence in the auxiliary law, the second conditional
+quantity is exactly $\sum_B d_{i,B}^2$. The first predictor can
+use $d_{i,B}$ times the actual sign of the class representative,
+since the relative signs are known. Deleting any fixed number
+$h$ of classes costs at most $\sqrt{h\sum_B d_{i,B}^2}$ in norm.
+Use only stages beyond the cutoff and replace each other
+representative by the chosen retained index with its known
+multiplier. Neither the predictions nor the squared coefficient
+norm change under these replacements. This proves all the
+simultaneous assertions.
+\end{proof}
+
+There is also an operator consequence. Select one representative
+from every conditional class, including classes outside $P$.
+On finitely supported vectors the conditional Gram form of these
+representatives cannot dominate any nonzero bounded positive
+operator $A$ on $\ell^2$. In fact for any representative $j$
+the theorem gives finitely supported predictors $v_i$ of vanishing
+norm and error. The Gram form tends to zero on $e_j-v_i$.
+The form of $A$ there tends to its diagonal entry at $j$, so
+every diagonal entry is zero. Positivity finishes the argument.
+
+The sparse set is allowed to depend on both laws. In particular
+we do not have a single sampling set that works for all laws.
+The argument does not exclude signings with many imperfect
+correlations. It forces a divergence across genuinely different
+readings even when exact copies are available.
+
+\begin{thebibliography}{9}
+\bibitem{towers} Dev Pratap Singh, \href{Towers.pdf}{All fixed Gowers norms on the digits of a square-root word}, companion draft.
+\bibitem{distal} Dev Pratap Singh, \href{Distal.pdf}{What a tower of compact groups can learn from the signs}, companion draft.
+\bibitem{matches} Dev Pratap Singh, \href{Matches.pdf}{What can predict whether two signs agree?}, companion draft.
+\bibitem{labels} Dev Pratap Singh, \href{Labels.pdf}{When can a signing reuse unknown signs?}, companion draft.
+\bibitem{sparse} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/digits/SparseRead.pdf}{Reconstructing signs from a sparse set without progressions}.
+\bibitem{perm} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/joint/Labels.pdf}{A recurrence obstruction for permuted Fourier coordinates}.
+\bibitem{pairs} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/digits/Pairs.pdf}{Can every pair of digits vote on the sign?}
+\bibitem{rational} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}{All prime dilations of a square-root word}, including the preceding work of Cinna Davis.
+\end{thebibliography}
+\end{document}

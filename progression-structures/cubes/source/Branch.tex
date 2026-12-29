@@ -1,0 +1,409 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How much parity must remain unpredictable?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Branching along binary digits]{How much parity must remain unpredictable?}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\begin{document}
+\begin{abstract}
+Consider a long sign word and vary a fixed set of binary digits
+of the position. Predict the product of all the signs so obtained,
+using the position modulo any fixed power of two.
+Under a square-root bound on progression sums, even in mean
+square over starts, we find a family of digit sets on which
+the prediction errors have divergent sum over the possible next
+digits at every node. To prove this we replace high digits by
+random bits, correcting each change by a prediction. A summable
+cost would make the sign recoverable by successive binary extensions
+of the clock.
+\end{abstract}
+\maketitle
+
+\section{The branching test}
+
+A word $x$ of $2^k$ signs has positions numbered from zero.
+At a uniform position $n$ vary just the digits in a set
+$P\subseteq\{0,\ldots,k-1\}$, numbering digits from the units bit.
+Let $g_P(n)$ be the product of the signs at the resulting $2^{|P|}$
+positions. Thus $g_\varnothing(n)=x_n$.
+Write $a_P(x)=\Pr(g_P(n)=-1)$. For fixed $s\ge0$ put
+\[
+   b_{P,s}(x)=\min_{f:\Z/2^s\Z\to\{\pm1\}}
+                  \Pr\{g_P(n)\ne f(n\bmod 2^s)\}.
+\]
+The rule can depend on the entire word. At $s=0$ this is
+$\min(a_P(x),1-a_P(x))$.
+
+Suppose $k$ tends to infinity along a sequence and that, for
+a common $C$ and every fixed step $d$ and length $l$,
+\begin{equation}\label{cost}
+ \limsup_{k\to\infty} 2^{-k}
+ \sum_{n=0}^{2^k-1-(l-1)d}
+              \left|\sum_{i=0}^{l-1}x_{n+id}\right|^2\le C^2d .
+\end{equation}
+This includes the pointwise progression bound.
+Pass to any subsequence on which all $b_{P,s}$ converge,
+possible by diagonal selection, and write
+\[
+                 b_P=\inf_{s\ge0}\lim_{k\to\infty} b_{P,s}(x).
+\]
+The modulus is fixed before the word length tends to infinity.
+
+\begin{theorem}\label{main}
+There is a downward closed family $\F$ of finite sets of digits
+containing $\varnothing$, with $b_P>0$ for each $P\in\F$, and
+\begin{equation}\label{branch}
+       \sum_{\substack{j>\max P\\P\cup\{j\}\in\F}}
+                       b_{P\cup\{j\}}=\infty
+                    \qquad(P\in\F).
+\end{equation}
+At the root use every $j\ge0$ whose singleton belongs to $\F$.
+\end{theorem}
+
+The same conclusion holds for any limiting profile of the $a_P$
+with $b_P$ replaced throughout by $\min(a_P,1-a_P)$, by taking
+a further subsequence. The fixed-axis theorem of \cite{axes}
+produced an infinite set with positive negative-parity probabilities
+on all finite subsets. Here a surviving set must have many possible
+extensions, in the sense of~\eqref{branch}. The individual costs
+may still be very small.
+
+There is a finite consequence. Prescribe a height $h$, a total
+error $A>0$ required at each branching, a minimum digit and a
+modulus $2^s$. There are a finite digit cutoff and a $c>0$
+such that every sufficiently long word in the sequence has a finite
+tree of height $h$ using only digits in this range. Start from
+$\varnothing$ and form children by adjoining one larger digit.
+Every node has $b_{P,s}(x)\ge c$ and at each nonterminal node the
+children have total cost at least $A$. Indeed, if this fails,
+choose a subsequence failing with cutoff tending to infinity
+and $c$ tending to zero. Take limits and use~\eqref{branch} to
+build one finite tree with every required sum above $2A$ in the
+limit. Convergence on these finitely many nodes contradicts failure.
+By the same compactness argument the cutoffs can be made uniform
+over all words with the pointwise cap at fixed $C$.
+
+\section{Fixing a random tail of digits}
+
+Let $(\Omega,T)$ be an invertible probability preserving system
+with a dyadic clock $z$, so $z(Tx)=z(x)+1$ in the dyadic integers.
+The law of $z$ is Haar. Denote the $j$th digit by $z_j$.
+The map
+\[
+                 U_j x=T^{(1-2z_j(x))2^j}x
+\]
+toggles digit $j$. It exchanges the two digit cylinders by inverse
+translations, preserves probability, and all the toggles commute.
+For a sign $g$ define $\partial_j g=g(g\circ U_j)$.
+Let $\D$ be a factor containing the clock, invariant under $T$ and
+its inverse, with null sets understood throughout. Every $U_j$
+preserves measurability with respect to $\D$, because the choice of
+translation is clock measurable.
+
+An elementary enlargement of a factor adjoins a binary variable
+whose change modulo two under $T$ is measurable on the old factor.
+We allow a countable tower of these enlargements, taking the generated
+factor at countable limit stages. The tower may have countable
+ordinal height. Each new factor is invariant in both directions.
+
+\begin{lemma}\label{fix}
+If
+\[
+        \sum_{j\ge0} \min_{r_j}\PP(\partial_j g\ne r_j)<\infty ,
+\]
+where each $r_j$ ranges over signs measurable with respect to $\D$,
+then some countable tower of elementary enlargements of $\D$
+contains $g$.
+\end{lemma}
+
+\begin{proof}
+Choose minimizing signs by conditional majority and write $e_j$
+for their error probabilities. Fix $k\ge0$. Take independent
+fair target bits $\alpha_j$, $j\ge k$, independent of the sample.
+Starting at $x_k=x$, $c_k=1$, replace successive digits by
+their targets. If $z_j(x_j)=\alpha_j$ keep $x_{j+1}=x_j$ and
+$c_{j+1}=c_j$. Otherwise put
+\[
+           x_{j+1}=U_j x_j,\qquad c_{j+1}=c_j r_j(x_j).
+\]
+For each fixed finite target string, $x\mapsto x_j$ is a
+clock-dependent choice among finitely many shifts. Thus it is
+nonsingular and $c_j$ is $\D$-measurable as a function of $x$
+with the targets fixed.
+
+Over both the sample and the targets, $x_j$ has the original law:
+each step applies the identity or the measure-preserving toggle
+with equal conditional probability. The corrected sign
+$c_jg(x_j)$ can change at the next step only on an incorrect
+prediction at $x_j$, of probability at most $e_j$.
+By summability and Fubini, for almost every fixed target string
+the corrected signs stabilize almost surely to a sign $v$.
+We can choose the string so that
+\[
+                      \PP(v\ne g)\le 2\sum_{j\ge k} e_j ,
+\]
+by the union bound and averaging. No limiting replacement of
+the sample point itself is needed.
+
+For each $i\ge k$, running the procedure at $x$ and at $U_i x$
+with this same target string gives identical sample points after
+digit $i$ is replaced. Indeed before that step the two points
+differ by $U_i$, by commutation. Exactly one then requires the
+toggle. It follows that $\partial_i v$ is $\D$-measurable:
+for $j>i$ the sample signs cancel and only the two correction
+factors remain. Take the almost sure limit, using preservation
+of measure by $U_i$.
+
+Adding $2^k$ flips digit $k$ through the first zero at or above
+$k$, a finite list almost surely. Consequently $v(v\circ T^{2^k})$
+is $\D$-measurable by multiplying the corresponding $\partial_i v$
+at the successive points. Write $v=(-1)^u$ and let $S$ denote
+composition with $T$ on functions with values in $\mathbb F_2$.
+Then
+\[
+                  (S-1)^{2^k}u=(S^{2^k}-1)u
+\]
+is known on $\D$, by repeated squaring in characteristic two.
+Adjoin $(S-1)^a u$ in descending order from $a=2^k-1$ to zero.
+These are elementary enlargements by construction. Repeat for
+successively larger $k$. Since the error bound tends to zero,
+the generated factor contains $g$ up to null sets.
+\end{proof}
+
+\section{Removing predictable nodes}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Sample a position uniformly and record its dyadic digits and the
+two-sided word viewed from that site, extending arbitrarily by signs
+off the word. Pass to a weak subsequential limit on the compact
+product. We obtain a stationary law under simultaneous shift and
+addition by one, by telescoping. Its coordinate sign $f$ satisfies
+\[
+             \E\left|\sum_{i<l} f\circ T^{id}\right|^2
+                      \le C^2d
+\]
+by~\eqref{cost}, since each fixed test loses a vanishing proportion
+of sites at the ends.
+
+Write $g_\varnothing=f$ and
+$g_P=\prod_{J\subseteq P} f\circ U_J$, where $U_J$ is the product
+of the toggles in $J$. For $j\notin P$,
+\[
+                         \partial_jg_P=g_{P\cup\{j\}} .
+\]
+The finite test for $g_P$ involves bounded shifts and finitely
+many digits. At length $2^k$ the toggles in a fixed $P$ stay in
+the word for large $k$, so its law with the low digits passes
+exactly to the limit. In particular
+\[
+  b_P=\min_{r\text{ clock measurable sign}}\PP(g_P\ne r),
+\]
+by convergence for each fixed $s$ with finitely many rules,
+then approximation by finite clock readings.
+
+The sign $f$ cannot lie in any countable tower of elementary
+enlargements over the dyadic clock. Here we recall the spectral
+reason from \cite{axes,distal}. On almost every ergodic component
+of the tower each added bit is either known from the preceding
+stage or uniformly distributed given that stage. Indeed the
+conditional probability of the realized bit is invariant since
+the update is a permutation. It is constant by ergodicity, forcing
+uniform probabilities on supports of size one or two. Thus the
+component is a tower of compact extensions with only dyadic
+eigenfrequencies. At a binary extension the square of each
+new eigenvalue is an old eigenvalue, by taking a nonzero
+character coefficient and squaring. At a limit stage an
+eigenfunction has a nonzero conditional expectation on some
+earlier stage. There are only countably many stages.
+
+On the other hand the spectral probability of $f$ in the original
+stationary law is atomless and carried by a fixed countable union
+of dyadic transversals, by the mean-square argument of
+\cite[Lemma 3]{axes} and the finite-prime theorem of
+\cite[Section 19]{count}. A dyadic transversal contains no two
+distinct frequencies differing by a dyadic rational modulo one.
+Remove the dyadic rationals from this union. Every tower
+observable has spectral measure zero there on almost every
+component by \cite[Theorem 1]{distal}. The same holds in the
+original tower law by integrating the component spectra.
+This excludes $f$ without requiring the mean-square bounds
+on each component separately.
+
+Start with $\D$ the dyadic clock factor. Whenever some $g_P$ is
+not yet measurable on $\D$ and
+\[
+         \sum_{j>\max P} \min_{r\text{ a sign on }\D}
+                   \PP(g_{P\cup\{j\}}\ne r)<\infty ,
+\]
+adjoin it via Lemma~\ref{fix}. The finitely many lower digits pose
+no restriction. Use all $j\ge0$ for the empty set. Continue at
+countable limit stages by generating the joint factor. This
+procedure must stop at a countable ordinal since each successful
+step makes a new member of a countable list measurable. All these
+steps combined still give a countable tower of elementary
+enlargements.
+
+For the final factor $\D$ let $\F$ be the indices $P$ for which
+$g_P$ is not $\D$-measurable. The root survives by spectral
+exclusion. The family is downward closed since membership of a
+function in the factor implies membership of all its toggle
+differences. Every surviving node has positive error even with
+the whole factor, by conditional majority. At any such node the
+sum of the child errors with respect to the final factor diverges
+by the stopping condition. The removed children contribute zero,
+and each remaining error is at most the clock error $b_{P\cup\{j\}}$.
+This proves~\eqref{branch}.
+\end{proof}
+
+\section{A linear total cost for single digits}
+
+At the root there is a stronger estimate. Let $h_2$ be binary
+entropy in bits and let $0<\theta<1/2$ satisfy $h_2(\theta)=1/2$.
+Put $c_0=(1-1/\sqrt2)\theta/2$.
+
+\begin{theorem}\label{density}
+For the limiting errors of Theorem~\ref{main},
+\[
+       \liminf_{K\to\infty}\frac1K
+                 \sum_{j=0}^{K-1} b_{\{j\}}\ge c_0 .
+\]
+If every internal progression sum of step $d$ has modulus at
+most $C\sqrt d$, the same lower bound holds with the sum restricted
+to the surviving singletons of the family constructed in the proof.
+\end{theorem}
+
+\begin{proof}
+Work first with the original stationary law from the proof of
+Theorem~\ref{main}. Write $\mathcal K$ for its dyadic clock.
+For every $\epsilon>0$ there is a $q=2^r$ such that, uniformly
+in the lag $n$, the conditional correlation
+$\E[f(f\circ T^n)\mid\mathcal K]$ differs in $L^1$ by less than
+$\epsilon$ from its conditioning on the residue modulo $q$.
+
+To see this, partition the spectrum into countably many
+dyadic transversals and approximate $f$ in $L^2$ by the sum
+of finitely many of these spectral projections. We may take
+the sets to lie in finitely many translates of a \emph{single}
+transversal. Indeed enumerate a covering list of transversals,
+removing from each the dyadic translates of the preceding ones.
+The union of the remainders meets each relevant coset once.
+Its distinct dyadic translates are disjoint and cover the
+spectrum up to null sets. For the finite approximation all
+conditional correlations, using a conjugate on the second
+factor, have clock frequencies only among the differences
+of those finitely many translations. Multiplication by a clock
+character shifts spectral support by its frequency, so all other
+coefficients vanish. Take $q$ a common denominator. Conditional
+contraction and Cauchy--Schwarz on the product error give the
+claimed uniform approximation.
+
+For the toggle at $j\ge r$, the conditional product given the
+whole clock uses lag $2^j$ or $-2^j$ according to digit $j$.
+On a fixed residue $a\bmod q$ the two lag correlations agree
+by stationarity and $q\mid 2^j$. Thus the full conditional
+product differs in $L^1$ by at most $2\epsilon$ from the
+function whose value at $a$ is
+\[
+     c_{a,j}=\int\cos(2\pi 2^jt)\,d\mu_a(t),
+\]
+where $\mu_a$ is the spectral probability of
+$\sqrt q\, f\mathbf1_{\{z\equiv a\bmod q\}}$.
+By conditional majority it follows that
+\[
+         b_{\{j\}}\ge\frac1{2q}\sum_{a<q}(1-|c_{a,j}|)-\epsilon .
+\]
+
+Every $\mu_a$ has arc mass $O_{C,q}(|I|^{1/2})$.
+Indeed this holds for the spectrum of $f$ by the inverse-square
+moment bound and Dirichlet approximation as in \cite{distal}.
+Expand the residue indicator in clock characters and apply
+Cauchy--Schwarz to the finite sum after spectral projection onto
+$I$. This uses only translates of that same bound.
+Consequently the entropy of the first $K$ binary digits of a
+point of law $\mu_a$ is at least $K/2-O_{C,q}(1)$ bits.
+
+Let $p_j$ be the $\mu_a$-probability that binary digits $j+2$
+and $j+3$ after the point differ, numbering them from one.
+When they differ, $|\cos(2\pi 2^j t)|\le1/\sqrt2$, since the
+fractional part lies at distance at least $1/8$ from every
+half-integer and integer. Thus $1-|c_{a,j}|\ge(1-1/\sqrt2)p_j$.
+The first two digits and the $K$ successive disagreement bits
+determine all the first $K+2$ digits. By entropy subadditivity
+and concavity,
+\[
+ K/2-O_{C,q}(1)\le 2+\sum_{j<K}h_2(p_j)
+               \le 2+K h_2\left(K^{-1}\sum_{j<K}p_j\right).
+\]
+The mean of the $p_j$ therefore has limit inferior at least
+$\theta$. Average over residues and let $\epsilon$ tend to zero.
+
+For the last assertion disintegrate the full stationary system
+into ergodic components. The pointwise cap holds on almost every
+component. The argument just given therefore applies to its
+clock errors with the same $c_0$, even if the intermediate $q$
+depends on the component. For a removed singleton the sign
+$f(f\circ U_j)$ is known on the final tower of the preceding
+proof. On each good component the conditional expectation of
+$f(f\circ T^n)$ given this tower is measurable on the dyadic
+clock for every lag $n$. This is Lemma 2 of \cite{matches}:
+the tower has only dyadic eigenvalues, and all its eigenfunctions
+are clock functions by simplicity and the presence of the clock.
+Split according to digit $j$ to obtain the same statement for
+the toggle. Hence the removed singleton has zero clock error
+on almost every component. For each surviving singleton the
+global clock error dominates the mean of its component errors,
+since choosing separate rules on the components can only help.
+The component errors are measurable by taking the infimum over
+the countable finite clock rules. Fatou's lemma proves the
+claimed restriction of the sum.
+\end{proof}
+
+No rate is obtained in~\eqref{branch} at arbitrary nonempty nodes. No conclusion about the existence of a square-root
+signing follows here. The file \texttt{Branch.lean} checks finite
+replacement, error, face and dyadic difference identities. The
+measure arguments, including the countable iteration, are written
+proofs.
+
+\begin{thebibliography}{9}
+\bibitem{axes} Dev Pratap Singh,
+\href{Axes.pdf}{Fixed digit directions and prediction on nearby intervals},
+companion research draft.
+\bibitem{distal} Dev Pratap Singh,
+\href{Distal.pdf}{What a tower of compact groups can learn from the signs},
+companion research draft.
+\bibitem{matches} Dev Pratap Singh,
+\href{Matches.pdf}{What can predict whether two signs agree?},
+companion research draft.
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy},
+Section 19, including the earlier work on rational translations by Cinna Davis.
+\end{thebibliography}
+\end{document}

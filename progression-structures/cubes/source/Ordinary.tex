@@ -1,0 +1,460 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Ordinary progressions seen through a digit rule}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Ordinary steps with a digit observer]{Ordinary progressions seen through a digit rule}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\D}{\mathcal D}
+\newcommand{\kk}{\mathcal K}
+\begin{document}
+\begin{abstract}
+Fix a length $l$. In a signing satisfying a square-root progression
+bound, almost every step in any long interval of steps gives the fair
+frequencies of all $l$-sign patterns over a prescribed long interval
+of starts. Both intervals can be translated arbitrarily. Moreover
+the signs have these statistics jointly with the output of a finite
+machine fed by digit tables. The machine and tables can be chosen
+after seeing the signs. The proof passes from ordinary finite cubes
+to dynamical cubes by shortening the directions one by one, then
+separates a rational compact tower from a nilsystem up to a finite
+common factor. A fixed-length theorem leaves the unrestricted
+discrepancy problem open.
+\end{abstract}
+\maketitle
+
+\section{Which patterns occur at ordinary steps?}
+
+Take a word $x$, $|x_n|\le1$, whose sum on each internal
+arithmetic progression of step $d$ has modulus at most $C\sqrt d$.
+Our extra observation at site $n$ is a symbol $v_n$ from a fixed
+finite alphabet. It may be constant. We allow the finite machines
+of \cite[final section]{distal}. Here is the specification.
+
+Fix a sequence of integer radices $m_i\ge2$, a finite abelian
+group $A$, a positive integer $r$ and a fixed finite state set.
+Write $b(n)$ for the digits of $n$, units first. One can use any
+finite list of tables on sets of at most $r$ digit positions with
+values in $A$. At time $n$ read the sum $a_n$ of their entries
+on $b(n)$, output $v_n=G(s_n,a_n)$ and update $s_{n+1}=D(s_n,a_n)$.
+The tables, maps and initial state can vary with the problem size.
+A fixed finite list of observations may be combined by taking products.
+All averages below are uniform in these choices, with the radix
+sequence and the bounds on complexity held fixed.
+
+Let $I,J$ be intervals of consecutive integers of lengths $H,K$,
+respectively, with $I$ nonnegative and $J$ positive. Fix $l\ge1$.
+We require the word and the observations to be defined on the
+interval containing all sites used, and write
+\[
+ X(a,d)=(x_{a+jd})_{0\le j<l},\qquad
+ V(a,d)=(v_{a+jd})_{0\le j<l}.
+\]
+\begin{theorem}\label{patterns}
+For signs and every pair of patterns $u\in\{\pm1\}^l$ and $v$
+in the observation alphabet to power $l$,
+\begin{equation}\label{joint}
+ \E_{d\in J}\left|
+  \Pr_{a\in I}\{X(a,d)=u,\ V(a,d)=v\}
+       -2^{-l}\Pr_{a\in I}\{V(a,d)=v\}\right|=o(1)
+\end{equation}
+as $\min(H,K)\to\infty$. Both intervals are prescribed before
+averaging. No bound is placed on their starting points.
+\end{theorem}
+
+The probabilities use uniform counting. In particular for all
+but a vanishing fraction of steps in $J$ the empirical joint
+law is close in total variation to fair independent signs times
+the actual observation law. This is an absolute error and makes
+no relative claim on rare observation patterns.
+Since the absolute value is inside the average, even the signs
+of the errors cannot cancel between steps.
+
+Take $J=[X,2X)$ and any starts interval of length $H\to\infty$.
+The all-plus pattern then occurs for almost every step, for each
+fixed $l$. The conclusion gives no useful threshold relating $l$
+to $X$. To beat $C\sqrt d$ by an all-plus run in this range we
+would need $l>C\sqrt d$.
+
+\section{The two observers}
+
+Write $\T=\R/\Z$ and $e(t)=\exp(2\pi i t)$. In the following
+argument, a rational tower $Y$ means an ergodic system built
+by compact homogeneous extensions and increasing inverse limits
+as in \cite{distal}, with all eigenvalues roots of unity.
+We need two facts about an ergodic nilsystem $Z$. It has just
+finitely many rational eigenvalues, and each spectral measure
+splits as a sum of an atomic and an absolutely continuous measure.
+For the second fact use Ackelsberg, Richter and Shalom
+\cite[Theorem 1.4]{ars}, with rotations elementary.
+
+For the first, write $Z=G/\Gamma$ with transformation $T$
+given by translation by $a$. There are finitely many connected
+components, say $q$, cyclically permuted by minimality
+\cite[Proposition 1.1]{ars}. Thus $T^q$ is minimal on the identity
+component $G^\circ\Gamma/\Gamma$. Every positive power of $T^q$ is
+also minimal there. Indeed a minimal set for a power and its finitely
+many translates form a disjoint closed cover after duplicates
+are removed, hence there is just one by connectedness.
+All these powers are niltranslations on the indicated component
+since $a^q\in G^\circ\Gamma$. They are therefore ergodic there
+by the same proposition. A root-of-unity eigenfunction must be
+constant on every component, using a common multiple of $q$ and
+its order. This gives the assertion.
+
+\begin{lemma}\label{join}
+Every joining of a rational tower $Y$ with $Z$ is absolutely
+continuous with respect to product measure, with density bounded
+by the number of rational eigenvalues of $Z$.
+\end{lemma}
+
+\begin{proof}
+Let this number be $q_0$. At any stage $Y'$ of the tower,
+the invariant functions for product measure on $Y'\times Z$
+are spanned by products of matched eigenfunctions with reciprocal
+eigenvalues. Indeed the cyclic spectral theorem reduces invariance
+on each tensor product of cyclic spaces to the equation $st=1$
+for two independent frequencies on the unit circle. Only pairs
+of atoms contribute. Ergodicity gives simple eigenvalues and
+the common eigenvalues form a finite group of order $h\le q_0$.
+Choosing eigenfunctions of modulus one for a generator and its
+inverse in the two systems, their product can be normalized to
+have $h$th power one. Its lower positive powers through $h-1$
+have integral zero, so the $h$ values are equally likely.
+Its powers span the invariant functions. Thus every invariant
+probability absolutely continuous with respect to this product
+has density at most $h$. This applies to integrable densities
+by truncation.
+
+Induct over the tower, starting at a point. Suppose the projected
+joining has bounded density at the preceding stage. For a compact
+extension by $K/L$, smooth the conditional distribution on $K/L$
+at each point of the preceding product using a bounded continuous
+Markov kernel commuting with all left translations. Such kernels
+can approximate the identity uniformly on continuous functions.
+Indeed, use a compatible invariant metric on $K/L$ obtained by
+averaging a compatible metric over $K$. Take a nonnegative
+continuous bump of the distance, supported within radius
+$\epsilon$ and positive near zero, divided by its integral against
+the invariant probability, independent of the centre. Smoothing
+preserves invariance since the fibre transformations are left
+translations. The resulting measure is absolutely continuous, so
+its density is at most $q_0$ by the first paragraph.
+Let $\epsilon$ decrease to zero, testing first against indicators
+on the base times continuous nonnegative functions on the fibre.
+We obtain the same domination for the original joining by
+regularity and the monotone class theorem. At an inverse limit
+the common bound passes directly from cylinder sets.
+\end{proof}
+
+\begin{lemma}\label{zero}
+In an ergodic system carrying a stationary capped process $w$,
+a rational tower factor $Y$ and an ergodic nilsystem factor $Z$,
+\[
+                   \E[w_0 F(Y)G(Z)]=0
+\]
+for all bounded measurable $F,G$. Here all interval restrictions
+of $w$ are almost surely admissible for $C$.
+\end{lemma}
+\begin{proof}
+The spectral measure of $w_0$ is atomless, carried by a countable
+union of transversals for the rational translations by
+$\D=\Q/\Z$, by \cite[Theorem 2]{rational} and the inverse-square
+moment argument in \cite{towers}. Each transversal has Haar
+measure zero by disjointness of its translates. If the radix
+sequence has only finitely many prime factors, one can instead
+use the finite-prime input of \cite[Section 19]{count} whenever
+the eigenvalue orders of $Y$ also use only finitely many primes,
+taking the group generated by the corresponding prime-power
+fractions.
+
+Under product measure the spectrum of a simple tensor of functions
+on $Y,Z$ is the convolution of their spectra. The absolutely
+continuous part from $Z$ gives an absolutely continuous measure.
+Each atom from $Z$ gives a translate of a spectral measure of $Y$.
+The latter is purely atomic on any countable union of transversals
+by \cite[Theorem 1]{distal}, and a translate of a transversal
+is still a transversal, even for irrational translations. All
+these measures are therefore singular to the spectrum of $w_0$.
+By Lemma~\ref{join} the joined law has an invariant bounded density
+with respect to the product. Multiplication by its square root
+embeds the joined space isometrically and equivariantly into the
+product space. Every vector in that space has spectral measure
+singular to the spectrum of $w_0$, by density of finite sums
+of simple tensors and closedness of the singular spectral subspace.
+This gives the assertion by spectral orthogonality.
+\end{proof}
+
+\section{From cyclic intervals to dynamical cubes}
+
+For a function $f$ on a finite cyclic group write
+\[
+ \|f\|_{U^s}^{2^s}
+  =\E_{u,h_1,\ldots,h_s}\prod_{\omega\in\{0,1\}^s}
+      \mathcal C^{|\omega|} f(u+\omega\cdot h),
+\]
+where $\mathcal C$ means conjugation, and all variables are
+independent uniform elements of the group. At order one use
+the absolute mean.
+
+\begin{theorem}\label{ordinary}
+Take any interval of length $N$ with nonnegative starting point,
+let $x$ be admissible there, and put $f(n)=x_n G_0(v_n)$
+for $|G_0|\le1$. Move the interval to $[0,N)$ and pad by zeroes
+up to any cyclic length $P\ge N$. Then, for every fixed $s\ge1$,
+\[
+                       \sup\|f\|_{U^s(\Z/P\Z)}=o(1)
+                              \qquad(N\to\infty).
+\]
+The supremum is uniform as before, including the starting point
+and $P$. One may allow a prescribed $o(N)$ cuts into admissible
+pieces and $o(N)$ machine resets on the tested interval.
+\end{theorem}
+
+\begin{proof}
+On a sequence violating the assertion, sample a uniform point
+of the cyclic group and pass to a stationary limit of the translates
+of $f$. Such subsequences exist on the compact space of two-sided
+records with entries in the closed unit disk.
+This law is a mixture of the all-zero process from padding
+and a limit of the unpadded observations. For a fixed window, only
+$O(1)$ sites near the two boundaries have to be ignored.
+The unpadded part may be obtained by taking the joint limit
+of the input, digit records and state as in \cite[final section]{distal}.
+The starting point may vary without restriction because every
+fixed leading list of low digits is uniform in the limit on any
+sequence of intervals of diverging length. The two end pieces,
+cuts and resets affect a vanishing fraction of each fixed-window
+test. After passing to ergodic components of this joint limit,
+the observation is of the form $w_0 F(Y)$, with $Y$ a rational
+tower as in that proof. Finiteness of the states permits passage
+to a common transition rule, and compactness to a limiting
+output function. For radices using finitely many primes the
+character orders of the tower, including those of the finite
+state extension, involve only finitely many primes.
+
+For each of the ergodic joint laws the dynamical seminorm of
+$w_0F(Y)$ of order $s$ vanishes. Indeed it is orthogonal to every
+ergodic nilsystem factor by Lemma~\ref{zero}. By Host and Kra
+\cite[Lemma 4.3 and Theorem 10.1]{hk}, the characteristic factor
+for this seminorm is an inverse limit of such factors when $s>1$.
+For $s=1$ take the trivial factor. We use here that the input
+cap persists almost surely on almost every component.
+
+To justify the transfer, replace one direction $h_i$ of a finite
+cyclic cube by $a-b$ with $a,b$ independent and uniform in
+$[0,B_i)$. This can only increase the average. Indeed at fixed
+other directions the expression is
+\[
+        |\E_u A(u)|^2\le\E_u|\E_a A(u+a)|^2
+\]
+for the product $A$ on the face with $\omega_i=0$.
+Expand the square and translate $u$. Repeat in each coordinate,
+so all directions are now short differences. For fixed $B_i$
+we may take the limit of cyclic laws because only finitely many
+entries are read. Now let the $B_i$ tend to infinity one at a
+time. For an ergodic component the resulting iterated limit is
+the $2^s$th power of the dynamical seminorm. In detail, taking
+the first difference average in the joint integral replaces the
+two faces by their relatively independent joining over the invariant
+sigma algebra, by the mean ergodic theorem. The triangular weights
+give the same projection since they apply a Ces\`aro operator
+and its adjoint. Each further limit repeats this operation with
+the diagonal transformation on the preceding joined space. This
+is exactly the recursive construction of the cube measure in
+\cite[Section 3]{hk}. Bounded convergence allows each limit to
+be taken inside the mixture over joint components. The result
+is zero, contradicting the supposed lower bound.
+\end{proof}
+
+\section{Putting the cube test on a progression}
+
+\begin{proof}[Proof of Theorem~\ref{patterns}]
+The case $l=1$ follows from Theorem~\ref{ordinary} at order one.
+For $l\ge2$, expand each sign condition as
+$(1+u_j x_{a+jd})/2$. The constant term cancels. For each nonempty
+subset of positions it suffices to show
+\[
+ \E_{d\in J}\E_{a\in I} b(d)\prod_{j<l} f_j(a+jd)=o(1)
+\]
+uniformly in $|b|\le1$. Here $f_j$ is the indicator of the
+required observation, multiplied by $x$ at the chosen positions.
+Choosing the phases of $b$ separately gives the desired absolute
+value. Partition the longer interval into intervals of lengths
+between $T=\min(H,K)$ and $2T$, so both lengths in each rectangle
+lie in that range. The uniform bound on each rectangle suffices.
+
+Translate each rectangle to start at zero in both variables.
+For each $j$ translate the input indices by the original start
+plus $j$ times the original first step. Put the resulting functions
+on $\Z/P\Z$, with $P$ the least integer greater than $4lT$
+congruent to one modulo $l!$. Extend $b$ by zero off its interval
+and each $f_j$ by zero off its interval of arguments, including
+the restriction on the starting variable in $f_0$. There is
+no wrap when both variables are in range. Normalizing over the
+whole group costs only $O_l(1)$ since $P=O_l(T)$.
+
+Choose a position $i$ carrying $x$. The absolute group average
+is at most $\|f_i\|_{U^l}$. For clarity the other $l$ forms
+are $d$ and $a+jd$ for $j\ne i$. For $d$ use direction $(1,0)$,
+and for $a+jd$ use $(-j,1)$. Each kills its own form and changes
+$a+id$ by a unit, since every nonzero $i-j$ is coprime to $P$.
+Translate $(a,d)$ by a uniform multiple of the first direction,
+average over the multiplier, and apply Cauchy--Schwarz in the
+remaining variables to remove the invariant factor of modulus
+at most one. Expanding the square leaves two copies of every
+other factor. Absorb the first shift into $(a,d)$, retaining
+the difference of the shifts as an independent uniform variable.
+Repeat for each remaining direction, removing all current copies
+of its invariant factor. The final $2^l$-power bound is a cube
+of $f_i$ with uniform independent directions, as multiplication
+by each unit preserves uniformity. Theorem~\ref{ordinary} gives
+the result, since the interval of arguments has length at least $T$.
+\end{proof}
+
+For example the theorem holds after marking positions according
+to any fixed finite family of Boolean polynomial tests of bounded
+degree on their binary digits. Such tests may have all possible
+terms of the specified degrees. Even allowing a state to keep
+track of earlier marks, the joint conclusion holds. The proof
+uses separate intervals of starts and steps. It does not permit
+choosing a new interval of starts after seeing each step.
+
+
+\section{Choosing the alignment after seeing the signs}
+
+At a given step $d$ allow a different starting offset in every
+residue class modulo $d$. The earlier offset estimate
+\cite{offsets} gives a lower second moment on selected steps.
+In long intervals of steps we get all fixed pattern frequencies.
+
+\begin{theorem}\label{offsets}
+Under the hypotheses of Theorem~\ref{patterns}, suppose also
+$\max J=o(H)$. Partition $I$ into its $d$ residue rows.
+Within each row choose any offset in $\{0,\ldots,l-1\}$ and,
+after skipping this many signs, take disjoint blocks of $l$
+successive signs, discarding any incomplete final block.
+For all but $o(K)$ steps, simultaneously for all choices of the
+offsets, the empirical law of these blocks with their observations
+is $o(1)$ in total variation from fair independent signs times
+the empirical law of the observation blocks.
+\end{theorem}
+
+\begin{proof}
+For fixed patterns $u,v$ use the centred quantity
+\[
+       Z(a,d)=(\mathbf1_{\{X(a,d)=u\}}-2^{-l})
+                                     \mathbf1_{\{V(a,d)=v\}}.
+\]
+Set it to zero if the window is not entirely in $I$.
+Each choice of starts has indicator $P_d(a)$ periodic modulo $ld$
+when extended from the full residue rows, with one class above
+each residue modulo $d$. Before restricting to complete windows
+its density in $I$ is $1/l+O(ld/H)$.
+For any fixed positive integer $B$, periodicity and translation
+of the summation interval give
+\[
+ \left|\E_{a\in I} P_d(a)Z(a,d)\right|
+ \le\left(\E_{a\in I}
+       \left|B^{-1}\sum_{j<B} Z(a+jld,d)\right|^2\right)^{1/2}
+       +O(Bld/H).
+\]
+Average the right side over $J$. In the square there are $B$
+diagonal terms bounded by one. Each off-diagonal term has average
+$o(1)$ by Theorem~\ref{patterns} for length $Bl$. Indeed its fair
+average is zero given any fixed observation pattern, since the
+two sign blocks are disjoint. Use the common interval of starts
+trimmed by $Bl\max J$ on the right, costing $o(1)$.
+Thus the limit superior of the average of the supremum on the
+left is at most $B^{-1/2}$. Let $B$ tend to infinity, divide by
+the density of complete starts, and sum over the finite alphabets.
+\end{proof}
+
+\section{Even a rule trained separately on each row}
+
+We give a version that allows a strategy to update its predictions
+after each true sign has been revealed. Fix any class of strategies
+using only the history in the row and the observation symbols.
+Suppose their possible behaviours on the next $b$ positions, with
+arbitrary starting states, are described by at most $M_b$ strategies
+with $\log M_b=o(b)$. Each of these $M_b$ strategies may inspect
+the entire $b$-symbol observation word, then predict each next
+sign from the already revealed signs. This condition holds, for
+example, for all machines with a fixed number of states and a
+fixed finite input alphabet, even allowing their transitions
+to read the true signs. It also holds for lists of deterministic
+guesses from a fixed zero-entropy subshift.
+
+\begin{corollary}\label{training}
+With the same intervals as in Theorem~\ref{offsets}, for all but
+$o(K)$ steps the best such row strategies get at most $1/2+o(1)$
+of the sites of $I$ right in aggregate. The strategy and initial
+state of each row may be chosen separately after seeing all the signs.
+\end{corollary}
+\begin{proof}
+Fix $b$ and cut each row into disjoint blocks of length $b$.
+There are at most $bd$ unused sites. On each block even a new
+choice from its entire list is allowed. Conditional on a fixed
+observation block in the fair comparison law, any one strategy
+has independent fair correctness indicators. In fact each
+correctness string determines exactly one true sign string by
+successive decoding. For every $\eta>0$, the chance that some
+strategy achieves a fraction at least $1/2+\eta$ is thus at most
+$M_b\exp(-2b\eta^2)$ by the binomial tail bound and a union bound.
+Theorem~\ref{offsets} transfers this estimate up to $o(1)$ for
+fixed $b$. In the limit the mean excess, maximized over the row
+choices and averaged in $d$, is bounded above by
+$\eta+M_b\exp(-2b\eta^2)$, also if we take the positive part
+of the excess. Send $b$ to infinity and then $\eta$ to zero.
+\end{proof}
+
+As one example, let each row choose a different word whose
+own internal progressions of step $k$ have lead at most $A\sqrt k$
+for fixed $A$. The possible blocks meet the subexponential
+requirement by the word count in \cite[Theorem A]{count}.
+The conclusion also holds if there are no external observations.
+A row of the original signing itself has the bound $C\sqrt d\sqrt k$.
+The growing factor $\sqrt d$ prevents taking these very rows
+as the competing words in the fixed-$A$ test.
+
+\begin{thebibliography}{9}
+\bibitem{offsets} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Offsets.pdf}{Choosing the offsets in the residue rows}.
+\bibitem{towers} Dev Pratap Singh,
+\href{Towers.pdf}{All fixed Gowers norms on the digits of a square-root word}, companion draft.
+\bibitem{distal} Dev Pratap Singh,
+\href{Distal.pdf}{What a tower of compact groups can learn from the signs}, companion draft.
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, Section 19, including the earlier work of Cinna Davis.
+\bibitem{rational} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}{All prime dilations of a square-root word}.
+\bibitem{ars} Ethan Ackelsberg, Florian K. Richter and Or Shalom,
+\href{https://arxiv.org/abs/2307.07213}{On the maximal spectral type of nilsystems}, Proposition 1.1 and Theorem 1.4.
+\bibitem{hk} Bernard Host and Bryna Kra,
+\href{https://annals.math.princeton.edu/2005/161-1/p08}{Nonconventional ergodic averages and nilmanifolds},
+Annals of Mathematics 161 (2005), 397--488.
+\end{thebibliography}
+\end{document}

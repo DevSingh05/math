@@ -1,0 +1,292 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The best agreement at a fixed prediction rate}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Prediction rate on progression rows]{The best agreement at a fixed prediction rate}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\Sig}{\{-1,1\}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\KL}{\operatorname{KL}}
+\begin{document}
+\begin{abstract}
+Read a signing row by row modulo an arithmetic step. Suppose
+a choice among $\exp(ab+o(b))$ strategies suffices to describe
+the next $b$ predictions on any row. Under a square-root
+progression bound the best agreement on almost every tested
+step is limited by the binary rate-distortion curve. The bound
+allows observing each true sign immediately after predicting it.
+Static guesses approach the curve arbitrarily closely, yet every
+fixed subshift of intermediate entropy falls strictly short.
+A missing word gives an explicit positive gap. The arithmetic
+input is the companion theorem on ordinary progressions.
+\end{abstract}
+\maketitle
+
+\section{What is allowed?}
+
+Let $I$ be a nonnegative integer interval of length $H$ and
+$J$ an interval of $K$ positive steps, with
+\[
+          H,K\to\infty,\qquad \max J=o(H).
+\]
+Take signs $x$ on $I$ such that every internal arithmetic
+progression of step $d$ has absolute sum at most $C\sqrt d$,
+with $C$ fixed. For $d\in J$ read the signs in each residue
+class modulo $d$ in increasing order. The score is the fraction
+of the $H$ sites guessed correctly, combining all rows.
+As extra information one may mark the sites with finite-alphabet
+symbols from a digit observer as in \cite[Section 1]{ordinary},
+with fixed complexity parameters. The marks can also be
+constant.
+
+A strategy predicts the next sign before seeing it and can use
+every preceding true sign in the row. To specify a rate, assume
+that on \emph{any} consecutive block of $b$ sites in the row
+a list of $M_b$ strategies covers every permitted behaviour,
+including all possible incoming states. At each step $d$ the list is common to
+the blocks and rows. Each list entry may read the entire block
+of marks in advance, then use the signs revealed so far within
+the block. For given marks, a list entry thus assigns one
+prediction to every possible prefix of fewer than $b$ true signs.
+The choice from the list may use the entire true word. The lists
+may depend on the problem size, the step and even the true word.
+A strategy family has rate at most $a$ if
+its list sizes have a common upper bound $M_b$ satisfying
+\[
+                  \limsup_{b\to\infty}\frac{\log M_b}{b}\le a .
+\]
+For instance one may choose a different static word on each
+row from a fixed subshift. A subshift is a closed shift-invariant
+subset $Y\subseteq\Sig^\Z$. Its lists are the $p_Y(b)$ words
+of length $b$ occurring there. Its entropy
+$h_Y=\lim_b b^{-1}\log p_Y(b)$ exists by subadditivity.
+
+Use natural logarithms and put
+\[
+ h(t)=-t\log t-(1-t)\log(1-t),\qquad
+ h(\delta_a)=\log2-a,\quad 0\le\delta_a\le 1/2
+\]
+for $0\le a\le\log 2$, extending $h$ by continuity. This is
+the classical tradeoff between rate and Hamming distortion for
+fair independent signs in Shannon's framework \cite{shannon}.
+Here it governs entire families of progression rows.
+
+\begin{theorem}\label{rate}
+For a strategy family of rate at most $a$, the best score is
+at most $1-\delta_a+o(1)$ for all but $o(K)$ steps. All estimates
+are uniform for a given list size bound and the fixed parameters.
+For every $\epsilon>0$ there is a single subshift of entropy at
+most $a$ from which static guesses score at least
+$1-\delta_a-\epsilon$ on every step of $J$ for sufficiently
+large $H$, on any signing.
+\end{theorem}
+
+\begin{theorem}\label{gap}
+Let $Y$ be a fixed nonempty subshift with $h_Y\le a$ and
+$0<a<\log 2$. Suppose it omits a word of length $L$. Put
+$t=1-2\delta_a$. For static guesses from $Y$, the best score on
+all but $o(K)$ steps is at most
+\[
+ 1-\delta_a-
+ \frac{1}{2L\log((1-\delta_a)/\delta_a)}
+                      \left(\frac{t}{1+t}\right)^{2L}+o(1).
+\]
+Every subshift of entropy at most $a$ omits some word.
+Thus no one fixed such subshift attains the supremum in
+Theorem~\ref{rate} in any nonvacuous limiting instance.
+\end{theorem}
+
+The gap depends only on $a$ and the missing length. The hypothesis
+that a word is missing concerns the whole guess language. No
+strict gap is asserted here for general strategies with feedback.
+The displayed penalty is uniform for fixed $a,L$. The asymptotic
+threshold may depend on $Y$ through its word counts. It can be
+taken uniformly over a family if $p_Y(b)\le\exp(ab+o(b))$
+with a common error bound. We claim no common threshold
+from the entropy bound alone.
+
+\section{Reducing to a fair block}
+
+For each fixed $b$ partition the rows into consecutive
+$b$-blocks, starting at the first site of each row and discarding
+at most $bd$ sites altogether. By the alignment theorem of
+\cite{ordinary}, outside $o(K)$ steps, the law of a uniform
+full block and its marks differs in total variation by $o(1)$
+from the product of the fair law on $\Sig^b$ and the empirical
+law of the marks. To apply the result with the word defined only
+on $I$, start with the interval obtained by trimming
+$b\max J$ sites off the right. Equivalently, the proof of
+the alignment theorem uses windows of length $Bb$ for each
+fixed auxiliary integer $B$, and one trims $Bb\max J$ there.
+These trimmings cost $o(1)$ before $B$ grows.
+
+Any bounded statistic transfers with this error. In particular
+we can maximize the score separately on every block, using
+the full list. A bound on the expected optimum in the fair law
+for every fixed mark string therefore bounds the best aggregate
+score, up to $o(1)$ for each fixed $b$. In each use below, first
+fix the desired accuracy and take $b$ large enough, then take
+the interval lengths to infinity. This gives the stated $o(1)$
+and $o(K)$ conclusions by a diagonal choice.
+
+\begin{proof}[Upper bound in Theorem~\ref{rate}]
+At fixed marks take a uniform true sign block $X$. Choose the
+best index $U$ on the list, resolving ties deterministically.
+Let $E_i$ be plus for a correct prediction at site $i$ and minus
+for an error. The pair $(U,E)$ recovers $X$ by successive decoding,
+even with feedback. For the mean error fraction $p$,
+\[
+ b\log2=\Ent(X)\le\Ent(U)+\Ent(E)
+       \le\log M_b+\sum_{i=1}^b h(\Pr(E_i=-1))
+       \le\log M_b+b h(p)
+\]
+by concavity. This gives $p\ge\delta_a-o(1)$ as $b$ grows,
+uniformly in the marks. Apply the fair block reduction.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{rate}]
+At the endpoints of the rate interval use the two constant words
+or all sign words. Otherwise fix
+$\delta_a<\delta<\min(1/2,\delta_a+\epsilon)$.
+For large fixed $B$ we can cover $\Sig^B$ by Hamming balls of
+radius $\lfloor\delta B\rfloor$ with at most $\lfloor e^{aB}\rfloor$
+centres. Indeed, by Stirling's formula a ball has at least
+$\exp(B h(\delta)+o(B))$ elements. Choose the indicated number
+of independent uniform centres. The probability that any word
+is missed is at most
+\[
+       2^B\exp\left(-\exp(B(a+h(\delta)-\log2)+o(B))\right),
+\]
+which tends to zero.
+
+Fix a successful code and use all bi-infinite concatenations of
+its centres with all shifts. This is a subshift by compactness.
+Its number of length-$b$ words is at most
+$B\exp(aB(b/B+2))$, so its entropy is at most $a$. Partition
+each row into $B$-blocks and select a centre for each, with
+arbitrary completion at the ends. The error fraction is at
+most $\delta+B\max J/H$, proving the assertion.
+\end{proof}
+
+\section{A penalty for omitting one word}
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+Put $\delta=\delta_a$, $k=\log((1-\delta)/\delta)>0$ and
+let $\pi$ be the sign law with minus probability $\delta$,
+of mean $t=1-2\delta>0$. On the uniform length-$b$ block $X$
+let $G$ be a closest length-$b$ guess from $Y$ with deterministic
+tie breaking. Put $E_i=X_i G_i$ and let $p$ be the expected
+fraction of errors. Write $P$ for the true joint law of $G,E$.
+Compare it with $Q=P_G\otimes\pi^{\otimes b}$, which gives
+the errors their own independent signs while keeping the guesses.
+Relative entropy, using natural logarithms, satisfies
+\begin{align*}
+   \KL(P\|Q)
+      &= b\big(h(\delta)+(p-\delta)k\big)-\Ent(E\mid G)\\
+      &\le b(p-\delta)k + \log p_Y(b)-ba .
+\end{align*}
+Indeed $\Ent(E\mid G)=b\log2-\Ent(G)$ by the deterministic choice
+and exact recovery of $X$, while $h(\delta)=\log2-a$.
+
+For each disjoint group of $L$ coordinates in consecutive order,
+the corresponding laws $P',Q'$ of the restricted pair satisfy
+\begin{equation}\label{penalty}
+          \KL(P'\|Q')\ge
+                    \frac12\left(\frac{t}{1+t}\right)^{2L}.
+\end{equation}
+To see this let $u\in\Sig^L$ be the missing word and consider
+\[
+                     F(G,E)=\prod_{i=1}^L(t+u_i G_i E_i)
+\]
+in that group. Under $P'$ its expectation is $t^L$, by independence
+and fairness of the true signs. Under $Q'$ its expectation given
+the guess is $t^L\prod_i(1+u_i G_i)=0$, since $G$ cannot equal
+$u$ there. Thus $\|P'-Q'\|_1\ge(t/(1+t))^L$. The inequality
+$\KL(P'\|Q')\ge\tfrac12\|P'-Q'\|_1^2$ follows by grouping the
+atoms according to the sign of $P'-Q'$ and applying the log-sum
+inequality. Indeed the binary divergence as a function of its
+first probability has second derivative at least four, and the
+difference of the two grouped probabilities is half the original
+$\ell^1$ distance. This proves~\eqref{penalty}.
+
+The penalties add over disjoint groups. The cross-entropy of
+the errors relative to the independent reference law is additive,
+and the entropy of all the errors given all the guesses is at
+most the sum of the entropies of the error groups given their
+own guesses. Use also the final shorter group and discard its
+nonnegative penalty. We get
+\[
+ p\ge\delta+\frac{\lfloor b/L\rfloor}{2bk}
+                   \left(\frac{t}{1+t}\right)^{2L}
+             -\frac{b^{-1}\log p_Y(b)-a}{k}.
+\]
+Taking $b$ large and applying the fair block reduction finishes
+the proof.
+\end{proof}
+
+The penalty in Theorem~\ref{gap} can be made larger. In its place
+one can subtract
+\[
+      \frac{1+t^2}{2L(1+t)k}
+               \left(\frac{t^2}{1+t^2}\right)^L .
+\]
+Indeed set $q=t(1-t)/(1+t^2)$ and
+$\lambda=(t/(1+t^2))^L/(1+q)$. Since
+$F\ge-(1-t)(1+t)^{L-1}$ and $t(1+t)\le1+t^2$, we have
+$\lambda F\ge-q/(1+q)$. On this range
+$\log(1+x)\ge x-(1+q)x^2/2$ by integration. The probability
+$(1+\lambda F)Q'$ has total mass one because $\E_{Q'}F=0$.
+Nonnegativity of divergence against it gives
+\[
+ \KL(P'\|Q')\ge\E_{P'}\log(1+\lambda F)
+      \ge\frac1{2(1+q)}\left(\frac{t^2}{1+t^2}\right)^L ,
+\]
+using $\E_{P'}F^2=(1+t^2)^L$. Sum the penalties just as before.
+
+As an example, if every candidate guess on a row must avoid five
+consecutive plus signs, one can take $L=5$ in this calculation
+with the entropy of the resulting subshift. The penalty need not
+be large. Its strict positivity explains why improving the cover
+in Theorem~\ref{rate} can require changing the subshift.
+
+All asymptotic upper bounds here are conditional on the tested
+sign words satisfying the stated square-root cap. They give no
+existence claim at that endpoint. The file \texttt{RowRate.lean}
+checks the causal decoding implication, parts of the missing-word
+calculation and the scalar deduction from the entropy bounds.
+The entropy and limiting arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{ordinary} Dev Pratap Singh,
+\href{Ordinary.pdf}{Ordinary progressions seen through a digit rule},
+companion draft.
+\bibitem{shannon} C. E. Shannon,
+\href{https://gwern.net/doc/cs/algorithm/information/1959-shannon.pdf}
+{Coding theorems for a discrete source with a fidelity criterion},
+IRE International Convention Record 7 (1959).
+\end{thebibliography}
+\end{document}

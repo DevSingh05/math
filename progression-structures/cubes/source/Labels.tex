@@ -1,0 +1,405 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={When can a signing reuse unknown signs?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Reusing unknown signs]{When can a signing reuse unknown signs?}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\sgn}{\{-1,1\}}
+\begin{document}
+\begin{abstract}
+Suppose a word is described by assigning an unknown sign to each
+label and a prescribed multiplier $+1$ or $-1$ at each site.
+If every assignment obeys the square-root progression bound, a
+word of length $N$ uses at most $O_C(N^{1/3}\log(2N))$ labels.
+Combining a local version of the count with the conditional
+covariance bound for distal observers excludes even approximate
+representations under a local prescription hypothesis. Conversely
+the stationary construction with repeated labels in the companion
+paper resists every distal observer and every fixed finite-state
+digit machine. It fails the progression bound. None of these
+arguments excludes a general signing.
+\end{abstract}
+\maketitle
+
+\section{Counting labels}
+
+Fix $C\ge1$. Call a sign word admissible if every internal finite
+arithmetic progression $P$ of step $d\ge1$ satisfies
+$|\sum_{i\in P}x_i|\le C\sqrt d$. A template on $0\le i<N$
+specifies a label $a_i$ and a sign $s_i$ at each site. Each
+assignment of signs $\xi_j$ to its labels gives the word
+$s_i\xi_{a_i}$. Put
+\[
+  L(P)=\max_{\xi}\sum_{i\in P}s_i\xi_{a_i}
+       =\sum_j\left|\sum_{i\in P:\,a_i=j}s_i\right|.
+\]
+The absolute maximum has the same value, by negation.
+
+\begin{theorem}\label{count}
+If all assignments give admissible words, the number of different
+labels is $O(C^{2/3}N^{1/3}\log(2N))$ with an absolute constant.
+\end{theorem}
+
+This bounds the dimension of the full cube of assignments.
+The statement does not require a probability law or any argument
+about the frequencies of the signs.
+
+\begin{lemma}\label{collision}
+Suppose $L(P)\le C\sqrt d+2\eta|P|$ on every internal progression,
+where $\eta\ge0$. Call a label light if it occurs at most $t$
+times, and let $U(t)$ be the total number of light sites.
+For all sufficiently large integers $D$ and every $t\ge1$,
+\begin{equation}\label{estimate}
+    U(t)\le C D^{3/2}+2\eta N
+                 +K U(t)\,t\log(2N)/D
+\end{equation}
+with an absolute $K$. Only the complete residue rows of prime
+steps in $[D/64,D]$ need to be tested.
+\end{lemma}
+\begin{proof}
+There are $\gg D/\log D$ primes in this range. Indeed put
+$\psi(u)=\log\operatorname{lcm}(1,\ldots,\lfloor u\rfloor)$.
+The bound $\psi(u)\le4u\log 2$ follows by doubling as in
+\cite[Section 2]{example}. For $v=\lfloor D/2\rfloor$,
+$\binom{2v}{v}$ divides this least common multiple at $D$,
+since its valuation at each prime is a sum of zeroes and ones
+over prime powers up to $2v$. Hence
+$\psi(D)\ge2v\log2-\log(2v+1)$. The contribution from
+proper prime powers is at most $\sqrt D\log D$, proving the claim.
+
+At any one such prime $p$ divide the interval into its residue rows.
+Every light site whose label occurs just once in its row contributes
+one to the sum of the row maxima. All other light sites are covered
+by pairs of occurrences of the same light label at a positive
+distance divisible by $p$. If there are $J_p$ such unordered pairs,
+\[
+              U(t)\le C p^{3/2}+2\eta N+2J_p .
+\]
+There are at most $U(t)t/2$ pairs before imposing the divisibility
+condition. Each positive distance below $N$ is divisible by at
+most $\log(2N)/\log(D/64)$ primes in the range. Averaging over
+the primes proves~\eqref{estimate}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+Take $\eta=0$ and $D=\lceil K' t\log(2N)\rceil$, with $K'$ a
+sufficiently large absolute constant. Absorbing the last term gives
+$U(t)\ll C(t\log(2N))^{3/2}$. For dyadic $t\ge1$ the number
+of labels occurring more than $t/2$ and at most $t$ times is at most
+\[
+      \min\{2N/t,\ O(C t^{1/2}(\log(2N))^{3/2})\}.
+\]
+Split the geometric sums at $(N/C)^{2/3}/\log(2N)$.
+If this is below one the trivial bound $N$ suffices.
+\end{proof}
+
+\section{Prescribing a few labels at a time}
+
+Let $Z$ be a stationary process of signs whose paths almost surely
+satisfy the admissibility bound on every progression. Join it
+stationarily to any ergodic distal observer $Y$ with rational
+eigenvalues as in \cite{distal}. For each $N$ let the observer
+choose a template measurably from its entire record. This choice
+can change with $N$.
+
+Say that the template permits local prescriptions up to $k$ with
+error $\eta$ if on each internal progression $P$ of length at
+most $k$, every assignment of the labels appearing on $P$ can
+be realized on $P$ to within $\eta|P|$ site errors by some
+admissible word. The realizing word may be different for every
+progression and every assignment. In fact we require only
+\begin{equation}\label{local}
+                  L(P)\le C\sqrt d+2\eta|P|
+                        \qquad (|P|\le k).
+\end{equation}
+The prescription hypothesis gives this by using a maximizing
+assignment on the progression and paying two per error.
+
+\begin{theorem}\label{approx}
+Fix $0\le\eta<1/2$ and let $k_N\to\infty$ arbitrarily slowly.
+If~\eqref{local} holds almost surely with $k=k_N$, then
+\[
+  \limsup_{N\to\infty}\frac1N\E\max_\xi
+        \#\{0\le i<N:Z_i=s_i\xi_{a_i}\}\le\frac12+\eta.
+\]
+The maximization is after seeing the entire sign word.
+In particular a representation in which all assignments on
+up to $k_N$ labels occur conditionally with positive probability
+and the observed signs are given exactly by the template is
+impossible.
+\end{theorem}
+
+\begin{proof}
+Here is the projection estimate needed from \cite{distal}.
+On every interval of length $W$, any $Y$-measurable subspace
+of dimension $o(\sqrt W)$ captures $o(W)$ expected squared norm
+of the sign vector. The estimate is uniform over the initial
+site and over the choice of space for a given dimension bound.
+Indeed write $Z_0=h+r$ where $h$ is the sum of the first $J$
+transversal projections from the proof of the prediction
+corollary of \cite{distal}. Its conditional second moment matrix
+on $W$ sites has operator norm $O_C(J\sqrt W)$ by that proof.
+Projecting to rank $l$ therefore costs $O_C(lJ\sqrt W)$ in
+expected squared norm for this part, by summing on an orthonormal
+basis. The remaining vector has expected squared norm
+$W\|r\|_2^2$ by stationarity. For $l=o(\sqrt W)$ take $W$ and
+then $J$ to infinity, using $\|r\|_2\to0$. No ergodicity of
+$Z$ is needed for this averaged estimate.
+
+Choose integer $W\to\infty$ with $W\le k_N$ and $W=o(N)$.
+Divide the word into consecutive blocks of length $W$ with a
+final remainder. Allow a new sign assignment separately in each
+block, which can only help the predictor. Recompute label counts
+inside one full block, and apply Lemma~\ref{collision} with
+$t=W^{7/12}$ and $D=\lceil W^{5/8}\rceil$. Since
+$t\log(2W)/D=o(1)$ and $D^{3/2}=o(W)$, at most
+$(2\eta+o(1))W$ sites there are light. The possible predictions
+restricted to heavy sites and extended by zero elsewhere
+lie in a subspace of dimension at most $W/t=W^{5/12}$,
+spanned by the signed indicators of the heavy labels.
+This subspace is known to $Y$. The absolute correlation sum over
+heavy sites is bounded for every assignment by $\sqrt W$ times
+the norm of the sign vector projected onto that space. Its
+expectation is $o(W)$ by Cauchy--Schwarz and the projection
+estimate. Pay one per light site and per site in the remainder.
+The resulting expected maximum correlation sum is at most
+$(2\eta+o(1))N$, proving the assertion.
+\end{proof}
+
+There is a variant in which no consistency of repeated labels
+need be tested. Suppose that on each short progression every
+assignment at a set of representatives, one site per distinct
+label, is realizable with errors on at most $\eta$ times the
+number of representatives. It is enough to test all plus signs.
+For $b$ representatives the sum over the whole row can be made
+at least $2(1-\eta)b-|P|$, so
+$b\le(C\sqrt d+|P|)/(2(1-\eta))$. Each light singleton is a
+representative. The same pair count gives a light fraction of
+at most $1/(2(1-\eta))+o(1)$ and therefore an upper bound
+$1/2+1/(4(1-\eta))<1$ on limiting expected best agreement.
+
+\section{What the example conceals from distal observers}
+
+Consider now the joint law of the phase $z$ and signing $X$ in
+\cite{example}. Write $S$ for the simultaneous shift and let $A$
+denote the entire system $(z,X)$. We show a stronger form of the
+prediction obstruction for this particular model, even though
+its discrepancy is very large. The phase is Haar on the inverse
+limit of the cyclic groups of orders $M_j$, translated by one.
+Conditional on $z$ the signs have the form
+$X_i=s_i(z)\xi_{a_i(z)}$ with independent fair signs assigned to
+the distinct labels. By \cite[Section 4]{example}, possible positive
+distances between identical labels belong to a set $\Delta$ with
+$|\Delta\cap[1,N]|\le N^{3/7+o(1)}$.
+
+\begin{theorem}\label{relative}
+The system $A$ is ergodic. In any stationary joining of $A$ with an
+ergodic distal observer $Y$, now allowing arbitrary eigenvalues,
+\[
+             \E[f(A)\mid z,Y]=\E[f(A)\mid z]
+\]
+for every bounded observable $f$. In particular every sign is
+conditionally fair. Even a list of $\exp(N^{4/7-\epsilon})$
+words selected by the observer for fixed $\epsilon>0$ has
+vanishing probability of predicting $N$ consecutive signs with
+any fixed positive advantage over half the sites.
+\end{theorem}
+\begin{proof}
+If $\E[f\mid z]=0$, then
+\begin{equation}\label{decay}
+ \frac1{H^2}\sum_{n,m<H}
+ \left\|\E[(f\circ S^n)\overline{(f\circ S^m)}\mid z]\right\|_1
+                         \longrightarrow0 .
+\end{equation}
+For a centred function of $z$ and a fixed finite window of signs
+this follows from conditional independence outside finitely many
+translates of $\{0\}\cup\Delta\cup(-\Delta)$ in the variable
+$n-m$. The higher common phase in the sign factors makes no
+difference, since it is known given $z$. For the general case
+approximate in $L^2$ by such functions, using Cauchy--Schwarz.
+In particular an invariant $f$ must equal its conditional mean
+on $z$, which is constant by ergodicity of the phase. This proves
+ergodicity of $A$.
+
+Induct along the tower of the observer, using the compact
+homogeneous presentation in \cite{distal}. Assume the assertion
+holds up to one factor $Y_0$ with transformation $R$. On the next
+fibre use a column $a(g)$ of bounded continuous functions
+transforming under $n$ iterates by a unitary matrix $W_n(Y_0)$.
+The Peter--Weyl theorem supplies such columns with uniformly dense
+linear span on the fibre. For a bounded scalar $b(z,Y_0)$ and
+$f$ centred over $z$, consider the expectation of
+$f(A)b(z,Y_0)a_i(g)$. By stationarity it equals the expectation of
+\[
+   \sum_j a_j(g)\frac1H\sum_{n<H}
+       (f\circ S^n)b(z+n,R^n Y_0)(W_n(Y_0))_{ij}.
+\]
+By Cauchy--Schwarz the squared modulus is at most a fixed
+constant times the sum over $j$ of the squared $L^2$ norms
+of the inner averages. On expansion, condition on $(z,Y_0)$.
+By the induction hypothesis the conditional expectation of each
+product of the $f$ terms is its conditional expectation given $z$
+alone. Boundedness of the other factors and~\eqref{decay}
+give zero in the limit. This proves the successor step. At an
+increasing limit use martingale convergence. This gives the
+conditional equality for all $f$ by subtracting the conditional
+mean first.
+
+Finally, conditional on the phase, each label occurs at most
+$N^{3/7+o(1)}$ times in $N$ consecutive positions. The probability
+of a fixed positive prediction advantage for one word is at
+most $2\exp(-N^{4/7+o(1)})$ by the concentration proof of
+\cite[Section 5]{example}. This conditional estimate still
+applies given the observer. Take a union bound over the list.
+\end{proof}
+
+\section{Machines on finite observations of the example}
+
+\begin{corollary}
+For almost every realization of $A$, the normalized correlation
+of $N$ consecutive signs with any output bounded by one of the
+finite-state machines of \cite[final section]{distal} tends to
+zero uniformly in the machines for fixed complexity parameters.
+The start can vary over the integers of magnitude at most
+$\exp(\sqrt N)$. Allow any fixed radix sequence, bounded table
+arity, a fixed finite abelian input group, a bounded number of
+states and a prescribed $o(N)$ reset budget. At lengths $p^k$,
+the sign word multiplied by this output also has vanishing digit
+Gowers norms of every fixed order over $\mathbb F_p$.
+\end{corollary}
+
+\begin{proof}
+First, on one common event of probability one, empirical laws of
+the signing on these intervals converge to its original stationary
+law. For a fixed window, the conditional law given $z$ depends
+only on the residue modulo $M_j$ once $M_j$ exceeds the window
+length. Indeed the window meets at most two aligned $M_j$-blocks.
+Sites in distinct blocks have different labels since $a_j$ changes
+on a carry. Within one block all higher sign multipliers are
+common, and are absorbed by symmetry of its independent labels.
+All lower digits are determined by the residue. Thus the conditional
+expectations of cylinder tests along the observation have
+the correct limiting mean uniformly by periodicity. The difference
+from these means tends to zero by \cite[Section 5]{example}.
+
+If the conclusion fails, form a stationary limiting joining of the
+signing and the machine records as in \cite{distal}. Its signing
+marginal is the original ergodic law. In almost every ergodic
+component this remains so and the machine records are an ergodic
+distal system, by the finite-state argument there. Lift to $A$
+by taking the conditional phase given the entire signing, independently
+of the observer given the signing. This is stationary by equivariance
+of conditional laws. Theorem~\ref{relative} now makes the correlation
+zero. The event needed here is just empirical convergence for the
+signing, independent of the choices of radix sequence and complexity.
+
+For the last statement apply the finite-field inverse theorem
+as in \cite[final section]{towers}. A nonzero limiting norm at
+some fixed order at least two would supply a correlation with
+an additional bounded-arity phase table sum of bounded denominator.
+Append it to the input by a direct product of the two finite
+groups, multiplying the old output by this phase. If the radices
+differ, use the joint clock, the inverse limit with moduli
+$\operatorname{lcm}(M'_j,p^j)$ where $M'_j$ are the place values
+of the reader. It has Haar law by counting residues. Both carry
+rules use its projections. At each stage their respective records
+evolve by translations over the already revealed information, so
+the same tower argument applies. This contradicts
+the conclusion just proved. The first order is the ordinary mean.
+\end{proof}
+
+\section{A test with ordinary addition}
+
+The same conclusion about vanishing Gowers norms holds for ordinary
+cyclic addition modulo $N$ at every fixed order $s\ge1$, also
+after multiplication by the machine output. This follows from
+the previous joining argument without any inverse theorem.
+Here are the details.
+
+Put $f(n)=X_{v+n}v_n$ for $0\le n<N$, periodically extended,
+where $v$ is the starting position and $v_n$ the output.
+In the cyclic Gowers average
+\[
+ \|f\|_{U^s}^{2^s}=\E_{n,h_1,\ldots,h_s}
+ \prod_{\omega\in\{0,1\}^s}\mathcal C^{|\omega|}
+                f(n+\omega\cdot h)
+\]
+all variables are independent uniform residues and $\mathcal C$
+denotes conjugation. Replace one direction at a time by the
+difference of two independent uniform integers in $[0,H)$,
+with $H$ fixed. Each replacement can only increase the average.
+Indeed, fixing the other directions and writing $g$ for the
+product on one face, the uniform average in the chosen direction
+and $n$ is $|\E_n g(n)|^2$, whereas the new one is
+$\E_n|\E_{0\le i<H}g(n+i)|^2$.
+
+Take $N$ to infinity first. For each fixed tuple $h$ such that
+all vertex offsets have pairwise differences outside
+$\{0\}\cup\Delta\cup(-\Delta)$, the average in $n$ tends
+to zero. In fact the sign product has mean zero conditional
+on $z$ since its labels are distinct. The empirical joining
+argument of the preceding corollary and Theorem~\ref{relative}
+therefore give zero even against the product of the shifted
+machine outputs with conjugations. Wraparound affects only
+$O_s(H)$ sites. These limits are uniform over the permitted
+machine choices and starts by the same subsequence argument.
+The exceptional tuples have probability $O_s(H^{-4/7+o(1)})$
+as $H$ grows. For each pair of distinct vertices condition
+on all but one direction having nonzero coefficient in its
+difference. Each integer outcome then has probability at most
+$1/H$ in a range of magnitude at most $sH$. Use the bound on
+$\Delta$ and sum over pairs. Let $H$ tend to infinity.
+
+The same proof gives the result for extension by zero to a
+cyclic group of order $2^s N$, since only $O_s(H)$ sites are
+affected by the boundaries. The counting estimate on $\Delta$
+and the exact conditional independence of well-separated
+labels suffice for this argument.
+
+These results distinguish the freedom to choose the repeated signs
+from the difficulty of predicting them. They provide no reason
+that a general candidate for the square-root bound must admit a
+label representation with local prescriptions.
+
+The file \texttt{Labels.lean} checks selected finite inequalities for the
+row costs, counting collisions, absorption, the representative
+variant and the agreement estimate. The analysis and passage to
+limits are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{example} Dev Pratap Singh,
+\href{Countermodel.pdf}{What digit uniformity and sparse prediction allow},
+companion research draft.
+\bibitem{distal} Dev Pratap Singh,
+\href{Distal.pdf}{What a tower of compact groups can learn from the signs},
+companion research draft.
+\bibitem{towers} Dev Pratap Singh,
+\href{Towers.pdf}{All fixed Gowers norms on the digits of a square-root word},
+companion research draft.
+\end{thebibliography}
+\end{document}

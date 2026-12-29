@@ -1,0 +1,421 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Fixed digit directions and prediction on nearby intervals}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Fixed digit directions]{Fixed digit directions and prediction\\ on nearby intervals}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\bbF}{\mathbb F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\fin}{\operatorname{fin}}
+\newcommand{\NN}{\mathbb N_0}
+\begin{document}
+\begin{abstract}
+The prediction obstruction for bounded numbers of interacting
+digits extends to families allowing arbitrarily many digits
+in a table. The condition is that the subsets of the allowed
+tables have no infinite increasing chain. We obtain a necessary
+parity condition on an infinite set of fixed binary digit
+positions. Only a progression bound in mean square over starting
+points is needed. For stationary processes the prediction
+conclusion holds almost surely on all sufficiently long intervals
+containing the sampled site.
+\end{abstract}
+\maketitle
+
+\section{Which digits can interact?}
+
+Write $e(t)=\exp(2\pi i t)$ for $t\in\T=\R/\Z$.
+Consider complex words $x=(x_0,\ldots,x_{N-1})$, $|x_j|\le1$,
+at lengths tending to infinity. Suppose for each fixed $d,l\ge1$
+that
+\begin{equation}\label{cost}
+  \limsup_{N\to\infty}\frac1N
+  \sum_{a=0}^{N-1-(l-1)d}
+       \left|\sum_{j<l}x_{a+jd}\right|^2\le C^2d .
+\end{equation}
+All lengths are along the given sequence. The constant $C$ must be
+common to all $d,l$. The condition holds if every internal sum is
+bounded in modulus by $C\sqrt d$. It also allows $o(N)$ cuts into
+pieces with that property, since only a vanishing proportion of
+the starts matter at the cuts for each fixed $d,l$.
+
+Use any fixed sequence of integer radices $m_i\ge2$, $i\in\NN$,
+and write $M_0=1$, $M_i=\prod_{j<i}m_j$,
+$b_i(n)=\lfloor n/M_i\rfloor\bmod m_i$. Fix an integer $q\ge2$
+and put $A=q^{-1}\Z/\Z$. Let $\Hh$ be a family of finite subsets
+of $\NN$, including the empty set and closed under taking subsets.
+A table phase on $\Hh$ is a function
+\[
+          g(b)=\sum_{S\in\Hh}g_S(b|_S)\quad\text{in }A,
+\]
+where only finitely many tables are used at a time, with no limit
+on their number. The family is called well founded here if there
+is no infinite chain $S_1\subsetneq S_2\subsetneq\cdots$ in it.
+Equivalently no infinite set has all its finite subsets in $\Hh$.
+Indeed the union of such a chain would be one.
+
+\begin{theorem}\label{main}
+For every well founded family and words satisfying~\eqref{cost},
+\[
+     \sup_g\left|\frac1N\sum_{n<N} x_n e(-g(b(n)))\right|
+                     \longrightarrow0 .
+\]
+All the tables may be chosen after seeing the word.
+\end{theorem}
+
+For instance allow every nonempty $S$ with $|S|\le1+\min S$,
+as well as the constant table. An increasing chain would have
+bounded size once its first nonempty member was fixed. Thus the
+theorem covers this rule, although far enough out there are
+interactions of every finite size.
+
+The spectral argument used below has two versions. When only
+finitely many primes divide the radices, it uses the finite-prime
+theorem of \cite[Theorem 19.1]{count}. Arbitrary radices use the
+all-prime transversal theorem of \cite[Theorem 2]{rational}.
+
+\section{Parities along fixed axes}
+
+Take binary digits and a word of signs of length $N=2^k$.
+For a finite set $P$ of positions in $\{0,\ldots,k-1\}$ choose
+all other digits uniformly, and let $a_P(x)$ be the probability
+that the product of the signs at the $2^{|P|}$ resulting positions
+is negative. The cube varies exactly the digits in $P$. For example,
+$a_{\{i\}}$ is the fraction of disagreeing pairs at digit $i$.
+
+\begin{theorem}\label{axis}
+Suppose the sign words satisfy~\eqref{cost}. Along any subsequence
+on which all $a_P(x)$ converge, there is an infinite set $I$ of
+fixed binary digit positions such that
+\[
+             \lim a_P(x)>0
+             \qquad\text{for every nonempty finite }P\subset I .
+\]
+Such subsequences always exist. Also, given any well founded
+family $\Hh$, there are finitely many sets $P$ outside $\Hh$ and
+a single $c>0$ such that at every sufficiently large length at
+least one of those sets satisfies $a_P(x)\ge c$.
+\end{theorem}
+
+The positions in the first assertion are the same as the word grows.
+The lower bound can depend on $P$. The cube result in \cite{towers}
+instead samples random directions in the entire digit space, and
+gives the precise limiting frequencies there. No independence for
+the fixed directions is claimed here.
+
+\section{Recording mixed differences}
+
+The following argument proves both the table and the parity results.
+Allow any function $g$ of finitely many digits into $A$, possibly
+changing with the word. For a finite set $P$ and a digit assignment
+$u$ on it, form the mixed difference
+\[
+ L_{P,u}(b)=\sum_{R\subseteq P}(-1)^{|P|-|R|}
+      g\big(b^{R=u,\,P\setminus R=0}\big).
+\]
+The superscript specifies replacements on those positions only.
+Thus $L_{\varnothing}=g(b)$, and $L_{P,u}$ is independent of the
+current digits on $P$. A table missing a position of $P$ cancels
+in this sum. In particular for table phases on $\Hh$ all records
+indexed outside $\Hh$ are zero.
+
+When $b$ changes to $b'$ on a finite set $J$, the increment of
+$L_{P,u}$ equals
+\begin{equation}\label{carry}
+  \sum_{\varnothing\ne Q\subseteq J\setminus P}
+   \sum_{R\subseteq Q}(-1)^{|Q|-|R|}
+        L_{P\cup Q,(u,b'|_R,b|_{Q\setminus R})}(b).
+\end{equation}
+Indeed the factor for changing digit $i\notin P$ can be written
+as the identity plus the difference of replacement by $b'_i$
+and replacement by $b_i$, when evaluated at $b$. Write this
+difference as the difference of the two changes from zero.
+Expanding the product gives~\eqref{carry}, with the identity
+term omitted. Changes at different positions commute. The formula
+uses only strict supersets and involves finitely many records
+for each carry, regardless of the sizes of the tables.
+
+\begin{lemma}\label{join}
+Consider a stationary joint law of a two-sided complex sequence
+$w$ bounded by one, the digit clock $b$ advancing by one with
+carries, all the records advancing by~\eqref{carry}, and an
+invariant complex variable $v$ of modulus at most one.
+Suppose that the records outside a fixed well founded $\Hh$ are
+zero almost surely, and
+\begin{equation}\label{mean}
+       \E\left|\sum_{j<l}w_{jd}\right|^2\le C^2d
+                             \qquad(d,l\ge1).
+\end{equation}
+Then $\E[w_0\overline v e(-L_{\varnothing})]=0$.
+\end{lemma}
+
+\begin{proof}
+The digit clock has its unique invariant Haar law by counting
+residues, so the single infinite carry has probability zero.
+Give the indices $P\in\Hh$ the ranks
+\[
+ r(P)=\sup\{r(P\cup\{i\})+1:i\notin P,\ P\cup\{i\}\in\Hh\},
+\]
+taking the empty supremum to be zero. This recursion works by
+well-foundedness. Equivalently remove maximal members, continuing
+at countable limit stages on the intersection of the remaining
+families. Each nonempty remainder has a maximal member, and the
+family is countable, so all ranks are countable ordinals.
+Any strict superset in the family has smaller rank.
+
+Now reveal the records by increasing rank, starting with the
+clock and including all assignments at a rank together. Given
+the preceding factor, the new records advance by translation in a
+countable product of copies of $A$. Indeed all missing indices in
+\eqref{carry} have zero records. Each step is invertible on the
+factor, since the old clock and then the old records can be
+recovered in this order. At limit stages take increasing inverse
+limits. This also describes the inverse on the whole record space
+with zero entries outside the family, up to null sets.
+
+Write $\D=\Z[1/\prod_{p\in S}p]/\Z$ if the primes in the radices
+and $q$ lie in a finite set $S$, and $\D=\Q/\Z$ otherwise.
+Take ergodic components of the observer $(v,b,L)$ alone.
+On almost every component $v$ is constant and the clock has Haar
+law. Each group extension in the preceding description reduces
+to product Haar measure on a closed subgroup, as in
+\cite[Section 4]{towers}. To recall the reason, the Fourier
+coefficients of a conditional fibre probability have constant
+moduli by ergodicity. A character with a nonzero coefficient
+divided by that coefficient is invariant, hence equals one since
+its conditional mean is one. Thus the probability lies on a
+single coset of the common kernel of those characters. Fourier
+uniqueness gives invariance by their common kernel. Recentring by
+a measurable support point gives the stated form. All factors of
+a component are ergodic, and there are only countably many stages.
+
+Every eigenvalue is in $e(\D)$. This holds for the clock.
+At a successor stage take a nonzero Fourier coefficient of the
+eigenfunction in the new fibre, which has exponent dividing $q$.
+Raising the coefficient to the $q$th power gives a nonzero base
+eigenfunction for the $q$th power of the eigenvalue. Its modulus
+is constant almost everywhere by ergodicity, so integrability
+poses no problem. At a limit stage an eigenfunction has nonzero
+conditional expectation on some preceding stage by martingale
+convergence. The spectral exclusion of \cite[Theorem 1]{distal}
+therefore applies. Only the abelian argument of \cite{towers}
+is required here. In that argument the equivariant field property
+passes through a countable limit by conditioning each matrix
+entry onto preceding factors, then using martingale convergence
+on a countable dense set. The conditional inner product identity
+passes to the limit in the same way.
+
+Crucially, use~\eqref{mean} in the original law. For the coordinate
+spectrum $\mu$ of $w_0$, averaging squared geometric sums over
+the lengths and applying Fatou as in \cite{towers} gives
+\[
+                  \int\|dt\|^{-2}\,d\mu(t)\le2\pi^2C^2d ,
+\]
+where the norm denotes distance to an integer. Consequently
+$\mu$ is atomless by Dirichlet approximation. Unless it is zero,
+normalize it and apply the transversal theorem of
+\cite[Section 19]{count} for finite $S$, or \cite{rational}
+in the other case. Thus $\mu$ is carried by a countable union
+$E$ of Borel sets, each containing no two distinct points
+differing by an element of $\D$.
+
+On each of the good observer components the spectrum of
+$v e(L_{\varnothing})$ is purely atomic on $E$, and its atoms
+can only be at eigenfrequencies. Hence it gives zero mass to
+the fixed set $E\setminus\D$. The global observer spectrum is
+the integral of these spectra, by integrating each Fourier
+coefficient and using uniqueness. Equivalently test first on
+trigonometric polynomials, then continuous functions and then Borel
+sets. Thus it vanishes on $E\setminus\D$, which still carries
+$\mu$. Spectral orthogonality in the joint law proves the lemma.
+No componentwise bound on $w$ was assumed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If the conclusion fails choose phases along a subsequence with
+nonzero limiting correlation. At a uniform $0\le n<N$ take the
+digits $b(n)$, all mixed differences there, $v=1$, and the
+two-sided sequence $w_j=x_{n+j}$ using zero extension. Pass to
+a weak limit on the compact product. The limit obeys~\eqref{mean}
+by~\eqref{cost}, since for each fixed progression the proportion
+of ends is negligible. The law is stationary. Indeed a carry
+past the first $k$ positions has limiting probability $1/M_k$.
+On its complement the update of each fixed record uses only
+finitely many coordinates and is continuous. For a continuous
+test of finitely many coordinates, shifting the sampling interval
+changes its average by $O(1/N)$. First let $N$ grow, then let
+$k$ grow. All records outside $\Hh$ vanish by cancellation.
+Lemma~\ref{join} now contradicts the nonzero limiting correlation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{axis}]
+Use the same empirical law with $q=2$ and $g$ taking values
+$0,1/2$ according as the sign is plus or minus. For $N=2^k$
+define $g$ using just the first $k$ digits. The product
+$w_0e(-L_{\varnothing})$ is identically one.
+Given a nonempty $P$, the only assignment that can give a
+nonzero mixed difference is the all-one assignment. In $A$,
+subtraction equals addition, so the probability that this
+difference is nonzero is exactly $a_P(x)$ once all its positions
+are below $k$.
+
+For $i\notin P$ the parity on $P\cup\{i\}$ is the sum modulo two
+of the parities on the two opposite $P$-faces. Thus
+$a_{P\cup\{i\}}(x)\le2a_P(x)$ for nonempty $P$, by conditioning
+the uniform box on digit $i$. It follows that the indices with
+positive limiting probability, together with the empty index,
+form a downward closed family. If it were well founded then
+on a further weak limit every record outside this family would
+vanish almost surely. Lemma~\ref{join} would contradict the
+identity above. Hence the family contains all finite subsets of
+some infinite set.
+
+For the last assertion, if it fails, enumerate the sets outside
+$\Hh$ and choose increasing lengths with each of the first $j$
+probabilities less than $1/j$ at the $j$th length. Pass to limits
+of all probabilities by diagonal extraction. The resulting family
+would lie inside $\Hh$, a contradiction.
+\end{proof}
+
+\section{All long intervals around one site}
+
+Let $(X_n)_{n\in\Z}$ be stationary with $|X_n|\le1$ and satisfying
+\eqref{mean} in place of $w$. The law need not be ergodic.
+For a finite integer interval $I=[a,a+L)$ take
+\[
+     B_I=\sup_g\left|\frac1L\sum_{j<L}
+                    X_{a+j} e(-g(b(j)))\right|
+\]
+for a fixed well founded family, radices and phase group as
+in Theorem~\ref{main}. Positions are numbered afresh in each interval.
+
+\begin{theorem}\label{maximal}
+Almost surely
+\[
+                 \lim_{H\to\infty}\sup_{I\ni0,\ |I|\ge H} B_I=0 .
+\]
+For fixed prime base $p$ and order $s$, the same holds for the
+digit $U^s$ norm of the interval word when its length is $p^k$.
+For binary indexing and a sign process, almost surely there is
+a finite list of sets $P$ outside a prescribed well founded family
+and a $c>0$ such that on every sufficiently long interval through
+zero of length a power of two, at least one listed parity has
+$a_P\ge c$. The list, constant and length threshold in this last
+statement may depend on the sample.
+\end{theorem}
+
+\begin{proof}
+Suppose the first assertion fails. There are $\epsilon,\delta>0$
+and arbitrarily large $H$ such that, for some finite $B\ge H$,
+the probability of an interval through zero of length in $[H,B]$
+with $B_I>\epsilon$ exceeds $\delta$. This uses continuity of
+probabilities from below. Take a much longer interval $[0,N)$
+with $B/N\to0$ along these choices. By stationarity the expected
+number of sites covered by such witnesses contained in $[0,N)$
+is at least $\delta(N-2B)$.
+
+Select disjoint witnessing intervals by decreasing length, skipping
+any that intersect those already selected. Their total length is
+at least a third of the covered count. Indeed each skipped interval
+lies in an interval of triple the length of a selected one with the
+same centre as that selected one. All selections are measurable
+using a fixed order for ties and the first successful table in
+a countable list.
+
+On each selected interval form the records and clock for its
+chosen phase, numbering from zero. Take $v$ constant of modulus
+one on the interval, chosen so that multiplication by
+$\overline v$ makes the correlation positive real. Outside the
+selected intervals use zero records, $v=0$ and the clock running
+from zero on each gap. At a uniformly chosen site in $[0,N)$
+sample all these coordinates and take $w$ to be the original
+process shifted to that site. Average over the process as well
+as the site. The $w$ marginal is exactly the original stationary
+law, since we retain all sites. The expected real part of
+$w_0\overline v e(-L_{\varnothing})$ is at least
+$\epsilon\delta(1-2B/N)/3$.
+
+There are at most $2N/H+2$ boundaries. For each fixed $k$ the
+frequency of a carry past digit block $0,\dots,k-1$ differs from
+$1/M_k$ by at most $O(1/H+1/N)$ by counting in each piece.
+The same compactness argument as before gives a stationary joint
+limit with $v$ invariant. The positive expectation contradicts
+Lemma~\ref{join}.
+
+For the $U^s$ assertion use the inverse theorem of Tao and Ziegler
+\cite[Theorem 1.11]{tz} as in \cite[Section 5]{towers}. After
+removing a constant phase, the detecting polynomial uses tables on
+sets of size at most $s-1$ and takes values in
+$p^{-(s-1)}\Z/\Z$ for $s\ge2$. For $s=1$ just take the constant
+predictor. The modulus absorbs the omitted constant in all cases.
+
+For the final assertion enumerate the sets outside the fixed
+family. Failure on a set of positive probability gives, for each
+$j$, arbitrarily long intervals through zero of length a power
+of two with the first $j$ parity probabilities below $1/j$.
+Require the length to include every digit tested. Choose a finite
+upper length cutoff retaining a common positive lower bound on
+the probability. Repeat the disjoint selection with $H\to\infty$
+and record the actual sign word in each selected interval as in
+Theorem~\ref{axis}, taking $v=1$ there. For any fixed outside
+index, the probability of a nonzero record is at most $1/j$
+for all large $j$, since this bound holds in every selected
+interval and the other records are zero. In the limit all outside
+records vanish almost surely. The correlation now equals the
+positive limiting proportion of selected sites. This again
+contradicts Lemma~\ref{join}.
+\end{proof}
+
+By stationarity the conclusions hold simultaneously through every
+integer site. For the parity statement the exceptional event may
+depend on the prescribed family. In particular, one may impose
+countably many such tests simultaneously. Nothing here forces
+a long ordinary progression with a large lead in every signing.
+
+The file \texttt{Axes.lean} checks the binary face identities,
+cancellation at an unused digit, strict growth of record indices
+and finite estimates for interval selection. The spectral and
+limiting arguments require mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{towers} Dev Pratap Singh,
+\href{Towers.pdf}{All fixed Gowers norms on the digits of a square-root word},
+companion draft.
+\bibitem{distal} Dev Pratap Singh,
+\href{Distal.pdf}{What a tower of compact groups can learn from the signs},
+companion draft.
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, Section 19, including earlier work by Cinna Davis.
+\bibitem{rational} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}{All prime dilations of a square-root word}.
+\bibitem{tz} Terence Tao and Tamar Ziegler,
+\href{https://arxiv.org/abs/1101.1469}{The inverse conjecture for the Gowers norm over finite fields in low characteristic}, Theorem 1.11.
+\end{thebibliography}
+\end{document}

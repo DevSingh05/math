@@ -1,0 +1,959 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array,microtype,xcolor,needspace}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=27mm,bottom=24.8mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Joint Selmer dimensions of quadratic twists}]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.7pt plus .5pt minus .6pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ch}{\operatorname{Hom}_{\rm cont}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Joint Selmer dimensions]{Joint Selmer dimensions of quadratic twists}
+\author{Dev Pratap Singh}
+\date{29 December 2026}
+\subjclass[2020]{Primary 11G05. Secondary 11R34, 11G40}
+\keywords{Elliptic curves, Selmer groups, quadratic twists, Hermitian matrices, prime ideals}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\begin{document}
+\begin{abstract}
+We classify $2$-Selmer dimensions when several elliptic curves
+over the rationals are twisted by the same product of $N$ distinct
+primes. The curves belong to an infinite sequence with a common
+cyclic cubic $2$-division field. After a finite deletion, under
+specified torsion and radical splitting conditions, the joint range
+on every finite list consists of the even vectors in $[0,2N]$
+with spread at most four. At most one pair of quadratic nonresidues
+is needed. We also realize twice the principal nullities of any
+Hermitian matrix over the field of four elements as the dimensions
+on all corresponding subproducts. For a second family of primes
+defined by ray and congruence conditions, we obtain every even
+vector in the box, with no exceptional curves. Requiring split
+$4$-torsion in this second family restores the sharp bound four.
+For one curve we determine the entire range when exactly $t$
+primes fail to split at level four. Full dimension is possible
+exactly for $t\le3$.
+\end{abstract}
+\maketitle
+
+\section{The joint range}
+
+For an elliptic curve $E/\Q$ and a positive squarefree integer $d$ put
+\[
+       r_E(d)=\dim_{\F_2}\Sel_2(E^{(d)}/\Q),
+\]
+where $E^{(d)}$ is the quadratic twist by $d$. We ask how far apart
+the numbers $r_E(d)$ can be for different curves when the same
+integer $d$ is used. We give a family with an exact answer, including
+the minimum number of prime factors needed to obtain each vector.
+
+\subsection{The curves and the primes}
+Let
+\[
+ T=\Q(\theta),\qquad \theta=\zeta_7+\zeta_7^{-1},\qquad
+ \Gal(T/\Q)=\langle\rho\rangle.
+\]
+Take a sequence as constructed in \cite[Section 2]{SF}.
+We specify the data to make clear which curves and primes enter
+our assertions. Each curve uses three distinct degree-one prime ideals
+$(\alpha_i)$ of $T$ of distinct rational norms $w_i$ for $0\le i\le2$,
+with totally positive $\alpha_i\equiv1\bmod168\mathcal O_T$.
+Use additive quadratic residue symbols with $0$ denoting a square.
+The data satisfy
+\begin{equation}\label{alpha}
+ \prod_i\alpha_i=A+B\theta,\qquad
+ [\delta_j/(\alpha_i)]=0,\qquad \delta_j=w_j/\alpha_j
+                   \quad(0\le i,j\le2),
+\end{equation}
+where $A,B\in\Z$ satisfy $A\equiv1,\ B\equiv0\bmod168$. Write $t=(A-B)\theta-B\theta^2$. At $w_i$
+the three local conjugates are $t_a,t_b,t_h$, where $t_a,t_b$
+coincide in the residue field and $t_h$ is separate. Take a rational
+prime $D$ with $D\equiv1\bmod24$, $D\equiv2\bmod7$ and
+$[3D(t_a-t_h)/w_i]=1$ at each $w_i$. The curve and its auxiliary
+set are
+\begin{equation}\label{curve}
+       E:\quad y^2=N_{T/\Q}(x-3Dt),\qquad
+       W_E=\{w_0,w_1,w_2,D\}.
+\end{equation}
+The four primes in each $W_E$ are distinct, avoid $2,3,7$, and
+the sets for distinct curves are disjoint. Such data exist by
+\cite[Lemma 3 and (10)--(11)]{SF}, which uses the prime-values
+theorem of Heath-Brown and Moroz \cite[Theorem 2]{HM}. The curves
+have distinct $j$-invariants, good reduction outside
+$W_E\cup\{2,3,7\}$, $\Q(E[2])=T$ and $r_E(1)=0$
+\cite[Section 2 and Lemma 4]{SF}.
+
+Let $\mathcal E$ be a nonempty finite list of distinct curves
+from this sequence. Fix $q=2^k$ with $k\ge1$ and a finite set
+$S$ of rational places. Set
+\[
+ n=4q,\qquad R=S_f\cup\{2,3,7\}\cup\bigcup_{E\in\mathcal E}W_E,
+\]
+where $S_f$ denotes the finite places of $S$. Let $H$ be the
+normal closure over $\Q$ of the narrow ray class field of $T$
+of finite modulus $168\mathcal O_T$, including all real places.
+Use the set $\mathcal P=\mathcal P(\mathcal E,q,S)$ of rational
+primes outside $R$ splitting completely in
+\begin{equation}\label{common}
+  H\bigl(\mu_n,\, E[n]\ (E\in\mathcal E),\,
+                           r^{1/n}\ (r\in R)\bigr).
+\end{equation}
+The set $\mathcal P$ has positive natural density by Chebotarev.
+Upper density below means the limsup of the counting function
+divided by $\pi(X)$ among all rational primes.
+
+\begin{theorem}\label{range}
+After removing finitely many curves from the sequence, the following
+holds for every $\mathcal E,q,S$ as above on the remainder and
+every $N\ge1$. As $d$ runs over products of $N$ distinct primes
+in $\mathcal P$, the vectors $(r_E(d))_{E\in\mathcal E}$ are
+precisely
+\begin{equation}\label{rangeeq}
+ \left\{ (r_E)_{E\in\mathcal E}:
+       r_E\in\{0,2,\ldots,2N\},\quad
+       \max_E r_E-\min_E r_E\le4\right\}.
+\end{equation}
+Every vector occurs on infinitely many disjoint supports. The
+primes may be ordered so that each earlier prime is an $n$th
+power modulo every later prime, with at most the pair of positions
+$(1,2)$ excepted. No exception is needed unless the spread is four
+and the largest entry is $2N$. For a suitable fixed prefix of
+$N-1$ primes the final prime can vary over a set of positive
+upper density.
+\end{theorem}
+
+For example, on any ordered pair of retained curves the vector
+$(4,0)$ occurs with two primes. More generally a nonzero target
+of spread at most four with nonnegative even entries requires and
+admits exactly half its largest entry in prime factors at minimum.
+These assertions concern the splitting family \eqref{common}.
+
+\subsection{All subproducts}
+For a Hermitian matrix $M$ over $\F_4$ write $M[J]$ for its
+principal submatrix on $J$. Conjugation is $z\mapsto z^2$ and
+$*$ denotes conjugate transpose.
+
+\begin{theorem}\label{patterns}
+The finite deletion in Theorem~\ref{range} may be made so that,
+for every $\mathcal E,q,S$ on the remainder and any Hermitian
+matrix $M$ indexed by the positive integers, there exist distinct
+primes $\ell_1,\ell_2,\ldots$ in $\mathcal P$ with every earlier
+prime an $n$th power at every later one and
+\begin{equation}\label{principal}
+ r_E\left(\prod_{j\in J}\ell_j\right)
+       =2\dim_{\F_4}\ker M[J]
+ \qquad(E\in\mathcal E)
+\end{equation}
+for every finite nonempty $J$. Only finite submatrices are used.
+\end{theorem}
+
+Taking $M$ to be the identity makes all these groups vanish.
+We give the resulting application to full primary groups in
+Corollary~\ref{sha} below.
+
+\subsection{Comparison with earlier work}
+Mazur and Rubin \cite[Section 7.3]{MR} ask about a bounded
+difference of Selmer ranks over \emph{all} quadratic twists.
+For $2$-Selmer near-companions, isomorphic $4$-torsion is sufficient
+and isomorphic $2$-torsion is necessary
+\cite[Theorems 1 and 2]{Yu}. Our curves share their $2$-torsion.
+Their $4$-torsion representations differ by inertia at the
+auxiliary primes \cite[proof of Proposition 6]{SF}.
+Yu's large-difference theorems \cite[Theorems 3 and 4]{Yu}
+assume distinct $2$-division fields. For our common field,
+Theorem~\ref{ray} gives unbounded differences in both directions.
+On \eqref{common} a direct local comparison gives six.
+We reduce this to four and attain four.
+
+The spin method comes from Friedlander, Iwaniec, Mazur and Rubin
+\cite[Section 10]{FIMR}. We use the corrected single-prime map
+and compatible sign conditions of \cite[Lemma 5 and Corollary 7]{SF}.
+Corollary 8 there gives simultaneous choices of dimensions zero
+and two at one prime. For several primes the same correction acts
+on the full direct sum through a \emph{single} space of dimension two.
+This restricts the joint range. The freedom to choose interactions
+of the new prime with earlier ones will give the converse.
+
+Bartel and Morgan \cite[Theorems 1.3 and 1.4]{BM} study
+distributions involving Hermitian matrices for abelian varieties
+with extra endomorphisms and rational $2$-torsion.
+Here $\F_4$ comes from the irreducible action of the cyclic cubic
+group. For a distribution of $4$-Selmer orders on sparse supports
+of pairwise quadratic residues with rational $2$-torsion, see
+Tong \cite[Theorem 1.1]{Tong}. Our conclusions concern attainable
+vectors and the ranks on all subproducts of chosen supports.
+
+\section{A common matrix and a correction of rank at most two}
+
+Identify all the $E[2]$ with
+\[
+ V=\{(y_0,y_1,y_2)\in\F_2^3:\textstyle\sum y_i=0\}
+\]
+using the pairings against the three nonzero points of order two,
+labelled by the conjugates of $t$. The dot product on $V$ is
+alternating and nondegenerate. Descent as in \cite[Section 10]{FIMR}
+identifies the first cohomology with the squareclasses in
+$T^\times$ of square norm, and likewise locally using the
+corresponding cubic algebra. The untwisted point map away from
+the roots and infinity is $x-3Dt$.
+
+\subsection{The local comparison}
+Let $d$ be a product of primes in $\mathcal P$. Each prime of the
+product is $1$ modulo eight, and every odd $r\in R$ is a square
+modulo that prime. Thus $d$ is a square locally at $R$ and infinity
+by reciprocity. At each $\ell\mid d$ the Kummer condition consists
+of the cocycles
+\begin{equation}\label{local}
+                       \chi_d\otimes y,\qquad y\in V,
+\end{equation}
+where $\chi_d$ is the quadratic character of $d$. Indeed
+$E[4]$ is locally split, so taking a half of $y$ and twisting
+computes these classes. They have distinct inertia values and
+exhaust the image, of order four by the local point quotient at
+odd residue characteristic. At good odd places outside $d$ the
+condition is unramified.
+
+For two curves, the conditions therefore agree outside their
+auxiliary sets and $2,3,7,\infty$. At $3,7,D$ for either curve
+the local cohomology is zero, since there is a unique prime of
+$T$ of odd local degree and the norm is an isomorphism on
+squareclasses at such odd places. At infinity the real ordering
+of the roots agrees \cite[(9)]{SF}. At $2$ the elements $Dt$
+are all congruent to $\theta$ modulo eight. For any $x\in\Q_2$,
+$x-3Dt$ is a unit if $x$ is integral, since $2$ is inert.
+Thus the ratios of these elements for two curves are $1$ modulo
+eight, also for nonintegral $x$. The ratios are squares, so the
+norm test for a point and its descent class agree.
+
+At each of the six $w_i$ for the two curves, the condition for one
+is unramified. The other meets it in codimension one by
+\cite[Lemma 4]{SF}. In fact, at the separate root the valuation
+parity must vanish and the unit symbol must equal the common
+valuation parity at the two colliding roots. Among the four
+unramified classes this imposes exactly one equation.
+Intersecting the two Selmer groups inside their common cohomology
+thus costs at most six dimensions in either group.
+
+\subsection{Prime labels and signs}
+Write $d=\prod_{j=1}^N\ell_j$ with distinct $\ell_j\in\mathcal P$.
+Choose one prime $P_{j0}$ of $T$ above $\ell_j$, with generator
+$\beta_{j0}$ totally positive and congruent to one modulo
+$168\mathcal O_T$ by splitting in $H$. Label the conjugates by
+$P_{jh}=\rho^h P_{j0}$ and $\beta_{jh}=\rho^h\beta_{j0}$,
+$h\in\Z/3\Z$. Define the spin bit $s_j$ and the sign vectors by
+\begin{equation}\label{sign}
+ s_j=[\beta_{jh}/P_{jk}]\quad(h\ne k),\qquad
+ b_{Eij}=\bigl([\alpha_i/P_{jk}]\bigr)_{k=0}^2 .
+\end{equation}
+The $\alpha_i$ in this formula belong to $E$.
+The spin bit is independent of $h,k$ by reciprocity and cyclic
+symmetry. It is independent of the generator because every
+totally positive unit of $T$ is a square \cite[Section 2]{SF}.
+The sign vectors lie in $V$ by the square condition on $w_i$.
+
+We use the additional identity
+\begin{equation}\label{sum}
+                         \sum_i b_{Eij}=0 .
+\end{equation}
+Indeed all root differences of $E$ are squares at $\ell_j$
+by split $4$-torsion. For roots $r_h,r_a,r_b$, if
+$u^2=r_h-r_a$, $v^2=r_h-r_b$, the half
+$(r_h+uv,uv(u+v))$ of $(r_h,0)$ recovers both $uv$ and $u+v$.
+It then gives $u-v$ from $u^2-v^2\ne0$.
+The differences $\theta_a-\theta_b$ are squares at the $P_{jk}$
+by Hilbert reciprocity with $\beta_{jk}$, using norm $\pm7$ for
+the differences and local squareness of $\beta_{jk}$ over $2,7$
+and at infinity. Now $3D$ is square at $\ell_j$, and
+\[
+  t_a-t_b=(\theta_a-\theta_b)(A+B\theta_h)
+\]
+for any permutation $a,b,h$. This proves \eqref{sum} by
+\eqref{alpha}, as in \cite[Corollary 7]{SF}.
+
+Consequently we have maps
+\[
+ B_{Ej}:V\longrightarrow V,\quad
+ y\longmapsto (b_{Eij}\cdot y)_{i=0}^2,\qquad
+ B_E:V^N\longrightarrow V,\quad
+ (y_j)_j\longmapsto\sum_j B_{Ej}y_j .
+\]
+Write $\dagger$ for adjoints under the dot products and their
+orthogonal sums. Identify $V$ with $\F_4$ so that the cyclic shift
+acts by multiplication by a primitive cube root $\omega$.
+Indeed its minimal polynomial is $X^2+X+1$. The dot product is
+$\Tr_{\F_4/\F_2}(x^2y)$, since both are nonzero alternating
+forms in dimension two. In particular the adjoint of multiplication
+by $z$ is multiplication by $z^2$.
+
+\subsection{Evaluation on a support}
+For $r\ne j$ let $C_{rj}$ be the restriction to $V$ of the
+circulant binary matrix
+\begin{equation}\label{circ}
+  ( [\beta_{jh}/P_{rk}] )_{k,h}
+      = ( [\beta_{j0}/\rho^{k-h}P_{r0}] )_{k,h}.
+\end{equation}
+The circulant preserves $V$ and commutes with the shift, so
+$C_{rj}$ is a scalar in $\F_4$. Put
+\[
+   \epsilon_{rj}=[\ell_j/\ell_r]=\epsilon_{jr}.
+\]
+The column sum in \eqref{circ} is $\epsilon_{rj}$ by taking
+the product of the conjugates of the numerator, or by cyclic
+symmetry from the row sum. Define the $\F_4$-matrix $P$ by
+\begin{equation}\label{P}
+ P_{rj}=C_{rj}\quad(r\ne j),\qquad
+ P_{jj}=s_j+\sum_{i\ne j}\epsilon_{ji}.
+\end{equation}
+Reciprocity gives $C_{jr}=C_{rj}^\dagger$ since all prime
+generators are totally positive and locally square over two.
+Hence $P$ is Hermitian.
+
+\begin{proposition}\label{matrix}
+For each curve and every such product,
+\begin{equation}\label{dim}
+                r_E(d)=\dim_{\F_2}\ker(P+B_E^\dagger B_E).
+\end{equation}
+In particular the necessary conditions in \eqref{rangeeq} hold
+before any deletion.
+\end{proposition}
+
+\begin{proof}
+Relax the base Selmer conditions at the $\ell_j$.
+Inertia values there determine a class uniquely by $r_E(1)=0$.
+The class with inertia $y$ at $\ell_j$ and zero at the others is
+represented by
+\begin{equation}\label{class}
+ c_{j,y}=\prod_h\beta_{jh}^{y_h}
+           \prod_i\delta_i^{b_{Eij}\cdot y} .
+\end{equation}
+This is the construction of \cite[Lemma 5]{SF}. Its norm is
+square. The factors are locally square over two and infinity,
+and the local norm suffices at $3,7,D$. At $w_i$ the unit symbol
+at the distinguished prime $(\alpha_i)$ is $b_{Eij}\cdot y$
+by reciprocity and \eqref{alpha}. The valuation parities at the
+other two primes are that same bit, as required by the local
+condition. All remaining good odd primes away from $\ell_j$
+have the unramified condition. This proves \eqref{class}
+and shows that the relaxed group is $V^N$ in inertia coordinates.
+
+At $\ell_r$ evaluate on an arithmetic Frobenius lift fixing
+$\sqrt{\ell_r}$. For $j\ne r$ the $\beta$-part of \eqref{class}
+gives $C_{rj}y$. For $j=r$ it gives $s_j y$ since the three
+$\beta$ factors have product $\ell_j$ before the exponents are
+applied. The value of $\delta_i$ is the vector $b_{Eir}$ because
+$w_i$ is locally square. Thus the correction block from $j$ to $r$
+is $B_{Er}^\dagger B_{Ej}$, also on the diagonal.
+By \eqref{local} the required Frobenius value at $\ell_r$ is
+the inertia value multiplied by $\sum_{j\ne r}\epsilon_{rj}$.
+The other local conditions are unchanged. This gives \eqref{dim}.
+
+The form associated to $P$ is alternating by cancellation of opposite
+terms and scalar diagonal blocks over $\F_2$. The correction pulls
+back an alternating form. Thus each nullity is even and at most
+$2N$. Two operators in \eqref{dim} differ by binary rank at most
+four since each correction factors through $V$. Using the three
+rows alone without \eqref{sum} would give six.
+\end{proof}
+
+Although $B_{Ej}$ is only binary linear, we can prescribe
+multiplication by $\overline{a_{Ej}}=a_{Ej}^2$ for
+$a_{Ej}\in\F_4$. With $a_E$ the column of these $a_{Ej}$ we get
+\begin{equation}\label{update}
+           r_E(d)=2\dim_{\F_4}\ker(P+a_Ea_E^*).
+\end{equation}
+When all $\epsilon_{rj}$ are zero, passing to any subproduct
+passes simply to the corresponding principal submatrix.
+
+
+\section{Choosing a fresh prime}
+
+A prescription at a new position $r$ specifies a binary linear map
+$B_{Er}:V\to V$ for each curve and a pair
+$(C_{rj},\epsilon_{rj})\in\F_4\times\F_2$ for each of finitely
+many distinct old labelled primes $\ell_j\in\mathcal P$.
+When $\epsilon_{rj}=0$ require also that $\ell_j$ be an $n$th
+power modulo the new prime. We count primes admitting a suitable
+label, which is fixed once chosen.
+
+\begin{lemma}\label{step}
+A prescription without a spin condition is realized on a set
+of positive natural density in $\mathcal P$. Two prescriptions on disjoint
+curve lists and disjoint old prime lists can be imposed together
+at a single labelled prime, with the same conclusion, provided
+each old prime avoids the auxiliary primes of both lists and
+each old prime requested with odd bit avoids both sets $R$.
+\end{lemma}
+
+\begin{proof}
+Use the union of the curves and sets $R$, taking the larger $n$
+for two prescriptions. Adjoin to \eqref{common} the square roots
+of all conjugates of all $\alpha_i$ and $\beta_{j0}$, and the
+$n$th roots of the old primes with even bit. The extension is
+Galois. We construct an element fixing \eqref{common} and the
+additional rational radicals. Its sign on $\sqrt{\rho^h\gamma}$
+gives $[\gamma/P_{r,-h}]$ when a prolongation with this Frobenius
+is used to choose $P_{r0}$.
+
+First prescribe all the $b_{Eir}$. Each map is given by unique
+rows $b_{Eir}\in V$ with zero sum, by nondegeneracy. We recall
+the inertia construction of \cite[proofs of Proposition 6 and
+Corollary 7]{SF}. At $(\alpha_i)$ a tame inertia generator changes
+the one sign of $\sqrt{\alpha_i}$, rotates $w_i^{1/n}$ and fixes
+all old square roots, which are roots of units there. It fixes
+all other rational radicals, the ray field, the cyclotomic field,
+and the torsion and signs of the other curves. Conjugate by the
+three powers of a lift of $\rho$ fixing $\mu_n$, available since
+$[T:\Q]=3$. The resulting generators change the three conjugate
+signs individually and have equal rotations. Ratios therefore
+give any even row. Modulo four the three actions are $I+2N_h$,
+where the $N_h$ are the three nonzero rank-one nilpotents in
+the same order for every $i$. The separate root at $(\alpha_i)$
+is always $3Dt$, giving the same initial kernel line. The row
+sum relation makes each $N_h$ occur evenly, so the product fixes
+$E[4]$.
+
+For clarity, squares of the ratios supply coefficients
+$L+L^2$ at level $I+4(\cdot)$ modulo eight, with $L=N_h+N_k$.
+These span the trace-zero space modulo scalars, as one sees
+using $e_{12},e_{21},I+e_{12}+e_{21}$ for the nilpotents.
+A commutator of the generators giving the first two supplies
+the scalar $I$. These words preserve all signs and radicals.
+Repeated squaring gives the same coefficients at each successive
+level, enough to correct the action on $E[n]$ since it has
+determinant one. The construction works independently for each
+curve.
+
+Next take inertia at $P_{j0}$. It fixes all torsion by good
+reduction and all auxiliary signs and other old signs.
+A generator changes the sign of $\sqrt{\beta_{j0}}$ alone
+among the old roots and, if present, rotates $\ell_j^{1/n}$.
+As before the three conjugates give independent sign changes.
+For an even column use ratios so as to cancel the rotation.
+For an odd column there is no rational radical at this prime
+to preserve, and arbitrary products are available.
+The first column of \eqref{circ} specifies exactly a scalar
+on $V$ and a parity. Indeed the kernel of restriction to $V$
+consists of constant columns, and adding $(1,1,1)^t$ reverses
+the parity. Thus we obtain precisely the requested data.
+
+Chebotarev applied to the conjugacy class of the constructed
+element proves the assertion. Every prime in this class has a
+prolongation giving the chosen representative.
+\end{proof}
+
+\subsection{Allowing either spin}
+Suppose now that we give two prescriptions for the same lists,
+one to be realized if the new spin is zero, the other if it is
+one. A success means realization of the prescription for the
+actual spin. We do not assume that spin is equidistributed on
+the classes in Lemma~\ref{step}.
+
+\begin{lemma}\label{even}
+After deleting finitely many curves and excluding finitely many
+rational primes from the old lists, every such request with all
+$\epsilon_{rj}=0$ succeeds on a set of positive upper density.
+The exclusions are uniform in $\mathcal E,q,S$ and the old lists.
+\end{lemma}
+
+\begin{proof}
+If any request fails, fix one. Delete its curves and every curve
+with an auxiliary prime among its old primes. Exclude those old
+primes and the deleted curves' auxiliary primes from future old
+lists. These are finite deletions by disjointness. Given another
+request on the remainder, impose the first request for spin zero
+and the other for spin one by Lemma~\ref{step}. Every candidate
+succeeds for at least one request. Since the first success set
+has upper density zero, the second has positive upper density.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{patterns}]
+At each position $r$, for each prospective bit $s_r$, set
+$a_{Er}=M_{rr}+s_r$ for all curves. Write the common value as
+$a_r$. Impose $C_{rj}=M_{rj}+a_r\overline{a_j}$ at all earlier
+positions, with even bits. Use Lemma~\ref{even}, avoiding also
+its finite prime exclusions at every choice. The updated matrix
+in \eqref{update} is $M$ on each prefix. Principal restriction
+proves \eqref{principal} on every finite subset.
+\end{proof}
+
+\begin{corollary}\label{sha}
+For the same lists and parameters there is a sequence as in
+Theorem~\ref{patterns} such that for any nonempty finite $J$,
+all cyclic fields $L/\Q$ of degree $q$ totally ramified at the
+$\ell_j$ for $j\in J$ and unramified at all other finite primes
+split completely at $S$. There are $\varphi(q)^{|J|-1}$ such
+fields. In the degree $b$ subfield $L_b$ for every $b\mid q$,
+each curve in the list satisfies
+\[
+ \rk_\Z E(L_b)=0,\qquad
+ \Sh(E/L_b)[2^\infty]\simeq(\Z/b\Z)^{2|J|}
+\]
+with trivial Galois action.
+\end{corollary}
+
+\begin{proof}
+Use $M=I$. By Kronecker--Weber and tameness choose a character
+to $\Z/q\Z$ of order $q$ on the residue units at each prime.
+Each kills $-1$ by $\ell_j\equiv1\bmod 4q$, and every $r\in R$
+by \eqref{common}. Their sums are surjective and account for all
+fields, with $\varphi(q)$ choices per kernel. The quadratic
+subfield is $\Q(\sqrt{\prod_{j\in J}\ell_j})$ by total ramification
+and the congruences. The twist Selmer group vanishes by
+\eqref{principal}, and $E[q]$ is split at all ramified primes.
+Now apply \cite[Theorem 1]{SS}, using irreducibility of $E[2]$
+and $r_E(1)=0$.
+\end{proof}
+
+\subsection{A finite sequence of choices}
+For odd bits an arbitrary old prime may already belong to the
+rational radicals in a second request. We instead choose the old
+primes as part of the construction. A rule of length $N$ gives the
+two prescriptions at each step against all earlier primes, depending
+only on the spin bits so far, including the prospective new one.
+
+\begin{lemma}\label{finite}
+After a further finite deletion of curves every finite rule on a
+remaining list can be realized in $\mathcal P$. There is a
+realizing prefix of length $N-1$ with a set of completing primes
+of positive upper density.
+\end{lemma}
+
+\begin{proof}
+Suppose two failures had disjoint curve lists. Start with two
+empty prefixes. Keep all primes chosen distinct and outside
+\emph{both} sets $R$. At each stage combine the first rule's
+next prescription for spin zero and the second's for spin one.
+Lemma~\ref{step} applies even for odd bits by the exclusions.
+Every candidate advances one prefix, according to its actual
+spin, which is common to both lists.
+
+If a prefix has length one less than required, its set of
+completing primes has upper density zero by failure. Discard
+these primes for every such prefix. A positive density set of
+candidates remains, so one can increase the sum of the lengths
+without completing either rule. This is impossible after finitely
+many steps. Thus no two failures have disjoint lists. If there
+is a failure, deleting the curves in one failed list suffices
+for all lengths and all parameters.
+\end{proof}
+
+\section{Attaining the joint range}
+
+\begin{proof}[Proof of Theorem~\ref{range}]
+Necessity was proved in Proposition~\ref{matrix}. For a target
+in \eqref{rangeeq} put $h=\max_E r_E/2$. We must produce matrices
+$P+a_Ea_E^*$ of ranks $N-h,N-h+1,N-h+2$ over $\F_4$, using
+only the ranks requested. We give rules in the sense of
+Lemma~\ref{finite}. Each new row below the diagonal is free
+by Lemma~\ref{step}. A nonzero $\epsilon$ changes both diagonal
+entries of its pair by \eqref{P}. All unspecified bits
+$\epsilon$ are zero. For $h=0$ use the identity construction
+in Theorem~\ref{patterns}.
+
+\smallskip
+\noindent\textit{The case $1\le h<N$.}
+Put $r=N-h+1\ge2$. On the first $r$ positions we build
+an invertible Hermitian matrix $A$ with the given spins on the
+diagonal and a column $u$ such that $u^*A^{-1}u=1$.
+For the first two spins $i,j$ start with
+\[
+ A=\begin{pmatrix}i&1+ij\\1+ij&j\end{pmatrix},
+ \qquad u=\binom{1}{t},\qquad
+ \begin{array}{c|cccc}
+ (i,j)&(0,0)&(0,1)&(1,0)&(1,1)\\\hline
+ t&\omega&0&1&0 .
+ \end{array}
+\]
+The determinant is one and
+$u^*A^{-1}u=j+i\,t\bar t+(1+ij)(t+\bar t)=1$.
+For each further spin $s$ through position $r$ put
+$v=(1+s)u$ and replace
+\[
+ A\longleftarrow\begin{pmatrix}A&v\\v^*&s\end{pmatrix},
+ \qquad u\longleftarrow\binom{u}{1+s}.
+\]
+The Schur complement is $s+v^*A^{-1}v=1$ and the appended
+entry is $v^*A^{-1}u$. Block elimination therefore preserves
+both assertions.
+
+Let $z$ be the column of the remaining $h-1$ spins. Take
+\[
+ P=\begin{pmatrix} A&uz^*\\zu^*&zz^*\end{pmatrix},\qquad
+ a_+=\binom{u}{z},\qquad a_0=0,\qquad a_-=\binom{0}{e_1},
+\]
+where $e_1$ is the first unit vector of the final block. Omit
+$a_-$ if $h=1$. For the triangular matrix
+$U=\left(\begin{smallmatrix}I&A^{-1}uz^*\\0&I\end{smallmatrix}\right)$
+we have $P=U^*\operatorname{diag}(A,0)U$. The columns displayed
+are the images under $U^*$ of $(u,0)^t$, zero and $(0,e_1)^t$
+in block notation. The three updated ranks are therefore
+$r-1,r,r+1$. Indeed $A+uu^*$ kills $A^{-1}u$ and loses at
+most one rank. Assign the column for the requested rank to
+each curve. The first component of $u$ is always one and
+each further choice uses only the current and preceding spins.
+
+\smallskip
+\noindent\textit{The case $h=N$.}
+If only ranks zero and one are requested, let $z$ be the column
+of all spins and take $P=zz^*$. Use $a_E=z$ for rank zero.
+For rank one use the zero column unless $z=0$, in which case
+use $e_N$. The choice between these last two columns can wait
+until the last position. This includes $N=1$.
+
+If rank two is also requested, then $N\ge2$. Upon observing
+the first spin $i$, set $\epsilon_{21}=1+i=\delta$. With $s_j$
+the subsequent spins put
+\[
+ u=(1,s_2+\delta,s_3,\ldots,s_N)^t,\qquad P=uu^*,\qquad
+ a_+=u,\quad a_0=0,\quad a_-=e_2 .
+\]
+Here $P_{11}=i+\delta=1$ as required. The first components
+of the update columns are $1,0,0$, fixed before the second
+spin is known. All later entries and the common off-diagonal
+coefficients can be set at the indicated steps.
+The ranks are zero, one and two, since $u,e_2$ are independent
+and the adjoint of the matrix with these columns is surjective.
+
+Lemma~\ref{finite} now supplies the primes and the density assertion
+in every case. Enlarging $S$ successively by all primes already
+used gives infinitely many disjoint supports.
+\end{proof}
+
+\begin{remark}
+If all spins vanish on a pairwise quadratic residue support, an
+entry $2N$ cannot coexist with $2N-4$. Indeed \eqref{dim} forces
+$P=B_E^\dagger B_E$ on the first curve, so its $\F_4$-rank is
+at most one. Its diagonal vanishes, and a nonzero off-diagonal
+entry would give a nonsingular principal minor of order two.
+Thus $P=0$, leaving binary rank at most two on every curve.
+This explains the use of a possible nonresidue pair without
+asserting any spin restriction in \eqref{common}.
+\end{remark}
+
+\section{Changing the splitting conditions}
+
+Fix a positive integer $L$. For any list $\mathcal E$ from the
+original sequence let $\mathcal R_L$ consist of primes splitting
+in $H$ and congruent to one modulo $L$, $168$ and every member
+of every $W_E$. Let $\mathcal R_L^{(4)}$ require in addition
+splitting in every $\Q(E[4])$. These populations replace the
+higher torsion and radical conditions in \eqref{common} by
+rational congruences. In particular the following comparison
+does not keep the rational radicals fixed.
+
+\newpage
+\begin{theorem}\label{ray}
+There are no exceptional curves in either assertion below.
+\begin{enumerate}
+\item On $\mathcal R_L^{(4)}$ the joint range on $N$ distinct
+primes is \eqref{rangeeq}. Theorem~\ref{patterns} also holds
+with this prime set, replacing its earlier-prime power condition
+by $\ell_r\equiv1\bmod\ell_j$ for $j<r$.
+\item On $\mathcal R_L$ the joint range is the entire product
+$\{0,2,\ldots,2N\}^{\mathcal E}$. More precisely, given arbitrary
+bits $e_{Ej}$ for every curve and every $j\ge1$, there is a
+sequence of distinct primes satisfying
+\begin{equation}\label{independent}
+ r_E\left(\prod_{j\in J}\ell_j\right)
+          =2\sum_{j\in J}(1-e_{Ej})
+\end{equation}
+for all nonempty finite $J$ and all curves in the list.
+\end{enumerate}
+In both parts the realizing sequences, finite or infinite, can
+satisfy $\ell_r\equiv1\bmod\ell_j$ whenever $j<r$. At each step
+there is a set of choices of positive natural density.
+\end{theorem}
+
+In particular every pair of these curves, including the explicit
+pair of \cite[Section 5]{SF}, has twists giving $(2N,0)$ in
+either order for arbitrarily large $N$. Thus none of the pairs
+are $2$-Selmer near-companions, despite the common irreducible
+$2$-torsion representation.
+
+\subsection{The twist condition at a split prime of the cubic field}
+For primes in $\mathcal R_L$, retain all notation in \eqref{sign}
+and put $R_{Ej}=\sum_i b_{Eij}\in V$. Now let $B_{Ej}$ and
+$B_E$ have target $\F_2^3$ with its ordinary dot product.
+The relaxed classes \eqref{class} remain valid since their
+construction uses only local conditions away from the selected
+primes. The congruences ensure local squareness of the product
+at the original exceptional places. The common matrix $P$ and
+the evaluation giving $B_E^\dagger B_E$ are unchanged.
+
+At a selected prime $\ell_j$ abbreviate $R_{Ej}$ to $R'$ and
+label the roots $r_h$ by the embeddings at $P_{jh}$.
+For distinct $a,b,h$ the proof of \eqref{sum} now gives
+$[r_a-r_b/\ell_j]=R'_h$. Hence $R'=0$ is equivalent to split
+$4$-torsion by the half-point formula. For $c_h$ the vector
+with zero at $h$ and ones elsewhere, let $K(0)=0$ and put
+\[
+               K(R')=I+R'(R')^\dagger\quad(R'\ne0),
+  \qquad (R')^\dagger y=R'\cdot y .
+\]
+The generalization of \eqref{dim} is
+\begin{equation}\label{unsplit}
+ r_E(d)=\dim_{\F_2}\ker
+ \bigl(P+B_E^\dagger B_E+\operatorname{diag}_j K(R_{Ej})\bigr).
+\end{equation}
+
+Indeed, on $y^2=\prod_h(x-dr_h)$ the descent class at $(dr_h,0)$
+in positions $a,b,h$ is
+\[
+ \bigl(d(r_h-r_a),\ d(r_h-r_b),\ (r_h-r_a)(r_h-r_b)\bigr).
+\]
+The last coordinate follows by continuity and the square norm.
+The inertia value is $c_h$, so the three classes and zero exhaust
+the local image. On a Frobenius lift fixing $\sqrt{\ell_j}$ the
+value is $\chi_d(\mathrm{Frob})c_h$ plus
+$(R'_b,R'_a,R'_a+R'_b)$ in the same order. This last vector is
+$K(R')c_h$. For $R'=c_h$ it equals $c_h$, and for $R'=c_a$ it
+equals $c_b$, with the other case symmetric. This proves
+\eqref{unsplit}. The associated form is alternating since on
+$(y_j)_j$ the two terms after $P$ each contribute
+$\sum_j R_{Ej}\cdot y_j$ on equal arguments. Thus the dimensions
+remain even and at most $2N$.
+
+\subsection{Prescribing signs and spin together}
+At the new position $r$ we may prescribe the spin bit, any
+$b_{Eir}\in V$ independently and every $C_{rj}$ for $j<r$ with
+$\epsilon_{rj}=0$. Work with a totally positive generator
+$\beta=\beta_{r0}$ congruent to one modulo $168\mathcal O_T$.
+By reciprocity
+\[
+   [\alpha_i/P_{rk}]
+       =[\beta/(\rho^{-k}\alpha_i)] .
+\]
+The same formula with $\beta_{j0}$ in place of $\alpha_i$ gives
+the first column of \eqref{circ}. Thus each requested triple
+has even sum and concerns a distinct split rational prime $p$,
+either an auxiliary $w_i$ or an earlier $\ell_j$.
+
+Take the least common multiple of $168,L$, all primes in the $W_E$
+and the earlier primes. At each such split $p$, with $p^a$ the
+exact power in this modulus, the residue ring over $p^a$ is
+$(\Z/p^a\Z)^3$. Choose units in the first two slots giving the
+desired symbols, and take the inverse of their product in the
+third. This gives the third symbol and norm one. At all other
+prime powers use one. The Chinese remainder theorem gives a
+single unit class of generators. Its norm gives all the stated
+congruences, including the ones at earlier primes.
+
+Choose a totally positive lift of this class by adding a large
+multiple of the modulus. The ideals admitting a totally positive
+generator in the class form one narrow ray class.
+Apply the prime ideal theorem in this class and the spin estimate
+of \cite[Theorems 1.1 and 1.2]{FIMR}, unconditional in degree
+three. Each spin occurs with relative density one half among the
+prime ideals in the class. The modulus is fixed at each step.
+Prime ideals of higher degree are negligible. A degree-one prime
+so obtained lies over a rational prime split in $H$, by the
+principal ray condition modulo $168$ and its conjugates.
+To count rational primes admitting a label, take the union of the
+conjugate ray classes with the chosen spin. These classes are
+equal or disjoint and spin is invariant under conjugation. Dividing
+the degree-one count by three gives positive natural density.
+
+\begin{proof}[Proof of Theorem~\ref{ray}]
+For part one impose \eqref{sum}. This gives split $4$-torsion,
+and Proposition~\ref{matrix} applies. We can choose $P$ freely,
+including its diagonal, and independently prescribe the columns
+in \eqref{update}. For \eqref{principal} take $P=M$ and all
+columns zero. For \eqref{rangeeq} choose a diagonal $P$ of
+rank $r$ such that the requested ranks differ from $r$ by at
+most one. Use the zero column for rank $r$ and a coordinate
+vector on a one or zero of the diagonal to decrease or increase
+the rank by one, respectively. A required coordinate exists
+since every requested rank lies in $[0,N]$.
+
+For part two set all spins and common off-diagonal entries to zero.
+Fix $0\ne v\in V$ and take
+$b_{E0j}=e_{Ej}v$ and $b_{E1j}=b_{E2j}=0$. On any subset and
+any curve the positions with $e_{Ej}=0$ contribute free copies
+of $V$. On the other positions \eqref{unsplit} has operator
+$A+xx^\dagger$, where $A$ is the block diagonal of copies of
+$I+vv^\dagger$ and $x$ is the column of copies of $v$.
+Now $A^2=I$, $Ax=x$ and $x^\dagger x=0$, so this operator is
+invertible. This proves \eqref{independent}, giving every vector
+in the claimed range by choosing the numbers of zero bits.
+\end{proof}
+
+\section{Counting primes that do not split at level four}
+
+We refine the second part of Theorem~\ref{ray} for one curve.
+A prime which fails to split in $\Q(E[4])$ need not lower the
+maximum dimension. We determine exactly how many such primes
+can be accommodated.
+
+In this setting Mazur and Rubin \cite[Proposition 3.3]{MRtw}
+give the upper bound $2N$ and even parity. Indeed all original
+bad, dyadic and real places split in the quadratic extension,
+the base Selmer group vanishes, and each ramified place has
+a two-dimensional unramified condition. For a different growth
+problem, Kim and Yu \cite[Proposition 6.3]{KY} construct twists
+increasing the dimension by two with control of the pairing.
+We retain the exact support size and count failures of splitting
+in the original $4$-division field.
+
+\begin{theorem}\label{cost}
+Fix any curve $E$ of the original sequence and use $\mathcal R_L$
+for this one curve. Take $0\le t\le N$ with $N\ge1$. Among products
+$d$ of $N$ distinct primes in this set, exactly $t$ of which fail
+to split completely in $\Q(E[4])$, the values of $r_E(d)$ are all
+even integers from zero through
+\begin{equation}\label{costbound}
+  2N-2\max\left(0,\left\lceil\frac{t-3}{2}\right\rceil\right).
+\end{equation}
+Every value occurs on infinitely many disjoint supports, even with
+$\ell_r\equiv1\bmod\ell_j$ for $j<r$.
+\end{theorem}
+
+For instance, full dimension $2N$ is possible exactly when
+$t\le3$. If $t=N\ge3$, the maximum is $N+3$ for odd $N$
+and $N+2$ for even $N$.
+
+The bound improves $2N$ for every $t\ge4$. The proof measures
+failure of linearity over $\F_4$. Compare Smith's condition on
+commutation with connecting maps \cite[Definition 2.9 and
+Examples 3.1--3.2]{Smith}. Omit the curve index. The local map $K(R_j)$ for
+$R_j\ne0$ cannot commute with the cubic action, since its only
+fixed line is spanned by $R_j$.
+
+\begin{proof}
+Identify $V$ with $\F_4$ as before
+and write $X=(b_{ij})$ as a three by $N$ matrix over $\F_4$.
+Write the binary operator in \eqref{unsplit} uniquely as
+$y\mapsto A y+Q y^{(2)}$ over $\F_4$, where $(2)$ means
+componentwise squaring. Indeed the maps $x\mapsto ax+bx^2$
+are distinct for the sixteen choices of $a,b$ and give all binary
+linear maps on $V$. The coefficient of squaring is
+\[
+             Q=X^tX+\operatorname{diag}_j(R_j^2),
+       \qquad R_j=\sum_i b_{ij},
+\]
+with ordinary transpose. The common matrix is linear over $\F_4$,
+and $b_{ir}(b_{ij}\cdot y)$ contributes $b_{ir}b_{ij}$ at $y^2$
+by the trace formula. The remaining diagonal correction contributes
+$R_j^2$ by the definition of $K$.
+
+Consequently $\rk_{\F_4} Q\ge t-3$. The rank of $Q$ is a lower bound on the
+\emph{binary} rank of the operator. Indeed a binary map of rank
+$m$ can be written as a sum of $m$ terms $z\Tr_{\F_4/\F_2}(w^t y)$
+by nondegeneracy of trace, and each contributes at most one to the
+rank of the coefficient of squaring. The binary rank is even by
+alternation. Rounding the lower bound up to a nonnegative even
+integer gives \eqref{costbound} as an upper bound.
+
+For attainment use the prescriptions of Section~5 with all common
+off-diagonal entries and pairwise bits zero. On the $N-t$ split
+positions set all signs $b_{ij}$ to zero, leaving scalar diagonal
+blocks $s_j I$ with the spins free. On the $t$ remaining positions
+fix $v\ne0$ in $V$. In each of these columns of $X$ put $v$ in
+one of the three rows and zero elsewhere. The diagonal block in
+\eqref{unsplit} is then $(1+s_j)I$. Two distinct such positions
+have block $U=vv^\dagger$ if they use the same row and zero
+otherwise. Here $U^2=0$ and $U$ has binary rank one.
+
+Choose $z$ of these $t$ positions to have spin one, the rest spin
+zero. The spin-zero block is an identity plus a matrix of blocks
+in $\{0,U\}$, so is its own inverse. Eliminating it changes no
+other block since the cross terms contain $U^2$. Group the $z$
+remaining positions by their chosen rows. A group of size $a$
+contributes rank $2\lfloor a/2\rfloor$, since the binary matrix
+with zero diagonal and all other entries one has kernel of
+dimension one for odd $a$ and zero for even $a$, and the blocks
+are its entries times $U$. For $z\ge2$ take group sizes
+$1,1,z-2$, and for $z<2$ use only singletons. The nullity on the
+$t$ positions is then
+\[
+       2z-2\max\left(0,\left\lceil\frac{z-3}{2}\right\rceil\right).
+\]
+This starts at zero and increases by zero or two as $z$ runs to
+$t$. The split positions independently supply any even contribution
+from zero to $2(N-t)$. This proves the full range. At each step
+the prime choices have positive natural density, so finitely many
+previous supports can be avoided.
+\end{proof}
+
+
+\smallskip
+\noindent\textit{Example.}
+Take $N=t=10$. The comparison gives $20$ and the exact maximum
+is $12$. For the latter take all ten spins equal to one and use
+row counts $1,1,8$. Only the last group contributes to the rank,
+and its contribution is eight. To get dimension ten instead, use
+eight spins equal to one with row counts $1,1,6$ and take spin zero
+at the two other positions. In this example each prime splits
+on $E[2]$ but none splits on $E[4]$.
+
+The scripts \texttt{Check-Joint.py} and \texttt{Spectrum.py} test the finite matrix
+constructions. The existence of the primes rests on the arguments
+above.
+
+\newpage
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\medskip
+\noindent\textit{Reference convention.} For articles with an arXiv
+version the numbering refers to that version.
+
+\begin{thebibliography}{99}
+\bibitem{BM} A.~Bartel and A.~Morgan,
+\emph{On $2$-Selmer distributions for abelian varieties with extra endomorphisms},
+with an appendix by S.~Frengley, \href{https://arxiv.org/abs/2612.02246}{arXiv:2612.02246}.
+\bibitem{FIMR} J.~B.~Friedlander, H.~Iwaniec, B.~Mazur and K.~Rubin,
+\emph{The spin of prime ideals}, Invent. Math. \textbf{193} (2013),
+697--749, \href{https://arxiv.org/abs/1110.6331v2}{arXiv:1110.6331v2}.
+See also the erratum, Invent. Math. \textbf{202} (2015), 923--925,
+\href{https://doi.org/10.1007/s00222-015-0613-9}{doi:10.1007/s00222-015-0613-9}.
+\bibitem{HM} D.~R.~Heath-Brown and B.~Z.~Moroz,
+\emph{On the representation of primes by cubic polynomials in two variables},
+Proc. Lond. Math. Soc. (3) \textbf{88} (2004), 289--312,
+\href{https://doi.org/10.1112/S0024611503014497}{doi:10.1112/S0024611503014497}.
+\bibitem{KY} M.~Kim and M.~Yu,
+\emph{Growth of Tate--Shafarevich groups under quadratic twists},
+\href{https://arxiv.org/abs/2612.30264v1}{arXiv:2612.30264v1}.
+\bibitem{MRtw} B.~Mazur and K.~Rubin,
+\emph{Ranks of twists of elliptic curves and Hilbert's Tenth Problem},
+\href{https://arxiv.org/abs/0904.3709}{arXiv:0904.3709}.
+\bibitem{MR} B.~Mazur and K.~Rubin,
+\emph{Selmer companion curves}, \href{https://arxiv.org/abs/1203.0620}{arXiv:1203.0620}.
+\bibitem{SS} D.~P.~Singh,
+\href{https://devsingh05.github.io/math/results/sharp-support/}{\emph{Minimal ramification for prescribed Tate--Shafarevich groups}},
+preprint, 28 December 2026,
+\href{https://github.com/DevSingh05/math/tree/320fc7f0fda1eaabcb82c36a287fdb36801e365d/sharp-support}{revision 320fc7f}.
+\bibitem{SF} D.~P.~Singh,
+\href{https://devsingh05.github.io/math/results/spin-families/}{\emph{One ramified prime in cyclic extensions of $2$-power degree}},
+preprint, 29 December 2026,
+\href{https://github.com/DevSingh05/math/tree/6cb96a04af967cd1afc8515b7610789f2bc14502/spin-families}{revision 6cb96a0}.
+\bibitem{Smith} A.~Smith,
+\emph{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$ twist families II},
+\href{https://arxiv.org/abs/2207.05143}{arXiv:2207.05143}.
+\bibitem{Tong} M.~Tong,
+\emph{Four-Selmer groups of prescribed order in sparse families of quadratic twists},
+\href{https://hexagonmath.org/pdf/2612.06247v1}{Hexagon 2612.06247v1}.
+\bibitem{Yu} M.~Yu,
+\emph{$2$-Selmer near-companion curves}, \href{https://arxiv.org/abs/1610.01195v2}{arXiv:1610.01195v2}.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,9 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<p><strong>What if we read exactly as many signs as the step?</strong> In a colouring with exponentially many different blocks, some start gives a lead of at least a constant times √(d log log d) outside a set of steps of logarithmic density zero. For arbitrary colourings a different proof forces unbounded ratios if some readings may move one place. The original square-root question remains open.</p>
+<div class="row"><a href="note/xor/whole/walk/index.html">How long must the pattern be?</a><span>Nine papers</span></div>
+<div class="row"><a href="#unit-moves">Try the same row with and without one-site moves</a><span>Interactive</span></div>
+<div class="row"><a href="note/xor/whole/walk/verification/index.html">Which parts were checked?</a><span>86 Lean checks</span></div>
 <p><strong>All sixteen signs become independent and fair.</strong> The earlier proof left one possible dependence on a random four-dimensional binary cube. The new proof rules it out and covers every fixed number of directions. A second argument gives the fair frequencies of each fixed pattern on ordinary progressions for almost all tested steps.</p>
 <div class="row"><a href="note/xor/whole/index.html">What was hiding in the sixteenth sign?</a><span>Ten papers</span></div>
 <div class="row"><a href="#last-corner">How fifteen fair signs can give away the last one</a><span>Try the experiment</span></div>
@@ -133,6 +137,87 @@
 })();
 </script>
 </section>
+<section class="pairing-lab" id="unit-moves" aria-labelledby="um-heading">
+<style>
+#unit-moves .um-choices{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+#unit-moves .um-choices button[aria-pressed=true]{background:#89133e;color:#fff;border-color:#89133e}
+#unit-moves .um-score{padding:14px 0;border-block:1px solid #dec3cc;display:grid;grid-template-columns:1fr 1fr;gap:14px;font:14px/1.35 var(--sans);color:#603b4c}
+#unit-moves .um-score strong{display:block;color:#21151c;font:600 clamp(21px,4vw,28px)/1.4 var(--mono)}
+#unit-moves .um-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:12px 0}
+#unit-moves .um-grid button{background:white;border:1px solid #d8c3cb;border-radius:8px;display:flex;align-items:center;flex-direction:column;min-width:0;min-height:76px;padding:3px 0 4px;color:#2a1a22;font:600 20px/1.2 var(--mono)}
+#unit-moves .um-grid button:hover{background:#ffe5ed}
+#unit-moves button.um-next{background:#ffdeeb;box-shadow:inset 0 -3px #ac124a}
+#unit-moves .um-grid button i{font:11px/1.5 var(--mono);color:#745561}
+#unit-moves .um-grid button b{color:#185f50}
+#unit-moves .um-grid button.um-next b{color:#971348}
+#unit-moves .um-grid button em{font:600 13px/1.2 var(--sans);color:#a31244}
+#unit-moves .um-fine{font:14px/1.48 var(--sans);color:#634553}
+#unit-moves .um-example{background:white;border:1px solid #ebcfd9;padding:12px 14px;border-radius:9px;font:15px/1.47 var(--sans)}
+@media(min-width:780px){#unit-moves .um-grid{grid-template-columns:repeat(16,minmax(0,1fr))}}
+</style>
+<h2 id="um-heading">How much can one place change?</h2>
+<p>Read 32 signs at positions 0, 32, 64 and so on. In this example the next site to the right always has the opposite sign. A fixed list of 64 schedules tells us which readings we may move one place to the right. We try all 64 and show the one giving the largest absolute lead.</p>
+<div class="um-choices" role="group" aria-label="Choose a starting row">
+<button type="button" data-um="cccccccc" aria-pressed="true">Two plus, two minus</button>
+<button type="button" data-um="ad4ad4ca" aria-pressed="false">Mixed pairs</button>
+<button type="button" data-um="96a5695a" aria-pressed="false">Alternating groups</button>
+</div>
+<p class="um-fine">Tap a column to reverse the pair of signs at that reading. The upper sign is the original. The lower sign is what we read. Pink columns move one site.</p>
+<div class="um-grid" id="um-grid"></div>
+<div aria-live="polite">
+<div class="um-score">
+<div>Original lead<strong id="um-original"></strong></div>
+<div>Modified lead<strong id="um-modified"></strong></div>
+</div>
+<p class="um-example" id="um-report"></p>
+</div>
+<p class="um-fine">The numbers above the signs count readings from zero. Moves in each schedule fall in one residue class modulo four. Four schedules choose no moves, so there are 61 distinct choices.</p>
+<p>This is the extra freedom in the modified problem. The three possible gaps here are 31, 32 and 33. Erdős’s question at step 32 allows only 32. <a href="note/xor/whole/walk/index.html">Read how the infinite schedule works</a>.</p>
+<script>
+(function(){
+ const root=document.getElementById('unit-moves'), el=x=>root.querySelector('#um-'+x);
+ const buttons=Array.from(root.querySelectorAll('button[data-um]'));
+ const rules=[];
+ for(let r=0;r<4;r++)for(let j=0;j<8;j++)for(let c=0;c<2;c++){
+    let v=0;
+    for(let i=0;i<8;i++){
+      let h=i&j;
+      if((((h>>2)^(h>>1)^h^c)&1)===0)v|=1<<(4*i+r)
+    }
+    rules.push(v);
+ }
+ const total=w=>{let t=0;for(let i=0;i<32;i++)t+=((w>>>i)&1)?-1:1;return t};
+ let row=0xcccccccc|0;
+ const cells=Array.from({length:32},(_,i)=>{
+    let b=document.createElement('button'); b.type='button';
+    b.addEventListener('click',()=>{row^=1<<i;draw()});
+    el('grid').append(b);return b;
+ });
+ function draw(){
+    let winner=0,lead=total(row);
+    for(let k=0;k<rules.length;k++){
+      const h=total(row^rules[k]);
+      if(Math.abs(h)>Math.abs(lead)){lead=h;winner=rules[k]}
+    }
+    const moved=[];
+    cells.forEach((b,i)=>{
+       const changed=(winner>>>i)&1,before=(row>>>i)&1,after=before^changed;
+       if(changed)moved.push(i);
+       b.classList.toggle('um-next',!!changed);
+       b.innerHTML='<i>'+i+'</i><span>'+(before?'−':'+')+'</span><em>'+(changed?'↘':'↓')+'</em><b>'+(after?'−':'+')+'</b>';
+       b.setAttribute('aria-label','Reading '+i+', '+(before?'minus':'plus')+' at site '+(i*32)+', read '+(after?'minus':'plus')+' at site '+(i*32+changed)+'. Reverse the pair.');
+    });
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String((parseInt(b.dataset.um,16)|0)===row)));
+    const show=x=>x?(Math.abs(x)+(x>0?' plus':' minus')):'0 · tie';
+    el('original').textContent=show(total(row));el('modified').textContent=show(lead);
+    el('report').textContent=moved.length?'Move readings '+moved.join(', ')+'. The absolute lead rises by '+(Math.abs(lead)-Math.abs(total(row)))+'.':'Keeping every reading in place already gives the best lead in this list.';
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{row=parseInt(b.dataset.um,16)|0;draw()}));
+ draw();
+})();
+</script>
+</section>
+
 <section class="pairing-lab" id="last-corner" aria-labelledby="corner-heading">
 <style>
 #last-corner .lc-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:16px 0}

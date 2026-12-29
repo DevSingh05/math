@@ -1,14 +1,24 @@
 # Four-torsion and Selmer dimensions of quadratic twists
 
-Dev Pratap Singh · 29 December 2026 · Preprint
+Dev Pratap Singh · 29 December 2026 · Preprint v2
 
 [Read online](https://devsingh05.github.io/math/results/selmer-four/read/) · [PDF](Selmer-Four.pdf) · [LaTeX](Selmer-Four.tex)
 
 ## Which curves stay close?
 
-Twist two elliptic curves over a number field by the same quadratic character. Compare the dimensions of their 2-Selmer groups. If at least one two-torsion module is irreducible, the difference stays bounded over all twists exactly when the four-torsion modules are isomorphic as Galois modules.
+Twist two elliptic curves over a number field by the same quadratic character. Compare the dimensions of their 2-Selmer groups. The difference stays bounded over all twists exactly when the four-torsion modules are isomorphic as Galois modules.
 
-[Mazur and Rubin](https://arxiv.org/abs/1203.0620) proved sufficiency at level four. [Yu](https://arxiv.org/abs/1610.01195) proved necessity at level two. The main step here treats curves whose two-torsion is already isomorphic and irreducible.
+[Mazur and Rubin](https://arxiv.org/abs/1203.0620) proved sufficiency at level four. [Yu](https://arxiv.org/abs/1610.01195) proved necessity at level two. The first version here treated the irreducible case. Sections 7–10 of this revision prove necessity at level four in the remaining cases and give sharp examples.
+
+## Sharp lower bounds
+
+Suppose the two-division fields coincide and the four-torsion modules are nonisomorphic. With at most n ramified finite places the largest absolute difference is at least cn up to a bounded error depending on the curves and the base field. The following coefficients are best possible.
+
+- For full rational two-torsion, c = 1/2.
+- For a common quadratic two-division field, c = 2/3.
+- For a common two-division field of degree three or six, c = 2.
+
+For example, pair each of the following rational curves with its quadratic twist by −1. The curve y² = x(x−1)(x−4) attains the first rate and y² = x(x²+3x+1) attains the second. In these families both signed maxima have that same leading term.
 
 ## The direction matters
 
@@ -27,14 +37,15 @@ For cyclic cubic two-division fields Theorem 5 gives the exact range with prescr
 
 ## Reproduction
 
-Run the following with ordinary Python 3, with assertions enabled. The two scripts use only the standard library.
+Run the following with ordinary Python 3, with assertions enabled. The three scripts use only the standard library.
 
 ```sh
 python3 CompanionChecks.py
 python3 LocalChecks.py
+python3 ReducibleChecks.py
 ```
 
-[CompanionChecks.py](CompanionChecks.py) tests the matrix comparison, the examples and the rounding of joint targets. [LocalChecks.py](LocalChecks.py) tests the local graph identities and the dimension transitions in Theorem 5. The finite checks cover parts of the arguments. The global proofs are written in the paper and have not been formalized in Lean.
+[CompanionChecks.py](CompanionChecks.py) tests the matrix comparison, the examples and the rounding of joint targets. [LocalChecks.py](LocalChecks.py) tests the local graph identities and the dimension transitions in Theorem 5. [ReducibleChecks.py](ReducibleChecks.py) checks the matrix arguments for the new sections. The finite checks cover parts of the arguments. The global proofs are written in the paper and have not been formalized in Lean.
 
 Build the PDF with three passes of pdfLaTeX on Selmer-Four.tex.
 

@@ -36,18 +36,20 @@
 \newcommand{\GL}{\operatorname{GL}}
 \title[Four-torsion and Selmer dimensions]{Four-torsion and Selmer dimensions of quadratic twists}
 \author{Dev Pratap Singh}
-\date{29 December 2026}
+\date{29 December 2026, second version}
 \subjclass[2020]{Primary 11G05. Secondary 11R34, 11R45}
 \keywords{Elliptic curves, Selmer near-companions, quadratic twists, four-torsion}
 \begin{document}
 \begin{abstract}
-Let $E$ and $F$ be elliptic curves over a number field, with at least
-one irreducible $2$-torsion module. We prove that their $2$-Selmer
+Let $E$ and $F$ be elliptic curves over a number field. We prove that their $2$-Selmer
 dimensions differ by a bounded amount over all common quadratic twists
 if and only if their $4$-torsion modules are isomorphic. If both
 $2$-torsion modules are irreducible and the criterion fails, the
 maximum absolute difference with at most $n$ ramified finite places
-is $2n+O(1)$. The signed maximum can have
+is $2n+O(1)$. For curves with isomorphic reducible two-torsion
+and nonisomorphic four-torsion the optimal uniform lower
+coefficients are $1/2$ for full rational two-torsion and $2/3$
+for a quadratic two-division field. The signed maximum can have
 leading coefficient one in one direction and two in the other.
 For a single curve with cyclic cubic $2$-division field
 we give the entire range of dimensions at fixed numbers of split
@@ -71,21 +73,29 @@ bound the ratio of orders in either direction. Conversely the
 smaller binary space embeds in the larger.
 An isomorphism of $4$-torsion suffices by \cite[Theorem 7.12]{MR}.
 Yu proved the necessity of isomorphic $2$-torsion
-\cite[Theorem 2]{Yu}. We determine the necessary level in the
-irreducible case. All torsion isomorphisms below are of
+\cite[Theorem 2]{Yu}. We prove necessity at level four. All torsion isomorphisms below are of
 $G_K$-modules.
 
 \begin{theorem}\label{main}
-If $E[2]$ is irreducible, $E$ and $F$ are $2$-Selmer near-companions
+Two elliptic curves $E,F$ over $K$ are $2$-Selmer near-companions
 if and only if $E[4]\simeq F[4]$.
 If both $E[2]$ and $F[2]$ are irreducible and $E[4]\not\simeq F[4]$,
 then
 \begin{equation}\label{rate}
  \max_{\nu(\chi)\le n}|s_E(\chi)-s_F(\chi)|=2n+O_{E,F,K}(1).
 \end{equation}
-The same asymptotic holds with $\chi$ locally trivial at any
-specified finite set of places, allowing the constant to depend
-on this set.
+If $E[2]\simeq F[2]$ is reducible and $E[4]\not\simeq F[4]$, then
+\[
+ \max_{\nu(\chi)\le n}|s_E(\chi)-s_F(\chi)|
+ \ge \kappa n-O_{E,F,K}(1),\qquad
+ \kappa=\begin{cases}
+ 1/2 & K(E[2])=K,\\
+ 2/3 & [K(E[2]):K]=2 .
+ \end{cases}
+\]
+Both lower coefficients are best possible. All the estimates
+persist with $\chi$ locally trivial at any specified finite set
+of places, allowing the constants to depend on this set.
 \end{theorem}
 
 For a common irreducible residual module we also determine the
@@ -98,7 +108,15 @@ After scaling by $1/n$ the attainable pairs of dimensions approach
 the part of $[0,2]^2$ satisfying $2x-y\le2$. The same phenomenon
 occurs for infinitely many distinct $j(E)$ in Section~6.
 
-The difficult comparison is when the residual modules agree.
+For isomorphic reducible modules we prescribe residue matrices
+at split primes. In the quadratic case two families of primes
+are needed for the optimal bound. A finite selection argument
+removes the need to prescribe spins individually. Sections~7
+and~8 give the constructions. Theorems~\ref{sharp} and~\ref{half}
+give matching examples, in each case a curve over $\Q$ and
+its twist by $-1$.
+
+We first consider a common irreducible residual module.
 At suitable primes the two local conditions for the same ramified
 character then have zero intersection. We arrange that the global
 dimension for one curve increases by two at each step after the
@@ -146,10 +164,17 @@ Yu's large-difference results \cite[Theorems 3 and 4]{Yu} assume
 distinct division fields. Kim and Yu \cite[Proposition 6.3]{KY}
 arrange growth by two with additional control of the pairing.
 We use the freedom to specify a second local condition or a
-Frobenius type at the same place.
+Frobenius type at the same place. For the pairing and residue
+matrix methods in two-descent see Watkins
+\cite[Section 7.1]{Watkins} and the generalized Monsky matrices
+of Wang and Zhang \cite[Section 3]{WZ}. For partial rational
+two-torsion and the role of cyclic four-isogenies see
+\cite[Section 1]{Kl} and \cite[Example 3.4]{Smith}. Our use of
+the matrices is to distinguish two actions by the nullities
+that occur under the same local choices.
 
 \section{Local conditions and prime choice}
-Write $V=E[2]$, $T=K(V)$ and $G=\Gal(T/K)$. Irreducibility gives
+Write $V=E[2]$, $T=K(V)$ and $G=\Gal(T/K)$. In Sections~2--6 assume $E[2]$ irreducible. Then
 $G=C_3$ or $S_3$. Identify $V$ additively with $\F_4$ so that a
 generator of the order-three subgroup acts by a primitive cube root
 $\omega$, and in the second case a chosen involution acts by
@@ -311,10 +336,10 @@ The class of $az$ has exactly the desired properties.
 \end{proof}
 
 \section{The near-companion criterion}
-We prove Theorem~\ref{main}. The implication from four-torsion
+We begin the proof of Theorem~\ref{main}. The implication from four-torsion
 is \cite[Theorem 7.12]{MR}. Yu's theorem \cite[Theorem 2]{Yu}
 reduces necessity to the case of isomorphic two-torsion.
-We prove \eqref{rate} for both possible residual comparisons.
+We prove \eqref{rate} when both modules are irreducible.
 Its upper bound follows immediately by imposing the old
 conditions on each new space. Away from $\Sigma$ this costs
 at most two dimensions per ramified prime by local duality,
@@ -412,7 +437,7 @@ spaces. Consequently
 \[
                   s_E(\chi)+s_F(\chi)\le 2N+O_{E,F,K,\Sigma}(1).
 \]
-Taking $N=n-1$ proves \eqref{rate} and finishes the proof of
+Taking $N=n-1$ proves \eqref{rate} and finishes the irreducible case of
 Theorem~\ref{main}.
 
 \section{The dimension spectrum for cyclic cubic division fields}
@@ -960,9 +985,563 @@ The sum before rounding is at most $n$ by the defining inequalities,
 so we can round down and reserve one place for the auxiliary
 with bounded error. Exchange the coordinates for $y\ge x$.
 \end{proof}
+\section{Simultaneous realization of matrices}
+
+We now consider a common reducible module $V=E[2]\simeq F[2]$.
+Thus $T=K(V)$ is either $K$ or a quadratic extension. Put
+$M=K(E[4],F[4])$. From here on $G$ denotes $\Gal(M/T)$, an
+elementary abelian two-group since on each four-torsion module
+the action of $g\in G$ is $I_2+2H_A(g)$ for $A=E,F$.
+We call $\Tr H_A(g)$ the trace of $g$. It is independent of $A$
+by the determinant and equals the additive Kummer character of $-1$
+on $g$. Fix any finite set $S$ of places of $K$.
+
+\begin{lemma}\label{realize}
+Let $r\ge1$, let $0\le k\le r$ and let $C$ be a binary
+$r\times r$ matrix satisfying
+\[
+        C+C^\top=t(\mathbf 1_k\mathbf 1_k^\top+I_k)\oplus 0_{r-k},
+        \qquad t\in\F_2 ,
+\]
+where $\mathbf 1_k$ is the column of $k$ ones. In each case below
+there is a quadratic character $\chi$ trivial on $S$ with
+$\nu(\chi)\le r+1$ giving the indicated formula simultaneously
+for $A=E,F$. The errors depend only on $E,F,K,S$.
+
+\emph{(i)} If $T=K$, take $k=r$ and choose any $g_1,\ldots,g_r\in G$
+of common trace $t$. Then
+\[
+  s_A(\chi)=\dim_{\F_2}\ker\bigl(
+      \operatorname{diag}_{i} H_A(g_i)+C\otimes I_2\bigr)+O(1).
+\]
+
+\emph{(ii)} If $[T:K]=2$, use a basis in which the nontrivial
+automorphism $\sigma$ acts by the swap matrix $J$. Fix $g\in G$
+of trace $t$. Take $g_i=g$ for $i\le k$ and $g_i=1$ otherwise.
+For any symmetric binary $r\times r$ matrix $D$ we can obtain
+\[
+  s_A(\chi)=\dim_{\F_2}\ker\bigl(
+     \operatorname{diag}_{i} H_A(g_i)+C\otimes I_2+D\otimes J\bigr)+O(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Enlarge $S$ to include all infinite, dyadic and bad places, the
+places ramified in $M/K$ and the primes below a set of generators
+of the ideal class group of $T$. Write $S_T$ for the places above
+$S$. Choose a ray modulus on $S_T$ including the real places,
+deep enough that ray generators are local squares on $S_T$ and
+its ray class field contains the abelian extension $M/T$.
+
+\emph{Choosing primes.}
+For each required Frobenius $h\in G$ choose a reference prime
+$P_h^*$ outside $S_T$ with this Frobenius and an element
+$\alpha_h^*$ generating $P_h^*$ away from $S_T$. For $h=1$
+choose a prime splitting completely in the ray class field and
+a ray generator, so its local squareclasses on $S_T$ are trivial.
+For each new prime $P_i$ of type $h$ require $P_i=(\beta_i)P_h^*$ for a ray
+generator $\beta_i$. Then $\alpha_i=\beta_i\alpha_h^*$ generates
+$P_i$ away from $S_T$ and its local squareclasses on $S_T$
+form a tuple $\lambda_h$ depending only on $h$.
+We take primes of absolute degree one above distinct primes $p_i$
+of $K$, so each $p_i$ splits completely in $T$.
+
+Write $[a/P]$ for the additive quadratic residue symbol. Put
+\[
+ R_{ij}=[\alpha_j/P_i]\quad(i\ne j),\qquad R_{ii}=0,
+ \qquad B_{ij}=[\sigma\alpha_j/P_i]\quad\text{in case (ii)}.
+\]
+All entries with $j<i$ are freely prescribable when choosing $P_i$.
+Indeed the earlier $\alpha_j$ and, in (ii), their conjugates
+have independent valuation parities at their distinct primes
+outside $S_T$. Every nonempty product therefore defines a quadratic
+extension ramified outside $S_T$. Their multiquadratic extension
+is disjoint from the ray class field over $T$, so Chebotarev gives
+all the prescriptions. The primes of higher absolute degree have
+density zero.
+
+Let $b$ be the sum of additive Hilbert pairings on $S_T$.
+For types $h_i,h_j$ at distinct indices, reciprocity gives
+\[
+ R_{ij}+R_{ji}=b(\lambda_{h_i},\lambda_{h_j}),
+ \qquad b(\lambda_h,\lambda_h)=b(\lambda_h,-1)=\Tr H_A(h).
+\]
+The last equality follows by reciprocity for $(\alpha_i,-1)$
+with $h_i=h$ and the determinant on four-torsion. In (ii) the
+first sum is therefore $t$ for two indices in the first group
+and zero whenever one is in the identity group, since $\lambda_1=0$.
+Moreover $B$ is symmetric. Indeed reciprocity for
+$(\alpha_i,\sigma\alpha_j)$ gives
+$B_{ij}+B_{ji}=b(\lambda_{h_i},\sigma\lambda_{h_j})$ for $i\ne j$.
+This vanishes if either type is the identity. For two indices
+of type $g$ the right side also vanishes by reciprocity for
+$(\alpha_i,\sigma\alpha_i)$, since the terms at $P_i,\sigma P_i$
+are equal.
+
+\emph{Prescribing the arrays in (i).}
+Set $h_i=g_i$. Choose bits $l(h,h')$ on the types with
+\[
+ l(h,h')+l(h',h)=b(\lambda_h,\lambda_{h'})+t .
+\]
+This is possible since the right side is symmetric with zero
+diagonal. Take $l(h,h)=0$ and set $L_{ij}=l(g_i,g_j)$.
+Then $\rk L\le |G|$ by counting distinct rows. Prescribe
+$R_{ij}=C_{ij}+L_{ij}$ for $j<i$. Reciprocity gives the same
+identity for $j>i$.
+
+\emph{Prescribing the arrays in (ii).}
+We cannot assume freedom to prescribe the bits $B_{ii}$. Regard
+each as a color of its vertex. Keep the two groups of indices
+separate, omitting any empty group. For each assignment of a
+color $w$ to each group form a matrix $D'$ by replacing the
+corresponding principal submatrix $D_0$ of size $m$, with diagonal
+column $u$, by
+\[
+                D_0+(u+w\mathbf 1_m)(u+w\mathbf 1_m)^\top .
+\]
+No cross entry changes. Thus $\rk(D'-D)\le2$ and the diagonal of
+$D'$ has the assigned colors.
+
+A pattern specifies the group of each vertex and the off-diagonal
+entries of $(R,B)$, subject to the reciprocity rules above. We
+explain how to combine two patterns $Q_0,Q_1$ for one designated
+group so that any coloring gives a copy of some $Q_w$ with
+all vertices in that group of color $w$. Start with the vertices
+of $Q_1$ outside the designated group. Replace each vertex of
+$Q_1$ in the group by a fresh copy of the entire $Q_0$.
+Keep all internal entries of each copy and all entries among
+the unreplaced vertices. For purposes of the $Q_1$ entries,
+each vertex in the designated group inside a copy represents
+the replaced vertex. In particular prescribe its entries to
+all unreplaced vertices and to all such representatives in
+the other copies accordingly. Fill any unspecified pairs
+arbitrarily subject to reciprocity. If some copy has only color
+zero in the designated group, it gives $Q_0$. Otherwise take
+one representative of color one from each copy together with
+all unreplaced vertices to obtain $Q_1$.
+
+Apply this construction to the patterns $(C,D')$ off the diagonal,
+first combining the two possibilities for the first group at
+each fixed color of the second group. Then combine the resulting
+two patterns for the second group. A single group needs only one
+combination. Realize the resulting finite pattern by the prime
+choices above and read the actual colors. Selecting in reverse
+order gives $r$ retained primes with $R$ agreeing with $C$ off the
+diagonal and $B=D'$ for one assignment, since taking a further
+copy preserves a color already fixed. Discarded primes impose
+no conditions on the twist. Relabel so that $h_i=g_i$.
+
+\emph{The common twist.}
+At each of the $r$ chosen $p_i$ use the embedding given by $P_i$
+and choose a Frobenius lift fixing $\sqrt{\alpha_i}$, possible by
+ramification of this square root. Prescribe the ramified local
+quadratic character of additive value $C_{ii}$ on that lift.
+These prescriptions together with triviality on $S$ cost at
+most one additional prime. Indeed choose $a\in K^\times$
+representing the local squareclasses by weak approximation.
+Take a ray modulus on $S\cup\{p_i\}$ deep enough to preserve
+these classes. Choose a new prime $q$ in the ray class of the ideal
+of $a$ away from that set. Multiplying $a$ by a ray generator
+makes its ideal away from the set equal to $q$. Use the character
+of this product.
+
+\emph{Computing the dimensions.}
+In (i) identify $H^1(K,V)$ with two copies of $K^\times/K^{\times2}$
+and use the $\alpha_i$ in each copy. In (ii) Shapiro's lemma and
+Kummer theory identify $H^1(K,V)$ with $T^\times/T^{\times2}$.
+Use the pairs $\alpha_i,\sigma\alpha_i$. Here projection to the
+first coordinate after restriction to $G_T$ is the Shapiro map,
+so the local pair for $a\in T^\times$ at $p_i$ is $(a,\sigma a)$
+viewed at $P_i$. In both cases the $2r$ classes are independent.
+For a combination with exponent vectors $y_i\in V$ the inertia
+value at $p_i$ is $y_i$, and its Frobenius value is
+\[
+            \sum_j R_{ij}y_j+\sum_j B_{ij}Jy_j ,
+\]
+omitting the second sum in (i). The zero diagonal of $R$ uses
+the chosen lift fixing $\sqrt{\alpha_i}$. By \eqref{graph} this must equal
+$(H_A(h_i)+C_{ii}I_2)y_i$. Thus on these classes the selected
+local conditions give precisely the stated kernel with a
+perturbation $L\otimes I_2$ in (i) or $(D'-D)\otimes J$
+in (ii). These change nullity by at most $2|G|$ and four respectively.
+
+Outside $S\cup\{p_1,\ldots,p_r,q\}$ the Kummer
+condition is unramified. This means even valuations above those
+places, also in (ii) since $T/K$ is unramified there and restriction
+to inertia reads the two conjugate characters. The span used
+above has bounded codimension in the space satisfying these
+conditions. Indeed, subtracting a combination kills all selected
+valuation parities. The remainder has even valuations outside $S_T$
+and the at most two places above $q$. For one copy, allowing these
+last places adds at most two dimensions to the space of classes
+even outside $S_T$, which is finite by the $S_T$-unit theorem
+and finiteness of the class group. Finally the conditions at $S$
+and $q$ impose bounded total codimension, since $S$ is fixed
+and $\dim_{\F_2}H^1(K_q,V)\le4$ by local duality at a good odd
+place. This proves the uniform estimates.
+\end{proof}
+\section{Recovering four-torsion in the reducible cases}
+All matrices in this section are over $\F_2$. For $r=2m$ let
+$C_*$ have $m$ consecutive pairs of indices. Its diagonal blocks
+are $\left(\begin{smallmatrix}1&1\\0&0\end{smallmatrix}\right)$,
+its strictly upper blocks consist of ones, and its strictly lower
+blocks are zero. Thus $C_*+C_*^\top=\mathbf1\mathbf1^\top+I$.
+Let $D_*$ be diagonal, one on odd-numbered pairs and zero on
+even-numbered pairs, starting with pair one.
+
+\begin{lemma}\label{test}
+Let $H,H'$ be binary two-by-two matrices of the same trace $t$.
+If they are not similar, some $C$ with
+$C+C^\top=t(\mathbf1\mathbf1^\top+I)$ gives nullities of
+$C\otimes I_2+I_r\otimes H$ and $C\otimes I_2+I_r\otimes H'$
+differing by at least $r$. Furthermore the two matrices
+\[
+ \begin{pmatrix}C_*+I&D_*\\0&C_*\end{pmatrix},
+ \qquad
+ \begin{pmatrix}C_*&D_*\\0&C_*+I\end{pmatrix}
+\]
+have nullities $2m$ and at most $m+1$, respectively.
+\end{lemma}
+
+\begin{proof}
+At trace zero the nullities of $H$ and $H+I$ determine the
+repeated eigenvalue and whether $H$ is scalar. Take $C=0$ or
+$I$. At trace one the characteristic polynomial is irreducible
+or has two distinct roots, and each possibility gives one
+similarity class. Use $C=C_*$. For the irreducible polynomial
+the block triangular matrix is invertible. In the split case
+its nullity is the sum of the dimensions of
+\[
+ U=\ker C_*=\{(x_i,x_i)_{i=1}^m\},\qquad
+ W=\ker(C_*+I)=\{(x_i,x_{i+1})_{i=1}^m:x_{m+1}=0\}.
+\]
+These descriptions follow by backward substitution, giving
+dimension $m$ each.
+
+In general the nullity of
+$\left(\begin{smallmatrix}X&B\\0&Y\end{smallmatrix}\right)$
+is
+\begin{equation}\label{lift}
+ \dim\ker X+\dim\ker Y-
+       \rk(B|_{\ker X^\top\times\ker Y}),
+\end{equation}
+viewing $B$ as a bilinear form. Indeed the second component in
+$\ker Y$ lifts exactly when its image under $B$ annihilates
+$\ker X^\top$. Here $\ker(C_*+I)^\top=U$ since each vector of
+$U$ has coordinate sum zero. The form $D_*$ vanishes on $U\times U$,
+while on $W\times W$ it is the ordinary dot product in the $x_i$.
+Moreover $\ker C_*^\top$ meets $W$ in codimension at most one in
+each space since $C_*^\top$ and $C_*+I$ differ by rank one.
+Applying \eqref{lift} proves the remaining assertions.
+\end{proof}
+
+\subsection{Full rational two-torsion}
+Suppose $T=K$. Use Lemma~\ref{realize} with the same $g$ at all
+$r$ places. By Lemma~\ref{test} we obtain an absolute gap at least
+$r-O(1)$ unless $H_E(g)$ and $H_F(g)$ are similar for every $g$.
+Assume this similarity holds.
+
+Write $H_A(g)y=a_A(g)y+b_A(g)y^2$ as in Section~2. Put
+$t(g)=\Tr H_A(g)$. The determinant is
+$a_A^3+b_A^3$, as follows by writing the matrix in the basis
+$1,\omega$. At trace one $a_A\ne0$, so the determinant detects
+whether $b_A=0$. At trace zero $a_A$ is binary, and scalarity
+detects whether $b_A=0$. The determinant then determines $a_A$.
+
+The additive maps $b_E,b_F$ thus have equal kernels. Their image
+isomorphism extends to a binary automorphism of $\F_4$, and all
+six such automorphisms on the coefficient $b$ are realized by
+conjugation on $V$ by multiplications and squaring. Choose
+coordinates making $b_E=b_F=b$. The additive map $a_E+a_F$
+vanishes on $\ker t$, and is binary since its trace vanishes.
+Thus it is zero or $t$. In the former case the four-torsion
+actions already agree in lifted bases. In the latter, if
+$\dim_2\operatorname{im} b\le1$, conjugation by a scaled squaring
+can fix $b$ pointwise and send $a_F$ to $a_F^2=a_F+t$, giving
+the same conclusion.
+
+It remains to consider $t\ne0$, $b$ surjective and
+$H_F=H_E+tI$. Choose two elements with $t=1$ and independent
+$b$ values. Indeed the image of this coset is the plane or an
+affine line avoiding zero. After simultaneous conjugation and
+a common scalar shift for each element, the two $E$ matrices
+can be taken to be
+\[
+                \begin{pmatrix}1&u\\0&0\end{pmatrix},
+                       \qquad u=0,1 .
+\]
+Indeed both displayed matrices have nonzero $b$ by their
+determinant, and their sum is nonscalar, so the two $b$ values
+are independent. Once these values match, the linear coefficients
+of trace one can differ only by a binary scalar. Absorb the
+shifts into the free diagonal of $C$ in Lemma~\ref{realize}.
+Choose $C_*$ before these shifts, taking $u=1$ on odd pairs
+and $u=0$ on even pairs. After grouping the coordinates we
+obtain exactly the two block matrices in Lemma~\ref{test}.
+This gives a gap at least $m-O(1)$ with $2m+1$ available primes.
+
+\subsection{A quadratic two-division field}
+Take $[T:K]=2$ and fix $g\in G$. In the permutation basis write
+$J$ for the swap. Use first $D=0$ and then $D=I$ in
+Lemma~\ref{realize}, with $r$ copies of $g$. By Lemma~\ref{test}
+we get a gap at least $r-O(1)$ unless both comparisons
+\[
+             H_E\sim H_F,\qquad H_E+J\sim H_F+J
+\]
+hold, where $H_A=H_A(g)$ and $\sim$ is similarity.
+Write
+\[
+           H=\begin{pmatrix}a&b\\c&a+t\end{pmatrix},\qquad
+           h=b+c=1+\det H+\det(H+J).
+\]
+Thus $h$ agrees for both curves. At $(t,h)=(0,0)$ the matrix
+$aI+bJ$ is determined by scalarity and its repeated eigenvalue.
+At $(0,1)$ the determinant determines $a$ and $J$ exchanges the
+possible off-diagonals. At $(1,0)$ the determinant determines
+$b=c$ and $J$ exchanges the possible diagonals. In each case
+$H_F$ is $H_E$ or $JH_EJ$.
+
+Suppose now $(t,h)=(1,1)$ and neither equality holds.
+Conjugating $H_F$ by $J$ if necessary makes $H_F=H_E+I$,
+since the four possibilities are obtained by conjugation by $J$
+and addition of $I$. In the basis $e=(1,1)$, $f=(0,1)$ we have
+\[
+ J=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ H_E=\begin{pmatrix}a'&b'\\0&a'+1\end{pmatrix}
+\]
+because the two row sums of $H_E$ in the original basis agree.
+
+Use $2m$ copies of $g$ and $m$ copies of the identity in
+Lemma~\ref{realize}. Write $Z=\F_2^m$ for the last coordinates.
+After grouping coordinates the two matrices may be taken to be
+\[
+ \begin{pmatrix}X&B\\0&Y\end{pmatrix},\quad
+ \begin{pmatrix}Y&B\\0&X\end{pmatrix},\qquad
+ X=(C_*+I)\oplus0_Z,\quad Y=C_*\oplus0_Z,
+\]
+with $B$ any symmetric matrix. Indeed take
+$D=B+(b'I_{2m}\oplus0_Z)$ and
+$C=X+D+(a'I_{2m}\oplus0_Z)$. These satisfy the required
+transpose conditions.
+
+Here $\ker Y=U\oplus Z$, $\ker X=W\oplus Z$ and
+$\ker X^\top=\ker Y$. Since $U,W$ are complementary,
+choose $B$ zero on $U$ against everything and zero on each
+of $W\times W$ and $Z\times Z$, pairing $W$ perfectly with $Z$.
+The first matrix has nullity $4m$ by \eqref{lift}.
+The second has nullity at most $2m+1$ since $\ker Y^\top$
+meets $\ker X$ in codimension at most one and $B$ is nondegenerate
+on $\ker X$. Interchanging $U,W$ reverses the estimate up to the
+same bounded error. This gives a gap of at least $2m-O(1)$ in
+either direction with $3m+1$ available primes.
+
+We are left with $H_F(g)=H_E(g)$ or $H_F(g)=JH_E(g)J$ for
+every $g$. The two equality sets are subgroups because the maps
+are additive. Hence one equality holds identically. Both changes
+of coordinates commute with the residual action. After choosing
+the corresponding identification the comparison cocycle of
+Section~3 descends to $\Gal(T/K)$. Its first cohomology with
+coefficients in $\End_{\F_2}V$ vanishes, since conjugation by $J$
+permutes the four matrix units in two free pairs. Thus the
+identification lifts to level four.
+
+Taking $m=\lfloor(n-1)/2\rfloor$ in the two-prime blocks and
+$m=\lfloor(n-1)/3\rfloor$ in the last construction proves the
+remaining assertions of Theorem~\ref{main}.
+\section{Sharpness for quadratic two-division fields}
+Let $T/K$ be quadratic as above. The line fixed by the swap is
+spanned by $e=(1,1)$. Let $F$ be the quadratic twist of $E$
+by $-1$, so $F$ has the same two-torsion module and
+$H_F(g)=H_E(g)+t(g)I$ on $G_T$, where $t(g)$ is the trace.
+
+\begin{theorem}\label{sharp}
+Suppose $-1$ is nonsquare in $T$ and $H_E(g)e\in\F_2 e$
+for all $g\in G_T$. For the pair $E,F$ just described,
+both signed maxima are $\frac23 n+O(1)$.
+This holds, in particular, over $\Q$ for
+\[
+           E:y^2=x(x^2+ax+1),\qquad a\in\Z,\quad a\ge3.
+\]
+\end{theorem}
+
+\begin{proof}
+Choose $g$ with $t(g)=1$. In the basis $e,f$ of Section~8 the
+two matrices are upper triangular and differ by the identity.
+Conjugation by $J$ does not change their diagonals. Since the
+only residual identifications are $I,J$, there is no
+four-torsion isomorphism. The $3m$ construction gives both lower
+bounds.
+
+\emph{A matrix for arbitrary twists.}
+Now allow any character $\chi$. Enlarge $S$ as in Section~7,
+including also primes generating the class group of $K$.
+Let $r,l$ count ramified split and inert places outside $S$,
+respectively. For the split primes take $\alpha_i,\sigma\alpha_i$
+as in Lemma~\ref{realize}, with no restriction on local profiles.
+For the inert primes $q_j$ take $\beta_j\in K^\times$ generating
+$q_j$ away from $S$. These $2r+l$ classes in $T^\times/T^{\times2}$
+again suffice up to bounded codimension, by valuation parities.
+The conditions at $S$ cost $O(1)$.
+
+At an inert $q_j$ use Shapiro over the unramified quadratic
+extension. Its two local bits are inertia and evaluation on
+$u^2$, for $u$ a Frobenius lift over the base. The second bit
+uses the first permutation coordinate. The Kummer line is
+generated by the class of $e$ on the ramified twist.
+Indeed its half gives inertia $e$ and value $H_A(u^2)e$ on $u^2$
+for $A=E,F$, since the twisting character kills the square.
+These values agree as $t(u^2)=0$. The line is the entire image
+by local duality. Every $\beta_j$ has zero evaluation on these
+squares since it comes from $K$. The symbols of $\alpha_i$ and
+$\sigma\alpha_i$ at the prime above $q_j$ coincide. Hence only
+the $f$ coordinate of their exponent vector contributes to the
+second bit. Denote the resulting $l\times r$ matrix by $L$.
+
+At a split prime $p_i$ the inert generators contribute only to
+the $e$ coordinate. Their matrix is $L^\top$ up to bounded rank,
+by reciprocity over $T$ applied to $\alpha_i,\beta_j$.
+The omitted terms are pairings of local profiles at $S_T$,
+a space of fixed dimension. For the split generators use the
+arrays $R,B$ in Section~7 and put
+$C=R+B+\operatorname{diag}(\epsilon_i)$, where $\epsilon_i$
+are the twist values on the chosen lifts. Then
+\[
+         C+C^\top=\operatorname{diag}(t_i)
+                          \quad\text{up to bounded rank},
+\]
+where $t_i$ is the binary trace at $p_i$. Indeed the profile
+pairing matrix for $R$ has diagonal $t_i$ and the one for $B$
+has diagonal zero by the same self-pairing calculations as in
+Section~7. Both have bounded rank.
+
+Write $a_i,b_i$ for the top row of $H_E$ at $p_i$ in the
+$e,f$ basis. Put $X=C+\operatorname{diag}(a_i)$ and
+$B_0=B+\operatorname{diag}(b_i)$. With columns in order split
+$e$, inert, split $f$, and interchanging the split output rows,
+the matrices for $E,F$ thus have the forms
+\[
+ \begin{pmatrix}0&0&X^\top\\0&H&L\\X&L^\top&B_0\end{pmatrix},
+ \qquad
+ \begin{pmatrix}0&0&X\\0&H&L\\X^\top&L^\top&B_0\end{pmatrix}
+\]
+up to bounded rank. Here $H$ is the common diagonal of the
+inert conditions. Eliminate its nonzero pivots. This changes
+$B_0$ identically in both matrices, say to $B_1$. Keep the $h$
+rows of $L$ corresponding to zero pivots and call them $L_1$.
+
+\emph{Bounding the difference.}
+Put
+\[
+ d=\dim\ker X,\quad U=\ker X^\top\cap\ker L_1,\quad
+ W=\ker X\cap\ker L_1 .
+\]
+Write $u=\dim U$, $w=\dim W$ and $z=\dim(U\cap W)$.
+The two nullities are
+\[
+      h+2u-\rk(B_1|_{U\times U}),\qquad
+      h+2w-\rk(B_1|_{W\times W}).
+\]
+Indeed the last coordinates in the first matrix must be in $U$.
+The other coordinates map onto the annihilator of $U$ with
+kernel of dimension $h+u$. Thus lifting imposes precisely the
+indicated rank, and similarly for $W$.
+
+The first minus the second is at most $2u-w\le d+h$, since
+$u\le d$ and $w\ge d-h$. Comparing both ranks with the rank on
+$U\cap W$ gives a bound of $2u-2z$, since adjoining $w-z$
+rows and columns raises rank by at most $2(w-z)$. This is at
+most $2(r-d)$ since $U\cap W=U\cap\ker X$. The same estimates
+hold in reverse. Thus
+\[
+ |s_E(\chi)-s_F(\chi)|
+ \le\min\{d+h,2(r-d)\}+O(1)
+ \le\tfrac23(r+h)+O(1)\le\tfrac23 n+O(1)
+\]
+when $\nu(\chi)\le n$.
+
+For the displayed curves the two-division field
+$\Q(\sqrt{a^2-4})$ is real quadratic since $a^2-4$ lies strictly
+between consecutive squares. The point $(1,\sqrt{a+2})$ doubles
+to $(0,0)$ by the tangent formula. Galois preserves the cyclic
+subgroup generated by this half, giving the required condition.
+The $j$-invariant $256(a^2-3)^3/(a^2-4)$ takes infinitely many
+values.
+\end{proof}
+\section{Sharpness for full rational two-torsion}
+\begin{theorem}\label{half}
+Over $\Q$ for any integer $k\ge2$ let $E:y^2=x(x-1)(x-k^2)$ and let $F$ be its twist
+by $-1$. Both signed maxima are $n/2+O(1)$. In particular
+\[
+      \max_{\nu(\chi)\le n}|s_E(\chi)-s_F(\chi)|=\tfrac12 n+O(1).
+\]
+\end{theorem}
+
+\begin{proof}
+In the basis $(0,0),(1,0)$ the actions are given by
+\[
+ H_E=\begin{pmatrix}t&b\\0&0\end{pmatrix},\qquad
+ H_F=\begin{pmatrix}0&b\\0&t\end{pmatrix},\qquad
+ t=[-1],\quad b=[1-k^2],
+\]
+with additive quadratic characters. Indeed a half of $(0,0)$
+has $x=k$ and $y^2=-k^2(k-1)^2$, so Galois moves this half
+to itself or its negative according to $[-1]$. The trace
+gives the other diagonal entry. For $(1,0)$ the two
+$x$-coordinates are $1\pm\sqrt{1-k^2}$ by Section~6. Preserving the
+$x$-coordinate means the half changes by zero or $(1,0)$,
+giving the asserted
+off-diagonal entry. Since $k^2-1$ lies strictly between consecutive
+squares, $t,b$ are independent. Hence the images
+of the $H_E(g)$ span one line and those of the $H_F(g)$ span
+the whole plane. Thus the actions are not conjugate, giving
+the absolute lower bound by Theorem~\ref{main}. For both signs
+take $2m$ places of trace one and choose $b$ to give the
+diagonal of $D_*$, possible by independence. Taking $C=C_*$
+in Lemma~\ref{realize} gives the matrices of Lemma~\ref{test}.
+Taking $C=C_*+I$ exchanges them. With
+$m=\lfloor(n-1)/2\rfloor$ this proves both signed lower bounds.
+
+Consider the $r$ ramified primes outside a fixed $S$ as in
+Lemma~\ref{realize}. With arbitrary local profiles the test
+matrices for $E,F$ are
+\[
+ \begin{pmatrix}X&D\\0&Y\end{pmatrix},\qquad
+ \begin{pmatrix}Y&D\\0&X\end{pmatrix},
+ \qquad D=\operatorname{diag}(b_i),\quad X=Y+T_0,\quad
+ T_0=\operatorname{diag}(t_i),
+\]
+where subscripts indicate Frobenius evaluations. Here $Y$ has
+the residue symbols of Section~7 off the diagonal and the local
+twist bits on the diagonal. The same valuation argument computes
+dimensions up to $O(1)$. Reciprocity gives $Y+Y^\top=T_0$ up
+to bounded rank by the matrix of profile pairings, whose
+diagonal is $(t_i)$. Hence $\ker X^\top$ and $\ker Y$ intersect
+in bounded codimension in both, and likewise with $X,Y$
+exchanged. By \eqref{lift} the absolute gap is therefore, up to
+$O(1)$, the absolute difference of ranks of $D$ restricted as a
+bilinear form to $U=\ker X$ and $W=\ker Y$.
+
+Let $p$ be the number of ones in $(t_i)$, $q=r-p$, and let
+$L=U\cap W$ have dimension $l$. For $A=U,W$ the projection onto
+the $p$ positions has kernel $L$. The dot product on its image
+has bounded rank, since $X+X^\top$ vanishes as a form on $U$,
+$Y+Y^\top$ vanishes on $W$, and both differ from $T_0$ by
+bounded rank. Thus $\dim A-l\le p/2+O(1)$ by nondegeneracy of
+the ambient dot product.
+
+Starting with the restriction to $L\times L$, enlarge first the
+columns to $A$. The increase in rank is at most $l$ by the row
+count and at most $q-l$ because $L$ is supported on the remaining
+$q$ positions and $D$ is diagonal. Enlarging the rows then
+costs at most $\dim A-l$. Both ranks therefore lie between the
+rank on $L$ and that rank plus
+$\min\{l,q-l\}+p/2+O(1)\le r/2+O(1)$.
+This gives the matching upper bound.
+\end{proof}
 \section*{Acknowledgment}
 The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
 
+\newpage
 \begin{thebibliography}{99}
 \bibitem{BM} A.~Bartel and A.~Morgan,
 \emph{Hasse principle in twist families and distributions of $2$-Selmer groups},
@@ -978,6 +1557,9 @@ See also the erratum, Invent. Math. \textbf{202} (2015), 923--925,
 \bibitem{KY} M.~Kim and M.~Yu,
 \emph{Growth of Tate--Shafarevich groups under quadratic twists},
 \href{https://arxiv.org/abs/2612.30264v1}{arXiv:2612.30264v1}.
+\bibitem{Kl} Z.~Klagsbrun,
+\emph{Selmer ranks of quadratic twists of elliptic curves with partial rational two-torsion},
+\href{https://arxiv.org/abs/1201.5408}{arXiv:1201.5408}.
 \bibitem{KMR} Z.~Klagsbrun, B.~Mazur and K.~Rubin,
 \emph{Disparity in Selmer ranks of quadratic twists of elliptic curves},
 \href{https://arxiv.org/abs/1111.2321v4}{arXiv:1111.2321v4}.
@@ -1007,7 +1589,14 @@ preprint, 29 December 2026,
 \href{https://arxiv.org/abs/2610.31631}{arXiv:2610.31631}.
 \bibitem{Taelman} L.~Taelman, \emph{Characteristic classes for curves of genus one},
 Michigan Math. J. \textbf{64} (2015),
-\href{https://doi.org/10.1307/mmj/1441116661}{doi:10.1307/mmj/1441116661}.
+\href{https://doi.org/10.1307/mmj/1441116661}{published version}.
+\bibitem{WZ} Z.~Wang and S.~Zhang,
+\emph{On the quadratic twist of elliptic curves with full $2$-torsion},
+\href{https://arxiv.org/abs/2303.05058}{arXiv:2303.05058}.
+\bibitem{Watkins} M.~Watkins,
+\emph{Distribution of the $2$-Selmer rank under twisting},
+Publ. Math. Besan\c{c}on Alg\`ebre Th\'eorie Nr. (2022), 59--133,
+\href{https://doi.org/10.5802/pmb.46}{doi:10.5802/pmb.46}.
 \bibitem{Yu} M.~Yu,
 \emph{$2$-Selmer near-companion curves}, \href{https://arxiv.org/abs/1610.01195v2}{arXiv:1610.01195v2}.
 \end{thebibliography}

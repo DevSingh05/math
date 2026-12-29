@@ -1,0 +1,541 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The length threshold for positive entropy}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{D_{\rm KL}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[The length threshold]{How long can every progression stay within a square-root bound at positive entropy?}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\begin{abstract}
+With a free constant, the threshold length at which the
+square-root bound on progression sums loses positive entropy is
+$d/\log\log d$, for a monotone class of horizons.
+The lower bound uses a coupling to independent signs and a common
+Walsh expansion across steps. It forces appreciable correlations
+with every target pattern at every length up to the step, with
+a logarithmically negligible set of exceptional steps. In the
+opposite direction one can retain entropy arbitrarily near full,
+control discrepancy on all lengths by a reciprocal-square envelope,
+and limit monochromatic progressions to logarithmic length
+simultaneously. The single-colouring endpoint remains open.
+\end{abstract}
+\maketitle
+
+\section{The length of the test}
+
+For a sequence $x$ of signs let
+\[
+  D_x(d,l)=\sup_a\left|\sum_{i<l}x_{a+id}\right|,\qquad
+  D_x(d)=\sup_{l\ge1}D_x(d,l).
+\]
+We use $d,l\ge1$ and sums beginning at zero. Work on two-sided
+signings with natural logarithms. Write
+\[
+   L(d)=\log(e+\log d),\qquad
+   A(d,l)=L(d)+\log(1+d/l).
+\]
+A subshift is a nonempty closed shift-invariant set of signings.
+Its entropy is $\lim_n n^{-1}\log p(n)$, where $p(n)$ counts
+its length-$n$ words.
+
+\begin{theorem}\label{threshold}
+Let $F:\N\to[1,\infty)$ be nondecreasing. There is a subshift of
+positive entropy and a finite constant $C$ for which
+\[
+        D_x(d,l)\le C\sqrt d
+                  \qquad(1\le l\le d/F(d),\ d\ge1)
+\]
+on every member if and only if $F(d)\gg L(d)$. In the positive
+case any entropy strictly below $\log2$ can be exceeded by allowing
+the constant to vary.
+\end{theorem}
+
+The lower bound on $F$ will be a consequence of a statement at
+\emph{exact} lengths. The upper construction gives the matching
+dependence on the length at the level of absolute constants for
+fixed entropy.
+
+\begin{theorem}\label{profile}
+If $Y$ is a positive-entropy subshift there is $c_Y>0$ such that
+outside a set of steps of logarithmic density zero,
+\begin{equation}\label{cost}
+ \max_{x\in Y}D_x(d,l)
+   \ \ge\ c_Y\min\{l,\sqrt{l A(d,l)}\}\quad(1\le l\le d)
+\end{equation}
+simultaneously. Here logarithmic density zero of $E$ means
+$\sum_{d\le X,\ d\in E}1/d=o(\log X)$.
+For any fixed $0<\delta<1$, if only lengths through $d^{1-\delta}$
+are required, one can take $\sum_{d\in E}1/d<\infty$.
+
+Conversely for each $0<\epsilon<1/2$ there is a subshift of entropy
+at least $\log2-\epsilon$ with
+\begin{equation}\label{upper}
+ D_x(d,l)\le C_\epsilon\min\{l,\sqrt{l A(d,l)},\sqrt S\,g(d)\}
+                              \qquad(d,l\ge1)
+\end{equation}
+on every member, where $g>0$ is any prescribed function with
+$S=\sum_d g(d)^{-2}<\infty$.
+\end{theorem}
+
+For instance take $g(d)=\sqrt{d\log(2d)} L(d)^{1/2+\delta}$
+for any fixed $\delta>0$. The same word has
+$D_x(d)=O_{\epsilon,\delta}(g(d))$ and every monochromatic progression
+of step $d$ has length $O_\epsilon(\log(2d))$, since a monochromatic
+progression has sum of modulus its length. An upper envelope close
+to the square root and finiteness at every step are thus compatible
+with this restriction on monochromatic runs. A genuine uniform
+bound for every length lies outside our construction.
+
+\begin{proof}[Deduction of Theorem~\ref{threshold}]
+If $F(d)\gg L(d)$, every permitted length satisfies
+$lA(d,l)\ll d$ by $\log(1+t)\le t$. Apply~\eqref{upper}.
+If instead $F(X)=o(L(X))$ on some sequence, the same ratio tends
+uniformly to zero for $\sqrt X\le d\le X$ along it. Pick a
+nonexceptional step in this interval and use
+$l=\lfloor d/F(d)\rfloor$ in~\eqref{cost}. The right side divided
+by $\sqrt d$ tends to infinity.
+\end{proof}
+
+The positive entropy obstruction of Davis \cite{davis} for
+unrestricted lengths concerns summability of reciprocal squares.
+The proof below addresses short tests by a different argument.
+For a single signing whose orbit closure has positive entropy
+the same lower bound applies to its own discrepancies, since a
+finite violating pattern in the closure already occurs in the
+signing.
+
+\section{The common Walsh expansion}
+
+Let $X=(X_i)_{i\in\Z}$ be a stationary sign process of entropy
+rate $h>0$. Couple it stationarily with an independent-sign
+process $Y=(Y_i)_{i\in\Z}$ of fair signs, where independence is
+across the $Y_i$ and is not required between the processes.
+Put $p_i=\PP(X_i=1\mid X_j,\ j<i)$. Using fresh independent uniforms
+given the whole process $X$, draw a uniform variable in $[0,p_i]$
+when $X_i=1$ and in $[p_i,1]$ otherwise. Conditionally on the
+past of $X$ and all earlier uniforms this variable is uniform on
+$[0,1]$. Put $Y_i=1$ if it is below $1/2$ and $-1$ otherwise. Then
+\[
+       a=\E X_0Y_0=2\E\min(p_0,1-p_0)>0 .
+\]
+Indeed $h=\E H(p_0)$ with $H(t)=-t\log t-(1-t)\log(1-t)$, by
+the chain rule and convergence of the finite-past probabilities.
+By concavity $a\ge 2H^{-1}(h)$ on the increasing branch.
+For every finite $B\subset\Z$ put
+\[
+    c_B=\E X_0\prod_{i\in B}Y_i,\qquad
+    \sum_B c_B^2\le1.
+\]
+The inequality follows from orthonormality. In particular
+$c_{\{0\}}=a$.
+
+Fix $0<\gamma<1$. At each step $d$ choose any $l=l_d\le d$
+and any target $w\in\{-1,1\}^l$. Choose $t=t_{d,l}\in(0,1]$ by
+\begin{equation}\label{tilt}
+    I(t)=\min\{\log2,\gamma A(d,l)/l\},
+  \qquad I(t)=\log2-H((1+t)/2).
+\end{equation}
+Let $R$ be the event $l^{-1}\sum_{i<l}w_iY_{id}\ge t$, of probability
+$q$, and let $\beta$ be the conditional expectation of this
+average on $R$. Write $W=\ind_R/(q\beta)$.
+By symmetry $\E[W Y_{id}]=w_i$. For each fixed $\gamma<\gamma'<1$
+one also has
+\begin{equation}\label{price}
+       \E W^2=(q\beta^2)^{-1}
+                         \ll_{\gamma,\gamma'} l\exp(\gamma' A(d,l)).
+\end{equation}
+
+To see this, $I(t)\ge t^2/2$ by differentiating twice,
+and $I(t)\ll t^2$ by continuity of the quotient at zero.
+Thus $t^{-2}\ll_\gamma l$. If $t=1$ then $q=2^{-l}$.
+Otherwise, for $t\ge1/2$ we have $l\ll A(d,l)$.
+The binomial coefficient at $j=\lceil (1+t)l/2\rceil$ is at
+least $\exp(lH(j/l))/(l+1)$ by using the mode of the binomial
+law with mean $j$. Rounding changes $lH$ by $O(\log(2l))$ by
+integrating its derivative. Thus $-\log q\le lI(t)+O(\log(2l))$.
+For $t<1/2$ and $l\ge144$ tilt the independent $w_iY_{id}$ to
+mean $v=t+3/\sqrt l$. With tilted probability at least $3/4$
+their sum $U$ lies within $2\sqrt l$ of $lv$, hence in $R$.
+The log likelihood ratio there is
+\[
+       l I(v)+(U-lv)\operatorname{arctanh} v
+                  \le lI(t)+O(1+\sqrt{A(d,l)}),
+\]
+using $v\le3/4$ and $I'(v)=\operatorname{arctanh} v\ll v$.
+These estimates prove~\eqref{price}, with bounded $l$ automatic.
+
+Consider the normalized response
+\[
+      R_d=\frac1l\E\left[W\sum_{j<l}w_j(X_{jd}-\E X_0)\right].
+\]
+Expanding $W$ in the Walsh monomials on its $l$ fair signs gives
+\[
+                   R_d=a+\langle c,v_d\rangle .
+\]
+For clarity, $v_d$ is the average over $0\le j<l$ of vectors
+$v_{d,j}$. Take the Walsh coefficients of $W$, multiply them
+by $w_j$ and index the coefficient at $S\subseteq[0,l)$ by
+$B=d(S-j)$. Drop $B=\varnothing$ and $B=\{0\}$. The first drop
+corresponds to centring $X$, and the second gives $a$ by stationarity
+and $w_j^2=1$. This description shows that the same vector $c$
+works simultaneously for all steps, lengths and sign patterns.
+
+\section{How often can the same coefficients cancel the response?}
+
+We prove
+\begin{equation}\label{error}
+            \sum_{d\le X}\frac{|R_d-a|}{d}=o(\log X).
+\end{equation}
+Here $X$ as an upper limit denotes a number. The error is uniform
+over all choices of words and lengths at the respective steps
+for the fixed process. To estimate it choose signs $s_d$ turning
+the errors nonnegative and bound the squared norm of
+$\sum_{d\le X}s_d v_d/d$, separately on the one-point sets and
+on larger sets.
+
+At steps $d\le e$ write $u=l_d$, $v=l_e$, $g=\gcd(d,e)$.
+For fixed distinguished positions $j,k$, the two grids
+$d([0,u)-j)$ and $e([0,v)-k)$ have $1+B$ common points
+including zero, with
+\[
+           B\le\min(ug/e,vg/d),\qquad B^2\le uv g^2/(de).
+\]
+Indeed the spacing of the common points is $de/g$.
+On singletons the absolute inner product is at most $B$.
+Consequently the squared norm of the singleton part is at most
+\[
+ 2\sum_{d\le e\le X}\frac{dg/e}{de}
+ \le2\sum_{e\le X}\frac{\tau(e)}e\ll (\log(2X))^2,
+\]
+using $\sum_{d\le e}\gcd(d,e)\le e\tau(e)$ with $\tau$ the
+divisor count. Every fixed nonzero singleton occurs in only
+finitely many steps, namely divisors of its index in absolute
+value. Approximate the singleton part of $c$ in $\ell^2$ by
+a finitely supported vector. Thus its contribution is
+$o(\log X)$, including with the chosen signs.
+
+On larger sets use that the absolute Walsh coefficients of $W$
+depend only on the cardinality, since all the variables $w_iY_{id}$
+enter symmetrically. For size $r\ge2$ the fraction of the squared
+coefficient mass supported on the intersection of the grids is
+at most
+\[
+                \binom{1+B}r/\binom ur\le
+                  \frac{(1+B)B}{u(u-1)}\le4 B^2/u^2.
+\]
+If $u=1$ there are no such coefficients. By Parseval,
+Cauchy--Schwarz and~\eqref{price}, the absolute inner product
+on these larger sets is therefore
+\begin{align}
+ &\ll \frac{B^2}{\sqrt{uv}}
+   \exp\big(\gamma'(A(d,u)+A(e,v))/2\big) \notag\\
+ &\ll \frac{g^2}{\sqrt{de}}(e_0+\log X)^{\gamma'}
+        \left(\frac{u}{d}\frac{v}{e}\right)^{(1-\gamma')/2},
+                                                  \label{energy}
+\end{align}
+where $e_0=\exp(1)$ and constants can depend on $\gamma,\gamma'$.
+This also bounds the inner product after averaging over $j,k$.
+The second power of the common-grid fraction is essential.
+Indeed
+\[
+       \sum_{d,e\le X}\frac{\gcd(d,e)^2}{(de)^{3/2}}
+        \le \sum_{g\le X}\frac1g
+                 \left(\sum_{b\ge1}b^{-3/2}\right)^2 .
+\]
+Thus the squared norm from all larger sets is
+$O((\log(2X))^{1+\gamma'})=o((\log X)^2)$.
+This proves~\eqref{error}.
+
+For $l_d\le d^{1-\delta}$ the singleton sum is bounded independently
+of $X$ by using $B\le d^{1-\delta}g/e$ and
+$\sum_{d\le e} d^{-\delta}\gcd(d,e)\ll e^{1-\delta}\tau(e)$
+for $0<\delta<1$. In~\eqref{energy} one can absorb the logarithms
+into a power saving in $de$, retaining
+$O(g^2/(de)^{1/2+\delta(1-\gamma')/4})$ by keeping
+$\log d,\log e$ separately before majorizing by $\log X$.
+The double sum now converges and
+$\sum_{d\ge1}|R_d-a|/d<\infty$.
+
+\section{What this forces at almost every step}
+
+For each step choose a length and pattern minimizing $R_d$.
+For any $0<\eta<a/2$,~\eqref{error} shows that $R_d\ge a-\eta$
+simultaneously for all lengths and patterns outside an exceptional
+set as in Theorem~\ref{profile}. Since $\beta\ge t$, this proves
+the stronger assertion
+\[
+ \PP\left\{\sum_{j<l}w_j(X_{jd}-\E X_0)
+                          \ge (a-2\eta) l t_{d,l}\right\}
+           \ge \tfrac12\eta t_{d,l}\,q
+\]
+for every such length and pattern. Indeed the conditional mean given
+$R$ is at least $(a-\eta)lt_{d,l}$ and the sum never exceeds $2l$.
+For example, if the mean is zero and
+$l\log2\le\gamma A(d,l)$ then $t_{d,l}=1$, so the law of the
+row comes within a fraction $(1-a+2\eta)/2$ of disagreements
+of every prescribed word with probability at least $\eta 2^{-l-1}$.
+The condition on $l$ incorporates lengths up to
+$(1-\rho)\log_2 d$ for large $d$ whenever $1-\rho<\gamma$.
+
+To deduce~\eqref{cost}, take a stationary law of positive entropy
+on $Y$. For completeness take a uniform length-$n$ word, extend
+it to an element of $Y$, and translate by a uniform offset
+in $[0,n)$. A subsequential weak limit is stationary. For fixed
+$k$, subadditivity on disjoint $k$-blocks at all $k$ offsets and
+concavity of entropy give block entropy at least
+$(k/n)\log p(n)-2k^2(\log2)/n$ before the limit, hence positive
+entropy rate in the limit. If $\E X_0\ne0$ then the absolute
+maximum on each progression is at least $l|\E X_0|$ by taking
+expectations. For zero mean take the all-plus target in the
+preceding probability bound and use the comparability of $I(t)$
+to $t^2$. This proves the lower half of Theorem~\ref{profile}.
+
+At the length $l=d$ the lower bound can be made more precise.
+Since $I(t)\sim t^2/2$ we obtain
+$\sqrt{2d L(d)}$ times any constant below $a$ outside a set
+of logarithmic density zero. This matches the scale of
+\eqref{upper} at this length. For a stationary process of entropy
+zero the coupling may have $a=0$, and the argument then makes
+no positive assertion.
+
+\section{A construction at all lengths}
+
+We use the convex rounding argument of \cite[Sections 3--6]{price},
+based on Korsky's construction \cite{korsky}. We describe all
+the added tests. Fix $\epsilon$, take the block parameter $m$
+large with $C_5/m\le\epsilon$ in the notation of \cite{price},
+and let $N$ tend to infinity along multiples of $m$. In that
+argument a linear map $T=I-P$ sends an input vector $z$ in
+$\R^N$ to the output $Tz$ on the first $N$ sites. The input
+covariance parameter is $\Sigma=Q^{-1}$. We need only the
+following features of the proof.
+\begin{enumerate}
+\item $\|T\|_{2\to2}\ll1$ and $\Sigma\le(m/\theta)I$ for a
+fixed sufficiently small $\theta>0$. These follow from the
+supremum bound on the multiplier and the floor $\theta/m$
+in $Q$ in \cite[Section 6]{price}.
+\item With the original progression tests at a sufficiently large
+constant, one can leave a budget $c_6/(4m)$ at every column in
+the density criterion of \cite[Section 5]{price}. Indeed the
+terms in $Q$ and $P$ take at most half the budget by choosing
+$\theta$ small, and the remaining original row costs decrease
+to zero uniformly in $N$ as their common threshold factor increases.
+The trace criterion is unchanged by adding rows.
+\item Consequently any extra rows $b$ with
+\[
+  \sum_b b_j^2\exp\left(-1/(8 b^\top\Sigma b)\right)
+                         \le c_6/(4m)\qquad(0\le j<N)
+\]
+can be added as tests $|b\cdot z|\le1$, omitting zero rows.
+The splitting and likelihood estimates still give at least
+$2^N\exp(-C_5N/m)$ distinct sign outputs satisfying all tests.
+The original tests give the $C_\epsilon\sqrt S\,g(d)$ bound.
+\end{enumerate}
+
+For each $d\le N$ partition each residue row into aligned
+blocks of $s=2^j$ terms, starting at its first site and keeping
+only full blocks. Do this at every such scale.
+For one block let $a$ be its indicator row multiplied by $T$,
+so $az$ is its sum in the output. For fixed $d,s$ we claim
+\begin{equation}\label{aligned}
+       \|a\|_2^2\ll s,\qquad \sum_a a_i^2\ll \log^2(2s)
+                                     \quad(0\le i<N).
+\end{equation}
+The first assertion is the operator norm estimate. Direct
+Cauchy--Schwarz on each block in the second would cost a factor
+$s$ instead of $\log^2(2s)$, which is too large here.
+
+To prove the second assertion, use the full causal convolution
+underlying $T$ in \cite[Section 6]{price}, with the same letter for
+its analytic multiplier. Its coefficients are absolutely summable
+for each fixed $N$ since all poles are outside the closed disk.
+Write the full column of coefficients of $z^i T(z)$ in residue
+classes as
+\[
+          z^i T(z)=\sum_{r=0}^{d-1}z^r H_r(z^d),\qquad
+          \sum_r|H_r(w)|^2\ll1\quad (|w|=1).
+\]
+The last inequality follows by averaging squared moduli over
+the $d$th roots of $w$. For each $r$ sum the coefficients
+of $H_r$ over consecutive $s$-term blocks aligned at zero and
+use these sums as the coefficients of $J_r$. The exact formula
+on the circle is
+\[
+  J_r(v)=\frac1s\sum_{w^s=v}
+                   \left(\sum_{h=0}^{s-1}w^{-h}\right)H_r(w).
+\]
+The vector with entries $J_r(v)$ has norm $O(\log(2s))$ uniformly.
+Indeed the $s$ equally spaced points $w$ have geometric sums
+bounded in modulus by $s$ and by the reciprocal angular distance
+to one up to a constant, so that after ordering by this distance
+the $j$th bound is $O(s/j)$. Integrate the squared vector norm
+in $v$ and use Parseval. This bounds the total cost of the
+coefficients for the full column, including all the tested
+complete blocks of its compression. This proves~\eqref{aligned}.
+
+Add the tests $b=a/t_{d,s}'$ where $(t_{d,s}')^2=K^2 s A(d,s)$.
+Their total extra cost in any column is
+\[
+ \ll \frac1{K^2}\sum_{s=1,2,4,\ldots}\frac{\log^2(2s)}{s}
+          \sum_{d\ge1}
+             \exp\left(-\frac{c\theta K^2}{m}A(d,s)\right).
+\]
+Take $c\theta K^2/m\ge 6$. For the inner sum use the trivial bound through $d=\sqrt s$, and for larger
+$d$ use $(e+\log d)^{-6}(1+d/s)^{-6}$, giving $O(s/\log^6(2s))$ in total.
+The outer dyadic sum now converges. Taking $K$ sufficiently
+large in terms of $m$ gives the required budget.
+
+Any interval of $l$ sites along a residue row is a disjoint union
+of aligned dyadic intervals, at most two per scale. For example
+take the maximal intervals in the given interval. Each has a
+parent escaping through an endpoint. Since
+$A(d,s)\le A(d,l)+\log(l/s)$ for $s\le l$, their thresholds
+sum to $O(K\sqrt{l A(d,l)})$ by geometric convergence.
+Steps exceeding $N$ only test singletons inside the finite word.
+The stationary limit of uniform successful words gives a subshift
+satisfying~\eqref{upper} with entropy at least $\log2-\epsilon$,
+using the same averaging over origins as before. This completes
+the proof of Theorem~\ref{profile}.
+
+\section{Keeping out prescribed patterns}
+
+The same construction also gives a logarithmic barrier for pattern
+prediction. Prescribe for each $d,l$ a nonempty list $\mathcal W_{d,l}$
+of sign words of length $l$. There is one subshift as in the upper
+half of Theorem~\ref{profile} which additionally satisfies
+\[
+ \left|\sum_{j<l} w_j x_{a+jd}\right|
+       \le K_\epsilon
+         \sqrt{l\left(\log(2dl)+\log|\mathcal W_{d,l}|\right)}
+       \qquad (w\in\mathcal W_{d,l})
+\]
+at every start, length and step.
+To see this, leave half the extra column budget unused in the
+previous construction. At fixed $d,l,w$ take all internal translates
+of the signed progression row composed with $T$. Each has squared norm
+$O(l)$ and their squared entries at any one column sum to $O(l^2)$.
+Indeed Cauchy--Schwarz costs $l$ on each translate and each output
+coordinate occurs in at most $l$ translates. Normalize at the
+displayed threshold. Their cost at each input coordinate summed
+over the list and over $d,l$ is
+\[
+ \ll K_\epsilon^{-2}
+        \sum_{d,l\ge1} l|\mathcal W_{d,l}|
+        \left(2dl|\mathcal W_{d,l}|\right)^{-c\theta K_\epsilon^2/m}.
+\]
+It fits the remaining budget for $K_\epsilon$ large. One can omit
+the singleton tests, which are automatic with the stated bound.
+Passing to the limit works as before.
+
+For lists of subexponential size in $l$ uniformly in $d$, and every
+$\xi>0$, every progression with $l\ge K_{\epsilon,\xi,\mathcal W}\log(2d)$
+then agrees with each listed word on a fraction at most $1/2+\xi$.
+The same signing works for every $\xi$. This statement concerns
+static lists fixed before constructing the signing.
+By contrast, the positive-entropy lower estimate, even allowing
+all target words, gives a fixed positive agreement advantage at
+lengths slightly below $\log_2 d$ on all but a set of finite
+reciprocal sum, provided the signs have mean zero under the
+stationary law. This mean condition is automatic if $D_x(1)$ is
+uniformly bounded on the subshift, by taking expectations and
+then dividing by the length.
+
+\section{A finite count}
+
+The lower argument also controls how many finite words survive a
+truncated test when the tested family varies with the cutoff.
+Here is one version with no asymptotic entropy hypothesis.
+Let $D$ be large, $N\ge D^2$, $C\ge1$, $1\le F\le L(D)$.
+Suppose $\mathcal W$ is a nonempty family of length-$N$ signs
+with every internal sum at step $d\le D$ and length $l\le d/F$
+bounded by $C\sqrt d$. Put
+\[
+                 R=\max\{F,\sqrt{L(D)}\}.
+\]
+Then for an absolute $K$,
+\begin{equation}\label{finite}
+ \frac{\log|\mathcal W|}{N}\le H\left(
+      \min\left\{\frac12,K C\sqrt{R/L(D)}\right\}\right).
+\end{equation}
+
+Take the uniform law on $\mathcal W$. Use the same fair coupling
+with the finite past, extending $X$ by zero and $Y$ by extra
+independent fair signs outside the word. Define
+\[
+ c_B=\frac1N\sum_{i=0}^{N-1}\E X_i\prod_{j\in B}Y_{i+j},
+ \qquad a=c_{\{0\}} .
+\]
+Again $\|c\|_2\le1$ by convexity and $H(a/2)\ge N^{-1}\log|\mathcal W|$.
+For $\sqrt D\le d\le D$ let $l_d=\lfloor d/R\rfloor$,
+$\gamma=1/4$ and $\gamma'=1/2$.
+For a start $b$ apply the weight $W$ to the shifted list
+$Y_{b+jd}$ with all-plus target. Replace $W$ by half its
+difference from the same weight applied to the negated list.
+This has zero mean, keeps all singleton coefficients and
+does not increase the squared norm. Define $R_d$ by summing
+the weighted responses over all starts, divided by $N$,
+using $X_{b+jd}$ without centring. The same expansion gives
+$R_d=a+\langle c,v_d\rangle$ by reindexing $b+jd=i$.
+
+At most $N+ld\le2N$ starts matter, and their clipped sums
+still have the bound. Thus
+\[
+               |R_d|\le 2C\sqrt d/(l\beta)
+                         \ll C\sqrt{R/L(D)} .
+\]
+The squared norm of the singleton part of the signed harmonic
+sum in~\eqref{error} now has bound $O((\log D)^2/R)$ because
+$B\le dg/(Re)$ in the intersection estimate. The squared
+norm from larger sets is $O((\log D)^{3/2})$ as before.
+Cauchy--Schwarz and the harmonic mass $\asymp\log D$ of this range
+therefore give
+\[
+ a\ll C\sqrt{R/L(D)}+R^{-1/2}+(\log D)^{-1/4}
+      \ll C\sqrt{R/L(D)} .
+\]
+This proves~\eqref{finite}. In particular the count is subexponential
+for fixed $C$ and $F=o(L(D))$, even if the words at each cutoff
+are chosen separately.
+
+The file \texttt{Horizon.lean} checks selected finite estimates,
+including grid spacing, the ratio of binomial coefficients, the
+restricted mass bound, summation against one common vector and
+the numerical response estimate. The probabilistic and analytic
+arguments have written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{davis} Cinna Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/entropy/}
+{The entropy threshold for progression discrepancy}.
+\bibitem{korsky} Samuel Korsky,
+\href{https://hexagonmath.org/pdf/2612.00414v1}
+{The Sharp Exponent for Arithmetic Progression Discrepancy}.
+\bibitem{price} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/EntropyPrice.pdf}
+{The price of entropy near its maximum in progression discrepancy},
+Sections 3--6.
+\end{thebibliography}
+\end{document}

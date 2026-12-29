@@ -1,0 +1,463 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Growing patterns along arithmetic progressions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Growing patterns]{Growing patterns along arithmetic progressions}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\begin{abstract}
+On a progression of step about $D$, read a subset of the
+terms while varying the start. A square-root discrepancy bound
+forces simultaneous pairwise uniformity across $D^{1-\epsilon}$
+consecutive terms at almost all steps. A typical choice of about
+$\log_2 D$ readings gives the full uniform law in total variation.
+For a little under half as many readings even the relative error
+of every pattern tends to zero. We quantify the necessary failure
+of exact independence on longer progressions and give a terminating
+finite search for a slowly growing length of consecutive patterns.
+These conclusions do not force an unbounded discrepancy ratio.
+\end{abstract}
+\maketitle
+
+\section{How much of one progression can be read?}
+
+Fix $C\ge1$. A sign word $x$ is admissible when
+\[
+   \left|\sum_{j=0}^{b-1}x_{a+jd}\right|\le C\sqrt d
+\]
+for every internal arithmetic progression with positive step $d$.
+Fix integers $D,M\ge2$, put $H=DM$, and use a word on $[0,4H)$.
+Any translation of the whole experiment works. For each integer
+$d\in[D,2D)$ choose an interval $I_d\subset [0,2H)$ of $H$ consecutive
+starts, arbitrarily and after seeing the word. Put
+\[
+   Y=(x_{a+id})_{0\le i<M},\qquad
+   G_d=\E_{a\in I_d}YY^\top .
+\]
+Here $a$ is uniform in $I_d$, and $\E_d$ denotes the uniform average over $D\le d<2D$. Write $\|\cdot\|_{\rm F}$ for the Frobenius
+norm. Let $\tau_*(n)$ be the maximum divisor count up to $n$ and put
+$B=C^2\tau_*(2H)\sqrt{M/D}$.
+
+\begin{theorem}\label{pair}
+With an absolute implied constant,
+\[
+ \E_d\sum_{0<h<M}\max_{0\le i<M-h}|G_d(i,i+h)|^2\ll B,
+ \qquad
+ \E_d\frac{\|G_d-I\|_{\rm F}^2}{M}\ll B .
+\]
+In particular, at $M=\lfloor D^{1-\epsilon}\rfloor$ for fixed
+$0<\epsilon<1$ and fixed $C$, all pairs of different readings are
+simultaneously asymptotically independent and fair for all but
+$o(D)$ steps. At those steps $\rank G_d=(1-o(1))M$.
+The exceptional steps can be chosen independently of the intervals.
+\end{theorem}
+
+Choose a subset $R$ of $k\le\sqrt M$ distinct positions uniformly and
+read those positions in increasing order. Write $p_{d,R}$ for
+their sign law under the random start. Put $U_k$ for the
+uniform sign law and define
+\[
+      \chi^2(p,U_k)=2^k\sum_w(p(w)-2^{-k})^2,
+   \qquad \TV(p,U_k)=\tfrac12\sum_w|p(w)-2^{-k}|.
+\]
+
+\begin{theorem}\label{random}
+For the joint uniform choice of step and subset,
+\[
+  \E_{d,R}\chi^2(p_{d,R},U_k)
+      \ll kC^2/H^2+2^k(1+B)/M .
+\]
+Take $M=\lfloor D^\alpha\rfloor$ with $\alpha>0$ fixed,
+$\theta=\min(\alpha,(1+\alpha)/2)$, and $C$ fixed.
+For $k\le(\theta-\epsilon)\log_2D$, $\TV(p_{d,R},U_k)=o(1)$
+with probability $1-o(1)$. For $k\le(\theta/2-\epsilon)\log_2D$,
+with probability $1-o(1)$ every one of the $2^k$ patterns occurs
+with probability $(1+o(1))2^{-k}$. One fixed subset can be chosen
+to work for all but $o(D)$ steps. The intervals are chosen before
+the subset.
+\end{theorem}
+
+In particular this works at $M=D$. Before choosing $R$ there are
+$D$ consecutive terms of one progression. The conclusions about
+$k$-tuples do not assert that the selected terms are consecutive.
+The next sections distinguish these quantifiers.
+
+The logarithmic order is necessary in this experiment.
+At a fixed step there are only $H$ starts, so the law of the
+readings is supported on at most $H$ words. Its total variation
+distance from uniform is at least $1-H2^{-k}$. In particular at
+$M=D$, sampling $(2+\epsilon)\log_2D$ positions cannot give the
+uniform law even approximately. This counting observation does
+not bound the length of a monochromatic run in one word.
+
+\section{A maximal correlation bound}
+
+For an interval $J$ in the word the standard estimate used in \cite{count} is
+\[
+    \sup_{t\in\T}\left|\sum_{a\in J}x_a e(at)\right|
+                 \ll C |J|^{3/4},\qquad e(t)=\exp(2\pi i t).
+\]
+Indeed by Dirichlet choose $q\le\lceil\sqrt{|J|}\rceil$ with
+$\|qt\|_{\R/\Z}\le|J|^{-1/2}$. Sum by parts in each residue
+class, using the cap on its partial sums. The result is at most
+$C\sqrt q(q+2\pi|J|\|qt\|_{\R/\Z})$.
+
+Extend $x$ by zero. For integer $u$, let
+\[
+ P(u)=\max_{J\subset[0,4H)}\left|\sum_{a\in J}x_ax_{a+u}\right|
+\]
+over intervals. We claim
+\begin{equation}\label{max}
+                    \sum_{u\in\Z}P(u)^2\ll C^2H^{5/2}.
+\end{equation}
+For a fixed interval of length at most $s$, Parseval and the
+preceding supremum estimate give a bound $O(C^2s^{3/2}H)$
+on the sum of squares of its correlations over $u$.
+Pad the ambient interval to the next power of two. At a dyadic
+length $s$ the maximum over the aligned intervals costs at most
+the sum over $O(H/s)$ such intervals. Thus the $\ell^2$ norm in
+$u$ of this maximum is $O(CHs^{1/4})$. Every interval splits
+into at most two aligned intervals per scale. Apply the triangle
+inequality across scales and sum the geometric series.
+This proves~\eqref{max} without any restriction on how $J$
+is chosen at different shifts.
+
+For $i+h<M$, $|G_d(i,i+h)|\le P(hd)/H$. A positive integer below
+$2H$ occurs as a product $hd$ at most $\tau_*(2H)$ times.
+Dividing~\eqref{max} by $DH^2$ proves the first estimate of
+Theorem~\ref{pair}, and symmetry gives the second. The elementary
+bound $\tau_*(X)=X^{o(1)}$ follows by bounding $v+1\le p^{\delta v}$
+for large primes $p$ and absorbing a constant for each of finitely
+many smaller primes, for arbitrary $\delta>0$. At the stated scale
+$B\to0$. The individual means have magnitude at most $C/H$ by
+the step-one cap. Markov's inequality and inversion of the
+two-sign law give the pair conclusion. Every zero eigenvalue of
+$G_d$ costs one unit of squared Frobenius error, proving the rank
+claim. Both estimates used a common majorant independent of $I_d$.
+
+\begin{corollary}
+At $M=\lfloor D^{1/3-\epsilon}\rfloor$ for fixed
+$0<\epsilon<1/3$, for all but $o(D)$ steps,
+\[
+         \E_{a\in I_d}\left|\sum_{i<M}v_i x_{a+id}\right|^2
+                          =(1+o(1))\sum_{i<M}|v_i|^2
+\]
+simultaneously for all $I_d$ above and all complex weight vectors.
+More generally, at $M=\lfloor D^\alpha\rfloor$ with any fixed
+$\alpha>0$, all but $o(D)$ steps have
+\[
+             \rank G_d \ge D^{\min(\alpha,(1+\alpha)/2)-o(1)}.
+\]
+\end{corollary}
+\begin{proof}
+In the first case $MB=o(1)$, so the Frobenius error, and hence the
+operator norm error, tends to zero outside a vanishing fraction of
+steps. In the second case use
+$M^2=(\operatorname{tr}G_d)^2\le(\rank G_d)\|G_d\|_{\rm F}^2$
+and Markov at a factor $\log D$ above the mean bound.
+\end{proof}
+
+\section{Reading several positions}
+
+Choose $k$ independent uniform indices $r_1,\ldots,r_k<M$,
+allowing repeats at first. The sign law, given the indices,
+has chi-squared error
+\[
+    \sum_{\varnothing\ne S\subseteq[1,k]}
+        \left(\E_a\prod_{i\in S}Y_{r_i}(a)\right)^2
+\]
+by orthogonality on the sign cube. For a fixed $S$, average
+the summand over the indices. With $a,b$ independent starts this
+is exactly
+\[
+     \E_{a,b}\left(\frac1M\sum_{j<M}Y_j(a)Y_j(b)\right)^{|S|}.
+\]
+For $|S|\ge2$ the parenthesized number lies in $[-1,1]$, so this
+is bounded above by the expression with exponent two, namely
+$M^{-2}\|G_d\|_{\rm F}^2$. Singletons cost at most $C^2/H^2$
+each. Average over $d$ using Theorem~\ref{pair} and the identity
+$\|G_d\|_{\rm F}^2=M+\|G_d-I\|_{\rm F}^2$.
+The chance of any index collision is at most $k(k-1)/(2M)\le1/2$.
+Conditioning on no collision thus costs at most a factor of two,
+and sorting preserves the error. Finally
+\[
+        4\TV(p,U_k)^2\le\chi^2(p,U_k),\qquad
+        \max_w |2^kp(w)-1|^2\le2^k\chi^2(p,U_k).
+\]
+Apply Markov's inequality for each asserted range. Averaging
+over subsets gives the common choice in Theorem~\ref{random}.
+
+A geometric version gives some control on gaps. Choose disjoint
+intervals $J_1,\ldots,J_k$ of indices in $[0,M)$, each of
+length $L$, and choose $r_j$ uniformly in $J_j$ independently.
+For a product moment of order at least two, discard all but
+two factors in absolute value in the two-start calculation and
+apply Cauchy--Schwarz. For each retained factor the mean square
+at that step is bounded by
+\[
+   L^{-1}\left(1+2\sum_{0<h<M}
+                 \max_i |G_d(i,i+h)|^2\right).
+\]
+Thus the full estimate holds with $L$ replacing $M$ in the
+denominator, retaining the original $B$. In this case the
+intervals $J_j$ can depend on the word and step as well.
+For example take $M=D$, any $0<\lambda<1$, $L=\lfloor D^\lambda\rfloor$
+and put the $J_j$ at spacing $\lfloor D/k\rfloor$.
+For $k\le(\lambda/2-\epsilon)\log_2D$ the relative probability
+conclusion still holds. The sampled sites are on one step-$d$
+progression and their successive gaps differ from
+$d\lfloor D/k\rfloor$ by at most $dL$.
+
+\section{Letting an observer study the start}
+
+An observer can be told an arbitrary message $Z_d(a)$ taking at
+most $A$ values. For example, the message can be the actual signs
+at any predetermined list of positions, or the result of an
+arbitrary computation using the entire word and the starting site.
+The message function may depend on the step. It must be fixed
+before the positions $R$ are sampled. For each step, let $p_z$ be
+the probability of message $z$ and $p_{d,R,z}$ the sign law on
+the chosen positions conditional on that message. Omit null cells.
+
+\begin{theorem}\label{side}
+With $\rho=(1+B)/M$ and $k\le\sqrt M$,
+\begin{align*}
+ \E_{d,R}\sum_z p_z\TV(p_{d,R,z},U_k)
+        &\ll \sqrt k(A\rho)^{1/4}+2^{k/2}\sqrt{A\rho},\\
+ \E_{d,R}\sum_z p_z\max_w |2^k p_{d,R,z}(w)-1|
+        &\ll k(A\rho)^{1/4}+2^k\sqrt{A\rho}.
+\end{align*}
+At $M=D$, the first bound tends to zero if
+$k+\log_2 A\le(1-\epsilon)\log_2 D$. The second does so if
+$2k+\log_2 A\le(1-\epsilon)\log_2 D$.
+\end{theorem}
+In particular a good set of logarithmically many readings can
+be extended one group at a time. If $b$ signs of the progression
+are revealed first, take them as the message, so $A=2^b$.
+When $b+k\le(1-\epsilon)\log_2 D$, the new $k$ signs are still
+asymptotically fair in mean total variation even given all the
+previous ones. We do not claim a bound for every individual
+message, since a very rare message can identify the start itself.
+
+\begin{proof}
+Work with independent indices as before. Write
+$K_d(a,b)=\langle Y(a),Y(b)\rangle/M$,
+$\rho_d=\E_{a,b}K_d(a,b)^2$. Thus $\E_d\rho_d\ll\rho$.
+For each nonempty set $S$ of positions in the sample write
+$m_{z,S}$ for the sign product moment conditional on $z$, for
+the sampled indices. For $|S|\ge2$,
+\[
+  \E_R\sum_z p_z^2 |m_{z,S}|^2
+   =\E_{a,b}\mathbf1_{Z_d(a)=Z_d(b)}K_d(a,b)^{|S|}
+   \le\rho_d .
+\]
+For singletons the same calculation with one power gives
+\[
+  \E_R\sum_z p_z |m_{z,S}|^2
+   =\E_{a,b}\frac{\mathbf1_{Z_d(a)=Z_d(b)}}{p_{Z_d(a)}}
+                       K_d(a,b)\le\sqrt{A\rho_d},
+\]
+by Cauchy--Schwarz since the squared weight has expectation at
+most $A$.
+
+To estimate total variation split the Fourier expansion into the
+singleton terms and the rest. For each part use $L^1\le L^2$ on
+the uniform sign cube. For the singleton part average in $z,d,R$
+by concavity of the square root. For the higher part use
+$\sum_z p_z\sqrt{b_z}\le \sqrt{A\sum_z p_z^2 b_z}$ with
+$b_z=\sum_{|S|\ge2}|m_{z,S}|^2$.
+For the maximum relative error use the triangle inequality over
+subsets. Each singleton contributes at most $(A\rho_d)^{1/4}$
+in expectation, each other subset at most $\sqrt{A\rho_d}$.
+Average over steps and condition on distinct indices as before.
+\end{proof}
+
+\section{An unavoidable small bias}
+
+Now take $M\ge4C^2d$ and $M\ge 4$, at a single step $d$.
+Use any probability distribution on starts for which these
+progressions are internal. Draw $k$ distinct indices uniformly
+from $[0,M)$, independently of the start, this time in random
+order. Denote by $p$ the law of the signs \emph{averaged} over
+the indices and start.
+Suppose the mean of the whole sum $S=\sum_{i<M}Y_i$ has modulus
+at most one. This holds for $H=DM$ consecutive starts when
+$D\ge C$, since $|\E S|\le MC/H$. Alternatively multiply
+all signs by the same independent fair sign.
+
+\begin{theorem}\label{bias}
+For $2\le k\le M$,
+\[
+                   \TV(p,U_k)\asymp k/M
+\]
+with absolute constants. The lower bound needs no hypothesis
+on the mean of $S$.
+\end{theorem}
+\begin{proof}
+For fixed start, let $b_j$ be the mean product in a sample of
+$j$ different indices. We have $b_0=1$, $b_1=S/M$ and
+\[
+       (M-j)b_{j+1}=S b_j-j b_{j-1}\qquad(1\le j<M).
+\]
+To see this multiply the product of the sample by the sum of all
+signs, separating the already sampled sites where the square
+is one. As $|S|\le\sqrt M/2$ it follows by induction that
+$|b_j|\le(4/\sqrt M)^j\sqrt{j!}$ through $j\le M/2$.
+Indeed dividing the two terms by the proposed bound at $j+1$,
+using $M-j\ge M/2$, gives at most $1/(4\sqrt{j+1})$ and
+$\sqrt{j/(j+1)}/8$.
+
+Write $B_j=\E b_j$. Each size-$j$ nonempty Fourier coefficient
+of the density $p/U_k-1$ is $B_j$. For $k\le M/32$, the sum of
+their squares in degrees at least $u\ge2$ is bounded by
+\[
+       \sum_{j\ge u}(16k/M)^j\le2(16k/M)^u .
+\]
+Since $|B_1|\le 1/M$, the full $L^2$ norm is $O(k/M)$, proving
+the upper bound. For larger $k$ use the trivial estimate.
+
+For the lower bound, average the law with its global negation.
+This cannot increase total variation from uniform and kills the
+odd terms. Moreover
+\[
+        B_2=\frac{\E S^2-M}{M(M-1)}\le-\frac{3}{4M}.
+\]
+Thus the degree-two part of the density difference is $B_2 A$,
+where $A(z)=\sum_{i<j}z_i z_j$ on $k$ independent fair signs.
+Here $\E A^2=\binom k2$ and $\E A^4\ll k^4$, since a surviving
+product uses at most four distinct variables. Interpolation
+gives $\E|A|\gg k$. The terms of degree at least four have
+$L^1$ norm $O((k/M)^2)$ by the preceding bound. For $k/M$
+sufficiently small this proves the lower estimate by subtraction.
+For larger ratios project to a sample of size
+$\lfloor cM\rfloor$ for a sufficiently small fixed $c>0$,
+using monotonicity of total variation under projection.
+For the finitely many smaller $M$ where this size is below two,
+use $|B_2|\le2\TV(p,U_k)$ directly.
+\end{proof}
+
+Consequently it would suffice for unbounded discrepancy to
+establish $o(k/M)$ total variation even after averaging over the
+indices, for some $k\ge2$ and sequences $M/d$ arbitrarily large,
+with $M$ sufficiently large for each ratio. The upper bound in
+Theorem~\ref{random} has much larger error at these scales.
+For the averaged law the $k/M$ obstruction is already present
+in sampling an exactly balanced population without replacement.
+
+\section{A terminating threshold search for consecutive terms}
+
+There is also a computable growing pattern length for \emph{all}
+consecutive terms of the progression. This is an effective consequence
+of the qualitative ordinary cube theorem \cite{ordinary}. It gives
+no estimate on the resource cost of the search.
+
+Fix a positive integer $C$, increasing to the ceiling if needed.
+For integers $l,T\ge1$ perform the following finite test.
+Choose a nonempty subset $S\subseteq[0,l)$ of integer positions.
+At each $j\in S$ independently choose an admissible word $z_j$
+of length $(j+1)(T-1)+1$. Check that
+\begin{equation}\label{certificate}
+       T^{-2}\sum_{d<T}\left|\sum_{a<T}
+                  \prod_{j\in S}z_j(a+jd)\right|
+                          \le 2^{-4l}.
+\end{equation}
+All indices start at zero. The test passes only if the inequality
+holds for all choices. Empty collections of admissible words
+impose no condition. Squaring the sign sums in the admissibility
+test makes all tests exact rational comparisons. Let $T_C(l)$ be
+the first passing $T$.
+
+\begin{lemma}
+$T_C(l)$ exists for every $l$.
+\end{lemma}
+\begin{proof}
+For $l=1$ this follows from the step-one bound. For $l\ge2$
+use the proof of the pattern theorem in \cite{ordinary}. Its
+Cauchy--Schwarz argument on a $T$ by $T$ rectangle bounds the
+left side of~\eqref{certificate} by $O_l(1)$ times the cyclic
+$U^l$ norm of any one of the words indexed by $S$, zero-padded
+to the first length above $4lT$ congruent to one modulo $l!$.
+The step variable carries a weight of modulus at most one chosen
+to realize the absolute values. The other words and their interval
+indicators are just bounded functions. In particular that argument
+does not require the input words to be shifts of the same word.
+By the ordinary cube theorem of \cite{ordinary}, taking the
+external observation constant, this bound tends to zero for
+fixed $l,C$ as $T\to\infty$.
+\end{proof}
+
+Let $F_C(l)=2^{4l+1}\max_{j\le l}T_C(j)$ with $j\ge1$.
+If $I,J$ are intervals of starts and positive steps, both of
+length at least $F_C(l)$, and the admissible word contains every
+progression tested, partition $I\times J$ into squares of side
+$T_C(l)$ and two leftover strips. On each full square translate
+the inputs to~\eqref{certificate}, using the original start and
+step of the square to shift each $z_j$. The strips cost at most
+$2^{-4l}$ as a fraction of the rectangle. Therefore for each
+nonempty $S$ the average over steps of the absolute sign product
+moment on $S$, taken over starts, is at most $2^{1-4l}$.
+Summing over subsets and applying Fourier inversion on the sign
+cube yields
+\[
+ \E_{d\in J}\max_{w\in\{-1,1\}^l}
+        |2^l\Pr_{a\in I}\{(x_{a+jd})_{j<l}=w\}-1|
+                           \le2^{1-3l}.
+\]
+In particular with $J=[D,2D)$, $|I|\ge D$, set
+\[
+     l_C(D)=\max\left(\{0\}\cup
+            \{l\ge1:2^{4l+1}\le D,\ F_C(l)\le D\}\right).
+\]
+This computable function tends to infinity. For $l=l_C(D)\ge1$
+all but a fraction at most $2^{1-2l}$ of the steps have every
+length-$l$ pattern with relative error at most $2^{-l}$.
+The same exception bound works simultaneously at all smaller
+lengths by taking marginals of the length-$l$ law.
+
+A threshold need not be practical simply because it terminates.
+The only explicit upper ceiling on this particular $l_C(D)$
+from its definition is logarithmic, and there is no useful
+lower growth rate here. Moving from an unspecified growing
+number of consecutive terms to more than $C\sqrt d$ consecutive
+equal signs remains beyond the argument. Nothing above settles
+the unrestricted question.
+
+The accompanying \texttt{Masks.lean} checks nine finite identities and
+inequalities for the Gram calculation, moments, message weights,
+sampling without replacement and the cost of boundary strips.
+The analytic estimates and limiting assertions are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{ordinary} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/cubes/Ordinary.pdf}{Ordinary progressions seen through a digit rule}, Sections 3--4.
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, an earlier treatment of Fourier concentration following the \href{https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/finite/}{finite-word argument of Cinna Davis}.
+\end{thebibliography}
+\end{document}

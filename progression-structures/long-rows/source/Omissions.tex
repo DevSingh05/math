@@ -1,0 +1,225 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={What the omitted signs have to repay}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Removing a few blocks]{What the omitted signs have to repay}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{abstract}
+Suppose every sum along a progression of step $d$ in a sign word
+is bounded by $C\sqrt d$. Read $D$ consecutive terms at each
+step between $D$ and $2D$. Omit a random vanishing fraction of
+the terms, in blocks of up to $D^{1/3-\epsilon}$ terms at a time,
+using the same omissions at every start and step. If the fraction
+times $\log D$ diverges, then with high probability almost every
+step admits a start at which the retained sum divided by $\sqrt d$
+is arbitrarily large. The omitted sum on that same progression
+must be large with the opposite sign. For individual omissions
+the rate of thinning is sharp up to constants on the tested
+interval of starts. The theorem requires omissions and does not
+give an unbounded lead on an intact progression.
+\end{abstract}
+\maketitle
+
+\section{One set of omissions for all steps}
+
+Fix $C\ge1$ and $0<\epsilon<1/3$. Let $D$ be a large integer.
+Take a word of signs on $[0,4D^2)$ with every internal progression
+of step $d$ having sum of modulus at most $C\sqrt d$.
+Take integer steps $D\le d<2D$, starts $0\le a<D^2$, and use
+the $D$ signs $x_{a+id}$, $0\le i<D$.
+Fix an integer $1\le L\le D^{1/3-\epsilon}$. Divide the list of
+indices $0,\ldots,D-1$ into consecutive full blocks of length $L$,
+leaving a final fragment of length less than $L$.
+Omit each full block independently with probability $p$, keeping
+the fragment, where
+\[
+                   p=o(1),\qquad p\log D\to\infty .
+\]
+Use exactly the same subset $R$ of omitted indices on every
+progression. The rule for choosing $R$ is independent of the word.
+
+\begin{theorem}\label{main}
+With probability $1-o(1)$ we have $|R|=(1+o(1))pD$
+and all but $o(D)$ tested steps have the following property.
+For each orientation $\sigma=\pm1$, at least $D^{3/2}$ starts
+satisfy simultaneously
+\begin{align*}
+       \sigma\sum_{i\notin R,\ i<D} x_{a+id}
+             &\ge c\sqrt{p D\log D},\\
+       \sigma\sum_{i\in R} x_{a+id}
+             &\le -c\sqrt{p D\log D}
+\end{align*}
+with an absolute $c>0$. The probability bound is uniform in
+the choice of the word. We do not assert that a single draw
+works on every word.
+\end{theorem}
+
+For example take $p=(\log D)^{-1/2}$. Each part can then have
+a lead at least a constant times $\sqrt d(\log d)^{1/4}$.
+The total can still be $O(\sqrt d)$ since the two parts cancel.
+The theorem confines the necessary cancellation to a specified
+small part of a row, but that part may have many separated pieces.
+The placement of the starts may depend on the omissions.
+
+\section{Weights on the starts}
+
+Use the notation of the pair estimate in \cite{masks}.
+With $a$ uniformly distributed over the starts, put
+$Y_i=x_{a+id}$ and $G_{ij}=\E_a Y_iY_j$.
+For all but $o(D)$ choices of $d$ we have
+\begin{equation}\label{pair}
+ \|G\|_{\mathrm F}^2\le D^{1+o(1)},\qquad
+ \sum_{h=1}^{L-1}\max_{0\le i<D-h}|G_{i,i+h}|=o(1).
+\end{equation}
+For the first assertion apply the pair theorem at row length $D$,
+using the divisor bound and Markov's inequality with loss $\log D$.
+For clarity about the second assertion, it needs the pair estimate
+at the shorter scale $L$. Split $[0,D^2)$ into pieces of length
+$DL$ with one remaining piece. For each $i$ test starts translated
+by $id$, so they stay in $[0,3D^2)$. Cover this longer interval by
+aligned intervals of length $DL$, allowing at most two partial
+intervals in any translated sum. On each piece $J$ use
+\[
+       P_J(u)=\max_{J'\subset J}
+                \left|\sum_{a\in J'}x_ax_{a+u}\right|
+\]
+over subintervals $J'$, for $0<u\le2DL$.
+As in the maximal correlation argument of \cite{masks},
+$\sum_{u\le2DL}P_J(u)^2\ll_C(DL)^{5/2}$. Indeed the necessary
+word from the start of $J$ through $2DL$ sites beyond it is
+contained in $[0,4D^2)$ for large $D$. The same dyadic argument
+works for a shorter final piece. Thus
+\[
+ \E_d\sum_{1\le h<L}\max_{i<D-h}|G_{i,i+h}|^2
+     \ll_C D^{o(1)}\sqrt{L/D}
+\]
+by using $\sum_J P_J(hd)/D^2$ for the maximum, applying
+Cauchy--Schwarz over $O(D/L)$ pieces and counting at most
+$D^{o(1)}$ factorizations per product $hd$. Another
+Cauchy--Schwarz and Markov suffice since $L\le D^{1/3-\epsilon}$.
+
+Fix a step passing~\eqref{pair}. Let $v(a)$ be the vector of
+its full block sums and $s_a=\|v(a)\|_2$.
+The second estimate of~\eqref{pair} gives
+$\E_a s_a^2=(1+o(1))D$ by expansion on each block.
+The map summing within blocks has operator norm $\sqrt L$, so
+for independent starts $a,b$
+\[
+      \E_{a,b}|\langle v(a),v(b)\rangle|^2
+        =\|\E_a v(a)v(a)^\top\|_{\mathrm F}^2
+         \le L^2\|G\|_{\mathrm F}^2\le L^2 D^{1+o(1)}.
+\]
+Discard starts with $s_a^2<D/2$. Give each remaining start
+weight $\pi_a$ proportional to $s_a^2$, normalized to sum to one.
+Then $\pi_a\ll L/D^2$ since $s_a^2\le DL$.
+The unit vectors $u(a)=v(a)/s_a$ satisfy
+\begin{equation}\label{directions}
+       \E_{\pi\times\pi}|\langle u(a),u(b)\rangle|^2
+            \ll L^2 D^{-1+o(1)},\qquad
+       \max_{a,j}|u_j(a)|\le \sqrt{2/D}L .
+\end{equation}
+The squared lengths in the weights cancel the denominators.
+This avoids needing concentration of the block energy at every start.
+
+\section{A large sum from one draw}
+
+Let $\xi_j$ indicate omission of the $j$th block and write
+\[
+       Z_a=\frac{\sum_j(\xi_j-p)u_j(a)}{\sqrt{p(1-p)}},
+               \qquad t=\frac14\sqrt{\log D}.
+\]
+For $|w|\le2t$ one has
+\begin{align*}
+     \E\exp(w Z_a)&=\exp(w^2/2+o(1)),\\
+     \E\exp(w(Z_a+Z_b))&=
+          \exp(w^2(1+\langle u(a),u(b)\rangle)+o(1)).
+\end{align*}
+Indeed use $v=u(a)$ or $u(a)+u(b)$. Each exponent
+$w v_j(\xi_j-p)/\sqrt{p(1-p)}$ is uniformly $o(1)$.
+The sum of the third absolute moments is at most
+$O(t^3\max |v_j|/\sqrt p)=o(1)$ by~\eqref{directions}.
+Taylor expansion and independence give both formulas uniformly.
+
+Set $F=\sum_a\pi_a\exp(t Z_a-t^2/2)$. We have $\E F=1+o(1)$.
+The second moment is $1+o(1)$ as well. Indeed outside
+$|\langle u(a),u(b)\rangle|>(\log D)^{-2}$ the pair estimate
+gives $1+o(1)$ after normalization. The exceptional pairs have
+weight at most $D^{-1/3+o(1)}$ by~\eqref{directions}, and their
+normalized integrals are at most $\exp(t^2+o(1))=D^{1/16+o(1)}$.
+Thus $F\to1$ in probability.
+
+The terms with $Z_a<t/2$ or $Z_a>2t$ contribute $o(1)$ in
+expectation. In the first range use the moment at $t/2$ and
+$e^{tZ_a/2}\le e^{t^2/4}$, giving the upper bound
+$\exp(-t^2/8+o(1))$ after normalization. In the second use
+the moment at $2t$ and $e^{-tZ_a}\le e^{-2t^2}$, giving
+$\exp(-t^2/2+o(1))$. With high probability the remaining terms
+therefore contribute at least $1/2$. Each exponential there is
+at most $\exp(3t^2/2)=D^{3/32}$. Hence the number of such starts
+is at least
+\[
+                \gg D^{2-3/32}/L\ge D^{3/2}
+\]
+for large $D$. The same holds for $-Z_a$.
+
+On these starts the magnitude of the centred sum is at least
+$s_a\sqrt{p(1-p)}\,t/2\gg\sqrt{pD\log D}$.
+The sum of all the full blocks is bounded by $C\sqrt{2D}$,
+as is the total including the end fragment. These two terms
+are negligible at the new scale. This gives the stated leads
+with opposite signs. The error probabilities are uniform for
+the steps retained in~\eqref{pair}. Averaging them and applying
+Markov to the fraction of failing steps proves the simultaneous
+assertion. Finally the block count has binomial law with mean
+$p\lfloor D/L\rfloor\to\infty$, giving the estimate for $|R|$.
+This proves Theorem~\ref{main}.
+
+\section{The individual-omission threshold}
+
+For $L=1$, if $p\log D=O(1)$, then with high probability
+both sums in Theorem~\ref{main} are $O_C(\sqrt D)$ simultaneously
+at all the tested starts and steps, with the implied constant
+also depending on the bound for $p\log D$. In fact at a fixed
+start and step the centred omitted sum has variance at most $pD$,
+with independent summands bounded by one. Bernstein's inequality
+at $A\sqrt D$ gives tail at most
+\[
+               2\exp\left(-\frac{A^2 D}{2pD+2A\sqrt D/3}\right).
+\]
+Take $A$ sufficiently large and sum over $D^3$ choices. The
+uncentred sums follow from the assumed progression bound. This upper bound uses
+the stated finite range of starts, and the threshold comparison
+is conditional on the existence of words meeting the cap.
+
+\begin{thebibliography}{9}
+\bibitem{masks} Dev Pratap Singh,
+\href{Masks.pdf}{Growing patterns along arithmetic progressions},
+companion research draft.
+\end{thebibliography}
+\end{document}

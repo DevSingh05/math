@@ -1,0 +1,229 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={One sequence of unit moves for every colouring}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[One fixed sequence of moves]{One sequence of unit moves for every colouring}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\begin{abstract}
+Fix one binary sequence in advance and move the $j$th site of
+a progression one place to the right when the $j$th bit is one.
+There is a computable choice of bits, with gaps between ones
+tending to infinity, such that every signing has unbounded
+normalized lead along these modified progressions. This holds at
+every sufficiently large step. A consecutive segment of the same
+schedule gives the lead on exactly $d$ terms with gaps in
+$\{d-1,d,d+1\}$. We also give a limitation when only polynomially
+many schedules are available. The moves matter. We do not obtain
+an unbounded ratio on ordinary progressions.
+\end{abstract}
+\maketitle
+
+\section{A fixed sequence rather than a fresh draw}
+
+For an infinite signing $x$ on the nonnegative integers and
+$\xi\in\{0,1\}^{\mathbb N_0}$ write
+\[
+              F_x(a,d,m)=\sum_{j=0}^{m-1}x_{a+jd+\xi_j}.
+\]
+All logarithms are natural unless specified. We use the same
+sequence of bits for all starts, steps, lengths and signings.
+
+\begin{theorem}\label{main}
+For each $\epsilon>0$ there is a computable sequence $\xi$ such
+that for every signing $x$ and every sufficiently large $d$,
+\begin{equation}\label{prefix}
+       \sup_{a\ge0,\ d\le m\le d^{2+\epsilon}}
+               |F_x(a,d,m)|
+             \ \gg_{x,\epsilon}\ \sqrt d\,(\log d)^{1/4}.
+\end{equation}
+Consecutive ones at positions $i<j$ have $j-i\gg_\epsilon
+\sqrt{\log(2+i)}$. Moreover for each such $d$ there is a set
+$\mathcal S_d$ of at most $d^{1+\epsilon}$ offsets determined
+in advance, $d\le s\le d^{2+\epsilon}-d$, with
+\begin{equation}\label{segment}
+   \sup_{b\ge0,\ s\in\mathcal S_d}
+     \left|\sum_{i=0}^{d-1}x_{b+id+\xi_{s+i}}\right|
+             \ \gg_{x,\epsilon}\ \sqrt d\,(\log d)^{1/4}.
+\end{equation}
+Both suprema are unchanged as lower bounds if the allowed starts
+are required to be arbitrarily late.
+\end{theorem}
+
+The $d$ readings in~\eqref{segment} have no omissions and differ
+from the original positions at only $O_\epsilon(d/\sqrt{\log d})$
+indices. They are strictly increasing for $d\ge2$, but the successive
+differences can vary by one. The prefix version~\eqref{prefix}
+does not choose an offset in the schedule. Instead it allows the
+length to vary. The proof needs only one property of a signing
+without arbitrarily long constant runs, namely that a bounded
+number of consecutive sites must include a change. The related
+result of \cite{repay} uses one random choice at each scale and
+gives simultaneous conclusions for many steps with the same
+length and no offset. Its hypotheses are stronger.
+
+\section{A finite list of tests}
+
+Choose a rational $0<\alpha<\min(\epsilon/3,1/3)$, write
+$D=2^n$ and put
+\[
+        g=\lceil\sqrt n\rceil,\quad k=\lfloor\alpha n/12\rfloor,
+           \qquad R=2^{\lceil(1+\alpha)n\rceil}.
+\]
+We work at sufficiently large $n$, so $k\ge1$.
+For each residue class modulo $g$ on $[0,2D)$ there is a list
+of $R$ sign vectors on that class such that, for every ternary
+vector $v$ on the class with $T\ge k$ nonzero entries in
+$\{-1,1\}$ and all others zero, some vector $w$ in the list has
+\begin{equation}\label{list}
+                       \langle w,v\rangle\ge\sqrt{kT}/2 .
+\end{equation}
+
+Indeed for a random vector of independent signs the inner product
+has the law of the sum of $T$ independent signs. Divide them into
+$k$ groups of nearly equal sizes $t$, each at least $T/(2k)$.
+Within a group of size $t$, the sum $Y$ satisfies
+$\E Y^2=t$, $\E Y^4\le3t^2$. By Cauchy--Schwarz,
+$\PP(|Y|\ge\sqrt{t/2})\ge1/12$, so with probability at least
+$24^{-k}$ all the group sums are at least $\sqrt{T/(4k)}$.
+This gives~\eqref{list}. With $R$ independent trials the probability
+of missing any vector is at most
+\[
+                  3^{2D}\exp(-R\,24^{-k})<1
+\]
+for all sufficiently large $n$, since $24^k\le 2^{\alpha n/2}$.
+The argument permits choosing the first successful list in
+lexicographic order, testing the squared integer inequality and
+the sign. To make the starting level effective one can test every
+possible list and use a list of arbitrary signs at levels where
+none works, starting at $n=1$ and ignoring the test if $k=0$.
+The search is finite, with no suggestion of practical speed.
+
+For each vector put two binary strings of length $2D$ in the
+schedule. On the chosen residue their bits are $(1+w_i)/2$ and
+$(1-w_i)/2$, respectively. Put zeroes on all other residues.
+At level $n$ begin with $2D$ zeroes and insert $2g$ zeroes both
+before and after every string. Concatenate levels in order to
+obtain $\xi$.
+
+For each $D\le d<2D$, take $\mathcal S_d$ to be all string starts
+from level $n$. Their number is $2gR\le d^{1+\epsilon}$ for large
+$n$. The total length through level $n$ is
+$O_\alpha(\sqrt n\,2^{(2+\alpha)n})\le d^{2+\epsilon}$
+eventually, by geometric summation. The initial and final padding
+give the required range of offsets. The separation between ones
+within a level is at least $g$, also across the following boundary.
+The bound on total length gives the claimed gap estimate.
+
+\section{Comparing two starts in the schedule}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If constant runs have unbounded length then, for each fixed $d$,
+we can put the entire experiment arbitrarily late inside one
+constant run. Otherwise let $B$ be an upper bound on the lengths
+of constant runs. Given any sufficiently late interval of $2B$
+choices of $b$, for every $i<d$ at least one choice has
+$x_{b+id+1}\ne x_{b+id}$. Thus for some $b$ at least $d/(2B)$
+of the $d$ sites change. Fix this $b$.
+
+Define $v_i=(x_{b+id+1}-x_{b+id})/2$ for $0\le i<d$, and zero
+elsewhere in $[0,2D)$. Some residue modulo $g$ contains at least
+$d/(2Bg)$ nonzero entries. This exceeds $k$ for sufficiently
+large $d$. Apply~\eqref{list} on that class. Subtract the two
+$d$-term sums in~\eqref{segment} at the offsets given by the
+two strings for $w$. Their difference is
+$2\langle w,v\rangle$ on that class. At least one has modulus
+at least
+\[
+        \sqrt{kT}/2 \ \gg_{B,\alpha}\ \sqrt{d n/g}.
+\]
+This proves~\eqref{segment}.
+
+Choose the interval of possible $b$ to start beyond $d^{3+\epsilon}$
+and as much later as desired. For the winning offset $s$ put
+$a=b-sd$. This is nonnegative, and the segment sum is exactly
+\[
+                     F_x(a,d,s+d)-F_x(a,d,s).
+\]
+At least one prefix has at least half the required magnitude,
+proving~\eqref{prefix}.
+\end{proof}
+
+\section{The limit of a polynomial list}
+
+The construction works with any computable nondecreasing integer
+$g=g(n)\ge1$ satisfying $g(n)\to\infty$ and $g(n)=o(n)$ in
+place of $\lceil\sqrt n\rceil$. The gain is then
+$\gg_{x,\epsilon}\sqrt{dn/g(n)}$, with $n=\lfloor\log_2 d\rfloor$,
+and consecutive ones within that level are at least $g(n)$ apart.
+For example the power $1/4$ in both displays can be replaced by
+any fixed rational exponent strictly between zero and $1/2$,
+by adjusting the gap requirement.
+
+The order $\sqrt{dn/g}$ is sharp for the finite comparison of
+a polynomial list against arbitrary row data. More precisely, at
+length $d$ fix any at most $d^A$ sets of sites of size at most
+$t$, where $A$ is fixed. There are signs $z_i$ for $0\le i<d$
+such that every listed sum of the $z_i$ has modulus
+$O_A(\sqrt{t\log(2d)})$. Indeed random independent signs give
+tail at most $2\exp(-u^2/(2t))$ for a single set when $t>0$,
+by $\cosh v\le\exp(v^2/2)$ and the exponential moment bound.
+Use a union bound and enlarge the constant for small $d$.
+This also holds while requiring the full row sum to have modulus
+at most $2\sqrt d$, by the second moment bound. Set the signs
+at the tested unshifted positions to $z_i$ and at their immediate
+right neighbours to $-z_i$, possible at a single start for $d\ge2$.
+Then all the modified sums there are
+$O_A(\sqrt d+\sqrt{t\log(2d)})$. This last test concerns one
+row at one start. It gives no matching upper bound over all
+starts in a common signing.
+
+
+\subsection*{A shorter prefix option}
+
+Let $u(n)$ be a computable nondecreasing sequence of positive
+integers tending to infinity with $u(n)\le n$. In the construction
+take $g=\lceil\sqrt{u(n)}\rceil$, $k=\lfloor u(n)/12\rfloor$ and
+$R=2^{n+u(n)}$. Since $R24^{-k}\ge2^{n+u(n)/2}$, the same lists
+exist for large $n$. The gain in the proof becomes
+$\gg_x\sqrt d\,u(n)^{1/4}$. By monotonicity and geometric
+summation, the schedule through level $n$ now has length
+$O(d^2\sqrt{u(n)}\,2^{u(n)})$ for $2^n\le d<2^{n+1}$.
+For example take $u(n)=\max(1,\lfloor(\log_2 n)/2\rfloor)$.
+For this fixed schedule, at every sufficiently large $d$ one
+can use a prefix of length between $d$ and $d^2\log d$ and
+obtain a lead $\gg_x\sqrt d(\log\log d)^{1/4}$.
+The shorter target length here is purchased by slower growth of
+the gain. These are still modified progressions.
+
+\begin{thebibliography}{9}
+\bibitem{repay} Dev Pratap Singh,
+\href{Repayment.pdf}{Counting opposite leads after random omissions},
+companion research draft.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,449 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Counting opposite leads after random omissions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Counting opposite leads]{Counting opposite leads after random omissions}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\begin{abstract}
+When individual signs are omitted at random, the frequency of
+large opposite leads has a definite exponent. The calculation
+survives conditioning on a message about the starting point,
+including the exact sum before omissions. Moving a vanishing fraction of the sites forward by one also forces unbounded normalized leads. A separate construction
+gives a limitation. On a prescribed large band of steps one can
+have a common square-root bound on every intact progression and
+nevertheless see these large leads after omissions. One infinite
+signing can do so on infinitely many bands of almost linear width.
+\end{abstract}
+\maketitle
+
+\section{A count at each threshold}
+
+Use signs $x$ on $[0,4D^2)$, with $D$ a large integer.
+Test steps $D\le d<2D$, starts $0\le a<D^2$, and the $D$
+signs $x_{a+id}$ for $0\le i<D$. Write $\mathcal B_D$
+for a set of tested steps with $|\mathcal B_D|=D^{1-o(1)}$.
+One may take the full interval.
+Assume
+\begin{enumerate}
+\item every internal progression of step $q$ has sum at most
+$C_D\sqrt q$ in absolute value, with $1\le C_D=D^{o(1)}$,
+\item on the tested band, for a fixed $C$,
+\[
+                   |S(a,d)|\le C\sqrt D,\qquad
+       S(a,d)=\sum_{i<D} x_{a+id}\quad(d\in\mathcal B_D).
+\]
+\end{enumerate}
+
+Omit each index $i$ independently with probability $p$, using
+one common draw $R$ for all starts and steps, as in
+\cite{omit} with block size one. Assume $p=o(1)$ and
+$p\log D\to\infty$. Write $O(a,d)=\sum_{i\in R}x_{a+id}$.
+For $\sigma\in\{-1,1\}$ and $\beta>0$ let $E_\sigma$ denote
+the event
+\[
+ \sigma O(a,d)\ge\beta\sqrt{pD\log D},\qquad
+ \sigma(O(a,d)-S(a,d))\ge\beta\sqrt{pD\log D}.
+\]
+Thus the omitted signs have a lead in direction $\sigma$ and
+the retained signs have a lead in the other direction.
+
+\begin{theorem}\label{freq}
+Fix $0\le\gamma<1$ and $0<\beta<\sqrt{2(1-\gamma)}$.
+For each step choose a message $Z_d(a)$ taking at most $D^\gamma$
+values. It may depend on the word and must be fixed before
+the random omissions. With probability $1-o(1)$ over $R$, for
+all but $o(|\mathcal B_D|)$ steps of the band and all but
+$o(1)$ of the message mass at each such step,
+\[
+          \PP_a(E_\sigma\mid Z_d(a)=z)
+                          =D^{-\beta^2/2+o(1)}
+                          \qquad(\sigma=\pm1).
+\]
+Here $a$ is uniform among the tested starts, and the probability
+is computed for the chosen $R$.
+\end{theorem}
+
+For the constant message each orientation has
+$D^{2-\beta^2/2+o(1)}$ starts whenever $0<\beta<\sqrt2$.
+For the exact intact sum $S(a,d)$ as message, every fixed
+$0<\beta<1$ works, since the message has $O_C(\sqrt D)$
+possible values and $\gamma$ can be taken just above $1/2$.
+These are assertions for each prescribed system of messages.
+They do not permit a new choice of messages after seeing $R$.
+
+\section{A truncated exponential}
+
+\begin{proof}[Proof of Theorem~\ref{freq}]
+Put $u(a)=D^{-1/2}(x_{a+id})_{0\le i<D}$ and
+$K_d(a,b)=\langle u(a),u(b)\rangle$.
+The Gram bound of \cite[Theorem 1]{masks} gives
+\[
+              \E_{d,a,b}|K_d(a,b)|^2\le D^{-1+o(1)}
+\]
+for independent uniform starts. Indeed before restricting the step,
+that expectation is the average squared Frobenius norm there
+divided by $D^2$, and $C_D^2$ and the divisor factor are
+$D^{o(1)}$. Restricting to $\mathcal B_D$ costs only another
+factor $D^{o(1)}$.
+
+Write $p_z$ for the mass of a message at a given step. Discard
+messages of mass below $D^{-\gamma}/\log D$, losing at most
+$1/\log D$ in total. For a remaining message let $\pi$ be the
+uniform law on its cell, and set
+$V_z=\E_{\pi\times\pi}|K_d|^2$.
+The inequality $\sum_z p_z^2 V_z\le\E_{a,b}|K_d|^2$ gives
+\[
+        \E_d\sum_{z\ \mathrm{remaining}} p_z V_z
+                                  \le D^{-1+\gamma+o(1)} .
+\]
+Hence outside vanishing joint mass of steps and messages we can
+assume $V_z\le D^{-1+\gamma+o(1)}$, by Markov with a logarithmic
+loss.
+
+Fix such a cell. With $\sigma$ fixed put
+\[
+    X_a=\frac{\sigma(O(a,d)-pS(a,d))}{\sqrt{p(1-p)D}} .
+\]
+For $|w|=O(\sqrt{\log D})$, uniformly,
+\begin{align*}
+  \E_R\exp(wX_a)&=\exp(w^2/2+o(1)),\\
+  \E_R\exp(w(X_a+X_b))&=\exp(w^2(1+K_d(a,b))+o(1)).
+\end{align*}
+Indeed expand as in \cite[Section 3]{omit}. The summands of
+the exponent are uniformly $O(|w|/\sqrt{pD})$ and their third
+absolute moments sum to $O(|w|^3/\sqrt{pD})=o(1)$, so Taylor
+expansion of the log expectation retains just half the variance
+up to $o(1)$.
+
+Define
+\[
+  r=(\log D)^{1/4},\qquad
+  t=\frac{\beta\sqrt{\log D}+C/\sqrt p}{\sqrt{1-p}}+r
+            =(\beta+o(1))\sqrt{\log D}.
+\]
+Use the truncated weights
+\[
+           W_a=\exp(tX_a-t^2/2)\mathbf1_{\{|X_a-t|\le r\}},
+             \qquad F=\E_{a\sim\pi} W_a .
+\]
+Each deleted tail of the exponential costs at most
+$\exp(-r^2/2+o(1))$ in expectation by using the moment at
+$t-r$ on the left and $t+r$ on the right. Hence
+$\E_R F=1+o(1)$. For $|K_d(a,b)|\le(\log D)^{-2}$,
+$\E_R W_aW_b\le1+o(1)$ by the joint moment bound.
+The other pairs have $\pi\times\pi$ mass at most
+$V_z(\log D)^4$. Bound just one factor by its maximum and
+integrate the other:
+\[
+           \E_R W_a W_b\le\exp(t^2/2+tr)(1+o(1))
+                              =D^{\beta^2/2+o(1)} .
+\]
+Their total contribution tends to zero by the strict bound
+on $\beta$. Thus $\E_R F^2\le1+o(1)$ and $F\ge1/2$ with
+probability $1-o(1)$.
+
+On the support of $W_a$ one has
+$\sigma(O(a,d)-pS(a,d))\ge\beta\sqrt{pD\log D}+C\sqrt D$,
+so $E_\sigma$ holds. The same maximum bound now gives
+$\pi(E_\sigma)\ge D^{-\beta^2/2-o(1)}$ with high probability.
+Conversely $E_\sigma$ requires
+$X_a\ge(\beta-o(1))\sqrt{\log D}$. Using the moment at
+$\beta\sqrt{\log D}$ gives
+$\E_R\pi(E_\sigma)\le D^{-\beta^2/2+o(1)}$.
+Markov with a logarithmic loss proves the matching upper estimate.
+
+All probability losses are uniform on the retained cells.
+Average first over the joint choice of steps and messages, for
+both signs. The expected mass of failures tends to zero, so by
+Markov the mass tends to zero with high probability over $R$.
+For such draws use Markov once more in the step variable to
+obtain the statement.
+\end{proof}
+
+\section{One omission per block and a choice of just two sites}
+
+There is a way to make the omitted indices close to an arithmetic
+progression. Fix an integer $h=h(D)$ with
+$h\to\infty$ and $h=o(\sqrt{\log D})$. Put $m=\lfloor D/h\rfloor$.
+In each full block of $h$ indices omit just the first or second
+index by an independent fair choice. Use this same draw for all
+starts and steps. Thus the omitted indices are
+\[
+                jh+\epsilon_j,\qquad 0\le j<m,\qquad
+                     \epsilon_j\in\{0,1\}.
+\]
+Their successive gaps in the original word are $hd$ or $hd\pm d$.
+In addition to our two hypotheses assume the sums over the two
+intact progressions $(a+(jh+i)d)_{j<m}$ for $i=0,1$ have
+modulus at most $C\sqrt{Dh}$, increasing the constant if needed.
+
+\begin{theorem}\label{jitter}
+For any fixed $0<\beta<\sqrt2$, with probability $1-o(1)$ all
+but $o(|\mathcal B_D|)$ steps of the band have, in each orientation,
+at least $D^{2-\beta^2/2-o(1)}$ starts at which the omitted and
+retained sums have opposite leads of size at least
+\[
+                        \tfrac{\beta}{2}\sqrt{m\log D}.
+\]
+This quantity divided by $\sqrt{hd}$ tends to infinity uniformly
+in the band. The unperturbed progressions of step $hd$ need
+not have any such leads.
+\end{theorem}
+\begin{proof}
+Write $Y_i=x_{a+id}$,
+$v_j(a)=(Y_{jh}-Y_{jh+1})/2$, and $s_a^2=\sum_{j<m} v_j(a)^2$.
+For almost every step in the band, the matrix
+$G=\E_a YY^\top$ has $\|G\|_{\rm F}^2\le D^{1+o(1)}$
+and $\max_{i<D-1}|G_{i,i+1}|=o(1)$. Use the first two
+estimates of \cite[Section 2]{omit}, the second with its
+block parameter set equal to two. Their proofs give these
+conclusions even with $C_D=D^{o(1)}$ and step restriction
+to our band, since the second estimate then has power saving.
+In particular $\E_a s_a^2=(1/2+o(1))m$ and $s_a^2\le m$.
+Retain the positive fraction of starts with $s_a^2\ge m/4$.
+
+The map $Y\mapsto v$ has operator norm at most one, by the
+disjointness of the pairs. Thus
+\[
+     \E_{a,b}|\langle v(a),v(b)\rangle|^2
+         =\|\E_a v(a)v(a)^\top\|_{\rm F}^2\le D^{1+o(1)}.
+\]
+For independent uniform retained starts it follows that the
+mean squared overlap of $v(a)/s_a$ and $v(b)/s_b$ is at most
+$D^{-1+o(1)}$, since $m=D^{1-o(1)}$.
+With $\xi_j=(-1)^{\epsilon_j}$ put
+$X_a=\sigma\sum_{j<m}\xi_jv_j(a)/s_a$.
+The two exponential moment formulas of Section 2 hold with
+these overlaps by Taylor expansion, since the largest individual
+normalized coefficient is at most $2/\sqrt m$.
+The truncated argument above with no messages and
+\[
+             t=\beta\sqrt{\log D}+4C\sqrt{Dh/m}
+                                      +(\log D)^{1/4}
+                 =(\beta+o(1))\sqrt{\log D}
+\]
+gives at least $D^{2-\beta^2/2-o(1)}$ starts with
+$X_a\ge t-(\log D)^{1/4}$, in both orientations with high
+probability. The random signed term in the omitted sum then
+has oriented value at least
+$(\beta/2)\sqrt{m\log D}+2C\sqrt{Dh}$.
+The omitted sum differs from this term by the average of the
+two unperturbed sums. This costs at most $C\sqrt{Dh}$,
+and passing to the opposite retained sum costs at most an
+additional $C\sqrt D$. Average the failure probabilities over
+the steps as before. Finally
+$\sqrt{m\log D/(hd)}\gg\sqrt{\log D}/h\to\infty$.
+\end{proof}
+
+\section{Moving a vanishing fraction by one original site}
+
+There is an alternative where the perturbation is just one unit
+in the original word. Restore the Bernoulli probabilities of
+Section 1. Assume in addition that all sums at step one have
+modulus at most a constant $B\ge1$ independent of $D$.
+Let $\xi_i$ be independent bits of mean $p$ and read
+\[
+               J(a,d)=\sum_{i<D}x_{a+id+\xi_i}.
+\]
+Use the same bits everywhere. The gaps are in
+$\{d-1,d,d+1\}$ and only $(1+o(1))pD$ sites move with
+high probability.
+
+\begin{theorem}\label{unit}
+For each $0<\beta<\sqrt2$, with high probability all but
+$o(|\mathcal B_D|)$ steps in the band have at least
+$D^{2-\beta^2/2-o(1)}$ starts in each orientation with
+\[
+                   \sigma J(a,d)\ge
+                        \beta\sqrt{pD\log D/B}.
+\]
+\end{theorem}
+\begin{proof}
+Set $v_i(a)=x_{a+id+1}-x_{a+id}$ and $s_a^2=\sum_{i<D}v_i(a)^2$.
+For fixed $i,d$ the $D^2$ consecutive pairs tested over the starts
+contain at least $(D^2+1)/B-1$ changes, since no run exceeds $B$.
+Hence $\E_a s_a^2\ge 4D/B-o(1)$, while $s_a^2\le4D$.
+Keep the positive fraction of starts with $s_a^2\ge2D/B$.
+
+For all but a vanishing fraction of the band,
+$\|\E_a v(a)v(a)^\top\|_{\rm F}^2\le D^{1+o(1)}$.
+In fact this matrix is bounded in positive semidefinite order
+by twice the sum of the two Gram matrices for starts $a$
+and $a+1$, both allowed by \cite[Theorem 1]{masks}.
+Apply monotonicity of the Frobenius norm on positive matrices,
+which follows by expanding the trace of the square and using
+nonnegativity of the trace of a product of positive matrices.
+Thus the mean squared overlap of $v(a)/s_a$ over independent
+retained starts is at most $D^{-1+o(1)}$ as before.
+
+Discard the single last start $a=D^2-1$. For the others
+the mean over the bits is the convex combination
+$(1-p)S(a,d)+pS(a+1,d)$ of modulus at most $C\sqrt D$.
+Apply Section 2 with
+\[
+      X_a=\frac{\sigma\sum_i(\xi_i-p)v_i(a)}
+                           {s_a\sqrt{p(1-p)}},\qquad
+      t=\beta\sqrt{\log D}+(\log D)^{1/4}.
+\]
+The moment estimates hold since every normalized coordinate
+is $O_B(D^{-1/2})$. The resulting lower count at
+$X_a\ge\beta\sqrt{\log D}$ gives the stated assertion because
+$\sqrt{2(1-p)}\to\sqrt2$ and $C\sqrt D=o(\sqrt{pD\log D/B})$.
+\end{proof}
+
+In particular the result holds under the original square-root
+hypothesis on all steps. Its near-progressions have larger leads
+than any fixed multiple of $\sqrt D$ even with vanishing density
+of changes of size one. The next construction shows why the
+freedom to make those changes matters.
+
+\section{A signing on which the cancellation really occurs}
+
+\begin{theorem}\label{example}
+Fix $\delta>0$. There is one infinite signing $x$ and a sequence
+of disjoint bands $\mathcal B_j\subseteq[D_j,2D_j)$ of consecutive
+steps with $D_j\to\infty$ and $|\mathcal B_j|=D_j^{1-o(1)}$
+such that
+\begin{align*}
+ D_x(d)&\ll_\delta\sqrt d
+                          &&(d\in\textstyle\bigcup_j\mathcal B_j),\\
+ D_x(d)&\ll_\delta
+     \sqrt{d\log(2d)}\,\big(\log(e+\log d)\big)^{1/2+\delta}
+                          &&(d\ge1).
+\end{align*}
+Here $D_x(d)$ tests intact progressions of every length and start.
+For every fixed $\beta,\gamma$ as in Theorem~\ref{freq} and
+any probabilities $p_j\to0$ with $p_j\log D_j\to\infty$, the
+conclusion of that theorem holds on these bands with one random
+set of omissions at each scale. Moreover the longest monochromatic
+progression of step $d$ in this signing has length $O(\log(2d))$.
+\end{theorem}
+
+\begin{proof}
+For $j\ge2$ take $D_j=\lceil\exp(\exp(j^2))\rceil$ and
+$\mathcal B_j=[D_j,D_j+\lfloor D_j/j^2\rfloor)\cap\N$.
+The union $E$ has finite reciprocal sum. Take
+\[
+       g(d)=\begin{cases}
+          \sqrt d& d\in E,\\
+          \sqrt{d\log(2d)}\,\big(\log(e+\log d)\big)^{1/2+\delta}
+                      &d\notin E .
+             \end{cases}
+\]
+Then $\sum g(d)^{-2}<\infty$ by the integral test. The upper
+construction of \cite[Theorem 2]{horizon}, at any one fixed
+positive entropy allowance, gives a signing with
+$D_x(d)\ll_\delta g(d)$ and with
+\[
+   D_x(d,l)\ll\sqrt{l\{\log(e+\log d)+\log(1+d/l)\}},
+\]
+where $D_x(d,l)$ tests exactly $l$ terms.
+This last estimate gives the monochromatic bound by substituting
+$D_x(d,l)=l$. On a prefix of length $4D_j^2$ all its relevant
+steps are at most $4D_j^2$, apart from singletons. Thus it meets
+the first hypothesis of Theorem~\ref{freq} with
+$C_{D_j}=O_\delta(\sqrt{\log D_j}\,(\log\log D_j)^{1/2+\delta})$,
+and the second one with a fixed constant on $\mathcal B_j$.
+The step-one bound is also fixed, so Theorem~\ref{unit} applies on these same bands. Each high-probability assertion is a limit
+in the scale $j$.
+\end{proof}
+
+For any prescribed $h_j\to\infty$ with $h_j=o(\sqrt{\log D_j})$,
+enlarge $E$ at the outset by all the sets
+$h_j\mathcal B_j=\{h_jd:d\in\mathcal B_j\}$. Their reciprocal
+sums are summable as well. The resulting single signing then has the
+conclusion of Theorem~\ref{jitter} on the bands, while every
+intact progression of step $h_jd$ there still has lead at most
+a constant times $\sqrt{h_jd}$.
+
+One may instead prescribe one entire band $[D,2D)$, with a
+signing depending on $D$ and a bound independent of $D$, because its
+reciprocal sum is uniformly bounded. In either example the
+individual omitted and retained leads can both exceed every
+fixed multiple of the square root of the step. Even on a large
+band this does not require any intact violation there. The
+construction does not give a common square-root bound on all
+steps in one infinite signing.
+
+\section{A conclusion for every infinite signing}
+
+Fix $p_D=o(1)$ with $p_D\log D\to\infty$. For any infinite
+signing at least one of the following holds.
+\begin{enumerate}
+\item There are steps $q\to\infty$ with intact progressions of
+length at most $q$ whose absolute sums divided by $\sqrt q$
+tend to infinity.
+\item At all sufficiently large scales $D$, using the same random
+single-site moves of probability $p_D$ on all rows, with probability
+$1-o(1)$ all but $o(D)$ steps $d\in[D,2D)$ give both oriented
+leads $\gg_x\sqrt{p_D D\log D}$ on the moved rows, each for
+at least $D^{3/2}$ starts below $D^2$.
+\end{enumerate}
+To see this suppose the first assertion fails, so for all steps $q$
+and lengths at most $q$ we have the bound $C\sqrt q$, enlarging
+$C$ for finitely many steps. Runs are bounded by a constant $B$
+since a run of length $q^2$ gives $q$ equal signs at step $q$.
+
+On every interval of length $N$ the Fourier supremum is now
+$O_C(N^{7/8})$. Indeed take $q\le\lceil\sqrt N\rceil$ with
+$\|qt\|\le1/\sqrt N$. If $q\ge N^{1/4}$ put $b=q$,
+otherwise take the least multiple $b$ of $q$ at least $N^{1/4}$.
+Then $b\|bt\|=O(1)$ since in the latter case $b^2/(q\sqrt N)\le4$.
+Split the interval by residues modulo $b$ and each residue row
+into pieces of at most $b$ sites. Summation by parts on each costs
+$O_C(\sqrt b)$, giving $O_C((b+N/b)\sqrt b)=O_C(N^{7/8})$.
+
+In the maximal correlation proof of \cite[Section 2]{masks},
+the summed square bound at a given dyadic size $s$ is now
+$O_C(H^2 s^{3/4})$, giving $O_C(H^{11/4})$ over all scales.
+Hence at $H=D^2$ the mean squared normalized overlap for $D$
+readings is $O_C(D^{-1/2+o(1)})$, by the same divisor count
+and division by $D^2 H^2$ (one factor $D$ for averaging steps and another for normalizing the Gram bound). This applies also to the translated
+start interval. The proof of Theorem~\ref{unit} therefore
+works with this weaker overlap at all but $o(D)$ steps, using
+$\beta=1/2$ since $\beta^2/2<1/2$. The resulting lower count
+$D^{15/8-o(1)}$ suffices. This proves the alternative.
+
+The file \texttt{Repayment.lean} checks ten finite estimates,
+including the conditional mass inequality, truncation bounds
+and the two signs of the lead, including single-site moves. The Fourier, probabilistic and
+asymptotic arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{omit} Dev Pratap Singh,
+\href{Omissions.pdf}{What the omitted signs have to repay},
+companion research draft.
+\bibitem{masks} Dev Pratap Singh,
+\href{Masks.pdf}{Growing patterns along arithmetic progressions},
+companion research draft.
+\bibitem{horizon} Dev Pratap Singh,
+\href{Horizon.pdf}{How long can every progression stay within a square-root bound at positive entropy?},
+companion research draft.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,496 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The entropy cost of testing short progressions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{D_{\rm KL}}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[The entropy cost of short tests]{The entropy cost of testing short progressions}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\begin{abstract}
+Suppose length-$N$ sign words satisfy the square-root progression
+bound through steps $d\le D$ and lengths $l\le d/F$, with $N\ge D^2$.
+We bound the logarithm of their number by
+$O(CN\sqrt{F/\log\log D})$. The proof uses a continuous innovation
+whose correlation is exactly the entropy in natural units.
+A weighted square-sum inequality also controls exceptional steps
+in the positive-entropy lower bound, for every choice of target
+patterns and lengths. For prime steps alone the monotone horizon
+for retaining positive entropy is $p/\log\log\log p$.
+\end{abstract}
+\maketitle
+
+\section{Two estimates}
+
+Use natural logarithms. Write
+\[
+ L(d)=\log(e+\log d),\quad A(d,l)=L(d)+\log(1+d/l),\quad
+ \tau(d)=\sum_{b\mid d}1,\quad \sigma(d)=\sum_{b\mid d} b^{-1/2}.
+\]
+For $0\le p\le1$ let $H(p)=-p\log p-(1-p)\log(1-p)$, by continuity
+at the endpoints.
+
+\begin{theorem}\label{finite}
+Let $D$ be a sufficiently large integer, $N\ge D^2$,
+$1\le F\le L(D)$ and $C\ge1$. If a nonempty family $\mathcal W$ of
+length-$N$ sign words satisfies
+\[
+ \left|\sum_{j=0}^{l-1}x_{b+jd}\right|\le C\sqrt d
+ \qquad(1\le d\le D,\quad 1\le l\le d/F)
+\]
+for every member and every internal progression in this range, then
+\[
+            N^{-1}\log|\mathcal W|\ll C\sqrt{F/L(D)}
+\]
+with an absolute implied constant.
+\end{theorem}
+
+For example with $F=1$ we test only the first $d$ lengths
+at each step. The finite estimate in \cite{horizon} gives
+$O_C(L(D)^{-1/4}\log(2L(D)))$ in this case.
+We remove both the loss in the exponent and the outer logarithm.
+The improved estimate still permits a single surviving word at
+every length.
+
+Here is the second conclusion. Let $X=(X_i)_{i\in\Z}$ be a stationary
+process of signs with entropy rate $h>0$. Put
+$p_i=\PP(X_i=1\mid X_j,\ j<i)$, $a=2\E\min(p_0,1-p_0)>0$.
+Write $Z_i$ for the coupled fair signs from \cite{horizon}.
+For each $d$ choose any $1\le l=l_d\le d$ and any sign pattern
+$w=w_d$ of length $l$. For $0<\gamma<1$ set
+\[
+ I(t)=\log2-H((1+t)/2),\qquad
+ I(t_d)=\min\{\log2,\gamma A(d,l)/l\},\qquad 0<t_d\le1.
+\]
+With $S_d=l^{-1}\sum_{j<l} w_j Z_{jd}$ and
+$\beta_d=\E[S_d\mid S_d\ge t_d]$, write
+\[
+ W_d=\frac{\ind_{\{S_d\ge t_d\}}}{\beta_d\PP(S_d\ge t_d)},\qquad
+ R_d=\frac1l\E\left[ W_d\sum_{j<l} w_j(X_{jd}-\E X_0)\right].
+\]
+\begin{theorem}\label{square}
+For $0<\gamma<\gamma'<1$, uniformly over all the choices,
+\[
+    \sum_{d\ge1}\frac{|R_d-a|^2}
+       {d\{\tau(d)+e^{\gamma' L(d)}\sigma(d)\}}
+                        \ll_{\gamma,\gamma'} 1 .
+\]
+Consequently for any $\eta>0$ the steps where some pattern and
+length have $|R_d-a|>\eta$ have harmonic mass through $D$ at most
+\[
+     O_{\gamma,\gamma',\eta}\left((\log(2D))^{\kappa}\right),
+ \qquad
+ \kappa=\max\{2\sqrt2/3,(2+\gamma')/3\}<1.
+\]
+\end{theorem}
+
+One implication uses only a single repeated sign as the target.
+For a zero-mean process, outside the indicated exceptional set,
+the maximum absolute lead at step $d$ and length $l$ on the support
+of the law is at least $(a-\eta)lt_d$, simultaneously in $1\le l\le d$.
+Indeed the conditional mean of the all-plus sum given the event
+in $W_d$ is $l\beta_d R_d$. For positive entropy one can take
+$\eta<a$ fixed. This quantifies the exceptional set in the lower
+bound of \cite{horizon}.
+
+\section{The square-sum estimate for vectors}
+
+Let $(v_d)_d$ be vectors of a real Hilbert space and put
+$K_{de}=|\langle v_d,v_e\rangle|$. For a list of indices, suppose
+\[
+             \sum_e K_{de}/e\le B_d,\qquad B_d>0 .
+\]
+Then for every vector $c$,
+\begin{equation}\label{gram}
+     \sum_d\frac{|\langle c,v_d\rangle|^2}{dB_d}
+                                     \le\|c\|^2 .
+\end{equation}
+In fact for finitely supported real coefficients $u_d$,
+\[
+ \left\|\sum_d u_d v_d/d\right\|^2
+ \le\sum_{d,e}\frac{(u_d^2+u_e^2) K_{de}}{2de}
+ \le\sum_d u_d^2 B_d/d .
+\]
+Take $u_d=\langle c,v_d\rangle/B_d$ on any finite subset
+and apply Cauchy--Schwarz, then exhaust the list.
+
+We will use two row sums, writing $g=\gcd(d,e)$:
+\begin{align}
+ \sum_{e\ge1}\frac{g}{e}\min(d/e,e/d)&\ll \tau(d),\label{one}\\
+ \sum_{e\ge1}\frac{g^2}{e\sqrt{de}}&\ll \sigma(d).\label{two}
+\end{align}
+For~\eqref{one} use $g\le\sum_{b\mid d,\,b\mid e} b$.
+Each $b\mid d$ contributes at most one on $e\le d$ and
+at most $(d/b)\sum_{j>d/b}j^{-2}\le1$ on $e>d$.
+For~\eqref{two} use $g^2\le\sum_{b\mid d,\,b\mid e} b^2$.
+Each $b$ contributes $O(\sqrt{b/d})$.
+
+\section{A common coordinate description}
+
+Let $U_i$ be independent uniform variables on $(0,1)$.
+In the finite case generate the word successively by setting
+$X_i=1$ if $U_i\le p_i$, $X_i=-1$ otherwise, with $p_i$ the
+conditional probability given the finite past for the chosen
+law of the word. Use extra uniforms outside the word.
+In the stationary case first sample $X$ and then, given the
+whole process, take independent uniforms on $(0,p_i)$ or
+$(p_i,1)$ as indicated by $X_i$. Empty intervals occur only on null
+events. This gives the same relation between $X_i,U_i,p_i$.
+Conditional on the past signs and all earlier uniforms, $U_i$
+is uniform on $(0,1)$, because the earlier draws used only past
+signs and independent randomness. Hence these variables are
+independent and the coupling is stationary. Take $Z_i=1$ if
+$U_i<1/2$ and $Z_i=-1$ otherwise. Then $\E X_i Z_i=a$ in the
+stationary case.
+
+Let $\HH$ be the real $L^2$ space of the product of the uniform
+laws on coordinates indexed by $\Z$. In the stationary case use
+$c=\E[X_0\mid (U_i)_{i\in\Z}]$. In the finite case use
+\[
+           c=\frac1N\sum_{i=0}^{N-1}
+                    \E[X_i\mid (U_{i+j})_{j\in\Z}],
+\]
+where the conditional mean in the $i$th summand is written as a
+function of the reindexed variables, with $U_i$ at zero.
+In either case $\|c\|_2\le1$.
+
+Consider a test $W$ on $l$ independent uniforms. Decompose $W$
+orthogonally by subsets of the $l$ coordinates, using the constant
+and mean-zero spaces at each coordinate. This amounts to expanding
+the product of the coordinate expectations plus their complementary
+projections. In the embedded space $\HH$ distinct index sets give
+orthogonal subspaces. Assume the squared norm of a component depends
+only on the size of its set, every one-coordinate component has
+norm at most $K$, and
+\begin{equation}\label{cost}
+                    \E W^2\le K^2 l\,e^{\gamma' A(d,l)} .
+\end{equation}
+Here $K$ is independent of $d,l$.
+For $0\le j<l$ put the coordinates at $d(i-j)$, $0\le i<l$,
+multiply by $w_j$, and discard the constant and the singleton
+at zero. Average these vectors in $j$ and denote the resulting
+singleton and higher-order parts by $u_d,v_d$.
+
+For grids centred at $j,k$ of steps $d,e$ and lengths $l,l'$,
+the number of common coordinates is $1+B$, including zero.
+Their spacing is $de/g$, so
+\[
+             B\le \min(lg/e,l'g/d).
+\]
+Thus $|\langle u_d,u_e\rangle|\le K^2 g\min(d/e,e/d)$.
+Before averaging, the fraction of squared mass of order $r\ge2$
+on common coordinates in the first grid is at most
+\[
+       \binom{1+B}r/\binom lr\le 4B^2/l^2 ,
+\]
+when $l\ge r$. For $B=0$ it vanishes, and otherwise the probability
+that the first two sampled coordinates are common gives the bound.
+Using the analogous bound in the second grid, Cauchy--Schwarz and
+\eqref{cost} give
+\[
+ |\langle v_d,v_e\rangle|\le 4 K^2
+     \frac{B^2}{\sqrt{ll'}}\,
+     e^{\gamma'(A(d,l)+A(e,l'))/2}
+   \ll K^2\frac{g^2}{\sqrt{de}}\,
+                 e^{\gamma'(L(d)+L(e))/2}.
+\]
+The bound holds after averaging since it is uniform in the centres.
+Here $B^2\le ll'g^2/(de)$ and $(l/d)(1+d/l)^{\gamma'}\le2$.
+Apply~\eqref{gram} to $u_d$ and to $e^{-\gamma'L(d)/2}v_d$
+using~\eqref{one} and~\eqref{two} separately. We conclude that
+\begin{equation}\label{both}
+ \sum_d\frac{|\langle c,u_d+v_d\rangle|^2}{dT_d}\ll K^2,
+ \qquad T_d=\tau(d)+e^{\gamma'L(d)}\sigma(d).
+\end{equation}
+
+For the fair-sign test $W_d$ of Theorem~\ref{square}, the component
+norms are symmetric by the sign changes $Z_i\mapsto w_i Z_i$ in the
+list of readings. Its singleton at position $i$ is exactly $w_i Z_i$,
+by the event symmetry. Estimate~\eqref{cost} is the binomial
+probability estimate of \cite[Section 2]{horizon}. The constant
+component cancels against centring $X$. Stationarity identifies
+the contribution from the singleton at zero as $a$ and the
+remainder as $\langle c,u_d+v_d\rangle$. This proves the
+square-sum assertion of Theorem~\ref{square}.
+
+\section{The weight of the exceptional steps}
+
+For $D\ge3$ put $\lambda=\log D$. We have
+\[
+      \sum_{d\le D}\frac{\sqrt{T_d}}d
+            \ll \lambda^{\sqrt2}+\lambda^{1+\gamma'/2}
+            \ll \lambda^{3\kappa/2}.
+\]
+Indeed $\sum_{d\le D}\sigma(d)/d\ll\lambda$ by interchanging
+sums, so Cauchy--Schwarz handles $\sqrt{\sigma(d)}$. For the other
+term use $s=1+1/\lambda$. By the Euler product, over primes $p$,
+\[
+ \sum_{d\le D}\frac{\sqrt{\tau(d)}}d
+   \le e\prod_p\left(1+\sum_{j\ge1}\sqrt{j+1}\,p^{-js}\right)
+   \ll \left(\sum_{n\ge1} n^{-s}\right)^{\sqrt2}
+   \ll \lambda^{\sqrt2}.
+\]
+Each factor has logarithm at most $\sqrt2 p^{-s}+O(p^{-2s})$,
+and the second-order errors are summable uniformly in $s>1$.
+
+Choose patterns and lengths maximizing the absolute error separately
+at each $d$. On the exceptional set $E$,~\eqref{both} gives
+$\sum_{d\in E}1/(dT_d)\ll_{\gamma,\gamma',\eta}1$. By H\"older,
+\[
+ \sum_{\substack{d\in E\\d\le D}}\frac1d\le
+ \left(\sum_{d\in E}\frac1{dT_d}\right)^{1/3}
+ \left(\sum_{d\le D}\frac{\sqrt{T_d}}d\right)^{2/3}
+                    \ll_{\gamma,\gamma',\eta}\lambda^\kappa .
+\]
+This completes Theorem~\ref{square}.
+
+\section{A score equal to entropy}
+
+Take $X$ uniform on the finite family $\mathcal W$ and use the
+finite coupling above. Set
+\[
+        Y_i=\frac12\log\frac{1-U_i}{U_i},\qquad
+        h=\frac{\log|\mathcal W|}{N}.
+\]
+The variables $Y_i$ have mean zero, are independent, and have
+$\PP(|Y_i|>t)\le2e^{-2t}$ for $t\ge0$. The point of this choice
+is the exact identity
+\[
+ \E[X_iY_i\mid \text{past of }X]
+       =\int_0^{p_i}\log\frac{1-u}u\,du=H(p_i).
+\]
+Thus the singleton coefficient of $c$ tested against $Y_0$ is
+$h$, by the entropy chain rule.
+
+Write $\psi_t(Y)=e^{tY}/\E e^{tY}$. For small $t>0$,
+\[
+ \left\|(\psi_t-1)/t-Y\right\|_2\ll t,\qquad
+                      \E\psi_t^2\le e^{K_0t^2}
+\]
+with absolute constants. Indeed the Taylor error of $e^{tY}$ after
+its linear term is at most $t^2Y^2e^{t|Y|}/2$, of $L^2$ norm
+$O(t^2)$ for $t\le1/4$ by the exponential tail. Normalization costs
+$1+O(t^2)$ and the second estimate follows by expanding around the mean one.
+
+For every integer $\sqrt D\le d\le D$ put
+$l=\lfloor d/F\rfloor$ and $t=c_0\sqrt{L(d)/l}$, with small fixed
+absolute $c_0>0$ chosen so that $K_0c_0^2\le1/2$.
+Here $t\ll L(D)D^{-1/4}$ uniformly, since $F\le L(D)$.
+On each grid use the test
+\[
+               W=\frac{\prod_{i<l}\psi_t(Y_i)-1}{t},
+\]
+with the $Y_i$ indexed locally on that grid. Its constant component
+is zero, $\E|W|\le2/t$, and every singleton component is
+$(\psi_t-1)/t$ with bounded norm. All components of like
+cardinality have equal norm. Also
+\[
+            \E W^2\le t^{-2}e^{K_0lt^2}\ll l e^{L(d)/2},
+\]
+so~\eqref{both} applies with $\gamma'=1/2$ and all-plus targets.
+
+Extend $X$ by zero outside its interval. Write $W_{b,d}$ for this
+test applied to $Y_{b+id}$, $0\le i<l$. Sum over all integer
+starts and set
+\[
+ R'_d=\frac1{Nl}\sum_b\E\left[W_{b,d}\sum_{j<l} X_{b+jd}\right].
+\]
+There are at most $N+ld\le2N$ nonzero summands. Every clipped
+progression has the required bound since its length is at most
+$l$. Thus
+\[
+                  |R'_d|\le\frac{4C\sqrt d}{lt}
+                                      \ll C\sqrt{F/L(D)} .
+\]
+On the other hand, in the term with index $j$ reindex $b+jd=i$.
+All $N$ values of $i$ in the word occur exactly once for this $j$.
+The input of $W$ is now on the grid centred at $j$ relative to $i$.
+Thus $R'_d=h+O(t)+\langle c,u_d+v_d\rangle$, using the
+$L^2$ approximation for the singleton at zero and $\|c\|_2\le1$.
+
+Finally H\"older as above and $\sum_{\sqrt D\le d\le D}1/d\gg\lambda$
+give
+\[
+                \sum_{\sqrt D\le d\le D}\frac1{dT_d}
+                          \gg\lambda^{3-2\sqrt2}
+                    \qquad(\gamma'=1/2).
+\]
+The exponent is positive. By~\eqref{both} some step in this range
+has $|\langle c,u_d+v_d\rangle|\ll\lambda^{\sqrt2-3/2}$.
+The latter and the $O(t)$ term are $o(1/\sqrt{L(D)})$.
+The estimate for $R'_d$ proves Theorem~\ref{finite}.
+
+
+\section{Which lengths can be tested at prime steps?}
+
+The same argument gives an exact criterion for sparse sets of
+steps of bounded divisor count. In particular the monotone threshold
+changes by one logarithm when only prime steps are tested.
+
+\begin{theorem}\label{primes}
+Let $E\subseteq\N$ and prescribe integers $1\le l_d\le d$ on $E$.
+Consider the requirement
+\[
+         D_x(d,l)\le C\sqrt d\qquad(d\in E,\ 1\le l\le l_d)
+\]
+for every signing in some positive-entropy subshift, with a free
+finite constant $C$. Write $D_x(d,l)$ for the largest absolute
+sum on a progression of step $d$ with $l$ terms.
+\begin{enumerate}
+ \item A sufficient condition is that, for some $B>0$,
+ \begin{equation}\label{series}
+                 \sum_{d\in E}d^{-1}\exp(-Bd/l_d)<\infty .
+ \end{equation}
+ In that case the entropy can be made arbitrarily close to $\log2$.
+ \item A necessary condition, even if only the exact lengths $l_d$
+ are tested, is that for some $B>0$,
+ \[
+        \sum_{d\in E}
+         \frac1{d\{\tau(d)+\sigma(d)\exp(Bd/l_d)\}}<\infty.
+ \]
+ Hence~\eqref{series} is exact when $\sup_{d\in E}\tau(d)<\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Necessity]
+For the exact-length assertion take a stationary positive-entropy
+law $X$ on the subshift, as in \cite{horizon}, and let $h>0$ be
+its entropy rate. The continuous uniform coupling and the entropy
+score above give $\E X_0 Y_0=h$. Increase $C$ to at least one.
+At each $d\in E$ use $l=l_d$ and
+\[
+                          t=\frac{8C\sqrt d}{hl}.
+\]
+Ignore steps for which $t$ exceeds a sufficiently small fixed
+$t_0=t_0(h)>0$. Their contribution to the necessary series is
+finite for any $B>0$, since then $d/l\gg_{C,h}\sqrt d$.
+
+With the product test $W$ of the preceding section we have
+\[
+       \E W^2\ll l\exp(Bd/l),\qquad B=64K_0C^2/h^2 ,
+\]
+since $t^{-2}\le l$. Its singleton at zero contributes
+$h+O(t)$, at least $3h/4$ on taking $t_0$ small. Yet
+$l^{-1}|\E[W\sum_{j<l}X_{jd}]|\le2C\sqrt d/(lt)=h/4$,
+where the uniforms in $W$ are on that progression.
+Thus $|\langle c,u_d+v_d\rangle|\ge h/2$ at every retained step.
+In the proof of~\eqref{both} scale $v_d$ by $\exp(-Bd/(2l_d))$
+instead. The same row sum~\eqref{two} applies, since
+$B_{\rm int}^2/\sqrt{ll'}\le g^2/\sqrt{de}$ for the intersection
+count $1+B_{\rm int}$. The new weight is
+$\tau(d)+\sigma(d)\exp(Bd/l_d)$. This proves necessity.
+\end{proof}
+
+\begin{proof}[Sufficiency]
+Use the finite convex rounding criterion of
+\cite[Section 5]{price}, with $P=0$, $T=I$ and
+$Q=(c_6/(2m))I$, writing $I$ for the identity. Here $c_6$ is
+the small absolute constant of that criterion and $m$ is any
+large fixed block parameter. We give the details of the test budget.
+For multiples $N$ of $m$, a family of rows $b$ on $\R^N$ with
+\[
+     \sum_b b_i^2 \exp\!\left(-\frac{c_6}{16m\|b\|_2^2}\right)
+                       \le\frac{c_6}{2m}
+                  \quad (0\le i<N)
+\]
+gives at least $2^N\exp(-C_5N/m)$ distinct sign words $x$ with
+$|b\cdot x|\le1$ for every row. Zero rows are omitted.
+Indeed the energy constraint is automatic, and
+$\Sigma=Q^{-1}=(2m/c_6)I$ gives this column condition.
+The bias in the rounding proof is zero.
+
+For $d\in E$ with $d\le N$ and each power of two $s\le l_d$,
+test sums of full aligned blocks of $s$ sites on each residue row.
+At this fixed $d,s$ every input coordinate occurs at most once.
+Normalize each indicator by
+\[
+                 K\sqrt d\,(s/l_d)^{1/4}.
+\]
+Its squared norm is $\sqrt{s l_d}/(K^2d)$. The total cost per
+column is thus at most
+\[
+ \frac1{K^2}\sum_{d\in E}\frac1d
+    \sum_{\substack{s=2^j\le l_d\\ j\ge0}}
+       \sqrt{l_d/s}\,
+       \exp\!\left(-\frac{c_6K^2}{16m}
+                       \frac d{l_d}\sqrt{l_d/s}\right).
+\]
+Choose $K$ so that $c_6K^2/(16m)\ge B+1$.
+Since $d/l_d\ge1$, the inner sum is
+$O(\exp(-Bd/l_d))$ by geometric growth of the square-root factors.
+By~\eqref{series}, enlarging $K$ puts the total within budget.
+Every interval of length at most $l_d$ is a union of aligned
+blocks with at most two per scale. Their thresholds sum to
+$O(K\sqrt d)$, again by geometric summation.
+Steps exceeding the word length test only singletons. The limit using random origins as in \cite{horizon}
+has entropy at least $\log2-C_5/m$. Taking $m$ sufficiently
+large proves the assertion.
+\end{proof}
+
+\begin{corollary}
+Suppose only prime steps are tested. Let $F:\N\to[1,\infty)$
+be nondecreasing and require the square-root bound through lengths
+$p/F(p)$ at every prime $p$. A positive-entropy subshift exists
+for some finite multiplier if and only if
+\[
+                  F(p)\gg\log(e+\log(e+\log p))
+                            \qquad(p\ {\rm prime}).
+\]
+\end{corollary}
+\begin{proof}
+Omit empty tests and take $l_p=\lfloor p/F(p)\rfloor$.
+Then $F(p)\le p/l_p\le2F(p)$.
+We use $\sum_{p\le X}1/p\asymp\log\log X$ for large $X$.
+For completeness the lower estimate follows by comparing
+$\sum_{n\le X}1/n$ with the Euler product over primes up to $X$.
+For the upper estimate the bound
+$\sum_{p\le X}1/p\ll\log(e+\log X)$ suffices and follows from
+$1/p\le e p^{-1-1/\log X}$ and the logarithm of the zeta series.
+If the displayed lower bound holds, choose $B$ large in
+\eqref{series} so that the exponential is at most $(e+L(p))^{-2}$,
+and sum on dyadic ranges of $L(p)$.
+Otherwise there is a sequence of prime cutoffs $X$ on which
+$F(X)=o(\log(e+L(X)))$. On $\max(2,F(X))\le p\le X$ every
+test is nonempty. The reciprocal sum there is $\gg L(X)$ by
+the preceding estimates. The exponential is at least
+$\exp(-2BF(X))=L(X)^{-o(1)}$ for every fixed $B$.
+Thus the series is unbounded for every $B$, contradicting
+necessity.
+\end{proof}
+
+The accompanying \texttt{Price.lean} checks finite algebraic
+steps of the weighted norm argument and the exact integral for
+the entropy score. The tail estimates, couplings and passage
+to arbitrarily many steps are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{horizon} Dev Pratap Singh,
+\href{Horizon.pdf}{How long can every progression stay within a square-root bound at positive entropy?},
+companion research draft.
+\bibitem{price} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/EntropyPrice.pdf}
+{The price of entropy near its maximum in progression discrepancy},
+Sections 3--5.
+\end{thebibliography}
+\end{document}

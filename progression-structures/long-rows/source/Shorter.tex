@@ -1,0 +1,491 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Linear forecasts on shorter words}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Shorter words]{Linear forecasts on shorter words}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\err}{\mathcal E}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\begin{abstract}
+We reduce the observation length in two tests on arithmetic
+progressions. At steps of order $D$, histories of length
+$D^{2/3-\epsilon}$ give negligible mean squared gain to a linear
+forecaster even on a word of length $D^{8/3}$, with no bound on the
+coefficients. For histories of length $D^{1-\epsilon}$ and a large
+coefficient budget, the length of the word need only exceed the span
+of the progression by a factor tending to infinity.
+The unrestricted proof matches a factorial in the finite
+differences of a weight to a reciprocal factorial coming from
+the roots of the forecasting polynomial.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let $x_0,\ldots,x_{N-1}$ be signs. For fixed $C\ge1$, suppose
+every internal progression of positive step $d$ has absolute sum
+at most $C\sqrt d$. Fix an integer $D$ tending to infinity.
+At a step $D\le d<2D$ and with $m$ past signs, consider
+\[
+    \err(d,m;c,b)=\frac1{N-md}\sum_{a=0}^{N-md-1}
+       \left|x_{a+md}+\sum_{j<m} c_j x_{a+jd}-b_{a\bmod d}\right|^2 .
+\]
+We want a lower bound on the best error, allowing arbitrary complex
+coefficients $c$ and intercepts $b$, even chosen after seeing the
+word and step. The same $c$ must work for every start.
+
+\begin{theorem}\label{main}
+Fix $0<\alpha<1$, and put $M=\lfloor D^\alpha\rfloor$.
+In either of the following cases, outside $o(D)$ steps the minimum
+of $\err(d,m;c,b)$ is $1-o(1)$ simultaneously for $1\le m\le M$.
+\begin{enumerate}
+\item If $N/(DM)\to\infty$, one can allow every predictor with
+\[
+                \sum_{j<m}|c_j|^2\le\exp(D^{(1-\alpha)/4}).
+\]
+For $\alpha<1/3$ the restriction on the coefficients can be dropped.
+\item If $\alpha<2/3$ and $N\ge D^s$ for a fixed
+$s>\max(1+3\alpha/2,4\alpha)$, there is no restriction on coefficients.
+\end{enumerate}
+Both results are uniform over the word, with the length condition
+in part one understood along any prescribed sequence of lengths.
+\end{theorem}
+
+For example in part two any fixed $\alpha<2/3$ permits
+$N\ge D^{8/3}$. The earlier estimates of \cite{forecast}
+used $N\ge D^{15}$ for both assertions at the corresponding
+exponents. The longer word in part two accommodates the possibility
+of nearly singular linear relations. The question of an unbounded
+discrepancy ratio remains open.
+
+\section{A common bound on all subintervals}
+
+Write $x=0$ off the word. For an integer $u$ put
+\[
+     P_N(u)=\max_I\left|\sum_{a\in I}x_a x_{a+u}\right|
+\]
+over intervals of sites. For $Y\ge1$,
+\begin{equation}\label{partial}
+     \sum_{|u|\le Y}P_N(u)^2\ll_C N^2\sqrt Y.
+\end{equation}
+Indeed the maximal correlation estimate in \cite[Section 2]{masks}
+gives this for $Y\ge N$ by padding to a comparable length in its proof.
+For $Y<N$, split the starts into intervals of length $\lceil Y\rceil$
+and a possible shorter remainder. Enlarge each interval on both
+sides by $\lceil Y\rceil$ sites, clipping at the ends of the word,
+so all relevant pairs starting in that interval are included.
+The local maximal correlation sequence has $\ell^2$ norm
+$O_C(Y^{5/4})$. Sum over $O(N/Y)$ intervals by the triangle
+inequality. This proves~\eqref{partial}.
+As a consequence, for any $T\ge1$,
+\begin{equation}\label{product}
+       \E_d\sum_{1\le h\le T}(P_N(dh)/N)^2
+                           \ll_{C,\eta}(DT)^\eta\sqrt{T/D}
+\end{equation}
+for each $\eta>0$. Here $d$ is uniform on $[D,2D)\cap\N$.
+Use~\eqref{partial} at $2DT$ and the elementary divisor bound on
+the number of representations of each $dh$.
+
+\section{A triangular operation on actual columns}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part one]
+Write $n=2M$, $B=N-4MD$, so $B\sim N$ and all $n$ readings are
+available at every start $0\le a<B$. Take the $n$ columns
+$X_j=(x_{a+jd})_{0\le a<B}$, using the inner product normalized
+by $B$. Their Gram matrix $G$ satisfies
+\[
+     n^{-1}\|G-I\|_{\mathrm F}^2
+                         \le 2\sum_{1\le h<n}(P_N(hd)/B)^2.
+\]
+The diagonal is one. The norm is Frobenius.
+Put $\epsilon=1-\alpha$. Taking $T=n$ and $\eta=\epsilon/24$
+in~\eqref{product} gives
+$n^{-1}\|G-I\|_{\mathrm F}^2\le D^{-\epsilon/3}$
+outside $o(D)$ steps.
+
+Project the columns off the functions of $a\bmod d$.
+Let $G'$ be the new Gram matrix and $E=G-G'$, a positive
+semidefinite matrix. For each $j$, its diagonal entry is the
+squared norm of the removed piece. Each residue contains at
+least $B/(2d)$ starts for large $D$. Expanding the squares of
+the sums over residues and using the maximal bound for the
+off-diagonal terms gives
+\[
+ E_{jj}\le\frac{2d}{B^2}\left(B+
+                 2\sum_{h\le B/d}P_N(hd)\right).
+\]
+By Cauchy--Schwarz and~\eqref{product} at $T=N/D$,
+\begin{equation}\label{centering}
+    \E_d\max_j E_{jj}\ll_{C,\eta}
+           D/N + N^{-1/4+\eta}
+              \qquad(\eta>0).
+\end{equation}
+Indeed the off-diagonal cost is bounded in expectation by
+$O_{C,\eta}((D/N)\sqrt{N/D}\,N^{1/4+\eta}/\sqrt D)$.
+
+For $\alpha<1/3$, the expected squared Frobenius distance of
+$G$ from $I$ is $o(1)$ by~\eqref{product}, since
+$M\sqrt{M/D}=o(1)$ with a power saving. Also
+$\E_d\tr E=o(1)$ by~\eqref{centering} with sufficiently small
+$\eta$, since $MD/N=o(1)$ and $\alpha<(1+\alpha)/4$.
+Hence $G'\ge(1-o(1))I$ outside $o(D)$ steps. The squared error
+on the $B$ starts, even after optimizing the intercept, is at
+least $1-o(1)$ since the coefficient of the target is one.
+Multiplying by $B/(N-md)=1-o(1)$ proves the claim in this case.
+
+Let $\alpha\ge1/3$. By~\eqref{centering}, outside $o(D)$ steps,
+$\tr E/n\le D^{-\epsilon/3}$, since
+$\alpha, (1+\alpha)/4>\epsilon/3$.
+On the same steps all but $O(nD^{-\epsilon/3})$ eigenvalues
+of $G'$ are at least $1/2$. Indeed $G$ has at most
+$16n D^{-\epsilon/3}$ eigenvalues below $3/4$ and $E$ has at
+most $4nD^{-\epsilon/3}$ above $1/4$. Intersect the two good
+subspaces. Moreover the sum of the absolute deviations of the
+eigenvalues of $G'$ from one is $o(n)$ by the trace norm
+triangle inequality and $\|G-I\|_{\rm tr}\le\sqrt n\|G-I\|_{\rm F}$.
+For $\tau=\exp(-2D^{\epsilon/4})$ it follows that
+\[
+                    \log\det(G'+\tau I)\ge-o(n).
+\]
+Each exceptional eigenvalue costs at most $2D^{\epsilon/4}$
+in negative logarithm, and on the rest use
+$\log v\ge -2|1-v|$ for $v\ge 1/2$.
+
+Fix the predictor of length $m\le M$. Leave the first $M$
+projected columns unchanged. For $M\le i<n$ replace the projected
+column at $i$ by the projection of
+\[
+                       X_i+\sum_{j<m} c_j X_{i-m+j}.
+\]
+The transformation is triangular with diagonal one. On these last
+$M$ columns its squared norms are at most
+$(N-md)\err(d,m;c,b)/B$, because the starts translate by
+$(i-m)d$, and the translated intercept is still a function
+of $a\bmod d$. Apply the same congruence to $G'+\tau I$.
+Hadamard gives
+\[
+ \det(G'+\tau I)\le(1+\tau)^M
+        \left(\frac{N-md}B\err(d,m;c,b)
+                    +\tau\left(1+\sum_{j<m}|c_j|^2\right)\right)^M .
+\]
+The added term is $o(1)$ under the budget. Taking $M$th roots
+proves the first assertion.
+\end{proof}
+
+\section{Stability of the energy estimate}
+
+We prepare the argument for the unrestricted coefficients in part two.
+Write $e(t)=\exp(2\pi i t)$ on $\T=\R/\Z$ and
+\[
+   I(\sigma)=\sum_{h\ge1}\frac{|\widehat\sigma(h)|^2}{h}
+     =\iint -\log|e(t)-e(u)|\,d\sigma(t)\,d\sigma(u)
+\]
+for a finite positive measure, as in \cite[Section 2]{forecast}.
+Thus $\sqrt I$ satisfies a triangle inequality on measures of
+finite energy by the Fourier formula.
+
+Suppose $\mu$ is a circle probability, allowed to depend on $D,N$
+but fixed across steps, with
+$\mu(J)\ll_C |J|^{1/2}$ on arcs. Write $\mu_d$ for the image by
+$t\mapsto dt\bmod1$. We use two estimates from
+\cite[Sections 2--4]{forecast}. For $0<\delta<1/3$ and outside
+$o(D)$ steps, a probability $\nu$ exists with
+\begin{equation}\label{transport}
+       \nu\le (1+o(1))\mu_d,\qquad I(\nu)\ll_\delta D^{-2/3+\delta}.
+\end{equation}
+This is the low-frequency cancellation there, which uses only the
+arc bound. For any probability $\rho$ of finite energy and any
+monic polynomial $P$ of degree $m$ the transport inequality gives
+\[
+           \int|P(e(t))|^2\,d\rho(t)\ge\exp(-4mI(\rho)).
+\]
+
+\begin{lemma}\label{loss}
+Take $\alpha<2/3$ and $\delta<2/3-\alpha$ in~\eqref{transport}.
+For any fixed $\kappa>0$, any positive $\lambda\le\mu_d$ of
+mass at least $1-D^{-\alpha/2-\kappa}$ and any monic $P$ of
+degree $m\le M$, one has
+\[
+                     \int|P(e(t))|^2\,d\lambda(t)\ge1-o(1).
+\]
+\end{lemma}
+\begin{proof}
+Apply the density $d\nu/d\mu_d$ also to $\lambda$, getting a
+submeasure $\nu'$ of $\nu$ with missing mass
+$u\le2D^{-\alpha/2-\kappa}$. For $\sigma=\nu-\nu'$ we have
+$\sigma(J)\ll_C\sqrt{D|J|}$ on arcs, by summing the original
+bound on the $d$ preimage arcs. If $u>0$, integrate the positive
+part of the logarithm by layers to get
+\[
+     I(\sigma)\le u\int_0^\infty\min(u,O_C(\sqrt D e^{-t/2}))\,dt
+                        \ll_C u^2\log(2D/u).
+\]
+Indeed each chordal ball of radius $e^{-t}$ fits in an arc of
+length $O(e^{-t})$. This cost is $o(1/M)$, and the same is true
+for $I(\nu)$ by the choice of $\delta$. The triangle inequality
+gives $I(\nu'/(1-u))=o(1/M)$. Since $\nu'/(1-u)\le(1+o(1))\lambda$,
+the transport inequality proves the lemma.
+\end{proof}
+
+\section{Local bounds for the Fourier transforms of weighted signs}
+
+Choose $\beta$ with
+\[
+        \max(3\alpha/2,4\alpha-1)<\beta<s-1,
+        \qquad T=\lceil D^\beta\rceil.
+\]
+Use the normalized Fourier transform
+$\widehat f(t)=N^{-1/2}\sum_a f_a e(-at)$.
+For any weight sequence $v$ with supremum at most one and
+total variation $\sum_{a\in\Z}|v_{a+1}-v_a|\le2$, put
+\[
+       \rho_{v,d}=(t\mapsto dt\bmod1)_*
+                            (|\widehat{vx}(t)|^2dt).
+\]
+These measures need not have total mass one. Denote arc distance
+by $\|\cdot\|$ and write $E^+$ for the $1/T$ neighbourhood of
+a Borel subset $E$ of the circle.
+
+\begin{lemma}\label{local}
+For every $\eta>0$, outside $o(D)$ steps simultaneously for all
+such $v$ and $E$,
+\begin{equation}\label{loc}
+ \rho_{v,d}(E)\ll |E^+|+D^\eta(T/D)^{1/4}|E^+|^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $1\le h\le T$, summation by parts gives
+$|\widehat\rho_{v,d}(h)|\le5 P_N(dh)/N$ since the product of
+$v$ and a translated conjugate has variation at most four.
+Thus by~\eqref{product} and Markov, outside $o(D)$ steps the
+sum of squares over these frequencies is
+$O(D^{2\eta}\sqrt{T/D})$ uniformly in $v$.
+Here we use~\eqref{product} with an exponent smaller than
+$\eta/(1+\beta)$.
+Convolve the indicator of $E^+$ with the Fej\'er kernel of order $T$.
+The result is nonnegative and bounded below by an absolute
+positive constant throughout $E$, by the kernel mass within
+distance $1/(2T)$ of zero. Integrate against $\rho_{v,d}$.
+Frequency zero costs at most $|E^+|$. Apply Cauchy--Schwarz
+and Parseval to the other frequencies to get~\eqref{loc}.
+\end{proof}
+
+Fix small $\zeta,\eta,\kappa>0$ such that
+\begin{align}
+    \alpha+\zeta-\beta &< -\alpha/2-5\kappa,\label{a}\\
+    \eta+(\beta-1)/4+(\alpha+\zeta-\beta)/2
+                       &< -\alpha/2-5\kappa .\label{b}
+\end{align}
+These are possible by the two strict lower bounds on $\beta$.
+They can be decreased below as needed. For a monic polynomial
+$P(z)=\prod_{i=1}^m(z-\gamma_i)$ with $1\le m\le M$ define
+\[
+      A(u)=\sum_{i=1}^m\min(T,|e(u)-\gamma_i|^{-1}),
+      \qquad E_j=\{u:A(u)\ge2^{-j}T\}\qquad(j\ge0),
+\]
+using the value $T$ at a pole. Put $s_0=D^{\alpha+\zeta}/T$
+and $E_*=\{u:|e(u)-1|<s_0\}$. Then
+\begin{equation}\label{shell}
+             \rho_{v,d}(E_j\cup E_*)\ll 2^jD^{-\alpha/2-5\kappa}.
+\end{equation}
+Each capped reciprocal has integral $O(\log(2T))$, by the arc
+bound $O(r)$ on the length inside any disc of radius $r$.
+On moving by at most $1/T$ each term decreases by a factor at
+most $1+2\pi$, by the triangle inequality. Thus
+$|E_j^+|\ll2^j m\log(2T)/T$ by Markov. Also $|E_*^+|\ll s_0$.
+Apply~\eqref{loc} with~\eqref{a}--\eqref{b}. This handles all
+choices of roots, including repeated roots.
+
+\section{A weight adapted to the factorial}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part two]
+Put $Q=\lceil D^{\alpha+\zeta/2}\rceil$,
+$L=\lceil100DT\rceil$ and $L_i=\lceil L/i\rceil$ for
+$1\le i\le Q$. We have
+\[
+          Q\ge M,\qquad
+          U=\sum_{i=1}^Q L_i\le L(1+\log Q)+Q=o(N).
+\]
+Take $w$ to be the convolution on $\Z$ of the indicator of
+$[0,N-2MD-U)$ with the $Q$ uniform probabilities on
+$[0,L_i)\cap\Z$. This one weight works for every step and predictor
+under consideration. It takes values in $[0,1]$, is supported on the
+permitted starts and equals one on $N-o(N)$ sites.
+
+Write $(Sx)_a=x_{a+d}$ and $\Delta=S^{-1}-1$.
+For $0\le l\le Q$ put
+\[
+              \Delta^l w=(2d/L)^l\,l!\,v_l.
+\]
+Each $v_l$ has sup norm at most one and total variation at most two.
+Indeed assign one difference to each of the first $l$ uniform
+probabilities. The $i$th differentiated factor has $\ell^1$ norm
+at most $2d/L_i\le2di/L$. For the variation, take an additional
+unit difference of the original indicator, whose $\ell^1$ norm
+is two. This proves both assertions, including the case $v_0=w$.
+
+Use $\mu=|\widehat{wx}|^2dt$ normalized to total mass one in
+Lemma~\ref{loss}. Its unnormalized mass tends to one by Parseval.
+The arc estimate required there holds for this choice. In fact every
+progression sum for $wx$ has magnitude at most $3C\sqrt d$ by
+summation by parts using the variation bound, so Section 3 of
+\cite{forecast} applies. Take $d$ good for both lemmas. All
+subsequent estimates are simultaneous over the predictors.
+
+Fix a monic $P$ as above. Take the optimal intercepts $b_a$ for its
+coefficients, extended periodically of period $d$. Write
+$r=P(S)x-b$ and $z=e(dt)$. On the set
+$\mathcal G=\{t:dt\bmod1\notin E_0\cup E_*\}$ the polynomial is
+nonzero. Put $F(t)=\widehat{wr}(t)/P(z)$ there.
+In the transform of $wP(S)x$ the weight at site $a$ of $x$
+is $(P(z S^{-1})w)_a$. Use
+\[
+   \frac{P(z S^{-1})}{P(z)}
+      =\prod_{i=1}^m\left(1+\frac{z}{z-\gamma_i}\Delta\right).
+\]
+On $\mathcal G$ the reciprocals defining $A(dt)$ are not truncated.
+The modulus of the coefficient of $\Delta^l$ is at most
+$A(dt)^l/l!$, by expanding the power and counting all orderings
+of distinct indices. This cancels the factorial in the estimate
+of the finite difference.
+
+For $j\ge0$, on the part of $\mathcal G$ with $dt\bmod1$
+in $E_{j+1}\setminus E_j$, the $l$th term after division,
+$l\ge1$, has $L^2$ norm at most
+\[
+ (2dT/L)^l 2^{-jl}\sqrt{\rho_{v_l,d}(E_{j+1})}
+       \ll (1/25)^l 2^{-j(l-1/2)} D^{-\alpha/4-5\kappa/2}
+\]
+by~\eqref{shell}. Since $A>0$, the shells cover $\mathcal G$.
+Summing over $j,l$ costs $O(D^{-\alpha/4-5\kappa/2})$.
+
+For the intercepts use
+$\Delta^Q(wb)=b\Delta^Qw$. By the formula for the best
+intercepts as averages, $\sup_a|b_a|\le\prod_i(1+|\gamma_i|)$.
+As all $|z-\gamma_i|>1/T$ on $\mathcal G$ and $|z-1|\ge s_0$,
+Parseval gives
+\[
+ \left\|\frac{\widehat{wb}}{P(z)}\right\|_{L^2(\mathcal G)}
+       \le \sqrt2(1+2T)^m\left(\frac{2dQ}{Ls_0}\right)^Q .
+\]
+Here $\Delta^Q w$ is supported on at most $N+Qd\le2N$ sites
+and $Q!\le Q^Q$. The expression tends to zero faster than
+every negative power of $D$, since $2dQ/(Ls_0)\ll D^{-\zeta/2}$
+and $Q/M\to\infty$.
+
+The unshifted term of the polynomial factorization is
+$\widehat{wx}$. We have proved
+\[
+ \int_{\mathcal G}|F-\widehat{wx}|^2\,dt
+                              \ll D^{-\alpha/2-5\kappa}.
+\]
+Remove from $\mathcal G$ the set where
+$|F-\widehat{wx}|>D^{-\kappa}|\widehat{wx}|$.
+Together with the initially excluded set the total removed
+$\mu$-mass is $O(D^{-\alpha/2-3\kappa})$ by~\eqref{shell}
+at $j=0$ and the last estimate. Push the remaining part of
+$\mu$ forward under $t\mapsto dt\bmod1$, obtaining a
+submeasure $\lambda$ as in Lemma~\ref{loss}. Consequently
+\[
+  \err(d,m;c,b)
+     \ge \int |\widehat{wr}|^2\,dt
+     \ge (1-o(1))\int|P(e(u))|^2\,d\lambda(u)
+     \ge 1-o(1).
+\]
+This proves the assertion for the best intercepts and hence for
+all intercepts, completing the proof.
+\end{proof}
+
+The file \texttt{Shorter.lean} checks the factorial cancellation
+and selected inequalities. The analytic proofs remain written,
+and no frequency estimate for long sign patterns follows here.
+
+
+\section{A history approaching the step}
+
+There is also an explicit choice with exponent tending to one.
+Keep the notation of Theorem~\ref{main} and suppose $N\ge D^2$.
+Write $u=\log D/\log\log D$.
+
+\begin{corollary}
+The conclusion on the minimum squared error holds simultaneously
+through
+\[
+        M=\lfloor D\exp(-6u)\rfloor,
+          \qquad \sum_{j<m}|c_j|^2\le \exp(\exp u)
+\]
+outside $o(D)$ steps. If we sample only the primes in
+$[D,2D)$, then for any positive integer $M=o(D/(\log D)^4)$
+and fixed $A>0$, the conclusion holds through $M$ for squared
+coefficient norm at most $D^A$, outside a vanishing fraction
+of the tested primes.
+\end{corollary}
+
+\begin{proof}
+As in Section 3, take $n=2M$ columns and $B=N-4MD\sim N$ starts.
+This time each column mean on any residue class is
+$O_C(d^{3/2}/B)$, by the cap on that row. Hence
+$\tr E/n\ll_C D^{-1}$. In~\eqref{product} retain the actual
+maximum multiplicity $H$ of the products $dh$, $h\le 2M$.
+If $P$ is the number of tested steps,~\eqref{partial} gives
+\[
+   \E_d n^{-1}\|G-I\|_{\rm F}^2
+                 \ll_C (D/P)H\sqrt{M/D}.
+\]
+For all steps, $P=D$ and $H\le\exp((2\log 2+o(1))u)$.
+Indeed in the divisor count for an integer at most $4D^2$,
+primes through $\log D/(\log\log D)^3$ contribute
+$\exp(o(u))$, since every exponent is $O(\log D)$.
+The larger primes occur with total multiplicity at most
+$(2+o(1))u$, and an exponent $v$ contributes at most $2^v$.
+The last displayed expectation is therefore
+$o(\exp(-3u/2))$. Outside $o(D)$ steps use the bound
+$\exp(-5u/4)$ and take $\tau=\exp(-2\exp u)$.
+
+For the prime list, $P\gg D/\log D$ by the prime number theorem
+and $H=1$ eventually, since $2M<D$. The expectation is
+$o(1/\log D)$, so the same little-oh bound holds off a vanishing
+fraction by Markov's inequality with a sufficiently slowly
+increasing loss. Take $\tau=D^{-A-1}$. In both cases the fraction
+of eigenvalues below $1/2$ after centring, multiplied by
+$|\log\tau|$, tends to zero by the subspace comparison of
+Section 3. The other eigenvalues again cost $o(n)$ in total
+negative logarithm. The triangular operation there finishes the
+argument since the regularization charge tends to zero.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{forecast} Dev Pratap Singh,
+\href{Forecast.pdf}{How many past signs can a linear forecast use?},
+companion research draft.
+\bibitem{masks} Dev Pratap Singh,
+\href{Masks.pdf}{Growing patterns along arithmetic progressions},
+companion research draft.
+\end{thebibliography}
+\end{document}

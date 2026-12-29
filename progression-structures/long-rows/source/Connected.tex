@@ -1,0 +1,578 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Connected correlations on a single progression}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Connected correlations]{Connected correlations on a single progression}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\cum}{\operatorname{cum}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\begin{document}
+\begin{abstract}
+Suppose all internal progression sums in a long sign word are bounded
+by $C\sqrt d$ at step $d$. At a positive fraction of steps of order
+$D$, the row of length $\lfloor D/2\rfloor$ has large negative
+sums of joint cumulants over distinct sites, each paired with a
+large positive sum at a nearby order. The orders can grow
+up to a constant times $\log^2 D$. The only randomness is a uniform
+starting position, with the step fixed. The proof locates a zero
+of a moment generating function and removes every contribution
+from repeated sites. The removal uses the small covariance norm
+of a typical row and a forest on the factors in a derivative of a
+logarithm. The tests persist over whole intervals of lengths.
+We also give a signed test on rows of order $D/\log D$.
+\end{abstract}
+\maketitle
+
+\section{A test at growing orders}
+
+Write $x_0,\ldots,x_{H-1}$ for signs, $H\ge D^2$,
+with $D$ a large integer. Assume $C\ge1$ and
+\begin{equation}\label{cap}
+ \left|\sum_{j<l} x_{a+jd}\right|\le C\sqrt d
+\end{equation}
+for all internal progressions with $1\le d\le D$.
+For a fixed step $d$ let
+\[
+       Y_i=x_{(A+id)\bmod H},\quad 1\le i\le m,
+            \qquad U=m^{-1/2}\sum_{i=1}^m Y_i ,
+\]
+with $A$ uniform modulo $H$. For random variables $Z_1,\ldots,Z_k$
+their joint cumulant is the derivative in each variable once at zero
+of $\log\E\exp(\sum_j t_jZ_j)$. Write $\kappa_k(U)$ for the
+cumulant of $k$ copies of $U$ and put
+\[
+ T_k(d,m)=m^{-k/2}\!
+  \sum_{\substack{1\le i_1,\ldots,i_k\le m\\\text{pairwise distinct}}}
+            \cum(Y_{i_1},\ldots,Y_{i_k}).
+\]
+The sum is ordered. For example the fourth joint cumulant is the
+expectation of the product of the centred variables minus the three
+products of pair covariances. Large ordinary moments can come entirely
+from lower-order correlations. Cumulants separate these contributions.
+
+\begin{theorem}\label{main}
+There are positive constants $c,\alpha,A_0$ and positive integers
+$L,P,n_0$, depending only on $C$, with the following property.
+For all sufficiently large $D$, take $m=\lfloor D/2\rfloor$.
+At least $cD$ distinct steps $cD\le d<D$ satisfy, simultaneously
+for every integer $n_0\le n\le\alpha(\log D)^2$, the estimate
+\begin{equation}\label{negative}
+              T_k(d,m)\le -(k-1)!\,A_0^{-k}
+               \qquad\text{for some } k\in\{2n,4n,\ldots,2Ln\}.
+\end{equation}
+For that $k$ there is an even $k'\ge4$ with
+$0<|k'-k|\le 2P$ and
+\[
+                     T_{k'}(d,m)\ge(k'-1)!\,A_0^{-k'} .
+\]
+\end{theorem}
+
+Thus there is a positive density of orders on this growing range
+at each of the selected steps, since any given $k$ is used by
+at most $L$ values of $n$. Dividing by the number of ordered tuples,
+at least one joint cumulant at each such order is at most
+$-(k-1)!/(A_0\sqrt m)^k$.
+
+\begin{theorem}\label{short}
+For a sufficiently large constant $K=K(C)$ take
+$m=\lceil KD/\log D\rceil$. There are $c',A_1>0$ depending on
+$C,K$ such that for all sufficiently large $D$, at least
+$c'D/\log D$ distinct steps $D/5\le d<D$ satisfy
+\[
+       T_k(d,m)\le -(k-1)!\,(A_1\sqrt{\log D})^{-k}
+       \quad\text{for some even }4\le k\le\log D.
+\]
+\end{theorem}
+
+Both theorems use cyclic reading, which costs a factor two for
+the progression bound in the estimates. They also apply to a
+stationary signing with the pointwise bound, using its stationary
+law and ordinary progressions. We do not deduce unboundedness of
+the discrepancy ratio. To get a contradiction from the first test,
+for instance, it would suffice to show that on all but $o(D)$
+steps some whole list of the indicated orders has smaller connected
+correlations. Fixed-length pattern frequencies without a rate do
+not give this comparison.
+
+\section{Variance and a small operator norm}
+
+We can select steps using only second moments, adapting the
+random-step calculation of \cite{predict}. For $D/\log D\le m\le D/2$
+set $B=2C\sqrt{D/m}$. Let $G_d=(\E Y_iY_j)_{i,j\le m}$.
+For at least $c_1D/B^2$ different steps $1\le d<D$ we have
+\begin{equation}\label{good}
+        |U|\le B,\qquad \Var U\ge1/4,\qquad
+                         \|G_d\|_{\op}\le m^{3/4}.
+\end{equation}
+The constant $c_1$ can be absolute. For $m=o(D)$ we may
+restrict this count to $D/5\le d<D$.
+
+Indeed $|U|\le B$ by splitting at a cyclic boundary. Write
+$\rho(h)=\E_A x_Ax_{A+h}$ with cyclic indices. Pick two distinct
+integers $u,v$ uniformly in $[0,D)$ and take $d=|u-v|$. For
+$1\le h<m$,
+\[
+ \E_d\rho(hd)=
+ \frac{\E_A|\sum_{u<D}x_{A+hu}|^2-D}{D(D-1)}
+                          \ge-\frac1{D-1}.
+\]
+Consequently $\E_d\E U^2\ge1-(m-1)/(D-1)\ge1/2$.
+For $m=o(D)$ use instead $d=\lfloor D/2\rfloor+u-v$ with
+$u,v$ independent uniform in $[0,Q)$, $Q=\lfloor D/4\rfloor$.
+Cauchy--Schwarz applied to the two length-$Q$ sums at step $h$,
+whose origins differ by $h\lfloor D/2\rfloor$, gives
+$|\E_d\rho(hd)|\le4C^2 h/Q^2$. Thus $\E_d\E U^2=1+o(1)$.
+The mean of $U$ in either case has modulus at most $C\sqrt m/H$
+by step one. Each possible step has probability $O(1/D)$ in
+either scheme. Since $\Var U\le B^2$, at least $\gg D/B^2$
+steps have variance at least $1/4$.
+
+We verify the norm claim outside $o(D/\log D)$ steps.
+The probability measure with masses
+$H^{-2}|\sum_{j<H}x_j e(jr/H)|^2$ at $r/H$,
+$0\le r<H$, has Fourier coefficients $\rho(h)$,
+where $e(t)=\exp(2\pi i t)$. Call it $\mu$.
+Any interval of length $10/D^2$ has $\mu$-mass $O_C(1/D)$.
+Indeed use Dirichlet approximation at one point of the interval to
+find $1\le q\le D$ with $\dist{qt}\le11/D$ throughout, with
+$\dist{\cdot}$ denoting distance to an integer.
+A length-$\lfloor D/100\rfloor$ geometric sum at $qt$ then has
+modulus $\gg D$. The integral of its squared modulus is at most
+$4C^2q$ by expansion and~\eqref{cap}.
+
+Testing the difference measure of two independent samples from
+$\mu$ against the Fej\'er kernel of order $2D^2$ gives
+\[
+           \sum_{|h|\le D^2}|\rho(h)|^2\ll_C D.
+\]
+Indeed the Fourier weights are at least $1/2$ in this range
+and the kernel is $O(D^2/(1+D^2\dist t)^2)$, so summing
+the arc bound suffices. The elementary divisor estimate
+$\max_{a\le D^2}\tau(a)=D^{o(1)}$ now gives
+\[
+          \sum_{d<D,\ d\ge1}\sum_{h=1}^{m-1}|\rho(hd)|^2
+                                       \ll_C D^{1+o(1)} .
+\]
+For the divisor estimate one may bound $j+1$ by $p^{\epsilon j}$
+for all sufficiently large primes $p$ and by a constant depending on
+$p,\epsilon$ times this power at the finitely many smaller primes.
+Since $\|G_d\|_{\op}^2\le m(1+2\sum_{h=1}^{m-1}|\rho(hd)|^2)$
+by the sum of squared entries, the asserted exception count follows.
+For an infinite stationary process the proof is the same with
+its coordinate spectral measure. The step-one bound and stationarity
+give mean zero.
+
+\section{A complex zero detects connected correlations}
+
+For any real $U$ with $|U|\le B$, $B\ge1$ and $\Var U\ge1/4$
+put $F(z)=\E e^{zU}$, using $e$ here as the base of the natural
+logarithm. Let $R$ be the distance from zero to the nearest zero
+of this entire function. Then
+\begin{equation}\label{zeros}
+   \frac{1}{2B}\le R\le16B .
+\end{equation}
+The lower bound holds by taking real parts. For the upper bound,
+on every zero-free disc of radius $r$ about zero,
+$g=\log F$ with $g(0)=0$ satisfies $\Re g\le Br$.
+For any analytic $g$ vanishing at zero with $\Re g\le M$ on
+such a disc,
+\[
+            |[z^k]g|\le2M/r^k\qquad(k\ge1).
+\]
+Take Fourier coefficients of the nonnegative harmonic function
+$M-\Re g$ on smaller circles, where its mean equals $M$, and
+let the radius increase. Since $[z^2]\log F=\Var U/2$,
+this proves the claimed upper bound and existence of a zero.
+
+List the zeroes $\alpha_i$ in $|z|\le2R$ with multiplicity,
+$1\le i\le b_0$. On $|z|=4R$ every $|1-z/\alpha_i|\ge1$.
+The quotient $F(z)/\prod(1-z/\alpha_i)$ is therefore bounded
+by $\exp(4BR)$ on that disc. In fact $b_0\le4BR/\log2$,
+by the mean of the logarithm of each removed factor on this
+circle, which is $\log(4R/|\alpha_i|)$, and subharmonicity
+of the log modulus of the quotient. Take its logarithm $g$
+inside $2R$ with $g(0)=0$. The coefficient estimate gives
+\begin{equation}\label{powers}
+  \left|\frac{R^k\kappa_k(U)}{(k-1)!}
+       +\sum_{i=1}^{b_0}(R/\alpha_i)^k\right|
+                   \le8BR\,k\,2^{-k}.
+\end{equation}
+Harnack's inequality on the disc of radius $2R$ applied to
+$4BR-\Re g$ yields $\Re g\ge-8BR$ on $|z|\le R$.
+Thus for $0<v<1$,
+\begin{equation}\label{away}
+           |F(z)|\ge e^{-8BR} v^{b_0}
+                    \qquad(|z|\le(1-v)R).
+\end{equation}
+
+\section{Removing all repeated sites}
+
+We prove the following bound for any random vector of $m$ signs
+satisfying~\eqref{good}. The start and step need play no role
+in this part. Write $T_k$ for the distinct sum with the same law.
+For $k\ge3$, $0<r<R$ put
+\[
+       M_r=\max_{|z|=r}\frac{e^{rB}}{|F(z)|}.
+\]
+If $rk\le m^{1/4}/2$ and
+$Q=M_r m^{-1/16}\exp(3r\sqrt{k})<1$, then
+\begin{equation}\label{remove}
+     \frac{r^k}{k!}|\kappa_k(U)-T_k|\le\frac{Q}{1-Q}.
+\end{equation}
+
+\begin{proof}
+Distinct summation can be expressed by summing over permutations
+of the $k$ slots with their signs and requiring indices to agree
+on cycles. For a given tuple the coefficient is the sum of the signs
+of permutations preserving it. This vanishes when two slots are
+equal by pairing permutations with a transposition. The identity
+permutation contributes $\kappa_k(U)$ by multilinearity.
+We shall bound all the remaining terms.
+
+Suppose $c$ nontrivial cycles have lengths
+$n_1,\ldots,n_c\ge2$ and put $t=\sum n_i$, $s=k-t$.
+On summing over ordered lists of lengths, the counting factor
+after division by $k!$ is $1/(s!c!\prod n_i)$ by orbit counting
+or by placing the $t$ ordered markers in cycles, allowing cyclic
+rotation and permutation of the cycles. The $s$ free slots
+are summed by differentiation in $z$. More precisely put
+\[
+  G(z,w)=\log\E\exp\left(z U+\sum_{i=1}^m w_iY_i\right).
+\]
+The absolute contribution for this list, with the counting
+factor included, is
+\begin{equation}\label{cluster}
+ \frac{1}{c!\prod n_i}\left|[z^s]
+     m^{-t/2}\sum_{i_1,\ldots,i_c\le m}
+      \partial_{w_{i_1}}^{n_1}\cdots\partial_{w_{i_c}}^{n_c}
+                  G(z,0)\right|.
+\end{equation}
+The derivatives are taken before setting $w=0$, and the cycle
+indices need not be distinct. All these derivatives are analytic
+for $|z|<R$.
+
+For each assignment of indices expand the derivative as a sum
+over partitions of the $t$ markers into $b$ nonempty blocks.
+The partition contributes
+\[
+  (-1)^{b-1}(b-1)!\prod_{H'\text{ block}}
+        \frac{\E[e^{zU}\prod_{a\in H'}Y_{i(a)}]}{F(z)},
+\]
+where $i(a)$ is the index attached to the cycle of marker $a$.
+This is the standard cumulant formula, obtained by expanding
+$\log(1+u)$ at zero after division of the expectation by $F(z)$.
+
+\emph{Pairs in one block cancel.} For a prescribed two-cycle,
+the sum over all partitions putting its two markers together
+is the tilted cumulant with that pair replaced by one constant
+argument, since $Y_i^2=1$. It vanishes unless this leaves a single
+argument. The same holds when any nonempty list of two-cycles
+is prescribed to have its pairs together. The single-argument
+case requires $t=2$, and then the result is constant in $z$,
+so $s=k-2\ge1$ kills it. Inclusion and exclusion therefore
+allow every partition with an internal two-cycle to be discarded
+in~\eqref{cluster}.
+
+For a remaining partition take $b$ independent copies of the vector
+of signs, one per block. Sum over the indices $i_1,\ldots,i_c$
+inside the product expectation. Write $e_0=t-2c\ge0$.
+The resulting normalization is $m^{-e_0/2}$, with one extra
+average over $m$ choices per cycle. The cycle averages have
+modulus at most one. A two-cycle with endpoints in distinct
+blocks $a,a'$ supplies the factor
+\[
+             m^{-1}\sum_{i=1}^m Y_i^{(a)} Y_i^{(a')}.
+\]
+These give edges of a graph on the $b$ blocks. At most $3e_0$
+blocks can be isolated, since all markers in cycles of length
+$n_i\ge3$ total at most $3\sum_{n_i\ge3}(n_i-2)$.
+
+Take absolute values, pay $M_r^b$ for all tilted densities,
+and retain only the factors in a spanning forest on the
+nonisolated vertices. There are at least $(b-3e_0)/2$ forest
+edges. Integrating over a leaf conditional on its neighbour
+bounds the expected absolute edge factor by
+\[
+               \sqrt{\|G_d\|_{\op}/m}\le m^{-1/8}.
+\]
+Indeed the conditional second moment uses the quadratic
+form of the fixed vector of neighbouring signs, of squared norm
+$m$. Continue leaf by leaf. With the normalization the gain is
+at least that given by
+\[
+       m^{-e_0/2-(b-3e_0)/16}\le m^{-b/16-e_0/4}.
+\]
+This estimate holds even when $b-3e_0<0$.
+
+There are at most $b^t/b!$ partitions with $b$ blocks. Apply
+the Cauchy coefficient estimate at $r$ to~\eqref{cluster} and
+multiply by $r^k$. Summing absolute bounds gives at most
+\[
+ \sum_{b=1}^k (M_r m^{-1/16})^b
+    \sum_{c=1}^{\lfloor k/2\rfloor}\frac1{c!}
+       \left(\sum_{n\ge2}(rb)^n m^{-(n-2)/4}\right)^c .
+\]
+Here we discarded factors $1/b$ and $1/\prod n_i$ and extended
+the lengths beyond their actual range only in the numerical sum.
+The innermost series is at most $2r^2b^2$.
+For $x\ge0$ one has
+\[
+      \sum_{c\le k}\frac{x^c}{c!}
+      \le\sum_{c\le k}\frac{(kx)^c}{(c!)^2}
+      \le\exp(2\sqrt{kx}),
+\]
+since $c!\le k^c$ and one can keep only the diagonal in the
+square of the exponential series. This bounds the sum by
+$\sum_{b\ge1} Q^b$, proving~\eqref{remove}.
+\end{proof}
+
+\section{Orders and signs}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the selected steps of Section 2. Since $m=\lfloor D/2\rfloor$,
+$B$ is bounded in terms of $C$. Decrease the constant in the
+step count to discard a short initial interval of steps as well.
+Take $r=(1-1/k)R$. By~\eqref{away} we have
+$M_r\le\exp(9BR)k^{b_0}$. Hence there is a constant $a(C)>0$
+such that uniformly for $3\le k\le a(C)(\log D)^2$ the
+condition $rk\le m^{1/4}/2$ holds and $Q\le m^{-1/32}$
+when $D$ is sufficiently large. By~\eqref{remove},
+\begin{equation}\label{approx}
+     \frac{R^k}{(k-1)!}|\kappa_k(U)-T_k|=o(1)
+\end{equation}
+uniformly there, since $(1-1/k)^{-k}\le4$ and
+$k m^{-1/32}=o(1)$.
+
+For each selected step and $n$, put $u_i=R/\alpha_i$. There
+exists $1\le j\le 8^{b_0}$ such that the arguments of all
+$u_i^{2nj}$ are at distance at most $\pi/4$ from zero modulo
+$2\pi$. Indeed partition the torus of $b_0$ angles into eight
+parts per coordinate and apply the pigeonhole principle to the
+first $8^{b_0}+1$ multiples of the vector of arguments
+of the $u_i^{2n}$. For $k=2jn$ the real part of $\sum u_i^k$
+is at least $1/2$ since one of the moduli is one. Choose $L$
+to dominate $8^{b_0}$ for our uniform bound on $b_0$, then take
+$\alpha=a(C)/(4L)$. We next show that there must also be
+a large sum of the opposite sign at a nearby order.
+
+Put $\xi_i=u_i^2$ and $a_h=\sum_i\xi_i^h$. These are real
+power sums by conjugation symmetry. Each zero $\alpha_i$ satisfies
+$|\Im\alpha_i|\ge1/(2B)$, since the real part of the integrand
+in $F$ is positive in the open strip $|\Im z|<1/(2B)$. Thus
+\[
+      |1-\xi_i|=\frac{|\alpha_i-R|\,|\alpha_i+R|}{|\alpha_i|^2}
+          \ge\frac1{16B^2R^2}\ge\delta_C>0 .
+\]
+Choose an integer $P\ge2$ large enough that
+$4b_0/(P\delta_C^2)\le1/8$ uniformly. For $h=k/2\ge P+2$
+the triangularly weighted sum
+\[
+ \sum_{|v|<P}(1-|v|/P)a_{h+v}
+   =\frac1P\sum_i\xi_i^{h-P+1}
+                          (1+\xi_i+\cdots+\xi_i^{P-1})^2
+\]
+has modulus at most $1/8$, by the geometric sum formula.
+Since $a_h\ge1/2$, some $0<|v|<P$ has
+$a_{h+v}\le-1/(4P)$. Set $k'=2(h+v)$. Take $n_0\ge P+2$
+large enough that the error in~\eqref{powers} is at most
+$1/(16P)$ at both orders. By the choice of $\alpha$, both
+orders are in the range of~\eqref{approx} for large $D$.
+Combining the estimates gives
+\[
+   \frac{R^k T_k}{(k-1)!}\le-\frac14,\qquad
+   \frac{R^{k'} T_{k'}}{(k'-1)!}\ge\frac1{8P}.
+\]
+Increase $A_0$ to absorb the fixed constants and the upper
+bound on $R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{short}]
+Use the translated step selection. Put $W=BR\ge1/2$,
+$u_i=R/\alpha_i$ and $L_0=\lceil 160W\rceil$.
+Renumber so that $|u_1|=1$. For every $|z|\le1$,
+\[
+    1+2\sum_{j=1}^{L_0}\left(1-\frac j{L_0+1}\right)\Re z^j\ge0
+\]
+by the Fej\'er kernel on the boundary and the minimum principle.
+Write $a_j=\sum_i u_i^{2j}$, real by conjugation symmetry, and
+$w_j=1-j/(L_0+1)$. Apply the inequality first at $z=(u_i/u_1)^2$
+and sum over $i$. The first kernel is $L_0+1$ and all the
+others are nonnegative. The weighted terms are
+$\Re(a_j/u_1^{2j})\le|a_j|$. Applying the same inequality
+at $z=u_i^2$ gives a second bound. Dropping $j=1$ costs at most
+$b_0$ in either sum, so
+\[
+ \sum_{j=2}^{L_0}w_j|a_j|\ge L_0/2-3b_0/2,\qquad
+ \sum_{j=2}^{L_0}w_j a_j\ge-3b_0/2 .
+\]
+Averaging gives $\sum_{j=2}^{L_0}w_j(a_j)_+\ge L_0/4-3b_0/2$,
+where $v_+=\max(0,v)$. By~\eqref{powers}, the total weighted
+error in replacing $(a_j)_+$ by
+$(-R^{2j}\kappa_{2j}(U)/(2j-1)!)_+$ is at most
+$8W\sum_{k\ge1} k 2^{-k}=16W$. Since $b_0\le6W$ and
+$L_0\ge160W$, the resulting sum is at least $3L_0/32$.
+Thus for some even $4\le k\le2L_0$,
+\[
+                 \frac{R^k\kappa_k(U)}{(k-1)!}\le-\frac1{16}.
+\]
+
+We can choose $K$ in the statement so large that~\eqref{approx}
+still holds for $3\le k\le2L_0$ and $2L_0\le\log D$.
+Indeed $B^2\le4C^2(\log D)/K$ and $W\le16 B^2$.
+At $r=R/2$ we have $M_r\le\exp(9W)2^{b_0}$
+by~\eqref{away}. The three quantities $\log M_r$, $3r\sqrt k$
+and $k\log2$ are all bounded by absolute constants times $B^2$.
+Choose $K$ large enough to make each at most $(\log m)/128$
+for large $D$. Now~\eqref{remove} applies and multiplication
+by $k2^k$ still gives $o(1)$. The conclusion follows by~\eqref{zeros}.
+\end{proof}
+
+The power-sum step uses bounded support of the actual normalized
+sum. Conversely a large connected correlation is compatible
+with a bounded sum. The test is necessary, with no general upper
+bound on these correlations supplied here.
+
+\section{Intervals of lengths without wraparound}
+
+\begin{corollary}\label{windows}
+Fix any integer $J\ge1$ and assume $H\ge512JC^2D^2$.
+Both theorems remain true for ordinary progressions,
+using the start law uniform on $0\le A<H-ld$ at length $l$.
+For each theorem retain its stated number of steps up to a
+constant factor. On the same selected steps the conclusion holds at
+\emph{every} integer length $l$ with
+\begin{equation}\label{windowsize}
+       |jl-m|\le\epsilon_C m\qquad\text{for some }1\le j\le J
+\end{equation}
+for a fixed $\epsilon_C>0$. It also holds for at least $m/8$
+distinct lengths between $m/3$ and $2m/3$. The selected orders
+may depend on the length. Constants may be adjusted for $C,J$,
+including the choice of $K$ in Theorem~\ref{short}.
+
+For the shorter rows one may in addition prescribe any interval
+of $W\ge12Cm$ consecutive steps contained in $[1,D)$, replacing
+the step range in Theorem~\ref{short} by that interval.
+The guarantee in this case is $\gg_{C,J} W/\log D$ distinct steps.
+\end{corollary}
+
+\begin{proof}
+Write $S_l$ for the sum of the first $l$ signs under cyclic
+reading at step $d$, and set $v_l(d)=\|S_l\|_{L^2(A)}$,
+$v_0=0$. For the main theorem use the first random step from
+Section 2 and put $W=D$. For the short theorem use the translated
+law of that section, or in a prescribed interval of $W$ steps
+take its middle integer plus $u-v$ with $u,v$ independent and
+uniform on $[0,Q)$, $Q=\lfloor W/3\rfloor$. In all cases the
+probability of an individual step is $O(1/W)$ and
+\begin{equation}\label{meanvariance}
+            \E_d v_m^2\ge m/2,\qquad
+            \E_d v_l^2\ll_C l\qquad(1\le l\le m).
+\end{equation}
+Indeed in the first scheme use the lower bound in Section 2
+and the upper bound $\E_d\rho(hd)\le4C^2h/(D(D-1))$
+from the same square. In a translated scheme,
+$|\E_d\rho(hd)|\le4C^2 h/Q^2$ gives
+$|\E_d v_l^2/l-1|\le4C^2l^2/(3Q^2)$.
+Here $m=o(D)$ in the original short scheme.
+For the prescribed interval $Q\ge W/4$ and $W\ge12Cm$ suffice.
+
+Cyclic stationarity gives $v_{l+r}\le v_l+v_r$.
+For $1\le t\le m$, decompose each length $r\le t$ into
+distinct powers of two. The triangle inequality in $L^2(d)$
+and~\eqref{meanvariance} give
+\[
+ \left\|\max_{0\le r\le t}v_r\right\|_{L^2(d)}
+    \le \sum_{2^a\le t,\ a\ge0}\|v_{2^a}\|_{L^2(d)}
+    \ll_C \sqrt t.
+\]
+Choose $0<\epsilon_C<1/4$ so small that the last norm at
+$t=\lfloor\epsilon_C m\rfloor$ is at most $\sqrt m/10$.
+Thus $(v_m-\max_{r\le t}v_r)_+$ has $L^2(d)$ norm
+at least $3\sqrt m/5$. It is at most $2C\sqrt D$ everywhere.
+Consequently
+\[
+        v_m-\max_{r\le t} v_r\ge\sqrt m/2
+\]
+at $\gg_C Wm/D$ distinct steps. In the main case we can
+discard a sufficiently short initial interval of steps.
+
+Discard also steps with second-moment matrix of size $2m$
+having operator norm greater than $m^{2/3}$. The squared-entry
+estimate of Section 2 applies since $2m\le D$. It excludes at most
+$O_C(D^{1+o(1)}/m^{1/3})=o(D/\log^2 D)$ steps, negligible even
+for the shortest prescribed intervals. On each remaining step
+and for every length in~\eqref{windowsize},
+\[
+             j v_l\ge v_{jl}\ge v_m-v_{|jl-m|}\ge\sqrt m/2,
+               \qquad v_l^2/l\ge1/(8j),
+\]
+using $jl\le2m$ for the last inequality. In addition, for
+every $m/3\le r<m/2$, putting $s=m-r$ gives
+\[
+        m/4\le v_m^2\le2(v_r^2+v_s^2).
+\]
+One of $r,s$ thus gives $v_l^2/l\ge1/16$. The pairs are disjoint,
+giving at least $m/8$ such lengths for large $m$.
+
+For all the retained lengths discard the final $ld$ cyclic
+starts. This removes at most
+$(4C^2D/l)(ld/H)\le1/(128J)$ from the normalized second moment
+before renormalization. The normalized sum in the internal law
+has mean of modulus at most $C\sqrt l/(H-ld)$ by summing over
+starts first and using step one. Thus its variance is at least
+$1/(32J)$ for large $D$. Its second-moment matrix is dominated
+in positive semidefinite order by the cyclic principal submatrix
+times $H/(H-ld)\le2$. Hence its norm is at most $l^{3/4}$ for
+large $D$, since $l\gg_J m$.
+
+Use $B=2C\sqrt{D/l}$ at this length. The upper bound on $R$
+in~\eqref{zeros} becomes $128JB$ by the same coefficient
+estimate. All other arguments apply uniformly, with constants
+depending on $C,J$ and $K$ sufficiently large in the shorter case.
+For a stationary signing one uses the same selection and omits
+the deletion of starts.
+\end{proof}
+
+The file \texttt{Connected.lean} checks finite estimates for the
+step selection, cutting a row in two, deleting boundary starts,
+the number of markers outside pairs, the leaf estimate, the forest
+exponent, the diagonal comparison and two final margins. The
+additional file \texttt{DenseConnected.lean} checks the signed
+kernel margin, the triangular taper, the nearby order and selected
+estimates for the interval of lengths. The analytic bounds,
+elimination of repeated sites and limiting arguments require
+mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{predict} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/methods/Predict.pdf}{A nonlinear prediction forced by bounded progression sums},
+Section 2, for the related random-step identity.
+\end{thebibliography}
+\end{document}

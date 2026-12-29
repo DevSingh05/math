@@ -1,0 +1,267 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Three copies at independent offsets}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Independent offsets]{Three copies at independent offsets}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\begin{document}
+\begin{abstract}
+Take three copies of the same finite signing with square-root
+progression bounds. Shift them independently and multiply them
+site by site. With probability tending to one, the result agrees
+at most half the time, up to a vanishing error, with any signing
+satisfying the same bound. The competing signing may be chosen
+after seeing the product. A mean-square version forces a power
+gain on ordinary progressions in the product process. We use
+the fourth moment of a restricted spectral measure and a count
+of reduced fractions.
+\end{abstract}
+\maketitle
+
+\section{A finite experiment}
+
+For $C\ge1$ let $\mathcal W_N(C)$ be the length-$N$ sign words
+in which every internal arithmetic progression of step $d\ge1$
+has sum at most $C\sqrt d$ in modulus. Let $x,y,z$ be any three
+members, possibly the same. Choose independent uniform $s,t,u$
+modulo $N$ and put
+\[
+                     v_j=x_{j+s}y_{j+t}z_{j+u}
+\]
+using cyclic indices.
+
+\begin{theorem}\label{finite}
+Uniformly over the three words and over deterministic complex weights
+$|w_j|\le1$ fixed before sampling,
+\[
+   \E_{s,t,u}\sup_{a\in\mathcal W_N(C)}
+      \left|N^{-1}\sum_{j<N}w_j a_j v_j\right|\longrightarrow0
+                         \quad (N\to\infty).
+\]
+Empty suprema are zero.
+\end{theorem}
+
+For $w_j=1$ this gives Hamming distance $(1/2+o(1))N$ from every
+competing word with probability tending to one. We can then fix
+$s=0$ and draw just $t,u$. Indeed rotate the comparison by $s$
+and allow $2C$ for the competitor, since a cyclically shifted
+internal progression splits in at most two pieces at the seam.
+In particular, for every fixed $K$, with probability tending
+to one the product has an intact progression with absolute sum
+greater than $K\sqrt d$. Otherwise the product itself would be
+an admissible competitor at the enlarged constant $\max(2C,K)$.
+
+Here is a consequence on ordinary progressions for the actual
+products. Suppose the inputs instead are independent stationary
+sign processes $X,Y,Z$ on $\Z$ with
+\begin{equation}\label{cap}
+       \E\left|\sum_{j<l} X_{jd}\right|^2\le C^2d
+                                  \qquad(l,d\ge1)
+\end{equation}
+and the analogous bounds for $Y,Z$. Put $V_i=X_iY_iZ_i$.
+
+\begin{theorem}\label{many}
+For some $\delta=\delta(C)>0$ put $M=\lfloor D^{1+\delta}\rfloor$.
+At all but $O_C(D^{1-\delta})$ steps $D\le d<2D$, simultaneously
+for all complex coefficients $a_0,\ldots,a_{M-1}$, one has
+\[
+          \E\left|\sum_{j<M}a_j V_{jd}\right|^2
+                       \ge \tfrac12\sum_{j<M}|a_j|^2 .
+\]
+In particular the mean square on an intact row of length $M$
+is at least $M/2$ at these steps.
+\end{theorem}
+
+The conclusions concern the product. We do not know how to
+deduce such growth in the original signing.
+
+\section{The Fourier estimate}
+
+Write $\e(t)=\exp(2\pi i t)$, and let $\widehat\nu(h)=\int\e(-ht)\,d\nu(t)$
+on $\T=\R/\Z$. The spectral probability $\mu$ of a coordinate under
+\eqref{cap} satisfies
+\begin{equation}\label{inverse}
+       \int\dist{dt}^{-2}\,d\mu(t)\le B d\qquad(d\ge1)
+\end{equation}
+with $B\ll C^2$. Indeed apply Fatou's lemma after averaging the
+squares of geometric sums over lengths. The same conclusion holds
+for bounded coordinates with \eqref{cap} without normalization.
+For any probability satisfying \eqref{inverse} we have
+\[
+ \mu(I)\ll_B |I|^{1/2},\qquad
+ \mu\{t:\exists\,1\le d<\rho U,\ \dist{dt}<\rho/U\}\ll_B\rho^4.
+\]
+For the first use Dirichlet approximation at the centre of the arc
+with denominator through $\lceil |I|^{-1/2}\rceil$. For the second
+sum the individual bounds $Bd(\rho/U)^2$.
+
+We use the restricted fourth-moment lemma of \cite[Sections 3--4]{ret}.
+The two estimates just given are its measure hypotheses.
+For every fixed $\epsilon>0$ and large $N$ it supplies
+$0\le\mu'\le\mu$ of mass at least $1-\epsilon$ and
+$\gamma=\gamma(B,\epsilon)>0$ with
+\[
+               \sum_{|h|\le N}|\widehat{\mu'}(h)|^4
+                         \ll_{B,\epsilon} N^{1/2-2\gamma}.
+\]
+This is the part relying on Shmerkin's inverse theorem for
+convolution \cite[Theorem 2.2]{sh}. For comparison, every
+probability $\sigma$ with the first arc estimate satisfies
+\[
+  \sum_{|h|\le N}|\widehat\sigma(h)|^4
+     \le\sum_{|h|\le N}|\widehat\sigma(h)|^2 \ll_B N^{1/2}.
+\]
+Indeed the sum of squares is bounded by twice its Fej\'er
+weighted version at order $2N+1$, so the estimate follows by
+summing the kernel over annuli of doubling radii from $1/N$.
+
+Let $\lambda=\mu*\sigma*\tau*\alpha$ where $\sigma,\tau$ have
+that arc estimate and $\alpha$ is any probability. Replacing only
+$\mu$ by $\mu'$ gives a submeasure $\lambda'$ of mass at least
+$1-\epsilon$. Twice applying Cauchy--Schwarz yields
+\begin{equation}\label{lone}
+          \sum_{|h|\le N}|\widehat{\lambda'}(h)|
+                     \ll_{B,\epsilon} N^{1/2-\gamma/2}.
+\end{equation}
+Use exponents $4,4,2$ on the first three factors. The fourth one
+has Fourier coefficients of modulus at most one.
+
+\begin{proof}[Proof of Theorem~\ref{many}]
+The coordinate spectrum of $V$ has the form $\lambda$ by independence,
+with $\alpha$ a point mass at zero. Use $\epsilon=1/4$,
+$N=2DM$ and take $\gamma\le1/4$ and $\delta=\gamma/10$. Counting
+factorizations of $h=jd$ by the elementary divisor bound gives
+\[
+ \sum_{D\le d<2D}\sum_{1\le j<M}|\widehat{\lambda'}(jd)|
+   \ll_C N^{1/2-\gamma/2+o(1)}\ll_C D^{1-\delta}.
+\]
+Thus apart from the claimed exceptions the inner sum is at most
+$1/8$. Integrating $|\sum_{j<M}a_j\e(jdt)|^2$ against $\lambda'$
+gives the lower bound since each diagonal of lag $h$ of the
+coefficient matrix has absolute sum at most $\sum |a_j|^2$ by
+Cauchy--Schwarz. The integral against $\lambda$ only increases.
+\end{proof}
+
+\section{No common spectral part}
+
+\begin{lemma}\label{sing}
+Every measure $\lambda$ as in~\eqref{lone}, before restriction,
+is mutually singular to every finite measure $\nu$ satisfying
+\eqref{inverse}, even with a different constant.
+\end{lemma}
+\begin{proof}
+Take a smooth function $0\le\phi\le1$ supported inside $(-1,1)$,
+of positive integral. For an integer $Q$ put one bump
+$\phi((t-a/d)Q^2/\beta)$ at every reduced fraction with
+$Q\le d<2Q$, $0\le a<d$, periodized modulo one, for fixed
+$0<\beta<1/10$. Write $P_Q$ for their sum. By determinant
+separation $0\le P_Q\le1$. Its mean $b_Q$ is at least $c\beta$
+for large $Q$ by the elementary count of reduced fractions.
+For example, count pairs in the rectangle $1\le a<Q\le d<2Q$
+and subtract the pairs divisible by a common $j$ for $2\le j<Q$.
+The upper density removed is at most $\sum_{j\ge2}j^{-2}<1$.
+On the other hand
+\begin{equation}\label{upper}
+                   \int P_Q\,d\nu\ll_\nu\beta^2
+\end{equation}
+by summing \eqref{inverse} over those $d$, since
+$\dist{dt}\le2\beta/Q$ on the corresponding bumps.
+
+For $h\ne0$ the Fourier coefficients satisfy for any fixed $A>0$
+\[
+     |\widehat P_Q(h)|\ll_{\phi,\beta,A}
+             Q^{-1}\tau_0(|h|)(1+|h|/Q^2)^{-A}
+\]
+where $\tau_0$ counts divisors. Indeed M\"obius inversion bounds
+the reduced exponential sum at $d$ by
+$\sum_{j\mid d,\,j\mid h}j$. Summed over $d<2Q$ this costs at most
+$2Q\tau_0(|h|)$. The rest follows by rescaling the bump.
+
+For every fixed integer $l$ we claim
+\begin{equation}\label{weak}
+     \int \e(lt)(P_Q-b_Q)\,d\lambda(t)\longrightarrow0.
+\end{equation}
+Fix $\epsilon>0$, choose $\gamma$ as above and use~\eqref{lone}
+with $N=\lceil 2Q^{2+\gamma/2}\rceil$. For $0<|h|\le N/2$
+the Fourier expansion against $\lambda'$ costs
+$O_{\epsilon,\beta,l}(Q^{-1+o(1)}N^{1/2-\gamma/2})=o(1)$,
+including the fixed shift by $l$. Larger $|h|$ cost $o(1)$ by
+rapid decay with $A$ large enough depending on $\gamma$.
+The missing mass costs at most $\epsilon$, completing the claim.
+
+By density of trigonometric polynomials in $L^1(\lambda)$
+the test~\eqref{weak} works with any fixed integrable weight.
+If a positive measure $\omega$ were dominated by both $\lambda$
+and $\nu$, take the weight $d\omega/d\lambda$ to get
+$\int P_Q\,d\omega\ge c\beta\,\omega(\T)-o(1)$. This contradicts
+\eqref{upper} after choosing $\beta$ small and $Q$ sufficiently
+large. Absence of such a common part proves singularity.
+\end{proof}
+
+\section{Returning to a single finite word}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Otherwise take a sequence of choices with expected supremum
+bounded below by a fixed positive number. For each alignment
+choose a maximizing competitor and multiply it by a unit complex
+constant so the average is real and nonnegative. Regard the five
+finite sequences, comprising the three shifted inputs, the weights
+and the adjusted competitor, as cyclic. Sample a uniform common
+origin independently of the shifts, and take a weak limit of the
+resulting stationary laws on the compact space of five two-sided
+sequences.
+
+Each sign input and the adjusted competitor satisfies the interval
+bounds in the limit, since any fixed progression crosses its cut
+with probability tending to zero. The first three processes and
+the weights process are mutually independent. Indeed, given the
+origin, each original input sees an independent uniform cyclic
+origin, and these conditional laws are fixed. Thus the product
+of the four coordinates has spectral measure a convolution as
+in Lemma~\ref{sing}, after normalization unless zero. The
+conjugate adjusted competitor has spectral measure satisfying
+\eqref{inverse}. Spectral orthogonality contradicts the positive
+limiting correlation.
+\end{proof}
+
+\paragraph{Verification scope.}
+The accompanying \texttt{Triple.lean} checks finite estimates for
+the three Fourier factors, the exponent choices, the row energy
+and the contradiction from unequal powers of the width parameter.
+The restricted spectral bound, arithmetic estimates and passage
+to a stationary law are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{ret} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/checkpoints/Returns.pdf}{How often can a long sign block have a near copy?}
+\bibitem{sh} Pablo Shmerkin,
+\href{https://arxiv.org/abs/1907.07121}{$L^q$ dimensions of self-similar measures, and applications: a survey}, Theorem 2.2.
+\end{thebibliography}
+\end{document}

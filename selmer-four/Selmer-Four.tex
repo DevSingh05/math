@@ -1,0 +1,1014 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array,microtype,xcolor,needspace}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=27mm,bottom=24.8mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Four-torsion and Selmer dimensions of quadratic twists}]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.7pt plus .5pt minus .6pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ch}{\operatorname{Hom}_{\rm cont}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\title[Four-torsion and Selmer dimensions]{Four-torsion and Selmer dimensions of quadratic twists}
+\author{Dev Pratap Singh}
+\date{29 December 2026}
+\subjclass[2020]{Primary 11G05. Secondary 11R34, 11R45}
+\keywords{Elliptic curves, Selmer near-companions, quadratic twists, four-torsion}
+\begin{document}
+\begin{abstract}
+Let $E$ and $F$ be elliptic curves over a number field, with at least
+one irreducible $2$-torsion module. We prove that their $2$-Selmer
+dimensions differ by a bounded amount over all common quadratic twists
+if and only if their $4$-torsion modules are isomorphic. If both
+$2$-torsion modules are irreducible and the criterion fails, the
+maximum absolute difference with at most $n$ ramified finite places
+is $2n+O(1)$. The signed maximum can have
+leading coefficient one in one direction and two in the other.
+For a single curve with cyclic cubic $2$-division field
+we give the entire range of dimensions at fixed numbers of split
+primes of two prescribed Frobenius types. One additional prime with
+zero local cohomology suffices. Over the rationals it can be omitted
+when the cubic field has odd narrow class number.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For an elliptic curve $E$ over a number field $K$ and a quadratic
+character $\chi$ of $G_K$, possibly trivial, put
+\[
+ s_E(\chi)=\dim_{\F_2}\Sel_2(E^\chi/K),\qquad
+ \nu(\chi)=\#\{v\text{ finite}:\chi\text{ ramifies at }v\}.
+\]
+We call $E,F$ \emph{$2$-Selmer near-companions} if
+$|s_E(\chi)-s_F(\chi)|$ is bounded independently of $\chi$.
+This is equivalent to \cite[Definition 7.11]{MR}. Indeed bounded kernels and cokernels into a common finite group
+bound the ratio of orders in either direction. Conversely the
+smaller binary space embeds in the larger.
+An isomorphism of $4$-torsion suffices by \cite[Theorem 7.12]{MR}.
+Yu proved the necessity of isomorphic $2$-torsion
+\cite[Theorem 2]{Yu}. We determine the necessary level in the
+irreducible case. All torsion isomorphisms below are of
+$G_K$-modules.
+
+\begin{theorem}\label{main}
+If $E[2]$ is irreducible, $E$ and $F$ are $2$-Selmer near-companions
+if and only if $E[4]\simeq F[4]$.
+If both $E[2]$ and $F[2]$ are irreducible and $E[4]\not\simeq F[4]$,
+then
+\begin{equation}\label{rate}
+ \max_{\nu(\chi)\le n}|s_E(\chi)-s_F(\chi)|=2n+O_{E,F,K}(1).
+\end{equation}
+The same asymptotic holds with $\chi$ locally trivial at any
+specified finite set of places, allowing the constant to depend
+on this set.
+\end{theorem}
+
+For a common irreducible residual module we also determine the
+joint range up to bounded error (Corollary~\ref{joint}).
+For example, over $\Q(\zeta_3)$ consider
+\[
+ E:y^2=x^3+45x-210,\qquad F:y^2=x^3+15.
+\]
+After scaling by $1/n$ the attainable pairs of dimensions approach
+the part of $[0,2]^2$ satisfying $2x-y\le2$. The same phenomenon
+occurs for infinitely many distinct $j(E)$ in Section~6.
+
+The difficult comparison is when the residual modules agree.
+At suitable primes the two local conditions for the same ramified
+character then have zero intersection. We arrange that the global
+dimension for one curve increases by two at each step after the
+first. Global reciprocity bounds the sum of the two dimensions,
+so the other remains bounded. At most one auxiliary ramified prime
+is used for the whole construction.
+
+\subsection{A single curve}
+Suppose $K(E[2])/K$ is cyclic cubic. At a good odd prime split on
+$E[2]$, write the action of Frobenius on $E[4]$ as $I+2H$ with
+$H\in\End_{\F_2}(E[2])$. We distinguish primes at which $H$ fails
+to commute with the cubic action. At residue cardinality one modulo
+four these are exactly the primes with nonscalar Frobenius on $E[4]$.
+
+Fix the local twist to be trivial at all bad, dyadic and infinite
+places. Suppose $N$ ramified primes split on $E[2]$ and $t$ of these
+fail the commutation test. All other ramified primes have zero local
+cohomology. The general bound of Mazur and Rubin
+\cite[Proposition 3.3]{MRtw} is $s_E(1)+2N$. We obtain
+\begin{equation}\label{lead}
+             \max s_E(\chi)=2N-t+O_{E,K}(1)
+\end{equation}
+for feasible $N,t$. Theorem~\ref{range} gives both endpoints
+exactly and every intermediate value of the correct parity.
+Theorem~\ref{rational} gives a version over $\Q$ using exactly
+$N$ prime factors. A fixed-family calculation in \cite[Theorem 10]{JT}
+gave a spectrum for particular curves, with a narrower prime
+population. Its condition of complete splitting on $E[4]$ differs
+from the scalar condition here.
+
+\subsection{Prior methods}
+Our one-prime changes are the transitions of Klagsbrun, Mazur
+and Rubin \cite[Proposition 7.1]{Markov}. We use their local
+quadratic spaces and the reciprocity argument in
+\cite[Theorem 3.9]{KMR}. The dependence of local twist conditions
+on four-torsion also appears in \cite[Lemmas 2.9--2.12]{BM}.
+Smith \cite[Definition 2.9 and Examples 3.1--3.2]{Smith}
+studied commutation with the connecting maps for the four-torsion
+sequence, including the cyclic cubic case. We use the characteristic
+class of Taelman \cite[Section 6.1]{Taelman} in the coordinates
+of Sun \cite[Lemma 3.1]{Sun}. For comparison of intersected and
+summed local conditions see \cite[Lemmas 4.3--4.5]{MP}.
+
+Yu's large-difference results \cite[Theorems 3 and 4]{Yu} assume
+distinct division fields. Kim and Yu \cite[Proposition 6.3]{KY}
+arrange growth by two with additional control of the pairing.
+We use the freedom to specify a second local condition or a
+Frobenius type at the same place.
+
+\section{Local conditions and prime choice}
+Write $V=E[2]$, $T=K(V)$ and $G=\Gal(T/K)$. Irreducibility gives
+$G=C_3$ or $S_3$. Identify $V$ additively with $\F_4$ so that a
+generator of the order-three subgroup acts by a primitive cube root
+$\omega$, and in the second case a chosen involution acts by
+squaring. The Weil pairing in additive notation is
+$\Tr_{\F_4/\F_2}(x^2y)$, the unique nonzero alternating form.
+Use a finite set $\Sigma$ containing all archimedean, dyadic and
+bad places, including those for $F$ when present.
+
+\subsection{A split prime}
+All local Kummer images are viewed in $H^1(K_v,V)$ using the
+canonical identification under quadratic twist. Away from $\Sigma$
+the condition for any unramified character is the unramified
+subgroup. Its dimension is $\dim_{\F_2} V^{\mathrm{Frob}_v}$, half
+the local cohomology dimension. In particular an order-three
+Frobenius gives zero local cohomology.
+
+Let $v\notin\Sigma$ split in $T$. Choose a Frobenius lift and an
+inertia element nontrivial on a square root of a uniformizer.
+Evaluation on inertia followed by Frobenius gives coordinates
+$(y,z)\in V\oplus V$ on local cohomology. Write $I+2H_v$ for
+Frobenius on $E[4]$. For the two ramified characters the planes are
+\begin{equation}\label{graph}
+                    z=H_v y+\epsilon y,\qquad \epsilon\in\F_2 ,
+\end{equation}
+where $\epsilon$ is the additive character on our Frobenius lift.
+Indeed, taking a half in $E[4]$ of a local two-torsion point $y$
+gives precisely this cocycle after twisting. The four resulting
+classes exhaust the Kummer image by local duality. The two graphs
+differ by the identity, and both are transverse to the unramified
+plane $y=0$.
+
+Every binary endomorphism of $V$ has a unique expression
+$y\mapsto ay+by^2$ over $\F_4$. Its binary trace is
+$\Tr_{\F_4/\F_2}(a)$, as is checked on the basis $1,\omega$.
+Its commutator with multiplication by $\omega$ sends $y$ to
+$by^2$. Thus the intersection of the graph in \eqref{graph} with
+its $\omega$-multiple is the full graph when $b=0$ and zero otherwise.
+If the norm of $v$ is one modulo four, the determinant on $E[4]$
+gives $\Tr_{\F_4/\F_2}(a)=0$, so in this case $b=0$ means
+$H_v$ is scalar.
+
+For $g\in G_T$ write $g|_{E[4]}=I+2H_E(g)$. This gives an
+additive homomorphism to $\End_{\F_2}(V)$, equivariant for
+conjugation. Define $\xi_E\in H^1(K,V)$ by
+\begin{equation}\label{xi}
+  \xi_E(g)=b(g)^2\qquad (g\in G_T),\qquad
+  H_E(g)y=a(g)y+b(g)y^2 .
+\end{equation}
+Indeed the right side is equivariant, as one checks for
+multiplication by $\omega$ and squaring. Restriction gives an
+isomorphism with $\Hom(G_T,V)^G$ by inflation-restriction, since
+$H^i(G,V)=0$ for all $i$ by the normal subgroup of order three
+with zero invariants. This is the class of the four-torsion
+construction in \cite[Section 6.1]{Taelman}. In the formula of
+\cite[Lemma 3.1]{Sun}, one sums the nonzero $y$ for which
+$H_E(g)y$ is outside $\F_2 y$. For $b=0$ this sum is zero.
+For $b\ne0$ the condition is $\Tr_{\F_4/\F_2}(a+by)=1$,
+giving sum $b^{-1}=b^2$. The class is unchanged under quadratic
+twist since twisting adds a scalar to $H_E$.
+
+\subsection{Changing one place}
+We allow a different local quadratic twist at each place, trivial
+outside a finite set. The resulting Selmer space consists of the
+global cohomology classes satisfying those local Kummer conditions.
+The following form of \cite[Proposition 7.1]{Markov} will be useful.
+
+\begin{lemma}\label{step}
+Let $S$ be the current space and $v$ a new split prime outside
+$\Sigma$ at which the old condition is unramified. Let $e$ be
+evaluation at Frobenius on $S$, of binary rank $j$. For $j=0$
+one ramified choice increases the dimension by two and the other
+preserves $S$. For $j=1$ either preserves the dimension. For $j=2$
+either gives $\ker e$. In each case the classes of the new space
+unramified at $v$ are exactly $\ker e$.
+\end{lemma}
+
+\begin{proof}
+We recall the argument to cover the independent local choices.
+In the sum of local cohomology groups over a sufficiently large
+finite set containing $v$, the image of global classes unramified
+elsewhere is Lagrangian for the sum of the local quadratic forms
+by Poitou--Tate duality and reciprocity
+\cite[proof of Theorem 3.9]{KMR}. The local Kummer conditions are
+Lagrangian for these same forms \cite[Lemmas 5.2 and 5.4]{KMR}.
+Here Lagrangian means totally singular of half dimension.
+Impose all conditions except the one at $v$. The image $Z$ of
+this relaxed space at $v$ is again Lagrangian. Indeed, if $J$ is
+the global image and $A$ the product of conditions away from $v$
+embedded with zero component at $v$, this is the image of
+$J\cap A^\perp$ in $A^\perp/A$. Its orthogonal complement there
+is itself since $(J\cap A^\perp)^\perp=J+A$.
+
+The intersection of $Z$ with the unramified plane has dimension
+$j$. For $j=0$, $Z$ must be one of the two graphs by
+\cite[Lemma 3.7]{KMR} and \eqref{graph}. For $j=2$ it is the
+unramified plane. For $j=1$ it meets each graph in a line.
+Indeed relative to either graph the only two transverse
+Lagrangians are the unramified plane and the other graph.
+Counting dimensions modulo the common strict kernel proves
+the assertions.
+\end{proof}
+
+\begin{lemma}\label{evaluate}
+Put $R=\End_G V$, equal to $\F_4$ for $C_3$ and $\F_2$ for $S_3$.
+On a finite-dimensional $R$-subspace $X\subset H^1(K,V)$ one can
+prescribe any $R$-linear evaluation $X\to V$ at infinitely many
+new primes split in $T$, with a choice of prime above each.
+One may additionally require splitting in a fixed finite abelian
+extension of $K$. Alternatively one may prescribe the value of
+a nonzero continuous $G$-invariant character $G_T\to\F_2$.
+\end{lemma}
+
+\begin{proof}
+Evaluating an $R$-basis on $G_T$ gives a surjection onto $V^{\dim_R X}$.
+Its image is a $G$-submodule. A proper submodule would be killed
+by a nonzero $G$-map to $V$, by semisimplicity of this direct sum
+of simple modules. This contradicts injectivity of restriction.
+The resulting extension over $T$ is disjoint from the compositum
+of $T$ with any abelian extension of $K$, since the latter has
+trivial conjugation action and $V$ has no trivial quotient.
+The same holds for the extension cut out by the invariant
+character. The assertions follow by Chebotarev, choosing a
+prolongation to specify the representative of Frobenius.
+\end{proof}
+
+\begin{lemma}\label{auxiliary}
+Consider one or two curves with irreducible two-torsion.
+At finitely many primes outside $\Sigma$ with odd Frobenius
+order on each two-torsion module, prescribe ramified quadratic
+characters independently. They are realized by a single global
+quadratic character trivial on $\Sigma$, with at most one other
+ramified prime. This prime can be chosen with Frobenius of order
+three on each module.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be the prescribed primes. Choose $a\in K^\times$ by weak
+approximation representing the required squareclasses on
+$\Sigma\cup P$. Write $J$ for its fractional ideal away from
+these places. Use a ray modulus on this set with all real places
+and finite exponents high enough that ray generators are local
+squares there. Let $A$ be the corresponding ray class field
+of exponent two, and $B$ the compositum of the two-division
+fields. In $\Gal(B/K)$ the kernel of all permutation signs is
+a subgroup of a product of at most two cyclic groups of order
+three, surjecting onto each by squaring lifts of three-cycles.
+It contains an element with order three in every factor, since
+two proper subgroups cannot cover a group. It acts trivially
+on $A\cap B$.
+
+The class of $J$ also acts trivially there. Indeed $B$ is
+unramified outside $\Sigma$, and by reciprocity the missing
+local contributions of $a$ on $A\cap B$ are trivial, by local
+squareness on $\Sigma$ and odd Frobenius order on $P$.
+Chebotarev now gives a prime $\mathfrak r$ with both prescriptions.
+Thus $\mathfrak r J^{-1}=(z) I^2$ for a ray generator $z$
+and a fractional ideal $I$ prime to the modulus.
+The class of $az$ has exactly the desired properties.
+\end{proof}
+
+\section{The near-companion criterion}
+We prove Theorem~\ref{main}. The implication from four-torsion
+is \cite[Theorem 7.12]{MR}. Yu's theorem \cite[Theorem 2]{Yu}
+reduces necessity to the case of isomorphic two-torsion.
+We prove \eqref{rate} for both possible residual comparisons.
+Its upper bound follows immediately by imposing the old
+conditions on each new space. Away from $\Sigma$ this costs
+at most two dimensions per ramified prime by local duality,
+and the cost at $\Sigma$ is bounded independently of $\chi$.
+
+\subsection{Different division fields}
+Suppose both modules are irreducible and $T\ne T'=K(F[2])$.
+As in Yu's construction \cite{Yu}, one can choose primes split
+in $T$ with Frobenius of order three in $T'$. Indeed the image
+of $G_T$ in $\Gal(T'/K)$ is normal, nontrivial and therefore
+contains a three-cycle. Containment $T'\subsetneq T$ is impossible
+since $S_3$ has no quotient of order three. We can simultaneously
+make the evaluation on the current Selmer space for $E$ zero.
+Simply square a lift in $G_T$ of the three-cycle, since the
+restrictions to $G_T$ are additive homomorphisms to $V$.
+Apply Chebotarev to the finite quotient recording these data.
+At each of $N$ steps grow the first space by two using
+Lemma~\ref{step}. The second space is unchanged. Apply
+Lemma~\ref{auxiliary} to the whole list and take $N=n-1$.
+This proves the lower bound in either direction.
+
+Equality of the fields gives an identification of the modules
+\cite[Lemma 1.5]{Yu}, since automorphisms of either image are
+induced by conjugation in $\GL_2(\F_2)$.
+
+\subsection{A common residual module}
+Fix such an identification and lift it to an identification
+of the underlying free modules modulo four. Comparing the two
+actions yields a cocycle $C$ with values in $\End_{\F_2}V$ by
+\[
+           \rho_{F,4}(g)\rho_{E,4}(g)^{-1}=I+2C(g).
+\]
+The action on endomorphisms is by conjugation. Equal determinants
+give trace zero, so on $G_T$ we have
+\begin{equation}\label{difference}
+ \Delta(g)y=(H_F(g)-H_E(g))y
+   =\delta(g)y+(\xi_E(g)+\xi_F(g))^2y^2
+\end{equation}
+with $\delta:G_T\to\F_2$ invariant under conjugation.
+
+If $\Delta=0$, the cocycle descends to $G$. We have
+$H^1(G,\End_{\F_2}V)=0$. Indeed, taking invariants by the
+order-three subgroup leaves $\F_4$, and for $S_3$ the remaining
+involution acts by squaring. Its norm kernel and difference image
+are both $\F_2$. Hence $C$ is a coboundary, so conjugation by
+a matrix $I+2A$ gives an isomorphism at level four.
+
+Assume now $E[4]\not\simeq F[4]$. Thus $\Delta$ is nonzero for
+every identification. In the cyclic case changing the identification
+by multiplication by $u\in\F_4^\times$ conjugates $H_F$ by $u$,
+multiplying $\xi_F$ by $u$ and leaving $\delta$ unchanged.
+In particular when $\delta=0$ in this case we can interchange the
+curves if necessary to have $\xi_F\notin\F_4\xi_E$. Otherwise
+both classes vanish or we can make them equal.
+
+\subsection{Separating the local planes}
+At $N$ successive new split primes we require $\Delta$ invertible
+and, after the first, evaluation zero on the current space $S$
+for $E$. All choices below use Lemma~\ref{evaluate} on the
+$R$-span of the indicated classes.
+
+If $\delta\ne0$, prescribe $\delta=1$ and zero evaluation on
+$S,\xi_E,\xi_F$ from the start. This works in either direction.
+
+If $\delta=0$ and $G=S_3$, require nonzero evaluation on
+$\eta=\xi_E+\xi_F\ne0$. After the first choice $\eta$ is
+excluded from $S$ by its nonzero unramified localization at
+that prime, transverse to the new local condition. It remains
+excluded. Since $R=\F_2$ this permits the required evaluations.
+
+If $\delta=0$ and $G=C_3$, prescribe zero on $\xi_E$ and a
+nonzero value on $\xi_F$. The first local graph for $E$ is
+$\F_4$-linear by \eqref{graph} and \eqref{xi}. Both $S$ after
+this change and $\xi_E$ satisfy that condition, whereas $\xi_F$
+does not. Thus $\xi_F$ remains outside $\F_4 S+\F_4\xi_E$.
+Again all further choices are possible. In the last two cases
+$\Delta$ is a nonzero multiple of squaring.
+
+Use the same ramified character for both curves at each step.
+Choose the gain of two for $E$ whenever available, and globalize
+by Lemma~\ref{auxiliary}. Lemma~\ref{step} gives
+\[
+                s_E(\chi)\ge s_E(1)+2N-4 .
+\]
+
+In each final space impose zero localization at $\Sigma$ at
+bounded cost. The projections of these smaller spaces to the
+$N$ selected local groups have zero intersection by \eqref{graph}
+and invertibility of $\Delta$. Their sum is totally isotropic for
+the sum of the local Tate pairings, by reciprocity. Indeed the
+identification preserves the Weil pairing, and all other
+contributions vanish. The sum has dimension at most $2N$.
+The projection kernels lie in the respective untwisted Selmer
+spaces. Consequently
+\[
+                  s_E(\chi)+s_F(\chi)\le 2N+O_{E,F,K,\Sigma}(1).
+\]
+Taking $N=n-1$ proves \eqref{rate} and finishes the proof of
+Theorem~\ref{main}.
+
+\section{The dimension spectrum for cyclic cubic division fields}
+Suppose henceforth that $G=C_3$. Write $\xi=\xi_E$. Call a split
+prime outside $\Sigma$ \emph{defective} if $H_v$ does not commute
+with $\omega$, equivalently if $\xi(\mathrm{Frob}_v)\ne0$
+by \eqref{xi}. This is independent of the prime above $v$ and of
+quadratic twisting. For the relation with commutation of connecting
+maps see \cite[Section 2]{Smith}.
+
+\subsection{The initial data}
+Let $L=(L_v)$ be the local Kummer conditions of $E$. We will also
+use this notation after replacing finitely many conditions by
+ramified twist conditions at split primes outside $\Sigma$.
+For any family of conditions $A$, write $\Sel(A)$ for the global
+classes in $H^1(K,V)$ satisfying them. Following the comparison
+of local conditions in \cite[Section 4]{MP}, put
+\[
+\begin{aligned}
+ D&=L\cap\omega L, & B&=L+\omega L, & S&=\Sel(L),\\
+ D_g&=\Sel(D)=S\cap\omega S, & U&=\Sel(B), & W&=S+\omega S .
+\end{aligned}
+\]
+The local operations are componentwise. Write $\dim_i$ for dimension
+over $\F_i$ and put
+\[
+ s=\dim_2 S,\qquad d=\dim_2 D_g,\qquad
+ m=\tfrac12\sum_v\dim_2(L_v/D_v),\qquad c=m-s+d .
+\]
+Only finitely many terms contribute to $m$. Since $\omega^2=1+\omega$,
+the spaces $D_g,U,W$ are $\F_4$-spaces. We have
+\begin{equation}\label{codimension}
+               c=\dim_4(U/W),\qquad s\le d+m .
+\end{equation}
+Indeed $B=D^\perp$ under local Tate duality, since $L$ is
+self-annihilating and $\omega$ preserves the Weil pairing.
+Take the direct sum of local spaces over a set $R$ containing
+$\Sigma$ and all changed places. The image $J$ of global classes
+unramified outside $R$ is Lagrangian by the proof of
+\cite[Theorem 3.9]{KMR}. Restricting $B,D,L$ to this sum, we have
+$(J+B)^\perp=J\cap D$. The kernels of localization on $U$ and
+$D_g$ coincide, so
+\[
+ \dim_2 U-d=\dim_2(J\cap B)-\dim_2(J\cap D)
+ =\dim_2 B-\dim_2 J=2m .
+\]
+Now $\dim_2 W=2s-d$, proving \eqref{codimension}.
+
+\begin{theorem}\label{range}
+Use the initial conditions of $E$. Fix $0\le t\le N$ and consider
+quadratic twists locally trivial on $\Sigma$, ramified at exactly
+$N$ split primes outside $\Sigma$, of which exactly $t$ are defective.
+Allow additional ramification at inert primes outside $\Sigma$.
+If $t>0$ require $\xi\ne0$, since otherwise the family is empty.
+Put $r_0=\dim_2(S\cap\F_4\xi)$. For $\xi\ne0$ define
+\[
+ \ell=\begin{cases}
+ 0&\xi\notin W,\\
+ 1&\xi\in W\setminus D_g,\\
+ 2&\xi\in D_g .
+ \end{cases}
+\]
+The possible dimensions are precisely the integers congruent to
+$s$ modulo two in the interval
+\[
+ \begin{cases}
+ [\max\{s-2N,r_0\},\,s+2N] & t=0,\\
+ \displaystyle
+ \left[\max\{0,s-2N\},\,
+ s+2N-2\max\left\{\ell,\left\lceil\frac{t-c}{2}\right\rceil
+                  +\mathbf 1_{\ell=2}\right\}\right]& t>0 .
+ \end{cases}
+\]
+Every value is attained with at most one additional inert prime,
+with the split primes of norm one modulo four and avoiding any
+prescribed finite set.
+\end{theorem}
+
+\subsection{Bounds}
+Write $S',s',D'_g$ and so on for the changed data. Inert places
+have zero local cohomology. By the one-place rule
+in Lemma~\ref{step}, the change at a split prime is even and at
+most two in absolute value. This gives the usual bounds of
+\cite[Proposition 3.3]{MRtw}. For $t=0$ the subspace
+$S\cap\F_4\xi$ survives, since $\xi$ is unramified with zero
+evaluation at every changed split prime.
+
+Suppose $t>0$. If the combined localization of $S$ at the $N$
+split primes has binary rank $j$, then $s'\le s+2N-2j$.
+Indeed the kernel of inertia there on $S'$ has dimension $s-j$
+by \eqref{graph}, and reciprocity against $S$ puts the inertia
+image in the annihilator of the $j$-dimensional localization.
+At a defect the evaluation is nonzero on $\xi$, so $j\ge\ell$.
+For $\ell=1$ use $W=\F_4 S$, and for $\ell=2$ use $\F_4\xi\subset S$.
+
+At each defect $D'_v=0$, whereas at every other changed split
+place $D'_v=L'_v$. Thus $m'=m+t$. The kernel of inertia on $D'_g$
+at the $N-t$ nondefective primes lies in $D_g$ and vanishes locally
+at all defects. This costs at least two dimensions if $\ell=2$.
+Consequently
+\[
+ d'\le d+2(N-t)-2\mathbf 1_{\ell=2},\qquad
+ s'\le d'+m'\le s+2N-t+c-2\mathbf 1_{\ell=2}.
+\]
+Rounding down to parity $s$ and combining the bounds gives the
+asserted upper endpoint.
+
+\subsection{Recovering an evaluation}
+Use the current conditions, including any previous changes.
+For a new split prime let $e$ be Frobenius evaluation at a chosen
+prime above it on $U+\F_4\xi$. We may prescribe this linear map
+arbitrarily by Lemma~\ref{evaluate}. We can and do impose splitting
+in $K(i)$ in all these choices to ensure norm one modulo four. For $j=\dim_2 e(S)$,
+Lemma~\ref{step}
+allows a change $2-2j$. At rank zero the other ramified plane
+preserves $S$ itself.
+
+Suppose $e(W)=0$. Relax the condition at the new prime and
+choose classes $x_1,x_\omega$ of inertias $1,\omega$ respectively.
+The relaxed image there is one of the ramified graphs.
+Hence $z=\omega x_1+x_\omega$ is unramified there, belongs to
+$U$, and satisfies
+\begin{equation}\label{diagonal}
+ e(z)=\omega H_v(1)+H_v(\omega)=b=e(\xi)^2 .
+\end{equation}
+In particular $\xi\in U$, since otherwise we could prescribe
+$e(U)=0$ and $e(\xi)=1$.
+
+The class of $z$ modulo $W$ determines $e$ on $U$. To see this,
+compare two choices, possibly at different primes, giving the same
+class modulo $W$. Adding elements of $S$ to the lifts, we can
+make the two representatives of $z$ equal globally. At each old place in $R$ the
+differences of the two $x_1$ and of the two $x_\omega$ then lie
+in $D_v$, since both the first difference and its $\omega$-multiple
+lie in $L_v$. For any $u\in U$ apply reciprocity separately to
+each lift paired with $u$. The old contributions agree because
+$B_v=D_v^\perp$. Outside $R$ the only possible contribution in
+each equation is at its own new prime, where it is the Weil
+pairing of the specified inertia with $e(u)$. The pairings
+with $1$ and $\omega$ determine $e(u)$, as claimed.
+
+\subsection{Attaining the maximum}
+For $t>0$ take the defective primes first. Recompute $\ell$ after
+each step. At a defect,
+\[
+ D'_g=\ker(e|_{D_g}),\qquad m'=m+1 .
+\]
+We describe the three choices.
+
+\emph{Case $\ell=0$.}
+Here $c\ge1$. There are $4^{c-1}$ evaluations on $U$ killing $W$
+with $e(\xi)=1$. Choose the ramified graph giving $s'=s+2$.
+Then $d'=d$ and $c'=c-1$. We have
+$W'=W+\F_4 x_1+\F_4 x_\omega$, whose part unramified at the new
+prime is $W+\F_4 z$ by the two inertias. Since $e(z)=e(\xi)=1$,
+membership of $\xi$ in $W'$ requires $z\equiv\xi\bmod W$.
+By the preceding argument this excludes at most one evaluation
+if we want $\ell'=0$. Thus we can keep $\ell'=0$ when $c>1$.
+When $c=1$ we have $\xi\in U'=W'$, and $\xi\notin D'_g$ by its
+nonzero localization, so $\ell'=1$.
+
+\emph{Case $\ell=1$.}
+A binary basis of $S/D_g$ is an $\F_4$-basis of $W/D_g$.
+Indeed it spans and the dimensions agree. Choose a coordinate
+functional nonzero on $\xi$ and extend it to $U$. Then $e$ kills
+$D_g$ and has binary rank one on $S$. Thus $s'=s$, $d'=d$
+and $c'=c+1$. The new $S'$ is generated by $\ker(e|_S)$ and one
+class of nonzero inertia. Hence the unramified part of $W'$ at
+the new prime is the $\F_4$-span of that kernel. It cannot
+contain $\xi$, so $\ell'=0$.
+
+\emph{Case $\ell=2$.}
+Any $e$ nonzero on $\xi$ has binary rank two on $D_g$.
+Now $S'=\ker(e|_S)$, so $s'=s-2$, $d'=d-2$, $c'=c+1$
+and again $\ell'=0$.
+
+Measure the loss from a gain of two in units of two.
+Starting from $\ell=0$, losses of one occur at steps
+$c+1,c+3,\ldots$. Starting from $\ell>0$, the first step costs
+$\ell$, then $c+1$ gains are possible before losses of one at
+$c+3,c+5,\ldots$. This gives exactly the displayed maximum.
+At each remaining nondefective prime choose $e=0$ and gain two.
+This last construction alone applies when $t=0$.
+
+\subsection{Filling the intervals}
+With $t=0$, to decrease by two choose $e$ killing $\xi$ of binary
+rank two on $S$. This is possible whenever $s-r_0\ge2$.
+Take two binary independent images modulo $\F_4\xi$. If they
+are proportional over $\F_4$, any evaluation nonzero on the
+first gives binary independent values. Otherwise prescribe
+the values $1,\omega$. The drop replaces $S$ by $\ker(e|_S)$
+and keeps $r_0$ fixed. Thus one may descend to any allowed
+lower target, or ascend by gains of two to any higher one.
+Fill unused places by $e=0$ with the plane preserving $S$.
+
+For $t>0$ first take any desired positive number of drops, up to
+$\min(N,\lfloor s/2\rfloor)$, using defects first. At a defect
+a rank-two evaluation nonzero on $\xi$ exists whenever $s\ge2$.
+Take two binary independent elements of $S$. In the proportional
+case keep their line and $\xi$ nonzero under evaluation.
+Otherwise prescribe $1$ and either $\omega$ or $\omega^2$.
+At most one choice kills $\xi$ if it lies in their span over
+$\F_4$, and outside that span its image is free.
+After the first drop $\xi\notin W'$, and further drops only
+shrink $W$. This also allows any nondefective drops needed.
+For unused defects now kill $W$ while keeping $e(\xi)\ne0$ and
+choose the plane preserving $S$. Unused nondefective places are
+handled as before.
+
+For an allowed target at least $s$, follow the maximizing choices
+until reaching the target. If initially $\ell=2$ and the target
+is $s$, wait for the first return to $s$, which exists whenever
+the upper endpoint permits it. The changes have size at most
+two and even parity, so no target is skipped. Case $\ell=2$
+cannot recur during the defective steps. In case $\ell=1$ a
+remaining defect can keep the dimension fixed and yield
+$\ell'=0$. In case $\ell=0$ all remaining defects can preserve
+$S$ as above. This exhausts the intervals.
+
+The construction so far specifies local conditions. Lemma~\ref{auxiliary}
+realizes the entire list at once, with at most one inert auxiliary.
+This proves Theorem~\ref{range} and hence \eqref{lead}.
+
+\section{Rational twists without an auxiliary prime}
+\begin{theorem}\label{rational}
+Suppose $K=\Q$ and the cyclic cubic field $T$ has odd narrow
+class number. Every dimension in Theorem~\ref{range} is attained
+by twisting by a product of exactly $N$ distinct positive primes,
+all split in $T$, with exactly $t$ defective. The primes can be
+taken congruent to one modulo any fixed positive integer and
+each congruent to one modulo all its predecessors.
+\end{theorem}
+
+\begin{proof}
+The empty product suffices for $N=0$. At each step let $E'$ be the
+current twist. Take $M$ divisible by eight, the requested modulus
+and all finite primes in $\Sigma$ and in the preceding product.
+A prime $p\equiv1\bmod M$ preserves all old conditions upon
+twisting by $p$. Include the prime divisors of $M$ among the old
+places. As in Lemma~\ref{evaluate} prescribe $e$ on the current
+$U$ at a labelled prime $\mathfrak p_0$ over $p_0\equiv1\bmod M$
+split in $T$. We may also require $\mathfrak p_0$ narrow principal.
+Indeed, put $C=T(\mu_M)$ and let $H^+$ be the narrow Hilbert class
+field. The elementary abelian $2$-extension cut out by $U$ over
+$T$ intersects $C$ in $T$ by the nontrivial scalar action of
+$G$, and $[H^+C:C]$ is odd. Thus its intersection with $H^+C$
+is still $T$, so Chebotarev gives the assertion. If $e(S)\ne0$,
+either ramified character gives the required change and we may
+use $p_0$ itself.
+
+Suppose $e(S)=0$. We show that both choices of change occur for
+prime twists. We adapt the relaxed class construction in the proof of
+\cite[Theorem 10.1]{FIMR}. The factor $\gamma$ below lets us fix the
+evaluation without complete splitting on four-torsion. Fix a generator $\rho$ of $G$. The augmentation
+summand of the permutation module on three letters is isomorphic
+to $V$, so Shapiro's lemma and Kummer theory give
+\[
+ H^1(\Q,V)\simeq
+ \ker\bigl(T^\times/T^{\times2}\xrightarrow{\mathrm{Norm}}
+                         \Q^\times/\Q^{\times2}\bigr).
+\]
+At a labelled split prime order the coordinates by
+$\mathfrak p,\rho\mathfrak p,\rho^2\mathfrak p$.
+Choose a relaxed class $\lambda_0\in T^\times$ at $p_0$ with
+inertia $y=(1,1,0)$, possible since the relaxed plane is
+transverse to the unramified one. Take a totally positive generator
+$\beta_0$ of $\mathfrak p_0$ and put
+$\gamma=\lambda_0/(\beta_0\,\rho\beta_0)$.
+Its valuations above $p_0$ are even.
+
+Vary the degree-one prime $\mathfrak p=(\beta)$ over $p$, with
+$\beta$ totally positive and $\beta\equiv\beta_0\bmod F$ for
+a sufficiently divisible integer $F$ prime to $p_0$.
+We take $F$ divisible by $M$ and large enough that
+$\beta/\beta_0$ is locally square above the old places.
+By ray class theory we can also fix the Frobenius of $\mathfrak p$
+to equal that of $\mathfrak p_0$ in the extensions of $T$ cut out
+by $U$, $\sqrt{\gamma}$, $E'[4]$ and $\mu_M$. Indeed these are
+abelian and unramified above $p_0$, so their finite conductors
+divide such an $F$. In particular $e$ and $H_p$ for $E'$ in
+the chosen labelling are fixed and $p\equiv1\bmod M$.
+
+The class $\lambda=\gamma\beta\,\rho\beta$ has square norm and
+unchanged old local conditions. Comparing divisors with $\lambda_0$
+shows that it is unramified at all other good odd primes except
+$p$, where its inertia is $y$. Take a Frobenius lift fixing
+$\sqrt p$. Since $\beta\,\rho\beta\,\rho^2\beta=p$, the first
+coordinate of its value on $\lambda$ is the sum of additive
+quadratic symbols
+\[
+             [\gamma/\mathfrak p]+[\rho^2\beta/\mathfrak p] .
+\]
+Here the first symbol uses the unit part at even valuation and
+is fixed. The second is the spin of $\mathfrak p$ in additive
+notation, since $(\rho^2\beta/\mathfrak p)=(\beta/\rho\mathfrak p)$
+in multiplicative notation. The odd narrow class number implies
+that the unit signatures are surjective, hence all totally
+positive units are squares by Dirichlet's unit theorem.
+The spin estimate of Friedlander, Iwaniec, Mazur and Rubin
+\cite[Theorems 1.1 and 1.2]{FIMR} therefore applies in this
+generator progression, unconditionally in degree three. See also the discussion after
+\cite[Theorem 3.2]{CMM}.
+The progression is a nonempty narrow ray class. The prime ideal
+theorem in this class and the negligible contribution from
+higher degrees give infinitely many degree-one primes of each sign.
+
+The graph for twisting $E'$ by $p$ takes $y$ to $H_p y$ on our
+lift, whereas the other graph adds $y$. Their first coordinates
+differ. Thus the varying bit selects whether the relaxed image
+equals the graph for $p$, giving either a gain of two or no change
+as required. Iteration realizes all the choices in the proof of
+Theorem~\ref{range}.
+\end{proof}
+\section{Two different rates for the signed gap}
+For an ordered pair put
+\[
+ M_{E,F}(n)=\max_{\nu(\chi)\le n}\bigl(s_E(\chi)-s_F(\chi)\bigr).
+\]
+We return to both irreducible residual images.
+
+\begin{theorem}\label{signed}
+Suppose $E[2],F[2]$ are irreducible and $E[4]\not\simeq F[4]$.
+Then $M_{E,F}(n)=2n+O(1)$ except in the following case.
+The curves have common cyclic cubic two-division field,
+$\delta=0$ in \eqref{difference}, $\xi_E\ne0$ and $\xi_F=0$.
+In this case
+\[
+              M_{E,F}(n)=n+O(1),\qquad M_{F,E}(n)=2n+O(1).
+\]
+All rates persist with local triviality at a fixed finite set.
+\end{theorem}
+
+\begin{proof}
+The constructions in Section~3 give the full rate in the
+specified direction unless we are in the stated case. Indeed
+for cyclic image and $\delta=0$ they only require
+$\xi_F\notin\F_4\xi_E$, and proportional nonzero classes would
+give isomorphic four-torsion.
+
+In the exceptional case use the notation of Section~4 with
+subscripts for the curves and the current conditions. Even for
+arbitrary local twists on $\Sigma$, we have $m_E=t+O(1)$, where
+$t$ counts ramified defective primes for $E$ outside $\Sigma$.
+At each such place the local intersection defining $D_{g,E}$
+is zero. At all other places outside $\Sigma$ the two Kummer
+conditions agree by \eqref{difference} and \eqref{graph}, or
+by unramifiedness or vanishing of local cohomology. Thus imposing
+zero localization on $\Sigma$ puts $D_{g,E}$ inside $S_F$.
+By \eqref{codimension},
+\[
+                  s_E(\chi)\le d_E+m_E\le s_F(\chi)+t+O(1).
+\]
+
+For the matching lower bound choose only split primes defective
+for $E$ before globalization. The current $d_E$ never increases,
+and $m_F$ is constant since the graphs for $F$ are $\F_4$-linear.
+Let $B$ be the initial $d_E+m_F$. Choose one such prime with
+either ramified condition. Its localization keeps $\xi_E$ outside
+$D_{g,E}$ at every later stage. Now repeat the following two steps.
+
+First prescribe an evaluation vanishing on $D_{g,E}$ with binary
+rank at most one on $S_E$, nonzero on $\xi_E$, and, if $s_F>B$,
+nonzero on $D_{g,F}$. Indeed, in this last case $d_F>d_E$ by
+\eqref{codimension}. In the $\F_4$-span of all the classes under
+consideration modulo $D_{g,E}$, extend a binary basis of
+$S_E/D_{g,E}$ to an $\F_4$-basis as in Section~4. Allow values
+in $\F_2$ on that basis. Vanishing on either specified nonzero
+vector (use a vector of $D_{g,F}$ outside $D_{g,E}$ when needed)
+excludes a proper binary subspace. Two such subspaces cannot
+cover the space of choices.
+
+Realize this evaluation by Lemma~\ref{evaluate} and choose the
+ramified character preserving $s_E$. If $s_F>B$, then $s_F$
+drops by two, since evaluation has binary rank two on $D_{g,F}$.
+Moreover $\xi_E$ now lies outside $W_E$. At rank zero we kept
+$S_E$ itself with zero evaluation. At rank one the part of the
+new $W_E$ unramified here is spanned over $\F_4$ by the old
+kernel, as in the construction of the upper endpoint.
+
+Second, choose an evaluation killing $W_E$ and nonzero on $\xi_E$,
+and take the gain of two for $E$. The increase for $F$ is at most
+two. Over a pair of steps $s_F$ therefore cannot increase if
+initially above $B$, and otherwise finishes at most $B+4$.
+The dimension for $E$ gains two per pair. Use
+$\lfloor(n-2)/2\rfloor$ pairs for $n\ge2$ and globalize by
+Lemma~\ref{auxiliary}. This gives the claimed rate.
+\end{proof}
+
+\subsection{An asymmetric pair}
+Let $\theta$ be a root of $f=x^3+x^2-2x-1$, and set
+$g=x^3-14x^2+49x-7$. Take
+\[
+                   E:y^2=g(x),\qquad F:y^2=f(x).
+\]
+The polynomials are irreducible by the rational root test and
+Eisenstein at seven respectively, and have discriminants $7^2$
+and $91^2$ in the order $f,g$. Since $g(\theta+3\theta^2)=0$,
+both have the same cyclic splitting field $T_0=\Q(\theta)$.
+We specify the base field inside $M=\Q(E[4],F[4])$.
+
+The three $13$-adic roots of $f$ reduce to $34,140,163$ modulo
+$169$, and the corresponding $13$-adic roots of $g$ reduce to
+$122,128,102$. Thus $13$ splits
+in $T_0$, and exactly one pair of roots of $g$ differs by an
+element of valuation one. The other differences are units.
+
+Inertia at $13$ acts trivially on $F[4]$ and contains an element
+acting on $E[4]$ as $I+2H$ with $H$ nonzero singular. To see
+this, write $r_i$ for the three roots of $g$. A half of
+$(r_i,0)$ has $x$-coordinate $r_i+uv$ and $y$-coordinate
+$uv(u+v)$, with $u^2=r_i-r_j$, $v^2=r_i-r_k$ for the two
+other indices. This follows by the tangent line rule with
+slope $u+v$. At the isolated root both square roots are
+unramified, so $H$ kills that two-torsion point. At a colliding
+root the product $uv$ has valuation $1/2$, so some inertia
+element moves this half. The determinant gives trace zero,
+and $H$ is nilpotent.
+
+In the additive kernel over $T_0$ we therefore have $(H,0)$
+and its three-cycle conjugates. These run through all three
+nonzero nilpotents in the first factor, since their kernel lines
+are permuted transitively and each line determines one such
+map. Each is $y\mapsto y+by^2$ for $b\ne0$. Their sums in pairs
+generate
+\[
+             A=\{(y\mapsto by^2,0):b\in\F_4\}.
+\]
+Take any element $\sigma$ of order three in $\Gal(M/\Q)$.
+It projects onto a generator for $T_0$ since the kernel is a
+two-group, and normalizes $A$. Over $K=M^{\langle A,\sigma\rangle}$
+the residual image is cyclic cubic with kernel in $\Gal(M/K)$
+exactly $A$. Thus $\delta=0$, $\xi_E\ne0$ and $\xi_F=0$.
+This realizes the exceptional case of Theorem~\ref{signed}.
+
+\subsection{An infinite family over one quadratic field}
+Let $K=\Q(\zeta_3)$ with $\zeta_3$ a primitive cube root of unity.
+For $m\ge4$ congruent to $4$ modulo $175$, put $D=1-m^2$ and take
+\[
+ E:\ y^2=x^3-3Dx-D(1+D),\qquad F:\ y^2=x^3-D .
+\]
+This is the family of Rubin and Silverberg
+\cite[Theorem 1]{RS} specialized to $a=0$, $b=-D$ and $u=v=1/3$.
+We use the progression in $m$ to force the exceptional signed rates.
+For instance $m=4$ gives $x^3+45x-210$ and $x^3+15$.
+The valuation of $D$ at $5$ is one. Thus the roots
+$\alpha_i=\zeta_3^i\sqrt[3]{D}$ for $i=0,1,2$ generate a cyclic
+cubic extension $T/K$. The roots for $E$ are
+$t_i=\alpha_i+\alpha_i^2$, by substitution. They are distinct since
+\[
+          t_i-t_j=(\alpha_i-\alpha_j)(1-\alpha_k)
+                  \qquad(\{i,j,k\}=\{0,1,2\}).
+\]
+Matching roots gives an identification of the two-torsion.
+On $F$ the automorphism multiplying $x$ by $\zeta_3$ commutes
+with Galois, so $\xi_F=0$ as in \cite[Example 3.2]{Smith}.
+
+Write $P_i$ for the matched two-torsion points, and
+$[u](g)$ for the additive quadratic character of $u\in T^\times$
+on $g\in G_T$. The usual two-descent formula gives
+\[
+      \langle\Delta(g)P_i,P_j\rangle=[1-\alpha_k](g)
+                             \qquad(i\ne j).
+\]
+Indeed for a curve $y^2=f(x)$ with a root at zero and other
+roots $a,b$, the function $(x^2-ab)/(2y)$ squares to $x(2Q)$
+at $Q=(x,y)$. Translation by $(0,0)$ fixes it, whereas translation
+by either other nonzero two-torsion point negates it, by the
+addition formula. Translate the $j$th root to zero and evaluate
+at a half of $P_i$. Galois translates this half by $H(g)P_i$,
+so pairing with $P_j$ gives the quadratic character of the root
+difference. Subtracting for the two curves proves the formula.
+
+Summing over $(i,j)=(0,1),(1,2),(2,0)$ gives $\delta(g)$ on
+the left by \eqref{difference}, since the three $P_i$ run through
+$\F_4^\times$ in cyclic order and the square terms cancel.
+The right side vanishes since $\prod_k(1-\alpha_k)=m^2$.
+Yet at a prime above $7$ with $\alpha_0\equiv3$, the element
+$1-\alpha_0$ reduces to the nonsquare $5$. Such a prime of residue
+degree one exists since $7$ splits in $K$ and $D\equiv3^3\bmod7$
+with a simple cube root. Thus $\Delta\ne0$ and $\xi_E\ne0$.
+In both constructions changing the matching can only rescale
+the two classes, so no identification can lift to four-torsion.
+Every pair in the family realizes the exceptional orientation, with infinitely
+many distinct $j(E)=-6912D/(1-D)^2$.
+\subsection{The joint range up to bounded error}
+Suppose $E[2]\simeq F[2]$ is irreducible. For the specific family
+in \cite{JT} an exact joint range was obtained under additional
+prime restrictions. Here all common quadratic twists with
+$\nu(\chi)\le n$ are allowed.
+
+\begin{corollary}\label{joint}
+For each $n$, the set of pairs $(s_E(\chi),s_F(\chi))$ with
+$\nu(\chi)\le n$ is at bounded Hausdorff
+distance from $nP$, uniformly in $n$. The same holds with local
+triviality at any fixed finite set. The polygon $P$ is as follows.
+If $E[4]\simeq F[4]$ it is the diagonal of $[0,2]^2$.
+Otherwise it is the whole square except in the exceptional case
+of Theorem~\ref{signed} or its reverse. In the former case
+intersect the square with $2x-y\le2$, and in the latter with
+$2y-x\le2$.
+\end{corollary}
+
+\begin{proof}
+The outer bounds follow from Theorem~\ref{main} and the
+individual bounds $s_E,s_F\le2n+O(1)$. In the exceptional
+orientation $s_E-s_F\le t+O(1)$ from Theorem~\ref{signed}
+combines with $s_E\le2n-t+O(1)$ from Section~4. The latter
+estimate still holds for arbitrary twists at $\Sigma$ by the
+bounded cost of changing those conditions.
+Thus $2s_E-s_F\le2n+O(1)$. Clipping to $[0,2n]^2$ and reducing
+the first coordinate by half any remaining excess gives the
+required bounded distance in this case.
+
+Choose $a$ split primes successively with both four-torsion
+actions trivial and evaluation zero on the current $S_E$.
+Chebotarev allows complete splitting in all these fields.
+Choose the gain for $E$ each time. Since the two local conditions
+agree outside $\Sigma$, both dimensions are $2a+O(1)$.
+This suffices in the diagonal case.
+
+Append $b$ split primes by the construction growing $E$ in
+Section~3, whenever it gives the full signed rate in this
+direction. Thus $s_E=2a+2b+O(1)$. After killing localization
+at $\Sigma$, project to the last $b$ places. The images still
+have zero intersection and isotropic sum, since contributions at
+the first $a$ places vanish by the common local condition there.
+The two kernels lie in the spaces after $a$ steps. Thus
+$s_E+s_F\le 4a+2b+O(1)$. Also $s_E-s_F\le2b+O(1)$ by imposing
+zero localization at the last $b$ places and $\Sigma$ on $S_E$.
+Hence $s_F=2a+O(1)$.
+
+In the exceptional direction instead append $b$ defects by the
+proof of Theorem~\ref{signed}, rounding $b>0$ down to an odd
+number if needed. Its threshold $B$ is at most $2a+O(1)$, since
+$d_E\le s_E$ initially and $m_F$ has remained constant. Thus
+$s_E=2a+b+O(1)$ and $s_F\le2a+O(1)$. The inequality
+$s_E-s_F\le b+O(1)$ supplies the reverse bound.
+
+In every case use Lemma~\ref{auxiliary} once at the end.
+The points constructed, allowing either order of the curves,
+are within bounded error of all of $nP$. Indeed consider
+$x\ge y$ in $P$. Set $a$ near $ny/2$ and $b$ near
+$n(x-y)/r$, where $r=1$ or $2$ is the signed rate for $E,F$.
+The sum before rounding is at most $n$ by the defining inequalities,
+so we can round down and reserve one place for the auxiliary
+with bounded error. Exchange the coordinates for $y\ge x$.
+\end{proof}
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{99}
+\bibitem{BM} A.~Bartel and A.~Morgan,
+\emph{Hasse principle in twist families and distributions of $2$-Selmer groups},
+\href{https://arxiv.org/abs/2508.14026}{arXiv:2508.14026}.
+\bibitem{CMM} S.~Chan, C.~McMeekin and D.~Milovi\'c,
+\emph{A density of ramified primes},
+\href{https://arxiv.org/abs/2005.10188v2}{arXiv:2005.10188v2}.
+\bibitem{FIMR} J.~B.~Friedlander, H.~Iwaniec, B.~Mazur and K.~Rubin,
+\emph{The spin of prime ideals}, Invent. Math. \textbf{193} (2013),
+697--749, \href{https://arxiv.org/abs/1110.6331v2}{arXiv:1110.6331v2}.
+See also the erratum, Invent. Math. \textbf{202} (2015), 923--925,
+\href{https://doi.org/10.1007/s00222-015-0613-9}{doi:10.1007/s00222-015-0613-9}.
+\bibitem{KY} M.~Kim and M.~Yu,
+\emph{Growth of Tate--Shafarevich groups under quadratic twists},
+\href{https://arxiv.org/abs/2612.30264v1}{arXiv:2612.30264v1}.
+\bibitem{KMR} Z.~Klagsbrun, B.~Mazur and K.~Rubin,
+\emph{Disparity in Selmer ranks of quadratic twists of elliptic curves},
+\href{https://arxiv.org/abs/1111.2321v4}{arXiv:1111.2321v4}.
+\bibitem{Markov} Z.~Klagsbrun, B.~Mazur and K.~Rubin,
+\emph{A Markov model for Selmer ranks in families of twists},
+\href{https://arxiv.org/abs/1303.6507}{arXiv:1303.6507}.
+\bibitem{MRtw} B.~Mazur and K.~Rubin,
+\emph{Ranks of twists of elliptic curves and Hilbert's Tenth Problem},
+\href{https://arxiv.org/abs/0904.3709}{arXiv:0904.3709}.
+\bibitem{MR} B.~Mazur and K.~Rubin,
+\emph{Selmer companion curves}, \href{https://arxiv.org/abs/1203.0620}{arXiv:1203.0620}.
+\bibitem{MP} A.~Morgan and R.~Paterson,
+\emph{On $2$-Selmer groups of twists after quadratic extension},
+\href{https://arxiv.org/abs/2011.04374v2}{arXiv:2011.04374v2}.
+\bibitem{RS} K.~Rubin and A.~Silverberg,
+\emph{Mod $2$ representations of elliptic curves},
+\href{https://arxiv.org/abs/math/9901157}{arXiv:math/9901157}.
+\bibitem{JT} D.~P.~Singh,
+\href{https://devsingh05.github.io/math/results/joint-twists/}{\emph{Joint Selmer dimensions of quadratic twists}},
+preprint, 29 December 2026,
+\href{https://github.com/DevSingh05/math/tree/87eae76e8edcc9824d594b6a1a77521dbf1bcc3d/joint-twists}{revision 87eae76}.
+\bibitem{Smith} A.~Smith,
+\emph{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$ twist families II},
+\href{https://arxiv.org/abs/2207.05143}{arXiv:2207.05143}.
+\bibitem{Sun} Z.~Sun,
+\emph{Nonvanishing of $2$-primary Kolyvagin classes via simultaneous quadratic twists},
+\href{https://arxiv.org/abs/2610.31631}{arXiv:2610.31631}.
+\bibitem{Taelman} L.~Taelman, \emph{Characteristic classes for curves of genus one},
+Michigan Math. J. \textbf{64} (2015),
+\href{https://doi.org/10.1307/mmj/1441116661}{doi:10.1307/mmj/1441116661}.
+\bibitem{Yu} M.~Yu,
+\emph{$2$-Selmer near-companion curves}, \href{https://arxiv.org/abs/1610.01195v2}{arXiv:1610.01195v2}.
+\end{thebibliography}
+\end{document}

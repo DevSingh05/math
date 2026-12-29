@@ -3465,7 +3465,7 @@
       "Analysis"
     ],
     "origin": "Paper",
-    "teaser": "How much of the search for the five-vertex minimum can a single projection settle? The new tests cover whole regions. A global covering remains open.",
+    "teaser": "How much does it help to change the projection angle as the shape changes? A search over every remaining grid box gives a partial answer. The global covering problem remains open.",
     "related": [
       "tetrahedron-nieuwland"
     ],
@@ -3474,10 +3474,16 @@
     "supplements": 1,
     "credit": "",
     "evidence": [
-      "Lean bounds the retained set after 2,048 cuts by 1.71% of the initial coordinate grid. Separate integer replay leaves 4,843,672 open boxes accounting for 0.5669% of raw tuples. Many starting tuples are geometrically impossible.",
-      "A common rescaling allows errors up to 0.00200077 in nine squared distances. The pole distance is free. For relative changes up to 0.0002 in equatorial radius, each vertex can move independently by 0.0000029.",
-      "The new projection tests use eight host shadows to check a whole box or three signed areas to eliminate the translation variable. Two explicit regions have lower bounds 6900/6661 and 6100/5833.",
-      "Integer replay verified triangular fits on 16,019 of 16,068 normalized tuples. Lean checked the 49 alternate projections and three triangular blocks. A separate integer replay checked 7,599 projection records across twelve files. These regions can overlap.",
+      "The moving-angle rule checks endpoint and mixed Bernstein coefficients. Integer replay used distinct endpoint directions on 7,243,370 leaves. A second test using up to two triangles removed another 927,319 leaves after subtracting overlap.",
+      "Before the last two passes, 23,190,455 boxes held 0.34917316% of the starting grid. The first stage removed 38.4078% of the previous open tuples.",
+      "For box 965511, Lean checks a changing angle over a closed real region where no single spin works at both test endpoints in the stated triangular opening.",
+      "Lean verifies moving-camera certificates on 49 real cubes. On 20 of these cubes, freezing the two central orientations fails at a corner for every translation.",
+      "On an eight-coordinate cube of half-width 0.00028, no nearly end-on view of the moving solid works at scale 1.0072 or higher. An oblique view gives strict passage at 1.0149 throughout.",
+      "With pole distance one, displacements up to 0.000000017 per vertex are allowed at every positive height for full-dimensional hulls. Near the proposed minimizer, the eight-coordinate half-width is 0.000012 for relative equator-radius changes up to 0.000309.",
+      "In v8, Lean bounded the retained set after 2,048 cuts by 1.71% of the initial coordinate grid. A larger integer replay left 4,843,672 boxes accounting for 0.5669% of raw tuples. They formed the input for the v9 sweep. Both the v8 and v9 projection searches used an enlargement of 1.00722384.",
+      "A common rescaling allows errors up to 0.00200077 in nine squared distances. The pole distance is free. For relative changes up to 0.0002 in equatorial radius, each vertex can move independently by 0.0000029. The eighth edition also covers neighborhoods of all 6,114 stress inputs.",
+      "The earlier projection tests use eight host shadows to check a whole box or three signed areas to eliminate the translation variable. Two explicit regions have lower bounds 6900/6661 and 6100/5833.",
+      "Integer replay verified fits through triangular openings on 16,019 of 16,068 normalized tuples. Lean checked the 49 alternate projections and three triangular blocks. A separate integer replay checked 7,599 projection records across twelve files. These regions can overlap.",
       "A certificate would give the proposed bound and equality only for the candidate up to similarity. If both hold, one fixed list of rational projections works on every sufficiently fine grid. The Boolean checker requires a margin larger than 13000/n.",
       "The compactness argument uses a ten-edge tolerance of 0.00196. The nine-edge rational test uses 0.00197, rounding transfer uses 0.00198 and the geometric theorem allows errors up to 0.002.",
       "The resolution obstruction to the earlier grid margin covers denominators from 8,700,000 through 160,000,000 under the separate fixed-solid upper bound. The adaptive test replaces 6090/n by 17.4/n around one trial shape for sufficiently fine grids. The seventh edition’s test covers both examples and all equatorial radius changes of relative size at most 0.00005388, starting at denominator 8,700,000.",
@@ -3486,8 +3492,8 @@
       "The capped tetrahedron keeps the regular value for 1/3 < b ≤ 251/750. Every square-base pyramid, including arbitrary apex offsets, has passage number at least 1.00723."
     ],
     "case": null,
-    "lean_link": "https://github.com/DevSingh05/math/blob/9118ab02513d440f851eba01283466c0df83d672/five-vertex-nieuwland/v8/Lean/UniformBound.lean",
-    "lean_scope": "Lean checks attainment, the uniform bound, local rigidity, the certificate equivalences single_iff and uniform_iff, the pruning rules, a 2,048-cut partition and selected continuous regions. The project has 803 modules. The larger trees have separate integer checks. The sharp minimum remains open.",
+    "lean_link": "https://github.com/DevSingh05/math/blob/2eaa7dc78548edcffc43730efef5fb836cddfe9f/five-vertex-nieuwland/v9/Lean/UniformBound.lean",
+    "lean_scope": "Lean checks attainment, the uniform bound, local rigidity, the certificate equivalences single_iff and uniform_iff, the moving-angle and two-apex tests and a neighborhood at every positive height. The project has 843 modules. The larger searches have separate integer checks. The sharp minimum remains open.",
     "overlap": "Bence Hervay proposed the triangular bipyramid and proved its fixed-solid value. Tom Murphy VII and the Noperts contributors supplied the qualitative passage theorem.",
     "series": null,
     "tracked_bound": {
@@ -3496,7 +3502,7 @@
       "symbol": "c",
       "direction": "lower",
       "formula": "\\nu(K)>1+c,\\quad c=10^{-43}",
-      "explanation": "Bound unchanged. The new geometric estimates apply to specific regions of the search. The best uniform excess proved here remains 10^(-43)."
+      "explanation": "Bound unchanged. The new arguments concern regions near centered bipyramids and projections that change with the shape. The uniform excess remains 10^(-43)."
     },
     "bound_versions": [
       {
@@ -3619,6 +3625,21 @@
           "Verification": "https://github.com/DevSingh05/math/blob/9118ab02513d440f851eba01283466c0df83d672/five-vertex-nieuwland/v8/Verification.txt"
         },
         "source": "https://github.com/DevSingh05/math/blob/9118ab02513d440f851eba01283466c0df83d672/five-vertex-nieuwland/v8/README.md"
+      },
+      {
+        "edition": "v9",
+        "date": "2026-12-29",
+        "pin": "2eaa7dc78548edcffc43730efef5fb836cddfe9f",
+        "value": "1e-43",
+        "previous": "1e-43",
+        "change": "Bound unchanged",
+        "pdf": "https://github.com/DevSingh05/math/blob/2eaa7dc78548edcffc43730efef5fb836cddfe9f/five-vertex-nieuwland/v9/Global-five.pdf",
+        "detail": "Bound unchanged. Shape-dependent projections and geometric tests removed 48.0518% of the v8 open grid tuples. Lean checks moving views on 49 real cubes and 20 frozen-view obstructions. The global covering remains open.",
+        "links": {
+          "Lean proof": "https://github.com/DevSingh05/math/blob/2eaa7dc78548edcffc43730efef5fb836cddfe9f/five-vertex-nieuwland/v9/Lean/UniformBound.lean",
+          "Verification": "https://github.com/DevSingh05/math/blob/2eaa7dc78548edcffc43730efef5fb836cddfe9f/five-vertex-nieuwland/v9/Verification.txt"
+        },
+        "source": "https://github.com/DevSingh05/math/blob/2eaa7dc78548edcffc43730efef5fb836cddfe9f/five-vertex-nieuwland/v9/README.md"
       }
     ]
   },

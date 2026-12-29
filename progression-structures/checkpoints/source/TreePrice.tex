@@ -1,0 +1,287 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Simultaneous variance on all divisors}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Variance on all divisors]{Simultaneous variance on all divisors}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{abstract}
+Splitting a progression into residue classes gives a system of
+additive identities among walks whose allowed widths grow as
+the square root of the step. We give one choice of real walks
+satisfying every such identity at once. Each walk has normalized
+variance $2/3$ and all prescribed products of increments can be
+made negligible. For many finite lists of large steps one actual
+signing realizes the same estimates. As a consequence, improving
+the local variance comparison alone, with the lower coefficient
+and mean weight of the sixth edition held fixed, cannot raise the
+large-step multiplier above $1.44279$.
+\end{abstract}
+\maketitle
+
+\section{What a split can measure}
+
+Write $H_{q,r}(t)$ for a height indexed by a step $q\ge1$,
+a residue $r\bmod q$, and an integer time $t$. The two
+requirements in the local comparison are
+\begin{align}
+ H_{q,r}(t)&=\sum_{j=0}^{k-1}H_{kq,r+jq}(t)\qquad(k\ge1),
+                                                      \label{sum}\\
+ |H_{q,r}(t)-H_{q,r}(s)|&\le B\sqrt q .              \label{range}
+\end{align}
+Here $B>0$. A walk of actual signs adds the signs at sites before
+$t$ in the given residue, with a fixed base time. For such walks
+\eqref{range} asks for discrepancy at most $B\sqrt q$ on every
+progression of step $q$. Write $h_{q,r}=H_{q,r}/(B\sqrt q)$
+and $v_{q,r}=4\Var_t h_{q,r}(t)$ using uniform time on the
+interval specified. A single walk has $v_{q,r}\le1$.
+
+The comparison in \cite[Section 14]{chords} bounds positive
+combinations of these variances. It also uses products of
+increments at prescribed lags, for instance
+\[
+   (h_{q,r}(t-u)-h_{q,r}(t))(h_{q,r}(t+v)-h_{q,r}(t)).
+\]
+Could enough overlapping splits make the price per unit of
+variance arbitrarily small? The following construction puts a floor
+under this price. It works even if the steps under consideration
+are unrelated by divisibility.
+
+\begin{theorem}\label{all}
+For each period $P$ there are $P$-periodic real heights satisfying
+\eqref{sum} and \eqref{range} simultaneously at every step.
+For any list $\mathcal L_P$ of $o(\log P)$ integer lags given
+in advance they may be chosen so that, uniformly over all
+steps and residues, as $P\to\infty$,
+\begin{equation}\label{target}
+  v_{q,r}=2/3+o(1),\qquad
+  \max_{u\in\mathcal L_P}\E_t |h_{q,r}(t+u)-h_{q,r}(t)|=o(1).
+\end{equation}
+Here time is uniform over a period. An empty maximum means zero.
+\end{theorem}
+
+Thus every average of a product of two increments tends to zero
+if even one lag is on the list, since the other factor is bounded
+by one. The same conclusion holds for averages over subintervals
+of a fixed positive fraction of the period.
+
+\section{One choice of angles for all residue classes}
+
+\begin{lemma}\label{phase}
+There are complex numbers $z_{q,r}$ of modulus $\sqrt q$ satisfying
+\eqref{sum} in place of the heights.
+\end{lemma}
+\begin{proof}
+For each prime $p$ choose $p$ complex numbers $d_p(j)$ of modulus
+one with sum $1/\sqrt p$. Two unit vectors can have any real sum
+in $[-2,2]$. For odd $p$ use a first vector $1$, then a pair
+with sum $1/\sqrt p-1$. For even $p$ start with a pair summing to
+$1/\sqrt p$. Fill the remaining places with opposite pairs.
+
+If $p^a$ divides $q$ exactly, write $r_{p,i}$ for digit $i$ of
+$r\bmod p^a$ in base $p$, starting with the units. Set
+\[
+          z_{q,r}=\sqrt q\prod_{p^a\parallel q}
+                  \prod_{i=0}^{a-1} d_p(r_{p,i}).
+\]
+For $q=1$ the product is empty. In lifting a residue from $q$
+to $kq$, the old digits stay fixed and every possible list of
+additional digits occurs once, by the Chinese remainder theorem.
+Each additional base-$p$ digit gives a factor $1/\sqrt p$ in the
+sum. Together they cancel the factor $\sqrt k$ in the amplitude.
+\end{proof}
+
+Write $z=x+iy$ and consider the three real linear forms
+\[
+   U(z)=x/\sqrt3,\qquad V(z)=-x/(2\sqrt3)+y/2,\qquad
+   W(z)=-x/(2\sqrt3)-y/2 .
+\]
+They sum to zero. Each pairwise difference has absolute value at
+most $|z|$ since the difference vector has length one. Also
+\[
+          \frac43(U(z)^2+V(z)^2+W(z)^2)=\frac23 |z|^2.
+\]
+One can picture the forms as the three projections of the vertices
+of a centred equilateral triangle with side one onto the vector
+$(x,y)$. Let $F_s$ be $U,V,W$ in order on the three consecutive
+half-open thirds of $\R/\Z$.
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+Take $J=\max(1,|\mathcal L_P|)$ and $m=\lfloor P^{1/(2J)}\rfloor$.
+Then $m\to\infty$. By pigeonholing the $m^J+1$ multiples
+starting at zero of $(u/P)_{u\in\mathcal L_P}$ modulo one in
+boxes of side $1/m$, choose
+\[
+     1\le a\le m^J\le\sqrt P,\qquad
+     \|au/P\|_{\R/\Z}\le1/m\quad(u\in\mathcal L_P).
+\]
+Put $H_{q,r}(t)=B F_{at/P}(z_{q,r})$. Linearity and
+Lemma~\ref{phase} give all the identities. The diameter estimate
+gives \eqref{range}. The phase runs uniformly over a grid of size
+$P/\gcd(P,a)\ge\sqrt P$. Each third has probability
+$1/3+O(P^{-1/2})$, giving the variance. For a listed lag, a change
+can occur only within distance $1/m$ of one of the three endpoints,
+a fraction $O(1/m+P^{-1/2})$ of the times.
+\end{proof}
+
+\section{When the increments have to be signs}
+
+The preceding heights can change many residues at the same instant.
+A rounding argument removes this freedom on a finite list of
+large steps. We state the time scale explicitly.
+
+\begin{theorem}\label{sign}
+Let $D\to\infty$. Choose a nonempty family of steps $q\ge D$
+dividing a common integer $L$ with $L=o(D^{4/3})$. Set
+$M=D^2/L^{3/2}$ and prescribe $o(\log M)$ integer lags.
+For every fixed $B>0$ and all sufficiently large $D$ there is a
+periodic signing of $\Z$ satisfying \eqref{range} at all the
+chosen steps, for every residue. Its actual heights satisfy
+\eqref{target} uniformly at these steps on every interval of
+times of length at least $D^2$.
+\end{theorem}
+
+For example take $D,2D,\ldots,kD$ with integer $D$ and fixed $k$.
+The signing can depend on the list and on $D$. No bound is
+claimed for steps outside the list.
+
+\begin{proof}
+Choose $P=2L\lceil\sqrt L\,M^{1/2}\rceil$ and $n=P/L$.
+Then $P=o(D^2)$ and $n$ is even. Use the pigeonhole argument of
+Theorem~\ref{all} with $m=\lfloor M^{1/(4J)}\rfloor$, so
+$a\le M^{1/4}$ and $m\to\infty$. Use the same heights with
+this $a$ and period $P$, multiplied by $1-\delta$, where
+\[
+            \delta=4L/(BD^{3/2})=o(1).
+\]
+Denote these target heights by $G_{q,r}(t)$. They satisfy
+\eqref{target} over a period, since $a/P=o(1)$.
+
+Group the sites in rounds of $L$. At the start of round $j$ use
+the smoothed target
+\[
+        A_{q,r}(j)=\frac1R\sum_{i=0}^{R-1}G_{q,r}((j+i)L),
+        \qquad R=\lceil2B\sqrt L\rceil .
+\]
+It obeys the same additive identities and has diameter at most
+$(1-\delta)B\sqrt q$. For $q=L$ the change per round has
+absolute value at most $B\sqrt L/R\le1/2$ by telescoping.
+
+For each $0\le r<L$, round $A_{L,r}(j)$ to the nearest integer
+$Z_r(j)$ of parity $j$, breaking ties downwards. This changes
+the value by at most one and preserves the period $n$ in rounds.
+Successive rounded values differ by an odd integer of modulus at
+most $5/2$, so put
+\[
+                 x_{jL+r}=Z_r(j+1)-Z_r(j)\in\{-1,1\}.
+\]
+At time $t=jL+i$ with $0\le i<L$, the actual height at residue
+$r\bmod L$ is $Z_r(j+1)$ for $r<i$ and $Z_r(j)$ otherwise,
+up to a constant independent of time. This is within two of
+$A_{L,r}(j)$ after that constant is removed. Summing over the
+$L/q$ residues above $r\bmod q$ gives error at most $2L/q$.
+Consequently the diameter at the chosen step is at most
+\[
+              (1-\delta)B\sqrt q+4L/q\le B\sqrt q.
+\]
+
+Outside the rounds within $R+1$ rounds of a change of the
+selected linear form, $A_{q,r}(j)=G_{q,r}(t)$ for the whole
+round. The exceptional fraction is $O(a(R+1)/n)=O_B(M^{-1/4})$,
+since the form changes at most $3a$ times per period.
+The normalized rounding error is $O_B(L/D^{3/2})=o(1)$.
+Thus after translation the actual normalized heights differ in
+mean absolute value from the targets by $o(1)$ and are uniformly
+bounded. This preserves \eqref{target}. At each chosen step
+the heights are periodic, as every residue modulo $L$ has sum
+zero over a period. On any interval of length at least $D^2$
+the partial periods cost $O(P/D^2)=o(1)$.
+\end{proof}
+
+\section{What this says about the numerical comparison}
+
+Suppose a local inequality uses nonnegative coefficients $w_i$
+on normalized variances of the indicated heights, including
+averages over residues. Allow a finite linear combination of
+products of increments at specified lags. If the inequality
+bounds this sum by $C$ for all paths satisfying \eqref{sum}
+and \eqref{range} on arbitrarily long common cyclic intervals,
+Theorem~\ref{all} gives
+\[
+                        C\ge\frac23\sum_i w_i .
+\]
+Here the row is fixed as the period tends to infinity. One can
+also allow the lags to vary with the period under the stated
+count bound, with bounded total absolute coefficient. For inner
+time averages of products, keep a positive fraction of the
+period. Theorem~\ref{sign} gives the same limiting obstruction
+on actual signings when a row uses just its own family of steps
+as in that theorem. This includes internal product averages
+on intervals of length at least $D^2$.
+
+Adding any such inequalities with nonnegative weights preserves
+the bound, even if one step occurs in many rows. In the notation
+of \cite[Section 14]{chords}, the total variance weight is
+$\log(Y/U)+O(1)$, since $W(q)$ has mean one and the target
+at step $q$ is $W(q)/q$. The coefficient of $\log(Y/U)$ in
+the upper estimate must therefore be at least $2/3$. Holding
+the lower coefficient $6.84825$ fixed, even with no losses the
+comparison needs
+\[
+        \frac{B^2}{4}\cdot\frac23
+             <\frac{6.84825}{2\pi^2},
+        \qquad B<\frac{\sqrt{3\cdot6.84825}}{\pi}<1.44279 .
+\]
+
+Section 7 of \cite{chords} concerns the possible amplification
+of a frequency on one path. The earlier comparison in
+\cite{barrier} retains a prescribed correlation matrix across
+families of real walks. Here the numerical obstruction uses just
+the variance weights and the form of the increment terms.
+It does not limit arguments that change the lower estimate
+or require one signing to meet bounds across many different
+families. The periodic words above have infinite discrepancy at
+their own periods. The unrestricted square-root question remains open.
+
+\paragraph{Checks.}
+The file \texttt{TreePrice.lean} verifies the digit construction,
+the product calculation for boxes of digits, the scalar projections,
+the smoothing and rounding inequalities, and the final numerical
+comparison. The identification of residue classes with boxes,
+the lag selection and the limiting arguments are written proofs.
+
+\begin{thebibliography}{2}
+\bibitem{chords} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-discrepancy/v6/Chords.pdf}{A lower bound for arithmetic progression discrepancy at large steps},
+sixth edition.
+\bibitem{barrier} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/methods/Barrier.pdf}{What comparisons of height paths cannot see}.
+\end{thebibliography}
+\end{document}

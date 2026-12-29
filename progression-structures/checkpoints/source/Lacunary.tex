@@ -1,0 +1,183 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A logarithmic number of unit moves}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[A logarithmic number of moves]{A logarithmic number of unit moves}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{abstract}
+Fix any signing. In each of an arbitrarily sparse sequence of prescribed pairs of neighbouring positions, toss a fair coin to decide which one site to move forward by one. Almost surely the perturbed progression sums are unbounded at every fixed step $d\ge2$. Under a square-root bound on ordinary sums, a related schedule gives a gain of order $k$ with $k$ moves simultaneously for all $2\le d\le k^2$, allowing different starts. Both schedules can use at most logarithmically many moves in each prefix. The leads are on perturbed progressions.
+\end{abstract}
+\maketitle
+
+\section{The cost in moves}
+
+Fix signs $x_a$ for $a\ge0$ satisfying
+\begin{equation}\label{cap}
+       \left|\sum_{i<m}x_{a+id}\right|\le C\sqrt d
+                     \qquad(a\ge0,\ d,m\ge1).
+\end{equation}
+Take integers $M_1,M_2,\ldots$ with $M_j\ge 2^{16j}$ and $M_{j+1}\ge 4M_j$. Choose $T_j$ independently and uniformly in $[M_j,2M_j)$. Intervals of positions always refer to integers. Define the binary schedule $\xi_i=\ind_{\{i\in\{T_1,T_2,\ldots\}\}}$. For a step $d$ and start $a$, the gain at move $j$ is
+\[
+       g_j(a)=x_{a+dT_j+1}-x_{a+dT_j}.
+\]
+
+\begin{theorem}\label{main}
+Almost surely for all sufficiently large $k$, simultaneously for every $2\le d\le k^2$ and each $\sigma=\pm1$, there are starts $a\in[0,2k^2 M_{k+1})$ with
+\begin{equation}\label{target}
+  \sigma\sum_{j=1}^k g_j(a)\ge c_C k,\qquad
+  \sigma g_j(a)\ge0\quad (\lfloor k/2\rfloor<j\le k).
+\end{equation}
+The same starts work for every $T_k<m\le T_{k+1}$, giving
+\[
+     \sigma\sum_{i<m} x_{a+id+\xi_i}\ge c_C k-C\sqrt d.
+\]
+One may take a fraction at least $c_C 2^{-\lceil k/2\rceil}$ of the starts for each orientation, decreasing $c_C>0$ if necessary.
+\end{theorem}
+
+Changing $k$ sites gains at most $2k$. Thus for signings subject to~\eqref{cap}, the ratio of the altered absolute lead to $\sqrt d$ can diverge along a sequence only if $k/\sqrt d\to\infty$. This condition also suffices here. The lengths are very large, at least exponential in $k$. The probability-one set of schedules is for a fixed signing. In \cite{schedule} the order of the quantifiers is stronger and the lengths are much shorter. The price there is a greater number of moves. Neither argument removes all the moves.
+
+\section{A uniform estimate for the last half}
+
+Write $J=\{\lfloor k/2\rfloor+1,\ldots,k\}$ and $l=|J|$. For $2\le d\le k^2$, use the uniform law on $a\in[0,H/2)$ with $H=4k^2 M_{k+1}$. Put $X_j=x_{a+dT_j}$, $Z_j=x_{a+dT_j+1}$ and
+\[
+          G=k^{-1}\sum_{i\le \lfloor k/2\rfloor} g_i(a).
+\]
+For signs $s_j$ on $J$ let $E_s$ be the event that $X_j=s_j$ for every $j\in J$.
+
+\begin{lemma}\label{all}
+Almost surely for all sufficiently large $k$ and all the indicated $d$ and $s$, we have
+\begin{align*}
+             2^l\PP_a(E_s)&=1+O(2^{-k}),\\
+             2^l\E_a[G\ind_{E_s}]&=\E_a G+O(2^{-k}),\\
+             2^l\PP_a(E_s, Z_j=-s_j)
+                 &=2\PP_a(X_j=s_j,Z_j=-s_j)+O(2^{-k})
+                                                \quad (j\in J).
+\end{align*}
+\end{lemma}
+
+Thus even after specifying the original signs at all the later moves, the chance of a particular change is controlled by the ordinary frequency of one adjacent pair. This leaves the dependence between the changes unspecified.
+
+\begin{proof}
+Use the cyclic word of length $H$. With $\ee(t)=\exp(2\pi i t)$ put mass
+$|H^{-1}\sum_{a<H}x_a\ee(-at)|^2$ at $t\in H^{-1}\Z/\Z$, giving a probability measure $\mu$.
+Every arc $I$ of length $1/N$ with $1\le N\le H$ satisfies
+\[
+                        \mu(I)\ll_C N^{-1/2}.
+\]
+Indeed, for its centre $\theta$ take $1\le q\le\sqrt N$ with $\|q\theta\|\le1/\sqrt N$ by the pigeonhole principle. If $b=\lfloor\sqrt N/24\rfloor$, then $|\sum_{i<b}\ee(iqt)|\ge b/2$ on $I$. The integral of its squared modulus against $\mu$ is at most $4C^2 q$ by Parseval and~\eqref{cap}, since $qb\le H$ and the sum crosses the cyclic seam at most once. This proves the estimate, with small $N$ covered trivially.
+
+The image of $\mu$ under multiplication by $d$ therefore gives mass $O_C(\sqrt{d/M_i})$ to any arc of length $1/M_i$ for $i\le k$, by taking its $d$ preimages. For every $h$ on the start interval with $|h|\le1$, this implies
+\begin{equation}\label{move}
+       \E_{T_i}\big|\E_a h(a)x_{a+dT_i}\big|
+                        \ll_C (d/M_i)^{1/4}
+\end{equation}
+when $h$ is fixed independently of $T_i$. To see this, extend $h$ by zero. The squared norm of a linear combination of translates $x_{a+dt}$ with coefficients $c_t$ on $[M_i,2M_i)$ is the integral of the squared modulus of $p(u)=\sum_t c_t\ee(tu)$ against the image measure. Summing the supremum of $|p|^2$ over a partition into $M_i$ equal arcs costs at most
+\[
+              M_i\int |p|^2+2\int|p'||p|\ll M_i\sum_t|c_t|^2
+\]
+by variation and Parseval on the circle. Thus the squared norm is $O_C(\sqrt{d/M_i}\,M_i\sum_t|c_t|^2)$. Duality and Cauchy--Schwarz prove~\eqref{move}, with a factor two for the restriction of starts.
+
+Expand $2^l\ind_{E_s}=\prod_{i\in J}(1+s_i X_i)$. For the first two claims remove the constant term, multiplying throughout by $1$ or $G$. For the third use instead
+\[
+      2\ind_{\{X_j=s_j,\ Z_j=-s_j\}}
+                       \prod_{i\in J\setminus\{j\}}(1+s_i X_i).
+\]
+The constant term in the product gives the asserted main term. Take the sum of the absolute values of all the remaining averaged coefficients, for both local signs at each $j$, both first claims and all $d$. This bounds every error simultaneously, since all the other $s_i$ multiply coefficients by signs. Each coefficient has an index $i\in J$ in its nonempty product, different from the exceptional $j$ when present. Condition on all the other $T$'s and use~\eqref{move}. The expected sum of absolute values is at most
+\[
+        O_C\left(k^3 2^l k^{1/2} 2^{-2k}\right).
+\]
+Markov's inequality at $2^{-k}$ gives a summable bound. The first Borel--Cantelli lemma proves the result.
+\end{proof}
+
+\section{From changes to a lead}
+
+An interval of $H/2$ successive adjacent pairs has at least $(H/2)/C-1$ changes, since a constant run has length at most $C$ by~\eqref{cap} at step one. The counts in the two orientations differ by at most one. Hence $\PP_a(X_j=s_j,Z_j=-s_j)\ge1/(3C)$ for $k$ large, uniformly in the shifts. Also $|\E_a G|\le 2/H$ by telescoping each adjacent difference.
+
+Choose $s_j=-\sigma$ throughout $J$. On $E_s$ all later changes have the correct orientation, and by Lemma~\ref{all} each has conditional probability at least $1/(2C)$. The earlier moves have conditional mean total gain $o(1)$. Therefore
+\[
+      \E_a\left[\sigma\sum_{j\le k} g_j(a)\mid E_s\right]
+                                  \ge k/(3C)
+\]
+for large $k$. Since the total is at most $2k$, a fraction at least $1/(12C)$ of these starts gives at least $k/(6C)$. This proves Theorem~\ref{main}. All the indices used lie in $[0,H)$, even at the largest permitted $m$.
+
+For each individual $k$ the argument works on any fixed word of length $H$ satisfying~\eqref{cap} internally. The failure probability is $O_C(k^{7/2}2^{-k/2})$, directly from the Markov estimate. The finite version also works if the steps in the hypothesis are restricted to $q\le\sqrt H$, which suffices for the arc estimate and for the tested steps.
+
+\section{Two choices suffice for an unbounded lead}
+
+For a signing $x$ on the nonnegative integers let
+\[
+ B_{\xi,x}(d)=\sup_{a\ge0,\ m\ge1}\left|\sum_{i<m}x_{a+id+\xi_i}\right|.
+\]
+The following conclusion needs no cap. The price is the absence of a uniform estimate for the length at which the lead appears.
+
+\begin{theorem}\label{arbitrary}
+Fix any signing $x$. Take successive disjoint finite intervals $I_1,I_2,\ldots$ of nonnegative indices, each containing at least two indices, with unbounded gaps between them. In each $I_j$ independently choose one index $T_j$ uniformly, and put $\xi_i=1$ precisely at these choices. Almost surely
+\[
+                     B_{\xi,x}(d)=\infty\qquad\text{for every }d\ge2.
+\]
+In particular one can prescribe arbitrarily sparse pairs of neighbouring indices and use one fair coin on each pair.
+\end{theorem}
+
+\begin{proof}
+Before making any choices take a two-sided limit $y$ of translates of $x$ to infinity. Such a limit exists by successive subsequence selection on finite windows. Any finite reading on $y$, even from a negative start, occurs on $x$ at a nonnegative start. Fix $d\ge2$ and write $A$ for the supremum of absolute ordinary progression sums of step $d$ on $y$.
+
+If $A=\infty$, place any given ordinary block of $y$ in an interval of schedule positions entirely between two of the $I_j$. This is possible by translating the starting point of the reading backwards along the row. The block sum is the difference of two perturbed prefix sums, so $A\le 2 B_{\xi,x}(d)$.
+
+Suppose $A<\infty$ and put $b=d(\lfloor A\rfloor+1)$. Write
+\[
+       v_a(t)=y_{a+dt+1}-y_{a+dt}\qquad (0\le a<b).
+\]
+For every adjacent pair $t,t+1$ at least one $a$ has $v_a(t)\ne v_a(t+1)$. Indeed, equality for all $a$ says that $y_{n+d}-y_n$ is constant for $dt\le n\le dt+b$. A nonzero constant is impossible since two successive increments of size two in one direction leave the sign alphabet. A zero constant gives more than $A$ equal signs in a row of step $d$.
+
+In each $I_j$ split off disjoint adjacent pairs, omitting at most one index. There are at least $|I_j|/3$ pairs. For each pair record a witnessing $a$ and the unordered pair of different values of $v_a$ on it. There are at most $3b$ possible records since the values are in $\{-2,0,2\}$. Thus for each $j$ we can fix $a_j$ and two different values each taken by $v_{a_j}(T_j)$ with probability at least $1/(9b)$.
+
+Group $L$ consecutive intervals together. Some $a$ occurs as $a_j$ at least $L/b$ times in this group. Consider the perturbed sum on $y$ starting at $a$ and restricted to the whole index interval from the first possible move to the last possible move in the group. It is a deterministic ordinary sum plus $\sum_j v_a(T_j)$ over the group. At the selected times compare taking the larger of the two values throughout with taking the smaller throughout. At the other times use a most probable value of $v_a(T_j)$ in both cases. Each prescription has probability at least $(9b)^{-L}$ by independence. The two resulting sums differ by at least $2L/b$, so one has absolute value at least $L/b$.
+
+Disjoint groups give independent trials. Almost surely some group succeeds, and a difference of prefixes then gives $B_{\xi,x}(d)\ge L/(2b)$. Intersect the probability-one conclusions over all positive integers $L$ and steps $d\ge2$.
+\end{proof}
+
+The theorem applies to the intervals $[M_j,2M_j)$ above. It places the randomness after fixing $x$. The universal schedule in \cite{schedule} is chosen before the signing. The argument here uses the paired alternatives at their actual sites, so it gives no unbounded lead for a progression whose sites all stay put.
+
+\section{A variant with common multiples}
+
+Let $b_i$ be arbitrary positive integers fixed in advance. Take $T_i=b_i U_i$ for independent $U_i$ uniform in $[M_i,2M_i)$ with $M_i\ge b_i2^{16i}$ and $b_{i+1}M_{i+1}\ge4b_iM_i$. Theorem~\ref{main} and Lemma~\ref{all} still hold with $H=4k^2 b_{k+1}M_{k+1}$, using the start interval $[0,H/2)$. In~\eqref{move}, replace $d$ by $db_i$ in the spectral estimate and average over $U_i$. The bound at every $i\in J$ remains $O_C(k^{1/2}2^{-2k})$.
+
+For example let $b_i$ be the least common multiple of all integers through $2i$. At the starts above, each original site $a+dT_j$ with $j\in J$ carries sign $-\sigma$ and also lies in every row starting at $a$ with step $dq$ for $q\le k$. In each such row through the last site, the sum of the remaining terms in direction $\sigma$ is at least
+\[
+                              l-C\sqrt{dq}.
+\]
+This forces simultaneous cancellation in nested ordinary rows when $dq=o(k^2)$. The distinguished sites are still far apart, so this estimate on the remaining terms does not force a large sum on an intact progression.
+
+The file \texttt{Lacunary.lean} checks the orientation, conditional probability, extraction of many starts from the conditional estimates, maximal cost of the moves, adjacent choice argument, prefix difference bound and final cancellation inequality. The Fourier and almost sure estimates are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{schedule} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/long-rows/Schedule.pdf}{One sequence of unit moves for every colouring}, companion research draft.
+\end{thebibliography}
+\end{document}

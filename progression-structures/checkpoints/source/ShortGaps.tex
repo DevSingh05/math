@@ -1,0 +1,311 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Prescribing long blocks while shortening the gaps}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Shorter gaps on one progression]{Prescribing long blocks while shortening the gaps}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\dist}[1]{\lVert#1\rVert}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{abstract}
+Assume a square-root bound for sums of signs on arithmetic progressions.
+We obtain a common list of disjoint blocks on one progression
+that can realize any prescribed signs of their sums by changing
+the origin. The blocks cover a fraction tending to one of their span.
+For equal prescribed signs every internal gap must carry a large
+opposite lead. The construction splits a bounded height function
+into frequencies and uses a gain in entropy between two nearby
+resolutions. It gives no contradiction for an uninterrupted sum.
+\end{abstract}
+\maketitle
+
+\section{The blocks and the intervening gaps}
+
+For signs $x_i$ indexed by the nonnegative integers let
+$S(a,d,m)=\sum_{0\le j<m}x_{a+jd}$. Assume
+\begin{equation}\label{cap}
+                |S(a,d,m)|\le C\sqrt d
+                  \qquad(a\ge0,\ d,m\ge1)
+\end{equation}
+with $C\ge1$. Logarithms in this paper are to base two.
+
+\begin{theorem}\label{main}
+Let $R=R(D)$ be any power of four depending on the power of two $D$,
+with $R\to\infty$ and $R\le D$. At arbitrarily large such $D$ there
+are at least $cD$ steps $D\le d<2D$ with the following property.
+There is a list of $k\ge c\log R$ half-open intervals of row indices
+$[v_j,u_{j+1})$, $1\le j\le k$, with
+\[
+ 0\le v_1<u_2<v_2<\cdots<v_k<u_{k+1}\le DR^2,
+\]
+\[
+ u_{j+1}-v_j\ge cDR^2/\log R\quad(1\le j\le k),\qquad
+ 0<v_j-u_j\le DR\quad(2\le j\le k).
+\]
+For any signs $\sigma_j$, some common origin $a\ge0$ gives
+\[
+        \sigma_j S(a+v_jd,d,u_{j+1}-v_j)\ge c\sqrt D
+                       \qquad(1\le j\le k).
+\]
+Whenever $\sigma_{j-1}=\sigma_j$, that same origin satisfies
+\[
+       \sigma_j S(a+u_jd,d,v_j-u_j)\le -c\sqrt D.
+\]
+All constants $c>0$ may depend on $C$ only.
+\end{theorem}
+
+Take the signs all positive. The selected blocks have a total
+lead of order at least $\sqrt D\log R$. The internal gaps occupy
+only $O_C((\log R)/R)$ of the span, yet \emph{each} has a lead in
+the opposite direction. For instance one can take $R$ comparable
+to $D^\epsilon$ for any $0<\epsilon\le1$, or let $R$ grow arbitrarily
+slowly. The number of steps and the number of blocks are simultaneous
+at the selected scales. The list may depend on $d$, and the residue
+of $a$ may depend on the prescribed signs. There is also a single
+list that works for at least $cD/R^{1/40}$ different steps at each
+of the selected scales, allowing the origin to depend on the step. The fixed-residue result
+of \cite{intact} has different quantifiers and permits wider gaps.
+
+\section{Finding spectral mass at a finer resolution}
+
+Work on a prefix of length $H$ with the indices read modulo $H$.
+Put mass $|H^{-1}\sum_{a<H}x_a\e^{-2\pi i a\theta}|^2$ at each
+$\theta\in H^{-1}\Z/\Z$, giving a probability $\mu$ on the circle.
+Write $K_l(t)=\sum_{j<l}\e^{2\pi i jt}$ and $\dist{t}$ for distance
+to the nearest integer. As in \cite{intact}, cutting at the seam
+gives by Parseval
+\begin{equation}\label{mass}
+             \int |K_l(q\theta)|^2\,d\mu\le4C^2q\qquad(ql\le H).
+\end{equation}
+In particular an interval $I$ of length $1/N$, $1\le N\le H$, has
+mass $O_C(N^{-1/2})$. Indeed a denominator $1\le q\le\sqrt N$ gives
+$\dist{q\theta}\le2/\sqrt N$ throughout it by approximation at the
+centre, and $l=\lfloor\sqrt N/24\rfloor$ gives $|K_l|\ge l/2$ for
+large $N$. Also
+\begin{equation}\label{arc}
+      \mu\{\dist{q\theta}\le b/D\}\ll C^2qb^2/D^2
+\end{equation}
+for any fixed $b>0$, $q\le2D$, $D$ sufficiently large and
+$H\ge D^3$, using $l=\lfloor D/(12b)\rfloor$.
+
+Choose an arbitrarily large integer $n_0$. Starting there form
+$n_{j+1}=n_j+\frac12\log R(2^{n_j})$ and stop at the first
+$n_J\ge4n_0$. Take $H=2^{10n_J}$. Write $h_l$ for the entropy
+of the $2^l$ half-open dyadic cells under $\mu$. The interval
+estimate gives $h_{2n_J}\ge n_J-O_C(1)$ while $h_{2n_0}\le2n_0$.
+Thus at some $j<J$, writing $D=2^{n_j}$ and $s=\log R(D)$,
+\[
+               h_{2n_j+s}-h_{2n_j}\ge s/4.
+\]
+Set $T=DR$. There is an absolute $p>0$ such that the symmetric set
+\begin{equation}\label{good}
+ E=\{\theta:\mu(B(\theta,1/(DT)))\le
+                    R^{-1/10}\mu(B(\theta,1/D^2))\}
+\end{equation}
+has mass at least $p$, with closed circular balls.
+
+Here are details to handle cells near endpoints. Let $I,I'$ be the
+coarse and fine cells containing $\theta$ at these two resolutions,
+and enlarge $I'$ by its two immediate neighbours to $I'^+$. The
+expectation of $\log(\mu(I'^+)/\mu(I'))$ is at most $\log 3$ by
+Jensen. For $W=\log(\mu(I)/\mu(I'^+))$ we obtain
+$\E W\ge s/4-\log 3$. Conditional on any positive-mass parent,
+$\PP(W>s+t)\le 2^{-t}$ for $t\ge0$ by counting its $2^s$ children.
+Thus $\E(W-s)_+=O(1)$ and
+$\E W\le s/10+s\PP(W\ge s/10)+O(1)$. Since $s\to\infty$,
+a fixed proportion attains $W\ge s/10$. The fine ball lies in
+$I'^+$, and the coarse ball contains $I$, proving~\eqref{good}.
+
+\section{A bounded height with a dispersed component}
+
+Choose small fixed $\xi,\zeta>0$, depending on $C$, then put
+$A=1+1/\zeta$. By~\eqref{arc}, outside a set of mass less than
+$p/2$, no denominator $q<\zeta D$ has $\dist{q\theta}\le1/D$,
+and no $q\le2D$ has $\dist{q\theta}<\xi/D$. Indeed the two costs
+are $O_C(\zeta^2)$ and $O_C(\xi^2)$. Dirichlet approximation gives
+$q\le D$ with $\dist{q\theta}\le1/D$. Taking
+$d=q\lceil D/q\rceil$ gives $D\le d<2D$ and
+$\xi/D\le\dist{d\theta}\le A/D$.
+Consequently the sets
+\[
+              E_d=E\cap\{\xi/D\le\dist{d\theta}\le A/D\}
+\]
+have total mass at least $p/2$. Each has mass $O_C(1/D)$
+by~\eqref{arc}, so at least $cD$ have mass at least $c/D$.
+Fix any such $d$.
+
+Put $B=4C\sqrt D$, $L=D^5$ and take the following real functions
+on cyclic origins with their uniform probability,
+\[
+ Y(a)=-\frac{1}{BL}\sum_{h=0}^{L-1}S(a,d,h),
+ \qquad Z=\text{Fourier projection of }Y\text{ onto }E_d.
+\]
+Here and below $S$ is cyclic until the last restriction on origins.
+We have $|Y|\le1$ by~\eqref{cap} and the seam bound. The symmetry
+of $E_d$ makes $Z$ real. On this set the modulus of the multiplier
+from $x$ to $Y$ is
+\[
+ \frac{|1-K_L(d\theta)/L|}{B|1-\e^{2\pi i d\theta}|}\asymp_C\sqrt D.
+\]
+It follows that $\E ZY=\E Z^2\ge\delta$ for some fixed
+$0<\delta\le1$, and $\E Z=0$.
+
+Let $\nu$ be the squared Fourier mass of $Z$ pushed forward by
+$\theta\mapsto d\theta$. For an arc $J$ of length $1/T$ we claim
+\[
+                           \nu(J)\ll_C R^{-1/10}.
+\]
+Its preimage consists of $d$ arcs of length $1/(dT)$. In each
+meeting $E_d$ choose a point of $E_d$. The arc lies in the fine
+ball of~\eqref{good} at that point. The corresponding coarse
+balls are disjoint for large $D$ by the spacing of the arcs,
+and contained in $\{\dist{d\theta}\le(A+2)/D\}$. By~\eqref{arc}
+their total mass is $O_C(1/D)$. The squared multiplier costs
+$O_C(D)$, giving the claim.
+
+By the polynomial estimate of \cite[Section 5]{intact}, for any
+integer $b$ and any test function $h$ on cyclic origins,
+\begin{equation}\label{bessel}
+   T^{-1}\sum_{b\le t<b+T}|\E[Z(a+td)h(a)]|^2
+              \ll_C R^{-1/10}\E|h|^2.
+\end{equation}
+Indeed a combination of these translates has squared norm
+$\int|\sum_{t=0}^{T-1}c_t\e^{2\pi i t\theta}|^2\,d\nu(\theta)$.
+Sum the supremum of the squared polynomial over the $T$ arcs of
+size $1/T$. Integration of its derivative and Cauchy--Schwarz bound
+this sum by $(1+4\pi)T\sum|c_t|^2$. Duality gives~\eqref{bessel}.
+
+\section{High and low endpoints}
+
+We give the selection argument because~\eqref{bessel} controls
+only part of $Y$, and $Z$ itself may be unbounded. Choose a level
+$u\in[-1,1]$ and $\epsilon>0$ depending on $\delta$ for the margin,
+such that
+\[
+ \E[Z\ind_{Y\ge u}]\ge\delta/4,\qquad
+ \PP(|Y-u|\le\epsilon)\le\delta^2/256 .
+\]
+Indeed the first integral as a function of $u$ is bounded by one
+in modulus and integrates to $\E[Z(Y+1) ]\ge\delta$. Levels
+violating the second bound have total length at most
+$512\epsilon/\delta^2$. Take $\epsilon=\delta^3/4096$.
+The level may depend on $d$.
+
+Pick $l=\lfloor(\log R)/40\rfloor$ independent offsets $t_i$, each
+uniform in an interval of $T$ integers to be specified. Colour
+$Y_i=Y(a+t_id)$ by $+$ for $Y_i\ge u+\epsilon$, by $-$ for
+$Y_i\le u-\epsilon$ and by $*$ otherwise. Write $Z_i=Z(a+t_id)$.
+Given the other offsets, partition origins into cells $U$
+according to their other $l-1$ labels, and set
+$b_i=\sum_U|\E[Z_i\ind_U]|$. By~\eqref{bessel} and Cauchy--Schwarz
+\[
+         \E_{t_i} b_i\ll_C\sqrt{3^{l-1}R^{-1/10}}=o(1).
+\]
+With probability tending to one at least half the indices have
+$b_i\le\delta/16$. For any such index write $a_U^+,a_U^-$ for
+the masses in $U$ with its two nonstar labels. We have
+\[
+             \delta/4\le b_i+2\sqrt{\PP(*)}
+                          +\sqrt{\sum_U\min(a_U^+,a_U^-)} .
+\]
+In fact, in each cell estimate the integral over $Y_i\ge u$
+directly using its $+$ part, or subtract the complementary integral
+from the full cell integral and use its $-$ part. Either bound
+costs at most one integral of $|Z_i|$ on the star part in addition
+to the other terms. Choose the smaller mass in each cell and
+apply Cauchy--Schwarz on their union and on the stars, using
+$\|Z_i\|_2\le1$.
+
+Hence each such index contributes at least $\delta^2/256$
+to the sum of minimum masses across edges between label strings
+differing in one switch from $+$ to $-$. By the level-set and
+binary dimension argument in \cite[Section 2]{intact}, there
+are at least $\gamma l$ indices, for a fixed $\gamma>0$ depending
+only on $C$, on which every assignment of high and low occurs on
+at least a fraction $4^{-l}$ of origins. To recall the constants,
+integrate the number of edges induced by strings of mass at least
+$z$ over $0\le z\le1$. The contribution below $4^{-l}$ is at most
+$l(3/4)^l$. Some nonempty level above it has at least
+$\delta^2l/1024$ edges per vertex. Freeze the stars and use the
+bound on edges per vertex by the number of coordinates on which
+all binary patterns occur.
+
+\section{Placing the gaps}
+
+Split the $l$ draws as evenly as possible over
+$h=\lfloor\gamma l/2\rfloor$ clusters, using the interval
+$[iW,iW+T)$ for cluster $i\in[0,h)$, where
+$W=\lfloor DR^2/h\rfloor$. The intervals are disjoint for large
+$R$ and $W-T\gg_C DR^2/\log R$. Each contains $O_C(1)$ draws.
+At most $h$ of the selected indices can be alone in their cluster.
+Thus $\gg_C\log R$ clusters have at least two selected indices.
+In each such cluster retain two in increasing order $u_i<v_i$,
+renumbering these clusters from one. They are distinct since
+opposite labels are possible. Take the long blocks from $v_i$
+up to but excluding $u_{i+1}$.
+
+For $0\le s<t\le DR^2$ the height difference satisfies
+\[
+ \left|Y(a+td)-Y(a+sd)-B^{-1}S(a+sd,d,t-s)\right|
+      \le(t-s)/L.
+\]
+Indeed after telescoping the error is the absolute value of the average of
+$B^{-1}S(a+(s+j)d,d,t-s)$ over $0\le j<L$. Interchange the two sums and bound each
+length-$L$ sum by $B$. Since $DR^2/L\le D^{-2}$, a high endpoint
+minus a low one gives a lead of at least $\epsilon B$ for large
+$D$. Assign low then high to a positive block, high then low to a
+negative block. Equal successive prescriptions force the opposite
+orientation across the intervening gap.
+
+Finally discard the last $2D^2R^2$ origins to avoid wrapping of any
+of these sums. Their fraction is $o(4^{-l})$ by the choice of $H$.
+This proves Theorem~\ref{main}.
+
+For the common list assertion, make the same $l$ draws for
+all the steps with $\mu(E_d)\ge c/D$. The success probability
+tends uniformly to one, so some draw succeeds at $\gg_C D$
+steps. The selected endpoints are specified by a subset of the
+draws, with the same two endpoints taken in each retained cluster
+whenever the subset is the same. There are at most
+$2^l\le R^{1/40}$ subsets. Pigeonholing gives the claim.
+
+The large opposite leads in the gaps are compatible with~\eqref{cap}. The argument gives no upper
+bound on those repayments smaller than the forced gains.
+
+\paragraph{Verification scope.}
+The accompanying \texttt{ShortGaps.lean} checks selected entropy,
+threshold, cluster and height estimates. The spectral estimates
+and the full selection proof remain written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{intact} Dev Pratap Singh,
+\href{Intact.pdf}{Prescribing the signs of many unaltered sums},
+companion research draft.
+\end{thebibliography}
+\end{document}

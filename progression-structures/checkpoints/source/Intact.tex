@@ -1,0 +1,236 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Prescribing the signs of many unaltered sums}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Prescribing the signs of sums]{Prescribing the signs of many unaltered sums}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{abstract}
+Suppose every arithmetic progression of step $q$ in a long sign word has sum at most $C\sqrt q$ in absolute value. We find order $\log D$ different steps near $D$ on which a common starting point can realize every prescribed list of signs of the sums. Each sum has magnitude at least $c_C\sqrt D$ on a block of order $D$ terms.
+We can also keep the step and residue fixed and translate one collection of disjoint blocks along that row. The total lead on the blocks can then exceed $c_C\sqrt D\log D$. The gaps must cancel it. The conclusion leaves open what happens on a single uninterrupted block.
+\end{abstract}
+\maketitle
+
+\section{Two ways to hold the geometry fixed}
+
+Let $x_0,\ldots,x_{H-1}$ be signs. For $a\ge0$, $d\ge1$, $m\ge1$, write
+\[
+ S(a,d,m)=\sum_{i=0}^{m-1}x_{a+id}.
+\]
+Use this notation only if all indices are in the word. Assume that
+\begin{equation}\label{cap}
+                |S(a,q,n)|\le C\sqrt q
+\end{equation}
+for every such progression. Fix $C\ge1$ and put $m=\lfloor D/(100C)\rfloor$ for a large integer $D$. Intervals of indices contain only integers. The constants $c>0$ and $L>0$ below may depend on $C$ and may be decreased and increased respectively.
+
+\begin{theorem}[One origin]\label{fan}
+Let $H\ge LD^2$. For each $D\le d<2D$ fix an integer $b_d$ with $|b_d|\le D^2$. There is a set $J$ of at least $c\log D$ different steps in this range such that for every choice of signs $\sigma_d$ on $J$,
+\[
+            \sigma_d S(a+b_d,d,m)\ge c\sqrt D\quad(d\in J)
+\]
+for at least a fraction $4^{-k}$ of $a\in[D^2,H-3D^2)$, where $k=\lfloor(\log_3 D)/2\rfloor$.
+\end{theorem}
+
+Taking $b_d=0$ fixes the first site across steps. Taking $b_d=-(m-1)d$ fixes the last. With $H$ polynomial in $D$, the order $\log D$ for the number of signs is optimal up to constants, since each $a$ gives at most one pattern.
+
+\begin{theorem}[One residue of one step]\label{single}
+Fix $\eta>0$, put $T=\lceil D^{4+\eta}\rceil$ and suppose $H\ge LDT$. There are at least $cD$ steps $d\in[D,2D)$, each with at least $cd$ residues $r\in[0,d)$, for which the following holds.
+There is a set $J\subset[0,T)$ of size at least $c k$ with
+\[
+       k=\lfloor(\eta/4)\log_3 D\rfloor,\qquad
+       |s-t|\ge T/(\log D)^3\quad(s,t\in J,\ s\ne t).
+\]
+For every choice of signs $\sigma_t$ on $J$,
+\begin{equation}\label{blocks}
+       \sigma_t S(r+(n+t)d,d,m)\ge c\sqrt D\quad(t\in J)
+\end{equation}
+for at least a fraction $4^{-k}$ of $n\in[0,H_r-T-m)$, where $H_r$ counts the sites in residue $r$.
+Moreover, the sets $J$ for all these step and residue pairs can be drawn from one common list of $k$ candidate offsets.
+\end{theorem}
+
+The residue and the block positions are fixed before the signs are chosen. For the all-positive pattern, take the entire progression from the first block to the last. The sum in its gaps is at most
+\[
+                  C\sqrt{2D}-c|J|\sqrt D.
+\]
+There is a forced repayment of order $\sqrt D\log D$ along a single row. It need not be concentrated in any one gap. In contrast with the perturbations in \cite{repay,schedule}, each displayed block is read at its actual sites.
+
+\section{Recovering all patterns from a second moment}
+
+We give the selection argument because small pair correlations alone would not give the claimed prescription of large signs.
+
+\begin{lemma}\label{shatter}
+Let $V_s$ be a finite family of real functions on a finite probability space, with $|V_s|\le1$ and $\E|V_s|\ge\rho>0$ for every $s$. For a given sampling law on $s$ suppose
+\begin{equation}\label{bessel}
+     \E_s |\E(V_s h)|^2\le \lambda\E|h|^2
+                    \qquad\text{for every }h .
+\end{equation}
+For $k$ independent draws $s_1,\ldots,s_k$, except with probability at most $4\sqrt{3^{k-1}\lambda}/\rho$, there is a subset $J$ of the draws, of size at least $\rho k/8$, on which every prescription
+\[
+      \sigma_j V_{s_j}\ge \rho/8\quad(j\in J)
+\]
+holds with probability at least $4^{-k}$. Here $k$ is sufficiently large in terms of $\rho$ only.
+\end{lemma}
+
+\begin{proof}
+Label a value by $+$ above or at $\tau=\rho/8$, by $-$ below or at $-\tau$ and by $*$ in between. Write $V_j=V_{s_j}$. Let $\mathcal P_j$ be the partition determined by the labels of the other $k-1$ functions. Conditional on all the other draws, Cauchy--Schwarz and~\eqref{bessel} give
+\[
+   \E_{s_j}\sum_{A\in\mathcal P_j}|\E(V_j\ind_A)|
+       \le \sqrt{3^{k-1}\lambda}.
+\]
+By Markov's inequality the sum over $j$ of the inner quantities is at most $\rho k/4$ outside the stated exception.
+
+For a cell $A$ let $u,v$ be its respective masses carrying $+$ and $-$ in coordinate $j$. The integrals over $A$ of the positive and negative parts of $V_j$ are bounded by $u+\tau\PP(A)$ and $v+\tau\PP(A)$. Hence
+\[
+ \E(|V_j|\ind_A)\le 2\min(u,v)+|\E(V_j\ind_A)|+2\tau\PP(A).
+\]
+Join two label strings by an edge when they differ only in switching one $+$ to $-$ or vice versa. Write $p_w$ for the probability of a string $w$. Summing the last inequality gives
+\[
+       \sum_{w\sim w'}\min(p_w,p_{w'})\ge\rho k/4,
+\]
+where each edge is counted once. For $F_z=\{w:p_w\ge z\}$, the left side is $\int_0^1 e(F_z)\,dz$, the integral of the number of induced edges. Also $\int_0^1|F_z|\,dz=1$. The part with $z<4^{-k}$ contributes at most $k(3/4)^k$ edges after integration. Thus for some $z\ge4^{-k}$ we have a nonempty family with $e(F_z)\ge (\rho k/8)|F_z|$. Edges preserve the set of stars. Fixing one such set and erasing the stars leaves a binary family $F$ with at least as high an edge count per vertex.
+
+For completeness, if $v(F)$ is the maximum number of coordinates on which all binary patterns appear, then $e(F)\le v(F)|F|$. Induct on the dimension, splitting at the last coordinate into sections $A,B$. The edges internal to the sections number at most $e(A\cup B)+e(A\cap B)$, by counting each potential edge. The remaining edges number $|A\cap B|$. The union has dimension at most $v(F)$ in the sense just defined, and a nonempty intersection has dimension at most $v(F)-1$ since one can append the split coordinate. This proves the induction, with empty families contributing zero. Each pattern on the resulting coordinates has a full extension of mass at least $4^{-k}$.
+\end{proof}
+
+\section{Finding many steps of large second moment}
+
+We use the cyclic extension modulo $H$ temporarily. A sum of step $q$ and length $l$ with $ql\le H$ then has absolute value at most $2C\sqrt q$ by cutting at the seam. Put $B=4C\sqrt D$ and
+\[
+      Y_d(a)=B^{-1}\sum_{i<m}x_{a+b_d+id}\qquad(0\le a<H).
+\]
+In particular $|Y_d|\le1$. Set $Q=\lfloor D/2\rfloor$ and $d=D+Q+u-v$ with $u,v$ independent uniform in $[0,Q)$. For $1\le h<m$ and $a$ uniform modulo $H$, translation gives
+\begin{align*}
+ |\E_{a,u,v} x_a x_{a+hd}|
+ &=Q^{-2}\left|\E_a
+       \left(\sum_{v<Q} x_{a+hv}\right)
+       \left(\sum_{u<Q} x_{a+h(D+Q)+hu}\right)\right|\\
+ &\le 4C^2h/Q^2 .
+\end{align*}
+Consequently
+\[
+          B^2\E_{a,u,v}|Y_d(a)|^2
+              \ge m-4C^2m^3/Q^2\ge m/2 .
+\]
+Since each step has probability at most $1/Q$, there is a constant $\rho>0$ depending only on $C$ and a set $G$ of at least $\rho D$ steps with $\E_a|Y_d(a)|^2\ge 4\rho$. This choice of $G$ is independent of the $b_d$ by cyclic translation.
+
+\section{A bound across steps}
+
+Write $\ee(t)=\exp(2\pi i t)$ and $K_l(t)=\sum_{i<l}\ee(it)$. Put mass
+$|H^{-1}\sum_{a<H}x_a\ee(-at)|^2$ at each $t\in H^{-1}\Z/\Z$ to form the probability measure $\mu$. Parseval gives
+\begin{equation}\label{parse}
+          \int |K_l(qt)|^2\,d\mu(t)\le4C^2q
+                    \qquad(ql\le H).
+\end{equation}
+
+For a frequency $t$, let $P(t)$ be the largest number of $d\in[D,2D)$ with $dt$ modulo one in an arc of length $1/(4D)$. We claim that
+\begin{equation}\label{pack}
+           \mu\{P\ge k\}\ll_C k^{-4}\qquad (2\le k\le D).
+\end{equation}
+Lift $k$ such points to $dt-n_d$ in a single real interval, with $n_d\in\Z$. The points $(d/D,D(dt-n_d))$ lie in a rectangle of width one and height $1/4$. The determinant of any two differences is an integer of absolute value at most $1/2$, hence zero. The lifted points therefore lie on a line. In order of increasing $d$ the second coordinate is monotone, so the sum of consecutive distances in the $\ell^1$ norm is at most $5/4$. Some adjacent pair has distance at most $3/k$. Subtracting its coordinates gives
+\[
+                1\le q\le3D/k,\qquad \|qt\|\le 3/(Dk),
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer. For each $q$ use $l=\lfloor Dk/36\rfloor$. Then $ql\le H$ and $|K_l(qt)|\ge l/2$ on the indicated arc condition. By~\eqref{parse} the measure of that condition is $O_C(q/l^2)$. Summing over $q$ proves~\eqref{pack}. In particular $\int P^2\,d\mu\ll_C1$.
+
+Partition the circle into arcs of length $1/(4D)$ in order of distance from zero. The geometric sum bound $|K_m(t)|\le\min(m,1/(2\|t\|))$ gives
+\[
+        \sum_{D\le d<2D}|K_m(dt)|\ll D P(t)\log(2D).
+\]
+With inner products normalized over cyclic origins, Parseval now yields
+\[
+   \sum_{d,e\in G}|\langle Y_d,Y_e\rangle|
+       \le B^{-2}\int\left(\sum_{D\le d<2D}|K_m(dt)|\right)^2 d\mu(t)
+       \ll_C D\log^2(2D).
+\]
+The phases from the offsets have modulus one. Removing at most half of $G$ leaves a set whose absolute row sums in this Gram matrix are $O_C(\log^2(2D))$. By $2|uv|\le |u|^2+|v|^2$, the squared norm of any linear combination is at most this bound times the sum of squared coefficients. Duality gives~\eqref{bessel} for a uniform step in the remaining set with $\lambda\ll_C D^{-1}\log^2(2D)$.
+Restricting the origins to $[D^2,H-3D^2)$ costs a bounded factor in this estimate by extending $h$ by zero. For $L$ sufficiently large the first absolute moments there remain at least $\rho$, since $|Y_d|\ge |Y_d|^2$ and at most $4/L$ of the origins were lost. Lemma~\ref{shatter} proves Theorem~\ref{fan}, since $3^k\lambda=o(1)$ and a repeated step cannot be prescribed opposite signs.
+
+\section{A bound along one residue}
+
+We first give the elementary Fourier estimate for translates used below. Let $Y$ be a function on a finite cyclic group and $\nu_Y$ its measure of squared normalized Fourier coefficients. If $\nu_Y(I)\le M$ for every arc $I$ of length $1/T$, then
+\begin{equation}\label{time}
+       T^{-1}\sum_{t<T}|\langle Y(\cdot+t),h\rangle|^2
+                              \ll M\|h\|_2^2 .
+\end{equation}
+Indeed, for $p(\theta)=\sum_{t<T}c_t\ee(t\theta)$,
+\[
+   \sum_I\sup_I|p|^2
+      \le T\int_{\T}|p|^2+2\int_{\T}|p'||p|
+      \ll T\sum_{t<T}|c_t|^2
+\]
+by variation, Cauchy--Schwarz and Parseval, summing over a partition into $T$ arcs. Hence $\int |p|^2\,d\nu_Y\ll MT\sum|c_t|^2$. This is the squared norm bound for combinations of translates. Duality gives~\eqref{time}.
+
+Take $d\in G$ with offsets zero. Retain only origins with $a+md<H$. At most $md/H$ of the cyclic origins are lost. Splitting by residue shows that for at least $\rho d/2$ choices of $r$ the word $z_n=x_{r+nd}$, $0\le n<H_r$, extended cyclically modulo $H_r$, satisfies
+\[
+     Y(n)=B^{-1}\sum_{i<m}z_{n+i},\qquad \E_n|Y(n)|^2\ge 2\rho.
+\]
+Indeed the retained squares are unchanged on their residues and any squares added are nonnegative. Thus the weighted average over residues is at least $3\rho$, with weights $H_r/H\le 2/d$. A sum along $z$ of step $q$ and length $l$ with $ql\le H_r$ is bounded by $2C\sqrt{dq}$. Thus $|Y|\le1$, so the residues with mean square at least $2\rho$ have total weight at least $\rho$, as claimed.
+For every arc $I$ of length $1/T$ with centre $\theta$, the pigeonhole principle gives $1\le q\le \lfloor\sqrt T\rfloor$ with $\|q\theta\|\le 1/\sqrt T$ (use $\lfloor\sqrt T\rfloor+1$ points and the shortest circular gap). For $l=\lfloor\sqrt T/24\rfloor$ we have $ql\le H_r$ and $|K_l(qs)|\ge l/2$ throughout $I$. Applying the analogue of~\eqref{parse} to $z$ gives
+\[
+    \nu_z(I)\ll_C d/\sqrt T,\qquad
+    \nu_Y(I)\le (m/B)^2\nu_z(I)\ll_C D^2/\sqrt T .
+\]
+By~\eqref{time} this proves~\eqref{bessel} for the uniform translate $t\in[0,T)$, with $\lambda\ll_C D^{-\eta/2}$. Restriction of $n$ to $[0,H_r-T-m)$ again costs only a bounded factor, and all translates retain first absolute moment at least $\rho$ for $L$ large, since $H_r\ge LT/2-1$.
+
+Draw one list of $k$ independent translates. Each eligible pair $(d,r)$ has failure probability $o(1)$ in Lemma~\ref{shatter}, uniformly in the pair. By Markov's inequality all but $o(D^2)$ of these pairs succeed with probability tending to one. Discarding the $o(D)$ steps with at least $\rho d/4$ failures still leaves at least $\rho d/4$ successful residues per remaining step. Also the chance any pair is too close is $O(k^2/(\log D)^3)=o(1)$. This proves Theorem~\ref{single}.
+
+\section{Several steps with several blocks each}
+
+\begin{corollary}\label{mixed}
+Keep the hypotheses of Theorem~\ref{single} but shorten the window to $T=\lceil D^{3+\eta}\rceil$ and require only $H\ge LDT$. There is a set $G$ of at least $cD$ steps in $[D,2D)$ with the following property. Take any positive integers $p,q$ with $pq=k$, or more generally $k/2\le pq\le k$. Specify any $p$ distinct steps in $G$. At least $cp$ of them admit sets $J_d\subset[0,T)$ of size at least $cq$ apiece, with the same separation as in Theorem~\ref{single}, such that every joint assignment of signs satisfies
+\[
+          \sigma_{d,t} S(a+td,d,m)\ge c\sqrt D
+                     \qquad(t\in J_d,\ d\text{ retained})
+\]
+for at least a fraction $4^{-pq}$ of the common origins $a\in[0,H-2D(T+m))$.
+\end{corollary}
+
+For example $p=q=\lfloor\sqrt k\rfloor$ gives a growing number of steps, each simultaneously owing cancellation of order $\sqrt{D\log D}$ in its own gaps for the all-positive assignment. The selected blocks may overlap across steps.
+
+\begin{proof}
+Use the set $G$ of large second moments. For each chosen step independently sample $q$ translates in $[0,T)$, with replacement. The probability of any separation failure is $O(k^2/(\log D)^3)$. Use the same normalization $B$ for every block. Each translated block has first absolute moment at least $\rho$ on the stated interval, by cyclic translation modulo $H$ and the loss of at most $2D(T+m)/H$ of the starts.
+
+We can now use the original cyclic group without splitting into residues. For every arc $I$ of length $1/(dT)$ the argument with the short geometric sum in the preceding section gives $\mu(I)\ll_C 1/\sqrt{dT}$, taking $dT$ in place of $T$ there and using~\eqref{parse}. The measure $\mu_d$ obtained by mapping $s\mapsto ds$ modulo one therefore assigns mass $O_C(\sqrt{d/T})$ to each arc of length $1/T$, by summing over the $d$ preimages. For coefficients $c_t$ we have
+\[
+ \left\|\sum_{t<T} c_t Y_d(\cdot+td)\right\|_2^2
+      =\int\left|\sum_{t<T} c_t\ee(tu)\right|^2
+                      B^{-2}|K_m(u)|^2\,d\mu_d(u).
+\]
+Here $b_d=0$. The measure with the additional weight has mass $O_C(D\sqrt{d/T})=O_C(D^{-\eta/2})$ on each such arc. As in~\eqref{time}, duality gives~\eqref{bessel} with $\lambda\ll_C D^{-\eta/2}$, and extending the test function by zero retains the estimate on the common interval.
+
+The proof of Lemma~\ref{shatter} uses each sampling law only after conditioning on the other draws. It therefore permits different laws for independent draws with the same $\rho,\lambda$. Applied to the $pq$ blocks, it gives at least $\rho pq/8$ coordinates with all sign assignments. Steps contributing fewer than $\rho q/16$ such coordinates account for at most $\rho pq/16$ of them. At least $\rho p/16$ steps remain, as required.
+\end{proof}
+
+The file \texttt{Intact.lean} checks the cube edge bound and its shattering consequence, the weighted edge inequality, the determinant calculation and the gap estimate. The Fourier, sampling and asymptotic arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{repay} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/long-rows/Repayment.pdf}{Counting opposite leads after random omissions}, companion research draft.
+\bibitem{schedule} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/long-rows/Schedule.pdf}{One sequence of unit moves for every colouring}, companion research draft.
+\end{thebibliography}
+\end{document}

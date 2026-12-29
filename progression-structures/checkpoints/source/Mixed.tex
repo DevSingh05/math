@@ -1,0 +1,584 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A rational frequency test and every common image length on three letters}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Mixed rates on three letters]{A rational frequency test and every common image length on three letters}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\begin{abstract}
+A substitution with three letters may replace each letter by a word
+of any common length, and the three letters may themselves code sign
+strings of different lengths. For every primitive such substitution
+we exclude a square-root bound on the sums over arithmetic progressions.
+In the remaining case of two multiplicatively independent integer
+growth rates, we test at rational frequencies of prime denominator.
+A sparse bias in the choice of frequency forces growth faster than
+any prescribed power of the denominator in the scalar recurrence.
+The proof of this step uses no estimate for an individual small
+algebraic value. The unrestricted two-colour question remains open.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Let $M$ be the count matrix of a primitive substitution on three
+letters, with images as rows. Thus an entry of $M$ counts the
+occurrences of a specified letter in an image, and some power
+of $M$ has all entries positive. Suppose that all three images
+have length $\ell\ge2$. Start with three nonempty words of signs
+and at each new level concatenate the preceding level words in
+the specified orders. A signing $x=(x_n)_{n\ge0}$ is covered
+when, at every level, a tail of it can be tiled by words of
+that level. The tail and tiling may depend on the level.
+
+\begin{theorem}\label{main}
+For every such covered signing,
+\[
+ \limsup_{d\to\infty}\frac{D_x(d)}{\sqrt d}=\infty,\qquad
+ D_x(d)=\sup_{a\ge0,\,m\ge1}\left|\sum_{j<m}x_{a+jd}\right|.
+\]
+\end{theorem}
+
+All the progressions here have exactly equal gaps.
+The earlier argument of \cite{dyadic} treated common lengths
+that are powers of two. Theorem 1 of \cite{common} reduces the
+remaining case to integer eigenvalues $\ell,\beta,0$ where
+$1<|\beta|<\ell$ and $\ell,|\beta|$ have the same prime
+support but are multiplicatively independent. We shall use the
+algebraic reduction of \cite{dyadic} again, changing the valuation
+in one step. The important change is in the scalar product
+argument. We use many rational frequencies
+that keep track of the product over a long but finite interval.
+
+\section{A scalar test at primes}
+
+Write $e(t)=\exp(2\pi i t)$, $\T=\R/\Z$, and use Haar probability.
+Take integers $A>B\ge2$ and a nonzero Laurent polynomial $F$
+in two variables with integer coefficients. Write
+\[
+ T=\operatorname{diag}(A,B),\qquad
+ F_i(t)=F(e(A^i t),e(B^i t)).
+\]
+The same symbol $T$ acts on column frequencies and on the torus.
+Fix a nonnegative integer $i_0$. Suppose $F_i$ is not identically zero for $i\ge i_0$.
+
+\begin{theorem}\label{test}
+Suppose $F$ vanishes on a circle
+\[
+         \{(e(u),e(v)): c_1u+c_2v=0\bmod1\},
+   \qquad c=(c_1,c_2)\in\Z^2,\quad
+   \gcd(c_1,c_2)=1,\quad c_1c_2\ne0.
+\]
+Let $D$ be a nonzero one-variable rational function and $H$
+any nonzero two-variable Laurent polynomial. For every $L>0$
+and every sufficiently large $Q$, for all but $o(Q/\log Q)$
+primes $p\in[Q,2Q]$, there are an integer $a$ with $1\le a<p$
+and an integer $n=O_{F,A,B,L,D,H}(\log Q)$ such that at $t=a/p$
+all evaluations are defined and
+\[
+       \left|D(e(t)) H(e(A^nt),e(B^nt))
+                            \prod_{i=i_0}^{n-1} F_i(t)\right|>p^L.
+\]
+The same $n$ works for the entire set of primes.
+\end{theorem}
+
+The proof proceeds in three steps. We locate a character with
+a nonzero average response on its orbit. We bias many separated
+copies of that character. Finally we transfer the gain to prime
+denominators by retaining only a sparse polynomial in the bias.
+This last truncation makes the number of congruences to avoid
+small enough even for large $L$.
+
+\subsection*{Small values and Fourier approximation}
+We need a uniform estimate on sparse sums. For distinct
+frequencies $u_j$ on $\T^d$ or on $\Z/p\Z$ with $p$ prime,
+if $\max_j|a_j|\ge1$ and there are at most $s$ terms, then
+\begin{equation}\label{small}
+ \PP\left(\left|\sum_j a_j e(u_j\cdot z)\right|<\epsilon\right)
+  \ll_s \epsilon^{\delta_s}+p^{-\delta_s}\qquad(0<\epsilon<1)
+\end{equation}
+for some $\delta_s>0$, omitting the second term on the torus.
+Here $z$ is uniform, and in the finite case the pairing in $e$
+includes division by $p$.
+
+Indeed, the assertion for one term is immediate. Given at
+least two terms, let $a_1$ have magnitude at least one and cancel
+the last term by subtracting its translated phase times the
+original sum from the translate by $h$. With $z,h$ independent
+uniform, the probability that both sums are small is the square
+of the probability in~\eqref{small}. The difference has at most
+$s-1$ terms, and its first coefficient has magnitude at least
+$\sqrt\epsilon$ except on a set of $h$ of probability
+$O(\sqrt\epsilon+1/p)$. This follows because
+$u_1-u_s$ gives the uniform circle or the uniform $p$th roots.
+On the remaining $h$ divide by $\sqrt\epsilon$ and use the
+induction bound at $2\sqrt\epsilon$. Taking square roots proves
+the claim, using the trivial bound at large $\epsilon$.
+
+Set $G(u,v)=\log|F(e(u),e(v))|$, with any convention on the
+null set of zeros. By~\eqref{small}, $G\in L^2$ and
+$G_M=\max(G,-M)$ satisfies $\|G-G_M\|_1\ll_F e^{-\delta M}$
+for some $\delta>0$. Here and below the continuous truncation
+takes value $-M$ at a zero. Its Lipschitz constant is $O_F(e^M)$.
+Consequently
+\begin{equation}\label{decay}
+             |\widehat G(w)|\ll_F(1+|w|)^{-\tau}
+                            \qquad (w\in\Z^2)
+\end{equation}
+for some $\tau>0$. To see this use $M=\tfrac12\log|w|$ for
+$|w|\ge2$ and bound the coefficient of $G_M$ by translating
+through half a period in the direction $w$. Also
+$\m=\int G\ge0$. Indeed successive applications of the
+one-variable Jensen formula bound it below by the logarithm
+of the absolute value of a nonzero integer leading coefficient.
+Every nonzero $F_i$ likewise satisfies $\int\log|F_i|\ge0$.
+
+\subsection*{A character that detects the zero circle}
+
+For an integer vector $v$ with both coordinates nonzero, put
+\[
+ S(v)=\sum_{j\in\Z:\ T^jv\in\Z^2} \widehat G(T^jv).
+\]
+These are real numbers since $G(-z)=G(z)$ almost everywhere.
+There are only finitely many negative indices, and the forward
+sum converges absolutely by~\eqref{decay}. We claim that
+$S(kc)\ne0$ for some positive integer $k$.
+
+For $j\in\Z$, let $L_j$ be the least positive integer such that
+$w_j=L_jT^jc$ is integral. Let $g_j(t)$ be the average of $G-\m$
+conditional on $w_j\cdot z=t\bmod1$, defined almost everywhere.
+This amounts to averaging over parallel circles with equal weights
+on the components, as one sees by extending a primitive normal
+to a unimodular system of coordinates. Write $H_j$ for the
+Euclidean length of the primitive normal. The ratio of the absolute
+coordinates is $|c_1/c_2|(A/B)^j$, so $H_j\gg (A/B)^{|j|}$.
+
+The average of $G_M$ on any one of the parallel circles differs
+from its global average by $O(e^M/H_j)$, since a translation of
+length at most $1/H_j$ carries that circle to any parallel one.
+Taking $M=\tfrac12\log H_j$, the truncation error in the global
+average and the inequality $G\le G_M$ give
+\[
+             g_j(t)\le C H_j^{-\kappa}
+\]
+almost everywhere for some $\kappa>0$. The bounds are summable.
+Each $g_j$ has mean zero, so their $L^1$ norms are summable as
+well. Therefore $\sum_j g_j(L_jt)$ converges in $L^1$. It cannot
+vanish almost everywhere. Indeed $g_0(t)\le\log\|t\|_{\T}+O(1)$
+near zero by the vanishing of $F$ and its Lipschitz bound,
+while the sum of the other terms is bounded above uniformly
+almost everywhere. The resulting function has mean zero and
+its $k$th Fourier coefficient for $k>0$ is
+\[
+    \sum_{j:\ L_j\mid k} \widehat G((k/L_j)w_j)=S(kc).
+\]
+Fourier uniqueness proves the claim.
+
+\subsection*{Biased averages}
+
+Fix $v=kc$ with $S(v)\ne0$ and an integer $h$ so large that
+$A^h>\max(8,2|v_1|)$ and $B^h>8$. Fix
+$\log B/\log A<\theta_0<\theta<1$. For large $n$, put
+\[
+  n_0=\lceil\theta_0 n\rceil,\qquad
+  I=\{\lceil\theta n\rceil+mh:m\in\Z_{\ge0}\}\cap[0,n),\qquad K=|I|.
+\]
+For a small real parameter $b$ define
+\[
+ V(z)=\prod_{j\in I}\big(1+b\cos(2\pi(T^jv)\cdot z)\big),
+        \qquad R(z)=\frac{V(z)^2}{(1+b^2/2)^K}.
+\]
+The factors in $R$ have frequencies with digits $0,\pm1,\pm2$,
+of respective weights $1,b/(1+b^2/2), b^2/(4(1+b^2/2))$.
+For any nontrivial digit choice the horizontal coordinate of
+$w=\sum_{j\in I}l_j T^jv$ has magnitude comparable with $A^r$,
+where $r$ is the largest active index. This follows by summing
+the geometric series of all smaller contributions. In particular
+$\int R=1$.
+
+Uniformly for $n_0\le i<n$,
+\begin{equation}\label{bias}
+ \int G(T^i z)R(z)\,dz
+  =\m+\frac{2b}{1+b^2/2}
+       \sum_{j\in I:\ T^{j-i}v\in\Z^2}\widehat G(T^{j-i}v)
+       +O(b^2).
+\end{equation}
+Indeed, a term requires $T^{-i}w$ integral. If $a$ is the least
+active index then $i<a+h$, since otherwise $A^h\mid l_a v_1$,
+an impossibility. Thus $r>i-h$, and~\eqref{decay} bounds the
+corresponding coefficient of $G$ by
+$O(A^{-\tau\max(0,r-i)})$. For a fixed $r$, there are at most
+$m=1+h+\max(0,r-i)$ possible sites. Among digit choices with
+$\sum|l_j|\ge2$, the sum of the absolute weights is
+$O(b^2m^2\exp(C|b|m))$. For instance the sum is bounded by
+the terms of degree at least two of $(1+|b|)^{2m}$. For small
+enough $|b|$ the geometric decay makes this summable over $r$
+with total $O(b^2)$. The remaining terms give~\eqref{bias}.
+
+On summing the inner sum of~\eqref{bias} over $i$ we obtain
+$KS(v)+O(1)$. For each $j$ the forward tail lost beyond
+$j-n_0$ is exponentially small, and only boundedly many $j$
+near $n$ lose any of the finitely many backward terms. Since
+$K\sim(1-\theta)n/h$, choosing the sign of $b$ to agree with
+$S(v)$ yields, for some $c_*>0$ independent of small $|b|$,
+\begin{equation}\label{gain}
+   \sum_{n_0\le i<n}\int G(T^iz)R(z)\,dz\ \ge c_* |b|n
+\end{equation}
+for all sufficiently large $n$.
+
+\subsection*{A sparse square}
+
+Choose $C_0$ so large that $c_* C_0>L+5$, and set
+$n=\lceil C_0\log Q/|b|\rceil$. We will take $|b|$ sufficiently
+small and then hold it fixed as $Q\to\infty$.
+In the expansion of $V$ retain just the subsets of at most
+$d=\lceil2b^2K\rceil$ sites, obtaining $P$. These subset terms
+are orthogonal by the same horizontal dominance. Thus
+\[
+  \frac{\|V-P\|_2^2}{\|V\|_2^2}
+   =\PP\left(\operatorname{Bin}\left(K,\frac{b^2}{2+b^2}\right)>d\right)
+   \le \exp(-c b^2 K).
+\]
+The inequality follows by applying Markov's inequality to $2$
+raised to the binomial variable. By Cauchy--Schwarz,
+$W=P^2/\|P\|_2^2$ has $\|W-R\|_1\ll\exp(-c' b^2K)$.
+It is a probability density. The support size of its Fourier
+transform and its supremum are at most
+\[
+       \left(\sum_{l\le d}\binom Kl 2^l\right)^2
+       \le \exp\big(O(b^2\log(1/|b|)K)\big).
+\]
+Here the sum bounds both the number of frequencies and the
+coefficient norm of $P$, and $\|P\|_2\ge1$. Given any fixed
+small $\eta>0$, these bounds are $\le Q^\eta$ by first making
+$|b|$ small. With $M=(\log Q)/100$, replacing $G$ by $G_M$ in
+\eqref{gain} only raises the integrals, and then replacing $R$
+by $W$ costs $o(1)$ in total.
+
+\subsection*{Transfer to rational points}
+
+Put $J=\lfloor Q^{1/10}\rfloor$. Convolving $G_M$ with the
+product of two Fej\'er kernels of degree $J$ gives a polynomial
+$U$ with uniform error $O(e^M(\log J)/J)=o(1/\log Q)$.
+This follows by integrating distance against the kernels, using
+their bound $O(\min(J,1/(J\|t\|_{\T}^2)))$.
+
+For each $i_0\le i\le n$, each frequency $w$ of $W$ and each
+$u\in[-J,J]^2\cap\Z^2$, exclude the primes in $[Q,2Q]$ dividing
+the sum of the two coordinates of $w+T^iu$ whenever this sum
+is nonzero. There are $O(n Q^{\eta+1/5})$ integers to consider,
+each $\le Q^{O(1)}$ in absolute value and so contributing
+$O(1)$ primes. Exclude also primes dividing any nonzero
+differences of exponents of $F_i$, the numerator and denominator
+of $D$, and the specialization of $H$ at level $n$, after
+collecting like terms. This adds $O(n)$ primes. For $\eta<1/10$
+the total excluded is $o(Q/\log Q)$.
+
+On the remaining prime grids $z=(t,t)$, $t=a/p$,
+$a\in\Z/p\Z$, the average of $WU(T^i\cdot)$ is exactly its
+average on the continuous diagonal. The same holds for $W$.
+For $i\ge n_0$ a frequency $w+T^iu$ of zero coordinate sum
+must vanish in both coordinates. Its first coordinate is divisible
+by $A^{n_0}$ while its second is $O(JB^n)=o(A^{n_0})$, by the
+choice of $\theta_0$ and small enough $|b|$. Thus the average
+equals the two-dimensional integral in this range, and in
+particular the grid average of $W$ is one. For $i<n_0$ no
+nonzero $w$ can participate in a zero coordinate sum. Indeed its
+coordinate sum has magnitude $\gg A^{\lceil\theta n\rceil}$
+by horizontal dominance and the smaller vertical growth, whereas
+$2JA^{n_0}=o(A^{\lceil\theta n\rceil})$. The average then equals
+the unweighted continuous diagonal average of $U(T^i\cdot)$.
+For $G_M$ in place of $U$ all these comparisons have error
+$o(1/\log Q)$, since the relevant weights have mass one.
+The unweighted early integrals are nonnegative by Jensen.
+We have thus obtained
+\[
+   \frac1p\sum_{a\bmod p} W(a/p,a/p)
+         \sum_{i=i_0}^{n-1}G_M(T^i(a/p,a/p))
+                \ge (L+4)\log Q.
+\]
+
+Discard $a=0$ and all grid points where any specialized factor
+$F_i$, the numerator or denominator of $D$, or the final $H$
+has modulus less than $Q^{-1/100}$. All are nonzero polynomials
+for large $n$, since distinct exponents of $H$ eventually stay
+distinct under the specialization. Their supports have bounded
+size and a largest coefficient bounded below uniformly. By
+\eqref{small} after a fixed rescaling, and the supremum bound
+for $W$, the discarded weighted mass is
+$O(Q^{\eta-1}+nQ^{\eta-\delta'/100})=o(1)$ for some $\delta'>0$.
+Here we fix $\eta<\min(1/10,\delta'/200)$ before choosing $b$.
+The sum of truncated logarithms is bounded above by $O(n)$,
+so the discarded contribution is at most $o(\log Q)$. Some
+remaining point has sum at least $(L+3)\log Q$, with no
+truncation active. The numerator and final factor lose at most
+$(2/100)\log Q$ in the logarithm, and the denominator is bounded
+above. This proves Theorem~\ref{test}.
+
+\section{Application to three letters}
+
+Suppose Theorem~\ref{main} fails. Then $D_x(d)\le C\sqrt d$
+for all $d$ after increasing $C$, since the finitely many
+small steps can be split into a fixed number of progressions
+of large step. Every tile obeys this bound, since it occurs
+in $x$ by primitivity. We recall the reductions we need,
+including where the hypothesis on the base enters.
+
+By Theorem 1 of~\cite{common}, $M$ has rank two with distinct
+eigenvalues $\ell,\beta,0$ where $\beta$ is integral,
+$1<|\beta|<\ell$, and $\ell,|\beta|$ are multiplicatively
+independent with identical prime support. For $n\ge1$ the
+tile length column and its gcd have the form
+\[
+    L_n=c\ell^n\mathbf1+\beta^n v,\qquad
+    g_n=\gcd_t L_{n,t},\qquad c\in\Q_{>0},\quad
+    v\in\Q^3\ \text{nonconstant}.
+\]
+Here and henceforth $c,v$ are new symbols. Choose a prime $r$
+with $a=\nu_r(\ell)>b=\nu_r(\beta)\ge1$, which exists by
+$\ell>|\beta|$ and equal prime support. In particular,
+\begin{equation}\label{valuation}
+                \nu_r(g_n)\ge bn-O(1).
+\end{equation}
+
+Use the reductions in Sections 1--3 of~\cite{dyadic}.
+The rank, residue, prefix determinant and bounded power
+inputs there hold in this setting, as in~\cite{common}.
+We omit the extra bound $|\beta|^2<\ell$ from that list.
+Reversal and moving a common first letter to the end, as
+explained in Section 1 of~\cite{dyadic}, preserve the applicability
+of the reductions. In either orientation arrange that the
+first-letter map is nonconstant. It has exactly two values since
+a permutation is excluded. If $i,j$ have the same first letter
+and $l$ is the third letter, let $p$ count the common initial
+letters of the two tied images. In the notation of~\cite{dyadic},
+let $s_n$ denote the physical length of that prefix in level-$n$
+tiles. Let $P_n$ be the column of sign polynomials indexed from
+position zero and $Z_n$ the column with entries $1-X^{L_{n,t}}$.
+
+For clarity the normalized quotient of those sections is
+\[
+ V_n=\frac{P_{n,j}Z_{n,i}-P_{n,i}Z_{n,j}}
+           {P_{n,l}Z_{n,i}-P_{n,i}Z_{n,l}},
+ \qquad z_n=\ord_0 V_n,\qquad U_n=X^{-z_n} V_n .
+\]
+On a tail $U_n$ is a unit at zero with constant term $\pm1$,
+belongs to $\Q(X^{g_n})$, and
+\[
+      z_{n+1}=s_n+qz_n,\quad q\in\{0,1,-1\},\qquad
+      z_n=\frac{p}{\ell-q}c\ell^n+w\beta^n
+\]
+for fixed $w\in\Q$. The comparisons of child overlaps and
+positive degrees in those sections use only
+$|\beta|^n=o(\ell^n)$ and $|\beta|>1$. To remove the
+homogeneous solution for $q=\pm1$, use~\eqref{valuation}
+and $g_n\mid z_n$, so both $z_n$ and the displayed particular
+solution tend to zero $r$-adically.
+
+\subsection*{An orientation without delay}
+Here $q=\pm1$.
+The lifting argument of Section 4 of~\cite{dyadic} applies
+without change through its scalar recurrence. In particular the
+stabilization of the inverse expansions uses $g_n\to\infty$,
+and the Hankel rank comparison loses $O_k(|\beta|^n)=o(\ell^n)$
+sites per block for each fixed minor of size $k$.
+Thus, for a fixed positive integer $J$ clearing the denominators,
+the nonzero cross product $S_n=P_n\times Z_n$ satisfies on a tail
+\begin{align*}
+   S_n(X^J)&=D_n(X) H_j(X^{\ell^n},X^{\beta^n}),\qquad j=n\bmod2,\\
+   D_{n+1}(X)&=F_j(X^{\ell^n},X^{\beta^n})D_n(X).
+\end{align*}
+Here $D_n$ is a nonzero rational function and each $H_j$ is
+a vector of rational Laurent polynomials without nonunit common
+factor. The $F_j$ are nonzero Laurent polynomials. We may and
+do take $H_j$ integral with the gcd of all coefficients equal
+to one. Then $F_j$ is integral as well. Indeed if $\mathcal B$
+is the prefix matrix in the two variables, the polynomial
+identity from that section is
+\[
+  \operatorname{adj}(\mathcal B)^\top H_j(u,v)
+     =F_j(u,v)\,H_{1-j}(u^\ell,v^\beta).
+\]
+The left side is integral, and the vector on the right after
+$F_j$ has content one since the monomial substitution is
+injective. Clearing a denominator of $F_j$ in lowest terms
+and reducing modulo a prime divisor would give the product
+of a nonzero polynomial and a nonzero vector equal to zero
+over a Laurent polynomial domain.
+
+Put $A=\ell^2$, $B=\beta^2$ and
+$F(u,v)=F_0(u,v)F_1(u^\ell,v^\beta)$. At even levels $2n$
+starting at a sufficiently large $2i_0$, we get
+\begin{equation}\label{product}
+    S_{2n}(X^J)=D_{2i_0}(X) H_0(X^{A^n},X^{B^n})
+                         \prod_{i=i_0}^{n-1}F(X^{A^i},X^{B^i}).
+\end{equation}
+All the scalar factors are nonzero as rational functions.
+
+We show that $F$ has the required zero circle.
+For every sufficiently large prime $p'$ and
+$\zeta=e(1/p')$, the left side of~\eqref{product} vanishes
+for all large $n$ by the collapse lemma in Section 2
+of~\cite{orbits}. Its hypothesis of a single endpoint vertex
+holds by the reduction in Section 1 there. The fixed $D_{2i_0}$
+is defined and nonzero at all such roots. Also the entries
+of $H_0$ have only finitely many common zeros in the complex
+torus, by the coprimality argument of~\cite[Section 4]{dyadic}.
+The two coordinates at which we evaluate them have order $p'$,
+so this vector never vanishes for large enough $p'$.
+Hence for each such prime,
+\[
+                  F(\zeta^{A^i},\zeta^{B^i})=0
+\]
+for some $i\ge i_0$. Partition the monomials by the residue of
+their specialized exponents modulo $p'$. The sum of coefficients
+in each class is zero by the minimal polynomial
+$1+X+\cdots+X^{p'-1}$, since $p'$ exceeds the number of monomials.
+Fix a partition that occurs for infinitely many primes.
+Any two exponent differences within classes have determinant
+zero modulo each of these primes, since both annihilate
+$(A^i,B^i)$ modulo the prime. Thus all such differences are
+collinear over $\Q$. At least one is nonzero and neither of
+its coordinates can be zero since $p'\nmid AB$. Taking a
+primitive integer vector along the line, each class is constant
+in monomial value on its kernel circle. Its coefficients sum to
+zero. This proves the assertion.
+
+Now Theorem~\ref{test} applied to any nonzero entry of $H_0$
+and $D_{2i_0}$, with $L=2$, makes the corresponding entry of
+$S_{2n}$ at a $p'$th root exceed $(p')^2$ in modulus for
+arbitrarily large primes, using the prime number theorem.
+But grouping a tile polynomial by residues gives
+$|P_{n,t}|\le p'D_x(p')$ there, and $|Z_{n,t}|\le2$.
+Each entry of the cross product has modulus at most
+$4C(p')^{3/2}$. This is impossible.
+
+\subsection*{Delay at both ends}
+Here $q=0$.
+
+Here we give the changes to Sections 5--7 of~\cite{dyadic}.
+Write $C_n=c\ell^n$. Use horizontal degree to mean the
+coefficient of $C_n$ in an exponent $uC_n+v'\beta^n$.
+Let $d$ be the least surviving degree in the prefix determinant,
+and $\epsilon=1$ for the stable first-letter map and $-1$
+for the collapsing map, as defined there. In the normalized
+fractional linear update the first group of determinant terms
+has degree
+\[
+                  H_*=d-p+\epsilon p/\ell>0.
+\]
+Section 5 compares the effect of replacing a unit by its baseline
+$k$ levels earlier. For each fixed $k$ and sufficiently large
+$n$, all exponents of the product of the first groups from
+$n$ to $n+k-1$ are multiples of $g_{n+k}$. This uses separation
+of integer degrees at scale $C_n$ from
+$H_*(1+\ell+\cdots+\ell^{k-1})$, which is nonintegral, and the
+errors $O_k(|\beta|^n)=o(C_n)$. Taking the quotient of the two
+products from $n$ and $n+1$ ending at the same index $n+k$
+shows that the first group at $n$ alone is supported on
+multiples of $g_{n+k+1}$. Indeed the quotient lies in
+$\Q(X^{g_{n+k+1}})$ and is a Laurent polynomial.
+
+This group is a monomial. For if two exponents survived their
+difference would be $\rho\beta^n$ for some fixed nonzero
+rational $\rho$, of $r$-adic valuation $bn+\nu_r(\rho)$.
+This contradicts~\eqref{valuation} for $g_{n+k+1}$ by taking
+$k$ large, then $n$ large. This is the replacement for the
+size comparison of gcds in Section 5. As there, applying the
+argument at both ends allows the choice $d<\ell-1$ by comparing
+the order and degree of the determinant after setting all
+child lengths to one.
+
+Write the exponent of this monomial as
+$t_n=H_* C_n+w'\beta^n$. Then $w'=0$. Indeed
+$g_{n+k}\mid\sum_{j=n}^{n+k-1}t_j$ for fixed $k$ and large $n$.
+The horizontal part has valuation at least $an-O(1)$, whereas
+for $w'\ne0$ the vertical part has valuation $bn+\nu_r(w')$
+since $1+\beta+\cdots+\beta^{k-1}$ is a unit at $r$.
+Again take $k$ large, then $n$ large.
+
+Set $K=\ell H_*/(\ell-1)$ and $T_n=K C_{n-1}$.
+If $K$ is nonintegral, the leading-term comparison of Section 6
+gives $g_N\mid T_N-T_n$ for fixed sufficiently large $n$ and
+every large $N$. Indeed $K(1-\ell^{-m})$ stays uniformly
+separated from the integers for $m\ge1$ while the errors at
+each scale divided by that scale tend uniformly to zero.
+This is impossible by~\eqref{valuation}, since $T_N$ tends to
+zero $r$-adically and $T_n\ne0$. The only remaining case is
+collapsing with $d=2p$, $K=p$ and $2p<\ell$, as in Section 6.
+
+In this last case we need only the beginning of Section 7.
+There $K_n=X^{-T_n}U_n^{-1}$ satisfies
+\[
+      K_{n+1}=P_n^-+\lambda K_n+O(X^{2\delta C_n})
+\]
+with fixed $\lambda\ne0$, $\delta>0$ and $P_n^-$ a finite sum
+with exponents $uC_n+v'\beta^n$ from a fixed list of pairs,
+$u$ an integer at most zero. The positive gap used here is
+$1-2p/\ell>0$. Fix large $n$ and look at $s=-T_n\ne0$.
+Eventually $[X^s]K_N=0$, since its support is in
+$-T_N+g_N\Z$ and both $T_N$ and $g_N$ tend to zero $r$-adically.
+Iteration therefore gives
+\[
+     \pm1=[X^s]K_n
+        =-\sum_{j\ge0}\lambda^{-1-j}[X^s]P_{n+j}^- .
+\]
+For large $n$ every negative horizontal degree lies strictly
+to the left of $s$ since $T_n<C_n/2$ and $|\beta|<\ell$.
+Thus for every sufficiently large $n$ there must be a nonzero
+$v'$ from a fixed finite list and a $j\ge0$ with
+\[
+                      -pc\ell^{n-1}=v'\beta^{n+j}.
+\]
+Two distinct levels $n_1<n_2$ with the same $v'$ give
+$\ell^{n_2-n_1}=|\beta|^{n_2+j_2-n_1-j_1}$, whose right
+exponent must be positive. This contradicts multiplicative
+independence and completes the proof of Theorem~\ref{main}.
+
+\paragraph{Scope of verification.}
+The accompanying \texttt{Mixed.lean} checks the finite translation
+and cancellation steps, two frequency separations, the determinant
+argument for a common line, the second moment and tail estimate for
+the subset expansion, the weighted grid witness and the final
+finite-list contradiction. The Fourier estimates, asymptotic
+arguments and substitution reductions remain written proofs.
+In particular the full theorem has no formal verification here.
+
+\begin{thebibliography}{9}
+\bibitem{common} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/individual/CommonBase.pdf}{A common base for the two growth rates}.
+\bibitem{dyadic} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/individual/Dyadic.pdf}{Three letters at every dyadic image length}.
+\bibitem{orbits} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Orbits.pdf}{Exceptional seed lengths for substitutions on three letters}.
+\end{thebibliography}
+\end{document}

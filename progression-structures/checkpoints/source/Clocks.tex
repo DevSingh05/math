@@ -1,0 +1,258 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Two exact heights at equally spaced checkpoints}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Exact checkpoints]{Two exact heights at equally spaced checkpoints}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{abstract}
+Suppose a two-colouring has square-root discrepancy on every arithmetic progression. For many steps $d$ at once, we can choose a common origin so that the running sum on each row visits two heights separated by exactly $b_d\asymp\sqrt d$ in any prescribed binary order, at equally spaced times. The origins have a fixed residue and a positive lower density of spacings work for every prescription of a given length. The resulting gains and losses telescope. We also obtain exact repayment across equal gaps.
+\end{abstract}
+\maketitle
+
+\section{What can happen on one uninterrupted row}
+Write $S(a,d,l)=\sum_{j=0}^{l-1}x_{a+jd}$ for signs on the nonnegative integers. Suppose that for some $C\ge1$,
+\begin{equation}\label{cap}
+                       |S(a,d,l)|\le C\sqrt d
+              \qquad(a\ge0,\ d,l\ge1).
+\end{equation}
+
+\begin{theorem}\label{grid}
+For every sufficiently large integer $D$ there are a set $G\subset[D,2D)$ of at least $c_CD$ steps, an integer $b_d$ in $[c_C\sqrt d,C\sqrt d]$ for each $d\in G$, and a residue $r$ modulo $L=\operatorname{lcm}(1,\ldots,2D)$ with the following property.
+
+Choose finite nonempty sets $I_d$ of positive integers, with all the numbers $id$ for $d\in G$, $i\in I_d$ distinct. A set of positive lower density of spacings $m\ge1$, all multiples of $L$, works simultaneously for every array of bits $(w_{d,i})$. For each such $m$ and array there are arbitrarily late common origins $a\equiv r\pmod L$ with
+\[
+        S(a+imd,d,(j-i)m)=b_d(w_{d,j}-w_{d,i})
+               \qquad(d\in G,\ i,j\in I_d,\ i<j).
+\]
+The density may depend on the signing, $D$ and the chosen sets.
+\end{theorem}
+
+Take $p>4D$ and $I_d=\{1,1+p,\ldots,1+kp\}$ at every step.
+The slopes $id$ are distinct by reduction modulo $p$. Thus we can
+give each row any binary word of length $k+1$. The first reading is
+at $a+md$ and each block has $pm$ terms. For example the order
+$0,1,1,0,1$ gives consecutive sums $b_d,0,-b_d,b_d$. Every reading
+is present and the spacing within the row is always $d$.
+We can take $k$ arbitrarily large after fixing the steps. But the
+sum on any union of consecutive whole blocks is still in
+$\{0,b_d,-b_d\}$, no matter how many positive blocks we see.
+
+\begin{corollary}\label{regular}
+For integers $p>4D$ and $h\ge1$, at a positive lower density of
+spacings $m$ we may prescribe either sign of the lead $b_d$
+independently on $h$ blocks per row of length $(p-1)m$, with
+gaps of exactly $m$ readings. The same $m$ works for every
+prescription on all the steps. An intervening gap has sum zero if
+the neighbouring signs differ, and exactly the opposite lead if
+they agree.
+\end{corollary}
+\begin{proof}
+In row $d$ give the endpoints $ip+2,(i+1)p+1$ the values $0,1$
+for a positive block and $1,0$ for a negative one, $0\le i<h$.
+The slopes reduce modulo $p$ to $2d,d$, distinct across steps
+and endpoint types. Apply Theorem~\ref{grid} also to each gap.
+\end{proof}
+
+With all signs positive the retained lead is $hb_d$ and the
+intervening gaps return exactly $(h-1)b_d$. Their fraction of the
+span is $(h-1)/(hp-1)<1/p$. The finite argument of \cite{short}
+gives control of the total span. Here we give up that bound to
+have exact sums, equal lengths and a common origin.
+
+\section{Two levels on a common event}
+
+Mark every site by its residue modulo $L$. Take the compact
+two-sided subshift of limits of translates of the marked word
+about origins going to infinity. Use an ergodic invariant
+probability $\mu$ there, writing $T$ for the left shift, $U$ for
+composition with $T$, and $f$ for the sign at zero. Every point
+satisfies~\eqref{cap} at all integer starts by testing finite windows.
+
+We recall the second moment argument of \cite{intact}. Put
+$Q=\lfloor D/2\rfloor$, $l=\lfloor D/(100C)\rfloor$ and
+$d=D+Q+u-v$ for independent uniform $0\le u,v<Q$. By invariance,
+for $1\le j<l$ the average of $\int f U^{jd}f$ is bounded in
+modulus by $C^2j/Q^2$, by taking the product of two sums of
+length $Q$ and step $j$. Expanding the square gives
+\[
+  \E_{u,v}\left\|\sum_{i<l} U^{id}f\right\|_2^2
+                       \ge l-C^2l^3/Q^2\ge l/2.
+\]
+As each squared norm is at most $2C^2D$ and each step has
+probability at most $1/Q$, at least $c_CD$ steps have squared
+norm at least $l/4$.
+
+For each such step take $g_d$ to be the negative limsup of forward
+partial sums at step $d$ and subtract its conditional mean on the
+$T^d$-invariant factor. Then
+\[
+  U^d g_d-g_d=f,\qquad |g_d|\le2C\sqrt d,\qquad
+                      4\|g_d\|_2^2\ge l/4 .
+\]
+Indeed shifting deletes the first summand. Also $g_d$ modulo one
+is $T^d$-invariant, so the level set of values is finite up to null
+sets. To see this, the $T^d$-invariant functions in $L^2$ lie in
+the sum of the eigenspaces for the $d$th roots of unity. Each has
+dimension at most one by ergodicity, so this factor has at most
+$d$ atoms.
+
+Write $\mathcal Z$ for the factor generated by all the
+Host--Kra factors of $T$. We have
+\[
+                      \E[g_d\mid\mathcal Z]=0 .
+\]
+Indeed the spectrum of $f$ is singular continuous by the
+inverse-moment argument of \cite{dust}. Averaging squared geometric
+sums and using Fatou gives
+$\int\|qt\|_{\R/\Z}^{-2}\,d\sigma_f(t)\ll C^2q$ for all $q$.
+The singularity conclusion there applies and Dirichlet approximation
+excludes atoms. The measure $\sigma_f$ is
+$|e^{2\pi idt}-1|^2\sigma_{g_d}$, and the centring removed the
+mass of $\sigma_{g_d}$ at all zeros of this multiplier. Thus $g_d$
+also has singular continuous spectrum. Every ergodic nilsystem has
+only pure point and Lebesgue spectrum by Ackelsberg, Richter and
+Shalom \cite{ars}. The inverse limit description of Host and Kra
+\cite{hk} gives the asserted orthogonality.
+
+Write $p_{d,s}=\E[\ind_{g_d=s}\mid\mathcal Z]$ over the possible
+levels. For two independent draws from this conditional law,
+\[
+         \int\sum_{s,t}p_{d,s}p_{d,t}(s-t)^2=2\|g_d\|_2^2 .
+\]
+Since $|s-t|\le4C\sqrt d$, the event that two levels at distance
+at least $c_C\sqrt d$ both have positive conditional mass has
+measure at least $c_C$, decreasing this constant as needed.
+The level difference is integral there since $g_d$ modulo one
+is measurable on the rational eigenvalue factor inside $\mathcal Z$.
+
+Integrating the number of these events that occur, we can fix
+a set $G$ of at least $c_CD$ steps for which they occur together
+on a set of positive measure. By finite selection and then taking
+a sufficiently small threshold $\eta>0$, we get a common set
+$B\in\mathcal Z$ of positive measure on which, for every $d\in G$,
+two fixed levels $s_{d,0}<s_{d,1}$ at the stated distance have
+conditional probability at least $\eta$. Restrict $B$ further to
+one value $r$ of the clock, which is also measurable on $\mathcal Z$.
+Put $b_d=s_{d,1}-s_{d,0}$.
+
+\section{A common spacing}
+
+We give the detail that permits the spacing to work for all the
+prescriptions. For fixed distinct nonzero integers $a_1,\ldots,a_t$
+and real functions $|F_i|\le1$, replacing each $F_i$ by
+$\E[F_i\mid\mathcal Z]$ in
+\[
+        \int H\prod_{i=1}^t U^{a_i n}F_i\,d\mu,\qquad |H|\le1,
+\]
+changes the result by a sequence whose \emph{absolute value}
+has Ces\`aro mean zero. Here $H$ is fixed. To prove this, telescope
+the replacements. After rescaling, one distinguished function,
+say $F_1$, has all its Host--Kra seminorms zero. For arbitrary
+real weights $|c_n|\le1$ we show
+\[
+              \left\|N^{-1}\sum_{n=1}^N c_n
+                     \prod_{i=1}^t U^{a_i n} F_i\right\|_2=o(1).
+\]
+Taking $c_n$ equal to the sign of the corresponding integral
+then proves the assertion.
+
+Here are details of the induction. Write $u_s$ for the seminorm
+of order $s$, so $u_1(F)=|\int F|$ and
+\[
+  u_{s+1}(F)^{2^{s+1}}
+       =\lim_{M\to\infty} M^{-1}\sum_{h=1}^M
+                         u_s(F\,U^hF)^{2^s}.
+\]
+Use the Hilbert space van der Corput inequality on the displayed
+weighted average. For $t=1$ the limsup of its squared norm is
+bounded by a constant times the limsup of the averages of
+$|\int F_1 U^{a_1h}F_1|$, hence by a constant depending on $a_1$
+times $u_2(F_1)^2$. In using the recursion we may bound averages
+of nonnegative terms along multiples of $a$ by $|a|$ times the
+full average to $|a|M$, using invariance for negative shifts.
+
+For $t>1$, at each fixed difference $h$ put $G_i=F_i U^{a_i h}F_i$.
+Translate the integrand by $-a_t n$. The averaged inner product
+is now bounded by the norm of a weighted average with $t-1$
+functions $G_i$ and slopes $a_i-a_t$, by Cauchy--Schwarz against
+$G_t$. The weights are $c_{n+h}c_n$, with negligible end effects.
+By induction the limsup of this norm is
+$O_{a_1,\ldots,a_t}(u_t(G_1))$. Averaging over $h$, the recursion
+and the power mean inequality bound the original squared limsup by
+$O_{a_1,\ldots,a_t}(u_{t+1}(F_1)^2)$. This proves the quantitative
+induction, hence the replacement, by \cite[Lemma 4.3]{hk}.
+
+Use this with $H=\ind_B$, the distinct slopes $Lid$ and the level
+indicators for any given prescription. By the multiple recurrence
+theorem, a set of positive lower density of $n$ has
+\[
+             \mu\left(B\cap\bigcap_{d,i}T^{-Lidn}B\right)>\alpha
+\]
+for some $\alpha>0$. For clarity, this follows already from
+Szemer\'edi's theorem \cite{sz}. Take $J=\max_{d,i}Lid$ and
+a fixed $M$ large enough that every subset of $[0,M)$ of density
+at least $\mu(B)/2$ contains a progression of length $J+1$.
+For each $u\ge1$, a set of points of measure at least $\mu(B)/2$
+visits $B$ at that density among times $0,u,\ldots,(M-1)u$.
+By a union bound and invariance, for some $1\le v<M$ the full
+intersection at times $0,vu,\ldots,Jvu$ has measure at least
+$\mu(B)/(2M^2)$. Each $n=vu$ has at most $M$ such representations
+and $n\le Mu$, proving the claim.
+
+After replacement every prescribed integral is therefore at least
+$\alpha\eta^{\sum_d |I_d|}$ on that set. Discard a set of density
+zero for each of the finitely many prescriptions using the absolute
+mean estimate at half this threshold. For the remaining $n$ put
+$m=Ln$. All original integrals are positive. Telescoping the height
+identity gives the required sums almost surely on each corresponding
+event. They and the clock condition involve only finitely many
+sites, so by definition of the subshift they occur arbitrarily
+late in $x$. In particular the upper bound $b_d\le C\sqrt d$
+follows by using the two checkpoints $1,1+p$ in each row with
+bits $0,1$ and $p>4D$. This proves Theorem~\ref{grid}.
+
+The accompanying file \texttt{Clocks.lean} checks finite steps
+in the argument. The spectral and recurrence arguments remain
+written proofs. Whether any signing can satisfy~\eqref{cap}
+is open.
+
+\begin{thebibliography}{9}
+\bibitem{ars} Ethan Ackelsberg, Florian K. Richter and Or Shalom,
+\href{https://arxiv.org/abs/2307.07213}{On the maximal spectral type of nilsystems}.
+\bibitem{hk} Bernard Host and Bryna Kra,
+\href{https://annals.math.princeton.edu/2005/161-1/p08}{Nonconventional ergodic averages and nilmanifolds}.
+\bibitem{sz} Endre Szemer\'edi, On sets of integers containing no $k$ elements in arithmetic progression, Acta Arithmetica 27 (1975), 199--245.
+\bibitem{dust} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Dust.pdf}{Gaussian inputs with very thin spectra}, inverse-moment lemma.
+\bibitem{intact} Dev Pratap Singh,
+\href{Intact.pdf}{Prescribing the signs of many unaltered sums}.
+\bibitem{short} Dev Pratap Singh,
+\href{ShortGaps.pdf}{Prescribing long blocks while shortening the gaps}.
+\end{thebibliography}
+\end{document}

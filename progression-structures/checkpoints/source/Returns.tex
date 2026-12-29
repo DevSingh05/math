@@ -1,0 +1,609 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How often can a long sign block have a near copy?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Near copies and long lags]{How often can a long sign block have a near copy?}
+\author{Dev Pratap Singh}
+\date{29 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\begin{abstract}
+Suppose the lead on every progression of step $d$ is at most
+$C\sqrt d$. For any fixed positive advantage over guessing,
+a single length-$n$ guess succeeds at most $O(n^{1/2-\kappa})$
+times in any interval of $n$ starts. The saving $\kappa>0$
+depends on the advantage and on $C$. At almost every step of
+order $D$ every pair of distinct coordinates in a progression
+of length $D^{1+\kappa'}$ is close to independent under averaging
+over starts, for a prescribed fixed accuracy. Even a record of
+a small multiple of $\log D$ bits at one coordinate gives little
+help in guessing another. In a stationary law of zero entropy
+the revealed block can grow faster than $\log D$.
+We obtain the power savings by ruling out full branching on many
+scales in the inverse theorem for convolution of Pablo Shmerkin.
+The conclusions concern large correlations. They do not control
+the sum of many small correlations at the precision needed to
+resolve the unrestricted square-root question.
+\end{abstract}
+\maketitle
+
+\section{Large correlations are sparse}
+
+Let $x_0,\ldots,x_{N-1}$ be signs, extended by zero off the word,
+with $C\ge1$ fixed. Suppose
+\begin{equation}\label{cap}
+     \left|\sum_{j<l}x_{a+jd}\right|\le C\sqrt d
+\end{equation}
+on every internal progression of step $1\le d\le\sqrt N$.
+For each integer $h$ let
+\[
+  P_N(h)=\max_{J}\left|\sum_{i\in J}x_i x_{i+h}\right|
+\]
+where $J$ ranges over intervals of sites.
+\begin{theorem}\label{corr}
+For every $\eta>0$ there is $\kappa=\kappa(C,\eta)>0$ with
+\[
+       \#\{h:P_N(h)\ge\eta N\}\ll_{C,\eta} N^{1/2-\kappa}.
+\]
+The same bound holds with $x_i$ replaced in the first slot by
+any fixed complex template $(y_i)_{0\le i<N}$ extended by zero
+outside the word, with $\sum_{i=0}^{N-1}|y_i|^2\le N$.
+The bound is uniform in the template. The shifted slot still
+uses $x_{i+h}$.
+More generally, if the template may be chosen separately at
+each lag under the same norm bound from a \emph{fixed} $r$-dimensional complex subspace,
+the bound becomes $O_{C,\eta}(r^2 N^{1/2-\kappa})$.
+\end{theorem}
+
+The basic second-moment estimate $\sum_h P_N(h)^2\ll_C N^{5/2}$
+of \cite{masks} gives exponent $1/2$. The power saving here is
+for a fixed threshold. This distinction allows a consequence
+past linear length.
+
+\begin{corollary}\label{long}
+Given $0<\epsilon<1$ and $C$, some $\delta>0$ works as follows.
+For $D$ a sufficiently large integer take
+$M=\lfloor D^{1+\delta}\rfloor$ and $N=4DM$.
+Apart from $O_{C,\epsilon}(D^{1-\delta})$ steps $D\le d<2D$,
+the following holds simultaneously for all intervals $I$
+of $DM$ consecutive starts in $[0,2DM)$.
+If $a$ is uniform on $I$ then each two distinct entries of
+\[
+                x_a,\ x_{a+d},\ \ldots,\ x_{a+(M-1)d}
+\]
+have joint law within total variation distance $\epsilon$ of
+two independent fair signs.
+
+More generally assign each site $u$ an arbitrary label $L(u)$
+from at most $D^\delta$ possibilities, before choosing $d$.
+Outside another $O_{C,\epsilon}(D^{1-\delta})$ steps,
+for every such $I$ and every $i\ne j$ in $[0,M)$, the best
+guess for $x_{a+jd}$ given $L(a+id)$ succeeds with probability
+at most $1/2+\epsilon$. The guess may depend on $I,d,i,j$.
+For example the label may give the entire block of
+$\lfloor\delta\log_2 D\rfloor$ consecutive signs starting at
+$a+id$, with any fixed padding at the word boundary.
+
+For the pair statement one can in particular take
+$M=D\,g(D)$, rounded down, for a function $g(D)\to\infty$,
+and obtain vanishing error outside $o(D)$ steps.
+\end{corollary}
+
+\begin{proof}
+Each individual mean is $O(C/(DM))$ by step one.
+A pair with separation $ud$, $1\le u<M$, has absolute product
+mean at most $4P_N(ud)/N$. Fourier inversion on two signs bounds
+the total variation by half the sum of the absolute means and
+absolute product mean. Apply Theorem~\ref{corr} at
+$\eta=\epsilon/4$, taking $\kappa<1/4$. Each exceptional lag
+has $D^{o(1)}$ possible factorizations by the divisor bound.
+For the label conclusion take the subspace of all functions
+of $L$. If some guess reaches advantage $\epsilon$, a template
+in this space of modulus one gives correlation at least
+$2\epsilon DM$ on the shifted interval $I+id$ at lag
+$(j-i)d$. Theorem~\ref{corr} applies to these signed lags
+at the same threshold as before. Take $\delta=\kappa/2$. Then
+$2\delta+(2+\delta)(1/2-\kappa)<1-\delta$, giving both counts.
+For the last assertion take successive accuracies $1/j$ and
+use $M=jD$ for sufficiently large $D$ at each fixed $j$.
+The proof gives a vanishing exceptional fraction at each such
+$j$. Increase $j$ by diagonal selection.
+\end{proof}
+
+It is essential that \emph{pairs} are tested. If the original
+bound holds at all the tested steps, the variance of the sum of
+the $M$ signs is at most $2C^2D=o(M)$. Their full joint law
+cannot be close to that of independent signs. In fact the latter
+law gives the region of permitted sums probability $O_C(\sqrt{D/M})$,
+by the central binomial bound.
+
+\section{The frequency tests}
+
+Write $e(t)=\exp(2\pi i t)$, $\T=\R/\Z$ and let $\|t\|$ denote
+distance to the nearest integer. Put
+\[
+  X(t)=\sum_{i=0}^{N-1}x_i e(it),\qquad
+  d\mu(t)=\frac{|X(t)|^2}{N}\,dt.
+\]
+Thus $\mu$ is a probability. Only the following bounds will be needed.
+First
+\begin{equation}\label{cell}
+        \mu(I)\ll_C N^{-1/2}\qquad (|I|\le1/N).
+\end{equation}
+At one point of the arc choose $1\le d\le\sqrt N$ by Dirichlet
+approximation so that $\|dt\|\le3/\sqrt N$ on the arc.
+Multiply $X$ by the geometric sum at $dt$
+of length $l=\lfloor\sqrt N/32\rfloor$. It has modulus
+$\gg\sqrt N$ there. Its squared modulus integrates against $\mu$
+to at most $4C^2d$ by Parseval, since the coefficients of the
+product are clipped progression sums and $ld\le N$.
+This proves~\eqref{cell} for large $N$.
+
+For $0<\rho<1/16$, $s$ an integer with $0\le s\le\log_2 N$,
+and $U=2^{s/2}$ define
+\[
+       B_s=\{t:\exists d\in\N,\ 1\le d<\rho U,\quad
+                                         \|dt\|<\rho/U\}.
+\]
+Then
+\begin{equation}\label{cusp}
+                  \mu(B_s)\ll C^2\rho^4 .
+\end{equation}
+Indeed for one denominator repeat the geometric sum argument
+with $l=\lfloor U/(8\rho)\rfloor$.
+Its mass bound is $O(C^2 d\rho^2/U^2)$.
+Sum over $d<\rho U$.
+These are variants of the geometric sum tests used in
+\cite{count}, following the earlier approach of Cinna Davis.
+
+\section{What happens inside every interval}
+
+An interval of length $2^{-s}$ can start anywhere.
+Divide it repeatedly into equal halves. We call the resulting
+intervals descendants, always using half-open intervals.
+
+\begin{lemma}\label{one}
+There is an absolute $c>0$ such that for each fixed
+$0<\rho<1/16$ one can choose an integer $b\ge1$ with this property.
+For every $s\ge0$ and every interval $I$ of length $2^{-s}$,
+either $I\subseteq B_s$ or at least a proportion $p=c\rho^2$
+of its depth-$b$ descendants are contained in $B_{s+b}$.
+Here the sets are defined by the same formula at all scales.
+\end{lemma}
+\begin{proof}
+Lift $I$ to the real line, let $t_0$ be its centre and use
+$U=2^{s/2}$. Consider the determinant-one lattice of vectors
+\[
+                   (q/U,U(qt_0-a)),\qquad q,a\in\Z .
+\]
+If its shortest length is less than $\rho/2$, a shortest vector
+has $q\ne0$ since $U\ge1$. Make $q$ positive. For any $t\in I$,
+$U|qt-a|\le\rho/2+q/(2U)<\rho$, giving the first case.
+
+Otherwise this lattice has a fundamental parallelogram of diameter
+$O_\rho(1)$. Indeed a shortest nonzero vector is primitive and
+has bounded length by Dirichlet approximation at $t_0$ with
+denominator bound $\lfloor U\rfloor$. Complete it to a basis by
+B\'ezout, then shorten the component of the second vector along
+the first to at most half its length. The perpendicular component
+has length at most $2/\rho$ by the determinant.
+
+Write $U'=2^{b/2}U$, $R=\rho\,2^{b/2}$. Consider the rectangle
+\[
+        [R/2,3R/4]\times[-R/16,R/16].
+\]
+It contains $\gg R^2$ primitive lattice points for sufficiently
+large $b$ depending only on $\rho$, with an absolute lower
+constant. Indeed the point count in the rectangle divided by
+each integer $j\ge1$ differs from $R^2/(32j^2)$ by
+$O_\rho(1+R/j)$, by the area of the boundary strip of a
+fundamental parallelogram diameter. A nonprimitive point is a
+multiple by some $2\le j\le 2R/\rho$, by the shortest length bound.
+Subtract the estimates for all these $j$ from the count at $j=1$.
+The error $O_\rho(R\log(2R))$ is harmless since
+$\sum_{j\ge2}j^{-2}<1$.
+
+Each primitive point gives a distinct reduced rational $a/q$
+within $1/(8U^2)$ of $t_0$. They are separated by at least
+$1/(R^2 U^2)$. Each lies in a different depth-$b$ descendant,
+as these have length $1/(U')^2$. Throughout that descendant
+$\|qt\|\le q/(U')^2<\rho/U'$ and $q<\rho U'$.
+The proportion obtained is $\gg R^2/2^b=\rho^2$.
+\end{proof}
+
+\begin{lemma}\label{block}
+For sufficiently large $D$ depending only on $\rho,b$,
+among the $2^D$ descendants of any such $I$, all but at most
+$2^D\exp(-c_1 D)$ have the following property. They are
+contained in $B_{s+i}$ for at least $pD/16$ distinct indices
+$0\le i\le D$. Here $c_1>0$ depends only on $\rho,b$.
+\end{lemma}
+\begin{proof}
+Choose a uniform depth-$D$ descendant and expose the path to it.
+For a fixed residue $r\in[0,b)\cap\Z$, consider the
+$k=\lfloor(D-r)/b\rfloor$ successive transitions
+of length $b$ starting at depth $r$.
+Mark a transition if its source is contained in the corresponding
+$B$ or its destination is contained in the corresponding $B$.
+Given the source, the conditional probability of a mark is
+at least $p$ by Lemma~\ref{one}. For the number $Z$ of marks,
+iteration gives
+\[
+         \E e^{-Z}\le(1-p(1-e^{-1}))^k,\qquad
+         \PP\{Z<pk/2\}\le \exp(-(1/2-e^{-1})pk),
+\]
+where $\PP$ denotes probability. Take the union bound over the
+$b$ residues and use $k\ge D/(2b)$ for each.
+Every index can be used by at most two marks. Except on a set
+of exponentially small proportion there are at least $pD/8$
+different indices with the asserted containment.
+\end{proof}
+
+\section{A gain after adding independent frequencies}
+
+Fix $0<\epsilon<1/2$. Choose $\rho$ sufficiently small in terms
+of $C,\epsilon$ so that for every integer $m\le\log_2 N$,
+the set
+\[
+ E_m=\left\{t:\sum_{s=0}^m\mathbf1_{B_s}(t)
+                           \le p(m+1)/1000\right\}
+\]
+has $\mu$-mass at least $1-\epsilon$. This follows by~\eqref{cusp}
+and Markov since $p=c\rho^2$.
+
+We use the inverse theorem for $L^q$ norms of convolutions of
+Pablo Shmerkin \cite[Theorem 2.2]{sh}, with $q=2$.
+Here are the parts we need. For any $\delta>0$ and arbitrarily
+large lower cutoff for $D$, the theorem supplies a fixed $D$
+at least that large and a $\gamma>0$. Let $m=Dl$ with $l$ sufficiently
+large. Let $u,v$ be probabilities on
+$[0,1)\cap 2^{-m}\Z$ with
+\[
+         \|u*v\|_2\ge2^{-\gamma m}\|u\|_2 .
+\]
+Use counting norms and ordinary addition on the line.
+There are subsets $A$ and $B$ of the respective supports, with
+$v(B)\ge2^{-\delta m}$, and translates of $A$ and $B$ inside
+$[0,1)$, on which the following holds. In each translated tree
+with $l$ steps of $D$ dyadic levels, every occupied parent at
+a given step has the same number of occupied children.
+At each step either the second tree has just one child per parent
+or the first has at least $2^{(1-\delta)D}$ children per parent.
+The theorem also gives positive mass to $A$.
+
+Choose $\delta<1/16$ so small that $\delta\log 2<c_1/2$,
+and $D$ sufficiently large that Lemma~\ref{block} applies
+and $\exp(-c_1D/2)<1/2$. Take the $D$ supplied with this lower
+cutoff. Put $m=D\lfloor(\log_2 N)/D\rfloor$ and $Q=2^m$.
+Let $u$ be the discretization of $\mu|_{E_m}$ normalized to
+mass one, putting each cell's mass at its left endpoint.
+By~\eqref{cell} and $N/Q<2^D$,
+\[
+                  \|u\|_\infty\ll_{C,D} Q^{-1/2}.
+\]
+
+\begin{lemma}\label{flat}
+For $N$ sufficiently large one has
+$\|u*u\|_2< Q^{-\gamma}\|u\|_2$.
+\end{lemma}
+\begin{proof}
+Suppose the contrary and apply the inverse theorem with $v=u$.
+Then $\# B\gg_{C,D} Q^{1/2-\delta}$, so the second tree must
+branch at least $l/3$ times. Indeed each step can multiply the
+size by at most $2^D$. Follow a path down the first tree. Whenever a parent has at
+least $2^{(1-\delta)D}$ occupied children, choose an occupied
+child with the property of Lemma~\ref{block}. At other steps
+take any occupied child. This is possible since
+the number of failing children is strictly smaller.
+The dyadic tree is pulled back by the translation of $A$, so
+each parent is an interval of the right length and the relative
+subdivision is exact. In particular the final depth-$m$ interval
+is an original dyadic cell, by the grid translation in the
+inverse theorem. It has positive mass in $E_m$.
+Every point of this interval belongs to at least $pDl/96$
+distinct sets $B_s$, since at least $l/3$ blocks contribute and
+shared endpoints of index ranges are counted at most twice.
+This contradicts the definition of $E_m$.
+\end{proof}
+
+\begin{lemma}\label{fourier}
+Suppose $|\xi|\le\mu|_{E_m}$ for a complex measure $\xi$.
+Then
+\[
+                \sum_{|h|\le N}|\widehat\xi(h)|^4
+                     \ll_{C,D} N^{1/2-2\gamma}
+\]
+after decreasing $\gamma$ if necessary.
+\end{lemma}
+\begin{proof}
+Use $\widehat\xi(h)=\int e(-ht)\,d\xi(t)$ and majorize the sum
+by twice its Fej\'er weighted version at order $2N+1$.
+This is bounded by
+\[
+            O(N)\iint(1+N\|x-y\|)^{-2}\,d\lambda(x)d\lambda(y),
+           \qquad \lambda=\mu|_{E_m}*\mu|_{E_m},
+\]
+by the geometric sum formula applied to the kernel against
+$\xi*\xi$ and its conjugate. Reduce $u*u$ on the line modulo
+one and write $w_i$ for its masses at $i/Q$, $0\le i<Q$.
+Reduction adds at most two terms per site, hence
+$\sum w_i^2\le2\|u*u\|_2^2$.
+In $\lambda$ the points arising from a given pair of grid
+cells lie within $2/Q$ of the sum of their left endpoints.
+Since $N\ge Q$, the last integral is
+\[
+  \ll \sum_{i,j}w_iw_j
+         (1+\min(|i-j|,Q-|i-j|))^{-2}\ll\sum_i w_i^2 ,
+\]
+by Cauchy--Schwarz on each cyclic diagonal and summability.
+By Lemma~\ref{flat} and $\|u\|_2^2\le\|u\|_\infty$ this is
+$O_{C,D}(Q^{-1/2-2\gamma})$. Since $Q\asymp_D N$, we are done.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{corr}]
+Take $0<\eta\le1$. For a fixed $J$ consider the subspace in
+$L^2(\T,dt)$ spanned by the polynomials
+$\sum_{i\in J}\overline{y_i}e(it)$ as the template varies in
+the prescribed space. Write $P$ for orthogonal projection onto
+this subspace, which has dimension at most $r$. Put
+\[
+        f_h(t)=e(-ht)X(t)/\sqrt N,\qquad
+        v_h=\mathbf1_{E_m} f_h .
+\]
+If a template of norm at most $\sqrt N$ gives absolute
+correlation at least $\eta N/2$, Parseval gives
+$\|P f_h\|_2\ge\eta/2$. Choose $\sqrt\epsilon<\eta/4$,
+so that $\|P v_h\|_2\ge\eta/4$.
+
+Write $H\subset(-N,N)$ for these lags, restricted for now
+to lags of one sign, including zero. By Cauchy--Schwarz in the
+Hilbert--Schmidt inner product of $P$ and
+$\sum_{h\in H} v_h v_h^*$,
+\[
+  (\eta/4)^4 |H|^2
+   \le \left(\sum_{h\in H}\|P v_h\|_2^2\right)^2
+   \le r\sum_{h,k\in H}|\langle v_h,v_k\rangle|^2.
+\]
+These inner products are Fourier coefficients of $\mu|_{E_m}$
+at $h-k$ up to conjugation. By Cauchy--Schwarz again, with
+each difference occurring at most $|H|$ times, and
+Lemma~\ref{fourier},
+\[
+      \sum_{h,k\in H}|\langle v_h,v_k\rangle|^2
+            \ll_{C,\eta}|H|^{3/2} N^{1/4-\gamma}.
+\]
+Hence $|H|\ll_{C,\eta}r^2N^{1/2-2\gamma}$.
+To take the maximum over $J$, fix a grid of sites with spacing
+$\lfloor\eta^2 N/32\rfloor$, including the two ends, assuming
+$N$ sufficiently large. Rounding the endpoints changes a sum
+by at most $\eta N/4$ by Cauchy--Schwarz. There are only
+$O_\eta(1)$ rounded intervals. Use the union bound and
+decrease the exponent saving. Lags with $|h|\ge N$ contribute
+nothing.
+\end{proof}
+
+\section{Predicting blocks and signs}
+
+\begin{corollary}\label{words}
+Suppose $x$ is an infinite signing satisfying~\eqref{cap} at
+all steps. Fix $0<\rho<1/2$. In any $n$ consecutive starts,
+a length-$n$ word can agree in at least $(1/2+\rho)n$ sites
+at only $O_{C,\rho}(n^{1/2-\kappa})$ starts, for some
+$\kappa>0$ depending only on $C,\rho$.
+In particular at least $\gg_{C,\rho} n^{1/2+\kappa}$ guesses
+are needed to cover half the starts with this accuracy.
+The same assertions hold for a finite signing containing
+the windows and obeying~\eqref{cap} through step $\sqrt{2n}$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{corr} to the $2n-1$ sites of the experiment
+with the guess padded by zeros and $\eta=\rho$. A successful
+guess has correlation at least $2\rho n$, which proves the
+claim. Summing over guesses gives the covering bound.
+
+There is also a geometric argument using only the original
+autocorrelation statement at $\eta=\rho^2$. Treat the $n$-windows and the guess as unit
+vectors after division by $\sqrt n$. Every successful vector has
+inner product at least $2\rho$ with the guess. In a maximal
+subcollection with pairwise inner products at most $2\rho^2$,
+the squared norm of the sum of $r$ vectors lies between
+$4r^2\rho^2$ and $r+2r(r-1)\rho^2$. Thus $r\le1/(2\rho^2)$.
+Every other success has inner product greater than $2\rho^2$
+with a member of this list. The difference of starts is an
+exceptional lag by taking the earlier window as the interval in
+Theorem~\ref{corr}. This gives the same conclusion, up to the choice of exponent.
+\end{proof}
+
+The power saving in this corollary concerns a fixed nonzero error
+tolerance. Under the stronger assumption that the cap holds at
+\emph{all} steps, exact matches obey the direct bound
+$O_C(n^{1/3})$ per word. Indeed overlapping equal windows
+with gap $d<n$ yield an internal run of $\lfloor n/d\rfloor$
+equal signs of step $d$, forcing $d\gg_C n^{2/3}$. That argument is not robust under
+a fixed proportion of errors.
+
+Here is a second consequence for a stationary process of signs $Z$
+under the mean-square version of the cap,
+\begin{equation}\label{ms}
+     \E\left|\sum_{j<l}Z_{jd}\right|^2\le C^2d
+                               \qquad(d,l\ge1).
+\end{equation}
+Write $U$ for composition with the shift and $f=Z_0$.
+We can work on any stationary extension of the process.
+For any fixed rank-$r$ orthogonal projection $P$ on $L^2$,
+\begin{equation}\label{unit}
+       \#\{h\in I:\|P U^h f\|_2\ge\eta\}
+           \ll_{C,\eta} r^2 N^{1/2-\kappa}
+\end{equation}
+on any interval $I$ of $N$ integers. Indeed the coordinate
+spectral probability satisfies~\eqref{cell} and~\eqref{cusp}
+at every scale by the same geometric sums, now using~\eqref{ms}
+with no clipping. Apply the preceding Hilbert--Schmidt argument
+to $v_h=U^h \mathbf1_{E_m}(U)f$, where the indicator denotes
+spectral projection. Differences have modulus below $N$
+regardless of the location of $I$. In particular $P$ can
+represent conditioning on any one record with $r$ possible
+states, such as a finite past. The record must be chosen
+before the lag.
+
+\subsection*{Slow word growth and zero entropy}
+
+For an infinite signing let $p(k)$ count the distinct length-$k$
+blocks in it. If $\log p(k)=o(k)$, the local block revealed in
+Corollary~\ref{long} can have length $k(D)$ with
+$k(D)/\log D\to\infty$. Indeed $p(\lfloor A\log D\rfloor)\le
+D^\delta$ eventually for each fixed $A$, so take $A$ tending
+to infinity sufficiently slowly. Labels may use sites past the
+end of the experiment. If $p(k)\ll k^b$ with $b>0$, one may
+even reveal $\lfloor D^{\delta/(2b)}\rfloor$ signs. The same
+conclusion holds for blocks ending at the labelled site wherever
+such blocks are defined.
+
+The stationary conclusion needs only an entropy bound. This
+allows many more different blocks if most have negligible mass.
+
+\begin{corollary}\label{zero}
+Suppose~\eqref{ms} holds and $Z$ has entropy rate zero.
+For each fixed $0<\epsilon<1/2$ there are $\delta>0$ and a length
+$k(D)$ with $k(D)/\log D\to\infty$ such that, except for
+$O_{C,\epsilon}(D^{1-\delta})$ steps $D\le d<2D$, the following
+holds for every $i\ne j$ in $[0,D^{1+\delta})$.
+After seeing
+\[
+             Z_{id-k(D)+1},\ldots,Z_{id}
+\]
+the optimal chance of correctly guessing $Z_{jd}$ is at most
+$1/2+\epsilon$. The length may depend on the law.
+\end{corollary}
+\begin{proof}
+By stationarity take the revealed block to end at zero, with
+target lag $h=(j-i)d$. Write $H(k)$ for the Shannon entropy
+of $k$ successive signs. Since $H(k)/k\to0$, the same diagonal
+choice as above allows $k(D)/\log D\to\infty$ with
+$H(k(D))=o(\log D)$.
+Fix $\delta=\kappa/2$ as in the proof of
+Corollary~\ref{long}, now using~\eqref{unit} at threshold
+$\eta=\epsilon$. Merge all words of probability less than
+$D^{-\delta}/2$ into one symbol. The merged probability is at
+most $H(k(D))/\log(2D^\delta)=o(1)$ by the entropy formula.
+The resulting label has at most $3D^\delta$ values.
+If the original success exceeds $1/2+\epsilon$, the label
+still permits success above $1/2+\epsilon/2$ for large $D$.
+The conditional mean of $Z_h$ on this label then has $L^1$
+norm above $\epsilon$, hence $L^2$ norm above $\epsilon$.
+Apply~\eqref{unit} with conditioning on the label and
+$|h|\le 2D^{2+\delta}$. Counting factorizations as before gives
+the asserted exceptional set.
+\end{proof}
+
+Zero entropy implies that the entire past determines the next
+sign. Corollary~\ref{zero} limits the range of a finite record
+on the same process. In particular, one may use a block
+stretching further back than any fixed multiple of $\log D$,
+and still obtain little help for every other coordinate on
+most of these long progressions.
+
+\begin{corollary}\label{observer}
+Let $Y$ be an ergodic distal observer with rational eigenvalues
+in any stationary joining with $Z$, as defined in \cite{matches}.
+For any fixed $\eta>0$ the lags $h$ in any interval of length $N$
+where the observer, also told $Z_0$, can guess $Z_h$ with
+success at least $1/2+\eta$ number at most
+$O_{C,\eta,Z}(N^{1/2-\kappa})$ for some
+$\kappa=\kappa(C,\eta)>0$, uniformly over such observers and
+joinings.
+\end{corollary}
+\begin{proof}
+By \cite[Theorem 1]{matches} the best advantage equals
+$\E|\E[f U^h f\mid K]|/2$, where $K$ denotes the periodic
+factor of $Y$. The inner conditional expectations can be
+approximated in $L^1$, uniformly over $h$, by functions on
+one fixed finite cyclic factor of $K$.
+
+Indeed the spectrum of $f$ is carried by countably many transversals
+for rational translations by \cite[Theorem 2]{rational} and
+the inverse-moment estimate from~\eqref{ms}.
+Remove from each transversal the rational translates of all
+preceding ones. The union of the remainders is a single
+transversal $E$ for $\Q/\Z$ and its rational translates cover
+the spectral measure.
+Approximate $f$ by a finite sum $f'$ of its projections onto
+distinct translates of $E$. Then
+$\E[f'\overline{U^h f'}\mid K]$ has clock frequencies only among
+the differences of those finitely many shifts, since multiplying
+by a clock character translates spectral support by its frequency.
+Let $q$ be a common denominator for the shifts, and $K_q$ the
+factor generated by the characters of $K$ whose orders divide
+$q$. The last conditional expectation is $K_q$-measurable.
+By ergodicity $L^2(K_q)$ has dimension at most $q$. By
+Cauchy--Schwarz the approximation cost is at most
+$2\|f-f'\|_2$ uniformly in $h$ and the joining. The choice
+of $q$ can thus be made using only the law of $Z$ and the
+desired accuracy.
+
+Take the approximation error below $\eta/4$, so conditioning
+on $K_q$ instead costs at most $\eta/2$ by contraction.
+At each exceptional lag, the resulting finite conditional
+expectation has $L^1$ norm at least $\eta$. Multiplication by
+the sign $f$ is unitary, so the orthogonal projection $P$ onto
+$f L^2(K_q)$ satisfies
+\[
+   \|P U^h f\|_2=\|\E[f U^h f\mid K_q]\|_2\ge\eta .
+\]
+Applying~\eqref{unit} gives $O_{C,\eta}(q^2N^{1/2-\kappa})$,
+as required.
+\end{proof}
+
+These arguments do not bound the cumulative effect of correlations
+smaller than the fixed threshold. In particular, an imbalance of
+order $1/M$ in typical pair products can matter for a sum of $M$
+signs. The unrestricted square-root problem remains open.
+
+\paragraph{Formal checks.}
+The accompanying \texttt{Returns.lean} checks finite estimates
+for the two lattice cases, the conditional mark bound, the choice
+and count of occupied descendants, the cyclic convolution bounds,
+the projection count, the exponent comparison and the packing
+argument. The inverse theorem, measure theory and complete proof
+are outside these checks.
+
+\begin{thebibliography}{9}
+\bibitem{sh} Pablo Shmerkin,
+\href{https://arxiv.org/abs/1907.07121}{\emph{$L^q$ dimensions of self-similar measures, and applications: a survey}}, Theorem 2.2.
+\bibitem{masks} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/long-rows/Masks.pdf}{Growing patterns along arithmetic progressions}.
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy}, Section 19, and the earlier
+\href{https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/finite/}{finite-word work of Cinna Davis}.
+\bibitem{matches} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/cubes/Matches.pdf}{What can predict whether two signs agree?}
+\bibitem{rational} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}{All prime dilations of a square-root word}.
+\end{thebibliography}
+\end{document}

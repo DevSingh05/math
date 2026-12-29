@@ -3553,7 +3553,7 @@
     "scope": "partial",
     "result": "partial",
     "outcome": "Partial result",
-    "extent": "Every full-dimensional hull of five points admits a strict passage at 1 + 10^(-43). The sharp minimum remains open.",
+    "extent": "Every full-dimensional hull of five points admits a strict passage at 1 + 10^(-28). The sharp minimum remains open.",
     "lean": "stated",
     "method": "formal",
     "verification": "Formal proof",
@@ -3565,7 +3565,7 @@
       "Analysis"
     ],
     "origin": "Paper",
-    "teaser": "Can one pair of views work for every shape in a box? The largest remaining box from the previous search admits nine pieces. On three of them the two sight lines follow the shape.",
+    "teaser": "How much extra room survives when five vertices almost collapse to a plane or a line? A better estimate for a single chord increases the uniform guarantee.",
     "related": [
       "tetrahedron-nieuwland"
     ],
@@ -3574,7 +3574,14 @@
     "supplements": 1,
     "credit": "",
     "evidence": [
-      "The two replays leave 116,374,987 boxes containing 0.17050730% of the original raw grid. These percentages count lattice points, including impossible shapes.",
+      "The improvement from 10^(-43) to 10^(-28) concerns the guaranteed excess over one. The ratio is 10^15. The uniform proof does not rely on a global covering of the grid.",
+      "The projection lemma gives excess greater than δ²/1360 for at most four active points under its stated hypotheses. The seven candidate adjustments avoid at most six chords. The normalized hull in the difficult case contains a ball of radius 1/934.",
+      "The planar width estimate uses 0.9510566. A rational pentagon rules out 0.9510565 in this test. A relative slab thickness at most 0.04169 gives a passage number of at least 1.0073.",
+      "For the stated equilateral family and its perturbations, a minimizer with pole heights in [1,1.1177] and offsets at most 0.18 must have both model offsets below 0.055. The asymmetric construction gives 2509/2491 before perturbation.",
+      "Two solids differing only in two longitudinal coordinates admit separate views at 1.00722384 in the prescribed triangle. No shared vertical row works at 0.77, even up to sign. Both facts persist on the specified nearby boxes.",
+      "The v12 search removed 46.37582% of the incoming raw grid tuples and closed 12,946,905 entire parents. It left 327,545,164 smaller boxes containing 0.09143314% of the original raw grid. Lean checks 54 real examples. The complete counts come from an external integer replay.",
+      "In v11, 919 pieces covered all 128 largest v10 boxes. Both views varied on 167 pieces. The exact roll test for a triangular opening uses at most 60 directions per handedness for each fixed moving plane.",
+      "The two v11 replays leave 116,374,987 boxes containing 0.17050730% of the original raw grid. These percentages count lattice points, including impossible shapes.",
       "For one five-vertex example the best end-on fit in the specified triangle is exactly √(535508500000 / 645552792369), about 0.9107880049. Its full passage number is at least 1.00722384.",
       "The second integer pass removed 16.79712% of its own input. In the independent geometric bound, a transverse diameter at most 0.0178278 guarantees a passage number of at least 1.007224 when the solid has diameter one.",
       "On every real point of each of the 128 boxes, the passage number is at least 1.00722384. The largest box needs only nine pieces in this proof. Neighboring pieces include the shared face.",
@@ -3607,8 +3614,8 @@
       "The capped tetrahedron keeps the regular value for 1/3 < b ≤ 251/750. Every square-base pyramid, including arbitrary apex offsets, has passage number at least 1.00723."
     ],
     "case": null,
-    "lean_link": "https://github.com/DevSingh05/math/blob/c54727d8cee566282cbb0d3937cf18e478852ecc/five-vertex-nieuwland/v11/Lean/UniformBound.lean",
-    "lean_scope": "Lean verifies attainment, the uniform bound, local rigidity, the certificate equivalences single_iff and uniform_iff, the transverse diameter inequality, all 128 listed boxes, the frozen-view obstructions and selected projection certificates. The project has 891 modules. The larger search counts come from separate integer replay. The sharp minimum remains open.",
+    "lean_link": "https://github.com/DevSingh05/math/blob/125631ed8670656bd6c0a457f95113de75eda76e/five-vertex-nieuwland/v12/Lean/Uniform12.lean",
+    "lean_scope": "Lean checks the new universal lower bound and strict passage in the original matrix definition, the width and displaced-pole estimates, the two-solid obstruction, and 54 projection examples. It also checks the earlier attainment, local rigidity and certificate equivalences single_iff and uniform_iff, and the 128 version 10 boxes. The 923 modules are independent of the larger grid counts, which use external integer replay. The sharp comparison remains open.",
     "overlap": "Bence Hervay proposed the triangular bipyramid and proved its fixed-solid value. Tom Murphy VII and the Noperts contributors supplied the qualitative passage theorem.",
     "series": null,
     "tracked_bound": {
@@ -3616,8 +3623,8 @@
       "label": "Uniform excess",
       "symbol": "c",
       "direction": "lower",
-      "formula": "\\nu(K)>1+c,\\quad c=10^{-43}",
-      "explanation": "Bound unchanged. The new estimates apply to 128 complete regions and to shapes with small transverse diameter. The uniform excess remains 10^(-43)."
+      "formula": "\\nu(K)>1+c,\\quad c=10^{-28}",
+      "explanation": "The new uniform excess is 10^(-28), up from 10^(-43). A stronger chord estimate and a larger guaranteed interior ball improve both geometric cases. The sharp bound remains open."
     },
     "bound_versions": [
       {
@@ -3785,6 +3792,21 @@
           "Verification": "https://github.com/DevSingh05/math/blob/c54727d8cee566282cbb0d3937cf18e478852ecc/five-vertex-nieuwland/v11/Verification.txt"
         },
         "source": "https://github.com/DevSingh05/math/blob/c54727d8cee566282cbb0d3937cf18e478852ecc/five-vertex-nieuwland/v11/README.md"
+      },
+      {
+        "edition": "v12",
+        "date": "2026-12-29",
+        "pin": "125631ed8670656bd6c0a457f95113de75eda76e",
+        "value": "1e-28",
+        "previous": "1e-43",
+        "change": "Improved bound",
+        "pdf": "https://github.com/DevSingh05/math/blob/125631ed8670656bd6c0a457f95113de75eda76e/five-vertex-nieuwland/v12/Global-five.pdf",
+        "detail": "The guaranteed excess grows from 10^(-43) to 10^(-28). Lean checks the strict passage, the chord estimate and an exclusion for displaced poles. An integer replay removed 46.37582% of the incoming tuples. The sharp minimum remains open",
+        "links": {
+          "Lean proof": "https://github.com/DevSingh05/math/blob/125631ed8670656bd6c0a457f95113de75eda76e/five-vertex-nieuwland/v12/Lean/Uniform12.lean",
+          "Verification": "https://github.com/DevSingh05/math/blob/125631ed8670656bd6c0a457f95113de75eda76e/five-vertex-nieuwland/v12/Verification.txt"
+        },
+        "source": "https://github.com/DevSingh05/math/blob/125631ed8670656bd6c0a457f95113de75eda76e/five-vertex-nieuwland/v12/README.md"
       }
     ]
   },

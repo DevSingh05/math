@@ -1,5 +1,10 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<p><strong>All common lengths on three letters.</strong> Replace each letter by a word of the same length. If every letter eventually produces all three, the resulting colourings have unbounded discrepancy ratios even when the final colour strings for the letters differ in length. For arbitrary colourings the question remains open.</p>
+<div class="row"><a href="note/zero-entropy/index.html">Two exact heights and the three-letter result</a><span>Seven papers</span></div>
+<div class="row"><a href="#exact-heights">Try a row with six consecutive blocks</a><span>Interactive</span></div>
+<div class="row"><a href="note/zero-entropy/verification/index.html">What the proofs cover</a><span>66 Lean checks</span></div>
+<div class="row"><a href="../progression-discrepancy/index.html#proof-margin">How the multiplier reached 1.25805</a><span>Sixth edition</span></div>
 <p><strong>What if we read exactly as many signs as the step?</strong> In a colouring with exponentially many different blocks, some start gives a lead of at least a constant times √(d log log d) outside a set of steps of logarithmic density zero. For arbitrary colourings a different proof forces unbounded ratios if some readings may move one place. The original square-root question remains open.</p>
 <div class="row"><a href="note/xor/whole/walk/index.html">How long must the pattern be?</a><span>Nine papers</span></div>
 <div class="row"><a href="#unit-moves">Try the same row with and without one-site moves</a><span>Interactive</span></div>
@@ -39,6 +44,71 @@
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Runs.pdf">Choosing a finite list of scales before seeing the signs</a><span>PDF · 3 pp.</span></div>
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Eight.pdf">Rules of size at most eight with one shorter image</a><span>PDF · 6 pp.</span></div>
 </section>
+<section id="exact-heights" aria-labelledby="ck-title">
+<style>
+#exact-heights{font:16px/1.53 var(--sans,system-ui);background:#f0f5fa;border:1px solid #c6d6e6;border-radius:14px;margin:32px 0;padding:clamp(13px,3.4vw,28px);color:#193551}
+#exact-heights h2{font-size:clamp(23px,4vw,30px);line-height:1.17;margin:0 0 14px}
+#exact-heights p{font:inherit;margin:12px 0}
+#exact-heights .ck-plot{border-radius:12px;background:white;padding:6px 0 9px;margin:16px 0}
+#exact-heights svg{display:block;width:100%;height:auto}
+#exact-heights .ck-controls{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:0 2px}
+#exact-heights button{min-width:0;min-height:44px;border:1px solid #8ea3ba;border-radius:8px;color:#1d3c58;background:white;padding:0 1px;font:600 clamp(11px,2.9vw,15px)/1.25 var(--sans,system-ui);cursor:pointer}
+#exact-heights button[aria-pressed=true]{background:#204f79;color:white}
+#exact-heights button:focus-visible{outline:3px solid #ce550c;outline-offset:1px}
+#exact-heights .ck-score{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0;text-align:center;background:#dfeaf4;padding:12px 0;border-radius:9px;font-size:14px}
+#exact-heights output{display:block;font:600 22px/1.4 var(--mono,monospace)}
+#exact-heights #ck-reset{padding:0 14px}
+#exact-heights .ck-detail{font-size:14px}
+</style>
+<h2 id="ck-title">Can three gains add up to one?</h2>
+<p>Imagine a running score that visits two levels, one unit apart. Count every reading. Each block scores the change from one checkpoint to the next. Change any checkpoint to see what happens to the two blocks beside it.</p>
+<div class="ck-plot">
+<svg viewBox="0 0 700 228" role="img" aria-label="Scores between seven checkpoints">
+<path d="M50 42H650 M50 170H650" fill="none" stroke="#d3dfe9" stroke-width="3"/>
+<g id="ck-ink"></g>
+</svg>
+<div class="ck-controls" role="group" aria-label="Change a checkpoint"></div>
+</div>
+<div class="ck-score" role="status">
+<div>Gains<output id="ck-up">+3</output></div>
+<div>Losses<output id="ck-down">−2</output></div>
+<div>Whole row<output id="ck-net">+1</output></div>
+</div>
+<button type="button" id="ck-reset">Reset example</button>
+<p class="ck-detail">The dotted lines connect the scores we know. Inside a block the score may rise and fall many times. In the theorem one unit is an integer lead comparable to the square root of the step. The theorem assumes a uniform square-root bound. It tells us what any colouring obeying that bound would have to do.</p>
+<p><a href="note/zero-entropy/index.html">Read the argument and the result for three letters</a></p>
+<script>
+(function(){
+ const area=document.querySelector('#exact-heights'), find=k=>area.querySelector('#ck-'+k);
+ const base=[0,1,0,1,1,0,1], fmt=x=>x>0?'+'+x:x<0?'−'+(-x):'0';
+ let levels=base.slice();
+ const keys=base.map((x,i)=>{
+  const b=document.createElement('button');b.type='button';
+  b.setAttribute('aria-label','Checkpoint '+(i+1)+' high');
+  b.onclick=()=>{levels[i]=1-levels[i];paint()};
+  area.querySelector('.ck-controls').appendChild(b);return b;
+ });
+ function paint(){
+  let ink='', up=0, down=0;
+  levels.forEach((x,i)=>{
+    const a=50+100*i, y=170-128*x;
+    keys[i].textContent=x?'High':'Low';keys[i].setAttribute('aria-pressed',String(!!x));
+    if(i){
+      const d=x-levels[i-1], color=d>0?'#08614a':d<0?'#a63f27':'#445972';
+      up+=Math.max(0,d);down+=Math.min(0,d);
+      ink+='<path d="M'+(a-100)+' '+(170-128*levels[i-1])+' L'+a+' '+y+'" stroke="'+color+'" stroke-width="4" stroke-dasharray="6 5"/>';
+      ink+='<text x="'+(a-50)+'" y="219" fill="'+color+'" text-anchor="middle" font-size="34" font-weight="600">'+fmt(d)+'</text>';
+    }
+    ink+='<circle cx="'+a+'" cy="'+y+'" r="12" fill="#204f79" stroke="white" stroke-width="3"/>';
+  });
+  find('ink').innerHTML=ink;
+  find('up').value=fmt(up);find('down').value=fmt(down);find('net').value=fmt(up+down);
+ }
+ find('reset').onclick=()=>{levels=base.slice();paint()};paint();
+})();
+</script>
+</section>
+
 <section id="experiment" class="pairing-lab">
 <style>
 .pairing-lab{margin:36px 0 26px;padding:clamp(14px,4vw,31px);background:#fff7f8;color:#271a22;border:1px solid #f2d5df;border-radius:18px;font-variant-numeric:tabular-nums}

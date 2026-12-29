@@ -138,6 +138,11 @@ def render_note(r, source, rev, page, route):
                 '<p><strong>Long rows.</strong> <a href="long-rows/README.md">How long must the pattern be?</a> The positive-entropy bound now uses exactly as many terms as the step. A separate proof allows a sparse set of one-site moves.</p>'))
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>29 December.</strong> <a href="checkpoints/README.md">Two exact heights on an ordinary progression</a> includes the proof for every common replacement length on three letters. The <a href="https://devsingh05.github.io/math/results/progression-discrepancy/read/#statement-8">sixth edition</a> raises the general multiplier to 1.25805.</p>'))
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Advancing the start.</strong> <a href="advances/README.md">Can a large lead keep growing on one progression?</a> The five new papers include a prime-step estimate for three-letter substitutions with irrational growth.</p>'))
+        if src == 'progression-structures/checkpoints/README.md':
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Further results.</strong> <a href="../advances/README.md">Advancing an intact progression</a> gives a streak of two-point gains and the result for irrational growth on three letters.</p>'))
         if src in ('progression-structures/long-rows/README.md', 'progression-structures/rigidity/README.md'):
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>Later results.</strong> <a href="../checkpoints/README.md">Exact heights and equal gaps</a> gives seven further papers and links to the improved general multiplier of 1.25805.</p>'))
@@ -227,6 +232,10 @@ def render_note(r, source, rev, page, route):
                     dest = main + 'zero-entropy/'
                 if target == 'progression-structures/checkpoints/Checks.md':
                     dest = main + 'zero-entropy/verification/'
+                if target == 'progression-structures/advances/README.md':
+                    dest = main + 'zero-entropy/window/'
+                if target == 'progression-structures/advances/Checks.md':
+                    dest = main + 'zero-entropy/window/verification/'
                 if routes.setdefault(dest, target) != target:
                     raise ValueError(f'Route collision for {dest}')
                 if target not in done:

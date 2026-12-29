@@ -1,5 +1,9 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<p><strong>Can a large lead keep growing?</strong> Move the start one reading forward and keep the same step and length. Under a square-root bound, arbitrarily long streaks of two-point gains must occur. The missing estimate is how fast the streak grows with the step.</p>
+<div class="row"><a href="note/zero-entropy/window/index.html">Intact progressions and irrational growth on three letters</a><span>Five papers</span></div>
+<div class="row"><a href="#advance-row">Slide a window of 16 readings</a><span>Interactive</span></div>
+<div class="row"><a href="note/zero-entropy/window/verification/index.html">Scope and reproduction</a><span>101 Lean checks</span></div>
 <p><strong>All common lengths on three letters.</strong> Replace each letter by a word of the same length. If every letter eventually produces all three, the resulting colourings have unbounded discrepancy ratios even when the final colour strings for the letters differ in length. For arbitrary colourings the question remains open.</p>
 <div class="row"><a href="note/zero-entropy/index.html">Two exact heights and the three-letter result</a><span>Seven papers</span></div>
 <div class="row"><a href="#exact-heights">Try a row with six consecutive blocks</a><span>Interactive</span></div>
@@ -44,6 +48,90 @@
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Runs.pdf">Choosing a finite list of scales before seeing the signs</a><span>PDF · 3 pp.</span></div>
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Eight.pdf">Rules of size at most eight with one shorter image</a><span>PDF · 6 pp.</span></div>
 </section>
+<section id="advance-row" aria-labelledby="ar-title">
+<style>
+#advance-row{font:16px/1.55 var(--sans,system-ui);background:#f7f4ed;border:1px solid #ddd5c4;color:#2b342e;padding:clamp(14px,3.3vw,28px);border-radius:15px;margin:28px 0}
+#advance-row h2{margin:0 0 12px;font-size:clamp(23px,4vw,32px);line-height:1.18}
+#advance-row p{font:inherit;margin:12px 0}
+#advance-row .ar-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#advance-row button{background:#fff;color:#183c34;border:1px solid #9cafab;border-radius:9px;padding:9px 13px;font:600 15px/1.3 var(--sans,system-ui);min-height:44px;cursor:pointer}
+#advance-row button[aria-pressed=true],#advance-row #ar-more{color:white;background:#135c4c;border-color:#135c4c}
+#advance-row button:disabled{opacity:.55;cursor:default}
+#advance-row button:focus-visible{outline:3px solid #914531;outline-offset:2px}
+#advance-row .ar-dots{display:flex;gap:2px;align-items:center;padding:10px 0;position:relative;margin-top:18px;isolation:isolate}
+#advance-row .ar-dots span{height:clamp(21px,5vw,38px);min-width:0;flex:1;display:grid;place-items:center;font:700 clamp(11px,2vw,18px)/1 var(--mono,monospace);color:#fff;opacity:.36;border-radius:5px}
+#advance-row .ar-dots span.on{opacity:1}
+#advance-row .ar-dots .pos{background:#b33d39}
+#advance-row .ar-dots .neg{background:#22588a}
+#advance-row #ar-box{position:absolute;border:2px solid #125545;top:1px;bottom:1px;background:#e2efe9;z-index:-1;border-radius:9px;box-sizing:border-box}
+#advance-row .ar-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;padding:14px 1px;background:white;font-size:14px;border:1px solid #e3ded0;border-radius:9px}
+#advance-row output{display:block;font:600 clamp(19px,4vw,24px)/1.3 var(--mono,monospace)}
+#advance-row .ar-note{font-size:14px;line-height:1.5}
+#advance-row #ar-step{font-size:15px;margin:6px 0 15px}
+#advance-row #ar-back{padding-inline:12px}
+#advance-row .ar-controls label{font-weight:600}
+</style>
+<h2 id="ar-title">Move the start. Keep every gap.</h2>
+<p>Read every 16th integer. The green frame marks the readings that count. Red adds one point and blue takes one away. Move the frame forward one reading at a time.</p>
+<div class="ar-controls" role="group" aria-label="Choose number of readings">
+<strong>Length</strong>
+<button type="button" data-terms="16" aria-pressed="true">16</button>
+<button type="button" data-terms="17" aria-pressed="false">17</button>
+<button type="button" data-terms="18" aria-pressed="false">18</button>
+</div>
+<div class="ar-dots" id="ar-strip" role="img" aria-label="Progression with step 16">
+<div id="ar-box"></div>
+</div>
+<p id="ar-step"></p>
+<div class="ar-stats" role="status">
+<div>Start<output id="ar-place">0</output></div>
+<div>Lead<output id="ar-lead">+6</output></div>
+<div>Lead / √16<output id="ar-ratio">1.50</output></div>
+</div>
+<div class="ar-controls">
+<button type="button" id="ar-back">Back</button>
+<button type="button" id="ar-more">Advance +16</button>
+<button type="button" id="ar-reset">Reset</button>
+</div>
+<p id="ar-explain"></p>
+<p class="ar-note">This example uses a hand-picked row. The proof shows that if a colouring kept every lead within a fixed multiple of the square root of the step, it would have to contain arbitrarily long streaks of two-point gains. How long those streaks are compared with the square root is the open question. <a href="note/zero-entropy/window/index.html">Read the five papers</a>.</p>
+<script>
+(function(){
+ const part=document.querySelector('#advance-row'), q=k=>part.querySelector('#ar-'+k);
+ const signs=Array.from({length:22},(_,i)=>i<4||i===9?-1:1);
+ const dots=signs.map((x,i)=>{
+   const node=document.createElement('span');node.className=x>0?'pos':'neg';
+   node.title='Site '+(i*16)+(x>0?' · Red':' · Blue');
+   node.textContent=x>0?'+':'−';q('strip').appendChild(node);return node;
+ });
+ const sizes=Array.from(part.querySelectorAll('[data-terms]'));
+ let n=16,t=0;
+ function position(){
+   const a=dots[t],b=dots[t+n-1];
+   q('box').style.left=(a.offsetLeft-3)+'px';
+   q('box').style.width=(b.offsetLeft+b.offsetWidth-a.offsetLeft+6)+'px';
+ }
+ function draw(){
+   dots.forEach((node,i)=>node.classList.toggle('on',i>=t&&i<t+n));
+   sizes.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.terms===n)));
+   const score=signs.slice(t,t+n).reduce((a,x)=>a+x,0);
+   const red=(n+score)/2, blue=n-red;
+   q('place').value=t*16;q('lead').value='+'+score;q('ratio').value=(score/4).toFixed(2);
+   q('back').disabled=t===0;q('more').disabled=t===4;
+   q('step').textContent='Sites '+t*16+' to '+(t+n-1)*16+' in steps of 16 · '+red+' red, '+blue+' blue';
+   q('strip').setAttribute('aria-label',q('step').textContent);
+   q('explain').textContent=t===0?'Each advance drops a blue and adds a red. Try all three lengths from the same start.':'Blue at '+(t-1)*16+' left. Red at '+(t+n-1)*16+' joined. The lead has grown by '+(2*t)+' points in '+t+(t===1?' advance.':' advances.');
+   position();
+ }
+ q('back').onclick=()=>{t=Math.max(0,t-1);draw()};
+ q('more').onclick=()=>{t=Math.min(4,t+1);draw()};
+ q('reset').onclick=()=>{t=0;n=16;draw()};
+ sizes.forEach(b=>b.onclick=()=>{n=+b.dataset.terms;draw()});
+ draw();new ResizeObserver(position).observe(q('strip'));
+})();
+</script>
+</section>
+
 <section id="exact-heights" aria-labelledby="ck-title">
 <style>
 #exact-heights{font:16px/1.53 var(--sans,system-ui);background:#f0f5fa;border:1px solid #c6d6e6;border-radius:14px;margin:32px 0;padding:clamp(13px,3.4vw,28px);color:#193551}

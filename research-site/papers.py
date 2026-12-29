@@ -51,7 +51,7 @@ PAPERS = {
     'cheeger-nonagon': ('67', 'The constant-width nonagon is a saddle for the Cheeger constant', '28 December 2026', 'Geometry'),
     SPECTRUM: ('66', 'The first binary Reed–Muller weight congruent to two modulo four above five halves of the minimum', '28 December 2026', 'Combinatorics'),
     COVERING: ('65', 'Generalized covering radii of Reed–Muller codes at constant rate', '28 December 2026', 'Combinatorics'),
-    INTERPOLATION: ('62', 'Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients', '28 December 2026', 'Combinatorics'),
+    INTERPOLATION: ('62', 'Sharp density thresholds for Boolean interpolation with arbitrary lower coefficients', '29 December 2026', 'Combinatorics'),
     PROGRESSION: ('64', 'A lower bound for arithmetic progression discrepancy at large steps', '29 December 2026', 'Combinatorics'),
     JACOBI: ('63', 'A sharp index bound for signed Jacobi sums', '28 December 2026', 'Number theory'),
     NIEUWLAND: ('61', 'The minimum Nieuwland number among tetrahedra', '28 December 2026', 'Geometry'),
@@ -382,7 +382,7 @@ class Edition:
         tex = re.sub(r'\\(ref|eqref)\{([^}]+)\}',self.reference,tex)
         tex = re.sub(r'\\cite(?:\[([^\]]*)\])?\{([^}]+)\}',self.cite,tex)
         tex = re.sub(r'\{\\rm\s+([^{}]+)\}',r'{\\mathrm{\1}}',tex)
-        if self.slug == INTERPOLATION and self.source.parent.name in ('v13', 'v14', 'v15', 'v16', 'v17', 'v18'):
+        if self.slug == INTERPOLATION and self.source.parent.name in ('v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19'):
             # The extra TeX column spacing has no MathML equivalent here.
             tex = tex.replace(r'{c|rr@{\qquad}c|rr}', '{c|rrc|rr}')
         result = pandoc(macros+'\n\n'+tex)
@@ -431,7 +431,7 @@ class Edition:
             numbers = doc.xpath('.//div[@class="numbers"]/a/@id')
             ordinary = [f'eq-{i}' for i in range(1, equations+1)]
             ranks = [f'eq-R{i}' for i in range(1, tagged+1)]
-            if self.slug == INTERPOLATION and self.source.parent.name in ('v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18'):
+            if self.slug == INTERPOLATION and self.source.parent.name in ('v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19'):
                 # Section 7 resumes the ordinary numbering after (R1) to (R8).
                 assert (equations, tagged) == (10, 8)
                 assert numbers == ordinary[:6] + ranks + ordinary[6:]

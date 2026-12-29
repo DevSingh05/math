@@ -1,5 +1,9 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<p><strong>All sixteen signs become independent and fair.</strong> The earlier proof left one possible dependence on a random four-dimensional binary cube. The new proof rules it out and covers every fixed number of directions. A second argument gives the fair frequencies of each fixed pattern on ordinary progressions for almost all tested steps.</p>
+<div class="row"><a href="note/xor/whole/index.html">What was hiding in the sixteenth sign?</a><span>Ten papers</span></div>
+<div class="row"><a href="#last-corner">How fifteen fair signs can give away the last one</a><span>Try the experiment</span></div>
+<div class="row"><a href="note/xor/whole/verification/index.html">Proofs and the exact pattern counts</a><span>75 Lean checks</span></div>
 <p><strong>Let every pair of digits vote.</strong> Even after seeing the whole word, the best quadratic rule on its binary positions gets only half the signs right in the limit under the square-root bound. A separate argument rules out building the signs from a bounded number of shorter words at several growth rates in a common base.</p>
 <div class="row"><a href="note/xor/index.html">What can the digits tell us about the signs?</a><span>Nine papers</span></div>
 <div class="row"><a href="#digit-vote">Try every quadratic rule on 32 signs</a><span>Interactive</span></div>
@@ -129,6 +133,101 @@
 })();
 </script>
 </section>
+<section class="pairing-lab" id="last-corner" aria-labelledby="corner-heading">
+<style>
+#last-corner .lc-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:16px 0}
+#last-corner .lc-board button,#last-corner .lc-last{background:white;color:#392531;border:1px solid #d6b8c6;border-radius:9px;padding:4px 0;min-width:0;font:600 20px/1.2 var(--mono);text-align:center;min-height:50px}
+#last-corner .lc-board small{display:block;font:12px/1.4 var(--mono);color:#775762}
+#last-corner .lc-board button:hover{background:#ffe4ec}
+#last-corner .lc-last{background:#8d1244;color:white;border-color:#8d1244}
+#last-corner .lc-last small{color:#ffe9f1}
+#last-corner .lc-tool{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}
+#last-corner .lc-tool button[aria-pressed=true]{background:#84103d;color:white;border-color:#84103d}
+#last-corner .lc-read{margin-top:22px;border-top:1px solid #dfc4ce;padding-top:18px}
+#last-corner h3{font:650 21px/1.2 var(--sans);margin:2px 0 8px}
+#last-corner .lc-explain{font:14px/1.5 var(--sans);color:#673f52}
+#last-corner .lc-track{height:13px;background:#ecdce2;border-radius:5px}
+#last-corner .lc-track div{height:100%;background:#197465;border-radius:5px}
+#last-corner .lc-track .lc-dark{background:#a51350}
+#last-corner .lc-quantity{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;font:15px/1.3 var(--sans);margin:16px 0 6px}
+#last-corner .lc-quantity strong{font:600 16px/1.2 var(--mono)}
+#last-corner input{margin:5px 0 0;width:100%;accent-color:#851342}
+#last-corner .lc-limits{display:flex;font:13px var(--mono);justify-content:space-between;margin-top:2px}
+#last-corner .lc-note{padding:10px 14px;background:white;border:1px solid #efd2de;border-radius:9px}
+@media(max-width:480px){#last-corner .lc-board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<h2 id="corner-heading">Can fifteen fair signs give away the last one?</h2>
+<p>Choose the first fifteen signs freely. The highlighted sign keeps the number of minuses even. Flip any sign and see which other one must change.</p>
+<div class="lc-board" id="lc-board" role="group" aria-label="Choose fifteen signs. The sixteenth is fixed by parity."></div>
+<div class="lc-tool"><button type="button" id="lc-toss">Toss fifteen coins</button><button type="button" id="lc-reset">Reset</button></div>
+<p class="lc-explain" aria-live="polite" id="lc-result"></p>
+<p>Even with fair independent coins in the first fifteen slots, only half of all sixteen-sign patterns can appear. The new proof rules out this hidden dependence for a random binary cube in a sufficiently long word under the square-root bound.</p>
+<div class="lc-read">
+<h3>Measuring the gap from fair coins</h3>
+<p>Here are two actual sign rules on binary positions. Split the digits into groups of three or four. Each group votes minus if all its bits are on, and plus otherwise. Multiply the votes.</p>
+<p class="lc-explain">Read sixteen signs by choosing a random starting bit string and four random strings to toggle, using all sixteen combinations. The bars show total variation distance from independent fair signs. Zero means the laws agree.</p>
+<div class="lc-tool" role="group" aria-label="Size of digit groups">
+<button type="button" aria-pressed="true" data-r="3">Groups of three</button>
+<button type="button" aria-pressed="false" data-r="4">Groups of four</button>
+</div>
+<label class="lc-quantity" for="lc-scale">Number of groups <strong id="lc-groups">32</strong></label>
+<input id="lc-scale" min="0" max="7" step="1" value="5" type="range">
+<div class="lc-limits"><span>1</span><span>128</span></div>
+<div aria-live="polite">
+<div class="lc-quantity">First fifteen signs <strong id="lc-fifteen"></strong></div>
+<div class="lc-track"><div id="lc-fifteen-bar"></div></div>
+<div class="lc-quantity">All sixteen signs <strong id="lc-sixteen"></strong></div>
+<div class="lc-track"><div class="lc-dark" id="lc-sixteen-bar"></div></div>
+<p class="lc-note" id="lc-answer"></p>
+</div>
+<p class="lc-explain">The values come from an exact count and are rounded for display. Both example rules eventually violate the progression bound at step one. <a href="note/xor/whole/index.html">Read the proof and the limitations</a>.</p>
+</div>
+<script>
+(function(){
+ const root=document.getElementById('last-corner');
+ const el=k=>root.querySelector('#lc-'+k);
+ let bits=0x3215;
+ const signs=Array.from({length:15},(_,i)=>{
+    const b=document.createElement('button');b.type='button';
+    b.addEventListener('click',()=>{bits^=1<<i;draw()});
+    el('board').append(b);return b;
+ });
+ const end=document.createElement('div');end.className='lc-last';el('board').append(end);
+ function draw(){
+    let count=0;
+    signs.forEach((b,i)=>{
+      const minus=(bits>>i)&1;count+=minus;
+      b.innerHTML='<small>'+(i+1)+'</small>'+(minus?'−':'+');
+      b.setAttribute('aria-label','Sign '+(i+1)+', '+(minus?'minus':'plus')+'. Flip sign');
+    });
+    end.innerHTML='<small>16</small>'+(count%2?'−':'+');
+    el('result').textContent='Minus signs among the first fifteen — '+count+'. Sign 16 must be '+(count%2?'minus.':'plus.');
+ }
+ el('toss').addEventListener('click',()=>{bits=Math.floor(Math.random()*32768);draw()});
+ el('reset').addEventListener('click',()=>{bits=0x3215;draw()});
+ const data={"3": [[0.991088867188, 0.995544433594, 0.0], [0.79576575011, 0.845494143665, 0.0], [0.498804342085, 0.652715965963, 0.0], [0.15919010121, 0.505649792999, 0.0], [0.0148511275425, 0.5, 0.0], [0.000147310105165, 0.5, 0.0], [1.47960653792e-08, 0.5, 0.0], [1.49302504878e-16, 0.5, 0.0]], "4": [[0.991604804993, 0.995343208313, 0.3076171875], [0.921540378717, 0.938325667179, 0.425977706909], [0.77947312232, 0.801776441952, 0.489041400251], [0.505804850185, 0.524983837679, 0.499759818183], [0.179609643095, 0.190037474464, 0.499999884625], [0.0218901842024, 0.0220427206621, 0.5], [0.000305283940256, 0.000305313601498, 0.5], [5.93224925037e-08, 5.93224936237e-08, 0.5]]};
+ let mode=3;
+ const buttons=Array.from(root.querySelectorAll('button[data-r]'));
+ function update(){
+   const j=Number(el('scale').value),groups=2**j,values=data[mode][j];
+   el('groups').textContent=groups;
+   el('scale').setAttribute('aria-valuetext',groups+' groups');
+   for(let i=0;i<2;i++){
+     const k=['fifteen','sixteen'][i],x=values[i];
+     el(k+'-bar').style.width=(100*x)+'%';
+     el(k).textContent=x<0.0000005?'below 0.000001':x.toFixed(6);
+   }
+   el('answer').textContent=mode===3?
+    'The total number of minuses is always even. However many groups you add, the distance for all sixteen stays at least 0.5.':
+    'The chance of an odd number of minuses is '+(100*values[2]).toFixed(4)+'% at this setting. Both distances tend to zero as the number of groups increases.';
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.r)===mode)));
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{mode=Number(b.dataset.r);update()}));
+ el('scale').addEventListener('input',update);draw();update();
+})();
+</script>
+</section>
+
 <section class="pairing-lab" id="digit-vote" aria-labelledby="digit-head">
 <style>
 #digit-vote .dv-samples{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}

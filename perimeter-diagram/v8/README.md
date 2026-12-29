@@ -1,0 +1,109 @@
+# The perimeter, diameter and inradius diagram for planar convex bodies
+
+Dev Pratap Singh · Eighth edition · 29 December 2026
+
+[Paper](Perimeter.pdf) · [LaTeX](Perimeter.tex) · [Edition history](https://devsingh05.github.io/math/results/perimeter-diagram/#history)
+
+## Two perimeter problems
+
+Theorem 1.1 determines the full interval of perimeters of planar convex bodies at fixed diameter and inradius. A circular slice and an isosceles triangle first tie at an inradius strictly between $0.263555$ and $0.263556$ when the diameter is one.
+
+For the second problem, fix diameter one and circumradius $R$. The centers of disks of radius $t$ contained in a body form its inner parallel body. How large can its perimeter be? Write $N(R,t)$ for the answer.
+
+## What changed in this edition
+
+Write $d=1-2t$ and $U=t+d/\sqrt3$. For $0<t<1/2$ the equilateral cutoff is
+
+$$
+\rho=\sqrt{(1-t)^2-d^2/4}-\frac{d}{2\sqrt3}.
+$$
+
+**Theorem 23.1** gives the exact maximum for $U<R\le\rho$. Its cut angle runs all the way to $\pi/6$, extending the explicit all-depth interval $c\le1/5$ of the seventh edition. In the open interval there are nine boundary arcs. At the right endpoint only three remain. Corollary 24.2 rules out a return to equilateral contacts before the Jung radius.
+
+**Theorem 25.1** gives the complete order for every $0<t\le17/50$. Up to $U$ the inner body has constant width. Next comes the clipped equilateral model. From $\rho$ onward the three prescribed disks alone suffice. The first two rows of Proposition 24.1 have two and then one diametral corner chords in their interiors. The last row has two unit outer chords, with three at the Jung radius. The proof bounds the perimeter lost by trimming the longest corner chord. The depth $17/50$ is a sufficient bound.
+
+**Theorem 26.1** answers a separate question at every positive depth with $1/2<R\le1/\sqrt3$ and $t<1-R$. A common maximizer of inner area and perimeter exists exactly in the following cases.
+
+- At $R=\rho$ through depth $t_c$.
+- At $R=R_0(t)$ through depth $t_L$.
+- Throughout $R\ge R_{\rm end}(t)$.
+
+Proposition 24.1 defines the two larger radii. The [inner area paper](https://devsingh05.github.io/math/results/sharp-inner-area/) gives $0.19828820<t_c<0.19828821$ and $0.26018692<t_L<0.26018693$. At each listed parameter every perimeter maximizer also maximizes area.
+
+## A finite selection rule for every depth
+
+Corollary 17.2 gives all values and equality cases. At $t\ge 1-R$ every admissible body gives zero. Before extinction the diameter bound $\pi(1-2t)$ is attained precisely in the range
+
+$$
+R\le t+(1-2t)/\sqrt3 .
+$$
+
+In the remaining range every maximizer touches its circumcircle in exactly three points. The seventh edition determines the inner body from a winning triple.
+
+- **Theorem 16.1** proves uniqueness for each winning triple. Divide inner lengths by $1-2t$. The body is the intersection of three prescribed disks of radius $B=(1-t)/(1-2t)$ and three unit disks centered at the opposite support points. Its boundary has at most nine circular arcs. The bound is sharp.
+- **Theorem 17.1** gives tests for candidate configurations and a finite rule for selecting all winners. Each connected component of the candidate set at fixed inputs gives one perimeter value. The comparison decides ties for algebraic inputs. For any fixed rational depth the winning relation in the strict range is semialgebraic.
+- **Theorem 18.1** gives an explicit interval next to constant width for every positive depth. At $R=27/50$ and $t=1/4$ it gives a nine-arc optimizer and the rigorous enclosure
+
+$$
+1.57024074057462 < N(27/50,1/4) < 1.57024074057463.
+$$
+
+The selection rule is a mathematical algorithm. Its general cell decomposition may be expensive. The code here checks individual parts of the argument. It does not implement a general-purpose solver or enumerate a short list of phase boundaries at arbitrary depth.
+
+**Correction.** The abstracts of editions three through six and the summaries in editions three and four miscounted the arcs of the clipped equilateral model. Its six disks contribute nine boundary arcs on the open clipped interval. The perimeter formula in Theorem 10.1 is unchanged. The asymmetric model of Section 11 has six arcs.
+
+## The complete order near depth one half
+
+Set $e=\sqrt{1/2-t}$, $R=1/2+e^2(1-2r)$ and $k=r/e$. Theorem 22.1 gives an explicit classification for every $0<r<1/2$ simultaneously once $e$ is sufficiently small and positive. It removes the gaps left by the earlier formulas. There are two ties between nonisometric contact triples in the strict range.
+
+The four-arc and six-arc families are separated by a five-arc family. In order of increasing $k$, the thresholds are
+
+$$
+\kappa_-(e)=8-232e+O(e^2),\qquad
+\kappa_+(e)=8-136e+O(e^2).
+$$
+
+Each change is a merger of arcs. Neither gives two distinct winning triples. The interval between them has width $96e+O(e^2)$ in $k$. For fixed $2<k<8$, Theorem 19.1 also gives a fourth-degree expansion of $N/(2e^2)$ with error $O_k(e^5)$. The sixth edition gave an error of order $e^3$ on the same approximation.
+
+The smallness threshold is existential. A short explicit phase diagram for the entire parameter plane remains open.
+
+## Checks
+
+Use Python 3.10 or later with assertions enabled. The last two scripts require SymPy and were tested with version 1.14.0.
+
+    python3 Short.py
+    python3 Lower.py
+    python3 Sign.py
+    python3 Angles.py
+    python3 Example.py
+    python3 Near.py
+    python3 Gaps.py
+    python3 Chords.py
+    python3 Four.py
+    python3 Bridge.py
+
+[Short](Short.py) and [Lower](Lower.py) use integer interval tests. [Sign](Sign.py) checks the correction polynomial. [Angles](Angles.py) compares angle sums for rational rays and rational $B$ by counting turns exactly. [Example](Example.py) verifies the enclosure above by rational bounds. [Four](Four.py) and [Bridge](Bridge.py) check series coefficients in Sections 19 and 21.
+
+[Near](Near.py) expands the angular separation polynomial. [Gaps](Gaps.py) checks 64 bounds on the angular cost and 6,399 terminal boxes for short gaps. [Chords](Chords.py) verifies the seven depth intervals by rational bounds on square roots.
+
+From [the tested Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a), use Lean 4.37.0 with local paths.
+
+    lake env lean -DwarningAsError=true /path/to/Variance.lean
+    lake env lean -DwarningAsError=true /path/to/Selection.lean
+    lake env lean -DwarningAsError=true /path/to/Arcs.lean
+    lake env lean -DwarningAsError=true /path/to/Correction.lean
+    lake env lean -DwarningAsError=true /path/to/Thin.lean
+    lake env lean -DwarningAsError=true /path/to/Pin.lean
+    lake env lean -DwarningAsError=true /path/to/Band.lean
+    lake env lean -DwarningAsError=true /path/to/Thresholds.lean
+    lake env lean -DwarningAsError=true /path/to/Bonus.lean
+
+The earlier files check [variance](Variance.lean), [selection estimates](Selection.lean), [arc comparisons](Arcs.lean), [correction signs](Correction.lean), [thin-body algebra](Thin.lean) and [distance estimates](Pin.lean). [Band](Band.lean) checks margins, the chord sum and strict loss from the stated hypotheses. [Thresholds](Thresholds.lean) checks the transition polynomial, the quadratic maximum and coefficient identities. [Bonus](Bonus.lean) checks the strengthened chord sum and the strict comparison from the scaled test estimates. The geometric reduction, multiplier arguments, finite selection procedure, analytic expansions and complete theorems remain outside Lean.
+
+Separate AI reviews examined the mathematics and priority. No journal peer review is recorded.
+
+## Earlier sources
+
+[First](https://github.com/DevSingh05/math/tree/b5c5e3573fabcd653da00737233089b3c06f4df0/perimeter-diagram) · [Second](https://github.com/DevSingh05/math/tree/ecf08cef2d1ee2a45c7b9d71aad816eb8a9e3671/perimeter-diagram/v2) · [Third](https://github.com/DevSingh05/math/tree/bb03f39463b0e1638a2f8c6aba50bfa2dc0bcd18/perimeter-diagram/v3) · [Fourth](https://github.com/DevSingh05/math/tree/b795c16c694f457f7f6038450fc0f4e5abb08069/perimeter-diagram/v4) · [Fifth](https://github.com/DevSingh05/math/tree/d18f2cc8643c2b7d3d4db97bb56e6a6d6cc18f54/perimeter-diagram/v5) · [Sixth](https://github.com/DevSingh05/math/tree/33ccf1bdbcd298691c1411514d43ec496345bbd8/perimeter-diagram/v6) · [Seventh](https://github.com/DevSingh05/math/tree/90a954b804c1b0a24f8c89bc05b518bd9988fd31/perimeter-diagram/v7)
+
+[File checksums](SHA256SUMS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

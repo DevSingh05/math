@@ -1,0 +1,782 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array,microtype,xcolor,needspace}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=24.8mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={One ramified prime in cyclic extensions of 2-power degree}]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.7pt plus .5pt minus .6pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ch}{\operatorname{Hom}_{\rm cont}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[One ramified prime]{One ramified prime in cyclic extensions\\ of 2-power degree}
+\author{Dev Pratap Singh}
+\date{29 December 2026}
+\subjclass[2020]{Primary 11G05. Secondary 11R34, 11G40}
+\keywords{Elliptic curves, Selmer groups, Tate--Shafarevich groups, spin of prime ideals}
+\newcommand{\rk}{\operatorname{rank}}
+\begin{document}
+\begin{abstract}
+We construct a sequence of geometrically distinct elliptic curves
+over $\Q$ with the same cyclic cubic $2$-division field. With at
+most one exception, each fixed curve has the following property.
+For every power $q>1$ of two and every finite set of places, a set
+of rational primes of positive upper density gives cyclic fields of
+degree $q$ and prime conductor split at the prescribed places, with
+rank zero and full $2$-primary Tate--Shafarevich group
+$(\mathbf Z/q\mathbf Z)^2$ with trivial action. The proof compares
+two curves at the same prime. Three auxiliary primes of multiplicative
+reduction change the contribution of cubic spin by one while allowing
+complete splitting of the required torsion. A single Chebotarev class
+then suffices for the comparison. On a specified common splitting
+set, two twist Selmer dimensions differ with relative natural density
+$15/32$. After finitely many deletions, every finite list of curves
+admits simultaneous realization in the same fields.
+\end{abstract}
+\maketitle
+
+\section{The one-prime question}
+
+Fix a power $q=2^k$, $k\ge1$. If $\ell\equiv1\bmod q$ is prime, let
+$L_{\ell,q}$ be the unique subfield of $\Q(\zeta_\ell)$ of degree $q$.
+Its only ramified prime is $\ell$. Given an elliptic curve $E/\Q$,
+write $\Sel_n(E/K)$ for the Selmer group for $[n]$ over a number field
+$K$, and $\Sh(E/K)$ for the Tate--Shafarevich group.
+For a finite set $S$ of rational places, let $\Sigma(E,S)$ be its
+union with the bad primes of $E$, $2$ and infinity. Upper density
+of a set of rational primes means the limsup of its counting function
+divided by $\pi(X)$ as $X$ tends to infinity.
+
+\begin{theorem}\label{main}
+There is a sequence of elliptic curves over $\Q$ with pairwise distinct
+$j$-invariants, each satisfying
+\begin{equation}\label{base}
+ \Q(E[2])=\Q(\zeta_7+\zeta_7^{-1}),\qquad \Sel_2(E/\Q)=0 .
+\end{equation}
+With at most one exception, each member $E$ has the following property
+simultaneously for all $q$ and $S$. For a set of primes $\ell$ of
+positive upper density, $L_{\ell,q}$ splits completely at $\Sigma(E,S)$
+and
+\begin{equation}\label{goal}
+ \rk_\Z E(L_{\ell,q})=0,\qquad
+ \Sh(E/L_{\ell,q})[2^\infty]\simeq(\Z/q\Z)^2
+\end{equation}
+with trivial Galois action. The same conclusion holds for every
+$d\mid q$ in place of $q$ at these primes.
+\end{theorem}
+
+We give a construction and exhibit two curves of which at least one
+has the stated property. The argument leaves open which member, if any, is exceptional. It does
+not give a natural density for an individual curve. The prime set
+may depend on $E,q,S$. Corollary~\ref{joint} treats several curves at once.
+
+Here is a version with several ramified primes. A support consists of
+distinct primes $\ell_1,\ldots,\ell_m$ with prescribed ramification
+indices $e_1,\ldots,e_m$. We consider cyclic degree-$q$ fields unramified
+at all other finite places and split at $\Sigma(E,S)$.
+
+\begin{corollary}\label{extra}
+For every nonexceptional curve in Theorem~\ref{main} as obtained
+below, take $e_1=q$ and $1<e_i<q$ dividing $q$ for $2\le i\le m$.
+Put $B=\bigoplus_i\Z/e_i\Z$. There are infinitely many pairwise
+disjoint supports with exactly $\prod_{i=2}^m\varphi(e_i)$ such fields
+on each. For every one of these fields $L$ and its subfield $L_d$
+of each degree $d\mid q$,
+\begin{equation}\label{tower}
+ \rk_\Z E(L_d)=0,\qquad
+ \Sh(E/L_d)[2^\infty]\simeq (q/d)B\oplus(q/d)B
+\end{equation}
+with trivial action. Under the hypotheses of \eqref{base} and the
+specified splitting, $m$ ramified places are necessary to realize
+$B\oplus B$ with rank zero and trivial action.
+\end{corollary}
+
+The earlier general construction \cite[Theorem 1 and Proposition 2]{PS}
+uses at most $m+1$ places when exactly one factor of $B$ has order $q$.
+The equality criterion \cite[Theorem 1]{SS} reduces the question at
+$m$ places to a quadratic twist. Over $\Q$, \cite[Theorem 3]{SS}
+treats $q=2$ and the mixed quartic case $q=4$, $m\ge2$, for a broader
+class of curves. Its one-prime quartic example has conductor $19993$.
+
+Friedlander, Iwaniec, Mazur and Rubin \cite[Theorems 1.1, 1.2 and
+10.1]{FIMR} relate cubic spin to quadratic twists and obtain spin
+cancellation in fixed ray classes. Already for $q=4$, splitting
+at $2$ asks that $2$ be a fourth power modulo $\ell$. Together with
+$\ell\equiv1\bmod4$ this amounts to complete splitting in
+$\Q(i,\sqrt[4]{2})$. That field remains nonabelian after compositing
+with the cubic field, by coprimality of degrees. We avoid a spin
+estimate with this extra splitting condition by computing two twist
+Selmer groups at the same prime. Our correction at three bad primes
+allows the two answers to be interchanged relative to one another.
+
+\subsection{The twist condition}
+
+Call a prime $\ell$ admissible for $(E,q,S)$ if it is outside
+$\Sigma(E,S)$, is $1$ modulo $2q$, splits in $\Q(E[4q])$ and
+every finite prime in $\Sigma(E,S)$ is a $q$th power modulo $\ell$.
+These conditions imply the required splitting in $L_{\ell,q}$.
+Write $E^{(\ell)}$ for the quadratic twist by $\ell$. We prove a
+stronger statement for the constructed sequence. Apart from at most
+one curve, for every $q,S$ and each $a\in\{0,1\}$ the admissible primes
+satisfying
+\begin{equation}\label{bit}
+             \dim_{\F_2}\Sel_2(E^{(\ell)}/\Q)=2a
+\end{equation}
+have positive upper density. Only $a=0$ is needed for
+Theorem~\ref{main}. The stronger torsion condition in admissibility
+keeps the same definition at every degree.
+
+We recall the argument from \cite[Lemmas 4 and 5, Theorem 1]{SS}
+in the form needed here. Assume \eqref{base} and admissibility.
+Put $V=E[2]$. In the base Selmer conditions for $V$ omit the
+condition at $\ell$. An element of the resulting group is determined
+by its value on a generator of the pro-$2$ tame inertia quotient
+at $\ell$, since zero inertia gives the ordinary Kummer condition
+of unramifiedness and the base group vanishes. We shall exhibit a
+class $c_y$ with each possible value $y\in V$. Choose an arithmetic
+Frobenius lift $F$ at $\ell$ fixing $\sqrt\ell$. Then
+\begin{equation}\label{test}
+  \Sel_2(E^{(\ell)}/\Q)\simeq
+                \ker\bigl(y\longmapsto c_y(F)\bigr).
+\end{equation}
+Indeed the twist gives the same conditions away from $\ell$ by
+splitting at $\Sigma(E,S)$ and good reduction elsewhere. At $\ell$
+the local image is given by the classes $\chi_\ell\otimes y$ where
+$\chi_\ell$ is the character of $\Q(\sqrt\ell)$. Taking a half of $y$
+in the locally split $E[4]$ computes these Kummer classes on the
+twist. They have distinct inertia values and exhaust the local image,
+which has order four by local reduction to a finite quotient at odd
+residue characteristic. Their values on $F$ vanish.
+
+If \eqref{test} vanishes, the hypotheses of \cite[Theorem 1]{SS}
+hold for $L_{\ell,q}$. The full torsion $E[q]$ splits at $\ell$, the
+prime is totally ramified, and the quadratic subfield is
+$\Q(\sqrt\ell)$. This proves \eqref{goal} including its assertion at
+the lower layers once the stronger statement is proved.
+
+\section{Three auxiliary primes}
+
+Put $T=\Q(\theta)$ with $\theta=\zeta_7+\zeta_7^{-1}$ and let $\rho$
+generate $\Gal(T/\Q)$. We use
+\[
+    f(X)=X^3+X^2-2X-1,\qquad
+    f(\theta)=0,\qquad \mathcal O_T=\Z[\theta].
+\]
+The discriminant is $49$ and the Minkowski bound $14/9$ gives class
+number one. Every totally positive unit is a square. Indeed the
+signatures of the three conjugates of $\theta$ and of $-1$ generate
+all signatures, which exhaust the units modulo squares by the unit
+theorem. The primes $2,3$ are inert and $7$ is totally ramified.
+
+We use additive quadratic residue symbols $[z/\mathfrak p]\in\F_2$,
+zero for a square, at odd primes where $z$ is a unit. For a specified
+generator in the denominator we mean its prime ideal. For coprime
+totally positive prime elements congruent to $1$ modulo $8$ the
+symbols are symmetric by Hilbert reciprocity.
+
+\begin{lemma}\label{aux}
+Outside any prescribed finite set there exist three distinct rational
+primes $w_i$ and totally positive prime elements
+$\alpha_i\equiv1\bmod168$ of norm $w_i$, for $1\le i\le3$, such that
+\begin{equation}\label{alpha}
+ \alpha=\prod_{i=1}^3\alpha_i=A+B\theta,\qquad
+ A\equiv1,\quad B\equiv0\pmod {168}.
+\end{equation}
+With $\delta_i=w_i/\alpha_i$ they satisfy
+\begin{equation}\label{matrix}
+                   [\delta_j/(\alpha_i)]=0
+                   \qquad(1\le i,j\le3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose $\alpha_1,\alpha_2$ successively using the prime ideal theorem
+in the principal narrow ray class modulo $168$, adding the modulus
+$w_1$ for $\alpha_2$. We may use degree-one primes since primes of
+higher residue degree are negligible in that theorem. Each $w_i$
+splits completely in $T$.
+
+For $W=w_1w_2$ choose a representative $\gamma$ of a coset of the lattice
+$168W(\Z+\Z\theta)$ inside $\Z+\Z\theta$ satisfying the congruences
+of \eqref{alpha}. Modulo $w_i$ for $i=1,2$ prescribe $B=1$ and
+$A$ the negative of the residue of $\theta$ at $(\alpha_i)$. Thus the
+translate vanishes only at the distinguished prime over each $w_i$.
+Take $\omega_1=1-\theta$, $\omega_2=\theta$, $d=168W$. The
+normalizing ideal $(\gamma,d\omega_1,d\omega_2)$ of
+\cite[(1.1)]{HM} equals $(\alpha_1\alpha_2)$, since the two basis
+elements sum to one. Consider
+\[
+  \frac{N_{T/\Q}\bigl(\gamma+d(x\omega_1+y\omega_2)\bigr)}{W}.
+\]
+It has no fixed prime divisor. Above primes dividing $168$ the
+argument of the norm is a unit. For $w_i\mid W$, varying $A$ by
+multiples of $d$ permits valuation exactly one at $(\alpha_i)$
+and zero at its conjugates. At all remaining primes we may prescribe
+$A=1,B=0$ modulo the prime.
+
+Theorem 2 of Heath-Brown and Moroz \cite{HM} now gives infinitely
+many prime values $w_3$ in boxes with $x/X,y/X\to1$ as $X\to\infty$.
+The element $\alpha$ in the norm is totally positive for large $X$
+since $\omega_1+\omega_2=1$. Taking
+$\alpha_3=\alpha/(\alpha_1\alpha_2)$ gives an integral, totally
+positive element of prime norm congruent to $1$ modulo $168$ as an
+element of $\mathcal O_T$. We may impose all the stated exclusions.
+
+Since $\delta_j=(\rho\alpha_j)(\rho^2\alpha_j)$, the matrix of
+symbols in \eqref{matrix} is symmetric by reciprocity and conjugation.
+The same calculation pairs the two terms of each diagonal entry,
+giving zero. The $(1,2)$ entry vanishes by the choice of $\alpha_2$.
+The row sums are zero as well. In fact, at $(\alpha_i)$,
+\[
+    \prod_j\delta_j=(\rho\alpha)(\rho^2\alpha)
+                           \equiv B^2f'(\theta) .
+\]
+Here $B$ is a unit since the norm of $\alpha$ is squarefree. The
+symbol of $f'(\theta)$ vanishes there by Hilbert reciprocity for
+$f'(\theta),\alpha_i$. The norm of $f'(\theta)$ is $-49$,
+$\alpha_i$ is locally square above $2,7$ and totally positive,
+and at all other finite places except $(\alpha_i)$ both entries are
+units of odd residue characteristic. This proves \eqref{matrix}.
+\end{proof}
+
+Take the data of Lemma~\ref{aux} and put
+\begin{equation}\label{roots}
+ t=(A-B)\theta-B\theta^2,\qquad t_j=(A-B)\theta_j-B\theta_j^2
+\end{equation}
+for the conjugates $\theta_j$ of $\theta$. For any ordering
+$a,b,h$ of the three indices one has
+\begin{equation}\label{diff}
+            t_a-t_b=(\theta_a-\theta_b)(A+B\theta_h).
+\end{equation}
+Thus $t$ has the same real ordering as $\theta$. At $w_i$ work
+locally with the three embeddings into $\Q_{w_i}$. Denote by $h$
+the distinguished index where $A+B\theta_h$ vanishes modulo $w_i$.
+The roots $t_a,t_b$ have difference of valuation one there and both
+are separated from $t_h$ modulo $w_i$.
+
+Choose a positive prime $D$, different from all primes so far and
+outside any further finite set, satisfying
+\begin{equation}\label{D}
+ D\equiv1\pmod {24},\qquad D\equiv2\pmod7,\qquad
+                  [3D(t_a-t_h)/w_i]=1\quad(1\le i\le3).
+\end{equation}
+The last symbols are rational local symbols with the indexing just
+given at each $w_i$. The congruences can be imposed by Dirichlet's
+theorem since they specify nonempty invertible classes at distinct
+primes. In particular $D$ is inert in $T$. Set
+\begin{equation}\label{E}
+          E:\quad y^2=N_{T/\Q}(x-3Dt).
+\end{equation}
+Its displayed discriminant is
+$16(3D)^6\cdot49\cdot(w_1w_2w_3)^2$ by \eqref{diff}. Its
+$2$-division field is $T$ since the roots are distinct conjugates.
+At each $w_i$ its reduction has a node and $c_4$ is a unit. Indeed
+after translation the reduced cubic has the form $x^2(x-u)$ with
+$u\ne0$, giving $c_4=16u^2$ in the residue field. Consequently its
+$j$-invariant has negative valuation there.
+
+Repeat the construction, taking the sets $\{w_1,w_2,w_3,D\}$
+pairwise disjoint and avoiding $2,3,7$. This gives the sequence in
+Theorem~\ref{main}, with distinct $j$-invariants since each curve
+has good reduction at the auxiliary primes of all the others.
+
+\section{Local conditions and the change in spin}
+
+By the usual descent description \cite[Section 10, (10.1)]{FIMR},
+$H^1(\Q,E[2])$ identifies with the squareclasses in $T^\times$
+of square norm. The local analogues use $T\otimes\Q_v$.
+The Kummer image is represented by $x-3Dt$ on points away from the
+roots and infinity. At a split place the three coordinates are the
+squareclasses in the three embeddings. For a class viewed as a
+triple of quadratic characters the values belong to
+\[
+      V=\{y\in\F_2^3:y_1+y_2+y_3=0\}.
+\]
+This identification of $E[2]$ with $V$ comes from the three
+characters given by pairing against the three nonzero points of
+order two. We use the dot product on $V$.
+
+\begin{lemma}\label{local}
+At $w_i$ the local Kummer condition on a triple $z$ of square product
+with valuation parities $v_j$ is
+\begin{equation}\label{wc}
+         v_h=0,\qquad v_a=v_b=e,\qquad [z_h/w_i]=e ,
+\end{equation}
+where the last symbol uses the unit part. The curve \eqref{E}
+satisfies $\Sel_2(E/\Q)=0$.
+\end{lemma}
+\begin{proof}
+First take a point with $x$ distinct from the roots. If $x$ is
+nonintegral, all three valuations are equal and even and the last
+two factors have square product since their ratio is a principal
+unit. If $x$ is integral and does not reduce to the node, the two
+factors indexed by $a,b$ are units with the same reduction, again
+with square product. Both cases give \eqref{wc} with $e=0$.
+At the node the $h$ factor is a nonsquare unit by \eqref{D}. The
+other two valuations are positive with minimum one and even sum,
+so both are odd. This gives \eqref{wc} with $e=1$. Local constancy
+of the Kummer map and density cover the excluded points.
+There are four triples satisfying \eqref{wc} with square product.
+The local image has the same size, since the rational $2$-torsion
+has order four and multiplication by two is bijective on a small
+open pro-$w_i$ subgroup. This proves equality.
+
+Any global Selmer class has even valuations at good odd places by
+unramifiedness. At $2,3,7,D$ there is a unique prime of $T$ with
+odd residue degree, so the norm condition gives even valuations.
+By \eqref{wc} the only possible odd valuations occur in pairs at
+the two nondistinguished primes over each $w_i$. Dividing by the
+corresponding $\delta_i$ removes them, and class number one then
+gives a unit modulo squares. The $\delta_i$ are totally positive
+and congruent to $1$ modulo $8$. Therefore the unit must still
+satisfy the real and dyadic conditions.
+
+We recall the unit calculation of \cite[Section 5]{SS} to verify
+its stability for \eqref{E}. Order the real roots increasingly.
+The allowed signs are $(+,+,+)$ and $(+,-,-)$ by the sign of
+the cubic. By the signatures of the units the only possible
+nontrivial class is $u=\theta^2-2$. At $2$ we have $Dt\equiv\theta
+\bmod8$. For $b=x/3$ integral, the eight successive residues of
+$N_{T/\Q}(x-3Dt)$ modulo $8$ are
+\[
+                    5,\ 5,\ 5,\ 7,\ 5,\ 1,\ 5,\ 3.
+\]
+Thus $b\equiv5\bmod8$ and $u(x-3Dt)\equiv3+2\theta^2\bmod4$.
+If $b$ has negative valuation, it is even by the leading term.
+Scaling $x-3Dt$ by a square power of $2$ gives an odd rational
+scalar modulo $4$, necessarily $1$ by the square norm. Multiplying
+by $u$ gives $2+\theta^2$ modulo $4$. Neither result is a square.
+Indeed squaring the eight elements modulo $2$ gives the coefficient
+triples modulo $4$ in the basis $1,\theta,\theta^2$
+\[
+                000,\ 333,\ 001,\ 132,\ 100,\ 031,\ 121,\ 210 .
+\]
+The point at infinity gives the trivial class.
+
+The original class is therefore a product of the $\delta_i$.
+Every distinguished unit symbol is zero by \eqref{matrix}.
+Applying \eqref{wc} at each $w_i$ excludes every nonempty product.
+\end{proof}
+
+Let $\ell$ be admissible, distinct from $2,3,7,D,w_1,w_2,w_3$,
+with $3,7,D,w_1,w_2,w_3$ all squares modulo $\ell$.
+Require also that $\ell$ split completely in the normal closure
+over $\Q$ of the narrow ray class field of $T$ of finite modulus
+$168\mathcal O_T$, including all real places. Choose a totally
+positive generator $\beta\equiv1\bmod168$ of a prime above $\ell$,
+and write $\beta_j$ for the three conjugates and
+$P_j=(\beta_j)$. The six symbols
+\begin{equation}\label{spin}
+           [\beta_j/P_h]=s_\ell \qquad(j\ne h)
+\end{equation}
+are equal by reciprocity and cyclic symmetry. This is the additive
+version of the spin of \cite{FIMR}. It depends only on $\ell$ since
+totally positive units are squares. Put
+\begin{equation}\label{vectors}
+              b_i=\bigl([\alpha_i/P_j]\bigr)_{j=1}^3\in V.
+\end{equation}
+Indeed $w_i=N_{T/\Q}(\alpha_i)$ is a square modulo $\ell$.
+
+\begin{lemma}\label{correction}
+In these coordinates the map in \eqref{test} is
+\begin{equation}\label{change}
+             y\longmapsto s_\ell y+
+                       \sum_{i=1}^3 b_i(b_i\cdot y).
+\end{equation}
+If all three $b_i$ vanish, it is $s_\ell$ times the identity.
+If the $b_i$ are the three distinct nonzero vectors of $V$, it is
+$(s_\ell+1)$ times the identity.
+\end{lemma}
+\begin{proof}
+For $y\in V$ consider the squareclass
+\[
+        c_y=\prod_{j=1}^3\beta_j^{y_j}
+                    \prod_{i=1}^3\delta_i^{b_i\cdot y}.
+\]
+Its norm is square. It is locally square above $2$ and infinity.
+At $3,7,D$ it is a unit of square norm at the unique prime, hence
+locally square. In fact residue norm between finite fields preserves
+quadratic character, and its exponent in the reduction of the norm
+is the odd ramification index. At $w_i$ the distinguished unit
+symbol is $b_i\cdot y$ by \eqref{matrix} and reciprocity for
+$\beta_j,\alpha_i$. The other two valuation parities are both
+$b_i\cdot y$, as required by \eqref{wc}. At the remaining places
+away from $\ell$ the class is unramified at good odd primes.
+
+This gives the required class with inertia $y$ at $\ell$.
+At $P_h$ the two unit factors $\beta_j$ with $j\ne h$ both
+take the value $s_\ell$ on $F$. The third takes value zero since
+the product is $\ell$ and $F$ fixes $\sqrt\ell$. The $\beta$
+contribution is thus $s_\ell y$. The Frobenius vector of $\delta_i$
+is $b_i$ since $w_i$ is a square modulo $\ell$. This proves
+\eqref{change}. For $y\ne0$ the other two nonzero vectors of $V$
+have dot product one with $y$ and sum to $y$. This gives the last
+assertion.
+\end{proof}
+
+The distinguished unit symbol in \eqref{wc} is important here.
+For nonzero $b_i$ the generator $\beta$ need not be locally square
+at the auxiliary bad primes. The formula of \cite[Theorem 10.1]{FIMR}
+under its local squareness hypothesis does not directly give
+\eqref{change}.
+
+\section{Compatible Frobenius conditions for two curves}
+
+Fix two members $E,E'$ of the sequence. Use primes $w_i,D$ and
+$w'_i,D'$ respectively, with the corresponding elements $\alpha_i$
+and $\alpha'_i$. We compare their twist dimensions at a common prime.
+
+\begin{proposition}\label{pair}
+Given two triples of requirements $(q,S,a)$ for $E$ and $(q',S',a')$
+for $E'$, there is a set of primes of positive natural density
+admissible for both such that exactly one of the two equalities in
+\eqref{bit} holds at each prime of the set.
+\end{proposition}
+
+\begin{proof}
+Let $n=4\max(q,q')$ and let $R$ be a finite set containing every finite prime of
+$\Sigma(E,S)$ and $\Sigma(E',S')$, as well as $2,3,7$ and the
+two sets of auxiliary primes. Use the finite Galois extension
+$\mathcal L/\Q$ generated by the following fields and elements.
+\begin{enumerate}
+\item The normal closure of the narrow ray class field used in
+\eqref{spin}, and $\Q(\mu_n)$.
+\item The coordinates of $E[n]$ and $E'[n]$, and $r^{1/n}$ for
+each $r\in R$.
+\item The square roots of all conjugates of all $\alpha_i,\alpha'_i$.
+\end{enumerate}
+Splitting in the fields of the first two items gives admissibility
+for both curves, together with every other requirement preceding
+Lemma~\ref{correction}, outside the finite excluded set. The
+square roots in the third item give the entries of \eqref{vectors}
+by their Frobenius signs. More explicitly, fixing a prime of
+$\mathcal L$ above $\ell$ restricts to a prime $P$ of $T$. The sign
+of Frobenius on $\sqrt{\rho^j\alpha_i}$ is the symbol of $\alpha_i$
+at $\rho^{-j}P$. Hence the three signs give $b_i$ up to the same
+permutation for every $i$.
+
+If $a\ne a'$, use the identity in $\Gal(\mathcal L/\Q)$.
+All the $b_i,b'_i$ vanish and both maps have the same scalar
+$s_\ell$. Thus exactly one equality holds. For $a=a'$ we will
+fix the first two items and the primed square roots and prescribe
+the three nonzero sign vectors for the unprimed square roots.
+Lemma~\ref{correction} then gives one zero map and one identity
+map, independently of $s_\ell$. In either case Chebotarev applied
+to the conjugacy class of the constructed element yields a set of
+positive natural density. For each prime we may choose a prolongation
+giving that representative.
+
+\smallskip
+\noindent\textit{Inertia at the three auxiliary primes.}
+
+For each $w_i$ choose a prime above $(\alpha_i)$ in $\mathcal L$.
+Inertia fixes the first item, since $w_i\nmid168$. It fixes $E'[n]$
+by good reduction, and all rational radicals except possibly
+$w_i^{1/n}$. On this radical its action is the full group of
+rotations by $\mu_n$, by valuation one. It fixes all the square roots
+in the third item except $\sqrt{\alpha_i}$, on which it has image
+of order two. Indeed the other radicands are units and $w_i$ is odd.
+Finally its image on $E[n]$ is a $2$-group since it is trivial modulo
+two. The inertia group in $\mathcal L$ is therefore a $2$-group,
+hence tame and cyclic. Take a generator $\tau_i$.
+
+On $E[4]$ write $\tau_i=I+2N_i$ with $N_i$ a binary matrix.
+Its determinant is one by the Weil pairing, so $N_i$ has trace zero.
+We claim its kernel on $E[2]$ is the line of the point at the
+separate root. Write $r_h=3Dt_h$ for a root and
+$u^2=r_h-r_a$, $v^2=r_h-r_b$. Then
+\[
+            (r_h+uv,\,uv(u+v))
+\]
+doubles to $(r_h,0)$ by the tangent formula. The four sign choices
+give all four halves. For the separate root, both differences are
+units, so these halves are unramified. For a colliding root the
+product of the differences has valuation one. The two possible
+abscissas of halves are exchanged by a generator of inertia.
+Since $2N_i$ on a half gives $N_i$ on its double under the natural
+identification, the kernel is as claimed.
+
+It follows that $N_i$ is a nonzero rank-one nilpotent. There is
+exactly one such endomorphism with a given kernel line over $\F_2$.
+The separate root for our prolongation is $3Dt$ itself since
+$A+B\theta$ vanishes at $(\alpha_i)$. Thus the leading matrices
+are the same for all three $i$, in a single basis of $E[2]$.
+
+Choose an element $g$ of $\Gal(\mathcal L/\Q)$ inducing $\rho$ on
+$T$ and fixing $\mu_n$. This is possible since $[T:\Q]=3$ and
+$[\Q(\mu_n):\Q]$ is a power of two. Write
+\[
+          \tau_{ij}=g^j\tau_i g^{-j},\qquad j=0,1,2 .
+\]
+For fixed $i$ these elements change the three different signs of the
+square roots of $\rho^j\alpha_i$ individually and all have the same
+rotation on $w_i^{1/n}$. Their matrices modulo four are $I+2N_j^*$
+where the $N_j^*$ run through the three nonzero nilpotents, in
+the same order for every $i$. Indeed $g$ permutes the three nonzero
+points of $E[2]$ cyclically.
+
+Form the product of three ratios
+$\tau_{ij}\tau_{ih}^{-1}$, one for each $i$, using the pairs
+$(j,h)=(0,1),(1,2),(2,0)$ in order. On the three triples of
+unprimed square roots these give exactly the three different vectors
+of weight two. Each rational radical is fixed. On $E[4]$ the
+product is the identity because every $N_j^*$ occurs twice.
+
+\smallskip
+\noindent\textit{Lifting from four to the required level.}
+
+It remains to make this product act trivially on $E[n]$ while
+preserving everything already prescribed. Its determinant on $E[n]$
+is one. Whenever the action is $I+2^u C$ modulo $2^{u+1}$ for
+$u\ge2$ with $2^{u+1}\mid n$, its binary leading coefficient $C$
+therefore has trace zero. We can supply every such coefficient
+by elements fixing all generators except possibly $E[n]$.
+
+First work modulo eight. The squares of
+$\tau_{1j}\tau_{1h}^{-1}$ fix every square root and every rational
+radical. Their actions are
+\begin{equation}\label{lift}
+          I+4(M+M^2)\pmod 8,\qquad M=N_j^*+N_h^* .
+\end{equation}
+Each $M^2$ is scalar by Cayley--Hamilton. In a suitable basis the
+three matrices $N_j^*$ are
+\[
+             e_{12},\qquad e_{21},\qquad I+e_{12}+e_{21},
+\]
+with $e_{ab}$ the matrix units. Their pair sums span the trace-zero
+space modulo scalars. The commutator of the two elements with first
+matrices $e_{12},e_{21}$ supplies the remaining coefficient $I$,
+since $e_{12}e_{21}-e_{21}e_{12}=I$ over $\F_2$. It fixes all
+other generators, as the rotations commute and the square-root
+actions are signs. Products add these leading coefficients.
+
+For $u\ge2$, squaring an element that is $I+2^u C$ modulo
+$2^{u+1}$ gives $I+2^{u+1}C$ modulo $2^{u+2}$ when this next
+level is available. Thus suitable powers of the preceding words
+give all required corrections at each level. Multiplying successively
+to cancel the errors proves the asserted action on $E[n]$.
+This finishes the construction and the proof.
+\end{proof}
+
+\subsection{An exact relative density}
+
+Take any nonempty finite list of distinct members of the constructed sequence and one pair $(q,S)$
+for each. Form the extension of Proposition~\ref{pair} using all
+curves in the list, with $n$ four times the largest degree. Restrict
+to primes splitting completely in the fields from the first two
+items there, omitting the finite exclusions.
+
+\begin{corollary}\label{relative}
+For each curve the twist dimension at these primes is zero or two.
+Divide the dimensions by two and identify vectors of bits differing
+by simultaneous complementation. In relative natural density the
+result has the law of independent bits of parameter $3/8$ under
+the same identification. In particular, for a pair the dimensions
+differ with relative natural density $15/32$.
+\end{corollary}
+
+\begin{proof}
+Let $H$ be the Galois group of the full extension over the compositum
+in the first two items. It acts faithfully on the signs of the
+square roots in the third. For each curve the three sign vectors
+lie in $V$, and we claim that
+\[
+                             b_1+b_2+b_3=0.
+\]
+Indeed each $r_a-r_b$ is locally square by split $4$-torsion.
+In the half-point formula above, $uv$ and $u+v$ are recovered
+from the point, and $u-v$ from $(u^2-v^2)/(u+v)$, with $u+v\ne0$
+since the roots are distinct. Each $\theta_a-\theta_b$ is also
+square at every prime $P_j$ above $\ell$ by Hilbert reciprocity
+with $\beta_j$. Its norm is $\pm7$, and $\beta_j$ is totally
+positive and locally square above $2,7$. Since $3D$ is a square,
+\eqref{diff} shows that every conjugate of $\alpha$ is square
+at $P_j$. This gives the asserted relation. By Chebotarev these
+constraints hold for every element of $H$.
+
+Conversely, prescribe any such triple for each curve. For each
+nonzero sign vector use the ratio of conjugate inertia elements
+indexed by its two nonzero positions. For zero use the identity.
+The product acts trivially modulo four since each index occurs
+evenly often. The corrections from \eqref{lift} and the commutator
+apply without change. The words for each curve fix the torsion and
+signs of the other curves by disjointness of the auxiliary sets.
+Hence $H$ gives the full product of the spaces of triples
+$(u,v,u+v)$ with $u,v\in V$.
+
+In six of the sixteen triples all entries are distinct and nonzero.
+In the other ten a zero occurs and the remaining two entries agree.
+By \eqref{change} their corrections are respectively the identity
+and zero. Chebotarev gives the uniform measure on $H$ for these
+conjugacy-invariant tests, conditional on splitting in the first
+two items. The half-dimensions consequently differ from the
+correction bits by the single common bit $1+s_\ell$.
+For two curves the probability of different bits is
+$2\cdot6\cdot10/16^2=15/32$.
+\end{proof}
+
+\begin{corollary}\label{joint}
+After deleting a finite set of curves from the sequence, the
+following property holds. For every nonempty finite list of distinct
+remaining members, prescribe a triple $(q,S,a)$ for each. There is
+a set of primes of positive upper density admissible for the whole
+list, on which all the equalities \eqref{bit} hold simultaneously.
+In particular, for a common $q,S$ and all $a=0$ the same fields
+$L_{\ell,q}$ realize \eqref{goal} for all curves on the list.
+\end{corollary}
+\begin{proof}
+Call a finite list with its data unsuccessful if the specified
+prime set has zero upper density. Two unsuccessful lists cannot
+be disjoint. Indeed on their union prescribe the requested bits on
+the first and the complements of the requested bits on the second.
+Corollary~\ref{relative} gives this vector up to simultaneous
+complementation on a set of positive natural density, since every
+relative pattern has positive probability and the common splitting
+set has positive density. Every such prime works for at least one
+entire list. This contradicts subadditivity of upper density.
+If an unsuccessful list exists, delete all its members. If none
+exists, delete nothing. The last assertion follows from
+\eqref{test} and \cite[Theorem 1]{SS}.
+\end{proof}
+
+
+\section{The quantifiers and the extra ramification}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose two different curves in the sequence fail the stronger
+statement \eqref{bit}. For each choose one triple of requirements
+for which the primes giving the requested answer have zero upper
+density. These two sets have union of zero upper density.
+Proposition~\ref{pair} puts a set of positive natural density in
+their union, a contradiction. Thus there is at most one exceptional
+curve, even with all triples allowed. Lemma~\ref{local} supplies
+\eqref{base}. Taking $a=0$ and applying \eqref{test} and the
+criterion of \cite[Theorem 1]{SS} gives \eqref{goal} at all layers.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{extra}]
+Choose $\ell_1$ admissible with $a=0$ and let $K=\Q(\sqrt{\ell_1})$.
+For each partial index choose a fresh prime $\ell_i$ inert in $K$
+and split in
+\[
+             \Q\bigl(E[q],\mu_{2q},r^{1/q}
+                   \text{ for finite }r\in\Sigma(E,S)\bigr).
+\]
+This is possible by Chebotarev. The displayed extension is Galois
+and unramified at $\ell_1$, where $K$ ramifies. All choices can
+avoid any finite set.
+
+At each $\ell_i$ there are $\varphi(e_i)$ local characters of order
+$e_i$ into $\Z/q\Z$ on the residue units. Each kills $-1$ and all
+finite primes in $\Sigma(E,S)$ by the splitting requirements. By
+Kronecker--Weber and tame ramification the sums of these characters
+give all the possible global characters. Every sum is surjective,
+and taking kernels divides the count by $\varphi(q)$.
+The partial characters have even values, so the quadratic field
+is always $K$. Thus every partial prime has full decomposition group
+by inertness, and the full prime has this property by total
+ramification. At each $\ell_i$ all $E[e_i]$ are locally rational.
+The same first-layer test now gives \eqref{tower} by
+\cite[Theorem 1]{SS}. Repeating the construction with the preceding
+primes excluded gives disjoint supports.
+
+For clarity, the lower bound uses only inertia evaluation
+\cite[Lemma 4]{SS}. In a cyclic extension $L$ as in the corollary,
+$E(L)[2]=0$ by \eqref{base} and the fixed-vector property for
+$2$-groups. Thus fixed classes in $\Sel_2(E/L)$ descend uniquely
+to $H^1(\Q,E[2])$. Their inertia values at the ramified primes
+determine them since vanishing there gives the ordinary conditions
+everywhere by good reduction off $\Sigma(E,S)$ and splitting on
+$\Sigma(E,S)$. Hence the dimension of this fixed group is at most
+twice the number of ramified primes. At rank zero with trivial action
+and primary group $B\oplus B$ its dimension is $2m$.
+\end{proof}
+
+
+\newpage
+\subsection{An explicit pair}
+
+At least one of the two curves \eqref{E} with parameters
+\[
+\begin{array}{rrr}
+ A & B & D\\
+ 37877922937 & 20505696120 &1297\\
+ 88750851505 & 48786130344 &1801
+\end{array}
+\]
+has the conclusion of Theorem~\ref{main} and Corollary~\ref{extra}
+for every specification. Indeed in the basis $1,\theta,\theta^2$
+the respective triples of prime elements are the rows of
+\[
+ \begin{pmatrix}
+ 1345&-168&-504\\673&0&-168\\14617&57120&226464
+ \end{pmatrix}
+ \quad\text{and}\quad
+ \begin{pmatrix}
+ 505&840&336\\1345&-336&-504\\312313&155568&168
+ \end{pmatrix}.
+\]
+The norms in order are
+\[
+\begin{array}{rrr}
+ 5223121&33587737&9649260851338249\\
+ 33786481&62320441&4006702251211969 .
+\end{array}
+\]
+Only the conclusions of Lemma~\ref{aux} are required for the two
+triples. They can be checked directly, including \eqref{matrix}
+by reducing each pair of conjugate factors at the distinguished
+root. The accompanying \texttt{Check-Spin.py} verifies these inputs
+and \eqref{D}. For the largest norm in each row, respectively
+$39$ and $19$ have order one less than that norm, as checked by
+factoring the order and testing the prime divisors. This certifies
+primality. The script also checks the dyadic tests and \eqref{lift},
+including the scalar commutator, for all determinant-one lifts
+modulo eight. These computations do not select the successful
+member of the pair.
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\medskip
+\noindent\textit{Reference convention.} For articles with an arXiv
+version the numbering refers to that version.
+
+\begin{thebibliography}{99}
+\bibitem{FIMR} J.~B.~Friedlander, H.~Iwaniec, B.~Mazur and K.~Rubin,
+\emph{The spin of prime ideals}, Invent. Math. \textbf{193} (2013),
+697--749, \href{https://arxiv.org/abs/1110.6331v2}{arXiv:1110.6331v2}.
+\bibitem{HM} D.~R.~Heath-Brown and B.~Z.~Moroz,
+\emph{On the representation of primes by cubic polynomials in two variables},
+Proc. Lond. Math. Soc. (3) \textbf{88} (2004), 289--312,
+\href{https://doi.org/10.1112/S0024611503014497}{doi:10.1112/S0024611503014497}.
+\bibitem{PS} D.~P.~Singh,
+\href{https://devsingh05.github.io/math/results/paired-sha/}{\emph{Prescribing the full $p$-primary Tate--Shafarevich group in cyclic extensions}},
+preprint, 28 December 2026,
+\href{https://github.com/DevSingh05/math/tree/462153aaa4bb8f149de7b8dde493b5c774685563/paired-sha}{revision 462153a}.
+\bibitem{SS} D.~P.~Singh,
+\href{https://devsingh05.github.io/math/results/sharp-support/}{\emph{Minimal ramification for prescribed Tate--Shafarevich groups}},
+preprint, 28 December 2026,
+\href{https://github.com/DevSingh05/math/tree/320fc7f0fda1eaabcb82c36a287fdb36801e365d/sharp-support}{revision 320fc7f}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,931 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array,microtype,xcolor,needspace}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=24.8mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Cyclic Selmer stability ordered by conductor}]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.7pt plus .5pt minus .6pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ch}{\operatorname{Hom}_{\rm cont}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rank}}
+
+\title[Cyclic Selmer stability]{Cyclic Selmer stability ordered by conductor}
+\author{Dev Pratap Singh}
+\date{29 December 2026}
+\subjclass[2020]{Primary 11G05. Secondary 11R34, 11N37, 11G40}
+\keywords{Selmer group, cyclic extension, conductor, Galois action}
+\begin{document}
+\begin{abstract}
+Fix an elliptic curve over a number field $K$, an odd prime $p$ with
+irreducible residual representation, and a positive integer $k$.
+We count cyclic extensions of degree $q=p^k$, unramified at $p$ and
+the bad places, in which restriction on the $p$-Selmer group is
+surjective. We obtain an asymptotic with positive leading constant
+in conductor order. The proportion tends to zero. In the presence
+of residual transvections over $K(\mu_q)$ we also determine the limiting law of
+the image of a generator minus the identity on the primary Selmer
+group, conditional on surjectivity. The proof uses the primes of
+ramification at which the residual representation has no nonzero fixed
+vector to impose the global character relations and randomize a
+remaining scalar obstruction.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $E$ be an elliptic curve over a number field $K$, and let $p$
+be odd. Assume only that $V=E[p]$ is irreducible over $\F_p$.
+Fix $q=p^k$, $k\ge1$. Count cyclic extensions $L/K$ of degree $q$
+unramified at the places above $p$ and the bad places of $E$,
+each once, by the absolute norm of the conductor. Write $N(X)$ for
+the count up to $X$. Write $N_0(X)$ for the count with
+\begin{equation}\label{stable}
+ S=\Sel_p(E/K)\longrightarrow\Sel_p(E/L)\quad\text{surjective}.
+\end{equation}
+We call this condition stability. Put $s=\dim_{\F_p} S$.
+
+For example, over $\Q$ with surjective residual image the result is
+\[
+ \frac{N_0(X)}{N(X)}
+ \sim C\,(\log X)^{-kp/(p^2-1)}(\log\log X)^s
+ \qquad (C>0).
+\]
+The logarithmic loss comes from restricting the primes of
+ramification. The power of $\log\log X$ counts the largest possible
+number of primes at which local conditions can absorb independent
+classes in $S$. The main term comes from using every available row.
+
+Stability determines the abstract primary Selmer group throughout
+the tower. Write $D=\Q_p/\Z_p$, $Y(F)=\Sel_{p^\infty}(E/F)$ and
+$Y=Y(L)$. Choose decompositions
+\[
+ \begin{aligned}
+ Y(K)&=\Delta\oplus A,\qquad \Delta=\Div Y(K)\simeq D^\rho,\\
+ \Sh(E/K)[p^\infty]&\simeq D^u\oplus A,\qquad
+ A=\bigoplus_{i=1}^c\Z/p^{a_i}\Z,\qquad
+ A_d=\bigoplus_{i=1}^c\Z/(d p^{a_i})\Z .
+ \end{aligned}
+\]
+Here $a_i\ge1$, $\rho=u+\rk E(K)$ and $s=\rho+c$.
+We use $\Sh$ for the Tate--Shafarevich group and impose no
+finiteness hypothesis on it. By Proposition~\ref{structure},
+\eqref{stable} is equivalent to $Y\simeq D^\rho\oplus A_q$.
+The rank stays constant, though the action on $Y$ can be nontrivial.
+
+\subsection{The constant}
+Put $H_j=K(\mu_{p^j})$ and define
+\[
+ w_j=\frac{\varphi(p^j)}{[H_j:K]},\qquad
+ \tau_i(j)=\Pr_{g\in\Gal(H_j(V)/H_j)}(\dim V/(g-1)V=i).
+\]
+Group elements in finite probabilities are uniform unless specified
+otherwise. Set
+\[
+ W=\sum_{j=1}^k w_j,\qquad a=\sum_{j=1}^k w_j\tau_0(j),\qquad
+ d_0=\min\{i>0:\tau_i(k)>0\},\qquad m=\lfloor s/d_0\rfloor.
+\]
+The value $d_0$ is one if the residual image over $H_k$ contains a nonidentity
+unipotent, and two otherwise. We prove below that $0<a<W$.
+
+At good finite places $v\nmid p$ let $g_v$ be arithmetic Frobenius
+on $V$, $t_v=\dim V/(g_v-1)V$ and
+\[
+ w(v)=\gcd(q,Nv-1)-1,\qquad h(v)=w(v)\mathbf1_{t_v=0}.
+\]
+Set both weights to zero elsewhere. For $f=w,h$, respectively,
+take $a_f=W,a$ and put
+\begin{equation}\label{constant}
+ C(f)=\frac{1}{\Gamma(a_f)}
+ \prod_{\ell}\left((1-1/\ell)^{a_f}
+                       \prod_{v\mid\ell}(1+f(v)/Nv)\right),
+ \qquad
+ \eta=\frac{q^{1-r_1-r_2}}{|\mu_q(K)|}.
+\end{equation}
+The product is in increasing order of rational primes, and
+$(r_1,r_2)$ is the signature of $K$.
+
+Let $B$ consist of the $b$ finite places with Tamagawa number
+divisible by $p$. For $I\subseteq B$ let
+$\lambda_I:S\to\bigoplus_{v\in I}\Phi_v(k_v)/p$
+be Kummer localization followed by reduction to components,
+where $\Phi_v$ is the component group and $k_v$ the residue field.
+Each summand has dimension one. Use only $I$ for which
+$\lambda_I$ is onto and $n_I=\dim\ker\lambda_I\ge t=d_0m$.
+Thus $0\le n_I-t\le1$.
+
+Put $D_0=\operatorname{End}_{G_K}(V)$.
+If $V$ is absolutely irreducible, put
+\[
+ J_I=\prod_{i=0}^{t-1}(1-p^{i-n_I}).
+\]
+Otherwise $D_0\simeq\F_{p^2}$, $d_0=2$, and $V$ has dimension
+one over $D_0$. Write $h_I$ for the $D_0$-dimension of the largest
+$D_0$-subspace in $\ker\lambda_I\subset H^1(K,V)$ and put
+\begin{equation}\label{nonsplit}
+ J_I=\prod_{i=0}^{h_I-1}(1-p^{2(i-m)})
+       \prod_{i=0}^{2m-2h_I-1}(1-p^{i-(n_I-2h_I)}).
+\end{equation}
+This prescription does not assume that the Selmer conditions
+are $D_0$-linear. All empty products are one.
+
+\begin{theorem}\label{count}
+With this notation,
+\begin{equation}\label{asymp}
+\begin{aligned}
+ N(X)&\sim\frac{\eta C(w)}{\varphi(q)}X(\log X)^{W-1},\\
+ N_0(X)&\sim \frac{\eta C(h)}{\varphi(q)}
+ \frac{(w_k\tau_{d_0}(k))^m}{m!\,q^b}
+ \left(\sum_I \varphi(q)^{|I|}J_I(1-p^{-1})^{n_I-t}\right)\\
+ &\hspace{36mm}{}\cdot X(\log X)^{a-1}(\log\log X)^m .
+\end{aligned}
+\end{equation}
+Both constants are positive. One may also require $E(L)=E(K)$
+in the second count without changing its equivalent. If $d_0=1$,
+only $I=\varnothing$ contributes and $J_I=\prod_{i=1}^s(1-p^{-i})$.
+\end{theorem}
+
+For $K=\Q$ irreducibility implies absolute irreducibility, since
+complex conjugation has two distinct rational eigenlines.
+Here $w_j=\eta=1$ and $\tau_i(j)=\tau_i(1)$. Indeed the intersection
+of $\Q(V)$ and $\Q(\mu_q)$ is $\Q(\mu_p)$ by degrees for an image
+of order prime to $p$. Otherwise the image is $\GL_2(\F_p)$
+by the group argument below and cyclotomic surjectivity. Its
+commutator contains the elementary root groups since conjugation
+by $\operatorname{diag}(-1,1)$ inverts them. In $\mathrm{SL}_2(\F_p)$
+the $p+1$ possible fixed lines give $p^2-1$ nonidentity unipotents,
+which together with the identity explain the exponent in the example.
+
+\subsection{The action}
+\begin{theorem}\label{action}
+Assume some element of $\Gal(K(E[q])/K(\mu_q))$ reduces to a
+nonidentity unipotent. Among such elements $g$ choose one uniformly
+and put
+\[
+ \alpha_j=\Pr(\Tr g\equiv 2\bmod p^j),\qquad 1\le j\le k.
+\]
+For $p\ge5$ one has $\alpha_j=p^{1-j}$. Put $R=\Z/q\Z$.
+Choose a uniform surjection $U:R^s\to R^c$ with columns $u_i$,
+and independently choose $s$ independent integers $t_i$ in
+$\{1,\ldots,k\}$ with $\Pr(t_i\ge j)=\alpha_j$.
+
+In the ordering of Theorem~\ref{count}, condition on surjectivity
+of restriction on $p$-Selmer groups. For a generator $\sigma$ of
+$\Gal(L/K)$ the limiting distribution of the abelian group
+$(\sigma-1)Y$ is that of
+\begin{equation}\label{actionimage}
+               \sum_{i=1}^s p^{t_i} R u_i\ \subseteq R^c .
+\end{equation}
+For $1\le j\le k$ put
+\[
+ r_c(n)=
+ \begin{cases}
+ \prod_{i=0}^{c-1}(1-p^{i-n})&n\ge c,\\
+ 0&n<c,
+ \end{cases}
+ \qquad
+ b_j=\sum_{t=1}^{j-1}(\alpha_t-\alpha_{t+1})p^{-c(j-t)}.
+\]
+The limiting probability that the image of $\Gal(L/K)$ on $Y$
+has order dividing $p^{k-j}$ is
+\begin{equation}\label{actionorder}
+ F_j=\frac{1}{r_c(s)}\sum_{h=c}^s
+       \binom{s}{h}\alpha_j^h b_j^{s-h} r_c(h).
+\end{equation}
+This is also the limiting probability of trivial action on the
+primary Selmer group at degree $p^j$. Empty products and zeroth
+powers are one. In particular $F_1=1$, and if $\rho=0$ then
+$F_k=\alpha_k^c$.
+\end{theorem}
+
+\subsection{Relation to prior work}
+Wood \cite{Wood} counts abelian extensions with specified local
+behavior. Tavernier \cite[Theorem 3.7]{Tav} allows Frobenian
+conductor restrictions. In particular the ambient asymptotic and
+the count restricted to type zero primes fit existing theory.
+For a degree-$p$ local criterion with zero base Selmer group, semistable reduction and good reduction
+above $p$, see Brau \cite[Theorem 1.2]{Brau}. Pathak and Ray \cite[Theorem 1.1]{PR}
+give a discriminant lower bound for stability over $\Q$ with
+zero base Selmer group, surjective image and $p\ge5$. For $k=1$
+the discriminant is the conductor to the power $p-1$ and our
+exponents agree with theirs in this case. Our main concern is
+the additional primes allowed by a nonzero base group and the
+law of the action conditional on stability.
+
+Shaibat \cite[Theorems 1 and 3]{S} obtains simultaneous growth of
+the old finite factors over $\Q$ using one auxiliary prime with
+$t_v=0$, additional local restrictions and $p\ge5$. We use his
+commutator idea for the obstruction. The local evaluation and
+finite-level comparisons are related to \cite{SP}, which imposes
+trivial action and counts at fixed support size under splitting
+conditions. Graham \cite{G} studies fixed groups and full groups in
+families ramified at $p$. Ouyang and Xie \cite{OX} study large
+potential Tate--Shafarevich groups. For stability of points see
+\cite{MR}. Keliher and Park \cite{KP} bound probabilities of rank
+growth via twist Selmer ranks under the extended Riemann hypothesis.
+Failure of \eqref{stable} does not imply rank growth.
+
+Here the number of ramified primes is unbounded, and only the
+character conductor is bounded. In particular, discriminant order
+is a different problem for $k>1$. We need an obstruction only on
+a space of dimension at most one. This permits a direct proof for
+irreducible $V$, including nonabsolute representations, with no
+local condition on the curve at $p$ or on its Tamagawa numbers.
+
+\section{The groups and the local rows}
+Write $L_d$ for the subfield of degree $d\mid q$, $G=\Gal(L/K)$
+and $T=\sigma-1$ for a generator $\sigma$ of $G$.
+There are no $V$-invariants over $L$. Otherwise the fixed-vector
+property of finite $p$-groups gives a nonzero invariant over $K$.
+Thus restriction is injective in global cohomology with coefficients
+$E[n]$ for every power $n$ of $p$, and identifies $\Sel_n$ with
+a subgroup of the Selmer group upstairs. Kummer theory identifies
+$\Sel_n(E/F)$ with $Y(F)[n]$ at every layer $F$.
+
+\begin{proposition}\label{structure}
+Condition \eqref{stable} is equivalent to $Y\simeq D^\rho\oplus A_q$
+as groups. Under this condition, identifying subgroups by restriction,
+\[
+ Y(L_d)=(q/d)Y\simeq D^\rho\oplus A_d,\qquad
+ \Sh(E/L_d)[p^\infty]\simeq D^u\oplus A_d .
+\]
+The rank stays constant. On $Y$, $T$ lowers each positive order
+exponent by at least one and $\sum_{i=0}^{d-1}\sigma^i$
+has kernel $Y[d]$.
+\end{proposition}
+
+\begin{proof}
+Assume stability. Then $Y[p]$ is fixed, so $T$ lowers order as stated.
+The same holds on $Z=Y/\Delta$ since divisibility gives
+$Z[p]=Y[p]/\Delta[p]$. For $d=p^j$ the sum is
+\[
+ d+\sum_{i=1}^{d-1}\binom d{i+1}T^i .
+\]
+On an element of order $p^l$ the $i$th error has order exponent
+at most $\max(0,l-i-j+v_p(i+1))$. Since $p$ is odd,
+$i>v_p(i+1)$ for $i\ge1$. This proves the kernel assertion
+on both groups, also for powers of $\sigma$ in place of $\sigma$.
+The full norm on $Z$ has image in $A$ and finite kernel $Z[q]$
+since $Z[p]$ is finite. Thus $Z$ is finite, and $\Delta$ is the
+divisible subgroup at every level.
+
+On reduced groups the perfect Cassels--Tate pairings make restriction
+and corestriction adjoint. Indeed take $n$ killing $Z$ and use
+the finite pairing for $E[n^2]\to E[n]$ with kernel $E[n]$.
+Its radicals are the images from level $n^2$, exactly $\Delta[n]$
+by divisibility and the exponent bound
+\cite[Theorem 1.3 and Example 1.4]{MS1}. Restriction and norm preserve Kummer images by functoriality.
+For adjunction see
+\cite[Corollary 4.9]{MS2}. Restriction remains injective modulo
+$\Delta$, so corestriction onto each reduced group is surjective.
+The relative norm on $Z$ is self-adjoint by Galois invariance,
+with kernel $Z[q/d]$. Its image is therefore $(q/d)Z$ by perfectness.
+Lifting through $\Delta$ proves the subgroup equality. In particular
+$qZ\simeq A$. Since $Z$ and $A$ have the same $p$-rank, every
+cyclic factor of $Z$ has order greater than $q$, giving $Z\simeq A_q$.
+
+The action on $E(L)\otimes D\subset\Delta$ is trivial, so the
+integral action modulo torsion is trivial by reduction modulo all
+powers of $p$. This proves rank stability. Quotienting by the
+point tensors gives the formula for $\Sh$. Conversely the abstract
+group in the statement gives $\dim Y[p]=s$, hence \eqref{stable}.
+\end{proof}
+
+\subsection{Comparison}
+For $v$ a place of $K$ choose a place $w$ of $L$ above it.
+Let $W_{v,n}\subset H^1(K_v,E[n])$ be the Kummer subgroup,
+$U_{v,n}$ the preimage of the upstairs Kummer subgroup and
+$N_{v,n}$ its corestriction. Local self-duality and adjunction
+give $U_{v,n}^\perp=N_{v,n}$. Global inflation--restriction and
+Poitou--Tate comparison \cite[Theorem 4.2 and Proposition B.1]{Ces}
+give
+\begin{equation}\label{compare}
+ \left(Y[n]^G/Y(K)[n]\right)^\vee\simeq
+ \operatorname{coker}\left(Y(K)[n]\to\bigoplus_v W_{v,n}/N_{v,n}\right),
+\end{equation}
+where $\vee$ denotes Pontryagin duality. Indeed the allowed
+enlargement $U_{v,n}/W_{v,n}$ is dual to $W_{v,n}/N_{v,n}$.
+The global image in the enlargement is the annihilator of the
+base localization. Here one removes from the open set the bad, $p$-adic and ramified
+primes and any other places supporting defects. No injectivity
+of local restriction is needed.
+
+In an unramified local extension the norm is onto on the identity
+component. On the formal filtration this follows by successive
+approximation from the surjective residue trace. On the connected
+special fiber Lang's theorem identifies the norm kernel with the
+image of Frobenius minus one on points over the residue extension,
+and counting gives surjectivity. Smooth lifting and Lang's theorem
+also give surjectivity onto rational components. Unramified base
+change preserves the geometric component group. On its odd primary
+part Frobenius acts by $1$ or $-1$ by the Kodaira--Néron
+classification (in additive reduction only order three can occur
+as a nontrivial odd part). Odd degree therefore preserves this
+rational part, and the component norm acts by the local degree
+\cite[Lemmas 7 and 8]{VW}. For $n=p$ a nonsplit unramified
+place thus contributes exactly $\Phi_v(k_v)/p$.
+
+At a ramified place the Kummer condition is the unramified subgroup,
+identified at level $p$ with $V/(g_v-1)V$. Every class restricts
+to an unramified class since residual tame inertia values are killed
+by the ramification index. Hence $N_{v,p}=0$ there. These facts
+also apply with intermediate base fields.
+
+\subsection{The first layer}
+Choose $\chi:G_K\to\Z/q\Z$ cutting out $L$, put $\nu=\chi\bmod p$
+and $M=L_p$. For $v\in B$ let $b_v$ be the value of $\chi$ on
+arithmetic Frobenius. Let $I$ consist of those $v\in B$ where $b_v$
+is a unit. Combine $\lambda_I$ and localization to $V/(g_v-1)V$
+at all places of inertia order $q$ in a map $\lambda$ on $S$.
+Put $C=\ker\lambda$.
+
+\begin{lemma}\label{rows}
+Call an inertia order strictly between $1$ and $q$ partial.
+Stability is equivalent to stability over $M$ together with
+\begin{equation}\label{partial}
+ t_v=0\ \text{at partially ramified places},
+ \qquad b_v=0\ \text{or a unit mod }q\ \text{at } B .
+\end{equation}
+Over $M$ the fixed $p$-Selmer classes are precisely the base classes
+if and only if $\lambda$ is onto. When this holds and $C=0$,
+stability over $M$ follows.
+\end{lemma}
+\begin{proof}
+The fixed-class assertion is \eqref{compare} over $M$. Suppose
+$\lambda$ is onto. Any nontrivial action on $\Sel_p(E/M)$ gives
+a nonzero $\res x=(\sigma-1)y$ in the fixed space by nilpotence.
+At places ramified in $M$ restriction identifies the unramified
+Kummer subgroups, with trivial local action upstairs. At $I$ the
+same holds on component quotients. Thus $x\in C$.
+
+Stability descends to $M$ by injectivity. Assume it there and let
+$k>1$. Apply the fixed-class test to $L/M$. The old rows at
+totally ramified places and at $I$ are unchanged. A place of $B$
+with $b_v$ nonzero and divisible by $p$ splits in $M$.
+Its new row repeats $p$ times with diagonal image, preventing
+surjectivity. So does a partially ramified place with $t_v>0$
+that splits in $M$.
+
+A partially ramified place can also be inert in $M$. Writing $g=g_v$,
+the new target is $V/(g^p-1)V$ and restriction uses
+$1+g+\cdots+g^{p-1}=(g-1)^{p-1}$. If $t_v>0$, tame abelian
+ramification forces $\det g=Nv=1$ in $\F_p$, so $(g-1)^2=0$.
+The target is $V$ and the map is zero, again impossible.
+For $t_v=0$ there is no row in either case since $g^p-1$ is
+invertible. This proves necessity. Conversely \eqref{partial}
+leaves only the old rows. Surjectivity now gives
+$\ker T^p=\res S\subset\ker T$ on $Y[p]$, forcing $T=0$ by nilpotence.
+\end{proof}
+
+\section{A scalar test}
+Let $G_0=\Gal(K(V)/K)$. If $p$ divides $|G_0|$, a transvection and
+a conjugate with distinct fixed lines exist by irreducibility.
+Their powers give both elementary root groups in a basis of these
+lines, generating $\mathrm{SL}_2(\F_p)$. In that case
+$H^1(G_0,V)=0$ by the central scalar $-I$ (compare cocycle
+values on commuting products), and otherwise by averaging.
+If irreducibility is not absolute the prime-to-$p$ case applies
+and the commutant is the quadratic field by semisimplicity and
+Schur's lemma. The image then acts through its multiplicative group.
+
+Assume $\lambda$ is onto and $C=\F_p x$ is a line.
+Use a cocycle for $x$ and the additive Weil pairing $e$.
+There is a continuous $\mu_p$-valued cochain $\alpha$ satisfying
+$d\alpha=x\cup_e x$ by Kummer isotropy and the Brauer local-global
+theorem. Fix $\Sigma$ containing the archimedean, bad and $p$-adic
+places with trivial $\Sigma$-class group. Take $\alpha$ unramified
+outside $\Sigma$. Indeed a local unramified primitive exists there
+by residue cohomological dimension one. The difference is a
+cocycle, whose inertia at each of the finitely many extra places
+can be canceled by a multiple of the Kummer cocycle of a generator
+of that prime in the $\Sigma$-integers. Make these choices once
+for each possible line in $S$.
+
+Take local cochains $b_{v,x}$ with $d b_{v,x}=\nu_v\cup x$ whose
+restrictions to $M_w$ are Kummer. At split places take zero.
+At unramified places outside $\Sigma$ use an unramified primitive.
+At places ramified in $M$ we have $x=du$ locally, so take
+$-\nu_v\cup u$. At the remaining places $x_v$ lies in the
+corestriction of the upstairs Kummer subgroup by $x\in C$.
+Let $J=\Gal(M_w/K_v)$ and use Shapiro with $V\otimes\F_p[J]$,
+the second factor acted on by inverse translation.
+An upstairs Kummer lift corestricting to $x_v$ gives a cocycle
+whose augmentation represents $x_v$. Adjust by a coboundary to
+make this equality exact. Specialize $[g]$ to $1+\nu_v(g)\epsilon$
+with $\epsilon^2=0$. The coefficient of $\epsilon$ satisfies the
+desired equation because the action uses the inverse. On restriction
+to $M_w$ it is a linear combination of translates of the upstairs
+Kummer lift, as required.
+
+\begin{lemma}\label{scalar}
+Under these assumptions, stability over $M$ holds precisely when
+\begin{equation}\label{obstruction}
+ B_\nu(x)=\sum_v\inv_v\left(b_{v,x}\cup_e x+\nu_v\cup\alpha\right)
+ \ne0\quad\text{in }\tfrac1p\Z/\Z\simeq\F_p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The summands use cocycles by the cup product rule. The difference
+between two local lifts lies in $U_{v,p}$ for $M/K$, orthogonal
+to $x_v\in N_{v,p}$.
+
+By Lemma~\ref{rows} and its proof, failure over $M$ is equivalent
+to $\res x=(\sigma-1)y$ for a $p$-Selmer class $y$ over $M$,
+choosing $\chi(\sigma)=1$. Equivalently there is a global cochain
+$\beta$ with $d\beta=\nu\cup x$ restricting everywhere upstairs
+to Kummer classes. Indeed on $V\oplus V$ use the action
+$(z,w)\mapsto(gz,gw-\nu(g)gz)$. Then $(\res x,y)$ is invariant
+and lifts uniquely in cohomology by inflation--restriction.
+Adjust the first coordinate to $x$ to get $(x,\beta)$.
+Restriction proves the converse. Checking one prolongation per
+place suffices since the conjugates of $y$ differ by multiples
+of $\res x$.
+
+The local lifts show that $\nu\cup x$ is locally zero in
+cohomology. The localization kernel in $H^2(K,V)$ is dual to
+that in $H^1(K,V)$ by \cite[Lemma 4.4(c)]{PT}. The latter is
+zero by restricting to $K(V)$, applying Chebotarev there to the
+resulting homomorphism, and using $H^1(G_0,V)=0$. Thus a global
+$\beta$ exists before imposing the Kummer conditions.
+Its defects $\beta-b_{v,x}$ modulo $U_{v,p}$ have finite support.
+By Poitou--Tate \cite[Theorem 4.2]{Ces} a global cocycle corrects
+them precisely when they annihilate the dual Selmer group with
+conditions $N_{v,p}$, which is $C$. Pairing with $x$ gives
+$-B_\nu(x)$ by reciprocity for the global cocycle
+$\beta\cup_e x+\nu\cup\alpha$. This proves the test.
+\end{proof}
+
+\subsection{The Frobenius value}
+At a place outside $\Sigma$ ramified in $M$ write $g$ for a
+Frobenius lift, so $g$ fixes $\mu_p$. Choose $u$ with
+$x(g)=(g-1)u$. The cup rule applied to $b_{v,x}\cup_e u$ shows
+that the local summand is the invariant of $\nu_v$ cupped with
+the unramified cocycle $\alpha+x\cup_e u$ of value
+\begin{equation}\label{frob}
+             z_x(g)=\alpha(g)+e(x(g),gu).
+\end{equation}
+The value is independent of $u$, since $(g-1)V$ is orthogonal
+to the fixed vectors. For $g'=hgh^{-1}$ use $u'=hu-x(h)$.
+Expanding $d\alpha$ on $g'h=hg$ gives
+\[
+ \alpha(g')=h\alpha(g)-e(x(h),hx(g))+e(x(g'),g'x(h)),
+\]
+so $z_x(g')=h z_x(g)$. This is the scalar version of the
+Frobenius computation in \cite[Section 3]{S}.
+
+\section{Counting the characters}
+A place of type zero means a good place outside $p$ with $t_v=0$.
+We first restrict ramification to places outside $\Sigma$.
+Write $\Sigma_f$ for the finite places in $\Sigma$ and put
+\[
+ U_\Sigma=\mathcal O_{K,\Sigma}^\times,\qquad
+ \mathcal D=\operatorname{Hom}(U_\Sigma,\Z/q\Z),\qquad
+ F=H_k(V,U_\Sigma^{1/q}).
+\]
+Global class field theory presents a character with values in
+$\Z/q\Z$ by the following data. At the places of $\Sigma_f$ choose
+unramified values $b_v$ on uniformizers. Outside $\Sigma$ choose
+characters on residue units, almost all zero. Require the sum of
+these local homomorphisms on $U_\Sigma$ to be zero in $\mathcal D$.
+Indeed a principal idele brings every idele into the product of
+local groups at $\Sigma$ and units elsewhere by triviality of the
+$\Sigma$-class group. The ambiguity is exactly $U_\Sigma$.
+Archimedean characters vanish since $q$ is odd. The conductor norm
+is the product of the norms of the marked places, meaning those
+with nonzero unit character. Each field of degree $q$ arises from
+$\varphi(q)$ surjective characters.
+
+\subsection{Local characters and their weights}
+There are $\varphi(p^j)$ marks of exact order $p^j$ when $v$ splits
+in $H_j$, and none otherwise. Fix compatible roots of unity.
+With a choice of prolongation, a mark is
+\[
+ y\longmapsto p^{k-j}a_v [y^{(Nv-1)/p^j}]_j,
+ \qquad a_v\in(\Z/p^j\Z)^\times ,
+\]
+where brackets take the exponent in the chosen residue root.
+On $U_\Sigma$ the bracket is given by the action of Frobenius on
+$p^j$th roots. For $j=k$ and $x$ locally zero, the contribution
+to \eqref{obstruction} is $\pm\bar a_v[z_x(g)]_1$ with one common
+reciprocity sign. Indeed represent the unramified cocycle by the
+Kummer class of a unit with the indicated $p$th residue symbol and
+apply the local invariant formula. For $j<k$ the contribution
+vanishes since $\nu_v$ is unramified. The multiset of paired
+contributions to $\mathcal D$ and $\F_p$ depends only on the
+Frobenius class in a fixed finite quotient. Conjugation rescales
+the residue symbols and \eqref{frob} compatibly, reindexing the marks.
+The quotient exists by continuity and compactness for the finitely
+many cochains and representations used here.
+
+The mean number of marks per prime ideal is $W$ by Chebotarev,
+and the mean at type zero, counting zero elsewhere, is $a$.
+We justify positivity and a stronger fact for the character
+relations. Restriction identifies
+$\Gal(H_k(U_\Sigma^{1/q})/H_k)$ with the full group $\mathcal D$
+using the chosen roots. Indeed $H^1(\Gal(H_k/K),\mu_q)=0$.
+For a generator acting by $d$ this follows immediately
+if $d-1$ is a unit. If $v_p(d-1)=l$ with $0<l<k$,
+the order is $p^{k-l}$ and the geometric norm sum has valuation
+$k-l$ by the binomial theorem. Its kernel is $(d-1)\mu_q$
+in additive notation. The trivial group is immediate.
+Thus $U_\Sigma/U_\Sigma^q$ injects into $H_k^\times/H_k^{\times q}$
+by inflation--restriction and valuations off $\Sigma$.
+Kummer theory gives the assertion.
+
+Every vector of $\mathcal D$ has a lift to $F/H_k$ acting
+without nonzero fixed vectors on $V$. For $p\nmid |G_0|$ the residual
+and radical extensions over $H_k$ are disjoint by degrees.
+The residual group over $H_k$ is nontrivial, since otherwise
+$G_0$ would be cyclic of order dividing $p-1$, contrary to
+irreducibility. Its nonidentity elements have determinant one
+and no nonzero fixed vector. For $p\mid |G_0|$ raise a lift of $-I$ to a
+large $p$-power. The lift fixes $\mu_p$, so this power fixes
+$H_k$ and all unit radicals. Given any lift of the vector, we
+can consequently choose between $g$ and $-g$ on $V$. They cannot
+both have a nonzero fixed vector in determinant one. This proves $a>0$,
+and the identity gives $a<W$. For $p\ge5$ residual transvections
+over $K$ persist over $H_k$ by perfectness of $\mathrm{SL}_2(\F_p)$.
+
+\subsection{Ordinary classes and one extra coordinate}
+We have $H^1(\Gal(F/K),V)=0$. Indeed the kernel over $K(V,H_k)$
+is acted on by cyclotomic scalars in the radical coordinates,
+and the kernel of $K(V,H_k)/K(V)$ is central in the group over
+$K$. Neither admits an equivariant homomorphism to $V$ by
+irreducibility. Apply inflation--restriction twice.
+
+For a $D_0$-basis of the span of $S$ in $H^1(K,V)$, its cocycles
+therefore restrict jointly onto the full product of copies of $V$
+over $F$. Otherwise a nonzero $D_0$-linear combination of projections
+would kill the image, by semisimplicity of a direct sum of simple
+modules. Thus above any fixed element of $\Gal(F/K)$ the list
+is uniform on that product. In particular for every nonzero $x$
+the values of $x$ over $F$ fill $V$. For $h_1,h_2\in G_F$ the
+primitive $\alpha$ on their commutator has value
+$-2e(x(h_1),x(h_2))$ by its coboundary identity, with commutator
+$h_1h_2h_1^{-1}h_2^{-1}$. Multiplying a lift by these commutators
+preserves ordinary values and varies \eqref{frob} through every
+value whenever defined. This is the commutator argument of
+\cite[Theorem 3]{S}.
+
+Consequently for each fixed line generator $x$ every element of
+$\mathcal D\oplus\F_p$ occurs as the contribution of a full mark
+at a positive-density set of type zero primes. The ordinary
+condition is automatic there since $g-1$ is invertible.
+Without a line we use just $\mathcal D$.
+
+\section{The conductor asymptotic}
+\subsection{Mixing over products of type zero primes}
+Delete all places in $\Sigma$ from the weights temporarily, writing
+$h',w'$ for the results. Consider squarefree ideals of norm at most
+$X$ supported on type zero primes outside $\Sigma$, with a mark at
+each prime. Sum the contributions in $\mathcal D$, or in
+$\mathcal D\oplus\F_p$ for any one fixed line. We claim that the
+totals are asymptotically uniform and the size of the collection is
+\[
+                   C(h')X(\log X)^{a-1}(1+o(1)).
+\]
+The same holds for unrestricted types with $w',W$ in place of
+$h',a$, using only $\mathcal D$.
+
+For a character $\psi$ of the finite group of contributions
+let the prime weight be the sum of $\psi$ over the allowed marks.
+Extend multiplicatively to squarefree ideals, with weight zero
+otherwise. For nontrivial $\psi$ the mean of the absolute prime
+weight is strictly smaller than for the trivial character.
+Indeed on a positive-density set a mark occurs with value different
+from one. Its opposite gives a distinct value since the group
+has odd order, giving strict triangle inequality there.
+
+For any of these absolute weights $f$ of positive prime mean $a_f$,
+Wirsing's theorem \cite[Lemma 9]{Moree} gives the equivalent
+$C(f)X(\log X)^{a_f-1}$. Group by rational norm. At a rational
+prime the first coefficient sums the degree-one contributions and
+has the same prime mean by Chebotarev, since the higher-degree
+primes contribute $O(\sqrt X\log X)$ to counts and a convergent
+reciprocal sum. Prime-power coefficients are uniformly bounded
+and vanish beyond degree $[K:\Q]$. The normalized product
+in \eqref{constant} converges to a positive value by the fixed-field
+Chebotarev error and partial summation, or the Frobenian prime
+estimates of \cite[Lemma 2.4]{LM} applied after induction to $\Q$.
+Mertens' product formula gives \eqref{constant} from Wirsing's
+partial product. A nonnegative Frobenian weight of zero mean has
+finite prime support. Thus the triangle bound on each nontrivial
+character sum is of lower order. Fourier inversion proves the claim.
+
+We may require a type zero mark of exact order $q$ outside any
+additional fixed finite set. Forbidding all such marks lowers the
+prime mean by $w_k\tau_0(k)>0$. This requirement ensures
+surjectivity of the character and supplies a totally ramified place.
+
+\subsection{Adding primes of positive type}
+By Lemma~\ref{rows} every ramified prime of positive type must have
+full inertia order and uses at least $d_0$ rows of $\lambda$.
+Hence there are at most $m$ such primes. To the type zero count
+add an ordered list of $j\le m$ distinct such primes.
+A fixed Frobenian condition at each position of mean mark count
+$\delta_i$ gives a multiplier
+\begin{equation}\label{extra}
+       (\log\log X)^j\left(\prod_{i=1}^j\delta_i+o(1)\right).
+\end{equation}
+The uniformity for any prescribed total persists, including a
+target depending on the added data. We may refine the finite
+Galois quotient and average over prolongations since Frobenius
+classes carry uniform conjugates and the tests are intrinsic.
+
+Indeed for $Z=X^{1/\log\log X}$, when all added norms are at
+most $Z$ their product $P$ is $X^{o(1)}$. The type zero asymptotic
+at $X/P$ is uniform in that range and the supports are automatically
+coprime. The harmonic sums up to $Z$ give
+$\delta_i\log\log X+o(\log\log X)$ by Chebotarev.
+Coincidences are negligible by convergence of the reciprocal-square
+sum. To bound the remainder, the count with $j$ extra primes of
+bounded weights is
+\[
+ O\left(X(\log(2X))^{a-1}(\log\log(3X))^j\right).
+\]
+Induct from the type zero estimate by summing the previous bound
+at $X/Nv$. Up to $\sqrt X$ this costs $O(\log\log X)$, and on
+$Z<Nv\le\sqrt X$ only $o(\log\log X)$. Above $\sqrt X$ the
+intervals $Xe^{-n-1}<Nv\le Xe^{-n}$ have harmonic mass
+$O(1/\log X)$ individually by the prime ideal bound.
+Summing $(1+n)^{a-1}/\log X$ costs $O((\log X)^{a-1})$ since
+$a>0$. This proves the bound and discards the tail with any large
+added prime. The same upper bound with a smaller positive exponent
+applies on excluding all full type zero marks outside a finite set.
+If the reduced mean is zero, majorize the remaining finite support
+by also allowing weight $a/2$ at all other primes for this bound.
+
+\subsection{Proof of the counting theorem}
+Only $j=m$ contributes to the leading term of $N_0(X)$.
+All $m$ types must equal $d_0$ by the row bound if $d_0=1$,
+and by the absence of type one at full marks otherwise.
+Each position has mean $w_k\tau_{d_0}(k)$. Conditional on this
+type, ordinary evaluations have the independent uniform laws
+above by \eqref{extra}. For each fixed set of added marks and
+local data at $\Sigma$, the unit relation costs $1/|\mathcal D|$.
+Thus the $\Sigma_f$ values remain uniform. Summing over them gives
+\[
+ \frac{q^{|\Sigma_f|}}{|\mathcal D|}=\eta
+\]
+by the unit theorem. Requiring units at $I$ and zero at $B\setminus I$
+retains the fraction $\varphi(q)^{|I|}/q^b$.
+
+Given these values, the test of surjectivity is exactly that
+$\lambda_I$ be onto and that the added rows map $\ker\lambda_I$
+onto their $t$-dimensional target. For $D_0=\F_p$ the latter
+probability is $J_I$ by the usual rank count. Otherwise the
+evaluation is a uniform $D_0$-linear map on the $D_0$-span to
+$V^m$. Take a $D_0$-basis of the largest $D_0$-subspace of the
+kernel and adjoin lifts of an $\F_p$-basis modulo it. The resulting
+list is $D_0$-independent. Indeed modulo that subspace any relation
+can be written $v+\theta w=0$ for two vectors of the remaining
+$\F_p$-space and $\theta\in D_0\setminus\F_p$. A nonzero $w$
+would give a larger $D_0$-subspace. The first $h_I$ images must
+be independent over $D_0$, since a loss of two dimensions over
+$\F_p$ is impossible. Projecting the remaining images to the
+quotient now gives \eqref{nonsplit} by ordinary rank counting.
+
+After this test $\dim C=n_I-t\le1$. If it is one, the total
+in \eqref{obstruction} is uniform conditional on all added data
+and the unit relation. Indeed use the mixing result for that
+specific line. The local terms at $\Sigma$ are fixed, and at
+the added places \eqref{frob} uses only Frobenius and the mark.
+Thus the last probability is $1-p^{-1}$ by Lemma~\ref{scalar}.
+For dimension zero Lemma~\ref{rows} suffices. Divide by $m!$
+to forget order and by $\varphi(q)$ to forget the character.
+For $N(X)$ there is only the unit relation and character division,
+using $w'$.
+
+Finally restore possible ramification at auxiliary finite places
+of $\Sigma$. Fix uniformizers there and sum over the finitely many
+unit characters as well as uniformizer values. A unit character
+merely shifts the target in $\mathcal D$ by its evaluation on
+$u\pi_v^{-\operatorname{ord}_v u}$ for $u\in U_\Sigma$,
+and if nonzero divides the cutoff by $Nv$. For $N(X)$ this
+restores $1+w(v)/Nv$. In $N_0(X)$ a fixed ramified place of
+positive type either fails \eqref{partial} or leaves at most $m-1$
+variable positive types. At type zero the fixed local term only
+translates the scalar test, so we restore $1+h(v)/Nv$.
+This gives exactly \eqref{asymp}. Positivity follows already
+from $I=\varnothing$.
+
+At a place above $p$, the fixed unramified extension of local
+degree $q$ has finite torsion on $E$ by the local formal logarithm.
+Its order $b_0$ bounds and is divisible by the order of every
+global torsion group in this family. Require a totally ramified
+type zero place outside the ramification of $K(E[b_0])$, at no
+leading cost. Then $L$ is disjoint from that field, so all torsion
+is rational over $K$. Under stability $\sigma P-P$ is torsion
+by Proposition~\ref{structure}, hence fixed and killed by $q$.
+It is zero since $V^{G_K}=0$. This completes the proof.\qed
+
+\section{The distribution of the Galois action}
+We prove Theorem~\ref{action}. Write $G=\Gal(L/K)$ and identify the
+base group $Y(K)$ with its restriction. Proposition~\ref{structure}
+gives $Y(K)=qY$ and $Y/Y(K)\simeq R^c$. We first determine the dual
+of $Y^G/Y(K)$ and then recover the abstract group $(\sigma-1)Y$.
+
+\subsection{The local quotients}
+By the leading term in Theorem~\ref{count}, a proportion tending to
+one of the fields under consideration have exactly $s$ ramified
+places of positive residual dimension. All $s$ are totally
+ramified with Frobenius reducing to a nonidentity unipotent, and
+all places of Tamagawa number divisible by $p$ split. Write
+$g_i$ for the Frobenius matrices at these $s$ places on $E[q]$.
+They have determinant one since total tame abelian ramification
+forces the residue cardinality to be one modulo $q$. The modules
+\[
+ W_i=E[q]/(g_i-1)E[q]
+\]
+are cyclic of lengths $t_i=\max\{j\le k:\Tr g_i\equiv2\bmod p^j\}$,
+since $g_i-1$ has a unit entry and determinant $2-\Tr g_i$.
+
+With $\vee$ denoting Pontryagin duality, we claim that
+\begin{equation}\label{actionfixed}
+     (Y^G/Y(K))^\vee\simeq
+          \left(\bigoplus_i W_i\right)/\loc\Delta[q].
+\end{equation}
+Take $n$ a power of $p$ divisible by $q$ times the exponent of $A$.
+Then $n$ kills $Y/\Delta$, so every class in $Y^G/Y(K)$ has a
+fixed representative killed by $n$, by divisibility of $\Delta$.
+In \eqref{compare} the unramified places contribute nothing by
+the norm calculation and the splitting just noted. At ramified
+places of residual dimension zero the Frobenius difference is
+invertible at every level. At each of the $s$ remaining places
+the norm on the unramified Kummer condition is multiplication
+by $q$, since the extension is totally ramified and restriction
+identifies the unramified conditions. Thus passage to the local
+quotient is induced by $[n/q]:E[n]\to E[q]$, by right exactness
+of coinvariants. On the base group killed by $n$ this map has
+image $\Delta[q]$. This proves \eqref{actionfixed}.
+
+\subsection{Joint Frobenius data}
+The counting argument applies on a fixed finite Galois quotient
+enlarged to record $E[q]$ and the cocycles below. Before the test
+that the $s$ residual rows on $S$ are independent, the $g_i$
+are consequently independent and uniform as in the theorem.
+Indeed the sum over the other ramified places absorbs the unit
+relations for every fixed tuple, and the residual rows exhaust
+$S$ on stability. Thus there is no remaining form to test.
+One may choose prolongations uniformly in the Frobenius classes
+since the local tests are intrinsic.
+
+Take cocycles for an $R$-basis of $\Delta[q]$ and an $\F_p$-basis
+of $A[p]$. On the absolute Galois group of $K(E[q])$ their
+joint image is $E[q]^\rho\oplus E[p]^c$, as in \cite{SP}.
+Indeed the residual image contains both elementary root groups
+in a suitable basis, by taking powers of two transvections with
+distinct fixed lines, obtained by irreducibility. Hence it contains
+$-I$, which also occurs at level $q$ by raising a lift to a
+sufficiently high power of $p$. The central $-I$ kills the first
+cohomology of the level-$q$ image with coefficients in $E[p]$.
+Thus the residual basis classes remain independent on restriction.
+A proper submodule of $E[p]^s$ would be killed by a nonzero linear
+combination of the projections by simplicity and absolute
+irreducibility. This gives surjectivity modulo $p$, and Nakayama's
+lemma gives the joint image.
+
+Consequently, given the $g_i$, the evaluations at each place are
+uniform on the full joint module. Choose cyclic coordinates
+$W_i\simeq R/p^{t_i}R$. The localizations of $\Delta[q]$ have
+the law of an $s$ by $\rho$ matrix with independent uniform entries
+in $R$, reducing row $i$ modulo $p^{t_i}$. Reduction of these rows
+modulo $p$ gives precisely the evaluations of the basis of
+$\Delta[p]$ obtained by $[q/p]$. The $c$ further columns from
+$A[p]$ are independent uniform residual columns. Thus requiring
+the combined residual matrix to be invertible has probability
+independent of the $g_i$. Conditional on this event the first
+matrix over $R$ is a uniform split injection $R^\rho\to R^s$,
+since every full-rank residual first block has the same number of
+invertible completions. Its image has the law of $\ker U$,
+independently of the $t_i$, by transitivity of $\GL_s(R)$ on
+direct summands of rank $\rho$.
+
+Writing $e_i$ for the standard basis of $R^s$, the right side
+of \eqref{actionfixed} is therefore distributed as
+\[
+ R^s/\left(\ker U+\sum_i p^{t_i}Re_i\right)
+       \simeq R^c/\sum_i p^{t_i}Ru_i.
+\]
+On the other hand, dualizing the map $\sigma-1$ from $Y/Y(K)$
+onto $(\sigma-1)Y$ realizes $(Y^G/Y(K))^\vee$ as a quotient
+of $R^c$ by $((\sigma-1)Y)^\vee$. By Smith normal form the
+isomorphism type of a submodule of $R^c$ is determined by that
+of the quotient. Finite abelian groups are abstractly isomorphic
+to their duals. This proves \eqref{actionimage}.
+\subsection{The trace weights}
+We recall Serre's lifting argument \cite[Chapter IV, Lemma 3]{Serre}.
+For $p\ge5$ the determinant-one image on $E[q]$ is all of
+$\operatorname{SL}_2(R)$. Its reduction contains the derived
+group of the residual image, hence $\operatorname{SL}_2(\F_p)$.
+Indeed conjugation by $\operatorname{diag}(a,a^{-1})$ for
+$a^2\ne1$ exhibits all elementary root elements as commutators.
+For $k\ge2$ choose a determinant-one lift $B+pD'$ of
+$B=I+e_{12}$, using matrix units. Modulo $p^2$,
+\[
+ (B+pD')^p\equiv B^p+p\sum_{i=0}^{p-1}B^iD'B^{p-1-i}
+                  \equiv I+p e_{12}.
+\]
+Each summand entry is a polynomial of degree at most two in $i$,
+with zero sum modulo $p$. The conjugates of $e_{12}$ span the
+trace-zero matrices, as seen using $e_{21}$ and its conjugate
+by $B$. Taking successive $p$th powers lifts these directions
+at every step, since
+$(I+p^a Z)^p\equiv I+p^{a+1}Z\bmod p^{a+2}$ for $a\ge1$.
+This fills each congruence kernel. At a lift from level $p^a$
+to $p^{a+1}$ the trace digit varies by $\Tr(gZ)$ modulo $p$
+with $Z$ uniform of trace zero. This functional is nonzero
+since $g$ is nonscalar modulo $p$. Hence $\alpha_j=p^{1-j}$.
+
+\subsection{The order of the action}
+Put $n=p^{k-j}$. By Proposition~\ref{structure}, the geometric sum
+$1+\sigma+\cdots+\sigma^{n-1}$ has kernel $Y[n]$. Thus
+$\sigma^n$ acts trivially exactly when $n(\sigma-1)Y=0$,
+equivalently when the action is trivial on $nY$,
+the restricted primary group at degree $p^j$.
+By \eqref{actionimage} this asks that $p^{t_i}u_i$ vanish
+modulo $p^j$ for every $i$. Draw $U$ initially with independent
+uniform columns. Each $t_i<j$ requires divisibility of the
+column by $p^{j-t_i}$, at cost $p^{-c(j-t_i)}$, and forces it
+to vanish modulo $p$. The $h$ unrestricted columns must
+therefore give full residual rank, at cost $r_c(h)$. Summing
+and conditioning on surjectivity of $U$ gives
+\eqref{actionorder} and completes the proof.\qed
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{99}
+\bibitem{Brau} J.~Brau,
+\href{https://arxiv.org/abs/1401.3304}{\emph{Selmer groups of elliptic curves in degree $p$ extensions}}, 2014.
+\bibitem{Ces} K.~\v{C}esnavi\v{c}ius,
+\href{https://www.math.uni-bonn.de/people/kestutis/selmer-growth.pdf}{\emph{$p$-Selmer growth in extensions of degree $p$}},
+J. Lond. Math. Soc. (2) \textbf{95} (2017), 833--852.
+\bibitem{G} P.~Graham, \emph{The $p$-primary Tate--Shafarevich groups of elliptic curves
+in cyclic extensions and their invariant parts},
+\href{https://hexagonmath.org/pdf/2612.00109v2}{Hexagon 2612.00109v2}.
+\bibitem{KP} D.~Keliher and S.~W.~Park,
+\href{https://arxiv.org/abs/2607.01126}{\emph{Distribution of Selmer ranks in prime cyclic extensions}}, 2026.
+\bibitem{LM} D.~Loughran and L.~Matthiesen,
+\href{https://arxiv.org/abs/1904.12845}{\emph{Frobenian multiplicative functions and rational points in fibrations}}, arXiv:1904.12845v2.
+\bibitem{Moree} P.~Moree,
+\href{https://arxiv.org/abs/math/0404339}{\emph{On the distribution of the order and index of $g$ modulo $p$ over residue classes II}}, 2004.
+\bibitem{MR} B.~Mazur and K.~Rubin, with an appendix by M.~Larsen,
+\href{https://arxiv.org/abs/1503.04642}{\emph{Diophantine stability}},
+Amer. J. Math. \textbf{140} (2018), 571--616.
+\bibitem{MS1} A.~Morgan and A.~Smith,
+\emph{The Cassels--Tate pairing for finite Galois modules},
+\href{https://arxiv.org/abs/2103.08530}{arXiv:2103.08530v3}.
+\bibitem{MS2} A.~Morgan and A.~Smith,
+\emph{Field change for the Cassels--Tate pairing and applications to class groups},
+\href{https://doi.org/10.1007/s40993-024-00545-2}{Res. Number Theory \textbf{10} (2024)}, article 61,
+\href{https://arxiv.org/abs/2206.13403v1}{arXiv:2206.13403v1}.
+\bibitem{OX} Y.~Ouyang and J.~Xie,
+\href{https://doi.org/10.1112/S0010437X22007734}{\emph{The growth of Tate--Shafarevich groups in cyclic extensions}},
+Compos. Math. \textbf{158} (2022), 2014--2032.
+\bibitem{PR} S.~Pathak and A.~Ray,
+\href{https://arxiv.org/abs/2504.15945}{\emph{Selmer stability for elliptic curves in Galois $\ell$-extensions}},
+Math. Nachr. \textbf{299} (2026), 343--366.
+\bibitem{PT} K.~\v{C}esnavi\v{c}ius,
+\href{https://www.math.uni-bonn.de/people/kestutis/poitou-tate.pdf}{\emph{Poitou--Tate without restrictions on the order}},
+Math. Res. Lett. \textbf{22} (2015), 1621--1666.
+\bibitem{S} B.~Shaibat, \emph{Selmer groups at one auxiliary prime and growth in cyclic fields},
+\href{https://hexagonmath.org/pdf/2612.03059v1}{Hexagon 2612.03059v1}.
+\bibitem{Serre} J.-P.~Serre, \emph{Abelian $\ell$-adic representations and elliptic curves},
+W.~A.~Benjamin, 1968.
+\bibitem{SP} D.~P.~Singh,
+\href{https://devsingh05.github.io/math/results/selmer-prescription/}{\emph{Prescribing cyclic Selmer growth with trivial Galois action}}, preprint, 2026.
+\bibitem{Tav} J.~Tavernier,
+\href{https://arxiv.org/abs/2407.14341v1}{\emph{Abelian number fields with frobenian conditions}}, arXiv:2407.14341v1.
+\bibitem{VW} T.~Vavasour and C.~Wuthrich, \emph{Mordell--Weil groups as Galois modules},
+Algebra Number Theory \textbf{20} (2026), 2215--2253,
+\href{https://arxiv.org/abs/2306.13365v2}{arXiv:2306.13365v2}.
+\bibitem{Wood} M.~M.~Wood,
+\href{https://arxiv.org/abs/0811.3774}{\emph{On the probabilities of local behaviors in abelian field extensions}}, arXiv:0811.3774.
+\end{thebibliography}
+\end{document}

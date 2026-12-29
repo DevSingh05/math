@@ -25,9 +25,11 @@ SEL_PRESCRIPTION = 'selmer-prescription'
 SHARP_SUPPORT = 'sharp-support'
 CONDUCTORS = 'selmer-conductors'
 SPIN_FAMILIES = 'spin-families'
-AMSART_PAPERS = {CONDUCTORS, SPIN_FAMILIES, SEL_PRESCRIPTION, SHARP_SUPPORT, JACOBI, PAIRED_SHA, JACOBI_TOWERS}
+JOINT_TWISTS = 'joint-twists'
+AMSART_PAPERS = {JOINT_TWISTS, CONDUCTORS, SPIN_FAMILIES, SEL_PRESCRIPTION, SHARP_SUPPORT, JACOBI, PAIRED_SHA, JACOBI_TOWERS}
 LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
+             JOINT_TWISTS: 'Joint-Twists.tex',
              CONDUCTORS: 'Selmer-Conductors.tex', SPIN_FAMILIES: 'Spin-Families.tex',
              SEL_PRESCRIPTION: 'Selmer-Prescription.tex', SHARP_SUPPORT: 'Sharp-Support.tex',
              PAIRED_SHA: 'Paired-Sha.tex', JACOBI_TOWERS: 'Jacobi-Towers.tex',
@@ -40,6 +42,7 @@ ENDPOINT = 'erdos-177'
 PAPERS = {
     'perimeter-diagram': ('75', 'The perimeter, diameter and inradius diagram for planar convex bodies', '29 December 2026', 'Geometry'),
     'sharp-inner-area': ('72', 'Inner area at fixed diameter and circumradius through every feasible depth', '28 December 2026', 'Geometry'),
+    JOINT_TWISTS: ('80', 'Joint Selmer dimensions of quadratic twists', '29 December 2026', 'Number theory'),
     CONDUCTORS: ('78', 'Cyclic Selmer stability ordered by conductor', '29 December 2026', 'Number theory'),
     SPIN_FAMILIES: ('79', 'One ramified prime in cyclic extensions of 2-power degree', '29 December 2026', 'Number theory'),
     SEL_PRESCRIPTION: ('76', 'Prescribing cyclic Selmer growth with trivial Galois action', '28 December 2026', 'Number theory'),
@@ -177,7 +180,7 @@ class Edition:
                 title += ' ('+m['thmtitle']+')'
             return self.block(f'<section class="statement" id="{ident}">')+r'\textbf{'+title+r'.} '
         if m['endthm']:
-            if self.slug in (PAIRED_SHA, JACOBI_TOWERS, SEL_PRESCRIPTION, SHARP_SUPPORT, CONDUCTORS, SPIN_FAMILIES):
+            if self.slug in (PAIRED_SHA, JACOBI_TOWERS, SEL_PRESCRIPTION, SHARP_SUPPORT, CONDUCTORS, SPIN_FAMILIES, JOINT_TWISTS):
                 page = self.pages[f'theorem.{self.count["theorem"]}']
                 return self.block(f'<p class="ack"><a href="@@PDF@@" data-pdf-page="{page}">Original PDF, page {page}</a></p></section>')
             return self.block('</section>')
@@ -285,7 +288,7 @@ class Edition:
                 tex = tex.replace(r'\bigm|', r'\mid').replace(r'\biggm|', r'\mid')
             if self.slug == CONDUCTORS:
                 tex = tex.replace(r'\qed', '□').replace(r'\hspace{36mm}', r'\qquad')
-            if self.slug in (PAIRED_SHA, SHARP_SUPPORT, SPIN_FAMILIES):
+            if self.slug in (PAIRED_SHA, SHARP_SUPPORT, SPIN_FAMILIES, JOINT_TWISTS):
                 tex = tex.replace(r'\smallskip', '').replace(r'\texorpdfstring{$T$}{T}', 'T')
         elif self.slug == PROGRESSION:
             tex = tex.replace(r'\maketitle', '')
@@ -407,6 +410,7 @@ class Edition:
             counts = (self.total, len(self.contents), len(doc.xpath('.//section[@class="statement"]')),
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
             expected = {INTERPOLATION: (11, 18, 7, 8, 24, 21), JACOBI: (7, 13, 6, 4, 10, 11),
+                        JOINT_TWISTS: (11, 19, 10, 16, 25, 11),
                         CONDUCTORS: (11, 24, 5, 12, 17, 18), SPIN_FAMILIES: (9, 11, 8, 16, 24, 4),
                         SEL_PRESCRIPTION: (10, 18, 5, 19, 24, 10), SHARP_SUPPORT: (10, 14, 7, 17, 24, 10),
                         PAIRED_SHA: (8, 14, 5, 13, 18, 15), JACOBI_TOWERS: (7, 11, 7, 2, 9, 8),
@@ -423,7 +427,7 @@ class Edition:
                 equations = range(1, counts[3]+1)
                 assert doc.xpath('.//section[@class="statement"]/@id') == [f'statement-{i}' for i in statements]
                 assert doc.xpath('.//div[@class="numbers"]/a/@id') == [f'eq-{i}' for i in equations]
-                if self.slug in (PAIRED_SHA, JACOBI_TOWERS, SEL_PRESCRIPTION, SHARP_SUPPORT, CONDUCTORS, SPIN_FAMILIES):
+                if self.slug in (PAIRED_SHA, JACOBI_TOWERS, SEL_PRESCRIPTION, SHARP_SUPPORT, CONDUCTORS, SPIN_FAMILIES, JOINT_TWISTS):
                     links = doc.xpath('.//section[@class="statement"]//a/@data-pdf-page')
                     assert links == [str(self.pages[f'theorem.{i}']) for i in statements]
                     assert all(f'equation.{i}' in self.pages for i in equations)
@@ -474,7 +478,7 @@ def paper_source(slug, math, tensors):
         record = json.loads((ROOT/'records'/f'{slug}.json').read_text())
         src = math/slug/record.get('source_subdir','')/LOCAL_TEX[slug]
         revision = record.get('source_commit','main')
-        if slug in (PAIRED_SHA, JACOBI_TOWERS, SEL_PRESCRIPTION, SHARP_SUPPORT, CONDUCTORS, SPIN_FAMILIES):
+        if slug in (PAIRED_SHA, JACOBI_TOWERS, SEL_PRESCRIPTION, SHARP_SUPPORT, CONDUCTORS, SPIN_FAMILIES, JOINT_TWISTS):
             assert re.fullmatch('[0-9a-f]{40}', revision), slug
             assert str(record['number']) == PAPERS[slug][0], slug
         source_url = f'https://github.com/DevSingh05/math/blob/{revision}/{src.relative_to(math).as_posix()}'

@@ -83,3 +83,4 @@
 | 77 | [Minimal ramification for prescribed groups](https://devsingh05.github.io/math/results/sharp-support/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
 | 78 | [Selmer stability by conductor](https://devsingh05.github.io/math/results/selmer-conductors/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
 | 79 | [One ramified prime](https://devsingh05.github.io/math/results/spin-families/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
+| 80 | [Joint Selmer dimensions](https://devsingh05.github.io/math/results/joint-twists/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |

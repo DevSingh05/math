@@ -38,7 +38,7 @@ GLOBAL_NUMBERING = {BALLS, AUTO, PROGRESSION} | REED_MULLER_PAPERS | AMSART_PAPE
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
-    'perimeter-diagram': ('75', 'The perimeter, diameter and inradius diagram for planar convex bodies', '28 December 2026', 'Geometry'),
+    'perimeter-diagram': ('75', 'The perimeter, diameter and inradius diagram for planar convex bodies', '29 December 2026', 'Geometry'),
     'sharp-inner-area': ('72', 'Inner area at fixed diameter and circumradius through every feasible depth', '28 December 2026', 'Geometry'),
     CONDUCTORS: ('78', 'Cyclic Selmer stability ordered by conductor', '29 December 2026', 'Number theory'),
     SPIN_FAMILIES: ('79', 'One ramified prime in cyclic extensions of 2-power degree', '29 December 2026', 'Number theory'),

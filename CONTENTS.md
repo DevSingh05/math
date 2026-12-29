@@ -81,3 +81,5 @@
 | 75 | [The perimeter, diameter and inradius diagram for planar convex bodies](https://devsingh05.github.io/math/results/perimeter-diagram/) | Geometry / Analysis | Proof | Lean 4 · selected steps | Related prior work |
 | 76 | [Prescribing cyclic Selmer growth](https://devsingh05.github.io/math/results/selmer-prescription/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
 | 77 | [Minimal ramification for prescribed groups](https://devsingh05.github.io/math/results/sharp-support/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
+| 78 | [Selmer stability by conductor](https://devsingh05.github.io/math/results/selmer-conductors/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
+| 79 | [One ramified prime](https://devsingh05.github.io/math/results/spin-families/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |

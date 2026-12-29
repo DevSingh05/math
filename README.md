@@ -2,12 +2,14 @@
 
 [Research website](https://devsingh05.github.io/math/) · [Research index](https://devsingh05.github.io/math/catalogue/) · [Tensor geometry](https://devsingh05.github.io/math/tensor-geometry/) · [Experiments](https://devsingh05.github.io/math/experiments/) · [Updates](https://devsingh05.github.io/math/history/)
 
-The [numbered index](CONTENTS.md) covers 77 entries across eight subjects. Filter by [papers](https://devsingh05.github.io/math/catalogue/?view=pdf), [disproofs](https://devsingh05.github.io/math/catalogue/?result=counter), [Lean coverage](https://devsingh05.github.io/math/catalogue/?view=formal) or [earlier work](https://devsingh05.github.io/math/catalogue/?view=prior). A proof of one named case may leave the larger question open.
+The [numbered index](CONTENTS.md) covers 79 entries across eight subjects. Filter by [papers](https://devsingh05.github.io/math/catalogue/?view=pdf), [disproofs](https://devsingh05.github.io/math/catalogue/?result=counter), [Lean coverage](https://devsingh05.github.io/math/catalogue/?view=formal) or [earlier work](https://devsingh05.github.io/math/catalogue/?view=prior). A proof of one named case may leave the larger question open.
 
 ## Selected research
 
 | Question | Where to start |
 | --- | --- |
+| How often does the mod p Selmer group stay unchanged? | [Conductor asymptotic and action law](https://devsingh05.github.io/math/results/selmer-conductors/) · [Source](selmer-conductors/) |
+| Can one ramified prime suffice over the rationals at every power of two? | [A sequence of curves and simultaneous realizations](https://devsingh05.github.io/math/results/spin-families/) · [Source](spin-families/) |
 | Which full Selmer groups can have trivial action at positive rank? | [Classification and density](https://devsingh05.github.io/math/results/selmer-prescription/) · [Source](selmer-prescription/) |
 | Can one full pair occur with minimum ramification? | [Criterion and constructions](https://devsingh05.github.io/math/results/sharp-support/) · [Source](sharp-support/) |
 | Can changing the pairing hide a discrepancy? | [Signs on arithmetic progressions](https://devsingh05.github.io/math/results/progression-structures/) · [Collected notes and checks](progression-structures/) |

@@ -1,5 +1,9 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<p><strong>Let every pair of digits vote.</strong> Even after seeing the whole word, the best quadratic rule on its binary positions gets only half the signs right in the limit under the square-root bound. A separate argument rules out building the signs from a bounded number of shorter words at several growth rates in a common base.</p>
+<div class="row"><a href="note/xor/index.html">What can the digits tell us about the signs?</a><span>Nine papers</span></div>
+<div class="row"><a href="#digit-vote">Try every quadratic rule on 32 signs</a><span>Interactive</span></div>
+<div class="row"><a href="note/xor/verification/index.html">What was verified</a><span>70 Lean checks</span></div>
 <p><strong>Can a rule based on prime factors predict the next sign?</strong> Even if you see the whole word before choosing a multiplicative rule, its best agreement tends to one half under a square-root bound. A second argument limits how long a linear rule can keep working. Both tests apply to individual signings. The unrestricted question remains open.</p>
 <div class="row"><a href="note/words/zoom/index.html">Prime factors, hidden labels and linear prediction</a><span>Nine papers</span></div>
 <div class="row"><a href="note/words/zoom/verification/index.html">What the verification covers</a><span>59 Lean checks</span></div>
@@ -125,6 +129,104 @@
 })();
 </script>
 </section>
+<section class="pairing-lab" id="digit-vote" aria-labelledby="digit-head">
+<style>
+#digit-vote .dv-samples{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+#digit-vote .dv-samples button[aria-pressed="true"]{background:#89133e;color:#fff;border-color:#89133e}
+#digit-vote .dv-stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 0;margin:16px 0;gap:12px;border-block:1px solid #e5cad5;color:#623d4d;font:14px/1.4 var(--sans)}
+#digit-vote .dv-stat strong{color:#241821;display:block;font:600 clamp(22px,4vw,29px)/1.45 var(--mono)}
+#digit-vote .dv-grid{display:grid;gap:5px;grid-template-columns:repeat(8,minmax(0,1fr));margin:9px 0 12px}
+#digit-vote .dv-grid button{padding:3px 0 5px;border:1px solid #d7bfcb;min-width:0;border-radius:7px;min-height:54px;background:white;color:#2d1722;font:600 21px/1 var(--mono)}
+#digit-vote .dv-grid button small{display:block;font:11px/1.6 var(--mono);color:#6f5161}
+#digit-vote .dv-grid button.dv-miss{box-shadow:inset 0 -4px #b40b4c;color:#88103f;background:#ffe4ee}
+#digit-vote .dv-grid button.dv-hit{border:2px solid #186452;padding:2px 0 4px}
+#digit-vote .dv-grid button:hover{background:#f5d3df}
+#digit-vote .dv-key{font:14px/1.48 var(--sans);color:#614352}
+#digit-vote .dv-key span{color:#8e0f40;font-weight:600}
+#digit-vote .dv-key b{color:#135446}
+#digit-vote .dv-rule{margin:13px 0;background:white;border:1px solid #e7cfda;border-radius:9px;padding:11px 14px;font:15px/1.55 var(--sans)}
+#digit-vote #dv-terms{font:600 16px/1.55 var(--mono);display:block;overflow-wrap:break-word;color:#651135;margin-top:6px}
+@media(min-width:760px){#digit-vote .dv-grid{grid-template-columns:repeat(16,minmax(0,1fr))}}
+</style>
+<h2 id="digit-head">Same best score. How predictable are the signs?</h2>
+<p>Each of these 32-sign words has the smallest possible worst lead divided by the square root of the step. One fits a quadratic rule perfectly. Another is as far from those rules as any 32-sign word can be.</p>
+<div class="dv-samples" role="group" aria-label="Starting signs">
+<button type="button" data-word="ad4ad4ca" aria-pressed="true">Six mistakes</button>
+<button type="button" data-word="334acd4a" aria-pressed="false">Three mistakes</button>
+<button type="button" data-word="6a566a56" aria-pressed="false">Perfect fit</button>
+</div>
+<p class="dv-key">Tap a sign to flip it. The <span>pink underline</span> marks a mistake in the best guess shown. A <b>green border</b> marks one progression attaining the worst ratio.</p>
+<div id="dv-grid" class="dv-grid" aria-label="Edit signs"></div>
+<div class="dv-stat" aria-live="polite">
+<div>Best agreement<strong id="dv-best"></strong></div>
+<div>Worst ratio<strong id="dv-ratio"></strong></div>
+</div>
+<p id="dv-witness"></p>
+<div class="dv-rule">One best rule uses these votes<span id="dv-terms"></span></div>
+<p class="dv-key">Write the position in binary, with A worth 1, B worth 2, C worth 4, D worth 8 and E worth 16. A vote such as AC counts when both bits are on. The constant 1 always counts. An odd total predicts minus. An even total predicts plus.</p>
+<p>The test tries all 65,536 quadratic rules. It illustrates a finite calculation. <a href="note/xor/index.html">The result for long words</a> says that under a fixed square-root bound even the best rule loses its advantage.</p>
+<script>
+(function(){
+ const root=document.getElementById('digit-vote');
+ const el=name=>root.querySelector('#dv-'+name);
+ const buttons=Array.from(root.querySelectorAll('button[data-word]'));
+ const digits=[0,1,2,3,4], masks=digits.map(i=>{
+  let w=0;
+  for(let n=0;n<32;n++)if((n>>i)&1) w|=1<<n;
+  return w;
+ });
+ const parts=[-1,...masks], names=['1',...'ABCDE'];
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
+    parts.push(masks[i]&masks[j]);names.push('ABCDE'[i]+'ABCDE'[j]);
+ }
+ const rules=new Int32Array(65536);
+ for(let i=0;i<16;i++)for(let j=0;j<(1<<i);j++)rules[(1<<i)+j]=rules[j]^parts[i];
+ function weight(w){
+   w=w-((w>>>1)&0x55555555);
+   w=(w&0x33333333)+((w>>>2)&0x33333333);
+   return (((w+(w>>>4))&0x0f0f0f0f)*0x01010101)>>>24;
+ }
+ let current=parseInt(buttons[0].dataset.word,16)|0;
+ const slots=Array.from({length:32},(_,i)=>{
+   const b=document.createElement('button');b.type='button';
+   b.addEventListener('click',()=>{current^=1<<i;draw();});
+   el('grid').append(b);return b;
+ });
+ function draw(){
+  let misses=33,winner=0;
+  for(let i=0;i<rules.length;i++){
+    const d=weight(current^rules[i]);
+    if(d<misses){misses=d;winner=i}
+  }
+  let lead=0,step=1,start=0,len=1,group=0;
+  for(let d=1;d<32;d++)for(let a=0;a<32;a++){
+    let sum=0,mask=0;
+    for(let j=a;j<32;j+=d){
+       sum+=((current>>>j)&1)?-1:1;mask|=1<<j;
+       if(sum*sum*step>lead*lead*d){
+         step=d;start=a;len=1+(j-a)/d;lead=sum;group=mask;
+       }
+    }
+  }
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String((parseInt(b.dataset.word,16)|0)===current)));
+  slots.forEach((b,i)=>{
+    const neg=(current>>>i)&1,miss=((current^rules[winner])>>>i)&1,hit=(group>>>i)&1;
+    b.classList.toggle('dv-miss',!!miss);b.classList.toggle('dv-hit',!!hit);
+    b.innerHTML='<small>'+i+'</small>'+(neg?'−':'+');
+    b.setAttribute('aria-label','Position '+i+', '+(neg?'minus':'plus')+(miss?', wrong prediction':'')+(hit?', in progression':'')+'. Flip sign');
+  });
+  el('best').textContent=(32-misses)+' / 32';
+  el('ratio').textContent=(Math.abs(lead)/Math.sqrt(step)).toFixed(4);
+  el('witness').textContent='Start at '+start+' and take '+len+' terms at step '+step+'. The '+(lead<0?'minus':'plus')+' signs lead by '+Math.abs(lead)+'.';
+  const used=names.filter((_,j)=>winner&(1<<j));
+  el('terms').textContent=used.length?used.join(' + '):'No votes. Always plus.';
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{current=parseInt(b.dataset.word,16)|0;draw()}));
+ draw();
+})();
+</script>
+</section>
+
 <section class="pairing-lab" id="tile-walk">
 <style>
 #tile-walk .moves{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}

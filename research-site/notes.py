@@ -130,6 +130,11 @@ def render_note(r, source, rev, page, route):
                 '<p><strong>Individual signings.</strong> <a href="individual/README.md">New proofs without a positive entropy assumption</a> cover every common power-of-two length on three letters, changing rules and Gaussian sign codings.</p>'))
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>29 December.</strong> <a href="rigidity/README.md">Can the prime factors of a position predict its sign?</a> The new proofs concern multiplicative rules and short recurrences. The <a href="https://devsingh05.github.io/math/results/progression-discrepancy/read/#statement-7">fifth edition</a> raises the general multiplier to 1.256618.</p>'))
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Digits and clocks.</strong> <a href="digits/README.md">What can the digits tell us about the signs?</a> The new proofs test predictions based on pairs of digits and rule out constructions with several growth rates.</p>'))
+        if src == 'progression-structures/rigidity/README.md':
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Further results.</strong> <a href="../digits/README.md">Digits and clocks</a> studies prediction from pairs of digits, the patterns on a binary cube and a new obstruction to building words by substitution.</p>'))
         if src == 'progression-structures/individual/README.md':
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>Further results.</strong> <a href="../rigidity/README.md">Prime factors and prediction</a> discusses the new restrictions on a single signing and links to the improved general bound of 1.256618.</p>'))
@@ -191,6 +196,10 @@ def render_note(r, source, rev, page, route):
                     dest = main + 'words/zoom/'
                 if target == 'progression-structures/rigidity/Checks.md':
                     dest = main + 'words/zoom/verification/'
+                if target == 'progression-structures/digits/README.md':
+                    dest = main + 'xor/'
+                if target == 'progression-structures/digits/Checks.md':
+                    dest = main + 'xor/verification/'
                 if routes.setdefault(dest, target) != target:
                     raise ValueError(f'Route collision for {dest}')
                 if target not in done:

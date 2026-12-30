@@ -1,0 +1,150 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array,microtype,xcolor,needspace}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=27mm,bottom=24.8mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={A lower bound of 12.1875 for the growth rate of 35142-avoiding permutations}]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.7pt plus .5pt minus .6pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[The growth rate for 35142]{A lower bound of 12.1875 for the growth rate of 35142-avoiding permutations}
+\author{Dev Pratap Singh}
+\date{Second edition, 30 December 2026}
+\subjclass[2020]{Primary 05A05. Secondary 05A16}
+\keywords{Permutation patterns, insertion encoding, Stanley--Wilf limit, transfer matrix}
+\begin{document}
+\begin{abstract}
+We prove that the Stanley--Wilf limit of $35142$ is at least $195/16$. The first edition gave $47/4$ by deferring slots of the insertion encoding. Here all slots remain visible. We work with a list of $301459$ states, allowing a transition to end at any listed state that preserves the required inequalities. An integer potential selects one target per move and proves the bound using at most $26$ open slots. Complementing gives the same result for $31524$.
+\end{abstract}
+\maketitle
+
+\section{The bound}
+For a pattern $\beta$ of length at least two, write $a_n(\beta)$ for the number of permutations of length $n$ having no subsequence of relative order $\beta$. The limit $L(\beta)$ of their $n$th roots exists and is finite \cite[(1.1)]{F}. We prove the following unconditional estimate.
+
+\begin{theorem}\label{main}
+For classical avoidance,
+\[
+ L(35142)=L(31524)\ge \frac{195}{16}=12.1875 .
+\]
+\end{theorem}
+
+The equality follows by complementing each value $i$ to $n+1-i$. Frazier \cite[Theorem 1.1, (1.5)]{F} gave the lower bound $11.505368929169$ using insertion histories of width at most eleven. The first edition \cite{S} gave $11.75$ by retaining an active prefix and assigning weights to later completions. The improvement over that edition is $7/16$.
+
+We use the insertion encoding of Albert, Linton and Ru\v{s}kuc \cite{ALR}. The starting point is Frazier's exact update for $35142$, his dominance order and the positive vector argument \cite[Definitions 3.6 and 4.1, Theorems 4.2 and 4.3]{F}. In particular, enlarging the sets of constraints is already justified there. Our use of this order is to choose successors directly from a sparse list. Even when the ordinary update gives a state absent from the list, many of its continuations may still be represented. A potential on the list gives a rule for making the choice. The resulting graph has unit edge weights and keeps every slot until it is filled.
+
+\section{States and legal insertions}
+Start with a single open slot. Insert successive integers $1,2,\ldots$ from smallest to largest. A move $(s,\ell,r)$ replaces slot $s$ by the new entry with a slot to its left if $\ell=1$ and to its right if $r=1$, where $\ell,r\in\{0,1\}$. The slots in any intermediate word are numbered $0,\ldots,m-1$ from the left. Each must eventually receive a nonempty word. Each completed permutation determines all its moves, since the slots after placing the first $j$ values are the maximal runs of positions occupied by values greater than $j$.
+
+Give each placed entry the block index equal to the number of slots to its left. Thus there are $m+1$ blocks, with only the first and last possibly empty. For width $m\ge1$ a state records thresholds $q_0=0$ and $q_d\in\{0\}\cup\{d+1,\ldots,m\}$ for $1\le d<m$, and sets $R_b\subseteq\{0,\ldots,b-1\}$ for $0\le b<m$.
+
+Write $d_i$ for the block index of a placed entry $x_i$. A state is valid for the current word if for every pair $x_1<x_2$ and every triple $x_1<x_2<x_3$ of placed entries the respective implications hold,
+\begin{equation}\label{pair}
+ 1\le d_1<d_2\le m\quad\Longrightarrow\quad q_{d_1}\ge d_2 ,
+\end{equation}
+\begin{equation}\label{triple}
+ d_3\le a<d_1\le b<d_2\le m\quad\Longrightarrow\quad a\in R_b .
+\end{equation}
+The unique width-one state is valid initially. We say $c$ covers $b$ if the widths agree, each threshold of $c$ is at least the corresponding threshold of $b$, and each set of $c$ contains its counterpart in $b$. Validity passes to a covering state.
+
+\begin{lemma}\label{guard}
+For a state valid for the current word with $R_s=\varnothing$, an insertion into slot $s$ cannot play the fourth smallest value of a forbidden occurrence in any completion by larger entries.
+\end{lemma}
+\begin{proof}
+The required position order would be $x_3,x_5,x_1,x_4,x_2$ with $x_1<x_2<x_3<x_4<x_5$. When $x_4$ is placed, the position of $x_5$ is still in a slot. It must be an earlier slot $a$, separated from $s$ by $x_1$. The already placed triple forces $a\in R_s$ by \eqref{triple}.
+\end{proof}
+
+\section{The raw update}
+A transition $(s,\ell,r)$ requires $0\le s<m$, $R_s=\varnothing$ and $m'=m+\ell+r-1\ge1$. Put $h=\ell+r-1$ and $z=s+\ell$. The inserted entry has index $z$. Old block $d$ acquires index $\delta(d)=d+h[d>s]$, with brackets denoting indicators. For each new slot $j$ its old parent index $\sigma(j)$ is $j$ for $j<s$, is $s$ for $s\le j<s+\ell+r$, and is $j-h$ otherwise. Counting child slots gives
+\begin{equation}\label{geo}
+ \delta(d)\le j\quad\Longleftrightarrow\quad d\le\sigma(j).
+\end{equation}
+
+Start the new data at zero or empty. For $0\le a<b<m'$ include $a$ in $R'_b$ if $\sigma(a)\in R_{\sigma(b)}$. For each $1\le d<m$ put $i=\delta(d)$ and $j=\delta(q_d)$. Perform the following operations.
+\begin{itemize}
+\item If $0<i<j$, raise $q'_i$ to at least $j$.
+\item If $d>s$ and $z<i<j$, include all integers in $[z,i)$ in each $R'_b$ with $i\le b<j$.
+\item If $d<z$, raise $q'_d$ to at least $z$.
+\end{itemize}
+Every raise takes the maximum of the old and specified values.
+
+\begin{lemma}\label{move}
+The update preserves \eqref{pair} and \eqref{triple} at width $m'$.
+\end{lemma}
+\begin{proof}
+An old pair still relevant has its first entry in an old interior block $d$, since $\delta(0)=0$ and $\delta(m)=m'$. The first rule works by monotonicity of $\delta$. For a new increasing pair subject to \eqref{pair}, the inserted entry is second. The first entry has new index $d$ with $1\le d<z$. Since $d\le s$ and $d<z$, its old index is also $d$ (any old index above $s$ maps to at least $z$). The third rule applies.
+
+For an old triple across two new slots, \eqref{geo} implies that the parent slots satisfy the old inequalities. In particular the parents are distinct since one placed entry separates them. The parent rule carries the required bit. For a new triple the inserted maximum is $x_3$. If the first of the two slots has index $a$, then $z\le a$. The entry $x_1$ lies in an old block $d>s$ with $\delta(d)=i$ interior. Hence
+\[
+ z\le a<i\le b<\delta(d_2)\le\delta(q_d)=j
+\]
+where $d_2$ is the old index of $x_2$. The second rule inserts the required bit.
+\end{proof}
+
+
+
+\section{Choosing a covering state}
+Let $\mathcal D$ be a finite list of states including the initial one $o$, and let $K$ be its maximum width. Give each row $u$ a positive potential $v(u)$. For every move satisfying the above conditions and $m'\le K$, compute the raw successor $b$. Among rows covering $b$ choose one of largest potential, breaking ties by list order. If no such row exists, discard the move. This gives a directed graph on the rows. Its matrix $A$ counts moves, including parallel moves separately. Equivalently,
+\begin{equation}\label{sum}
+ (Av)(u)=\sum_{\text{moves at }u}\max\big(\{v(c):c\in\mathcal D,\ c\text{ covers }b\}\cup\{0\}\big),
+\end{equation}
+where $b$ depends on the move.
+
+\begin{lemma}\label{paths}
+If $\lambda>0$ and $Av\ge\lambda v$ entrywise, then $L(35142)\ge\lambda$.
+\end{lemma}
+\begin{proof}
+Each path from $o$ prescribes legal insertions, since the initial state is valid, Lemma~\ref{move} preserves validity and so does taking a cover. After $n$ steps fill the remaining slots from the left with successive singletons. The first row $R_0$ is always empty. During these last steps use the raw update while slots remain. Lemma~\ref{guard} applies at every insertion, so the completed permutation avoids $35142$.
+
+The first $n$ moves can be read back from the permutation. Since the rule for choosing a cover is deterministic, they recover the path. It is essential here to count only one successor for each move. With $M=\max_u v(u)$, nonnegativity of $A$ now gives
+\[
+ \sum_{j=1}^K a_{n+j}(35142)\ \ge\ (A^n\mathbf1)_o
+ \ \ge\ \lambda^n v(o)/M .
+\]
+The second inequality follows by iterating $Av\ge\lambda v$ and using $M\mathbf1\ge v$. Taking $n$th roots gives the claim since $K$ is fixed.
+\end{proof}
+
+\section{A finite certificate}
+\begin{proposition}\label{cert}
+The list in \texttt{Potentials.txt} has $301459$ rows, maximum width $26$ and initial potential $10^{14}$. It satisfies
+\[
+ \min_{u\in\mathcal D}\big(16(Av)(u)-195v(u)\big)=256039 .
+\]
+\end{proposition}
+\begin{proof}
+The accompanying \texttt{Verify.cpp} checks the finite inequality directly. The first integer of the table is the number of rows. Each row lists $v$, $m$, then $q_d$ and the bit mask of $R_d$ for $d=1,\ldots,m-1$. Bit $a$ represents the member $a$. Both zeroth entries are implicit. The checker validates the ranges, the unique initial row and nonincreasing order of potentials.
+
+For each width it indexes rows by the tests $q_d\ge j$ and $a\in R_d$. For a raw successor it intersects the bit sets for every positive required threshold and every required member. The first surviving row has maximum potential by the ordering. An empty list of tests permits the first row of that width. Every row used is also checked directly for coverage, so an omitted opportunity could only lower the sum used in proving the inequality.
+
+The run tests $18594367$ moves and retains $12618808$. It evaluates the displayed minimum using unsigned $128$-bit arithmetic. The program allows width at most $30$, hence at most $120$ moves per row. Potentials have at most $30$ decimal digits, so both sides of the comparison are less than $1920\cdot10^{30}<2^{128}$. The subtraction is made only after checking its sign.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Lemma~\ref{paths} with $\lambda=195/16$ using Proposition~\ref{cert}.
+\end{proof}
+
+\section{How the list was found}
+The search began with the initial row. At each round we expanded the current rows by one move, used the closure rules in the first edition to generate candidates, and ranked candidates by a product of approximate left and right path weights. These weights were obtained by power iteration on a temporary graph, allowing transitions to shorter prefixes with a penalty for each discarded slot. Repeating the selection favored states important to many paths. Finally we removed all transitions to shorter prefixes arising from truncation and used the covering order to recover moves. We alternated choosing targets with updating the potentials by power iteration, then scaled and rounded the potentials to integers.
+
+Only the supplied list enters the verification. It need not be closed under any preliminary rule. The theorem requires neither an assertion of convergence of the search nor an estimate for the effect of rounding. The Lean supplement checks the abstract rational matrix implication in Lemma~\ref{paths} and numerical comparisons. The state invariant, injection and limit argument are proved here, and the finite inequalities are checked in C++.
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{9}
+\bibitem{ALR} M.~H.~Albert, S.~Linton and N.~Ru\v{s}kuc, \emph{The insertion encoding of permutations}, \href{https://doi.org/10.37236/1944}{Electron. J. Combin. 12 (2005)}, R47.
+\bibitem{F} Z.~Frazier, \emph{Unconditional lower bounds above 11 for the simple length-5 permutation classes}, \href{https://hexagonmath.org/pdf/2612.02247v1}{Hexagon 2612.02247v1}, 2026.
+\bibitem{S} D.~P.~Singh, \emph{A lower bound of 11.75 for the growth rate of 35142-avoiding permutations}, \href{https://github.com/DevSingh05/math/blob/10cf825aa8ca26273d529eb472fb5683c71527a2/growth-35142/Frontier.pdf}{first edition}, 30 December 2026.
+\end{thebibliography}
+\end{document}

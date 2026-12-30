@@ -1,5 +1,9 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<p><strong>How high can each row climb?</strong> Choose a finite target for every step. One colouring can reach them all, yet every step still has a finite maximum. Any finite set of steps can use the same length. A separate argument rules out a square-root bound for recursive words with any number of integer growth rates when no two share a positive power. The question for arbitrary colourings remains open.</p>
+<div class="row"><a href="note/zero-entropy/words/visits/wider/index.html">Prescribing the scores at every step</a><span>Four papers</span></div>
+<div class="row"><a href="#choose-a-score">Choose a target and follow the row</a><span>Interactive</span></div>
+<div class="row"><a href="note/zero-entropy/words/visits/wider/verification/index.html">What was checked in the four papers</a><span>100 Lean checks</span></div>
 <p><strong>Can a nearly repeating word keep the scores small?</strong> If copies or sign reversals recur accurately enough and often enough, the multiplier must be unbounded. In one zero-entropy example every step separately has a finite bound, yet step 23 already gives a lead of 298. The unrestricted question remains open.</p>
 <div class="row"><a href="note/zero-entropy/words/visits/index.html">Long chains with singular spectrum</a><span>Six papers</span></div>
 <div class="row"><a href="#singular-row">Examine the 150 starts at step 23</a><span>Interactive</span></div>
@@ -60,6 +64,102 @@
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Runs.pdf">Choosing a finite list of scales before seeing the signs</a><span>PDF · 3 pp.</span></div>
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Eight.pdf">Rules of size at most eight with one shorter image</a><span>PDF · 6 pp.</span></div>
 </section>
+<section id="choose-a-score" aria-labelledby="cs-heading">
+<style>
+#choose-a-score{margin:28px 0 38px;padding:clamp(15px,3vw,29px);background:#eef4f0;color:#153c36;border:1px solid #c7dbd2;border-radius:15px;font:16px/1.48 var(--sans,system-ui)}
+#choose-a-score h2{margin:0 0 12px;font-size:clamp(23px,4vw,33px);line-height:1.2;color:#143e38}
+#choose-a-score p{font:inherit;margin:11px 0}
+#choose-a-score .cs-line{display:flex;gap:11px 18px;flex-wrap:wrap;align-items:center;margin:16px 0}
+#choose-a-score button,#choose-a-score select{appearance:auto;background:#fff;border:1px solid #749a8b;border-radius:7px;color:#16483c;min-width:48px;min-height:44px;padding:8px 11px;cursor:pointer;font:600 15px/1.25 var(--sans,system-ui)}
+#choose-a-score button#cs-next{background:#165649;color:#fff}
+#choose-a-score button:disabled{opacity:.46;cursor:default}
+#choose-a-score :focus-visible{outline:3px solid #aa450d;outline-offset:3px}
+#choose-a-score label{font-size:15px;font-weight:600}
+#choose-a-score select{margin-left:4px}
+#choose-a-score .cs-panel{background:#fff;border:1px solid #d2e2dc;border-radius:10px;padding:14px}
+#choose-a-score svg{display:block;width:100%;height:clamp(155px,23vw,212px);margin:8px auto}
+#choose-a-score #cs-slider{width:100%;height:32px;accent-color:#17574a;cursor:pointer;margin:0}
+#choose-a-score .cs-totals{display:flex;justify-content:space-around;gap:5px;font-size:13px;text-align:center}
+#choose-a-score output{display:block;font:bold clamp(19px,4vw,27px)/1.2 var(--sans,system-ui);font-variant-numeric:tabular-nums}
+#choose-a-score #cs-row{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:408px}
+#cs-row span{border:1px solid #c4d8cb;background:#fff;text-align:center;border-radius:5px;line-height:1.7;font-size:21px;font-weight:650}
+#cs-row .negative{background:#fff1df;border-color:#eac8a6;color:#824009}
+@media(max-width:535px){#choose-a-score .cs-line:has(button){display:grid;grid-template-columns:1fr 1.34fr 1fr;gap:6px}#choose-a-score .cs-line button{padding:8px 3px;font-size:13px}}
+#choose-a-score summary{font-weight:600;cursor:pointer}
+#choose-a-score #cs-status{font-size:14px;margin-bottom:0}
+</style>
+<h2 id="cs-heading">Choose a target. Follow one row.</h2>
+<p>Slide a window one reading at a time. A gain can disappear on the next move. To keep it, mark the last visit to each score during the sweep.</p>
+<div class="cs-line"><label>Step <select id="cs-d"></select></label><label>Target gains <select id="cs-m"></select></label></div>
+<div class="cs-panel">
+<div class="cs-totals"><div>First site<output id="cs-start"></output></div><div>Readings<output id="cs-length"></output></div><div>Score<output id="cs-score"></output></div></div>
+<svg viewBox="0 0 640 196" preserveAspectRatio="none" role="img" aria-label="All window scores, with the selected start highlighted">
+<path d="M10 98H630" stroke="#b8cfc4" stroke-dasharray="5 5" fill="none"/>
+<path id="cs-path" fill="none" stroke="#176254" stroke-linejoin="round" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<path id="cs-marks" fill="none" stroke="#b64b0b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<path id="cs-guide" fill="none" stroke="#103c39" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<circle id="cs-dot" fill="#103c39" stroke="white" stroke-width="2" r="7"/>
+</svg>
+<label for="cs-slider">Move through all starts</label>
+<input type="range" id="cs-slider" min="0" step="1">
+<p id="cs-status" aria-live="polite"></p>
+</div>
+<div class="cs-line"><button type="button" id="cs-first">First mark</button><button type="button" id="cs-prev">Previous mark</button><button type="button" id="cs-next">Next mark</button></div>
+<details><summary>Where do the signs come from?</summary>
+<p>Start with <b>+ + + − + − − −</b>. Make one copy per unit of step. Pick a residue with the largest absolute sum in the first copy. Flip each copy if needed so its contribution on that residue is nonnegative. Reading at step <span id="cs-stride"></span> now gives this group of eight signs.</p>
+<div id="cs-row"></div>
+<p id="cs-make"></p>
+<p>This is the finite construction in <a href="https://devsingh05.github.io/math/progression-structures/cascade/Rows.pdf">the paper on rows</a>. The infinite colouring also has to preserve the earlier witnesses and leave room for the next step.</p>
+</details>
+<script>
+(function () {
+  const root=document.currentScript.closest('section'), el=id=>root.querySelector('#cs-'+id);
+  const dBox=el('d'),mBox=el('m'),bar=el('slider'),total=a=>a.reduce((s,z)=>s+z,0);
+  for(let v=2;v<=8;v++)dBox.add(new Option(v,v));
+  for(let v=1;v<=12;v++)mBox.add(new Option(v,v));
+  dBox.value=5;mBox.value=6;
+  let d,r,l,marks,scores,px,py;
+  function show(i) {
+    bar.value=i;
+    el('start').value=r+d*i;el('length').value=l;el('score').value=scores[i];
+    el('guide').setAttribute('d','M'+px(i)+' 8V188');
+    el('dot').setAttribute('cx',px(i));el('dot').setAttribute('cy',py(i));
+    const j=marks.indexOf(i);
+    el('status').textContent=(j<0?'Between marks or outside the chain.':'Mark '+(j+1)+' of '+marks.length+'.')+' Orange ticks are the last visits. Sites start at zero.';
+    el('prev').disabled=i<=marks[0];el('next').disabled=i>=marks[marks.length-1];
+  }
+  function reset() {
+    d=+dBox.value;const m=+mBox.value,w=[1,1,1,-1,1,-1,-1,-1],part=(i,a)=>w.filter((v,j)=>(8*i+j)%d===a);
+    r=0;
+    for(let t=1;t<d;t++)if(Math.abs(total(part(0,t)))>Math.abs(total(part(0,r))))r=t;
+    const row=[];
+    for(let i=0;i<d;i++){
+      const a=part(i,r),s=total(a)<0?-1:1;
+      row.push(...a.map(v=>s*v));
+    }
+    const peak=4*m*total(row);
+    l=32*m;scores=[-peak];marks=[];
+    for(let i=0;i<l;i++)scores.push(scores[i]+2*row[i%8]);
+    for(let y=2*m;y<=4*m;y+=2)marks.push(scores.lastIndexOf(y));
+    px=i=>10+620*i/l;py=i=>98-86*scores[i]/Math.max(...scores.map(Math.abs));
+    bar.max=l;
+    el('path').setAttribute('d',scores.map((v,i)=>(i?'L':'M')+px(i)+' '+py(i)).join(' '));
+    el('marks').setAttribute('d',marks.map(i=>'M'+px(i)+' '+(py(i)-6)+'v12').join(' '));
+    el('row').replaceChildren(...row.map(v=>{let b=document.createElement('span');b.textContent=v>0?'+':'−';if(v<0)b.className='negative';return b;}));
+    el('stride').textContent=d;
+    el('make').textContent='Repeat the group '+(4*m)+' times. Put a sign-reversed copy of that run just before it. A window of '+l+' readings then goes from '+(-peak)+' to '+peak+'. We mark scores '+2*m+' through '+4*m+' in steps of two.';
+    show(marks[0]);
+  }
+  dBox.onchange=mBox.onchange=reset;
+  bar.oninput=()=>show(+bar.value);
+  el('first').onclick=()=>show(marks[0]);
+  el('prev').onclick=()=>show(marks.slice().reverse().find(i=>i<+bar.value));
+  el('next').onclick=()=>show(marks.find(i=>i>+bar.value));
+  reset();
+})();
+</script>
+</section>
+
 <section id="singular-row" aria-labelledby="sr-title">
 <style>
 #singular-row{margin:30px 0;padding:clamp(13px,3vw,28px);border-radius:14px;background:#f6f4ed;border:1px solid #d9d4c6;color:#1b333a;font:16px/1.48 var(--sans,system-ui)}

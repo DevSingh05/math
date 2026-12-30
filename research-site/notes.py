@@ -146,6 +146,11 @@ def render_note(r, source, rev, page, route):
                 '<p><strong>30 December.</strong> <a href="three-letters/README.md">How far can one row climb?</a> The new proof covers all primitive three-letter substitutions. The Fourier test gives long chains on a single row at nearly every step under its hypothesis.</p>'))
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>30 December.</strong> <a href="singular/README.md">Long chains with singular spectrum</a> studies approximate returns, recursive words on larger alphabets and smooth matrix products over rotations.</p>'))
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>30 December.</strong> <a href="cascade/README.md">Prescribing the scores at every step</a> gives a construction for any list of targets and tests a square-root bound at three nearby steps.</p>'))
+        if src == 'progression-structures/singular/README.md':
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Further results.</strong> <a href="../cascade/README.md">Prescribing the scores at every step</a> treats any number of integer rates when no two share a positive power.</p>'))
         if src == 'progression-structures/three-letters/README.md':
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>Further results.</strong> <a href="../singular/README.md">Singular spectra and chains</a> extends the substitution arguments to arbitrary alphabets under conditions on how the lengths grow.</p>'))
@@ -263,6 +268,10 @@ def render_note(r, source, rev, page, route):
                     dest = main + 'zero-entropy/words/visits/'
                 if target == 'progression-structures/singular/Checks.md':
                     dest = main + 'zero-entropy/words/visits/verification/'
+                if target == 'progression-structures/cascade/README.md':
+                    dest = main + 'zero-entropy/words/visits/wider/'
+                if target == 'progression-structures/cascade/Checks.md':
+                    dest = main + 'zero-entropy/words/visits/wider/verification/'
                 if routes.setdefault(dest, target) != target:
                     raise ValueError(f'Route collision for {dest}')
                 if target not in done:

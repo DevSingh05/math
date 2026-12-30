@@ -18,20 +18,23 @@
 @media(max-width:415px){#proof-margin .mp-line{grid-template-columns:1fr}}
 </style>
 <h2 id="mp-title">Where did the extra digit come from?</h2>
+<p><strong>Seventh edition.</strong> The new proof keeps more precision in the row estimate and counts contributions from smaller digits. Try 1.2580504 here and switch to the sixth edition. <a href="read/index.html#statement-9">Read Theorem 9</a> or <a href="read/index.html#statement-10">see how long a gain can last</a>.</p>
 <p><strong>New in the sixth edition.</strong> Using every doubling lowers the upper estimate. At 1.258050 the sixth edition succeeds. Try the fifth at the same multiplier. The no-loss option uses the fifth edition’s coefficients. <a href="read/index.html#statement-8">Read Theorem 8</a>.</p>
 <p>The two editions use the same graph. The proof needs its lower estimate to beat its upper estimate, even after setting some mass aside for the count of distinct steps. Move the proposed multiplier, then change the error estimates.</p>
 <div class="mp-select" role="group" aria-label="Comparison estimates">
 <button type="button" aria-pressed="false" data-mode="4">Fourth edition</button>
 <button type="button" aria-pressed="false" data-mode="5">Fifth edition</button>
-<button type="button" aria-pressed="true" data-mode="6">Sixth edition</button>
+<button type="button" aria-pressed="false" data-mode="6">Sixth edition</button>
+<button type="button" aria-pressed="true" data-mode="7">Seventh edition</button>
 <button type="button" aria-pressed="false" data-mode="0">No losses</button>
 </div>
 <div class="mp-select" role="group" aria-label="Set multiplier">
-<button type="button" data-number="1256618">Try 1.256618</button>
-<button type="button" data-number="1258050">Try 1.258050</button>
+<button type="button" data-number="12566180">Try 1.256618</button>
+<button type="button" data-number="12580500">Try 1.258050</button>
+<button type="button" data-number="12580504">Try 1.2580504</button>
 </div>
-<label for="mp-number">Multiplier <output id="mp-value" for="mp-number">1.258050</output></label>
-<input type="range" id="mp-number" min="1256606" max="1258055" step="1" value="1258050">
+<label for="mp-number">Multiplier <output id="mp-value" for="mp-number">1.2580504</output></label>
+<input type="range" id="mp-number" min="12566060" max="12580550" step="1" value="12580504">
 <div class="mp-scale"><span>1.256606</span><span>1.258055</span></div>
 <div class="mp-line">
 <div>Lower estimate<b id="mp-low"></b></div>
@@ -48,14 +51,15 @@
   '4':[99999n,100000n,1499999n,1500000n,878828000n,'The fourth edition allows a transfer loss of one part in 100,000 and reserves one part in 1,500,000 of the mass.'],
   '5':[999999999n,1000000000n,999999935n,1000000000n,878826755n,'Longer walks reduce the transfer loss to one part in a billion. The new digit estimate needs only 65 parts in a billion of the mass.'],
   '6':[999999999n,1000000000n,999999935n,1000000000n,876827001n,'The transfers and the count of digits use the fifth edition’s estimates. Overlapping groups reduce the upper coefficient to 0.876827001.'],
+  '7':[999999999n,1000000000n,999999988n,1000000000n,876826706n,'The new digit estimate uses a reserve of 12 parts in a billion. The more precise upper coefficient is 0.876826706, including the error allowance.'],
   '0':[1n,1n,1n,1n,878826754n,'This is a hypothetical comparison with the same two coefficients. Taking every loss to zero still leaves a ceiling below 1.256619.']
  };
- let mode='6';
+ let mode='7';
  function draw(){
   const [a,b,c,d,r,note]=settings[mode], n=BigInt(q('number').value);
   const l=a*c*27393n*100000000n, s=b*d*4000n*2n*986960441n;
-  const u=n*n*r, t=4000000000000000000000n, margin=l*t-u*s;
-  q('value').value=(Number(n)/1e6).toFixed(6);
+  const u=n*n*r, t=400000000000000000000000n, margin=l*t-u*s;
+  q('value').value=(Number(n)/1e7).toFixed(7);
   q('low').textContent=(Number(l)/Number(s)).toFixed(11);
   q('high').textContent=(Number(u)/Number(t)).toFixed(11);
   q('answer').textContent=(margin>0n?'Positive margin of ':'The comparison falls short by ')+Math.abs(Number(margin)/Number(s*t)).toFixed(11)+'.';

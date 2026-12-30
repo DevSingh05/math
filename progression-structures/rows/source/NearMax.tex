@@ -1,0 +1,502 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,top=1.0in,bottom=1.0in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Nearly maximal row entropy with singular spectrum}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Nearly maximal row entropy]{Nearly maximal row entropy with singular spectrum}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sH}{\mathcal S}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{abstract}
+Fix any threshold $L(R)$ tending to infinity, however slowly.
+There is a uniformly recurrent signing of zero word entropy
+with singular continuous coordinate spectrum such that the
+entropy of the second moment matrix of a normalized row of
+length $R$ tends to its maximum with additive error $o(1)$,
+uniformly over all steps $q\ge L(R)$. Every step has finite
+discrepancy. One can simultaneously prescribe arbitrary finite
+lower bounds for all these discrepancies. The spectrum has full
+Hausdorff dimension and Fourier coefficients of size at most
+$O_\epsilon((\log h)^{1/2+\epsilon}/\sqrt h)$. A sequence of
+polynomial tests separates this measure from Lebesgue measure.
+On a set of steps of upper density one even the entire random
+row can be nearly uniform up to prescribed lengths.
+\end{abstract}
+\maketitle
+
+\section{What the three conditions permit}
+
+For a signing $x_0,x_1,\dots$ and a positive integer $d$ put
+\[
+       D(d)=\sup_{a\ge0,\ l\ge1}\left|\sum_{i=0}^{l-1}x_{a+id}\right|.
+\]
+Suppose that each finite word has a limiting frequency uniform
+over all long windows. Write $r(h)$ for the limiting average of
+$x_n x_{n+h}$, extended evenly to $\Z$. Thus the coordinate
+spectral probability $\mu$ on $\T=\R/\Z$ has Fourier coefficients
+$r(h)$. It exists by positive definiteness, or by taking weak
+limits of the squared moduli of normalized word polynomials.
+With $q\ge1$ and $R\ge2$ let
+\[
+ \rho_{q,R}=\frac1R(r((i-j)q))_{0\le i,j<R},
+ \qquad S_{q,R}=-\tr(\rho_{q,R}\log\rho_{q,R}).
+\]
+This is the second moment matrix of a uniformly sampled row
+of $R$ signs at step $q$, divided by $R$, in the limit of long
+windows. All logarithms are in base two, with $0\log0=0$.
+
+\begin{theorem}\label{main}
+Given any functions $L(R)\to\infty$ and $F(d)$ with positive
+integer values, there is a uniformly recurrent signing with
+uniform word frequencies and zero word entropy such that
+\begin{enumerate}
+\item $4F(d)\le D(d)<\infty$ for every $d\ge1$.
+\item The coordinate spectral measure is singular continuous,
+gives zero mass to every Borel set of Hausdorff dimension less
+than one, and satisfies, for every $\epsilon>0$,
+\begin{equation}\label{fourier}
+             |r(h)|\ll_\epsilon
+                (\log(2+h))^{1/2+\epsilon}/\sqrt h
+                    \qquad(h\ge1).
+\end{equation}
+\item Uniformly over integer $q\ge L(R)$,
+\begin{equation}\label{near}
+ R\tr(\rho_{q,R}^2)=1+o(1),\qquad
+                   S_{q,R}=\log R-o(1)
+                         \qquad(R\to\infty).
+\end{equation}
+\end{enumerate}
+In part 1 the lower bounds for every finite set of steps can
+be realized at a common length, for arbitrarily large such lengths,
+with the starts allowed to vary. At each of those steps one can
+mark at least $F(d)$ starts on one residue, in increasing order,
+with initial score at least $F(d)$ and successive gains exactly
+two. In between two marks the score stays strictly above the
+earlier marked value.
+\end{theorem}
+
+The threshold can be replaced by its ceiling and truncated
+below at one. The choice $L(R)=R$ covers every step from $R$
+through $2R$. A square-root bound in the problem of Erd\H{o}s
+would require $S_{q,R}\ge\log R-o(\log R)$ for most steps in
+this range by \cite[Section 6]{rows}. Thus the three conditions
+of zero word entropy, singular continuous spectrum and large
+row entropy can hold simultaneously, even with finiteness at
+every step. A separate restriction is essential. In particular
+a square-root bound would force a strict linear deficit in the
+dyadic entropy of the spectrum by \cite[Section 3]{returns}.
+The measure below lacks this deficit.
+
+\paragraph{Why allow a threshold?}
+For each \emph{fixed} $q$ and every singular $\mu$, the gap
+$\log R-S_{q,R}$ tends to infinity. Indeed multiplication by
+$q$ preserves singularity. The entropy of its $R$ equal cells
+differs from $S_{q,R}$ by $O(1)$ by \cite[Section 2]{rows}.
+A compact null set carrying mass at least $1/2$ meets $o(R)$
+cells by continuity of Lebesgue measure on shrinking
+neighbourhoods. Recording membership in the set and then the
+cell gives the assertion. The signing in Theorem~\ref{main}
+depends on the prescribed threshold.
+
+\section{Choosing the blocks}
+
+For a word $a=(a_0,\ldots,a_{B-1})$ of signs use the notation
+\[
+ P(t)=B^{-1/2}\sum_{u<B}a_u\e(ut),\qquad
+ \e(t)=\exp(2\pi\mathrm i t),\qquad
+ c_s=\sum_{u=0}^{B-1-s}a_u a_{u+s}\quad(0<s<B).
+\]
+Integrals without an indicated measure are with respect to Haar
+probability on $\T$.
+
+\begin{lemma}\label{random}
+For arbitrarily large even $B$, indeed for every sufficiently
+large even $B$, one can choose signs with
+\[
+ \left|\sum_{u<B}a_u\right|\ll\sqrt B,\quad
+ \max_{0<s<B}|c_s|\ll\sqrt{B\log B},\quad
+ \sum_{s=1}^{B-1} c_s^4\ll B^3,\quad
+ \int |P|^4\ge 3/2,\quad \int |P|^6\ll1 .
+\]
+After at most $C\sqrt B$ changes with a fixed $C$, all bounds
+still hold with adjusted constants and $3/2$ replaced by $5/4$.
+\end{lemma}
+
+\begin{proof}
+Choose independent fair signs. At a fixed lag $s$ the products
+$a_u a_{u+s}$ are independent fair signs, because the edges
+along that lag form disjoint paths and one initial sign per path
+recovers the vertex signs from the products. Thus
+$\E c_s^2=B-s$ and $\E c_s^4\le3(B-s)^2$. The exponential
+moment of $c_s$ at $t\in\R$ is bounded by $\exp(Bt^2/2)$
+since $\cosh t\le\exp(t^2/2)$. The maximum estimate follows
+with probability tending to one by optimizing in $t$ and
+summing over $s$.
+
+Write $X=\sum_s c_s^2$. Then $\E X=B(B-1)/2$ and
+$\E X^2\le B\sum_s\E c_s^4\ll B^4$. Thus $X\ge B^2/4$
+with probability bounded below by an absolute positive
+constant, by applying Cauchy--Schwarz on that event.
+Parseval gives $\int |P|^4=1+2X/B^2$. Also
+$\E\int |P|^6\le15$, since any surviving six indices
+in the expansion admit one of the fifteen pairings into
+equal pairs, with at most $B^3$ choices per pairing.
+Use Markov's inequality for the sixth moment, the sum of fourth
+powers of the correlations and the square of the sum of signs.
+With large enough constants all the estimates hold together.
+
+Changing $O(\sqrt B)$ entries changes each $c_s$ by $O(\sqrt B)$,
+preserving both correlation estimates. The normalized polynomial
+changes by $O(1)$ in supremum norm and $O(B^{-1/4})$ in
+$L^2$, hence by $o(1)$ in $L^4$ and $L^6$. This proves
+the stability assertion.
+\end{proof}
+
+We need the choice to allow balancing and a finite prescription.
+Given an old word $W$ of length $Q$ and any fixed finite prefix
+of tile signs beginning with $+1$, we can impose this prefix,
+make $\sum a_u=0$, and ensure that
+\begin{equation}\label{expand}
+               W'=(a_0 W)(a_1 W)\cdots(a_{B-1}W)
+\end{equation}
+has some nonzero residue sum at each step $Q<d\le BQ$.
+This holds for all sufficiently large even $B$ depending on
+the old word and prescription, with absolute constants in the
+bounds of Lemma~\ref{random}.
+
+Here is the reserve argument from \cite{rows}. Reserve
+$m=\lfloor\sqrt B\rfloor$ consecutive pairs after the prefix.
+Each pair is to consist of opposite signs. Restore balance
+outside the prefix and reserve, possible at a cost $O(\sqrt B)$
+since the original sum is $O(\sqrt B)$, the fixed prefix
+eventually has at most $\sqrt B$ terms, and $B$ is even.
+The number of changes is $O(\sqrt B)$ for every orientation.
+Choose orientations independently and fairly. A pair contributes
+a translate of the residue sums of $(W,-W)$ times its orientation.
+For $d>Q$ this vector is nonzero since position $Q$ is alone
+in its residue inside the pair. For $d\ge2Qt$ with
+$t=\lceil4\log B\rceil$ the first $t$ vectors have disjoint
+supports, so conditional on the other choices at most one
+orientation list makes all sums zero. For smaller $d>Q$ use
+every $d$th pair, starting with the first. Their vectors
+coincide up to orientation. Vanishing of the total fixes at
+most one value of the sum of those independent signs, costing
+$O(\sqrt{d/m})$ by the central binomial bound. The total failure
+probability is $O(BQ2^{-t}+(Qt)^{3/2}/\sqrt m)=o(1)$ for fixed
+$Q$. The stability assertion of the lemma completes the choice.
+
+\section{Building the signing}
+
+Start at $W_1=(+1)$ and write $Q_j=|W_j|$, $Q_0=0$.
+At stage $j$ choose a word $a_j$ of length $B_j$ as in
+Section~2 and concatenate as in \eqref{expand} to obtain
+$W_{j+1}$ of length $Q_{j+1}=B_jQ_j$. Require $B_j$ to be a
+multiple of $2j!$ and take it large enough for the prescription
+below and for
+\begin{equation}\label{fast}
+     \log B_j\ge \max(2,Q_j^j),\qquad
+     L(R)\ge Q_j^3\quad\text{for every integer }R\ge\sqrt{B_j}.
+\end{equation}
+The first tile of $W_{j+1}$ is $W_j$, so the limit is a
+well-defined signing $x$.
+
+For completeness we give the prescription from \cite[Section 7]{rows}.
+Put $M=\max_{d\le Q_j}F(d)$ and $l=4M Q_j$. For each
+$d\le Q_j$ use a fresh section of the prefix starting at
+a tile index divisible by $d$, padding as needed. Begin the
+prefix with a plus tile. If $W_j$ has nonzero sum on some
+residue mod $d$, choose the signs of $d$ consecutive tiles
+to have nonnegative contributions on that same residue taken
+through the section. The first tile contributes at least one.
+Repeat the section $4M$ times to get a row with $l$ readings
+and score at least $4M$. Put its sign reversal immediately
+before it, also beginning at an aligned index. A window of $l$
+readings slides from the negative score to the positive one.
+
+If all residue sums vanish, then $d\le Q_{j-1}$ by the reserve
+condition, with no such case at $j=1$. The preceding stage put
+a row segment of score at least $4F(d)$ inside $W_j$. Its
+score is a difference of two prefix sums on one residue.
+Thus some prefix there has absolute score at least $2F(d)$.
+A window on this residue starting at its first reading in the
+new section covers $4Md$ complete tiles and scores zero.
+Choose opposite orientations for the initial tile and the
+tile just past the complete tiles, the first giving the chosen
+prefix negative score. Sliding by its number of readings
+now gives at least $4F(d)$.
+
+In both cases take the last visits to the even scores
+$2F(d),2F(d)+2,\ldots,4F(d)$ up to the high window. Sliding
+by one reading changes a score by at most two and preserves
+parity, so these visits have precisely the stated properties.
+This finite prescription can be imposed independently at every
+stage. For each fixed $d$ eventually $d\mid Q_j$. Then every
+$W_{j+1}$ tile or its negative has zero sums in all residues
+modulo $d$ by balance of $a_j$. At most two end tiles can
+contribute to any progression of that step, proving finiteness.
+
+Each finite factor belongs to some $W_j$ and thus occurs with
+bounded gaps, since both signs of $W_{j+1}$ contain $W_j$.
+For each fixed word length $n$ the number of factors is at most
+$Q_j 2^{2+n/Q_j}$ by specifying the first offset and the signs
+of the tiles. Taking $n\to\infty$ and then $j\to\infty$ gives
+zero word entropy. For fixed $n$, counting only starts inside
+a complete $W_j$ tile gives the same frequencies in both signs
+of $W_{j+1}$ by balance, with error $O(n/Q_j)$ from boundaries.
+Counting complete level-$(j+1)$ tiles in arbitrary long windows
+therefore gives uniform limiting frequencies by letting $j$
+increase.
+
+\section{Correlation decay and the row entropy}
+
+For $j\ge1$ let $r_j(k)$ be the limiting correlation at shift
+$k$ of the sequence of signs of the $W_j$ tiles. It exists by
+the same frequency argument applied starting at stage $j$,
+and $r_j(k)=r(Q_j k)$ since the internal signs cancel.
+Write $p_{j,s}=c_s/B_j$ for the correlations of $a_j$ in
+Section~2 normalized by length. Extend them evenly with
+$p_{j,0}=1$ and $p_{j,s}=0$ for $|s|\ge B_j$.
+Grouping by the first digit gives, for $0\le s<B_j$,
+\begin{equation}\label{carry}
+ r_j(mB_j+s)= p_{j,s} r_{j+1}(m)
+             +p_{j,B_j-s}r_{j+1}(m+1).
+\end{equation}
+Indeed $s$ adds to the digit without a carry for its first
+$B_j-s$ values and with a carry for the rest.
+
+Put $D_j=C\sqrt{(\log B_j)/B_j}$ with $C$ large enough
+for $|r_j(s)|\le D_j$ at $1\le s<B_j$ by \eqref{carry}.
+The $D_j$ decrease and $|r_j(B_j)|=|r_{j+1}(1)|\le D_{j+1}$.
+Moreover
+\begin{equation}\label{four}
+                 \sum_{s=1}^{B_j}|r_j(s)|^4\ll B_j^{-1}
+\end{equation}
+by the fourth power bound for the $c_s$,
+$(u+v)^4\le8(u^4+v^4)$, and $D_j^4\ll B_j^{-1}$.
+
+For $h=mQ_j+b$, $0\le b<Q_j$, conditioning on the offset
+inside the tile gives
+\begin{equation}\label{outer}
+        r(h)=A_j(b)r_j(m)+E_j(b)r_j(m+1),\qquad
+        |A_j(b)|\le1-b/Q_j,\qquad |E_j(b)|\le b/Q_j .
+\end{equation}
+The two coefficients are the internal correlations of $W_j$
+at lags $b$ and $Q_j-b$ divided by $Q_j$, including zero if
+the overlap is empty. In particular $|r(h)|\le D_j$ for
+$Q_j\le h<Q_{j+1}$, hence for all $h\ge Q_j$ by monotonicity.
+This proves \eqref{fourier}. Indeed the bound there is eventually
+decreasing in $h$ and at $h=Q_{j+1}$ it dominates a constant
+times $D_j$ since $\sqrt{Q_j}\le(\log B_j)^\epsilon$
+eventually by \eqref{fast}.
+
+Fix $q\ge L(R)$ and take $j$ with $Q_j\le q<Q_{j+1}$.
+For $1\le k<R$ with $kq<Q_{j+1}$, the indices
+$m=\lfloor kq/Q_j\rfloor$ are distinct, between $1$ and $B_j-1$.
+By \eqref{outer} and \eqref{four} the sum of $|r(kq)|^4$
+over these indices is $O(1/B_j)$. There are at most
+$\min(R,Q_{j+1}/q)$ indices. The remaining terms have
+$|r(kq)|\le D_{j+1}$. Thus
+\begin{equation}\label{sum}
+      \sum_{k=1}^{R-1}|r(kq)|^2\ll
+        \sqrt{\min(R/B_j,Q_j/q)}
+             +R(\log B_{j+1})/B_{j+1}.
+\end{equation}
+If $R<\sqrt{B_j}$ use the first argument of the minimum.
+Otherwise $q\ge Q_j^3$ by \eqref{fast}. Also $R<\sqrt{B_{j+1}}$,
+since $q<Q_{j+1}$. This proves that the sum tends to zero
+uniformly, as $j\to\infty$ with $R$ for all allowed $q$.
+Finally
+\[
+ R\tr(\rho_{q,R}^2)=1+2\sum_{k=1}^{R-1}(1-k/R)|r(kq)|^2,\qquad
+ -\log\tr(\rho_{q,R}^2)\le S_{q,R}\le\log R .
+\]
+The entropy inequalities follow by applying Jensen's inequality
+to the positive eigenvalues with their own weights.
+This proves \eqref{near}.
+
+\section{Why the spectrum is still singular}
+
+Let $P_j$ be the normalized polynomial of $a_j$ and
+$T_j=|P_j|^2=\sum_s p_{j,s}\e(st)$. Write
+$\nu_j$ for the image of $\mu$ under multiplication by $Q_j$.
+We use
+\begin{equation}\label{lift}
+ \int H\,d\nu_j
+    =\int_{\T}\frac1{B_j}\sum_{u=0}^{B_j-1}
+       H\big((t+u)/B_j\big)T_j\big((t+u)/B_j\big)\,d\nu_{j+1}(t).
+\end{equation}
+For a character $H$ this is \eqref{carry} by orthogonality,
+which suffices for all the polynomial tests below.
+Take $H=T_j$. The average on the right retains only frequencies
+$0,\pm B_j$ in $T_j^2$. Thus
+\[
+           \int T_j\,d\nu_j=\int T_j^2+O(D_{j+1})\ge5/4-o(1)
+\]
+using $|r_{j+1}(1)|\le D_{j+1}$ and the bounded sixth moment
+of $P_j$ from Lemma~\ref{random}. Taking $H=T_j^2$ similarly
+gives $\int T_j^2\,d\nu_j\le5\int T_j^3\ll1$, as there are at
+most five retained frequencies and their coefficients have
+modulus bounded by the constant term.
+
+Consider $f_j(t)=T_j(Q_jt)$. These functions are bounded in
+$L^2$ under both $\mu$ and Haar measure. Under Haar measure
+they tend weakly to one by orthogonality on each fixed frequency.
+Pass to a subsequence with $\int f_j\,d\mu\to c\ge5/4$.
+Under $\mu$ they now tend weakly to $c$. Indeed, for fixed
+$0\le b<Q_j$ expand the polynomial and use \eqref{outer}
+at each frequency $sQ_j+b$ to obtain
+\[
+ \int f_j(t)\e(bt)\,d\mu(t)
+  = A_j(b)\int f_j\,d\mu+
+    E_j(b)\int f_j(t)\e(Q_j t)\,d\mu(t).
+\]
+The second term tends to zero by the coefficient bound and
+Cauchy--Schwarz. The first tends to $c\,r(b)$, since
+\eqref{outer} at $h=b$ gives $A_j(b)=r(b)+O(b/Q_j)$.
+Negative frequencies follow by conjugation and the uniform
+norm bounds extend the conclusion by density.
+If the measures shared any nonzero submeasure, its densities
+with respect to them would be bounded by one, and testing the
+two weak limits against those densities would give $1=c$.
+This contradiction proves singularity.
+
+Finally \eqref{fourier} implies that $\mu$ gives zero mass to
+sets of Hausdorff dimension below one. Indeed at dyadic depth $n$
+the sum of squares of its cell masses is $O(n^4 2^{-n})$ for
+$n\ge2$. Integrate the Fej\'er kernel of order $2^{n-1}$ on
+differences of two samples, using the lower bound of order
+$2^n$ in a common cell and summing \eqref{fourier} squared
+with $\epsilon=1$. For $0<s<1$ the cells of mass exceeding
+$2^{-sn}$ thus carry summable total mass over $n$. Almost every
+point eventually lies only in lighter cells. On each set where
+this holds from a fixed depth on, the restricted measure of
+each sufficiently short interval is $O(|I|^s)$ by covering it
+by at most two dyadic cells of comparable size. This excludes
+positive measure on sets of dimension below $s$. Take $s$ to
+one. In particular there are no atoms. This proves
+Theorem~\ref{main}.
+
+\section{Entropy of the actual row}
+
+The logarithm of the number of readings is the largest possible
+entropy of the eigenvalues of the second moment matrix. For
+the distribution of the whole sign row, the largest possible
+entropy is instead the number of readings itself. The following
+addition illustrates how far these questions can separate.
+
+Write $\mathcal H_{q,R}$ for the Shannon entropy in bits of the
+length-$R$ sign row at step $q$, in the same uniform-start limit.
+For any prescribed positive integer function $G$ we can require
+the signing in Theorem~\ref{main} also to satisfy
+\begin{align}
+ &\mathcal H_{q,R}\ge R-o(1)
+       &&\text{uniformly for }1\le R\le G(q),\quad
+            q\to\infty,\ q\in E, \label{almost}\\
+ &\mathcal H_{q,q}\le 2\log q+O(1)
+       &&\text{on another set of unbounded steps}, \label{few}
+\end{align}
+where $E$ has upper natural density one. The first assertion
+even holds in the following sense. One may prescribe positive
+$\delta(q)\to0$ and require every possible word of the indicated
+length to have relative error at most $\delta(q)$ from its
+uniform probability $2^{-R}$.
+
+To see this, while choosing the new multiplier word at level $j$,
+handle all $Q_j\le q\le Q_j^j$ and all $R\le G(q)$. The list
+is finite before $B_j$ is chosen. In the original independent
+choice count occurrences of each pattern along rows fitting
+completely inside $W_{j+1}$. At each start the $R$ signs are
+uniform and independent since they come from distinct tiles,
+as $q\ge Q_j$. The expected count is therefore
+$(B_jQ_j-(R-1)q)2^{-R}$ for large $B_j$. Two indicators
+are independent whenever their starts are separated by at least
+$(R-1)q+Q_j$. Thus the variance is $O_{Q_j,q,R}(B_j)$.
+With probability tending to one, all the counts divided by
+$B_jQ_j$ have errors at most $\delta(q)2^{-R}/3$.
+This extra requirement is compatible with the positive
+probability in Lemma~\ref{random}. The $O(\sqrt{B_j})$
+edits affect at most $O(RQ_j\sqrt{B_j})$ starts per test.
+Both signs of $W_{j+1}$ obey the estimates since the full
+pattern list is used. In a long window the fraction of starts
+crossing a tile boundary is at most $(R-1)q/(B_jQ_j)+o(1)$.
+Taking $B_j$ sufficiently large gives the claimed relative error.
+Each realized information value is then at least
+$R-\log(1+\delta(q))$. The union $E$ of the indicated
+intervals has upper natural and upper logarithmic density one
+by considering $Q_j^j$.
+
+For \eqref{few} take all integer $q$ from $\sqrt{Q_j}/2$
+through $\sqrt{Q_j}$. A row of length $q$ meets at most two
+consecutive tiles of length $Q_j$, so its pattern has at most
+$4Q_j\le16q^2$ possibilities. This proves the second assertion.
+In fact the same estimate with a different constant holds at
+all $c\sqrt{Q_j}\le q\le\sqrt{Q_j}$ for each fixed $c>0$.
+Taking, for example, $G(q)=q$ gives the two behaviours in a
+single signing. At these steps the matrix estimate is still
+uniformly near maximal if $L(R)\le R$.
+
+The low-entropy behaviour also extends to a set of upper
+logarithmic density one if measured per reading. A length-$q$
+row of step $q$ meets at most $q^2/Q_j+2$ consecutive tiles
+of length $Q_j$. Its Shannon entropy is therefore at most
+$\log Q_j+q^2/Q_j+2$. On $j\log Q_j\le q\le Q_j/j$ this is
+at most $2q/j+2$. These intervals have logarithmic weight
+$(1-o(1))\log Q_j$ by \eqref{fast}. Thus, taking $G(q)\ge q$,
+the Shannon entropy per reading tends to zero and to one along
+two sets each of upper logarithmic density one. This is possible
+because the respective upper densities use different cutoffs.
+
+\paragraph{If the observer knows a periodic phase.}
+Even a row with nearly uniform distribution in \eqref{almost}
+becomes predictable given an appropriate clock and one further
+sign. Fix $q,R$ and $\eta>0$. Choose an index $i$ so large
+that $(R-1)q<\eta Q_i$. Reveal the start modulo $Q_i$.
+At all but a fraction at most $\eta$ of starts in the uniform
+limit the entire row then lies within one copy of $\pm W_i$.
+Its first sign determines which of the two copies it is.
+The observer can recover all $R$ readings on that event.
+The period needed for this decoding is allowed to depend
+on the row parameters. This explains why ordinary row entropy
+can give a very different test from one conditional on a clock.
+
+\paragraph{Scope.}
+The companion Lean file checks finite inequalities for the
+second moment test, stability of the correlations, the two carry
+terms, the row energy, the entropy gap and the sampling of distinct tiles. The choice of the random words, limiting
+measure arguments and full theorem are written proofs. The
+general two-colour square-root question remains open here.
+
+\begin{thebibliography}{9}
+\bibitem{rows} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/cascade/Rows.pdf}{Discrepancy from low-dimensional rows}.
+\bibitem{returns} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/singular/Resets.pdf}{A half-scale bound for returns of a sign sequence}.
+\end{thebibliography}
+\end{document}

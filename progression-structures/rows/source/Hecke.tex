@@ -1,0 +1,578 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,top=1.0in,bottom=1.0in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Flat rows at the vector endpoint}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Flat rows at the vector endpoint]{Flat rows at the vector endpoint}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sH}{\mathcal S}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{abstract}
+A square-root bound on sign sums along progressions imposes
+inverse-square moment bounds on the spectrum. Can such a singular
+spectrum also give nearly maximal entropy to the second moment
+matrices of long rows? We prove that it can, at every large step
+and up to any prescribed polynomial in that step. The measure
+may depend on the degree of that polynomial. We use a
+continued-fraction measure from the vector construction and obtain
+an estimate for its Fourier coefficients on entire progressions
+of frequencies by lifting prefixes to the modular group.
+The measure gives a bounded complex stationary process of zero
+entropy. Rounding to signs preserves the entropy conclusion and
+costs a logarithm in the progression variance. The entropy estimate
+holds uniformly in the number of sites for a family of locally
+consistent sign laws.
+\end{abstract}
+\maketitle
+
+\section{How much can a spectrum alone rule out?}
+
+Write $\e(t)=\exp(2\pi i t)$, use natural logarithms and take
+$\T=\R/\Z$. Let $\|t\|$ denote distance to an integer.
+For a probability $\mu$ on $\T$, put
+\[
+ \widehat\mu(h)=\int\e(ht)\,d\mu(t),\qquad
+ \rho_{q,R}=\frac1R\big(\widehat\mu((i-j)q)\big)_{0\le i,j<R},
+ \qquad S_{q,R}=-\tr(\rho_{q,R}\log\rho_{q,R}).
+\]
+For a stationary process of unit modulus with this spectrum,
+$\rho_{q,R}$ is the second moment matrix of $R$ samples at
+step $q$, divided by $R$. Its eigenvalues sum to one. Their
+entropy is at most $\log R$.
+
+\begin{theorem}\label{main}
+Fix $B\ge1$. There is a symmetric singular continuous probability
+$\mu$ of full support on $\T$ and Hausdorff dimension strictly
+below one such that
+\begin{align}
+ \int\|dt\|^{-2}\,d\mu(t)&\ll d \quad(d\ge1),\label{mom}\\
+ \sum_{k=1}^{\lfloor q^B\rfloor}|\widehat\mu(kq)|^2
+     &\ll\exp(-c(\log q)^{1/3})\quad(q\ge2) .\label{flat}
+\end{align}
+Here $c>0$ and the constants may depend on $B$. In particular,
+uniformly for all $1\le R\le q^B$,
+\[
+                 0\le\log R-S_{q,R}\ll\exp(-c(\log q)^{1/3}).
+\]
+\end{theorem}
+
+An endpoint sign sequence in Erd\H{o}s problem 177 would have
+\eqref{mom} for each limiting window spectrum. Indeed take mean
+squares, average over the lengths of the progressions, and use
+Fatou's lemma as in \cite[Part II]{count}. The row entropy
+requirement in \cite{rows} allows exceptional steps.
+Theorem~\ref{main} has no exceptions. To see the last assertion,
+Jensen's inequality on the eigenvalues gives
+\[
+  \log R-S_{q,R}\le\log(R\tr(\rho_{q,R}^2))
+    \le 2\sum_{1\le k<R}|\widehat\mu(kq)|^2.
+\]
+The theorem concerns the compatibility of spectral requirements.
+It gives no pointwise square-root bound for signs.
+
+We use the continued-fraction construction proposed by Cinna
+Davis and developed in \cite[Part II]{count}. Its restriction
+to a set of surviving cylinders is important for \eqref{mom}.
+We first prove a Fourier estimate before any deletions.
+The idea is to separate continued-fraction prefixes from their
+tails at a scale depending on the step and the frequency band.
+An average over prefixes then fits inside a Hecke average.
+The estimate is on an entire band at once, so summing individual
+Fourier decay bounds is unnecessary.
+
+\section{A horizontal average in the unit tangent bundle}
+
+Let $G=\HH$, $\Gamma=\Ga$ and $X=\Gamma\backslash G$ with Haar
+probability. Write
+\[
+ g(x,y)=\begin{pmatrix}\sqrt y&x/\sqrt y\\0&1/\sqrt y\end{pmatrix},
+ \qquad
+ A_q F(x,Y)=\frac1q\sum_{b=0}^{q-1}
+         F\left(\Gamma g\left(\frac{x+b}{q},\frac Yq\right)\right).
+\]
+Write $\bar F$ for the Haar integral. All $x$ norms below are on
+$[0,1]$ with Lebesgue measure.
+
+\begin{lemma}\label{hor}
+For each fixed compact set in $X$ there is a nonnegative function
+$E(x)=E_{q,Y}(x)$ with
+\[
+       \|E\|_2\ll q^{-1/5}(1+Y)^{1/2},\qquad
+       |A_q F(x,Y)-\bar F|\le E(x)\|F\|_{C^6}
+\]
+simultaneously for all smooth $F$ supported on that compact set,
+using fixed charts for the norm.
+\end{lemma}
+
+\begin{proof}
+We give the normalization of the spectral input. Let
+\[
+ H_n F(\Gamma g)=\frac1n\sum_{ad=n}\sum_{0\le b<d}
+           F\left(\Gamma n^{-1/2}
+                   \begin{pmatrix}a&b\\0&d\end{pmatrix}g\right).
+\]
+On mean-zero $L^2(X)$,
+\begin{equation}\label{hecke}
+                      \|H_n\|\ll_\epsilon n^{-1/4+\epsilon}.
+\end{equation}
+Here is a derivation using just the rational $\mathrm{SL}_2$
+case of Clozel, Oh and Ullmo \cite[Theorem 1.1]{cou}.
+The primitive part of determinant $m^2$, divided by its number
+of terms, is the mean over the double coset of
+$\operatorname{diag}(m,m^{-1})$, by Smith normal form.
+The cited norm bound for this mean on the orthogonal complement
+of constants is $\ll_\epsilon m^{-1/2+\epsilon}$.
+Indeed the root ratio at $p^a\Vert m$ has valuation of absolute
+value $2a$, giving at most $((2a+1)p^{-a})^{1/2}$
+in that bound. The number of terms is at most
+$\sum_{d\mid m^2}d\ll_\epsilon m^{2+\epsilon}$.
+Splitting $H_{m^2}$ by the common divisor $s\mid m$ of the
+matrix entries gives the same norm estimate for $H_{m^2}$,
+since the extra weight for the primitive part of determinant
+$(m/s)^2$ is at most $s^{-2}O_\epsilon(m^\epsilon)$.
+
+For clarity, $H_n$ is self-adjoint since each double coset
+is its own inverse after normalization, by adjugation and
+Smith normal form. The adjoint of a double-coset mean is the
+inverse-coset mean by change of variables on the common finite
+cover. Also
+\[
+                   H_n^2=\sum_{s\mid n}s^{-1}H_{(n/s)^2}.
+\]
+Indeed the triangular matrices enumerate index-$n$ sublattices
+of the row lattice by Hermite normal form. A final lattice of
+index $n^2$ with quotient of type $(r,n^2/r)$, $r\mid n$, occurs
+with multiplicity $\sum_{s\mid r}s$. To count intermediate
+subgroups of order $n$, prescribe the image of order $s$ in the
+first cyclic factor. Its kernel in the second factor has order
+$n/s$ and is unique. Modulo this kernel the subgroup is the
+graph of a homomorphism into the cyclic group of order $ns/r$,
+giving $s$ choices. On the right the final lattice can be divided
+by $s$ precisely when $s\mid r$, with coefficient $s/n^2$.
+This proves the identity. The square estimate gives
+\eqref{hecke} by the divisor bound.
+
+For any smooth $f$ of finite Sobolev norm,
+\begin{equation}\label{trace}
+        \int_0^1 |f(\Gamma g(x,Y))|^2\,dx
+              \ll (1+Y)\|f\|_{H^2(X)}^2,
+\end{equation}
+where derivatives use the right action. Apply the two-variable
+Sobolev bound for point evaluation to the height parameter
+$y/Y\in[1,2]$ and the rotation angle in $g(x,y)k_\theta$.
+The derivatives in these coordinates are bounded combinations
+of the indicated derivatives. The resulting integral in all
+three variables is bounded by a constant times $Y$ times the
+Haar integral over the strip with multiplicities. To bound these
+multiplicities, take a representative $u+iv$ in the usual
+fundamental domain, with $v\ge\sqrt3/2$. For a bottom row
+$(c,d)$ giving height between $Y$ and $2Y$, we need
+$|c|\le(vY)^{-1/2}$ and $|cu+d|\le(v/Y)^{1/2}$.
+For $c\ne0$ this gives $O(1/Y)$ choices, since $v/Y$ is then
+bounded below. For $c=0$ there are only boundedly many.
+A primitive bottom row fixes the top row up to translation,
+with boundedly many translations in the unit strip.
+This proves \eqref{trace}.
+
+Apply \eqref{trace} to $H_n(F-\bar F)$ using commutation with
+right derivatives. The constant term has been removed, and each
+positive-order derivative also has integral zero. The divisor
+identity
+\[
+ H_n F(\Gamma g(x,Y))=\sum_{a\mid n}a^{-1}
+                                  A_{n/a}F(ax,aY)
+\]
+follows directly from the formula. Inverting with the M\"obius
+function gives, for mean-zero $F$,
+\[
+ \|A_q F(\cdot,Y)\|_2
+   \ll_\epsilon \|F\|_{H^2}\sum_{a\mid q}
+      a^{-1}(q/a)^{-1/4+\epsilon}(1+aY)^{1/2}
+   \ll q^{-1/5}(1+Y)^{1/2}\|F\|_{H^2},
+\]
+using periodicity in $x$ and taking $\epsilon$ small.
+
+Finally localize a smooth function by a fixed partition of
+unity on the compact set. In each chart expand in a Fourier
+series in a larger cube and multiply the modes by a fixed
+smooth cutoff equal to one on the localized support.
+The coefficients at $m\in\Z^3$ are bounded by
+$O((1+|m|)^{-6}\|F\|_{C^6})$, and each cutoff mode has $H^2$
+norm $O((1+|m|)^2)$. Sum the absolute discrepancies of the
+modes with the former weights, omitting $\|F\|_{C^6}$, to define
+$E$. The $L^2$ bound follows by convergence of the series.
+\end{proof}
+
+\section{Sampling a full band of frequencies}
+
+Fix $B\ge1$. Take an integer $A$ sufficiently large that the
+dimension $\delta$ of the set $K$ of numbers in $(0,1)$ with
+continued-fraction digits at most $A$ satisfies
+\begin{equation}\label{delta}
+         0<1-\delta<\min(10^{-7},10^{-3}/(B+1)).
+\end{equation}
+Let $\nu$ be normalized $\delta$-dimensional Hausdorff measure
+on $K$. We recall the facts from the section on continued
+fractions in \cite[Part II]{count}, including the use of
+Hensley's dimension estimate there. One has
+$\nu(I)\ll |I|^\delta$ on intervals. For each $T>1$ there is
+a finite collection $\mathcal G_T$ of even prefixes
+$\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)
+\in\Gamma$, the first along each expansion with $d\ge T$.
+We use their nonnegative representatives with determinant one.
+They have $0\le b<d$ and
+\[
+       T\le d\le C_A T,\qquad 0\le c\le d .
+\]
+The intervals $\gamma[0,1]$ have disjoint interiors and the
+sets $\gamma K$ partition $K$. The conformal identity is
+\[
+          \int_{\gamma K} f\,d\nu
+             =\int_K f(\gamma t)(ct+d)^{-2\delta}\,d\nu(t).
+\]
+Throughout this proof $C_A$ and implied constants may depend on
+$A$.
+
+\begin{lemma}\label{band}
+For every integer $q\ge2$ and $1\le N\le 2q^B$ let
+$M=q^{1/100}$, $Y=M/N$ and $T=(q/Y)^{1/2}$.
+For any trigonometric polynomial
+\[
+          u(x)=\sum_{N\le k<2N} u_k\e(kx),\qquad
+                         \sum_k |u_k|^2\le1 ,
+\]
+one has
+\[
+   \sum_{\gamma\in\mathcal G_T}
+            \left|\int_{\gamma K}u(qt)\,d\nu(t)\right|
+                       \ll q^{-1/400}.
+\]
+\end{lemma}
+
+\begin{proof}
+We use coordinates on a chart of $G$, with $D>0$,
+\[
+ h=h(C,D,r)=
+ \begin{pmatrix}D&Dr\\-C&D^{-1}-Cr\end{pmatrix}.
+\]
+Write
+\[
+ \psi_{C,D}(t)=\frac{t}{D(D+Ct)},\qquad
+ P_x(h)=\int_K (D+Ct)^{-2\delta}
+       u\big(x+Y(\psi_{C,D}(t)-r)\big)\,d\nu(t).
+\]
+Use a nonnegative smooth cutoff $\chi$ at most one, supported
+in a compact box in this chart with $D+Ct$ bounded below by a
+positive constant for $0\le t\le1$. Take it equal to one when
+$1\le D\le C_A$, $0\le C\le C_A$, $|r|\le1$.
+
+For each prefix put $C=c/T$, $D=d/T$. The determinant condition
+gives
+\[
+    q\gamma t=qb/d+Y\psi_{C,D}(t),\qquad
+    \gamma^{-1}g(\tau,T^{-2})=h(C,D,T^2(\tau-b/d)).
+\]
+Let $I_\gamma=T^{2\delta}\int_{\gamma K}u(qt)\,d\nu(t)$.
+If $\tau=(x+j)/q$ for any integer $j$, then
+\[
+ P_x\big(\gamma^{-1}g(\tau,T^{-2})\big)= I_\gamma ,
+\]
+since $x-Yr=qb/d-j$. This is why the translated average occurs
+with a test function depending on $x$.
+
+For a compactly supported function $f$ on $G$ let
+$\mathcal L f(\Gamma g)=\sum_{\alpha\in\Gamma}f(\alpha^{-1}g)$.
+At each point the number of terms from a fixed compact support
+is uniformly bounded, by discreteness. For each $x$, the
+evaluation $A_q(\mathcal L(\chi|P_x|))(x,Y)$ includes all the
+preceding terms with $|T^2((x+j)/q-b/d)|\le1$, with factor $1/q$.
+Indeed write $j=j_0+mq$ with $0\le j_0<q$ and use the element
+$g(-m,1)\gamma$ in the sum. These occurrences are distinct
+because $b/d\in[0,1)$ fixes the integer translate, and prefixes
+are distinct. For each $\gamma$, integrating the count over
+$x\in[0,1]$ gives $2Y$, also when $Y>1$.
+Therefore, putting $F_x=\mathcal L(\chi |P_x|^2)$, we obtain
+\begin{align}
+ T^{-2}\sum_{\gamma\in\mathcal G_T}|I_\gamma|
+    &\ll \int_0^1 (A_q F_x(x,Y))^{1/2}\,dx \notag\\
+    &\ll \left(\int_0^1 \overline{F_x}\,dx\right)^{1/2}
+       +\|E\|_1^{1/2}
+                   \left(\int_0^1\|F_x\|_{C^6}\,dx\right)^{1/2}.
+                  \label{compare}
+\end{align}
+Here the first bound is Cauchy--Schwarz over $j_0$ and the
+periodization terms, using $Y/q=T^{-2}$. The second follows
+from Lemma~\ref{hor} and Cauchy--Schwarz in $x$.
+The overline in \eqref{compare} denotes Haar mean.
+
+To bound the mean, unfold the sum over $\Gamma$ and integrate
+in $x$ by Parseval. The result is bounded by a constant times
+\[
+ \sum_{k}|u_k|^2\int
+ \left|\int_K (D+Ct)^{-2\delta}
+                 \e(kY\psi_{C,D}(t))\,d\nu(t)\right|^2\,dC\,dD
+\]
+over the fixed box, since the Haar density is bounded there.
+Use the change of variables $s=C/D$, $v=D^{-2}$.
+Then $\psi_{C,D}(t)=v t/(1+st)$, and the amplitude
+is $v^\delta(1+st)^{-2\delta}$. All Jacobians are bounded
+on this box, and $t\mapsto t/(1+st)$ is uniformly bi-Lipschitz.
+After expanding the square, integration over $v$ is bounded
+by a constant times $\min(1,(M|t-t'|)^{-1})$, using $kY\ge M$
+and integration by parts on the interval at fixed $s$.
+Integrating this bound over $\nu(t)\nu(t')$ costs $O(M^{-\delta})$
+by the interval estimate and a geometric sum since $\delta<1$.
+We have shown $\int\overline{F_x}\,dx\ll M^{-\delta}$.
+
+For the error term each derivative in $(C,D,r)$ of order $j$
+costs at most $O_j(M^j)$ on an individual exponential, since
+$kY\le2M$. By Parseval in $x$ and Sobolev embedding on a
+slightly enlarged box in three dimensions,
+\[
+ \int_0^1 \|F_x\|_{C^6}\,dx
+ \ll\int_0^1\|P_x\|_{C^6}^2\,dx
+ \ll\int_0^1\|P_x\|_{H^8}^2\,dx\ll M^{16}.
+\]
+The passage to the quotient costs only a fixed factor on the
+support of $\chi$. This estimate does not differentiate the
+factor $\e(kx)$.
+
+Using $Y\le M$ now gives
+\[
+ \sum_\gamma\left|\int_{\gamma K}u(qt)\,d\nu(t)\right|
+ \ll T^{2(1-\delta)}
+       \left(M^{-\delta/2}+q^{-1/10}M^{33/4}\right).
+\]
+Since $T^2\le 2q^{1+B}$, \eqref{delta} gives the asserted power
+saving.
+\end{proof}
+
+\section{Keeping the estimate after the deletions}
+
+For the full measure, duality in each dyadic band gives
+\begin{equation}\label{whole}
+         \sum_{1\le k\le 2 q^B}|\widehat\nu(kq)|^2
+                             \ll q^{-1/200}\log(2q).
+\end{equation}
+Here the last dyadic band may begin as high as $2q^B$.
+The same bound holds for the restriction of $\nu$ to a union
+of at most $q^{1/4}$ intervals. In fact at most $O(q^{1/4})$
+prefix intervals in each band meet the boundary. The total
+error of these intervals in the dual estimate is
+\[
+ O(q^{1/4}\sqrt N\,T^{-2\delta})
+    =O(q^{1/4-0.99\delta}N^{1/2-\delta}),
+\]
+by the uniform bound on $u$, much smaller than the band estimate.
+For the other prefixes simply keep the selected terms of the
+sum of absolute values.
+
+We recall precisely what the deletion in \cite[Part II,
+construction of the measure]{count} gives. In that construction
+there is a surviving compact subset $K'\subset K$ of measure at
+least $1/2$, and the normalized restriction $\sigma_0$ satisfies
+\eqref{mom}. If only deletions up to dyadic scale $Z$ are made,
+the survivors $K_Z$ are $K$ intersected with a union of $O(Z^2)$
+intervals. Indeed every removed cylinder there has lower right
+entry at most $2Z$, and the bottom rows are distinct. The
+simultaneous deletion estimate gives
+\[
+                \nu(K_Z\setminus K')\ll
+                       \exp(-c_0(\log Z)^{1/3})
+\]
+by summing the remaining dyadic costs. We use these parts of
+the existing construction as inputs.
+
+Take $Z$ the largest dyadic number at most $q^{1/10}$ and let
+$\lambda=\nu|_{K_Z\setminus K'}$. Using \eqref{whole} on $K_Z$
+is legitimate for all large $q$. To remove the residual measure
+$\lambda$ without paying for the number of frequencies, take
+$L=2\lfloor q^B\rfloor$, $w_j=(1-|j|/L)_+$ and put
+$P^2=\sum_j w_j|\widehat\lambda(jq)|^2$.
+As $\lambda\le\nu$, positivity of the Fej\'er kernel gives
+\[
+ P^2\le\sum_j w_j\widehat\lambda(jq)\overline{\widehat\nu(jq)}
+        \le\lambda(\T)+O\big(P q^{-1/400}\sqrt{\log(2q)}\big).
+\]
+Indeed the first sum on the right integrates the same nonnegative
+kernel against $\lambda\otimes\nu$ instead of $\lambda\otimes\lambda$.
+The second inequality follows by \eqref{whole} and Cauchy--Schwarz.
+Thus $P^2\ll\lambda(\T)+q^{-1/200}\log(2q)$. Since
+$w_j\ge1/2$ through $\lfloor q^B\rfloor$, subtracting $\lambda$
+from the early restriction gives \eqref{flat} for $\sigma_0$.
+
+Symmetrize to get $\sigma$, and as in \cite[Part II]{count} take
+$\mu$ to be the probability proportional to
+\[
+                 \sum_{h\ge1}h^{-6}
+                      \sum_{a\bmod h}^{*}\sigma(\,\cdot-a/h)
+\]
+using reduced fractions including zero. This only decreases
+Fourier magnitudes. It preserves \eqref{mom}, since
+$\|d(t+a/h)\|^{-2}\le h^2\|hdt\|^{-2}$ and
+$\sum \varphi(h)h^{-3}$ converges. The countably many translations
+give full support and preserve dimension $\delta$, by the
+interval bound and the dimension of the countable union.
+In particular the probability has no atoms and is singular.
+This proves Theorem~\ref{main}.
+
+\section{A stationary comparison with the sign case}
+
+Let $T$ have law $\mu$ and choose $U$ independent and uniform
+on the circle. The complex process $Z_n=\e(U+nT)$ has spectrum
+$\mu$ and
+\[
+            \E\left|\sum_{j<l} Z_{a+jd}\right|^2\ll d
+\]
+by the geometric sum and \eqref{mom}. The system on $(T,U)$
+is stationary and has zero measure entropy. To see the latter,
+for a fixed rectangular grid in the unit square, its iterates
+through time $N$ cut the square by $O(N^2)$ straight lines
+after accounting for integer shifts. The number of cells is
+polynomial. Refining the grid generates the Borel sets, proving
+zero entropy. The same cell count works for
+\[
+                        X_n=\operatorname{sgn}\cos(2\pi(U+nT)),
+\]
+including boundaries by counting all faces of the arrangement.
+This sign process even has polynomial word complexity.
+
+Its spectral probability $\xi$ is the mixture of the images
+of $\mu$ under multiplication by nonzero integers $m$, with
+weights $|\widehat f(m)|^2$, where
+$f(t)=\operatorname{sgn}\cos(2\pi t)$. This follows by integrating
+over $U$. The weights are $O(m^{-2})$, sum to one, and the
+weight at one is positive. Hence $\xi$ is singular continuous
+of dimension $\delta$ and full support. By \eqref{flat} applied
+to $|m|q$ and convexity of the squared norm,
+\[
+        \sum_{1\le k\le q^B}|\widehat\xi(kq)|^2
+                        \ll \exp(-c(\log q)^{1/3}).
+\]
+Thus the sign process retains the row entropy conclusion
+uniformly over the entire prescribed polynomial range.
+But the estimate from \eqref{mom} now gives only
+\[
+ \E\left|\sum_{j<l} X_{a+jd}\right|^2
+     \ll \sum_{m\ge1}m^{-2}\min(l^2,md)
+     \ll d\big(1+\log(1+l^2/d)\big)
+\]
+by splitting at $l^2/d$. A logarithmic loss in the maximum
+through scale $N$ really is necessary here, by the lower bound
+for square-wave rotation covariances in \cite[Part II,
+locally consistent sign laws]{count}.
+
+These are statements about stationary laws. The random frequency
+is fixed along an orbit, so the construction does not make the
+displayed spectral law typical of one ergodic sign sequence.
+In fact at a fixed irrational frequency every step has infinite
+pointwise discrepancy for this rounding. If the sums at step
+$d$ were uniformly bounded, density of the phase orbit and local
+constancy away from finitely many cuts for each length would give
+the same bound almost everywhere in the starting phase. Let
+$V$ be rotation by $dT$. The infimum of the two-sided partial
+sums (with negative sums for negative times) would give a bounded
+integer height $H$ after changing its sign, with
+$H\circ V-H=f$. Then $(-1)^H$ would have eigenvalue $-1$
+for the irrational rotation, impossible by Fourier series.
+
+\section{Uniformity in the size of a local sign law}
+
+The same estimate survives the corrections that impose local
+consistency of sign laws. This separates two potential costs of
+rounding, the row entropy and the progression variance.
+
+\begin{corollary}
+Given $B\ge1$, there are real even kernels $G_s$ for all integers
+$s\ge2$, with $G_s(0)=1$, positive semidefinite on all finite sets,
+and
+\begin{align*}
+  \sum_{i,j\in P} G_s(i-j) &\ll d\log(2s)
+                      &&\text{for every progression $P$ of step $d$},\\
+  \sup_{s\ge2}\sum_{k=1}^{\lfloor q^B\rfloor}|G_s(kq)|^2
+       &\ll \exp(-c(\log q)^{1/3}) &&(q\ge2).
+\end{align*}
+For each $s$ the kernel gives the pair correlations of consistent,
+stationary, unbiased sign laws on sets of at most $s$ sites,
+with positive mass for every pattern.
+\end{corollary}
+
+\begin{proof}
+Use the local construction in \cite[Part II, proof of the theorem
+on locally consistent sign laws]{count}, taking the symmetrized
+surviving measure $\sigma$ above with $2B$ in place of $B$.
+We use its consistency and variance conclusions directly.
+For clarity, the common spectral probability in that construction
+has two parts. The first, of mass at most one, is a positive
+mixture of the images of $\sigma$ under multiplication by nonzero
+integers, from the squared Fourier coefficients of a smoothed
+sign function. This part obeys the asserted estimate uniformly
+by convexity as above. The remaining mass is $O(1/s)$, and is
+distributed over uniform lifts $\eta_h$ of $\sigma$ with
+$h\asymp s$. Thus $\widehat\eta_h(n)$ is zero unless $h\mid n$,
+when it equals $\widehat\sigma(n/h)$.
+
+Put $g=\gcd(h,q)$. The nonzero terms at $n=kq$ have $k=(h/g)j$
+and argument $j(q/g)$ in $\widehat\sigma$. If $h\le\sqrt q$,
+then $q/g\ge\sqrt q$ and $j\le q^B\le(q/g)^{2B}$, so
+\eqref{flat} applies to that step. If $h>\sqrt q$, the sum of
+squares for the lift is at most
+\[
+          \sum_{1\le n\le q^{B+1}}|\widehat\sigma(n)|^2
+                   \ll q^{(B+1)(1-\delta)}.
+\]
+Indeed $\sigma(I)\ll |I|^\delta$. Integrate a Fej\'er kernel of
+order $2\lceil q^{B+1}\rceil$ on differences and sum over
+distance intervals of width $1/\lceil q^{B+1}\rceil$, using the
+inverse-square decay of the kernel outside its central interval.
+The total weight on such large lifts is $O(q^{-1/2})$ when they
+occur, which absorbs this power by \eqref{delta}. Convexity
+of the squared norm proves the result.
+\end{proof}
+
+The kernels for different $s$ are allowed to differ, and the
+logarithmic loss in the first estimate still depends on $s$.
+
+\paragraph{Verification.}
+The finite checks in \texttt{Hecke.lean} concern the coordinate
+changes, numerical exponents and elementary estimates. The
+operator norm input, continued-fraction construction, averaging
+and limiting arguments are written mathematics.
+
+\begin{thebibliography}{9}
+\bibitem{count} Dev Pratap Singh, \href{https://devsingh05.github.io/math/erdos-177/Endpoint-Counting.pdf}{Sign sequences with square-root progression discrepancy:
+counts, local laws and a vector solution}, Part II, including
+the approach of Cinna Davis to the vector endpoint.
+\bibitem{rows} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/cascade/Rows.pdf}{Discrepancy from low-dimensional rows}.
+\bibitem{cou} Laurent Clozel, Hee Oh and Emmanuel Ullmo,
+\href{https://bpb-us-w2.wpmucdn.com/campuspress.yale.edu/dist/5/5177/files/2025/11/hecke.pdf}{Hecke operators and equidistribution of Hecke points},
+Inventiones Mathematicae 144 (2001), 327--351, Theorem 1.1.
+\end{thebibliography}
+\end{document}

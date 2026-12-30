@@ -1,0 +1,560 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Nearly maximal rows at spectral dimension one half}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Nearly maximal rows at dimension one half]{Nearly maximal rows at spectral dimension one half}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{\overline{\mathbb Q}}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{abstract}
+There is a zero-entropy signing with singular continuous coordinate
+spectrum of Hausdorff dimension exactly one half for which the
+entropy of the normalized second moment matrix of every length-$R$
+row at step $q\ge R$ is $\log_2 R-o(1)$, uniformly in $q$.
+The measure obeys the square-root bound on every arc and has
+finite energy at the critical exponent. Each individual step has
+finite discrepancy, and one may simultaneously prescribe a lower
+bound at every step. We construct the signing from periodic
+pieces with distinct prime periods. At a given step the loss of
+one piece costs little entropy. This matters because that piece
+can contribute at many multiples of the step.
+\end{abstract}
+\maketitle
+
+\section{A test of the proposed contradiction}
+
+An arithmetic progression of step $q$ and length $R$ in a signing
+$x=(x_n)_{n\ge0}$ gives the row $(x_{n+jq})_{0\le j<R}$.
+Write $D_x(q)$ for the supremum of absolute row sums, allowing
+all starts and lengths. Suppose finite word frequencies exist
+uniformly over long intervals. Denote the corresponding correlation
+at lag $h$ by $r(h)$ and the coordinate spectral probability by
+$\mu$, so $\widehat\mu(h)=r(h)$ on the circle $\T=\R/\Z$.
+For the second moment matrix of the row divided by $\sqrt R$ put
+\[
+ \rho_{q,R}=\frac{1}{R}\big(r((i-j)q)\big)_{0\le i,j<R},
+ \qquad S_{q,R}=-\tr(\rho_{q,R}\log_2\rho_{q,R}),
+\]
+using $\tr$ for the trace and $0\log_2 0=0$.
+Thus $S_{q,R}$ is the entropy of a probability vector of $R$
+eigenvalues. This statistic measures the spread over linear
+directions. Word entropy instead counts different blocks.
+
+A square-root cap $D_x(q)\le C\sqrt q$ would require a large
+$S_{q,R}$ for most $q\in[R,2R]$ by \cite[Section 6]{rows}.
+Can this requirement alone contradict zero word entropy and
+singular continuous spectrum? The example in \cite{near}
+answers this at full spectral dimension. We give an example
+at the smallest possible lower dyadic entropy dimension, even
+retaining the arc bound from the cap.
+
+\begin{theorem}\label{main}
+Let $F$ be any function from the positive integers to the
+positive integers. There is a uniformly recurrent signing $x$
+with uniform word frequencies and zero word entropy satisfying
+all the following statements.
+\begin{enumerate}
+\item For every $d\ge1$, $4F(d)\le D_x(d)<\infty$. For any
+finite collection of steps one can use an arbitrarily large
+common row length, with different starts allowed.
+\item The coordinate spectral probability $\mu$ is singular
+continuous and is carried by a set of Hausdorff dimension $1/2$.
+Every arc satisfies $\mu(I)\ll |I|^{1/2}$, and
+\[
+     \iint_{\T^2}\|t-u\|_{\T}^{-1/2}\,d\mu(t)d\mu(u)<\infty.
+\]
+In particular every positive-mass Borel set has dimension at
+least $1/2$. Moreover $r(h)\to0$ as $h\to\infty$.
+\item For some absolute $c>0$, for all sufficiently large $q$
+and all integers $2\le R\le q\exp(\sqrt{\log q})$,
+\begin{equation}\label{uniform}
+       0\le \log_2 R-S_{q,R}\ll \exp(-c\sqrt{\log q}).
+\end{equation}
+\item Writing $H_m$ for the entropy in bits of the depth-$m$
+dyadic cells under $\mu$, we have $\liminf H_m/m=1/2$.
+\end{enumerate}
+\end{theorem}
+
+Here $\|\cdot\|_{\T}$ denotes distance to an integer and $\log$
+without a subscript is natural. For the last assertion the value
+$1/2$ is sharp under the row condition alone. Indeed the entropy
+of the $R$ equal cells for $qt$ modulo one differs from $S_{q,R}$
+by $O(1)$ by \cite[Section 2]{rows}. Take $q=R=2^k$. The cell
+is determined by the first $2k$ binary digits of $t$, so
+$H_{2k}\ge k-O(1)$. Use monotonicity for the odd depths.
+
+We use the construction from \cite[Section 7]{rows} to prescribe
+the scores, but change the long pieces of each word. The changes
+give a quantitative form of near-maximal entropy on \emph{every}
+row shape in \eqref{uniform}. The example has arbitrarily large
+normalized discrepancy when, for instance, $F(d)=d$. The
+unrestricted square-root problem remains open.
+
+\section{Periodic pieces}\label{pieces}
+
+Fix an old tile length $Q$. Choose $B$ an arbitrarily large even
+integer, subject to any fixed divisibilities, with $Q\le\log B$.
+Use the parameters
+\[
+  U=\exp(\sqrt{\log B}),\qquad K=\lceil U^4\rceil,\qquad
+  T=\sqrt B\,U^{40},\qquad L=\lceil B/K\rceil .
+\]
+For sufficiently large $B$ we have $T\ll L$ and $T^2>QB$.
+Divide $[0,B)$ into $K$ consecutive pieces of lengths $L$ or
+$L-1$. Choose distinct odd primes $p_i\in[T,2T]$, one for each
+piece, possible by the prime number theorem. On the $i$th piece
+repeat a period of $p_i$ signs, stopping at the end of the piece.
+Let $a$ be the resulting word. Write $\e(t)=\exp(2\pi\mathrm i t)$.
+
+\begin{lemma}\label{period}
+The periods can be chosen with sums one and with the
+following properties, for an absolute constant $C$.
+\begin{enumerate}
+\item Every interval of at most $p_i$ successive signs $v_n$
+of the $i$th periodic sequence satisfies, uniformly in $t$,
+\[
+               \left|\sum v_n\e(nt)\right|\le C\sqrt{T\log B}.
+\]
+\item Compare any two stretches of equal length $m\le L$
+from distinct sequences, or from one sequence at offsets
+incongruent modulo its period. The absolute sum of their
+termwise products is at most
+\[
+                C\big(\sqrt L\log B+(1+m/T)\sqrt{T\log B}\big).
+\]
+\end{enumerate}
+Consequently $|\sum_{n<B}a_n|=o(\sqrt B)$.
+\end{lemma}
+
+\begin{proof}
+Begin with independent fair signs on each period. For the first
+estimate, reset the starting exponent to zero, which does not
+change the modulus. The real and imaginary parts are sums of
+independent centred terms bounded by one. The exponential
+moment bound $\cosh v\le e^{v^2/2}$ gives tails at $w$ of
+at most $2\exp(-w^2/(4T))$ for either part. There are at most
+polynomially many intervals up to periodicity. A grid of
+mesh at most $B^{-4}$ suffices since the derivative has size
+$O(T^2)$. A union bound proves the first assertion with high
+probability, also bounding the sums over complete periods.
+
+For two offsets in one period, cut the comparison into periods
+and one remainder. In any block of at most a period, the edges
+from a position to its translate form a graph of maximum degree
+two, with distinct undirected edges since the prime is odd.
+Three edge colours suffice, by colouring paths and cycles.
+In each matching the sign products are independent fair signs.
+The same exponential estimate and a union bound give the second
+term of the claimed bound simultaneously for these comparisons.
+
+For distinct periods, group the products according to the first
+residue. The second residues paired with any given first residue
+are distinct since $m\le L<p_i p_j$. Thus with probability
+tending to one over the second period, all the second-sign sums
+in these groups are bounded by $C\sqrt{(1+L/T)\log B}$, by the
+same tail estimate and a union bound. Condition only on that
+period for this pair. The remaining sum is linear in independent
+first signs and the sum of squares of the weights is $O(L\log B)$.
+The exponential estimate at $C'\sqrt L\log B$ now suffices.
+There are polynomially many choices of periods, offsets and
+lengths. All failure probabilities can be made smaller than
+any fixed negative power of $B$ by increasing the constants.
+
+Fix a successful choice. Flip $O(\sqrt{T\log B})$ signs per
+period to give sum one. Each changed residue is read at most
+$1+m/T$ times on either side, which explains the second term
+and preserves both bounds. Finally the complete periods and
+remainders in $a$ cost at most $B/T+O(K\sqrt{T\log B})=o(\sqrt B)$.
+\end{proof}
+
+\paragraph{Permitted edits.}
+We will change $O(\sqrt B)$ individual sites in $a$.
+Constants in this bound can be absolute, since each prescribed
+prefix is fixed before choosing $B$. All the following estimates
+allow those edits. We can also erase a whole specified piece,
+meaning set its entries to zero after editing. For either version
+write
+\[
+             c_s=\sum_{n=0}^{B-1-s} a_n a_{n+s},\qquad 0<s<B .
+\]
+Call a shift $s$ exceptional if $s<L$ and $p_i\mid s$ for an
+unerased piece. At most one such prime divides $s$, since
+$T^2>B$. By Lemma~\ref{period},
+\begin{equation}\label{corr}
+ \frac{|c_s|}{B}\ll E+\frac{1}{K}\mathbf1_{\{s\ {\rm exceptional}\}},
+          \qquad E=B^{-1/4}U^{-18}.
+\end{equation}
+Indeed there are at most $2K$ consecutive comparisons between
+pieces. On all ordinary ones the total cost divided by $B$ is
+\[
+ \ll \frac{K\sqrt L\log B}{B}
+       +\frac{(K+B/T)\sqrt{T\log B}}{B}+B^{-1/2}\ll E ,
+\]
+including the cost of the edits. A comparison of a piece with
+itself at a multiple of its period costs at most $L/B$ after
+division. Comparisons involving an erased piece have zero cost.
+
+\section{Keeping earlier scores while building later levels}
+
+Start with $W_1=(+1)$ and write $Q_j=|W_j|$, $Q_0=0$.
+At level $j$ take $Q=Q_j$ and choose $B=B_j$ as above with
+$2j!\mid B_j$, taking it as large as needed. Write
+\[
+ W_{j+1}=(a_0 W_j)\cdots(a_{B-1}W_j),\qquad Q_{j+1}=BQ .
+\]
+We explain how to make the edits so that the first sign of
+$a$ is positive, $a$ sums to zero, and all requested scores
+are achieved. These details are the reserve argument in
+\cite[Section 7]{rows}.
+
+Maintain the property that $W_j$ has a nonzero residue sum for
+every $Q_{j-1}<d\le Q_j$. At stage $j$ take
+$M=\max_{d\le Q_j}F(d)$ and $l=4M Q_j$. Specify a finite prefix
+of $a$, beginning with a plus. For each $d\le Q_j$ use a fresh
+section beginning at a tile index divisible by $d$. When some
+residue has nonzero sum, use $d$ consecutive tiles, choosing the
+sign of each to make its contribution on that residue nonnegative.
+The first contributes at least one. Repeat $4M$ times, giving a
+length-$l$ row of score at least $4M$. When every residue has sum
+zero the step has already been handled. Some row prefix in $W_j$
+has absolute sum at least $2F(d)$, since an earlier score is the
+difference of two prefix sums. A window on this residue starting at the
+first site of that residue reads $4Md$ whole tiles in the sense
+that it visits precisely the chosen residue in each. It scores
+zero. Put opposite tile signs at the beginning and just beyond
+these tiles. Sliding by the length of the chosen row prefix can
+now give $2$ times its absolute sum, using the appropriate orientation.
+All these prescriptions are finite before $B$ is chosen.
+
+Reserve $\lfloor\sqrt B\rfloor$ adjacent pairs of opposite tile
+signs after the prefix. Restore balance outside the reserved and
+prescribed sites with $O(\sqrt B)$ changes by Lemma~\ref{period}.
+For $Q<d\le BQ$, the contribution of a pair to the residue vector
+is, up to sign, that of a translate of $(W_j,-W_j)$, nonzero
+since site $Q$ is alone in its residue. Orient the pairs by
+independent fair choices. For $d\ge2Qt$, $t=\lceil4\log_2 B\rceil$,
+the first $t$ vectors have disjoint supports, so vanishing has
+probability at most $2^{-t}$. Otherwise every $d$th pair gives
+the same vector before orientation. Conditioning on all others,
+vanishing specifies their sign sum, of probability
+$O(\sqrt{d/\lfloor\sqrt B\rfloor})$ by the central binomial bound.
+The total failure probability is $o(1)$ with $Q$ fixed, so the
+induction continues.
+
+The positive first signs give nested prefixes with limit $x$.
+Every $d$ eventually divides $Q_j$. Balance then gives zero sum
+on each residue in every full level-$(j+1)$ tile, leaving just
+the two end pieces for any step-$d$ sum. Both signs of each tile
+occur in every next tile by balance, giving uniform recurrence.
+For a fixed word of length $m$, the frequencies in the two signs
+of a level-$(j+1)$ tile differ by $O(m/Q_j)$ by discarding starts
+crossing level-$j$ boundaries. Counting complete tiles in long
+intervals proves uniform frequencies. At most $Q_j2^{2+m/Q_j}$
+words of length $m$ are possible for each $j$ by specifying the
+tile offset and signs. This proves zero word entropy.
+
+\section{What a row sees}
+
+Let $y_j$ be the sequence of signs of the level-$j$ tiles,
+so $x_{Q_j b+u}=y_j(b)W_j(u)$ for $0\le u<Q_j$.
+Each $y_j$ is constructed by the same rule from the remaining
+levels, so it has uniform frequencies. Write $r_j$ for its
+correlation and $\nu_j$ for its spectral law. We may erase a
+piece of the level-$j$ multiplier word as in Section~\ref{pieces},
+keeping all higher multipliers unchanged. This gives a second
+sequence with zeros and joint frequencies with the original,
+by decomposing finite windows according to their offsets and the
+signs at level $j+1$. Use a tilde for the erased version,
+allowing no erasure as well.
+
+For $0<s<B=B_j$, splitting by the carry into the next tile gives
+\begin{equation}\label{carry}
+       \widetilde r_j(s)=B^{-1}(c_s+r_{j+1}(1)c_{B-s}),\qquad
+       \widetilde r_j(B)=\widetilde r_j(0)r_{j+1}(1).
+\end{equation}
+Indeed when there is no carry the two signs above this digit are
+identical, and otherwise they are adjacent. At the next level
+neither shift $1$ nor $B_{j+1}-1$ is exceptional there.
+Thus $|r_{j+1}(1)|\ll E_{j+1}$, and in particular it is
+$\ll (QB)^{-10}$ by our growth conditions. Here and below
+the parameters at another level are indicated by its subscript.
+
+For a physical lag $Q\le h<QB$ the two possible shifts of
+the multiplier are $\lfloor h/Q\rfloor$ and $\lfloor h/Q\rfloor+1$.
+This follows by averaging the low offset $0\le u<Q$ and using
+the shift $\lfloor(u+h)/Q\rfloor$. The low tile sign product
+has modulus one. By \eqref{corr} and \eqref{carry} we get
+\begin{equation}\label{lag}
+ |\widetilde r(h)|\ll E+K^{-1}
+     \sum_{s\in\{\lfloor h/Q\rfloor,\lfloor h/Q\rfloor+1\}}
+               \mathbf1_{\{s\ {\rm exceptional}\}}.
+\end{equation}
+In particular $r(h)\to0$. The estimate at the next level is
+valid even with an earlier erasure, since the low tile product
+then has modulus at most one.
+
+\paragraph{The prime that divides the step.}
+Fix $Q=Q_j\le q<QB$ and $2\le R\le q\exp(\sqrt{\log q})$.
+Erase the unique piece with $p_i\mid q$ if it exists.
+There is at most one since $q<QB<T^2$.
+The fraction $\delta$ of all physical sites erased is at most
+$L/B\le 2/K$. For each remaining $p_i$, an exceptional shift
+at $h=kq<QB$, $1\le k<R$, requires
+\[
+           kq\equiv v\pmod{p_i},\qquad -Q\le v<Q .
+\]
+Indeed either $\lfloor kq/Q\rfloor$ or the next integer is
+divisible by $p_i$. But the number of possible positive $k$
+to consider is bounded by
+\[
+             \min(R,QB/q)\le\sqrt{QB\exp(\sqrt{\log q})}
+                   \le\sqrt{QB}\,U < T .
+\]
+The second inequality uses $\log q\le 2\log B$. Multiplication
+by $q$ is injective on this interval modulo $p_i$. Thus at
+most $2Q$ indices per remaining piece are exceptional. At the
+other lags below $QB$ the bound in \eqref{lag} is $O(E)$.
+
+For $kq\ge QB$ all relevant lags are below
+$(QB)^2 U^2<Q_{j+2}$. Use the next level of \eqref{lag},
+even in its worst case, to bound the correlations by
+$O(E_{j+1}+K_{j+1}^{-1})\ll (QB)^{-10}$. It follows that
+\begin{equation}\label{square}
+ \sum_{1\le k<R}|\widetilde r(kq)|^2
+       \ll \sqrt{QB}\,U E^2+\frac{KQ}{K^2}+R(QB)^{-20}
+       \ll U^{-3}.
+\end{equation}
+We used $Q\le\log B$. Erasing before using this estimate is
+important. A prime dividing the step could otherwise contribute
+once at every index under consideration.
+
+\paragraph{Returning the erased signs.}
+Let $X,Y$ be the normalized original and erased rows at a random
+start with the limiting joint frequencies. Then
+$\|X\|=1$, $\|Y\|\le1$, $\E\|X-Y\|^2=\delta$.
+The matrix $A=\E YY^*/(1-\delta)$ has trace one and by
+\eqref{square}
+\[
+ R\tr(A^2)=1+\frac{2}{(1-\delta)^2}
+       \sum_{1\le k<R}(1-k/R)|\widetilde r(kq)|^2
+               \le1+O(U^{-3}).
+\]
+Take an eigenbasis of $\rho_{q,R}=\E XX^*$. In this basis the
+diagonal probabilities of $A$ have sum of squares at most
+$\tr(A^2)$, hence entropy at least $\log_2 R-O(U^{-3})$
+by Jensen. Their $\ell^1$ distance to the eigenvalues of
+$\rho_{q,R}$ is at most $2\sqrt\delta+\delta$. Indeed the sum of
+the absolute differences of the squared coordinates of $X,Y$
+is at most $2\|X-Y\|$ by Cauchy--Schwarz, and normalizing costs
+$\delta$. Two lists at total variation distance $\epsilon$
+differ in entropy by at most
+$h_2(\epsilon)+\epsilon\log_2 R$, where $h_2$ denotes binary
+entropy. Couple their common mass identically and record the
+disagreement bit before revealing a differing value.
+Since $\sqrt\delta\ll U^{-2}$ and $\log R=O(\log B)$, the loss
+is $O(U^{-1})$. This gives \eqref{uniform}.
+
+\section{The measure at the critical dimension}
+
+\paragraph{Energy.}
+For $Q\le N<QB$, among $Q\le h\le N$ at most $O(KN/T)$ lags
+are exceptional in \eqref{lag}. Indeed for each prime count
+positive multiples up to $N/Q+1$, each accounting for at most
+$2Q$ integer lags. Even the unmodified measure thus satisfies
+\[
+          \sum_{Q\le h\le N}|r(h)|^2
+             \ll NE^2+\frac{N}{KT}\ll\sqrt N\,U^{-30}.
+\]
+For a dyadic interval $[n,2n)$ this gives a bound
+$O(\sqrt n\exp(-c\sqrt{\log n}))$ since at most two levels
+intervene and $Q\le\log B$. Summing dyadically gives
+$\sum_{1\le h\le n}|r(h)|^2\ll\sqrt n\exp(-c'\sqrt{\log n})$
+with a smaller $c'>0$. Integrate the Fej\'er kernel of order
+$n$ on differences of two points of law $\mu$.
+It is $\gg n$ on distances at most $1/(2n)$ and has Fourier
+coefficients bounded by one, supported on $|h|<n$. Thus the
+probability of such distances is
+$O(n^{-1/2}\exp(-c'\sqrt{\log n}))$. The critical energy is
+finite by summing over dyadic distances.
+
+\paragraph{An individual arc.}
+We also need a bound for every location, which does not follow
+directly from this energy estimate. For a word $V$ let
+$P_V(t)=\sum_{n<|V|}V(n)\e(nt)$, without normalization.
+On any subinterval of length $m\le B$ in a concatenation of
+$\pm a$, uniformly in $t$ the modulus of the exponential sum
+is
+\begin{equation}\label{poly}
+       \ll (1+m/T)\sqrt{T\log B}+\sqrt B .
+\end{equation}
+Indeed the interval meets $O(1+m/L)$ pieces, each split into
+periods plus a remainder. Apply Lemma~\ref{period} and allow
+the $O(\sqrt B)$ changed sites per word. For $m=B$ this is
+$o(B^{3/4})$. Choose each $B$ large enough that
+$\|P_a\|_\infty\le B^{3/4}$. The exact concatenation formula
+$P_{W_{j+1}}(t)=P_{W_j}(t)P_a(Qt)$ gives
+$\|P_{W_j}\|_\infty\le Q^{3/4}$ by induction.
+
+For $1\le m\le B$ and any arc $J$ of length at most $1/m$
+we claim
+\begin{equation}\label{tailarc}
+                         \nu_j(J)\ll m^{-1/2}.
+\end{equation}
+At the centre of $J$ test the squared modulus of the
+length-$m$ geometric sum against $\nu_j$ and divide by $m^2$.
+This bounds the mass up to an absolute factor and equals the
+limiting mean squared normalized exponential sum on length-$m$
+windows of $y_j$, with normalization here by $m$.
+If $m<T/(\log B)^2$, no lag from $1$ to $m-1$ is exceptional.
+In fact \eqref{corr} at these shifts can use the sharper error
+\[
+               E'=C\big(\sqrt{\log B/T}+K\sqrt L\,\log B/B
+                               +B^{-1/2}\big)
+                    \ll\sqrt{\log B/T}.
+\]
+This is the sum of costs in its proof using $K\ll B/T$.
+Equation~\eqref{carry} therefore bounds the test by
+$O(1/m+E')\ll m^{-1/2}$.
+
+For larger $m$ use the unedited term of \eqref{poly}.
+For the edits, use mean square rather than a worst case
+interval. The squared change of a normalized sum is at most
+four times the fraction of sites edited in that window, by
+Cauchy--Schwarz. The limiting average of the fraction is
+$O(B^{-1/2})$. Thus the whole test is at most
+\[
+            O\left((1/m+1/T)^2 T\log B+B^{-1/2}\right)
+                          \ll B^{-1/2},
+\]
+since $T=\sqrt B\,U^{40}$. This proves \eqref{tailarc}.
+
+The physical spectral measure is $|P_{W_j}|^2/Q$ times the
+equal-weight lift of $\nu_j$ through $t\mapsto Qt$. To see it,
+factor the normalized squared word polynomial at a length
+divisible by $Q$ and take a weak limit. The lift is continuous
+on measures by averaging a continuous test over the $Q$ inverse
+images. An arc $I$ of length $1/(QB)<|I|\le1/Q$ therefore has
+mass at most
+\[
+      \frac{\|P_{W_j}\|_\infty^2}{Q^2}\,\nu_j(QI)
+              \ll Q^{-1/2}(Q|I|)^{1/2}=|I|^{1/2},
+\]
+taking $m=\lfloor1/(Q|I|)\rfloor$ and allowing a factor two
+for endpoints. This proves the uniform arc bound.
+
+\paragraph{A small cover.}
+It remains to prove that the measure really lives on a set of
+dimension one half. Put $A=U^{10}$. At level $j$ let $E_j$
+now denote the union of arcs of radius $A/L$ about all the
+$k/p_i$ modulo one, for the $K$ chosen primes. We show
+\[
+       \nu_j\big(\T\setminus 2E_j\big)=o(1),
+\]
+where $2E_j$ means doubling each radius.
+
+Consider any length-$B$ segment of $y_j$, before editing the
+two possible multiplier words that it meets. One of its
+$O(K)$ piece segments has periodic signs of period $p_i$.
+Expand them into the $p_i$ discrete Fourier modes. Their
+coefficients have modulus $O(\sqrt{\log B/T})$ by
+Lemma~\ref{period}. For $\Delta_i(t)=\min_k\|t-k/p_i\|_{\T}$
+the modulus of the piece sum is at most
+\[
+       C\sqrt{\log B/T}\,(\Delta_i(t)^{-1}+T\log T).
+\]
+Indeed the nearest mode contributes the first reciprocal and
+the others are bounded by summing the geometric sum estimates
+at distances $\gg k/p_i$ in order away from it. Off $E_j$ the
+integral of $\Delta_i^{-2}$ is $O(TL/A)$ by integrating on
+each cell of the $p_i$-grid. By Cauchy--Schwarz over the pieces
+and Parseval for the $O(\sqrt B)$ edits, the squared modulus
+of the complete segment polynomial divided by $B$ has integral
+off $E_j$ at most
+\[
+          O\left(\frac{K^2\log B}{B}
+                    \big(L/A+T(\log B)^2\big)+B^{-1/2}\right)=o(1).
+\]
+This is uniform over segments. Averaging their squared moduli
+divided by $B$ gives the convolution of $\nu_j$ with the
+order-$B$ Fej\'er kernel by comparing Fourier coefficients.
+The kernel puts only $O(L/(AB))=o(1)$ mass at distance greater
+than $A/L$. This proves the claim about $2E_j$.
+
+When we return to the physical variable the total mass above
+each subset of the tail circle is unchanged. Indeed
+\[
+                 \sum_{Qt=u}|P_{W_j}(t)|^2/Q^2=1
+\]
+by orthogonality, since the $Q$ coefficients are signs. We
+obtain a cover of mass $1-o(1)$ by $O(QKT)$ arcs of length
+$O(A/(QL))$. Their number is $B^{1/2+o(1)}$ and their length
+is $B^{-1+o(1)}$. The limsup of these covers has full measure
+and dimension at most $1/2$, since for each $s>1/2$ the total
+$s$-cost summed over all sufficiently late levels is finite.
+The arc bound gives the opposite inequality for every set of
+positive mass by applying it to arbitrary arc covers. There
+are no atoms and the measure is singular.
+
+Finally the same arcs meet at most $B^{1/2+o(1)}$ cells at
+depth $\lfloor\log_2 B\rfloor$. Record membership in the union
+first, then the cell index. The resulting entropy bound is
+$(1/2+o(1))\log_2 B$. This proves the last part of
+Theorem~\ref{main}.
+
+\paragraph{A monochromatic row hidden in the estimate.}
+At step $d=Qp_i$ there is a monochromatic progression of
+length at least $\lfloor (L-1)/p_i\rfloor=d^{1-o(1)}$.
+Indeed the number of edited sites in the multiplier word is
+$O(\sqrt B)<p_i$. Pick a residue modulo $p_i$ avoiding every
+edit. In the $i$th piece all its readings agree. Keep the same
+low offset in each tile. This row has length less than $d$,
+so even at its own step and length the second moment entropy
+differs from its maximum by $o(1)$. The entropy concerns the
+distribution over starts, while the progression uses one start.
+
+\paragraph{What remains.}
+The entropy requirement in \eqref{uniform} concerns an
+unconditional second moment. A square-root bound requires
+control at every start, every length and every step. In
+particular the example does not supply a uniform bound on
+the inverse square moments at rational frequencies.
+The accompanying formal checks treat finite steps, including
+the count of resonant indices. The construction and analytic
+estimates are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{rows} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/cascade/Rows.pdf}{Discrepancy from low-dimensional rows}.
+\bibitem{near} Dev Pratap Singh,
+\href{NearMax.pdf}{Nearly maximal row entropy with singular spectrum}.
+\end{thebibliography}
+\end{document}

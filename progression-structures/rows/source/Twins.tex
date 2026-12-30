@@ -1,0 +1,480 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The same spectrum and different progression scores}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[The same spectrum and different scores]{The same spectrum and different progression scores}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{\overline{\mathbb Q}}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{abstract}
+Two uniformly recurrent signings of zero entropy can have the
+same limiting correlations at every lag, with finite discrepancy
+at every individual step, yet behave very differently on the
+same progressions. At infinitely many steps $q$, one signing has
+a monochromatic row of length $q^{2/3}$ while every row at that
+step in the other signing has absolute sum at most
+$q^{1/3+o(1)}$. The row second moment matrices coincide at
+every step and length. Along these steps their entropy is within
+$o(1)$ of maximal for every length through $q^{4/3}/(\log q)^3$.
+The common coordinate spectrum is singular continuous, has
+Hausdorff dimension one and has Fourier coefficients tending
+to zero. An extension permits an arbitrary sequence of reversal choices
+and any prescribed finite row lengths. The construction reverses one factor of a product of
+word polynomials. The reversal exposes an entire diagonal
+consisting of squares of signs.
+\end{abstract}
+\maketitle
+
+\section{The same data at every lag}
+
+For a signing $x$ write
+\[
+ D_x(q)=\sup_{a\ge0,\,m\ge1}
+            \left|\sum_{k<m} x_{a+kq}\right|.
+\]
+We work with uniform limiting word frequencies, meaning that
+the frequencies converge uniformly in the location of the
+window as its length tends to infinity. Denote by $r_x(h)$
+the limiting average of $x_nx_{n+h}$, extended evenly to the
+integers. The spectral probability $\mu_x$ has Fourier
+coefficients $r_x(h)$. The normalized second moment matrix and
+its entropy in bits are
+\[
+ A_{q,R}(x)=R^{-1}(r_x((i-j)q))_{0\le i,j<R},\qquad
+ S_{q,R}(x)=-\tr(A_{q,R}(x)\log_2 A_{q,R}(x)).
+\]
+Use $0\log_2 0=0$. All other logarithms are natural.
+
+\begin{theorem}\label{pair}
+There are two uniformly recurrent signings $x,y$ with uniform
+limiting word frequencies and zero word entropy satisfying
+\begin{enumerate}
+\item $D_x(q),D_y(q)<\infty$ for each $q$.
+\item $r_x(h)=r_y(h)$ at every lag. The common spectral probability
+is singular continuous, gives zero mass to any Borel set of
+Hausdorff dimension less than one, and has Fourier coefficients
+tending to zero.
+\item Along one sequence of steps $q\to\infty$, $x$ has a
+monochromatic row of length $q^{2/3}$ and
+$D_y(q)\le q^{1/3+o(1)}$. Along another sequence, $x$ has a
+monochromatic row of length $q^{1-o(1)}$ and
+$D_y(q)=o(\sqrt q)$. All these finite patterns in $x$ recur
+with bounded gaps.
+\item Along both sequences, uniformly for
+$1\le R\le q^{4/3}/(\log q)^3$,
+\[
+          R\tr(A_{q,R}(x)^2)=1+o(1),\qquad
+            S_{q,R}(x)=S_{q,R}(y)=\log_2 R-o(1).
+\]
+\end{enumerate}
+\end{theorem}
+
+The normalized scores thus go to infinity and zero respectively
+on the same steps, while even the entire matrices agree at
+\emph{all} steps and lengths. This does not prevent a different
+choice of steps giving large scores for $y$. We show below that
+$y$ too has unbounded normalized scores. The theorem illustrates
+a difficulty with recovering worst-case rows from second moments.
+It does not rule out using second moments to force a witness
+somewhere in every signing.
+
+\section{Turning one factor around}
+
+For finite words $A,B$ write $A\otimes B$ for the concatenation
+of the copies $B_i A$ in order. Use the unnormalized polynomial
+$P_A(t)=\sum_{j<|A|}A_j\e(jt)$, with $\e(t)=\exp(2\pi i t)$.
+Then
+\[
+    P_{A\otimes B}(t)=P_A(t)P_B(|A|t),\qquad
+    P_{\operatorname{rev} B}(t)
+            =\e((|B|-1)t)\overline{P_B(t)}
+\]
+for real words. Reversal of any individual factor preserves
+the modulus at every frequency. The orders of the signs within
+a progression need not be preserved.
+
+Let $u$ have $d$ signs and let $A$ be $u$ with one extra sign
+at the end. Define
+\[
+         V^+= A\otimes\operatorname{rev}u,\qquad
+         V^-= A\otimes u .
+\]
+In $V^+$, for $0\le k<d$, the site
+$d-1+kd=k(d+1)+(d-1-k)$ has sign $u_{d-1-k}^2=1$.
+In $V^-$, for $0\le a<d$ and $0\le k\le d$, the entry at
+$a+kd$ is
+\begin{equation}\label{reflection}
+      \begin{cases}
+        u_{a-k}u_k,&k\le a,\\
+        A_{d+1+a-k}u_{k-1},&k>a .
+      \end{cases}
+\end{equation}
+Thus on either part the two indices add to a fixed number.
+
+\begin{lemma}\label{choose}
+For every sufficiently large $d$, one can choose $u$ and $A$
+such that
+\begin{enumerate}
+\item every step-$d$ sum within $V^-$ has modulus
+$O(\sqrt{d\log d})$,
+\item in $u,A$ the nonzero aperiodic correlations have the
+same bound, and the exponential sum over every subinterval of
+length $m$ has modulus $O(\sqrt{m\log d})$ at every frequency,
+\item with $P=P_u/\sqrt d$ one has
+$\int |P|^4\ge 3/2$ and $\int |P|^6=O(1)$ under Haar probability.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose all $d+1$ signs independently and fairly. For either
+piece of \eqref{reflection} and any interval of $k$, at most
+one term is a square. Distinct unordered pairs of different
+indices are disjoint because their sums are fixed. A pair
+occurs at most twice. Thus the remaining sum is a weighted
+sum of independent fair signs with sum of squared weights
+$O(d)$. For ordinary aperiodic correlations at one lag the
+edge products are independent, since the edges form disjoint
+paths. The bound $\cosh t\le\exp(t^2/2)$ and a union bound
+over polynomially many choices give the first two correlation
+bounds with probability tending to one. For exponential sums
+use the real and imaginary parts, a frequency mesh of width
+$d^{-4}$ and the derivative bound $O(d^2)$, again summing
+polynomially many failure probabilities. The last assertion
+has probability bounded below by \cite[Lemma on random words
+in Section 2]{near}. In detail, the sum $Z$ of squares of
+positive-lag correlations has expectation $d(d-1)/2$ and
+second moment $O(d^4)$ by the fourth moments of sums of independent
+signs. Cauchy--Schwarz then gives $Z\ge d^2/4$ with probability
+bounded below. Use $\int |P|^4=1+2Z/d^2$ and Markov's
+inequality with $\E\int |P|^6\le15$ by pairing indices.
+\end{proof}
+
+\section{Keeping every individual discrepancy finite}
+
+We need a third factor $E$ of length $M=b d^4$, with $b$
+an even positive integer. It will consist of $d^4$ balanced
+pieces of length $b$. Every interval sum of $E$ then has
+modulus at most $2b$. There is a choice such that
+\begin{align}
+ \left|\frac1M\sum_{n<M-s} E_nE_{n+s}\right|
+    &\ll \frac{\mathbf1_{\{s<b\}}}{b}
+                  +\sqrt{b\log M/M} \qquad(1\le s<M),\label{balance}\\
+ \sup_t\left|\sum_{n\in I} E_n\e(nt)\right|
+    &\ll\sqrt{b|I|\log M} \qquad(I\text{ an interval}).\label{exp}
+\end{align}
+To see this, choose independent uniformly balanced pieces.
+The expected product of two different entries in a piece is
+$-1/(b-1)$ by squaring its zero sum, and across pieces the
+expectation is zero. Changing one piece changes a lag sum by at
+most $4b$. Reveal the pieces successively. The martingale
+differences have conditional mean zero and absolute value at
+most $4b$, so their conditional exponential moments are at most
+$\exp(8b^2t^2)$ at $t$, by convexity and the cosh bound.
+Iteration and Markov give \eqref{balance} for all lags at
+once with high probability. For the real and imaginary parts
+in \eqref{exp} the corresponding bounds on the differences are
+twice the intersection lengths, whose squares sum to at most
+$4b|I|$ after doubling the lengths. Use an $M^{-4}$ mesh as
+before. This also succeeds with high probability.
+
+Begin with a single plus for each signing. In round $j\ge1$
+let $Q$ be the common length so far. For the first round use
+a sufficiently large even $d$. Subsequently use $d=Q^2$ for
+even $j$ and $d=Q^{j+1}$ for odd $j$. Set $b=2j!$. Append
+factors by the rule
+\[
+              W_x\longmapsto W_x\otimes V^+\otimes E,\qquad
+              W_y\longmapsto W_y\otimes V^-\otimes E .
+\]
+Negate individual factors if necessary to have first sign
+positive. The properties used above are invariant under this
+convention, allowing a monochromatic row of either sign.
+The next common length is $Q'=Qd(d+1)M$. In particular the
+lengths grow at least by taking the thirteenth power after the
+first round, $b\to\infty$, $b=Q^{o(1)}$, and $\log M=Q^{o(1)}$.
+
+The words form nested prefixes. Every full next tile contains
+both signs of the preceding tile in equal numbers by balance
+of $E$. Thus any finite pattern recurs with bounded gaps, since
+it occurs inside a sufficiently large prefix. For a fixed
+word of length $m$, frequencies within either sign of a next
+tile agree to $O(m/Q)$ by discarding starts at boundaries of
+old tiles. Counting complete tiles in long intervals and then
+letting $Q$ grow gives uniform word frequencies. There are at
+most $Q2^{2+m/Q}$ words of length $m$ by indicating the offset
+and signs of tiles. This proves zero word entropy.
+Every fixed step eventually divides $Q$ by the factor $b$.
+Thereafter each full next tile gives sum zero on every residue
+at that step. Only two end tiles contribute to any row sum,
+which proves finiteness.
+
+Take $q=Qd$. Inside the first block of the new round the
+monochromatic progression in $V^+$ gives one of length $d$
+in $x$, at a fixed low offset. In $y$ the length of
+$W_y\otimes V^-$ is divisible by $q$, and each step-$q$ sum in
+it has modulus $O(\sqrt{d\log d})$ by Lemma~\ref{choose},
+keeping the low offset fixed. A consecutive group of complete
+such blocks within the next tile therefore costs
+$O(b\sqrt{d\log d})$ by the interval sum bound for $E$.
+Two partial blocks cost $O(\sqrt{d\log d})$. A complete next
+tile contributes zero by balance, so
+\[
+                         D_y(Qd)\ll b\sqrt{d\log d}.
+\]
+This gives both claims on discrepancy since $b^2\log d=o(Q)$.
+In fact $y$ also has a monochromatic progression of length
+$d$ at step $Q(d+2)$. In $V^-$ use
+$k(d+2)=k(d+1)+k$, $0\le k<d$. The step matters.
+
+\section{The common spectral probability}
+
+The normalized squared moduli of the word polynomials of the
+two prefixes of each round agree exactly by the reversal identity.
+Their weak limits are the spectral probabilities of $x$ and $y$
+by comparing Fourier coefficients. This proves their equality.
+
+We use the following digit calculation several times. At any
+position in the factor list let $r_0$ denote the correlation
+of the sequence formed from the remaining factors starting
+with a word $V$ of length $N$. Write $r_1$ for that after
+this word, and
+\[
+       p_s=N^{-1}\sum_{n<N-s}V_n V_{n+s}\quad(0\le s\le N),
+              \qquad p_{-s}=p_s .
+\]
+The correlations exist by the same uniform frequency proof.
+Splitting according to the carry gives, for $m\in\Z$ and
+$0\le s<N$,
+\begin{equation}\label{carry}
+       r_0(mN+s)=p_s r_1(m)+p_{N-s}r_1(m+1).
+\end{equation}
+It applies also to the prefix formed by all earlier factors
+as a single word. In particular the correlation at a multiple
+of the prefix length is exactly that of the remaining factors
+at the corresponding quotient.
+
+For all three factors $\max_{0<s<N}|p_s|=o(1)$ as the round
+increases, by Lemma~\ref{choose} and \eqref{balance}.
+For a physical lag between two consecutive prefix lengths,
+divide by the smaller length, then use \eqref{carry} at the
+next factor. The two possible quotient lags are between $1$
+and $N$, and at $N$ we use the following factor at lag one.
+This proves $r_x(h)\to0$.
+
+For singularity use the test in \cite[Section 5]{near}, at
+the $u$ factors only. We supply details since the intervening
+factors differ here. Let $P$ be the product of the lengths
+preceding this factor, $d$ its length, and
+$T(t)=|P_u(t)|^2/d$. The Fourier coefficients of $T$ are
+the corresponding $p_s$ for $|s|<d$. The spectral law at this
+factor is the image of the physical law $\mu$ under multiplication
+by $P$. By \eqref{carry} it is the equal-weight lift of the
+next spectral law under multiplication by $d$, multiplied by
+$T$. This identity is checked directly on characters. Thus
+$f(t)=T(Pt)$ satisfies
+\[
+     \int f\,d\mu=\int T^2\,dt+o(1)\ge3/2-o(1),\qquad
+     \int f^2\,d\mu\le5\int T^3\,dt=O(1).
+\]
+Indeed only frequencies $0,\pm d$ of $T^2$ and at most five
+frequencies of $T^3$ survive the lift. The nonconstant terms
+in the first estimate include the next correlation at lag one,
+which tends to zero. Coefficients of each nonnegative polynomial
+are bounded in modulus by its integral.
+
+Pass to a subsequence of rounds with the first mean tending
+to $c\ge3/2$. Under Haar measure $f$ tends weakly in $L^2$
+to one by its frequencies and bounded second moments.
+Under $\mu$ it tends weakly to $c$. In fact for a fixed
+$0\le h<P$, use \eqref{carry} at the entire preceding prefix
+on every frequency $kP+h$ to get
+\[
+     \int \e(ht) f(t)\,d\mu(t)
+       =a_h\int f\,d\mu + a_{P-h}\int \e(Pt) f(t)\,d\mu(t)
+\]
+with $a_h$ the normalized aperiodic prefix correlations.
+Here $|a_{P-h}|\le h/P$, and $a_h=r_x(h)+O(h/P)$ by the
+same formula without $f$. Use conjugation for negative $h$ and
+density for general tests. A common nonzero submeasure of
+Haar measure and $\mu$ would have bounded densities against
+both. Testing the two weak limits with these densities would
+give $c=1$, a contradiction.
+
+\paragraph{Dimension.}
+Uniformly in the starting site, the exponential sum over any
+$m$ consecutive signs has modulus at most $m^{1/2+o(1)}$.
+Here is a verification across the gaps between scales. Let
+$P$ be any prefix length in the list of individual factors
+and let $N$ be the next factor length. The supremum of the
+complete prefix polynomial is at most $\sqrt P$ times the
+product of the earlier costs $C\sqrt{\log d}$ for $A,u$ and
+$C\sqrt{b\log M}$ for $E$. This product is $P^{o(1)}$,
+since its logarithm through round $j$ is
+$O(j^2\log(j+1)+j\log\log Q')=o(\log Q)$ by the recursion.
+The cost for an interval in the next factor is likewise $P^{o(1)}$.
+For a partial prefix tile use its mixed radix expansion. Its
+initial segment is a union of at most one run of consecutive
+complete lower tiles at each factor, each run taking a single
+interval of that factor. The signs above that factor are fixed
+on the run. Each such sum is bounded by $\sqrt P$ times the
+same product of costs, since its length is at most $P$.
+There are $O(j)$ runs, and subtraction handles an arbitrary
+subinterval. For $P\le m<PN$ the two partial end tiles
+therefore cost $P^{1/2+o(1)}$. The complete $P$-tiles between
+them form at most two runs in the next factor, giving the desired
+bound by multiplication of polynomials.
+
+Averaging squared moduli over starts and using the lower bound
+for a geometric sum on an arc of length $1/m$ gives
+$\mu(I)\le m^{-1+o(1)}$ on every such arc. For every $s<1$
+we thus have $\mu(I)\ll_s |I|^s$, proving the dimension claim
+and absence of atoms.
+
+\section{Entropy on the separating steps}
+
+Take $q=Qd$ as before and work in $y$. Use \eqref{carry} to
+discard the old prefix. For the remaining factors $A,u,E$
+write $r_A,r_u,r_E$ for the respective tail correlations,
+and $a_s$ for the normalized finite correlations of $A$.
+We need $r_x(kq)=r_A(kd)$. Put $\epsilon=C\sqrt{\log d/d}$,
+a bound for $|a_s|$ at all interior shifts. The carry at $u$
+gives $|r_u(h)|\le2\epsilon$ when $d\nmid h$ and
+$r_u(id)=r_E(i)$. Now write $k=i(d+1)+v$ with $0\le v\le d$.
+For $v=0$ we get $r_A(kd)=r_E(i)$. For $1\le v\le d$,
+\[
+   r_A(kd)=a_{d+1-v}r_u(id+v-1)+a_v r_u(id+v).
+\]
+Each product is $O(\epsilon^2)$, even in the two edge cases
+$v=1,d$, since the exceptional coefficient there is
+$|a_d|=1/(d+1)$. Thus
+\[
+       \sum_{1\le k<R}|r_x(kq)|^2
+       \ll R(\log d)^2/d^2+\sum_{1\le i\le R/d}|r_E(i)|^2 .
+\]
+Here $R\le q^{4/3}/(\log q)^3\le d^2/(\log d)^3$ since
+$d\ge Q^2$. The first term is $o(1)$. By \eqref{balance}
+and \eqref{carry}, the second is
+$O(1/b+d b\log M/M)=o(1)$. Finally
+\[
+      R\tr(A_{q,R}^2)-1
+         =2\sum_{k=1}^{R-1}(1-k/R)|r_x(kq)|^2,
+ \qquad S_{q,R}\ge-\log_2\tr(A_{q,R}^2)
+\]
+by the matrix entries and Jensen's inequality. This proves
+Theorem~\ref{pair}.
+
+\section{Any prescribed range and a free choice in each round}
+
+We give two extensions of Theorem~\ref{pair}. Fix any
+positive integer function $G(q)$. Along the indicated steps
+the range of the last assertion can be replaced by
+$1\le R\le G(q)$, with signings allowed to depend on $G$.
+Moreover, keep the choices of $u,A,E$ fixed at every round
+and allow the reversal decision to be made separately at
+each round. This gives one spectrum and an arbitrary binary
+choice at each of infinitely many steps. The choice prescribes
+whether a monochromatic length-$d$ row occurs or all the
+absolute sums at that step are $O(b\sqrt{d\log d})$.
+These two alternatives are disjoint on a tail. Thus the family
+contains uncountably many different signings.
+
+The choice assertion follows because no orientation in a
+previous or later factor affects the argument at step $Qd$.
+The uniform frequency, separate finiteness and singularity
+arguments all apply, and the spectra coincide by the polynomial
+identity. To obtain the larger range, adjust $M$ separately
+in each round after $q=Qd$ is fixed, taking a multiple of $b$
+at least $bd^4$. Put $J=2+\lceil G(q)/d\rceil$. Choose $M>2J$
+so large that $J b\log M/M\le1/j$. The estimates
+\eqref{balance} and \eqref{exp} still hold by the same proof.
+
+Retain the next correlation in every term of the last calculation.
+For $1\le v\le d$, expand each $r_u$ by \eqref{carry}. This gives
+\[
+ |r_A(kd)|\ll\epsilon^2(|r_E(i)|+|r_E(i+1)|).
+\]
+At $v=1,d$ the possible term without the second small factor
+still has $|a_d|=1/(d+1)$. Including $v=0$ gives
+\[
+ \sum_{1\le k<R}|r_x(kq)|^2
+  \ll d\epsilon^4+(1+d\epsilon^4)\sum_{1\le i\le J}|r_E(i)|^2
+  \ll d\epsilon^4+1/b+J b\log M/M=o(1)
+\]
+for the full range, using \eqref{balance} and \eqref{carry}.
+The assumption $M>2J$ keeps the second shift $M-i$ away
+from the small exceptional shifts in \eqref{balance}.
+
+Since $M$ can be very large, we verify dimension by a different
+estimate. For each individual factor of length $N$ one has
+\[
+   \sum_{0\le s<m}(|p_s|^2+|p_{N-s}|^2)\ll b\log(2m)
+                    \qquad(1\le m\le N).
+\]
+This follows from the correlations already proved and
+$m\log N/N\ll\log(2m)$, with $b=1$ allowed for the first two
+factors. The two end portions of \eqref{balance} with size
+$O(1/b)$ contribute only $O(1)$ to the sum.
+For a cutoff $n>N$, grouping by the quotient in \eqref{carry}
+bounds $\sum_{0\le h<n}|r_0(h)|^2$ by $O(b\log(2N))$ times
+the analogous sum for $r_1$ through index $\lceil n/N\rceil$
+inclusive, using Cauchy--Schwarz. At a cutoff $n\le N$ use the
+partial bound directly and $|r_1|\le1$. At each continuation
+the new cutoff is $\lceil n/N\rceil+1\le n/N+2$.
+All factor lengths are at least four, so after passing several
+factors the cutoff is at most the original cutoff divided by
+their product plus three. In particular the number of rounds
+visited is $O(1+\log\log(3n))$, by the growth of the round
+lengths. Each logarithmic factor is $O(\log(2n))$ and
+$\log b=O(j\log(j+1))$. The product of the costs is $n^{o(1)}$.
+
+Integrating the order-$n$ Fej\'er kernel on differences gives
+probability $n^{-1+o(1)}$ or less to distances below $1/(2n)$.
+Thus for any $s<1$ the $s$-energy is finite by summation over
+dyadic scales. Equivalently, the measure gives zero mass to
+sets of dimension below one. To see the implication directly,
+restrict to the increasing sets on which the integral of the
+inverse $s$-power distance from a point is at most a fixed
+constant. The restricted measure of an arc there is bounded
+by that constant times its length to the power $s$.
+This completes the extension.
+
+\paragraph{Scope.}
+The formal checks include finite reversal and indexing identities.
+The probability estimates, passage to the infinite signings and
+the analytic proof are written arguments. Both signings fail
+the square-root cap. The example separates the location of
+large scores, leaving the unrestricted question open.
+
+\begin{thebibliography}{9}
+\bibitem{near} Dev Pratap Singh, \href{NearMax.pdf}{Nearly maximal row entropy with singular spectrum}.
+\end{thebibliography}
+\end{document}

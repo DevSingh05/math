@@ -1,0 +1,579 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How much information does a progression hide?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Information along progressions]{How much information does a progression hide?}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\begin{abstract}
+A sign sequence with a square-root bound on progression sums would
+have to hide nearly a logarithm of information on almost every
+row whose length is comparable to its step. We give an observer
+the entire state of a distal system with rational eigenvalues.
+We still charge a full logarithm of additional bits per successful
+prediction at any fixed advantage. In a simultaneous test at many
+speeds, the cost doubles. We can read almost this many nearly
+independent fair bits by taking products of a few signs per bit. By sharing positions
+the number of readings per output bit can be made arbitrarily
+close to one.
+The proofs use the affine transversal theorem and a truncation of
+conditional second moments. The estimates give necessary conditions
+for a counterexample to the square-root question.
+\end{abstract}
+\maketitle
+
+\section{The information given to a predictor}
+
+Let $(X,\PP,T)$ be an invertible stationary system on a standard
+probability space and $f:X\to\{-1,1\}$ measurable. We assume
+\begin{equation}\label{cap}
+ \int_X\left|\sum_{i=0}^{l-1} f(T^{id}x)\right|^2\,d\PP(x)
+                     \le C^2d\qquad(l,d\ge1).
+\end{equation}
+A sign sequence with $D_x(d)\le C\sqrt d$ at every step gives this
+condition in every invariant law obtained by averaging its translates.
+Here $D_x(d)$ is the supremum of the absolute sums on ordinary finite
+arithmetic progressions with step $d$. A uniform bound at all sufficiently
+large steps implies one at every step by splitting progressions.
+
+The free information $Y$ is the entire state of an ergodic distal
+observer with rational eigenvalues. This includes a clock with
+arbitrarily many digits and any finite periodic record sampled at its
+stationary phase. More generally we use the towers of \cite{distal},
+built from a point by compact homogeneous extensions and increasing
+inverse limits, with eigenvalues all roots of unity. The observer can
+be joined to the source in any stationary way, including a factor
+already present in it. All logarithms are to base two.
+
+Here are the two tests. In each, $D$ is a large integer, $W$ is the
+vector of signs being tested, $B$ is its length, and $s$ specifies
+the coefficient of the logarithm.
+\begin{enumerate}
+\item \emph{One row}, $s=1$. Choose an integer $D\le q<2D$ and set
+\[
+                W_j=f(T^{jq}x),\qquad 0\le j<D=B.
+\]
+All conclusions hold outside one exceptional set of size $O(C^2D/\log D)$. We give an explicit choice of the
+set below. It is independent of the observer and prediction rule.
+The joining may use $T$ or $T^q$ as the source transformation.
+\item \emph{Many rows}, $s=2$. Take a stationary joining of the speeds
+$T^d$ for $D\le d<2D$, with respective coordinate states $x_d$ and
+marginals $\PP_d$. We permit any $T^d$-invariant probabilities satisfying
+\begin{equation}\label{marginal}
+             \frac1d\sum_{r=0}^{d-1}(T^r)_*\PP_d=\PP .
+\end{equation}
+Let $a_d$ be arbitrary integer offsets, and put
+\[
+        W_{d,j}=f(T^{a_d+(d+1)j}x_d),\qquad
+        0\le j<d,\qquad B=\sum_{D\le d<2D}d.
+\]
+Join the observer to the resulting system. This test has no exceptional
+steps to remove. In ordinary sequence language the signs in one record
+are $x_{dn+a_d+(d+1)j}$, with $n$ the time of observation. Each row
+uses all readings on one intact progression.
+\end{enumerate}
+
+For the second interpretation one may take a fixed generic point of
+a two-sided sign shift of law $\PP$ and any subsequential empirical
+limit of the speed records, keeping the shifted sequences themselves
+as the states $x_d$. The joint law is invariant by telescoping.
+Averaging the $d$ residue classes of shifts gives \eqref{marginal}
+by genericity. This argument works for each fixed $D$, with no
+uniform finite horizon asserted. A fixed periodic clock may be
+included before taking the limit. At every $D$ one can choose a
+different clock period or a different joining.
+
+Write $V=W/\sqrt B$ and $\rho_y=\E[VV^*\mid Y=y]$. Let
+$\mathcal H$ denote the entropy of the eigenvalues of a positive
+semidefinite trace-one matrix.
+\begin{theorem}\label{pred}
+In each test, uniformly over the indicated choices for fixed source,
+\[
+               \E\,\mathcal H(\rho_Y)\ge (s-o(1))\log D .
+\]
+The Shannon entropy $H(W\mid Y)$ has the same lower bound.
+More generally let $Z$ be any finite message, possibly randomized,
+allowed to use the signs and observer, and let $E_{Y,Z}$ be a
+complex subspace of dimension at most $r$, $1\le r\le B$.
+For fixed $0<\theta\le1$, set
+\[
+                 p=\PP\{\|\operatorname{proj}_{E_{Y,Z}}V\|
+                                          \ge\theta\} .
+\]
+Then
+\begin{equation}\label{info}
+            I(W;Z\mid Y)\ge p\log(B/r)-o(\log D).
+\end{equation}
+In particular, if a sign guess agrees on at least a fraction
+$1/2+\delta$ of entries with probability $p$, for any fixed
+$\delta>0$, it costs at least $(sp-o(1))\log D$ bits given $Y$.
+If there are only $D^{s-\epsilon}$ possible guesses per observer
+state for fixed $\epsilon>0$, the success probability tends to zero.
+\end{theorem}
+
+The information estimate charges for the probability of a hit,
+even if the prescribed advantage on that hit is small. In the
+many-row case, a projection selected using just the observer and
+of rank at most $D^{2-\epsilon}$ captures a vanishing expected
+fraction of energy. For comparison, the aligned blocks in
+\cite{speeds} use spacing one within each speed and give an
+obstruction up to order $D^{3/2}$ for the full list. The choice
+$d+1$ here both permutes residues and spreads out the readings.
+
+\section{Reading fair bits}
+
+We give a second use of the same estimates. Take the message $Z$
+before sampling any positions. It can depend on $D$ and the trial,
+and it takes at most $M$ values. In the many-row test sample from
+all $B$ addresses $(d,j)$ together.
+
+\begin{theorem}\label{bits}
+Fix $\epsilon>0$ and let $k\ge1$ satisfy
+\[
+                  k+\log M\le(s-\epsilon)\log D.
+\]
+Sample $kL$ different addresses uniformly in order, independently of
+everything so far. Denote this list by $J$. For each successive
+group of $L$ addresses output the product of their signs, giving
+$U\in\{-1,1\}^k$.
+\begin{enumerate}
+\item With $L=1$,
+\[
+                H(U\mid Y,Z,J)\ge k-o(\log D).
+\]
+\item For any fixed $a>0$ take $L=\lceil a\log\log D\rceil$. Then
+\[
+       \E\,\mathrm{TV}\big(\mathcal L(U\mid Y,Z,J),
+                                  \mathrm{Uniform}(\{-1,1\}^k)\big)=o(1).
+\]
+In fact one can choose a sequence $L(D)\to\infty$ with
+$L(D)=o(\log\log D)$ that works.
+\end{enumerate}
+\end{theorem}
+
+In a single row the addresses in this experiment are sampled among
+the $D$ positions of the intact row. The selected positions need
+not themselves be consecutive. The claims are in average over the
+sampled addresses. In particular for a fixed law and message some
+deterministic choice works. One cannot reveal $J$ before requesting
+the message, since then a message could simply give the first output
+bit. The earlier random-position tests in \cite{masks} give strong
+finite estimates with a bounded number of messages and no infinite
+observer. Here the entire observer is free.
+
+\section{A common bound after conditioning}
+
+Write $e(t)=\exp(2\pi i t)$ on $\T=\R/\Z$ and let $\mu$ be the
+spectral probability of $f$ for $T$. Evaluating \eqref{cap} as a
+geometric sum and averaging in $l$, Fatou's lemma gives
+\[
+                   \int\|dt\|_{\T}^{-2}\,d\mu(t)\le 2\pi^2 C^2 d,
+\]
+where $\|\cdot\|_{\T}$ is distance to an integer. Indeed off the
+poles the Ces\`aro mean of the squared numerator is two and at
+the poles the mean squared sum diverges. Dirichlet approximation
+at the centre of a length-$1/N$ arc, with denominator at most
+$\sqrt N$, now gives $\mu(I)\ll C^2/\sqrt N$ as in \cite{fibre}.
+In particular $\mu$ is atomless.
+
+For $q,m\ge1$ write
+\[
+       A_{q,m}=\frac1m\left(\int e((j-k)qt)\,d\mu(t)\right)_{j,k<m}.
+\]
+All matrix comparisons below use positive semidefinite order.
+The majorant of interest is the deterministic trace-one matrix
+\[
+       A=A_{q,D} \quad (s=1),\qquad
+       A=\bigoplus_{D\le d<2D}\frac dB A_{d+1,d} \quad(s=2).
+\]
+In either case
+\begin{equation}\label{purity}
+                    \tr(A^2)\le D^{-s+o(1)} .
+\end{equation}
+To see this, integrating a Fej\'er kernel of order $10D^2$ on
+differences gives $\sum_{|n|\le5D^2}|\widehat\mu(n)|^2\ll C^2 D$,
+by summing the arc estimate against the inverse-square decay away
+from the central arc. Expanding the trace gives
+\[
+     \tr(A_{q,m}^2)
+       \le \frac1m\left(1+2\sum_{h=1}^{m-1}|\widehat\mu(hq)|^2\right).
+\]
+As in \cite[section on the number of steps with small entropy]{rows}, each positive frequency $hq$ with
+$h\le2D$, $q\le 2D$ has at most $\tau_D=D^{o(1)}$ representations,
+where $\tau_D$ is the largest divisor count through $5D^2$.
+Consequently
+\[
+       \sum_{D\le q\le2D}\ \sup_{D\le m\le2D}\tr(A_{q,m}^2)
+                                          \ll C^2 \tau_D .
+\]
+This proves \eqref{purity} for the direct sum unconditionally.
+For a single row discard the $O(C^2 D/\log D)$ steps for which
+$\tr(A_{q,D}^2)>\tau_D\log D/D$.
+
+\begin{lemma}\label{approx}
+For every $\eta>0$ there is a finite constant $b$ depending on
+the source and $\eta$ such that one can realize a vector $V'$ on
+the same space as $V$ with
+\[
+             \E\|V-V'\|^2\le\eta,\qquad
+             \E[V'(V')^*\mid Y]\le b A
+                    \quad\text{almost surely}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the affine transversal theorem \cite[Theorem 2]{rational}.
+There are finitely many disjoint Borel subsets $F_1,\ldots,F_b$
+of $[0,1)$ consisting of irrational points, missing together at
+most $\eta$ of the mass of $\mu$, such that two distinct points
+in any one $F_i$ can never be related by a positive rational
+scaling followed by a rational translation. Write $f_i$ for the
+spectral projection of $f$ on $F_i$ and $g=\sum_i f_i$. Thus
+$\|f-g\|_2^2\le\eta$ in the original law. Define $V'$ by using
+$g$ in place of $f$ in $V$. The error estimate is immediate on a
+single row. In the second case the $d$ exponents $a_d+(d+1)j$
+run through every residue modulo $d$, so the mean over $j$ of
+the squared errors in that row is exactly $\|f-g\|_2^2$ by
+\eqref{marginal}.
+
+We detail the transfer of inner products for a single $F_i$.
+Let $\mathcal H_i$ be the closed span in $L^2(\PP)$ of all integer
+translates of $f_i$. For all $v,w\in\mathcal H_i$ the inner
+product in $L^2(\PP_d)$ is the same as that in $L^2(\PP)$.
+Indeed $\PP_d\le d\PP$ and its density is $T^d$-invariant. This
+density is a finite sum of bounded eigenfunctions of $T$, with
+eigenvalues $d$th roots of unity, by taking its discrete Fourier
+expansion under translation. Its invariant component is one by
+\eqref{marginal}, even if $\PP$ is not ergodic. Multiplication
+by any part with nontrivial eigenvalue shifts spectral support
+by a nonzero rational angle, disjoint from $F_i$, so the claimed
+inner products agree.
+
+In particular each $f_i(x_d)$ under the joined transformation has
+spectral measure given by pushing $\mu|_{F_i}$ forward by
+$t\mapsto dt\bmod1$. This map is injective on $F_i$. All translates
+$f_i(T^h x_d)$, $h\in\Z$, belong to its cyclic space for this
+transformation. Indeed the characters $e(jdt)$, $j\in\Z$, span a
+dense subspace on $F_i$ by the injection and the measurable inverse
+on its image. The resulting images for the different $d$ are
+disjoint and their union meets each rational translation orbit in
+at most one point. Any rational difference would force the inputs
+to coincide by the transversal property, and then the speeds to
+coincide by irrationality. Consequently all these translates at
+all speeds for this one $i$ lie in the cyclic space of the sum
+of the $f_i(x_d)$, by projecting to the disjoint spectral supports.
+This sum has continuous spectral measure on a single transversal
+for the rational translations.
+
+Apply the conditional inner-product identity in
+\cite[Theorem 1]{distal} to that cyclic space. The second moment
+matrix of the normalized vector formed using $f_i$, conditional
+on the entire observer, is constant. It is precisely the formula
+for $A$ with $\mu$ replaced by $\mu|_{F_i}$, since different
+speeds are orthogonal. In the single-row case apply that identity
+directly to $f_i$. For a joining using $T^q$, the spectral
+measure is pushed forward by $t\mapsto qt$, still supported
+on a rational transversal without atoms, and all positions
+in the row are translates for that power. Finally the sum of the resulting positive
+semidefinite matrices is at most $A$. Cauchy--Schwarz for
+the $b$ components gives the bound $bA$ for $V'$.
+\end{proof}
+
+\section{The cost of a successful prediction}
+
+The next step makes one exceptional event suffice for every
+possible guess. It is important that we can take this event
+measurable in $W,Y$ alone.
+
+\begin{lemma}\label{smooth}
+For every $\eta,\theta>0$ there is an event $G$ measurable in
+$W,Y$ with probability at least $1-\eta$, such that for almost
+every $y$ and \emph{every} linear subspace $E$ of dimension $r$,
+\begin{equation}\label{proj}
+ \PP\big(G,\ \|\operatorname{proj}_E V\|\ge\theta\mid Y=y\big)
+                         \le K_{\theta,\eta}r\,\tr(A^2).
+\end{equation}
+The constant may depend on the fixed source but is uniform in
+the joining and $D$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{approx} with accuracy $\eta\theta^2/32$. For
+$L=32b\,\tr(A^2)/(\eta\theta^2)$ let $P$ project on eigenvectors
+of $A$ with eigenvalues at most $L$. Thus
+\[
+   \E\|(1-P)V'\|^2\le b\,\tr(A^2)/L,\qquad
+   \E[(PV')(PV')^*\mid Y]\le bL I .
+\]
+By the squared triangle inequality and Markov's inequality the
+event $G_0=\{\|V-PV'\|\le\theta/2\}$ has probability at least
+$1-\eta/2$. On it, a successful projection of $V$ gives norm
+at least $\theta/2$ for that of $PV'$. The conditional expectation
+of its squared norm is at most $b L r$, simultaneously for every
+projection by the matrix inequality. Take
+$G=\{\PP(G_0\mid W,Y)\ge1/2\}$. This costs at most $\eta$
+and at most doubles the bound for any event specified by $W,Y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pred}]
+First, without a message, for any measurable choice of subspace
+from $Y$ of dimension $\le D^{s-\epsilon}$, the probability
+of a successful projection tends to zero by \eqref{proj},
+\eqref{purity} and then letting $\eta$ decrease to zero.
+This also gives the assertion on lists by a union bound over
+their lines \emph{on} $G$, paying for $G^c$ just once. A sign
+guess with advantage $\delta$ gives a normalized inner product
+at least $2\delta$. Likewise the expected energy captured by a
+subspace of the indicated dimension vanishes, by letting $\theta$
+decrease to zero. Use the spectral projection of $\rho_Y$ on
+eigenvalues at least $D^{-s+\epsilon}$. It has dimension at
+most $D^{s-\epsilon}$, so the expected mass of the remaining
+eigenvalues tends to one. This proves the lower bound for
+$\mathcal H$. The nonzero eigenvalues of $\rho_y$ are those
+of the Gram matrix of the possible normalized vectors scaled
+by the square roots of their conditional probabilities. Its
+diagonal lists these probabilities. Concavity of $-x\log x$
+in an eigenbasis gives $H(W\mid Y)\ge\E\mathcal H(\rho_Y)$.
+
+For a message consider the comparison law preserving the
+marginals $(W,Y)$ and $(Y,Z)$ but making $W,Z$ conditionally
+independent given $Y$. The event of success intersected with $G$
+has probability at least $p-\eta$ under the original law and
+at most $K_{\theta,\eta}r\tr(A^2)$ under the comparison law.
+The relative entropy is $I(W;Z\mid Y)$. Testing just this event
+gives, by the binary entropy bound of one,
+\[
+ I(W;Z\mid Y)\ge(p-\eta)_+
+      \left(\log\frac1{K_{\theta,\eta}r\tr(A^2)}\right)_+-1 .
+\]
+Use \eqref{purity}, $\log B=s\log D+O(1)$ and then let $\eta$
+decrease to zero to obtain \eqref{info}.
+\end{proof}
+
+\begin{corollary}\label{exceptional}
+Fix $\delta,\nu>0$. For each step $D\le q<2D$, allow a different
+observer, joining and list of $m_q\ge1$ sign guesses selected by
+the observer. Let $Q$ be the steps for which, with probability at
+least $\nu$, some guess agrees with the actual row of length $D$
+in at least a fraction $1/2+\delta$ of the entries. Under
+\eqref{cap},
+\[
+                \sum_{q\in Q} \frac1{m_q}\ll \tau_D,\qquad
+                \sum_{q\in Q,\ q\ {\rm prime}}\frac1{m_q}\ll 1
+\]
+with constants depending on the source and the two thresholds.
+The same bounds hold for the chance of a projection of norm
+at least $\delta$ on one observer-selected space of dimension $m_q$.
+\end{corollary}
+\begin{proof}
+In the single-row version Lemma~\ref{smooth} holds for every
+step, since its proof uses no purity estimate. Put $\eta=\nu/2$.
+Applying \eqref{proj} on the span of the list gives
+$1/m_q\ll\tr(A_{q,D}^2)$. Sum using Section 3, observing that
+among primes $q\ge D$ the frequencies $qh$ with $1\le h<D$
+have no repetitions by unique factorization.
+\end{proof}
+
+Thus, for example, if $D^{3/4}$ such rows are predictable with
+lists of size $\sqrt D$ at unbounded scales in one invariant
+limit of a signing, then its normalized progression discrepancy
+is unbounded. At prime steps it suffices for the count divided
+by $\sqrt D$ to be unbounded.
+
+\section{Products of a few signs}
+
+\begin{proof}[Proof of Theorem~\ref{bits}]
+First sample addresses independently with replacement. Put
+$\tau(w,w')=\langle w,w'\rangle/B$ for sign vectors. For fixed
+$w,w'$ the chance that one sampled product agrees between the
+two vectors is $(1+\tau(w,w')^L)/2$, by independence. Thus
+the chance of a collision of all $k$ outputs is its $k$th power.
+
+Fix any $0<\theta<1$ and $\eta>0$. Use $G$ from
+Lemma~\ref{smooth} with these parameters. Work conditionally
+on $Y=y$. For a message $z$ of probability $p_z>0$ on that
+fibre, let $u_z$ be the subprobability law of $W$ restricted
+to $G$ conditional on $y,z$, of total mass $m_z$. For every
+fixed $w'$,
+\begin{equation}\label{bad}
+         p_z\sum_{w:\,|\tau(w,w')|>\theta} u_z(w)
+                         \le K_{\theta,\eta}\tr(A^2)
+\end{equation}
+by \eqref{proj} with the line through $w'$. Denote by $u_{z,J}$
+the pushforward of $u_z$ to the sampled output and by
+$C_{z,J}$ its sum of squared masses. Split the pairs $(w,w')$
+in the collision calculation according to \eqref{bad}. On the
+bad pairs the collision probability is at most one, and on the
+remaining pairs at most $2^{-k}(1+\theta^L)^k$. Consequently
+\[
+ \E_J\sum_z p_z\big(2^k C_{z,J}-m_z^2\big)
+     \le (1+\theta^L)^k-1+2^k M K_{\theta,\eta}\tr(A^2).
+\]
+The last term tends to zero by the assumed margin $\epsilon$.
+Each quantity inside the average is nonnegative. It is the
+squared distance to the constant masses $2^{-k}m_z$, multiplied
+by $2^k$.
+
+For the product conclusion choose $\theta$ so small that
+$a\log(1/\theta)>2$. Then $k\theta^L\to0$. Cauchy--Schwarz gives
+vanishing average total variation for these subprobabilities
+relative to uniform measure of the same mass. Restoring the lost
+mass costs at most $\eta$ on average over all conditioning data.
+Let $\eta$ decrease to zero. Taking successively $a=1,1/2,\ldots$
+and increasing the thresholds in $D$ proves the diagonal version.
+
+For $L=1$ let $H_{z,J}$ denote the entropy of the full conditional
+output law at $y,z,J$. Concavity, followed by the collision
+lower bound on the entropy of the normalized good part, gives
+\[
+ H_{z,J}\ge k m_z - \log(1+2^k C_{z,J}) + 2m_z\log m_z .
+\]
+Indeed for $m_z>0$ the intermediate lower bound is
+$m_z\log(m_z^2/C_{z,J})$. For zero mass use $0\log 0=0$.
+On averaging, the first term is at least $(1-\eta)k$,
+the loss in the middle term is at most
+$\log(1+(1+\theta)^k+o(1))$ by Jensen's inequality, and the
+last term is bounded below by an absolute constant. Letting
+$\eta,\theta$ decrease to zero gives the assertion.
+Finally the probability of a repeated address is at most
+$(kL)^2/(2B)=o(1)$. Conditioning on no repetition changes
+the average variation by $o(1)$ and average entropy by $o(k)$.
+\end{proof}
+
+\section{Using almost one reading per output bit}
+
+The sampling rule in Theorem~\ref{bits} uses separate positions
+in all the products. The next result spends fewer readings by
+letting the products share positions.
+
+\begin{theorem}\label{reuse}
+Use the hypotheses of Theorem~\ref{bits} and any fixed $a>0$.
+Set
+\[
+ m=k+\lceil(\epsilon/2)\log D\rceil,\qquad
+ L=\lceil a\log\log D\rceil .
+\]
+Sample just $m$ distinct addresses uniformly in order. There are
+$k$ fixed subsets of $\{1,\ldots,m\}$, each of size at most $L$,
+such that outputting the products on these subsets gives the
+same vanishing average conditional total variation as in
+Theorem~\ref{bits}. The subsets can be chosen independently of
+the source, observer and message law. Only the addresses are
+sampled after the message.
+\end{theorem}
+
+For instance with no message one may take $k$ the integer part of
+$(s-\epsilon)\log D$. The ratio of output bits to readings can
+thus approach one as $\epsilon$ decreases. Conditional total
+variation controls even a strategy predicting each output after
+seeing all previous outputs. Its expected fraction correct is
+$1/2+o(1)$ uniformly for all such strategies, since this holds
+with equality under independent fair outputs and the score is
+bounded between zero and one.
+
+\begin{proof}
+We will select a binary $k$ by $m$ matrix $H$ with row weights
+at most $L$, writing $\mathrm{wt}$ for Hamming weight. The
+ones in a row give the desired subset. For a fixed pair of sign
+vectors of overlap $u=\tau(w,w')$, sample the $m$ positions with
+replacement. The chance that their $k$ products all agree is
+\[
+              2^{-k}\sum_{b\in\mathbb F_2^k}
+                              u^{\mathrm{wt}(H^\top b)}.
+\]
+Indeed expand the agreement indicators as one half times one
+plus the product of the two output signs. Only the addresses
+in an odd number of the chosen rows remain in each term.
+The product signs comparing the two vectors on the $m$
+independent readings have common mean $u$.
+Thus it suffices to choose $H$ with
+\begin{equation}\label{sparse}
+       \sum_{b\in\mathbb F_2^k}\theta^{\mathrm{wt}(H^\top b)}=1+o(1)
+\end{equation}
+for one fixed small $\theta>0$. The formula then bounds the
+collision probability by $(1+o(1))2^{-k}$ uniformly on
+$|u|\le\theta$. The bad-pair bound \eqref{bad} and the variation
+argument apply as before.
+
+Here $k/m\le1-c$ for some $c=c(\epsilon)>0$ for all large $D$,
+since $s\le2$. Choose $\xi\in(0,1)$ with
+$a\log(1/\xi)>2$. Fix $\theta\in(0,\xi/2)$ so small that
+$\log(1+\theta)<c/4$. Generate each row independently by
+sampling $L$ times uniformly with replacement from $m$ columns
+and retaining those of odd multiplicity. For independent signs
+$X_1,\ldots,X_m$ of mean $\theta$ put $U=m^{-1}\sum_i X_i$.
+By the preceding expansion, the expectation of the sum on the
+left of \eqref{sparse} is exactly $\E(1+U^L)^k$.
+Indeed for fixed $X_i$ the products at the random rows are
+independent with mean $U^L$.
+
+On $|U|\le\xi$ the integrand is at most $\exp(k\xi^L)=1+o(1)$.
+Choose $0<\delta<1/2$ with binary entropy $h_2(\delta)<c/4$
+and $1-2\delta>\xi$. On $\xi<|U|\le1-2\delta$ the integrand
+is at most $\exp(o(m))$ whereas the probability is exponentially
+small in $m$ by the bounded independent sum inequality. For
+completeness, $\E\exp(t(X_i-\theta))\le\exp(t^2/2)$ since the
+second derivative of the log moment generating function is a
+variance of a sign and at most one. Apply Markov's inequality
+with either sign of $t$ and $|t|=\xi/2$.
+Finally $|U|>1-2\delta$ allows at most
+$2\cdot2^{m h_2(\delta)}$ sign strings by the binomial theorem
+with weights $\delta,1-\delta$. Each has probability at most
+$((1+\theta)/2)^m$. Even after multiplication by $2^k$ the
+result tends to zero. The expected sum is therefore at most
+$1+o(1)$. Its constant term is one, so a minimizing matrix
+works. Conditioning the sampled addresses to be distinct again
+has vanishing cost.
+\end{proof}
+
+\paragraph{Scope.}
+The general square-root endpoint remains open. Zero entropy
+alone puts no sublogarithmic bound on the information in these
+records. A violation of the tests in an invariant law of the
+signing would preclude the uniform square-root bound. Each
+resulting discrepancy witness uses a single progression.
+The accompanying \texttt{Hidden.lean} checks the finite
+residue and speed calculations, purity and truncation inequalities,
+and the passage from the overlap bound to the collision estimate
+over all messages. It also checks the scalar loss used for the
+entropy bound and the expansion of the product collision
+probability given the independent input moments. The spectral reduction, conditional arguments and limits are written
+proofs.
+
+\begin{thebibliography}{9}
+\bibitem{rational} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}{All prime dilations of a square-root word}.
+\bibitem{distal} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/cubes/Distal.pdf}{What a tower of compact groups can learn from the signs}.
+\bibitem{fibre} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}{How much of a sign word remains unknown after one is told the entire dyadic phase?}
+\bibitem{rows} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/cascade/Rows.pdf}{Discrepancy from low-dimensional rows}.
+\bibitem{speeds} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/rigidity/ManySpeeds.pdf}{Reading one sign word at many speeds}.
+\bibitem{masks} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/long-rows/Masks.pdf}{Growing patterns along arithmetic progressions}.
+\end{thebibliography}
+\end{document}

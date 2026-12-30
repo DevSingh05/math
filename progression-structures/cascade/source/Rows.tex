@@ -664,6 +664,66 @@ This contradicts \eqref{energy} by Cauchy--Schwarz since
 $10\delta+4\kappa_H+((1+32H)\delta+(1+16H)\kappa_H)/2<\gamma$.
 \end{proof}
 
+\section{How many steps can have small row entropy?}\label{typical}
+
+The estimate for three steps is local. A shorter argument gives
+a stronger threshold if many different steps are available.
+
+\begin{theorem}\label{most}
+Fix $0\le\alpha<1$ and use any one limiting window law. Under a
+square-root bound $D(d)\le C\sqrt d$, at most $R^{\alpha+o(1)}$
+integers $q$ in $[R,2R]$ can have $S_{q,R}\le\alpha\log R$.
+Among primes the count is $O(C^2 R^\alpha)$.
+
+Conversely, suppose all $D(d)$ are finite and, for unbounded $R$,
+at least $R^\beta$ such integers have entropy at most
+$\alpha\log R$, with $\beta>\alpha$. Then for every $\epsilon>0$
+there are arbitrarily large $d$ with arbitrarily late chains of
+size $d^{(1+\beta-\alpha)/2-\epsilon}$. If for unbounded $R$ the
+number of such primes divided by $R^\alpha$ is unbounded along
+a sequence, the normalized discrepancy is unbounded as well.
+\end{theorem}
+
+\begin{proof}
+Write $M=\lceil\log(4R^2)\rceil$. The cell estimate in the proof
+of \eqref{budgets} gives
+\[
+           \sum_{|n|\le 2R^2}|\widehat\mu(n)|^2\ll C_M^2 R .
+\]
+Indeed integrate the Fej\'er kernel of order $4R^2$ on differences.
+Its coefficients are at least $1/2$ on this frequency range.
+In either direction, the $j$th arc of length $1/(4R^2)$ from
+a fixed point has mass $O(C_M^2/R)$, and the kernel is
+$O(R^2/(1+j)^2)$ there, counting from zero. Summing proves
+the bound.
+
+By Jensen's inequality on the eigenvalues, and then by the
+matrix entries,
+\[
+  2^{-S_{q,R}}\le\tr(\rho_{q,R}^2)
+   =\frac1R+\frac{2}{R^2}\sum_{h=1}^{R-1}(R-h)|\widehat\mu(hq)|^2 .
+\]
+Each positive frequency $n=hq$ occurs for at most $R^{o(1)}$
+pairs by the divisor bound, since $n\le2R^2$. For prime steps
+it occurs at most once, since $h<R$. Thus
+\[
+ \sum_{q=R}^{2R}2^{-S_{q,R}}\ll C_M^2 R^{o(1)},\qquad
+ \sum_{\substack{R\le q\le2R\\q\ {\rm prime}}}
+                  2^{-S_{q,R}}\ll C_M^2 .
+\]
+The first conclusion follows from $C_M\le C$ under the cap.
+In the converse, $C_M\ge R^{(\beta-\alpha)/2-o(1)}$.
+The maximizing step has $d\le2^{M/2}\ll R$ and tends to
+infinity by separate finiteness. The chain argument from
+Theorem~\ref{test} gives size $\gg\sqrt d\,C_M$, as claimed.
+The prime version uses the second sum in exactly the same way.
+\end{proof}
+
+For example, under the cap the number of steps in this range
+with row entropy at most half its maximum is at most
+$R^{1/2+o(1)}$. A count alone would still allow three such
+steps in a row, which is why the preceding local result is useful.
+
 \section{A construction with vanishing correlations}
 
 We build large balanced sign words $a$ with two features. All
@@ -950,7 +1010,9 @@ each individual discrepancy is finite.
 \paragraph{Verification.}
 The file \emph{Rows.lean} checks the finite entropy comparison
 from the spectral weights and their overlap bound, the scalar
-variational inequality for the message cost, the carry estimate, the grid overlap sum, injectivity for coprime steps, the three-step exponent comparison, the fourth-power bound for the double difference set from the two path estimates and the budget rearrangements. The file \emph{Plant.lean} checks finite residue sums and amplification by repeating aligned tiles. The two bounds on the number of bad orientations are checked in
+variational inequality for the message cost, the carry estimate, the grid overlap sum, injectivity for coprime steps, the three-step exponent comparison, the fourth-power bound for the double difference set from the two path estimates and the budget rearrangements. The file \emph{Plant.lean} checks finite residue sums and amplification by repeating aligned tiles. The multiplicity bound for prime steps, the weighted count and
+the entropy threshold calculation are checked in \emph{Purity.lean}.
+The two bounds on the number of bad orientations are checked in
 \emph{Reserve.lean}, and \emph{Same.lean} checks the prefix and
 window identities in the common-length argument. The path counts, matrix identities, probability estimates, Fourier analysis and limiting arguments are written proofs.
 

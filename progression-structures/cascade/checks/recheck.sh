@@ -10,7 +10,7 @@ printf 'Writing the new run under %s\n' "$result"
 LEAN_PATH="$result:$(python3 -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p))')"
 export LEAN_PATH
 cd "$result"
-for name in Balance Bridge Masks Plant Rereading Reserve Return Rows Same Scales; do
+for name in Balance Bridge Masks Plant Purity Rereading Reserve Return Rows Same Scales; do
   cp "$root/lean/$name.lean" .
   lean -j2 -DwarningAsError=true -o "$name.olean" "$name.lean" >"$name.log" 2>&1 || { cat "$name.log"; exit 1; }
 done

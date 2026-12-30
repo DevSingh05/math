@@ -22,6 +22,8 @@ The construction has to do two jobs at every stage. To reach a score, take copie
 
 The paper also gives a test for **every** colouring satisfying a square-root bound. Take the row of $R$ signs at a random start and divide by $\sqrt R$. The eigenvalues of its second moment matrix sum to one. Their entropy in bits measures how evenly the energy spreads over different directions. If $R\le q\le2R$, the three entropies at steps $q,q+1,q+2$ must add up to at least $(3/2+\kappa)\log_2 R$ for all large $R$, with $\kappa>0$ depending on $C$. The two-step calculation alone would allow all three to sit at half the logarithm. We have no proof that an arbitrary candidate must violate the three-step test.
 
+There is also a count across **all** steps between $R$ and $2R$. If one constant bounds every normalized score, at most $R^{\alpha+o(1)}$ of those steps have entropy at most $\alpha\log_2 R$, for any fixed $0\le\alpha<1$. For instance, only $R^{1/2+o(1)}$ steps can fall to half the maximum or lower. Conversely, if $R^{3/4}$ steps fall that low for unbounded $R$, there are chains of size $d^{5/8-\epsilon}$ at arbitrarily large steps $d$, for every $\epsilon>0$, assuming each step has finite discrepancy. The successful step can differ from the steps supplying the entropy data.
+
 ## Which recursive words are ruled out?
 
 [Separating any number of integer growth rates](Layers.pdf) starts with a primitive substitution on a finite alphabet. Each letter is replaced by a word of letters, and after a fixed number of rounds every letter produces every other letter and itself. At the end, give each letter a fixed word of signs.

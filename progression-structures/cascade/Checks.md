@@ -2,11 +2,11 @@
 
 [Overview](README.md) · [Combined PDF](https://devsingh05.github.io/math/progression-structures/cascade/Cascade.pdf) · [Archive](https://devsingh05.github.io/math/progression-structures/cascade/Cascade.zip) · [Checksums](SHA256SUMS)
 
-Ten Lean modules contain 97 selected statements. Each passed with warnings treated as errors. The audit allows only propositional extensionality, classical choice and quotient soundness. The complete theorems are written arguments. Separate reviews checked the new arguments, including the choice of reserved pairs, the return modulo powers of two, the transfer to primes and the clock joinings. There has been no external peer review.
+Eleven Lean modules contain 100 selected statements. Each passed with warnings treated as errors. The audit allows only propositional extensionality, classical choice and quotient soundness. The complete theorems are written arguments. Separate reviews checked the new arguments, including the choice of reserved pairs, the return modulo powers of two, the transfer to primes and the clock joinings. There has been no external peer review.
 
 ## What the checks cover
 
-- [Rows](lean/Rows.lean) has 12 checks on the entropy inequalities, the two-step calculation, the three-step exponent comparison and a finite sumset bound.
+- [Rows](lean/Rows.lean) has 12 checks on the entropy inequalities, the two-step calculation, the three-step exponent comparison and a finite sumset bound. [Purity](lean/Purity.lean) adds three checks on frequency multiplicity and the entropy threshold count.
 - [Plant](lean/Plant.lean) has 13 checks on residue sums and repetition on intact progressions. It also gives an alternative way to detect a nonzero row using a root of unity. [Reserve](lean/Reserve.lean) has 15 checks, including both bounds on the number of bad orientations in the construction. [Same](lean/Same.lean) has five checks for passing from an old score to the new common length.
 - [Masks](lean/Masks.lean) has eight checks on ordering and divisibility of terms, including exclusion of an isolated lowest coefficient under the stated separation hypotheses. [Return](lean/Return.lean) has four checks proving the return along an arithmetic subsequence and the contradiction for a sum of odd powers with an eventually nonzero value. [Balance](lean/Balance.lean) has ten checks on the explicit length matrix, the odd-index congruence and the exact cancellation with rates 4 and 2.
 - [Rereading](lean/Rereading.lean) has nine checks on clock counts, phase separation and the sum after the change of index.

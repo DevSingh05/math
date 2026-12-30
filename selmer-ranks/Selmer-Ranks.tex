@@ -1,0 +1,696 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array,microtype,xcolor,needspace}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=27mm,bottom=24.8mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Binary rank functions from simultaneous Selmer groups}]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.7pt plus .5pt minus .6pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ch}{\operatorname{Hom}_{\rm cont}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\title[Binary ranks and simultaneous Selmer groups]{Binary rank functions from simultaneous Selmer groups}
+\author{Dev Pratap Singh}
+\date{30 December 2026}
+\subjclass[2020]{Primary 11G05. Secondary 11R29, 11N36, 52B40}
+\keywords{Isogeny Selmer groups, quadratic twists, linear rank inequalities, R\'edei matrices}
+\begin{document}
+\begin{abstract}
+For each positive integer $m$ we construct a fixed family of $2^m$
+elliptic curves over the rationals. As one common quadratic twist
+varies over a specified set of squarefree integers, the differences
+of ordinary dual isogeny Selmer dimensions realize exactly the rank
+functions of $m$ subspaces over the binary field. The minimum number
+of prime factors in this set is the sum of the singleton ranks or
+one more. We give a criterion distinguishing the two values and an
+example requiring the extra prime. We also determine the minimum
+with prescribed narrow class group $4$-rank and compute the joint
+relative densities for fixed counts of primes of each type. We
+bound the error in total variation for growing prime counts.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A family of subspaces $V_1,\ldots,V_m$ of a finite-dimensional
+binary vector space has rank function
+\begin{equation}\label{rank}
+ R(J)=\dim\sum_{a\in J}V_a,\qquad J\subseteq[m]=\{1,\ldots,m\}.
+\end{equation}
+We call such a function a binary linear rank function. In particular
+$R(\varnothing)=0$. All dimensions below are over $\F_2$.
+
+Which rank functions can be read off from Selmer groups of a
+fixed collection of elliptic curves twisted by one integer?
+We use the curves
+\begin{equation}\label{curves}
+ E_J:\quad y^2=x\bigl(x^2+(t_J^2-2)x+1\bigr),\qquad J\subseteq[m].
+\end{equation}
+Here $t_J>2$ is an integer and $(1,t_J)$ doubles to $(0,0)$.
+Let $\phi_J:E_J\to E'_J$ be the quotient by $(0,0)$ and
+$\widehat\phi_J:E'_J\to E_J$ its dual. For a positive squarefree
+integer $D$ denote quadratic twisting by a superscript $D$ and put
+\begin{equation}\label{profile}
+ d_J(D)=\dim\Sel_{\widehat\phi_J^D}((E'_J)^D/\Q),\qquad
+ R_D(J)=d_\varnothing(D)-d_J(D).
+\end{equation}
+We use the ordinary Selmer group with its full local Kummer
+conditions. No torsion dimension is subtracted. In particular
+$d_J$ is an isogeny Selmer dimension and need not be the rank
+of the Mordell--Weil group.
+
+\begin{theorem}\label{main}
+For every $m\ge1$ there are choices in \eqref{curves} and $m+1$
+disjoint sets of primes, each a nonempty union of reduced residue
+classes modulo a fixed integer, with the following properties.
+Let $\mathcal D$ be all positive squarefree products of these primes,
+including $1$.
+\begin{enumerate}
+\item The functions $R_D$ for $D\in\mathcal D$ are precisely the
+binary linear rank functions on $[m]$. Moreover
+$d_J(D)=R_D([m])-R_D(J)$.
+\item For a given such $R$, write $k=R([m])$, $b_a=R(\{a\})$,
+$B=\sum_a b_a$ and $A=\{a:b_a>0\}$. Put
+\begin{equation}\label{count}
+ c_A(R)=\sum_{J\subseteq A}(-1)^{|J|}2^{k-R(J)} .
+\end{equation}
+The minimum of $\omega(D)$, the number of prime divisors, among
+$D\in\mathcal D$ with $R_D=R$ is
+\[
+ \begin{cases}
+ B &\text{if } c_A(R)>0,\\
+ B+1 &\text{if } c_A(R)=0 .
+ \end{cases}
+\]
+Every nonzero profile occurs infinitely often at its minimum.
+\end{enumerate}
+\end{theorem}
+
+For example, take the three lines of $\F_2^2$. Each contributes
+one to $B$, but every functional vanishes on at least one of the
+lines. Here $c_A(R)=0$. Section~4 gives a twist with four prime
+divisors realizing the profile. The minimum is relative to the
+specified prime sets. We make no minimality assertion for arbitrary
+quadratic twists.
+
+The construction also gives the joint range with the narrow
+$4$-rank of $\Q(\sqrt D)$ and the relative frequencies at fixed
+numbers of prime divisors of each type. Its main feature is that
+the Selmer groups themselves become coordinate sections of one
+space of squareclasses. With one prime inert in every
+two-division field, the section can be arbitrary even though the
+full R\'edei matrix still kills the all-ones vector.
+
+\subsection{Relation to earlier work}
+The descent by a rational $2$-isogeny and its description by
+squareclasses are classical. We use the same local maps as
+Kane and Klagsbrun \cite[Sections 2--3]{KK}, with the dual
+orientation. Their joint distribution theorem treats the two
+isogenies of a single pair and excludes a cyclic four-isogeny
+over the two-division field. In \eqref{curves} such an isogeny
+exists already over $\Q$. See also Klagsbrun \cite[Section 3]{Kl}
+for the local and global comparisons with $2$-Selmer groups.
+
+Graphs of Legendre symbols in descent and their distributions
+are studied, for example, in \cite{Rh,WZ}. The symmetric matrix
+with row sums zero below is the classical R\'edei matrix in the
+case at hand \cite[Section 3]{St}. We use the finite-field
+point count for a complement of subspaces \cite[Proposition 3.2]{BE}
+in its elementary inclusion--exclusion form. Linear rank
+inequalities, including Ingleton's, are reviewed in \cite{Ki}.
+Tong \cite{To} studies relations among Cassels--Tate pairings for a common quadratic two-division field. Here the two-division fields are independent and the data are dimensions. The author's earlier papers \cite{JT,SF} treat common twists
+and full $2$-Selmer dimensions. The argument here is independent
+of those results. The contribution is the exact simultaneous
+realization for ordinary isogeny Selmer groups, the resulting
+prime minima and the law of the entire profile.
+
+\section{A common space of squareclasses}
+Choose an odd prime $\ell_0\equiv3\bmod 4$ and distinct further
+primes $l_J>3$, one for each subset including the empty set.
+Impose the following conditions on the integers in \eqref{curves}.
+\[
+ v_{\ell_0}(t_J^2-4)=v_{l_J}(t_J^2-4)=1,\qquad
+ l_H\nmid t_J(t_J^2-4)\quad(H\ne J).
+\]
+For instance take $t_J\equiv 2+p\bmod p^2$ at $p=\ell_0,l_J$
+and $t_J\equiv1\bmod l_H$ at the other indicated primes.
+The Chinese remainder theorem supplies such choices. The discriminant
+of the cubic in \eqref{curves} is $t_J^2(t_J^2-4)$ and the quadratic
+two-division fields $T_J=\Q(\sqrt{t_J^2-4})$ are independent by
+the valuations at $l_J$.
+
+Let $S$ be the odd prime divisors of the product of the
+$t_J(t_J^2-4)$. For a unit $u$ at an odd prime $p$ write $[u/p]$
+for its Legendre bit, zero on squares and one on nonsquares.
+Use the following disjoint prime sets. Every prime $p$ used is
+$1\bmod 8$, outside $S$, and a square at each prime of $S$ other
+than the $l_J$, in particular at $\ell_0$. At the remaining primes
+impose
+\begin{equation}\label{types}
+ [p/l_J]=
+ \begin{cases}
+  1\ \text{if }a\in J,\quad 0\ \text{otherwise}
+                   & (p\in\mathcal P_a,\ 1\le a\le m),\\
+  1                 & (p\in\mathcal P_*).
+ \end{cases}
+\end{equation}
+All these choices are possible by the Chinese remainder theorem
+and Dirichlet's theorem. Reciprocity gives
+$[(t_J^2-4)/p]=[p/l_J]$. Thus a prime of type $a$ is inert
+exactly for the sets $J$ containing $a$, and type $*$ is inert
+for every $J$. This specifies $\mathcal D$ in Theorem~\ref{main}.
+
+For $D\in\mathcal D$ list its prime factors $p_1,\ldots,p_N$ by
+blocks of types $1,\ldots,m,*$, of sizes $n_1,\ldots,n_m,h$.
+Put $n=\sum_a n_a$, so $N=n+h$. On $\F_2^N$ define the symmetric
+matrix $C$ and its section $W$ by
+\begin{equation}\label{matrix}
+ C_{ij}=[p_j/p_i]\ (i\ne j),\qquad C\mathbf1=0,\qquad
+ W=\ker C\cap (\F_2^n\oplus 0^h).
+\end{equation}
+Here $\mathbf1$ is the all-ones vector, and we regard $W$ also
+as a subspace of $\F_2^n$. Write $\pi_J$ for projection onto
+the blocks indexed by $a\in J$.
+
+\begin{proposition}\label{descent}
+The map $z\mapsto\prod_i p_i^{z_i}$ into rational squareclasses
+identifies $\ker(\pi_J|_W)$ with
+$\Sel_{\widehat\phi_J^D}((E'_J)^D/\Q)$ for every $J$ simultaneously.
+\end{proposition}
+
+\begin{proof}
+Fix $J$ and write $t=t_J$. On
+\[
+ E_J^D:\qquad y^2=x\bigl(x^2+D(t^2-2)x+D^2\bigr)
+\]
+the dual connecting map is the squareclass of $x$ away from
+$(0,0)$ and infinity, with values $D^2$ and $1$ respectively
+at those two points. This is the usual $2$-isogeny descent map
+\cite[Section 2]{KK}. In the dual orientation the coefficient
+of $x$ in the cubic on the target is $D^2$.
+
+At every finite prime outside $D$, a nonzero $x$ of nonzero
+valuation has even valuation. Indeed either $x^3$ or $D^2x$
+is the unique term of least valuation. Thus a global Selmer class
+has a representative $\pm\prod_i p_i^{z_i}$. At $\ell_0$, any
+$x$ of nonzero valuation is a local square by the same leading
+term argument and Hensel's lemma. For a unit $x$ the factor
+\[
+ x^2+D(t^2-2)x+D^2=(x+D)^2+D(t^2-4)x
+\]
+is a unit square unless $x\equiv-D\bmod\ell_0$. In the exceptional
+case it has valuation one, impossible on the curve. Thus the
+local image is trivial. Since the primes of $D$ are squares
+there and $-1$ is a nonsquare, the sign is positive.
+
+At $p=p_i\mid D$, the leading term argument again gives the
+trivial class for $v_p(x)<1$ or $v_p(x)>1$. In the remaining
+case $x=Du$ with $u$ a unit. Necessarily
+\[
+ u^2+(t^2-2)u+1\equiv0\bmod p.
+\]
+This congruence has two simple roots if $p$ splits in $T_J$ and
+none otherwise. At a root $t^2u\equiv-(u-1)^2\bmod p$, so $u$
+has the class of $-1$. Each root lifts to an actual root over
+$\Q_p$, giving a point with $y=0$. Thus at an inert prime the
+image is trivial, and at a split prime it is generated by $-D$,
+locally equivalent to $D$ since $p\equiv1\bmod4$.
+
+The latter condition on $\prod_j p_j^{z_j}$ means that after
+dividing by $D^{z_i}$ the unit left at $p_i$ is square, or
+\[
+ \sum_{j\ne i}[p_j/p_i](z_j+z_i)=0 .
+\]
+This is row $i$ of $Cz=0$. At an inert prime the two conditions
+are the same row and $z_i=0$. All primes in the last block are
+therefore removed from the variables, with their rows retained.
+
+Conversely, for such a solution the corresponding product is
+a square at infinity, at $2$ and at every prime of $S$ outside
+the $l_H$. It is a square at $l_J$ since every factor that
+occurs splits in $T_J$. At each $l_H$ with $H\ne J$ the twist
+has good reduction and the class is a unit. Here and at all
+remaining odd primes of good reduction outside $D$ the Kummer
+image consists of the unramified classes. Indeed reduction gives
+the isogeny of elliptic curves over the residue field, where
+the connecting map surjects onto cohomology of its kernel by
+Lang's theorem, and the isogeny is invertible on the formal
+groups. This proves sufficiency, including at all the places
+where the models for different curves behave differently.
+\end{proof}
+
+\section{Realization and optimal support}
+
+\begin{lemma}\label{kernel}
+For fixed block lengths, all symmetric binary matrices of order
+$N$ killing $\mathbf1$ occur in \eqref{matrix}. If $N>0$ each
+occurs infinitely often. For $h>0$ every subspace of $\F_2^n$
+occurs as $W$. For $h=0$ the possible $W$ are precisely those
+containing $\mathbf1$.
+\end{lemma}
+
+\begin{proof}
+Choose the primes successively, imposing \eqref{types} and
+the required Legendre bits modulo earlier primes. The moduli
+are coprime to the new conditions at each step. Dirichlet's
+theorem supplies the primes and reciprocity supplies the reverse
+entries. The diagonals are forced. Every subspace $K$ containing
+$\mathbf1$ is the kernel of such a symmetric matrix, by pulling
+back a nonsingular symmetric form from $\F_2^N/K$. When $h>0$
+take $K=(W\oplus 0^h)+\langle\mathbf1\rangle$. For $h=0$ take
+$K=W$.
+\end{proof}
+
+\begin{theorem}\label{fixed}
+Fix $n_1,\ldots,n_m,h\ge0$ and put $I=\{a:n_a>0\}$.
+A binary linear rank function $R$ occurs with these lengths
+exactly when
+\begin{equation}\label{criterion}
+ b_a\le n_a\ \text{for all }a,\qquad
+ h>0\ \text{or}\ c_I(R)>0 ,
+\end{equation}
+where $c_I$ is \eqref{count} with $I$ in place of $A$.
+No other functions occur.
+\end{theorem}
+
+\begin{proof}
+Take a matrix whose rows form a basis of $W$. By
+Proposition~\ref{descent}, $R_D(J)=\dim\pi_J W$. This equals
+the dimension of the sum of the column spans $V_a$ in the
+blocks $a\in J$. In particular $d_{[m]}(D)=0$ and
+$b_a\le n_a$. Conversely, given an arrangement spanning $\F_2^k$,
+choose $n_a$ columns spanning each $V_a$. The resulting matrix
+has row rank $k$. Its row space works by Lemma~\ref{kernel}
+when $h>0$.
+
+If $h=0$, the all-ones condition requires a functional on
+$\F_2^k$ taking the value one on every column. Such a functional
+must be nonzero on each $V_a$ with $a\in I$. Conversely, given
+a functional with these nonzero restrictions, in each occupied
+block choose a vector $v$ with value one. Together with the sums
+of $v$ and the members of a basis of the kernel in $V_a$, this
+gives a basis on which the functional is identically one.
+Repeat $v$ to fill the block. The number of admissible functionals
+is $c_I(R)$ by inclusion--exclusion, since vanishing on the sum
+over $J$ leaves $2^{k-R(J)}$ choices. This number depends only
+on the rank function.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The lower bound $B$ follows by summing the block bounds. Equality
+forces all $n_a=b_a$ and $h=0$. Apply Theorem~\ref{fixed} with
+these lengths, increasing $h$ to one if necessary. Infinitude
+for positive support follows from Lemma~\ref{kernel}. The zero
+profile has minimum zero.
+\end{proof}
+
+\section{Consequences and an example}
+\subsection{Linear rank inequalities}
+Theorem~\ref{main} implies that a homogeneous linear inequality
+in $R_D(J)$ holds throughout $\mathcal D$ precisely when it
+holds for binary subspace arrangements. Even allowing a fixed
+additive error gives the same inequalities, since taking repeated
+direct sums amplifies any violation.
+
+For instance take $m=4$, omitting braces and commas from
+subscripts. Ingleton's inequality gives
+\begin{equation}\label{ingleton}
+ d_{12}+d_{13}+d_{14}+d_{23}+d_{24}
+ \le d_1+d_2+d_{34}+d_{123}+d_{124}.
+\end{equation}
+Indeed let $U=V_1\cap V_2$. The quantity
+$R(13)+R(23)-R(123)-R(3)$ is the dimension of the intersection
+of the images of $V_1,V_2$ modulo $V_3$. It is at least
+$\dim U-\dim(U\cap V_3)$. Add the corresponding bound for
+$V_4$ and use
+\[
+ \dim(U\cap V_3)+\dim(U\cap V_4)\le\dim U+\dim(V_3\cap V_4).
+\]
+Substitution of \eqref{profile} gives \eqref{ingleton}.
+For the classical grouped V\'amos example \cite[Section 1]{Ki}, give the empty set rank zero, singletons rank
+two, the five pairs on the left rank three, and every other
+nonempty set rank four. These numbers are monotone and submodular,
+as is seen from the successive marginal gains $2$, then $1$ or
+$2$, then $0$ or $1$, then $0$. They violate the rank version of
+\eqref{ingleton} by one. Thus these elementary constraints alone
+cannot describe the Selmer profiles.
+
+\subsection{A four-prime twist}
+Use $m=3$, indexing sets by $\sum_{a\in J}2^{a-1}$ in increasing
+order from zero to seven. Choose $\ell_0=7$ and
+\[
+ (t_J)=(9,19,54,61,114,250,380,450),\qquad
+ (l_J)=(11,17,13,59,29,31,191,113).
+\]
+The remaining primes of $S$ besides $7$ and the $l_J$ are
+$3,5,19,61$. Take the following factors in order of types
+$1,2,3,*$,
+\[
+ D=48049\cdot83449\cdot946969\cdot4977169
+   =18898339207579311551761 .
+\]
+Each pair of distinct factors has Legendre bit one. Thus $C$ is
+the all-ones matrix of order four and $W$ is the even subspace
+of the first three coordinates. This gives
+\[
+ (d_J)=(2,1,1,0,1,0,0,0).
+\]
+The columns of a row basis for $W$ give the three distinct
+nonzero vectors of $\F_2^2$. In \eqref{count} we get
+$4-3\cdot2+3-1=0$, proving optimality in $\mathcal D$.
+The accompanying script verifies the arithmetic inputs directly.
+
+\subsection{Prescribing a class group rank}
+For $D>1$ in $\mathcal D$ put
+$g(D)=\dim(2G/4G)$ with $G=\mathrm{Cl}^+(\Q(\sqrt D))$.
+Here $D$ is a fundamental discriminant, all its prime factors
+are $1\bmod4$, and the R\'edei formula
+\cite[Theorem 3.1 and (16)]{St} reads
+\begin{equation}\label{redei}
+ g(D)=N-1-\rk C=\dim\ker C-1 .
+\end{equation}
+
+\begin{corollary}\label{classmin}
+For a binary linear rank function $R$ with parameters as in
+Theorem~\ref{main} and an integer $g\ge0$, the minimum of
+$\omega(D)$ for $D>1$ in $\mathcal D$ with $R_D=R$ and $g(D)=g$
+is
+\[
+ \begin{cases}
+ B &\text{if }g=k-1\text{ and }c_A(R)>0,\\
+ B+g-k+1 &\text{if }g\ge k .
+ \end{cases}
+\]
+All other cases are impossible.
+\end{corollary}
+
+\begin{proof}
+If $h=0$, then $g=k-1$ and Theorem~\ref{fixed} applies.
+For $h>0$ let $u$ be the dimension of the projection of
+$\ker C$ to the last $h$ coordinates. Then $1\le u\le h$
+because $\mathbf1\in\ker C$, and $g=k+u-1$. This gives the
+second lower bound. Take $n_a=b_a$, $h=g-k+1$ and construct $W$
+as in Theorem~\ref{fixed}. Take a kernel containing $W\oplus0^h$
+and $\mathbf1$ whose projection is surjective and whose
+intersection with the first $n$ coordinates is $W$. For example
+adjoin $\mathbf1$ and the first $h-1$ of the last $h$ coordinate
+vectors. Lemma~\ref{kernel} realizes the corresponding matrix.
+\end{proof}
+
+The general lower bound $\omega(D)\ge g+1$ from \eqref{redei}
+therefore sharpens, on every feasible joint profile, to
+\[
+ \omega(D)\ge g+1+B-k .
+\]
+The gain $B-k$ can be arbitrarily large. For example, take
+two identical subspaces of dimension $k\ge1$ and $g=k-1$.
+The minimum rises from the class group bound $k$ to $2k$.
+Equivalently, for every fixed $R$ and every positive $N$ at
+least the minimum in Theorem~\ref{main},
+\[
+ \max\{g(D):D\in\mathcal D,\ \omega(D)=N,\ R_D=R\}
+ =N-1-(B-k).
+\]
+Indeed for $N>B$ set $h=N-B$, $n_a=b_a$ and use a surjective
+projection as in the proof. For $N=B$ feasibility gives the
+first case of the corollary. This refines the general bound
+$N-1$ from \eqref{redei} by the exact cost of the prescribed
+profile.
+
+\section{Frequencies at fixed prime counts}
+Keep the lengths $n_a,h$ fixed with $N>0$. Take relative
+frequencies among $D\in\mathcal D$ with these lengths and
+$D\le X$, letting $X$ tend to infinity. No count is allowed
+to grow with $X$.
+
+\begin{lemma}\label{bits}
+After uniformly ordering the primes within each block, the
+$\binom N2$ entries of $C$ above the diagonal tend jointly to
+independent fair bits.
+\end{lemma}
+
+\begin{proof}
+We include the argument for the product cutoff and the fixed
+congruence restrictions. See also \cite[Theorem 4.1]{Rh} and
+\cite[Section 5]{WZ} for related symbol distributions.
+For $N=1$ there are no entries above the diagonal. For $N\ge2$ each product contributes
+the same number of labelled tuples. Their total number is
+\[
+ \gg \frac{X}{\log X}(\log\log X)^{N-1}.
+\]
+Indeed choose the first $N-1$ distinct primes up to $X^{1/(2N)}$
+in their prescribed sets. If their product is $P$, choose the
+last prime between $X/(2P)$ and $X/P$. The prime number theorem
+in fixed progressions and the reciprocal prime sums in these
+progressions give the bound. Excluding repetitions from the
+reciprocal sums costs lower order by convergence of $\sum_p p^{-2}$.
+
+Set $Y=(\log X)^{32}$. Tuples with some prime below $Y$ have
+negligible proportion. Products up to $\sqrt X$ contribute
+$O_N(\sqrt X)$ tuples. Otherwise the largest factor exceeds
+$X^{1/(2N)}$. Fixing the others, of product $P$, gives at most
+$O_N(X/(P\log X))$ choices for that factor. Summing over the
+others with a small prime gives
+\[
+ \ll_N\frac{X}{\log X}(\log\log X)^{N-2}\log\log Y.
+\]
+
+It suffices to average any nonempty product of the corresponding
+Legendre signs. Choose one edge of this product, leaving its
+endpoints $p,q$ free. Freeze the other factors, of product $P$.
+All signs except $(p/q)$ and all remaining restrictions except
+$pq\le X/P$ and $p\ne q$ can be absorbed into separate weights
+of modulus at most one on $p,q$. Here $(p/q)$ is the ordinary
+Legendre symbol, zero on the diagonal. By Kane's bilinear
+estimate \cite[Lemma 15]{Ka} the resulting sum over primes
+$p,q\ge Y$ is
+\[
+ \ll (X/P)\log X\,Y^{-1/8}
+\]
+when $X/P\ge Y^2$, and otherwise it is empty. Summation over
+the frozen factors gives
+$O_N(X(\log X)^{-3}(\log\log X)^{N-2})$.
+Every nonconstant sign product therefore has mean tending to
+zero, proving the lemma by character orthogonality.
+\end{proof}
+
+Write $s_j$ for the number of nonsingular symmetric binary
+matrices of order $j$, including $s_0=1$, and $G(d,e)$ for
+the number of $e$-dimensional subspaces of $\F_2^d$. These
+constants can be computed by
+\[
+ G(d,e)=\prod_{i=0}^{e-1}\frac{2^d-2^i}{2^e-2^i},
+ \qquad 2^{d(d+1)/2}=\sum_{e=0}^d G(d,e)s_{d-e}.
+\]
+The first formula counts ordered bases and the second groups
+symmetric forms by radical.
+
+For $R$ as in Theorem~\ref{main} with $b_a\le n_a$ let $M(R)$
+be the number of ordered arrangements of actual subspaces of
+$\F_2^k$ with rank function $R$. Let
+\begin{equation}\label{factor}
+ F(R)=\frac{M(R)}{|\GL_k(\F_2)|}
+      \prod_{a=1}^m\prod_{j=0}^{b_a-1}(2^{n_a}-2^j).
+\end{equation}
+Empty products and $|\GL_0(\F_2)|$ equal one.
+
+\begin{theorem}\label{density}
+For the given block lengths let $P_h(R,g)$ denote the limiting
+relative frequency of $(R_D,g(D))=(R,g)$. For $h=0$ only $g=k-1$
+can occur, and the frequency there is
+\begin{equation}\label{zero}
+ \frac{F(R)s_{n-k}}{2^{\binom n2}}
+ \frac{c_I(R)}{\prod_{a\in I}(2^{n_a}-1)} .
+\end{equation}
+For $h\ge1$ put $u=g+1-k$. If $1\le u\le h$, then
+\begin{equation}\label{positive}
+ P_h(R,g)=
+ \frac{F(R)G(h-1,u-1)2^{(n-k)(u-1)}s_{N-k-u}}
+ {2^{\binom N2}} .
+\end{equation}
+All other frequencies are zero, including for functions failing
+binary linear representability or the block bounds.
+\end{theorem}
+
+\begin{proof}
+First count the $k$-spaces $W\subseteq\F_2^n$ whose projections
+have ranks $R$. For each arrangement we may choose in block $a$
+any surjection from $\F_2^{n_a}$ onto $V_a$. Counting independent
+rows gives the inner product of factors in \eqref{factor}.
+The resulting matrix has row rank $k$. Each row space occurs
+once for each ordered basis, giving $F(R)$ choices in total.
+
+For $h=0$ we must further require $\mathbf1\in W$. Fix an
+arrangement and a functional nonzero on every occupied $V_a$.
+Its values on the columns of each occupied block $a$ are uniform among the
+$2^{n_a}-1$ nonzero words, by change of basis in the source of
+the surjection. These words are independent between blocks.
+At most one functional gives the all-ones word, since the columns
+span. Thus the proportion retained is the last factor of
+\eqref{zero}. Each retained $W$ is the radical of exactly
+$s_{n-k}$ symmetric forms, by passage to the quotient. This
+proves \eqref{zero} by Lemma~\ref{bits}.
+
+For $h\ge1$ the image $Z$ of $K=\ker C$ on the last $h$
+coordinates has dimension $u$ by \eqref{redei}. It contains
+the all-ones vector there, giving $G(h-1,u-1)$ possibilities.
+For fixed $W,Z$, the space $K$ modulo $W$ is the graph of a
+map $Z\to\F_2^n/W$. Its value at the all-ones vector is prescribed
+by $\mathbf1\in K$. There are $2^{(n-k)(u-1)}$ such maps and
+$s_{N-k-u}$ forms with the resulting radical. Lemma~\ref{bits}
+now gives \eqref{positive}.
+\end{proof}
+
+In the example of Section~4 with $n_1=n_2=n_3=h=1$, just one
+row space works and $g=2$. Its relative frequency is $1/64$.
+With the same first three counts and $h=0$, the frequency is
+zero for every $g$.
+
+\section{A growing number of prime factors}
+Write $L=\log\log X$ and keep the curves and congruence classes
+fixed. The finite formulas above continue to approximate the joint
+law when the counts grow. The following proof gives explicit
+dependence on the number of factors. It uses the same bilinear
+estimate as Lemma~\ref{bits}. For a related comparison of
+Legendre signs with small prime data in a different range of
+prime counts see Gao \cite[Theorem 6.1]{Gao}.
+
+\begin{theorem}\label{growing}
+Uniformly for prescribed counts with $2\le N\le L/\log L$, the
+total variation distance between the law of $(R_D,g(D))$ for
+$D\le X$ at these counts and the model in Theorem~\ref{density} is
+\[
+ O\left(\frac{N\log L}{L}\right).
+\]
+In particular the distance tends to zero for $N=o(L/\log L)$.
+If every prime factor is required to be at least
+$Y=\exp(40(N^2+L))$, each positive model probability has relative
+error $O(\exp(-2(N^2+L)))$. Constants may depend on the fixed
+family.
+\end{theorem}
+
+\begin{proof}
+The prime sets have equal positive density $\delta$ among the
+primes by \eqref{types}. In each set the sum of the reciprocals
+up to $z$ is $\delta\log\log z+O(1)$ by Mertens' theorem in fixed
+progressions. Use labelled tuples as in Lemma~\ref{bits}.
+
+Even with the lower cutoff $Y$, the number of tuples is
+\begin{equation}\label{population}
+ \gg N\delta^N \frac{X}{\log X}L^{N-1}.
+\end{equation}
+Choose the position of the unique large prime in $N$ ways. In
+each other position take a prime in $[Y,X^{1/(2N)}]$. These
+intervals have reciprocal sums at least $\delta L-O(\log L)$,
+since $\log\log Y=O(\log L)$. The product of the sums is
+$\gg(\delta L)^{N-1}$ because $N\log L/L\le1$. Under the
+corresponding independent reciprocal weights a repeated pair
+has probability $O(L^{-2})$ per pair, so the total loss is
+$o(1)$ in relative terms. For the resulting product $P$, the
+large prime in $(X/(2P),X/P]$ contributes
+$\gg\delta X/(P\log X)$ choices uniformly since $P\le\sqrt X$.
+This proves \eqref{population}.
+
+For a nonempty product of signs, freeze all but two positions
+as before. Kane's estimate bounds the absolute value of the sum over truncated
+tuples by
+\[
+ \ll X\log X\,Y^{-1/8}(\delta L+O(1))^{N-2}.
+\]
+After division by \eqref{population}, the sum of these bounds
+over the nonconstant characters is
+\[
+ \ll 2^{\binom N2}\exp(2L-5(N^2+L))
+ \ll \exp(-2(N^2+L)).
+\]
+Fourier inversion gives this relative error for every sign
+pattern. Summing over the patterns for a profile preserves
+the relative bound.
+
+Finally the number of labelled tuples of product at most
+$\sqrt X$ is at most $N!\sqrt X$, negligible compared with
+\eqref{population} even after multiplication by $L$.
+For a larger product with $p_i<Y$, the sum of $\log p_j$ over
+$j\ne i$ exceeds $(\log X)/4$ for large $X$. Weighting by four
+times this sum divided by $\log X$, and summing over $i,j$,
+bounds the number with a small prime by
+\[
+ \ll \frac{N^2X}{\log X}(\log\log Y)(\delta L+O(1))^{N-2}.
+\]
+Indeed, with all but $p_j$ frozen of product $P$, the sum over
+$p_j$ with weight $\log p_j$ is $O(X/P)$ by Chebyshev's estimate.
+The remaining factors contribute their reciprocal sums. Dividing
+by \eqref{population} gives $O(N\log L/L)$, which bounds the
+change in total variation on restoring the omitted tuples.
+\end{proof}
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{99}
+\bibitem{BE} A.~Bj\"orner and T.~Ekedahl,
+\emph{Subspace arrangements over finite fields: cohomological and enumerative properties},
+\href{https://arxiv.org/abs/math/9612217}{arXiv:math/9612217}.
+\bibitem{Gao} Z.~Gao,
+\emph{Four-ranks of class groups and the spectrum of Legendre symbols},
+\href{https://hexagonmath.org/2611.01322v2}{Hexagon 2611.01322v2}.
+\bibitem{Ka} D.~M.~Kane,
+\emph{On the ranks of the $2$-Selmer groups of twists of a given elliptic curve},
+\href{https://arxiv.org/abs/1009.1365}{arXiv:1009.1365}.
+\bibitem{KK} D.~Kane and Z.~Klagsbrun,
+\emph{On the joint distribution of $\Sel_\phi(E/\Q)$ and
+$\Sel_{\widehat\phi}(E'/\Q)$ in quadratic twist families},
+\href{https://arxiv.org/abs/1702.02687}{arXiv:1702.02687}.
+\bibitem{Ki} R.~Kinser,
+\emph{New inequalities for subspace arrangements},
+\href{https://arxiv.org/abs/0905.1519}{arXiv:0905.1519}.
+\bibitem{Kl} Z.~Klagsbrun,
+\emph{Selmer ranks of quadratic twists of elliptic curves with partial rational two-torsion},
+\href{https://arxiv.org/abs/1201.5408}{arXiv:1201.5408}.
+\bibitem{Rh} R.~C.~Rhoades,
+\emph{$2$-Selmer groups and the Birch--Swinnerton-Dyer conjecture for the congruent number curve},
+J. Number Theory \textbf{129} (2009), 1379--1391,
+\href{https://arxiv.org/abs/0706.4344}{arXiv:0706.4344}.
+\bibitem{JT} D.~P.~Singh,
+\href{https://devsingh05.github.io/math/results/joint-twists/}{\emph{Joint Selmer dimensions of quadratic twists}},
+preprint, 29 December 2026,
+\href{https://github.com/DevSingh05/math/tree/87eae76e8edcc9824d594b6a1a77521dbf1bcc3d/joint-twists}{revision 87eae76}.
+\bibitem{SF} D.~P.~Singh,
+\href{https://devsingh05.github.io/math/results/selmer-four/}{\emph{Four-torsion and Selmer dimensions of quadratic twists}},
+second version, 29 December 2026,
+\href{https://github.com/DevSingh05/math/tree/b12f05315fc950f5bd7084eb5cb9ed4a6d1d48a3/selmer-four}{revision b12f053}.
+\bibitem{St} P.~Stevenhagen,
+\emph{R\'edei reciprocity, governing fields, and negative Pell},
+\href{https://arxiv.org/abs/1806.06250}{arXiv:1806.06250}.
+\bibitem{To} M.~Tong,
+\emph{Universal relations among Cassels--Tate pairings of simultaneous quadratic twists},
+\href{https://hexagonmath.org/2612.04853v1}{Hexagon 2612.04853v1}.
+\bibitem{WZ} Z.~Wang and S.~Zhang,
+\emph{On the quadratic twist of elliptic curves with full $2$-torsion},
+\href{https://arxiv.org/abs/2303.05058}{arXiv:2303.05058}.
+\end{thebibliography}
+\end{document}

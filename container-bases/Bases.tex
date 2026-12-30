@@ -1,0 +1,246 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array,microtype,xcolor,needspace}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=25mm,top=26mm,bottom=24mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Finite bases and maximal basis width in extended permutation machines}]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.7pt plus .5pt minus .6pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Basis width in extended permutation machines]{Finite bases and maximal basis width in extended permutation machines}
+\author{Dev Pratap Singh}
+\date{30 December 2026}
+\subjclass[2020]{Primary 05A05. Secondary 05A15, 06A07}
+\keywords{Permutation patterns, generalized stacks, restricted containers, Fibonacci permutations}
+\begin{document}
+\begin{abstract}
+We construct a finitely based container of insertion rank at most seven for which removal from the first two positions gives minimal forbidden outputs of arbitrarily large length starting with their maximum. Thus their positive displacement width equals their length. For each removal bound $s\ge2$ we also obtain this behavior with insertion rank at most $4s$. For the Fibonacci container avoiding $123,132,213$, we classify and count the minimal forbidden outputs for every removal bound $s\ge2$. Their lengths run from $s+3$ to $2s+2$. The largest width is $s+3$ at the shortest length and $n-2$ at every other length $n$ in this range.
+\end{abstract}
+\maketitle
+
+\section{Two questions about a basis}
+A pattern of a permutation is the relative order of a subsequence. A class is closed under taking patterns. Its basis consists of the minimal permutations outside it. Write $\operatorname{Av}(B)$ for avoidance of the patterns in $B$.
+
+An extended machine \cite[Problem 5.13]{V} reads $1,\ldots,n$ in order. It can bypass the next input directly to output, insert it anywhere in a holding list provided the list stays in a specified class $\mathcal C$, or output and remove one of the first $s$ held entries. Both initial and final lists are empty. Deleting entries throughout a history preserves legality, since the remaining lists are patterns and removal positions can only decrease. Write $G(\mathcal C,s)$ for the resulting output class.
+
+Let $\mathcal C_r$ consist of the lists in which each entry has fewer than $r$ smaller predecessors. This bounds the insertion position of each new maximum by $r$, counting from one. For a nonempty permutation put
+\[
+ w(\pi)=1+\max_i(\pi_i-i).
+\]
+The width is at most $|\pi|$, with equality precisely when the first entry is the maximum.
+
+
+Columbus Labs \cite{CL,CW} showed that the basis of $G(\mathcal C_r,s)$ can be infinite, but has width at most $2\max(r,s)+1$. For a finitely based subclass of $\mathcal C_r$, boundedness of basis width is decidable by \cite[Theorem 2]{S}. Does boundedness still always hold? The following example answers this question.
+
+\begin{theorem}\label{unbounded}
+There is a fixed finitely based proper subclass $\mathcal C$ of $\mathcal C_7$ for which the basis of $G(\mathcal C,2)$ contains arbitrarily long permutations beginning with their maximum. More generally, for each $s\ge2$ some finitely based proper subclass $\mathcal D_s$ of $\mathcal C_{4s}$ gives arbitrarily long basis elements of $G(\mathcal D_s,s)$ beginning with their maximum.
+\end{theorem}
+The rank-seven example uses tests of size at most twenty. We use oscillations and inflations as in Vatter \cite{Small} and Albert, Brignall and Vatter \cite[Proposition 2.1]{ABV}. Endpoint conditions also occur in Brignall's work on wreath products \cite[Theorem 6.1]{Br}. Here overlapping local tests force a common choice of block type along a path despite the freedom to remove the second entry. Related forced chains occur for compositions of adjacent swaps \cite[Proposition 11]{Swap} and for priority queues \cite[Theorem 3]{Queue}. The former use layers of disjoint adjacent swaps, while a second removal here may skip the same held entry repeatedly. The latter use removal by value. The conclusion here concerns width. It gives no obstruction to rationality of the basis series by itself.
+
+At the other extreme consider the Fibonacci container $\mathcal F=\operatorname{Av}(123,132,213)$. Albert, Homberger, Pantone, Shar and Vatter \cite[Theorem 1.1 and Section 3]{AH} treat the leftmost case $s=1$. A particular minimal exclusion at $s=2$ appears in \cite[Proposition 5]{S}. We give the full basis for general $s$.
+\begin{theorem}\label{finite}
+For $s\ge2$ the basis of $G(\mathcal F,s)$ consists of the four families in Section~5. Its lengths are precisely the integers from $s+3$ to $2s+2$. The maximum width at length $n$ is $s+3$ if $n=s+3$ and $n-2$ otherwise. In particular the overall maximum is $\max(s+3,2s)$.
+\end{theorem}
+For $s=2$ the eight basis elements of $G(\mathcal C_2,2)$ all reappear among our twelve. To see the overlap, invert the patterns of Atkinson \cite[Theorem 4.1]{Atk} as listed in \cite[Theorem 5.9]{V}. This gives $51234,51243,52134,52143$ and the four length-six members of B2 and C. The program accompanying \cite{S} already computes the exclusions through length six. We prove completeness and give the uniform classification in $s$.
+
+Section~6 counts the basis at each length. For instance, with $s=4$ the four counts in order of increasing length are $144,96,96,144$.
+
+
+\section{A container defined by small connected patterns}
+Join entries of a permutation by an edge when they form an increasing pair. Taking a pattern gives the induced graph. For even $k\ge4$ take the first $k$ terms of
+\[
+ 4,1,6,3,8,5,10,7,\ldots
+\]
+and replace the $i$th smallest term by $k+1-i$. Call the resulting permutation $P_k$. Its graph is a path visiting positions $2,1,4,3,6,5,\ldots,k,k-1$ in order. Indeed in the original sequence the entry at $2i-1$ inverts just the entries at $2i$ and, when present, $2i+2$.
+
+Inflation replaces each entry by a block occupying consecutive positions and values, with blocks ordered as the original entries. A template of color $c\in\{0,1\}$ inflates all odd positions of $P_k$ by $21$ and all even positions by $T_c$, where
+\[
+ T_0=24531,\qquad T_1=54123 .
+\]
+Thus all cross edges between two blocks are present if the corresponding path vertices are adjacent, and none otherwise.
+
+Define $\mathcal C$ by forbidding all permutations of length at most twenty with connected graph that occur in no template. To perform this finite test it suffices to use the two templates with $k=22$. Indeed the occupied path vertices of a connected pattern form a consecutive segment of length at most twenty. Position and value comparisons along such a segment depend only on its length and the parity of its starting index, by the displayed sequence. Both starting parities are available at $k=22$.
+
+In an odd block there is no smaller predecessor. In an even block at most four smaller predecessors are outside the block and at most two are inside it. A violation of the rank-seven bound would be witnessed by a connected pattern on eight entries, the violating entry and seven smaller predecessors. Thus $\mathcal C\subseteq\mathcal C_7$. The containment is proper. The permutation $1,12,11,\ldots,2$ belongs to $\mathcal C_7$ and has a vertex of degree eleven. Every template has maximum degree at most ten, since a vertex of an odd block has at most ten neighbors, and one of an even block at most eight.
+
+
+\begin{lemma}\label{block}
+Set $A=24315$, $B=51234$ and $I=45213$. From $T_0$ one can emit $A,I$ and from $T_1$ one can emit $B,I$, using first or second removals. No four-entry pattern of $T_1$ can emit a four-entry pattern of $A$. No four-entry pattern of $T_0$ can emit a four-entry pattern of $B$.
+\end{lemma}
+\begin{proof}
+In the given order the one-based removal words are $11221,22121,12221,21211$. Deleting one entry and standardizing gives the following sets.
+\[
+\begin{aligned}
+ T_0 &: 1342,\ 2341,\ 2431,\ 3421, & T_1 &: 4123,\ 4312,\\
+ A &: 1324,\ 2314,\ 2431,\ 3214, & B &: 1234,\ 4123.
+\end{aligned}
+\]
+Neither pattern of $T_1$ can start its output with $2$. To emit $4$ last it has to emit all the others in held order, giving $1234$ or $3124$. This excludes the $A$ row. From a pattern of $T_0$ one cannot emit $1234$, since either $1$ or $2$ would need to skip two entries. Starting with $4$ requires $2431$ or $3421$, and then $1$ is too deep.
+\end{proof}
+
+\section{Propagating the block choice}
+Take even $k\ge6$. Omit position $k-1$ of $P_k$, the last vertex in path order. In the remaining skeleton use block $21$ at each odd position, $A$ at position two, $B$ at position $k$, and $I$ at every other even position. Position numbers always refer to the original skeleton. Prepend a new maximum to this inflation and call the output $Q_k$.
+
+\begin{proof}[Proof of the rank-seven assertion in Theorem~\ref{unbounded}]
+First suppose the machine could produce $Q_k$. Immediately after emitting the maximum, the remaining entries are all held in some list $H\in\mathcal C$. Each entry of $H$ has at most one later-output entry to its left, since those entries will still be there at its removal.
+
+Discard at most one point of each block to restore the prescribed block order in $H$. Indeed, for each block after the first, find in the original $H$ the rightmost entry from any earlier output block. At most one entry of the current block precedes that point. Discard it if present. We now retain at least one point of every odd block and at least four of every even block. Deleting the discarded tokens throughout the removals shows that the retained part of each block can emit its prescribed subword.
+
+
+Take any four consecutive vertices in path order. Their retained points have connected graph and there are at most twenty of them. They therefore embed in a single template. Choose one representative per vertex. Their graph is a four-vertex path. They occupy four distinct template blocks. Indeed two or three representatives in the same block would have identical neighbors outside their subset, impossible for any such subset of the path. All four in one block is impossible too. The only permutations of length four with this graph are $2413,3142$ by direct inspection, and neither occurs in the rows for $T_0,T_1$ in Lemma~\ref{block}.
+
+Keep this embedding fixed and change one representative at a time. Its template vertex is forced by the other three. An internal vertex is the unique common neighbor of its two path neighbors. An endpoint takes the unused neighbor of the adjoining vertex. Thus each retained block lies in a single template block. In particular every retained even block lies in a block of size five. The two sets of four-entry patterns for $T_0,T_1$ are disjoint, so this block determines its color.
+
+Consecutive windows share three vertices, including an even block. Their colors must agree along the entire path. The retained $A$ forces color zero and the retained $B$ forces color one by Lemma~\ref{block}, restricting a five-entry match to four entries if necessary. This contradiction proves that $Q_k$ is excluded.
+
+Deleting any whole block makes the word feasible. Each remaining component of the path has at most one endpoint constraint. Choose color zero for a component containing $A$, one for a component containing $B$, and either otherwise. Install the corresponding template blocks in skeleton position order. The resulting list is legal because a connected test stays inside one monochromatic component. It can be built in increasing input order since every intermediate list is a pattern of it. Bypass the maximum and apply Lemma~\ref{block} block by block.
+
+Deleting the initial maximum also suffices. Among the remaining blocks, only positions two and four have values above those of position one, by the two original terms below $4$. Read through the largest value of position one, installing the available blocks in color one. Emit the $21$ at position one. Read the remaining input, inserting block four in color one and block two in color zero. Block two is isolated since its only neighbor was block one. The same connected tests and removals now work.
+
+Finally any minimal exclusion in $Q_k$ must keep the initial maximum and meet all $k-1$ blocks. It therefore has width equal to its length, which is at least $k$.
+\end{proof}
+
+
+\begin{proof}[Extension to all removal bounds]
+Fix $s\ge2$ and put $b=3s-1$. Use the same path, with odd blocks decreasing of length $s$. The even blocks have length $b$. Write $L,H$ for the lowest and highest $s-1$ values in a block, and $J$ for the remaining $s+1$ values. Define the two templates on an even block by
+\[
+ T_0=L^{\downarrow}(J\cup H)^{\downarrow},\qquad
+ T_1=H^{\downarrow}(L\cup J)^{\uparrow},
+\]
+where arrows prescribe decreasing and increasing order. Use the decreasing word for $A$ and the increasing word for $B$. Take $I$ to be $L^{\uparrow}$ followed by $H^{\downarrow}$, then the second smallest member of $J$ and the rest of $J$ in increasing order.
+
+From $T_0$ we can emit $A$ by skipping the first $s-1$ entries until only they remain. Likewise $T_1$ can emit $B$, since its final $s-1$ remaining entries can be removed in any order. For $I$, both lists can emit $L^{\uparrow}$ and then $H^{\downarrow}$, skipping at most $s-1$ entries each time. In the remaining list the second smallest member has rank $s$ or $2$. After it leaves at most $s$ entries remain.
+
+Use connected forbidden tests through length $4b$, with the same two possible starting parities for path segments. Odd blocks have no smaller predecessors. An entry in an even block has at most $2s$ smaller predecessors outside its block and at most $2s-1$ inside. A violation of the bound $4s-1$ has a connected witness of length $4s+1\le4b$. The resulting container is proper in $\mathcal C_{4s}$, since a minimum followed by $6s-1$ decreasing entries gives a star of degree $6s-1$ while the maximum template degree is at most $2b=6s-2$.
+
+In restoring the prescribed block order, discard at most $s-1$ points per block by the same rightmost-entry argument. At least one point survives in each odd block and at least $2s$ in each even block. The four-vertex argument still applies. Neither template block contains an induced path on four vertices, since the first graph is complete bipartite and the second a clique with isolated vertices. A retained even block must fit in an even template block by size. After at most $s-1$ deletions the first template still has a decreasing subsequence of length $s+1$ and the second an increasing one of that length. The two types cannot agree, since the first template has no increasing triple. Neither can emit the opposite monotone endpoint after such deletions. Reversing the order on a monotone subsequence of length $s+1$ would require skipping at least $s$ entries at its first removal. This again forces contradictory colors.
+
+The two feasibility arguments are unchanged. After deleting a whole block we use a single color in each component. After deleting the prefixed maximum we emit the first decreasing block before reading the two remaining blocks at positions two and four. Thus a minimal exclusion still contains its maximum first and meets every block.
+\end{proof}
+
+
+\section{The forced pairs in a Fibonacci list}
+Fix $s\ge2$. The lists in $\mathcal F$ are decreasing orders with disjoint adjacent pairs reversed. Indeed the maximum is first or second by avoidance of $123,213$. When second it must follow the second largest entry by avoidance of $132$. Conversely prepending a maximum or an increasing pair of the two largest values to such a list preserves avoidance.
+
+Normalize a history as in \cite[Lemma 3]{S}. A record, meaning a left-to-right maximum, bypasses. Before outputting it insert the intervening unread smaller values in order. A nonrecord is removed at its output turn. This normalization is possible because pushes made beyond the next required output can be postponed until after it. The requested removal can only move towards the front, and replaying the pushes with that token absent visits restrictions of the original lists.
+
+At a nonrecord $x$, let $L(x)$ be the set of larger tokens held when $x$ is to leave. Thus these are the later outputs larger than $x$ and smaller than the last record before $x$. If $|L(x)|=s$ call $x$ forced and write $x\to y$ for its request, with $y=\min L(x)$.
+
+\begin{lemma}\label{criterion}
+An output is feasible exactly when none of the following failures occurs.
+\begin{itemize}
+\item An excess, meaning $|L(x)|>s$.
+\item An intervening value. For $x\to y$ some $x<w<y$ is held at insertion of $y$.
+\item A conflict. There are requests $x\to y$ and $y\to z$, with $z$ inserted before $x$ leaves.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+A reversal can improve the removal position by at most one. With $s$ larger held entries the token must precede its next larger held neighbor. This requires inserting $y$ immediately after the current maximum $x$, which has to be first. An intervening value prevents this. In a conflict, $y$ must be paired with $x$ when it is needed at the front to receive $z$.
+
+Conversely, make exactly the requested reversals, inserting every other token at the front. For a request $x\to y$, the largest old held value at insertion of $y$ is $x$. There cannot be two requests for the same partner since the larger requester would intervene. The token $x$ cannot still be paired with a smaller requester by the conflict test. Thus $x$ is first. Each pair persists until its smaller member leaves. No removal is worsened, and each required improvement takes place.
+\end{proof}
+
+Deleting entries from an output can only shrink the sets of larger held tokens for surviving nonrecords. Indeed a prefix maximum cannot increase on restriction, and a record remains a record. Comparisons here are in the original values. Thus in the absence of excess, a surviving request is unchanged. An intervening token at insertion of $y$ must leave after a record larger than $y$ has been output. This order relation, like the arrival of $z$ before $x$ leaves, can only be lost under deletion. In particular when there was no excess, deletion creates no new failures.
+
+
+\section{The complete basis}
+The following lists specify words in position order. Every letter appears once. A free order on a set means all permutations of that set. In the first three families the final word $Y$ is a free order on all unused values in $\{1,\ldots,n\}$.
+\begin{itemize}
+\item Family A has $n=s+3$ and word $n,1,Y$.
+\item Family B1 has $n=s+3$ and word $n,2,1,Y$.
+\item Family B2 has $n=s+4$ and word $M,2,n,1,Y$ with $4\le M\le s+2$.
+\end{itemize}
+
+For family C choose $1\le t\le s-1$, put $n=2s+3-t$ and $M=s+2$, and take
+\begin{equation}\label{form}
+ M,\ 1,\ U,\ n,\ V,\ 2,\ R .
+\end{equation}
+Together $U,V$ use $s-1-t$ distinct members of $\{4,\ldots,s+1\}$. The remaining $s$ entries form $R$, in any order. For each $v$ in $V$ count its larger entries to the right. Require at most $s$. In case of equality, $v+1$ must be to its right and must not itself be forced. This last condition uses only the final word, since after $n$ the larger entries to the right constitute $L(v)$.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+An excess is witnessed by $x$, the last record before it, and $s+1$ members of $L(x)$. This gives A. Every shorter word is feasible since a request needs at least $s+2$ entries and each failure needs more. In particular a conflict needs an additional record before the second requester leaves, as shown below.
+
+For an intervening value $w$ in a request $x\to y$, keep $x,w,L(x)$ and the last records before $w$ and $x$ leave. We have $w$ before $x$ since $w<y$ precludes $w\in L(x)$. The earlier record exceeds $y$, so the failure persists. A single record gives B1. With two records the later one is unnecessary if every member of $L(x)$ lies below the earlier record. Otherwise the earlier record lies strictly between the smallest and largest members of $L(x)$, giving B2.
+
+
+A and B1 fail their indicated tests, so both are minimal. A word of B2 has exactly one request, $1\to3$, obstructed by $2$. The value $2$ sees fewer than $s$ larger held entries because some member of $Y$ exceeds $M$. Removing a member of $Y$ or the later record destroys the request. Removing the earlier record makes $2$ bypass, and removing either $1$ or $2$ eliminates the obstruction. Hence B2 is minimal too.
+
+Now suppose a basis element has neither excess nor an intervening failure. It has a conflict $x\to y\to z$. Keep $x,L(x),L(y)$ and the last records before the removals of $x,y$. The two records are distinct, since with one record $L(y)$ would lie in $L(x)\setminus\{y\}$. These entries retain both requests and the early arrival of $z$, so by minimality they form the whole word. We have $z\in L(x)\cap L(y)$, and thus the size $t$ of this intersection is between one and $s-1$.
+
+The first record lies above $x$ and $L(x)$. The members of $L(y)$ outside the intersection are above this record and below the second one. Thus the records are $s+2$ and $n$, where $n=2s+3-t$. We have $x=1$ and $y=2$. Also $z=3$, since any value between $y$ and $z$ would be held at insertion of $z$, before the first record bypasses. Members of $L(x)$ other than $y$ and the common members must leave between $x$ and $y$. This gives \eqref{form}.
+
+A forced $v$ in $V$ has at least one larger later value below $M$ since only $s-t$ members of $R$ exceed $M$. Its partner must be $v+1$, since any skipped intermediate value would have been present when the partner was inserted before $M$. If the partner were forced too, its own partner would have arrived before $v$ left. This would give a conflict surviving deletion of $1$, impossible. This proves the requirements on $V$.
+
+
+Conversely, in \eqref{form} the requests $1\to2$ and $2\to3$ conflict. Entries of $U$ see fewer than $s$ larger held entries, as do entries of $R$. The stated rule makes every other request free of both failures. Removing $M$ makes $1$ a record, while removing $n$ deprives $2$ of the $s-t$ larger entries above $M$. Deleting any nonrecord removes a requester or makes one of the two required sets lose a member. Thus the sole conflict disappears under any deletion, proving minimality.
+
+The four families are disjoint. The first two have width $s+3$, and B2 has width $n-2$. In C the first entry is at most $n-2$, the second is $1$ and the rest give width at most $n-2$. Take $U$ empty and $V$ decreasing to attain equality for each $t$. Indeed each member of $V$ then has at most $s-1$ larger entries to its right since $3$ lies in $R$. The second record is in position three.
+\end{proof}
+
+\section{Counting the basis}
+Families A and B1 contribute $(s+1)!+s!$ at length $s+3$. Family B2 contributes $(s-1)s!$ at length $s+4$. For family C the following recurrence uses only the positions of consecutive values.
+
+\begin{proposition}\label{recurrence}
+For fixed $s,t$ as in \eqref{form}, start with weight one at $(v,d,f)=(0,t,0)$. At each of $s-2$ steps use the following transitions, multiplying weights and adding contributions at equal target states.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Choice & Condition & Target & Multiplier\\
+\midrule
+$U$ & always & $(v,d,0)$ & $1$\\
+$R$ & $d>1$ & $(v,d-1,1)$ & $1$\\
+$V$, unforced & always & $(v+1,d,1)$ & $\min(v+1,d)$\\
+$V$, forced & $v\ge d$, $f=1$ & $(v+1,d,0)$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each final state with $d=1$, multiply its weight by $(s-1-t-v)!\,s!$. The sum of these contributions counts family C at length $2s+3-t$.
+\end{proposition}
+
+\begin{proof}
+Process the values from $s+1$ down to $4$. Assign each to $U,V$ or $R$, choosing the insertion position within the partial $V$ immediately. Let $v$ be the current size of $V$, and $d$ be $t$ minus the number already assigned to $R$. Reserve one place among the $t$ for $3$. Set $f=1$ precisely when the previous value was assigned to $R$ or was an unforced insertion in $V$.
+
+If the current value goes into $V$ with $j$ existing members to its right, the number of larger later entries is $j+s-d$, including the $s-t$ large members of $R$. Exactly $\min(v+1,d)$ positions have $j<d$. The unique position with $j=d$, when available, is legal exactly when $f=1$. Indeed the previous value is the integer successor. If it was an unforced insertion into $V$, it has fewer than $d$ entries to its right in the partial $V$ and so belongs to the last $d$. Later steps use smaller values, leaving the counts unchanged. At the end arrange $U$ and $R$ freely, giving the stated factorials. Reading the assignments and the successive restrictions of $V$ recovers all choices.
+\end{proof}
+
+For the longest elements in C, $t=1$. A forced insertion must immediately follow an unforced insertion into $V$ in the processing order. These two choices form a pair. With $j$ such pairs, $b$ remaining unforced insertions and $s-2-2j-b$ choices of $U$, the multinomial count and the two factorials give
+\[
+ s!\sum_{j=0}^{\lfloor(s-2)/2\rfloor}
+ \frac{(s-2-j)!}{j!}\sum_{b=0}^{s-2-2j}\frac1{b!}.
+\]
+At $s=2$ one must also include B2 at this length.
+
+\section*{Checks}
+The Python supplement compares the classification with unrestricted legal histories and computes the recurrence. The Lean supplement checks the two rank-seven five-entry templates, including the four-entry removal obstructions. The interpretation in terms of paths and the unrestricted results are proved on paper.
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{99}
+\bibitem{Swap} M.~H.~Albert, R.~E.~L.~Aldred, M.~D.~Atkinson, H.~P.~van Ditmarsch, C.~C.~Handley, D.~A.~Holton and D.~J.~McCaughan,
+\emph{Compositions of pattern restricted sets of permutations},
+\href{https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p043.pdf}{Australas. J. Combin. 37 (2007)}, 43--56.
+\bibitem{Queue} M.~Albert and M.~D.~Atkinson, \emph{Pattern classes and priority queues}, \href{https://arxiv.org/abs/1202.1542}{arXiv:1202.1542}.
+\bibitem{Atk} M.~D.~Atkinson, \emph{Generalized stack permutations}, \href{https://doi.org/10.1017/S096354839800354X}{Combin. Probab. Comput. 7 (1998)}, 239--246.
+\bibitem{ABV} M.~H.~Albert, R.~Brignall and V.~Vatter, \emph{Large infinite antichains of permutations}, \href{https://arxiv.org/abs/1212.3346v2}{arXiv:1212.3346v2}, 2012.
+\bibitem{AH} M.~H.~Albert, C.~Homberger, J.~Pantone, N.~Shar and V.~Vatter, \emph{Generating permutations with restricted containers}, \href{https://doi.org/10.1016/j.jcta.2018.02.006}{J. Combin. Theory Ser. A 157 (2018)}, 205--232.
+\bibitem{Br} R.~Brignall, \emph{Wreath products of permutation classes}, \href{https://arxiv.org/abs/math/0609788v1}{arXiv:math/0609788v1}, 2006.
+\bibitem{CL} Columbus Labs, \emph{Finite and infinite bases for generalized stacks}, \href{https://github.com/ColumbusLabs/generalized-stack-sorting/blob/45aeb8812237bba2b3f2b25fc0f7e285f8b34497/papers/classification/classification.pdf}{14 October 2026}.
+\bibitem{CW} Columbus Labs, \emph{A global width bound for generalized-stack bases}, \href{https://github.com/ColumbusLabs/generalized-stack-sorting/blob/45aeb8812237bba2b3f2b25fc0f7e285f8b34497/docs/generalized-basis-width.md}{supplement at revision 45aeb88}.
+\bibitem{S} D.~P.~Singh, \emph{Effective bases and enumeration for extended permutation machines}, \href{https://github.com/DevSingh05/math/blob/bf6d5d9e7d8afbde0f7943f8771d9079e0373981/extended-machines/Machines.pdf}{first edition}, 30 December 2026.
+\bibitem{Small} V.~Vatter, \emph{Small permutation classes}, \href{https://arxiv.org/abs/0712.4006v3}{arXiv:0712.4006v3}, 2016.
+\bibitem{V} V.~Vatter, \emph{An assortment of problems in permutation patterns}, \href{https://doi.org/10.46298/dmtcs.17543}{Discrete Math. Theor. Comput. Sci. 28:1 (2026)}, article 10.
+\end{thebibliography}
+\end{document}

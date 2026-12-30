@@ -1,0 +1,613 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Smooth matrix products at every irrational rotation number}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Smooth products at every angle]{Smooth matrix products at every irrational rotation number}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{abstract}
+We exclude another family of zero-entropy models for square-root
+discrepancy on arithmetic progressions. Multiply smooth unitary
+matrices along a circle rotation and read a continuous observation.
+We prove uniform orthogonality to words with a square-root bound,
+allowing polynomial phases, for every irrational rotation number.
+The new case allows arbitrarily large gaps between the logarithms
+of consecutive convergent denominators. A rational approximation
+controls the spectrum through almost half of each gap. Within that
+part, a measure satisfying the progression bounds can only follow
+parts of the spectrum that move very little with the starting point.
+A strict entropy deficit on the remaining scales then suffices.
+We also treat higher dimensional rotations admitting exceptionally
+accurate simultaneous approximation.
+\end{abstract}
+\maketitle
+
+\section{The sign test}
+
+Write $\T=\R/\Z$, $e(t)=\exp(2\pi i t)$ and $\dist t$ for the distance
+to an integer. Logarithms and entropies use base two. Take any
+irrational $\alpha$, any closed subgroup $G\subseteq U(r)$ and a
+table $A:\T\to G$ whose matrix entries are $C^\infty$. Put
+\[
+                 T(x,g)=(x+\alpha,A(x)g).
+\]
+Let $\mathcal W_N(C)$ consist of complex words $a$ of length $N$ with
+$|a_i|\le1$ and
+\[
+             \left|\sum_{j<l}a_{s+jd}\right|\le C\sqrt d
+\]
+on all internal progressions, where $d,l\ge1$ and indices start
+at zero.
+
+\begin{theorem}\label{main}
+For every continuous complex observation $b$ on $\T\times G$,
+every $C\ge1$ and every nonnegative integer $k$ we have
+\[
+ \lim_{N\to\infty}
+ \sup_{\substack{\omega\in\T\times G,\ a\in\mathcal W_N(C)\\
+              P\in\R[t],\ \deg P\le k}}
+       \frac1N\left|\sum_{j<N}a_j b(T^j\omega)e(P(j))\right|=0 .
+\]
+The same holds for bounded Borel $b$ with discontinuity set null
+for every invariant probability. For any fixed invariant
+probability and bounded measurable $b$, the conclusion holds
+at almost every $\omega$ without the supremum over $\omega$.
+\end{theorem}
+
+In particular if the signs $x_j$ are the signs of a continuous
+real observation with positive lower average absolute value
+along the orbit, then
+\[
+             \limsup_{d\to\infty} D_x(d)/\sqrt d=\infty,\qquad
+ D_x(d)=\sup_{s\ge0,\, l\ge1}\left|\sum_{j<l}x_{s+jd}\right|.
+\]
+Indeed a bound for all large steps extends to all steps by
+splitting progressions into a fixed number of subprogressions.
+Using $a_j=x_j$ would contradict Theorem~\ref{main}. Ties at zero
+may be broken arbitrarily. The same discrepancy conclusion
+holds for any sign coding with the stated discontinuity condition
+and for almost every path of any fixed measurable sign coding.
+All progressions here have a single unchanged step. The unrestricted
+two-colour problem remains open.
+
+The earlier proof \cite{mat} allows merely absolutely continuous
+entries but uses a restriction on the rotation number in the
+zero-degree part of the argument. We retain its analysis of short
+gaps and handle long gaps using smoothness. The argument needs
+no rate of convergence in the mean ergodic theorem, and the entries
+need not be analytic.
+
+\section{A spectral formulation}
+
+For $\theta$ irrational consider the unitary on square-integrable
+complex rows over the circle with Haar probability
+\[
+                         Vb(x)=b(x+\theta)A(x).
+\]
+In this formulation $A$ is any smooth $U(r)$-valued table.
+Write $\mu_b$ for the spectral probability of a unit row $b$,
+so $\int e(nt)\,d\mu_b(t)=\langle V^n b,b\rangle$ with the
+inner product linear in the first variable.
+
+\begin{theorem}\label{spec}
+Every $\mu_b$ is mutually singular to every probability $\nu$
+satisfying
+\begin{equation}\label{inv}
+          \int \dist{dt}^{-2}\,d\nu(t)\le B d\qquad(d\ge1)
+\end{equation}
+with $B<\infty$.
+\end{theorem}
+
+For Theorem~\ref{main} this is the precise singularity needed
+in \cite[Section 6]{mat}. To recall the reduction, in an ergodic
+joining take a bounded coordinate $f$ subject to the progression
+cap and write $U$ for composition with the shift. Its spectral
+measure for $U^L$, for each fixed $L\ge1$, satisfies \eqref{inv}
+up to normalization, by averaging the squared geometric sums
+over lengths and applying Fatou. If a bounded column $v$ satisfies
+$U^Lv=B_0(x)v$ with $x$ rotating by $\alpha$ under $U$ and
+$B_0$ smooth unitary, then $b\mapsto b(x)v$ is a bounded
+intertwiner from the row operator at $\theta=L\alpha$ to $U^L$.
+Theorem~\ref{spec} gives orthogonality to $f$. All the matrices
+in the polynomial-phase reduction of \cite[Section 6]{mat}
+are obtained by products, tensor products, conjugation,
+translations and multiplication by smooth circle characters,
+so they remain smooth. The nonresonant phase case there gives
+Lebesgue spectrum directly. The same passage by empirical limits,
+followed by approximation of a fixed measurable observation,
+proves all three claims. We do not use a second observer.
+
+Suppose Theorem~\ref{spec} fails. A nonzero common part may be
+normalized to satisfy \eqref{inv} with a larger $B$. Via the
+spectral theorem a probability absolutely continuous with respect
+to a row spectral probability is itself the spectral probability
+of a unit row in the same cyclic subspace, by applying the square
+root of the density to the vector.
+
+Write $H_j(\nu)$ for the entropy of the half-open dyadic
+partition of depth $j$. By \cite[Section 2]{mat}, \eqref{inv}
+implies for some fixed positive $h_0,\delta_0$ with $h_0$ integral
+\begin{equation}\label{deficit}
+ H_j(\nu)\ge j/2-O_B(1),\qquad
+ H_{j+h_0}(\nu)-H_j(\nu)\le h_0-\delta_0
+                         \qquad(j\ge0).
+\end{equation}
+The lower bound follows from $\nu(I)\ll_B\sqrt{|I|}$,
+by Dirichlet approximation. The upper bound follows by
+comparing the conditional masses of the descendants with the
+uniform subdivision, using the lattice estimate recalled below.
+
+Use the finite orthogonal splitting of the row space by the
+eigenvalues of the limiting logarithmic derivative in
+\cite[Sections 3--4]{mat}. Every nonzero mode has spectral
+entropy rate one for every irrational angle, which precludes
+a common part by \eqref{deficit}. It suffices, therefore, to
+exclude a unit row in the zero mode satisfying \eqref{inv}.
+Fix such a row $b$ and write $\mu=\mu_b$.
+
+\section{A sparse set inside every coarse cell}
+
+We record the uniform form of the concentration needed to test
+rational matrix products.
+
+\begin{lemma}\label{sparse}
+Given $\epsilon>0$ there is $c>0$ such that for every depth
+$s\ge0$ and every sufficiently large integer $D$ there is a
+union $E$ of depth-$(s+D)$ dyadic cells with $\mu(E)>1-\epsilon$.
+Inside each depth-$s$ cell $E$ occupies a fraction at most
+$2^{-cD}$ of the length.
+\end{lemma}
+\begin{proof}
+Let $U_j=2^{j/2}$ and fix $0<\rho<1/16$. Write
+\[
+ B_j=\{t:\exists\,1\le d<\rho U_j,\quad
+                                \dist{dt}<\rho/U_j\}.
+\]
+By \eqref{inv} and summation, $\mu(B_j)\ll B\rho^4$.
+We use the two dyadic subdivision lemmas of
+\cite[Section 3]{returns}. They state that in every depth-$s$
+cell all but an exponentially small fraction of its depth-$(s+D)$
+descendants are contained in at least $c_1\rho^2D$ of the
+$B_j$ with $s\le j\le s+D$, where $c_1>0$ is absolute and
+the exponential rate can depend on $\rho$. These lemmas are
+about intervals with Lebesgue measure, independent of the
+choice of $\mu$. Take for $E$ the union of the exceptional
+descendants in all cells. Its complement costs $O(B\rho^2)$
+in $\mu$ by counting visits. Choose $\rho$ sufficiently small.
+\end{proof}
+
+\section{A rational orbit and its spectral weights}
+
+Let $p/q$ be a convergent of $\theta$, with next denominator $q'$.
+Put $R=q'/q$, fix $0<\gamma<1/2$ and take
+\[
+                    M=\lfloor R^\gamma\rfloor,\qquad N=qM.
+\]
+In the next three sections all limits are as $R\to\infty$
+with $q$ sufficiently large. Replace the rotation angle in $V$
+by $p/q$ to get $V_0$ and denote the spectral probability for a
+unit row $b_0$ of class $C^1$ under $V_0$ by $\mu^0$.
+For any fixed $\epsilon>0$ take $\|b-b_0\|_2<\epsilon$.
+If $\mathcal F_N$ is the Fej\'er probability kernel of order $N$,
+then
+\begin{equation}\label{close}
+ \|\mu*\mathcal F_N-\mu^0*\mathcal F_N\|_1
+                                \le 2\epsilon+o(1).
+\end{equation}
+In fact the density of the first convolution is
+$\|N^{-1/2}\sum_{j<N}e(-jt)V^jb\|_2^2$ with $t$ the spectral
+variable. For $j<N$, comparison of the starting rows and then
+telescoping the unitary products gives
+\[
+ \|V^j b-V_0^j b_0\|_2
+  \le \epsilon+O_{A,b_0}((j+j^2)|\theta-p/q|)
+  \le \epsilon+O_{A,b_0}(M^2/R).
+\]
+Parseval followed by Cauchy--Schwarz proves \eqref{close}.
+
+Use a uniform variable $u\in[0,1]$ to index the rational orbits
+with starting point $u/q$. On the $q$ positions of this orbit,
+using normalized counting measure, the row $b_0$ restricts to
+the vector $b_u=(b_0((u+jp)/q))_{0\le j<q}$. Let $V_u$ be the
+unitary on these rows, and $\lambda_u$ the spectral measure of
+$b_u$, of mass $\|b_u\|_2^2$. Then
+$\mu^0=\int_0^1\lambda_u\,du$, since the $q$ intervals are
+traversed once. The possible frequencies $t$ in $\lambda_u$
+satisfy
+\begin{equation}\label{root}
+              e(qt)\in\operatorname{spec} C_q(u),
+   \qquad C_q(u)=A((u+(q-1)p)/q)\cdots A(u/q).
+\end{equation}
+Indeed $V_u^q$ acts by cyclically permuted products,
+conjugate to $C_q(u)$.
+
+For the intervals $I_k=[k/q,(k+1)/q)$ there are numbers
+$w_k\ge0$ such that
+\begin{equation}\label{weights}
+           \lambda_u(I_k)\le w_k\quad\text{for all }u,\qquad
+           \sum_{k=0}^{q-1}w_k\ll_{A,b_0}1.
+\end{equation}
+The uniformity in $u$ is important. To prove it, use
+\[
+    G(u,t)=\left\|q^{-1/2}\sum_{j<q}e(-jt)V_u^j b_u\right\|_2^2.
+\]
+The Fej\'er kernel of order $q$ is at least $4q/\pi^2$ at
+distances at most $1/(2q)$. Thus $w_k$ can be taken to be
+$\pi^2/(4q)$ times the supremum of $G$ over $[0,1]\times I_k$,
+by evaluating at the midpoint. Differentiation in $u$ of
+$V_u^jb_u$ costs $O_{A,b_0}((j+1)/q)$ in norm by the product
+rule. Differentiation in $t$ of its phase costs $O(q)$.
+Parseval and the product rule for the squared norm now give
+\[
+ \|G\|_1+\|G_u\|_1+q^{-1}\|G_t\|_1+q^{-1}\|G_{ut}\|_1\ll_{A,b_0}1
+\]
+with integration over $u,t$. For example in the mixed derivative
+each inner product is a product of two square-integrable factors
+with at most one $t$ derivative in total. Applying the fundamental
+theorem of calculus and averaging a basepoint, first in $u$ and
+then in $t$, bounds the sum of the suprema divided by $q$ by the
+left side. This proves \eqref{weights}.
+
+\section{Small pieces of the eigenvalue curves}
+
+We work with either $P(t)=\cos(2\pi t)$ or $P(t)=\sin(2\pi t)$.
+Use each on the finitely many arcs where $|P'|\ge1$,
+splitting the arcs into intervals in $[0,1]$. These choices
+cover the circle. On each interval the inverse has Lipschitz
+constant at most one. For the cosine and sine respectively,
+$P(qt)$ in \eqref{root} is an eigenvalue of
+\[
+       (C_q+C_q^*)/2,\qquad (C_q-C_q^*)/(2i).
+\]
+The Hermitian matrices here have all their derivatives in $u$
+bounded independently of $q$. In an $h$th derivative of the
+product, $q^h$ ordered choices of factors pay a total scale
+$q^{-h}$ and all untouched factors are unitary.
+
+Fix any $\kappa>0$. Partition $[0,1]$ into $\lceil M^\kappa\rceil$
+equal intervals. On each replace either Hermitian matrix by its
+Taylor polynomial of fixed degree $p_0$ with
+$\kappa(p_0+1)>4$. The operator norm error is $O(M^{-4})$ by
+the derivative bounds. Each eigenvalue lies within $M^{-3}$ of
+one of the approximating eigenvalues for large $M$, by applying
+the approximate matrix to a unit eigenvector and using its
+orthogonal diagonalization. Thus, outside finitely many $u$,
+each possible $t$ in $I_k$ has
+\begin{equation}\label{graph}
+      |P(qt-k)-g(u)|\le M^{-3}
+\end{equation}
+on a suitable interval of invertibility for $P$, where $g$
+is a real root of a polynomial in $(u,z)$ of bounded degree
+depending only on $r,p_0$.
+
+Here is a precise subdivision fact. For $0<\tau<1/2$ set
+$\Delta=M^{-1+\tau}$. The roots needed for the two matrices
+can be covered by $O_{r,p_0}(M^\kappa\log(2M))$ real graphs
+$g$ on intervals of $u$, each of one of the following types:
+\begin{enumerate}
+\item $|g'|\le\Delta$,
+\item $L\le |g'|\le 2L$ for some $\Delta\le L\le1$,
+\item $|g'|\ge1$.
+\end{enumerate}
+The finite exceptional sets of parameters have zero measure.
+To see this, factor each characteristic polynomial over the real
+polynomial ring and treat distinct irreducible factors $Q(u,z)$
+of positive $z$-degree. Remove the zeros of the leading coefficient
+and of the nonzero resultant of $Q$ with $Q_z$ in $z$. On each
+remaining interval the real roots can be ordered and are smooth
+by the implicit function theorem. A derivative level $g'=a$ is
+detected by the resultant of $Q$ with $Q_u+aQ_z$. This polynomial
+is nonzero unless $Q_u+aQ_z$ is identically zero, since the latter
+has smaller total degree than $Q$. In that exceptional case each
+branch has constant derivative $a$. All nonzero resultants have
+degree bounded in terms of the original degree by their determinant
+formula. Cutting at the levels $\pm1$ and $\pm 2^j\Delta$ up to
+one proves the count. Factors independent of $z$ only add
+finitely many exceptional parameters.
+
+\section{Concentration across a large gap}
+
+For the actual row $b$ under the irrational rotation and
+$H_j=H_j(\mu)$, we claim for $j=\lfloor\log q\rfloor$ and
+$h=\lfloor\log M\rfloor$ that
+\begin{equation}\label{large}
+                         H_{j+h}-H_j=o(h)
+                   \quad\text{as }R\to\infty .
+\end{equation}
+We emphasize that the row measure is assumed to satisfy
+\eqref{inv}. There is no assumption on its rate of convergence
+to a spectral limit.
+
+Take $\epsilon,\tau>0$ small, $0<\tau<1/2$, and use
+Lemma~\ref{sparse} with
+\[
+       s=\lceil\log(q/\Delta)\rceil,\qquad
+       D=\lfloor(\tau/2)\log M\rfloor .
+\]
+Let $E^+$ be the neighbourhood of radius $2^{-s-D}$ of the
+resulting $E$, and $E^{++}$ that of twice the radius.
+Any interval of length at least $\Delta/q$ meets $E^{++}$
+in at most $O(2^{-cD})$ times its own length. Indeed cover it
+and its two neighbours of length $2^{-s}$ at the ends by
+depth-$s$ cells, then count the selected descendants with at
+most a fixed factor for enlargement. Also
+$N2^{-s-D}\gg M^{\tau/2}$, so the Fej\'er kernel of order
+$N$ gives the complement of this noise radius mass $o(1)$,
+by the bound $O(1/(N\dist{t}^2))$. It follows that
+\[
+              (\mu^0*\mathcal F_N)(E^+)
+                              \ge1-3\epsilon-o(1)
+\]
+by \eqref{close}.
+
+Inactive frequencies, defined by \eqref{graph} using a graph of
+the first type, have $qt$ in a union $\mathcal I$ of
+$O_{r,p_0}(M^\kappa\log(2M))$ arcs of length $O(\Delta)$.
+Indeed each such graph has oscillation at most $\Delta$ and the
+inverse of $P$ on the chosen interval is Lipschitz. Consider the
+remaining frequencies in $E^{++}\cap I_k$.
+For a second-type graph its range has length at most $2L$.
+Thus $t$ varies in an interval of length $O(L/q)$, which we
+enlarge to at least $L/q$ if necessary before testing against
+$E^{++}$. After intersection the image by $P(qt-k)$ has length
+$O(2^{-cD}L)$, since $|P'|\le 2\pi$. Enlarging this image
+by $M^{-3}$ to allow \eqref{graph} preserves the estimate:
+one can first enlarge $E^{++}$ by $O(M^{-3}/q)$, well below
+one fine cell, using the Lipschitz inverse and allowing the two
+outer endpoints separately. We may take $c\le1$.
+The set of parameters $u$ producing these frequencies has
+measure $O(2^{-cD})$, since $g$ is monotone with inverse Lipschitz
+constant at most $1/L$. Exactly the same argument works for the
+third type with $L=1$, using the full interval $I_k$.
+
+Use \eqref{weights} and sum over all graphs and $k$. The mass
+of the remaining frequencies in $E^{++}$ is
+\[
+                O_{A,b_0,r,p_0}(M^\kappa\log(2M)\,2^{-cD})=o(1)
+\]
+on choosing $\kappa<c\tau/4$. This order of choices is possible
+because the constant $c$ in Lemma~\ref{sparse} is independent of
+the polynomial approximation. The smoothed measure of $E^+$
+must therefore come, up to $o(1)$, from the arcs $\mathcal I$.
+Allowing the noise radius and using \eqref{close} once more gives
+\[
+        (\mu*\mathcal F_N)\{t:qt\in\mathcal I^+\}
+                   \ge1-5\epsilon-o(1)
+\]
+where $\mathcal I^+$ enlarges the arcs by $q2^{-s-D}$.
+Pulling back through the noise gives the same estimate for
+$\mu$ with twice this enlargement.
+
+Inside any depth-$j$ cell, the preimage of these arcs meets at
+most $O_{r,p_0}(M^{\kappa+\tau}\log(2M))$ depth-$(j+h)$ cells,
+since $q<2^{j+1}$ and $2^h\le M$. By recording membership in
+that set and then the child,
+\[
+ H_{j+h}-H_j\le 1+(\kappa+\tau+5\epsilon+o(1))h .
+\]
+As $\tau,\epsilon$ are arbitrary this proves \eqref{large}.
+
+\section{Filling in the other scales}
+
+For use outside long gaps we state the short-scale consequence
+of \cite[Sections 5 and 7]{mat} in the required order of
+quantifiers. For each fixed positive integer $B_1$ and each
+$\eta>0$, there is a fixed integer $h_1$ such that
+\begin{equation}\label{short}
+                      H_{j+h_1}-H_j\le\eta h_1
+\end{equation}
+whenever $[2^j,2^{j+B_1}]$ contains a convergent denominator,
+outside a set of $j$ of upper density at most $\eta$.
+
+Indeed take $h_1$ large compared with $B_1$ and
+$\epsilon=2^{-h_1-2}$. The short-arc argument there, for a
+zero-mode row, produces $r$ arcs of radius $\epsilon$ containing
+at least $1-\epsilon$ of the image measure under multiplication
+by that denominator. Its hypotheses are that $j$ is large
+and that there is also a convergent denominator in
+$[2^{j-M_1},2^{j-m_0}]$ with $m_0$ sufficiently large in terms
+of $\epsilon$ and then $M_1>m_0$ fixed. Its entropy estimate is
+$1+\log C_r+B_1+\epsilon h_1$, which gives \eqref{short}.
+The extra failures through $n$ number at most
+\[
+             M_1+1+\frac{(m_0+B_1+1)(n+B_1)}{M_1-m_0}.
+\]
+Indeed the missing interval lies in a gap between consecutive
+log denominators, whose right endpoint belongs to
+$(j-m_0,j+B_1]$. Each such gap has length at least $M_1-m_0$
+and gives at most $m_0+B_1+1$ indices. Taking $M_1$ large
+proves the assertion without any hypothesis on $\theta$.
+
+Write $j_i=\lfloor\log q_i\rfloor$ for the successive
+convergent denominators and $\ell_i=j_{i+1}-j_i$. By
+\eqref{deficit} there are constants $0<\delta<1$ and $C_0$
+such that
+\[
+       H_{a+n}-H_a\le (1-\delta)n+C_0\qquad(a,n\ge0).
+\]
+Indeed use whole blocks of length $h_0$ and one remainder.
+Choose $\gamma<1/2$ sufficiently close to $1/2$ that
+$(1-\delta)(1-\gamma)<1/2$, then fix $\eta>0$ so small that
+$(1-\delta)(1-\gamma)+6\eta<1/2$.
+
+Partition the increments at integer depths from $j_1$ up to
+$j_k-1$ by the intervals $[j_i,j_{i+1})$. In those of length
+$\ell_i\ge B_2$ the initial $h=\lfloor\log\lfloor
+(q_{i+1}/q_i)^\gamma\rfloor\rfloor=\gamma\ell_i+O(1)$
+increments sum to at most $\eta\ell_i$ by \eqref{large}.
+The remaining increments sum to at most
+$(1-\delta)(1-\gamma)\ell_i+O(1+C_0)$.
+Take $B_2$ large enough that the total in each long interval is
+at most $((1-\delta)(1-\gamma)+2\eta)\ell_i$.
+
+Every index of a shorter interval has a convergent denominator
+between $2^j$ and $2^{j+B_2+1}$. Apply \eqref{short} with
+$B_1=B_2+1$. The exceptional indices cost at most
+$(\eta+o(1))j_k$. The other short-interval indices are covered
+greedily: take the first still uncovered such index $j$ and
+cover the $h_1$ consecutive increments beginning there. The
+covering intervals are disjoint, with total length at most
+$j_k+h_1$. Even if they spill into the long intervals, the
+increments are nonnegative, so their entire cost is at most
+$\eta(j_k+h_1)$. Thus
+\[
+            \limsup_{k\to\infty}H_{j_k}/j_k
+                 \le(1-\delta)(1-\gamma)+4\eta<1/2 ,
+\]
+contradicting the first bound of \eqref{deficit}. This proves
+Theorem~\ref{spec} and completes the argument.
+
+\section{Several rotation coordinates}
+
+For higher dimensional tori there is a different conclusion in
+a regime of very accurate simultaneous approximation. We include
+it because approximation of each coordinate separately is
+insufficient here.
+
+\begin{theorem}\label{higher}
+Let $\alpha\in\T^s$ be totally irrational, meaning $j\cdot\alpha$
+is irrational for every nonzero $j\in\Z^s$. Suppose for each $D>0$
+there are arbitrarily large integers $q$ such that
+\[
+                \max_{1\le i\le s}\dist{q\alpha_i}<q^{-D}.
+\]
+Theorem~\ref{main} holds with $\T^s$ in place of $\T$ and a
+smooth table $A$ on $\T^s$.
+\end{theorem}
+
+\begin{proof}
+The phase and empirical-limit reductions are unchanged. In
+\cite[Section 6]{mat} use the characters $e(j\cdot x)$,
+$j\in\Z^s$, and replace the resonance condition by
+$b\beta=p\cdot Q\alpha$ modulo one for some $b\ge1,p\in\Z^s$,
+where $\beta$ is the irrational quadratic coefficient in binomial
+coordinates after passing to multiples of $Q$. In that case
+$b\zeta_1-p\cdot x$ is again invariant under the $Q$th power,
+and on its levels the new matrix has a smooth character multiplier.
+All multiples $\theta=L\alpha$, $L\ge1$, retain the hypothesis
+and have Haar measure as the unique invariant probability.
+Thus it suffices to exclude a unit row $b$ of the unitary
+$Vb(x)=b(x+\theta)A(x)$ whose spectrum $\mu$ obeys \eqref{inv}.
+
+Take approximations $p/q$ of $\theta$, with $q\to\infty$,
+$\|\theta-p/q\|_\infty<q^{-D}$ and $D\to\infty$. Take
+$M=\lfloor q^{D/4}\rfloor$, $N=qM$. Then $q=M^{o(1)}$ and
+$N^2\|\theta-p/q\|_\infty=o(1)$. Therefore \eqref{close}
+holds for any fixed smooth unit row $b_0$ within $\epsilon$
+of $b$. As before use the rational spectral measure $\mu^0$
+for $b_0$. In this proof we index rational orbits by a uniform
+$x\in\T^s$ on the full torus, allowing repeated orbits, with
+positions $x+jp/q$ for $0\le j<q$. This works even if some
+coordinates of $p$ have common divisors with $q$. We again
+have $\mu^0=\int\lambda_x\,dx$, and the possible frequencies
+in $\lambda_x$ obey \eqref{root} with
+$C_q(x)=A(x+(q-1)p/q)\cdots A(x)$. Now use just the crude bound
+$\lambda_x(\T)\le B_0=\|b_0\|_\infty^2$.
+
+Take the probability law $dx\,d\lambda_x(t)$ on $\T^s\times\T$.
+Let $Y$ record the depth-$h$ cell of $t$, where
+$h=\lfloor\log N\rfloor$. We have
+\begin{equation}\label{slice}
+                H(Y)\le\sum_{i=1}^s H(Y\mid x_{\ne i})
+                                      +s\log B_0 .
+\end{equation}
+Indeed first replace every coordinate by its depth-$m$ cell.
+The joint law of these cells has density bounded by $B_0$ against
+the uniform product. Its relative entropy is at most $\log B_0$,
+so $I(x_i;x_{\ne i})\le\log B_0$ by the chain rule, in this
+finite notation. Consequently
+\[
+ I(Y;x_i\mid x_{<i})
+       \le I(Y;x_i\mid x_{\ne i})+\log B_0
+       = H(Y\mid x_{\ne i})-H(Y\mid x)+\log B_0 .
+\]
+Sum and use $H(Y)=H(Y\mid x)+I(Y;x)$. Pass to the limit using
+martingale convergence for the finitely many values of $Y$.
+
+For any coordinate $i$, hold the others fixed, and apply
+Sections 5--6 in the variable $x_i$. We give the changes explicitly.
+Use $\Delta=M^{-1+\tau}$ with fixed small $\tau>0$, the same
+sparse cells at depth $\lceil\log(q/\Delta)\rceil$ and their
+same descendants. Subdivide $x_i$ into $q$ intervals and use
+the rescaled variable on each. The derivative bounds for
+$C_q$ in that variable are uniform, independently of the other
+coordinates. Thus there are $O(qM^\kappa\log(2M))$ graphs on
+the whole slice, with the same constants. The proof bounding
+active parameters is uniform in the slice. Summing the crude
+mass bound $B_0$ over the $q$ possible indices $k$ in
+\eqref{weights} gives an upper bound for the total active mass in
+$E^{++}$ of
+\[
+              O(B_0 q^2 M^\kappa\log(2M)\,2^{-cD_1})=o(1),
+              \qquad D_1=\lfloor(\tau/2)\log M\rfloor,
+\]
+using $\kappa<c\tau/4$. Also $\mu^0(E^{++})\ge1-3\epsilon-o(1)$
+by \eqref{close}. We conclude that, except on probability
+$3\epsilon+o(1)$, the frequency belongs to the union of intervals
+coming from the inactive graphs of this slice.
+
+Each slice therefore has a list of
+$O(q^2M^{\kappa+\tau}\log(2M))$ possible values of $Y$ with
+average omitted mass at most $3\epsilon+o(1)$. To avoid a
+measurability issue one can take the prescribed number of most
+probable cells under the conditional law given $x_{\ne i}$,
+breaking ties by index. The preceding bound for each fixed slice
+shows that the total omitted mass for this choice is no larger.
+Recording membership and then the cell gives
+\[
+     H(Y\mid x_{\ne i})
+             \le (\kappa+\tau+3\epsilon+o(1))\log M .
+\]
+Use \eqref{slice}. The entropy of the depth-$h$ cells of $\mu$
+differs from $H(Y)$ by at most
+$O(1)+(2\epsilon+o(1))h$. Indeed Fej\'er smoothing changes
+either entropy by $O(1)$ as in \cite[Section 4]{mat}, since the
+rounded noise has uniformly bounded entropy, and the smoothed
+cell laws have total variation at most $2\epsilon+o(1)$ by
+\eqref{close}. Couple these cell laws with that probability
+of disagreement and record a disagreement bit. Choosing $\tau$
+and $\epsilon$ sufficiently small relative to $s$ now contradicts
+$H_h(\mu)\ge h/2-O(1)$, proving the theorem.
+\end{proof}
+
+\paragraph{Checks.}
+The file \texttt{AllAngles.lean} checks selected finite estimates
+for perturbing a product, the graph and interval counts, the final entropy
+budget and the comparison between joint and conditional entropy. The spectral, smoothness and
+continued-fraction reductions remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{mat} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/three-letters/Matrices.pdf}{Products of unitary matrices along a rotation}.
+\bibitem{returns} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/checkpoints/Returns.pdf}{How often can a long sign block have a near copy?}
+\end{thebibliography}
+\end{document}

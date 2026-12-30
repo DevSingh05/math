@@ -1,0 +1,531 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Can a word predict the product of two of its rows?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Predicting a product]{Can a word predict the product of two of its rows?}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}\newcommand{\ind}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\begin{document}
+\begin{abstract}
+Suppose a sign word has square-root discrepancy on ordinary
+arithmetic progressions. Multiply it by a cyclic shift of itself.
+How well can one predict the result by another shift of the word?
+Even allowing signed rearrangements into a sublinear number of
+arithmetic runs of bounded step, the best agreement is at most
+three quarters plus a vanishing error at almost all offsets.
+The root mean square of the best correlation is at most
+$2/(3\sqrt3)+o(1)$. On a sequence with an exact-dimensional
+limiting spectrum the best agreement tends to one half in
+probability. We isolate the part of the spectrum of dimension
+one half and show that a product can transmit correlation only
+from this part to its complement. These are restrictions on the
+singular-spectrum case, which remains open in general.
+\end{abstract}
+\maketitle
+
+\section{A test of one signing}
+
+For fixed $C\ge1$, let $x=(x_0,\ldots,x_{N-1})$ be signs satisfying
+\begin{equation}\label{cap}
+                 \left|\sum_{i<l}x_{a+id}\right|\le C\sqrt d
+\end{equation}
+on every internal arithmetic progression of positive integer step $d$.
+Fix $M\in\N$ and $1\le k=k(N)=o(N)$.
+A predictor $z$ is obtained by writing down all the signs of $x$
+in some order, once each. The list of indices must consist of at most
+$k$ runs, each following an arithmetic progression with signed step
+$u$, $1\le |u|\le M$. One may flip all the signs separately on
+each run. A singleton run is allowed. In particular $M=1$, $k=2$
+permits every cyclic shift. Put
+\[
+    A_x(t)=\max_z\left|\frac1N\sum_{i<N}x_i x_{i+t}z_i\right|,
+       \qquad t\in\Z/N\Z ,
+\]
+where the second index is cyclic. The predictor may depend arbitrarily
+on the word and the offset. The best fraction of agreements with the
+product is $(1+A_x(t))/2$.
+
+\begin{theorem}\label{finite}
+Uniformly over the words satisfying \eqref{cap}, for a uniform offset $t$,
+\begin{equation}\label{limits}
+     \PP\{A_x(t)>1/2+\epsilon\}=o_{C,M,k,\epsilon}(1)
+            \quad(\epsilon>0),\qquad
+     \E_t A_x(t)^2\le 4/27+o_{C,M,k}(1).
+\end{equation}
+Suppose along the chosen sequence of words the spectral probabilities
+\[
+     \frac1N\left|\sum_{j<N}x_j\e(j\theta)\right|^2\,d\theta
+          \ \longrightarrow\ \mu,\qquad \e(t)=\exp(2\pi i t),
+\]
+converge weakly on $\T=\R/\Z$. Then there is a number $0\le s\le1$,
+determined by $\mu$, such that the same statements hold with
+$1/2$ replaced by $\sqrt{s(1-s)}$ and $4/27$ by $s^2(1-s)$.
+If $\mu$ is exact dimensional, $A_x(t)$ tends to zero in probability.
+\end{theorem}
+
+Consequently one may force
+$\limsup_{d\to\infty} D_x(d)/\sqrt d=\infty$
+for an infinite signing by finding arbitrarily long windows that
+violate either asymptotic bound by a fixed amount. Here $D_x(d)$ is
+the supremum over all starts and finite lengths of the absolute score
+at step $d$. Indeed a uniform bound for large steps also bounds
+each smaller step by splitting into finitely many progressions of
+a larger step. Under the exact-dimension hypothesis, even a fixed
+positive advantage on a fixed positive fraction of offsets is
+enough. The conclusion concerns ordinary progressions in the
+original signing, without flips, products or rearrangements.
+We do not know how to force such an advantage for a general signing.
+
+The earlier information test \cite{pairs} applies to arbitrary
+competitors subject to the same discrepancy bound. It requires
+a successful competitor to share a growing amount of information
+with each input. A rearrangement of the original word can itself
+share substantial information. Here a measure decomposition gives
+an upper bound on the score even with that information. No rate
+for the error terms is claimed.
+
+\begin{corollary}\label{late}
+Suppose an infinite signing has windows of unbounded length satisfying
+either of the following tests, for fixed $\epsilon,\delta>0$ and
+with the same restrictions on predictors.
+\begin{itemize}
+\item At least a fraction $\delta$ of offsets have agreement with
+some predictor greater than $3/4+\epsilon$.
+\item $\E_t A_x(t)^2>4/27+\epsilon$, using $x$ here for each window.
+\end{itemize}
+For each fixed $B>0,d_0\ge1$ there are a single step $d\ge d_0$,
+a length $l$ and a direction with arbitrarily late starts of score
+greater than $(4B+10)\sqrt d$ in that direction.
+If the individual discrepancy at that step is finite there are
+arbitrarily late chains longer than $B\sqrt d$ on a single residue
+modulo $d$ at this same length. Scores in the chosen direction
+start above $B\sqrt d$ and gain exactly two between successive
+selected starts. Every intervening score on the row is strictly
+higher than the preceding selected one. The starts may be
+unevenly spaced. Under convergence to an exact-dimensional spectrum
+the agreement threshold in the first test can be replaced by
+$1/2+\epsilon$.
+\end{corollary}
+
+\section{Which part of the spectrum can transmit a correlation?}
+
+For a finite positive measure $\lambda$ on $\T$ write
+\[
+ J_n^\lambda(t)=-\frac{\log_2\lambda(I_n(t))}{n},
+\]
+where $I_n(t)$ is the half-open dyadic cell of length $2^{-n}$
+containing $t$. Values on null cells are immaterial. Call
+$\lambda$ critical if $J_n^\lambda\to1/2$ in $\lambda$-measure,
+including the zero measure by convention.
+
+\begin{lemma}\label{band}
+There is a unique decomposition $\lambda=\lambda_c+\lambda_r$
+into mutually singular nonnegative measures with $\lambda_c$
+critical and $\lambda_r$ dominating no nonzero critical measure.
+Taking the critical part commutes with finite sums, restriction
+to Borel sets and pushforward by $t\mapsto ut+\xi$ for any
+nonzero integer $u$ and any $\xi\in\T$. For a probability
+$\lambda$ put $s(\lambda)=\lambda_c(\T)$.
+If $\lambda$ is exact dimensional then $s(\lambda)$ is either
+zero or one.
+\end{lemma}
+
+\begin{proof}
+When $\rho\ll\lambda$, the difference $J_n^\rho-J_n^\lambda$
+tends to zero in $\rho$-measure. Indeed the cells where
+$\rho(I)<2^{-\epsilon n}\lambda(I)$ have total $\rho$-mass
+at most $2^{-\epsilon n}\lambda(\T)$. Those where
+$\lambda(I)<2^{-\epsilon n}\rho(I)$ have $\lambda$-mass at most
+$2^{-\epsilon n}\rho(\T)$ and hence vanishing $\rho$-mass.
+Thus criticality passes to absolutely continuous measures.
+Conversely any countable sum of critical measures of finite total
+mass is critical by the same comparison with each summand and
+truncation.
+
+Choose critical restrictions of $\lambda$ with masses approaching
+the supremum. Restriction to the union of their sets is critical,
+by partitioning the union. No nonzero critical measure absolutely
+continuous over the complement is possible, since restricting to
+where its density is positive would enlarge the supremum.
+This also proves uniqueness and compatibility with arbitrary
+densities. To see additivity apply this compatibility to the
+summands viewed as densities on the sum.
+
+Under the stated affine map $p$, $J_n^\lambda(t)$ and
+$J_n^{p_*\lambda}(p(t))$ differ by $o(1)$ in $\lambda$-measure.
+Indeed the two partitions, one pulled back, have bounded mutual
+overlap depending on $u$. Sum the smaller masses over pairs of
+intersecting cells with ratio exceeding $2^{\epsilon n}$ and use
+this overlap bound. Thus a measure is critical exactly when its
+image is. If the residual image had a positive critical restriction
+its preimage would give a positive critical restriction upstairs.
+This proves the pushforward assertion.
+
+Exact dimensionality means that $\log\lambda(B(t,r))/\log r$
+converges to a fixed number for almost every $t$ as $r\downarrow0$.
+At $r=2^{-n}$ the ball contains the cell and is contained up to
+endpoints in the union of the cell and its two neighbours. The
+mass ratio exceeds $2^{\epsilon n}$ on a set of mass at most
+$3\cdot 2^{-\epsilon n}\lambda(\T)$ by summation. Thus $J_n^\lambda$
+has the same constant limit in measure, also under any absolutely
+continuous law. This gives the dichotomy.
+\end{proof}
+
+We use the inverse moment condition
+\begin{equation}\label{inverse}
+        \int\dist{qt}^{-2}\,d\mu(t)\le Bq \qquad(q\ge1)
+\end{equation}
+for some $B<\infty$. Here $\dist t$ is distance to the nearest
+integer. This gives $\mu(I)\ll_B |I|^{1/2}$ on arcs, by taking
+$q\le\lceil |I|^{-1/2}\rceil$ with $\dist{qt}\le3\sqrt{|I|}$
+throughout the arc by Dirichlet approximation at its centre.
+
+\begin{lemma}\label{transfer}
+Let $\mu,\nu$ be probabilities satisfying \eqref{inverse}.
+\begin{enumerate}
+\item The convolution $\mu*\nu$ has zero critical part.
+\item Suppose $\rho\ll\mu\otimes\nu$ is a finite positive
+measure whose image under addition satisfies \eqref{inverse}.
+Then $\rho\ll\mu_c\otimes\nu_c$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i) use the restricted fourth moment estimate
+in \cite[Sections 3--4]{returns} as stated in
+\cite[Section 2]{triple}. It applies to measures obeying
+\eqref{inverse}. For every $\delta>0$ and all large $N=2^n$,
+there are submeasures $\mu',\nu'$ losing at most $\delta$ mass
+each, and some fixed $\gamma>0$, with
+\[
+      \sum_{|h|\le 2N}
+       \left(|\widehat{\mu'}(h)|^4+|\widehat{\nu'}(h)|^4\right)
+          \ll_{B,\delta} N^{1/2-2\gamma}.
+\]
+This is the part relying on Shmerkin's inverse theorem for
+convolution \cite[Theorem 2.2]{sh}. With $\lambda'=\mu'*\nu'$,
+Cauchy--Schwarz gives the same bound on
+$\sum_{|h|\le2N}|\widehat{\lambda'}(h)|^2$.
+The Fej\'er kernel of order $\lfloor N/2\rfloor$ at a difference
+of points in one dyadic cell is $\gg N$ and is nonnegative
+elsewhere. Its energy thus gives
+$\sum_I\lambda'(I)^2\ll_{B,\delta}N^{-1/2-2\gamma}$.
+Any set of $N^{1/2+\gamma}$ cells has $\lambda'$-mass $o(1)$.
+If $0\le\tau\le\mu*\nu$ is critical, cells with
+$\tau(I)\ge N^{-1/2-\gamma}$ capture its mass up to $o(1)$.
+There are at most $N^{1/2+\gamma}$ of them, so
+$\tau(\T)\le2\delta$. Let $\delta$ decrease.
+
+For (ii) use the incoming frequency lemma of
+\cite[Section 2]{pairs} with the square root of the density of
+$\rho$. It states that, for either input, say $\mu$,
+\[
+ \rho\{(t,v):\mu(I_n(t))\le
+      N^{-1/2}\exp(-\log N/\sqrt{\log\log N})\}=o(1).
+\]
+Here the lemma tests the addition image on small arcs about
+reduced rationals. This upper bound for the information exponent,
+together with the lower bound from the arc estimate, shows that
+$J_n^\mu$ tends to $1/2$ in the first marginal of $\rho$.
+That marginal is absolutely continuous relative to $\mu$ and
+is therefore critical by the comparison in Lemma~\ref{band}.
+It is supported on the part carrying $\mu_c$. Likewise for the
+second marginal. Restricting the original product measure to the
+product of the two supporting sets proves (ii).
+\end{proof}
+
+\section{A directed bound for stationary processes}
+
+Consider jointly stationary two-sided real processes $X,Y,Z$,
+the first two sign-valued and the third bounded by one in modulus.
+Write $x,y,z$ for their readings at zero. Assume for some $B<\infty$
+that each satisfies
+\begin{equation}\label{ms}
+              \E\left|\sum_{j<l} X_{jd}\right|^2\le Bd
+                                  \qquad(l,d\ge1)
+\end{equation}
+with the analogous notation for the other inputs.
+Let $\mu_x$ denote the spectral measure of $x$ under the shift
+$U$ acting on functions by composition, with
+$\int e(ht)\,d\mu_x(t)=\E[\bar x U^h x]$. These measures satisfy
+\eqref{inverse} by averaging over lengths and using Fatou on
+the squared geometric sums. Write $x_c,x_r$ for the orthogonal
+spectral projections onto the respective parts of $\mu_x$ in
+Lemma~\ref{band}, and similarly for $y,z$. These are real by
+reflection symmetry, and the projections are unchanged on lifting
+to the joint system.
+
+\begin{theorem}\label{join}
+Suppose the full pair law of $X,Y$ is absolutely continuous
+relative to the product of their marginal laws. Then
+\[
+            |\E xyz|^2\le
+     \min\big\{\E x_c^2,\E y_c^2\big\}\ \E z_r^2 .
+\]
+If $X,Y$ are independent, there is the stronger estimate
+\[
+             |\E xyz|^2\le \E x_c^2\,\E y_c^2\,\E z_r^2.
+\]
+\end{theorem}
+\begin{proof}
+Let $w$ be the density of the pair law relative to the product.
+By stationarity it is invariant almost everywhere. On the
+product space consider
+\[
+                b=\ind_{\{w\le L\}} w\,\E[z\mid X,Y],
+\]
+taken to be zero where $w=0$. It satisfies \eqref{ms} with
+$LB$ in place of $B$, since conditioning on both full paths
+commutes with the shift and $\ind_{\{w\le L\}}w^2\le Lw$.
+Project $b$ onto the tensor product of the two cyclic subspaces
+generated separately by $x,y$ under all integer shifts. This
+space reduces the simultaneous shift and has spectral model
+$L^2(\mu_x\otimes\mu_y)$ with $x\otimes y$ represented by one,
+and shift given by multiplication by $e(t+u)$. The projection,
+represented by $H$, has spectrum the image of
+$|H|^2(\mu_x\otimes\mu_y)$ under addition, dominated by the
+spectrum of $b$. Lemma~\ref{transfer}(ii) implies
+\[
+                 \langle b,x\otimes y\rangle
+            =    \langle b,x_c\otimes y\rangle
+            =    \langle b,x_c\otimes y_c\rangle .
+\]
+In the original law this computes the corresponding triple
+expectations on $\{w\le L\}$. Send $L$ to infinity, using
+integrability under the joint law by Cauchy--Schwarz on the
+unchanged marginals and boundedness of $z$. Thus
+$\E xyz=\E x_c y z=\E x_c y_c z$.
+
+The product $x_c y$ belongs to $L^2$ under the joint law since
+$y$ is a sign. Its spectral measure is absolutely continuous
+relative to $\mu_x*\mu_y$. Indeed this holds for
+$\ind_{\{w\le L\}} x_c y$ with domination constant $L$ by
+testing squared norms of finite linear combinations of
+translates against those on the product space. The assertion
+passes to the $L^2$ limit by continuity of spectral projections.
+Lemma~\ref{transfer}(i) and Lemma~\ref{band} therefore give
+$\E x_c y z_c=0$. Consequently
+$|\E xyz|\le\|x_c\|_2\|z_r\|_2$, and likewise with $y_c$.
+
+Under independence $x_c y_c$ also belongs to $L^2$, with
+squared norm $\E x_c^2\,\E y_c^2$ and spectral measure
+$(\mu_x)_c*(\mu_y)_c\le\mu_x*\mu_y$. Again it is orthogonal
+to $z_c$, proving the stronger bound.
+\end{proof}
+
+\section{What an arithmetic rearrangement preserves}
+
+We first record a consequence of Lemma~\ref{band} for a unitary
+$U$ with spectral resolution on $\T$. For a vector $f$ and
+orthogonal projection onto the critical part of its own spectrum,
+the critical vector $f_c$ is unchanged when using $U^u$ instead,
+for any nonzero integer $u$. Indeed the two parts of the spectrum
+push forward separately by multiplication by $u$, one remaining
+critical and the other remaining free of any critical part.
+If $P$ is an orthogonal projection commuting with $U^u$, then
+the critical vector of $Pf$ for $U^u$ is $Pf_c$. The components
+$Pf_c,Pf_r$ have spectral measures dominated by those of
+$f_c,f_r$ respectively, so their spectral supports are disjoint.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Take a sequence at lengths $N\to\infty$ with limiting spectrum $\mu$,
+and write $s=s(\mu)$. Choose for each offset $t$ a maximizing
+rearrangement with the sign chosen so the correlation is nonnegative.
+Draw the offset in one of two ways. In the first experiment restrict
+it to any subset of proportion at least $\delta>0$, with the uniform
+law on that subset. In the second experiment keep the full uniform
+law. In the first take $b=1$ and in the second $b=A_x(t)$.
+We take limits along a subsequence on which all required laws and
+expectations converge, using compactness. Use a uniform cyclic index
+$i$ independent of the offset, and take the three words
+\[
+           X_j=x_{i+j},\quad Y_j=x_{i+j+t},\quad Z_j=bz_{i+j},
+                     \qquad j\in\Z ,
+\]
+using cyclic indices. Write the same letters for the limiting
+stationary processes. A fixed block avoids the seam with probability
+tending to one. Thus the spectra of the first two readings are
+both $\mu$, since their fixed cyclic correlations differ by
+$o(1)$ from the Fourier coefficients of the displayed word
+spectra. The pair law is dominated by $\delta^{-1}$ times
+the product in the first experiment, by comparison with the
+second before taking the limit. The pair is independent in the
+second experiment because the two cyclic origins are independent.
+All three limiting processes satisfy \eqref{ms}. For $Z$,
+a fixed progression avoids crossing run boundaries except with
+probability $O_{d,l}(k/N)=o(1)$. Inside a run it reads the
+original word with step of absolute value at most $Md$.
+
+Let $u(j)$ be the signed step used at the unique appearance of
+position $j$ in the rearrangement. Take another uniform cyclic
+origin on the \emph{original} word, independently of $t$.
+Pass jointly to a stationary limit of this word, its labels
+$u(j)$ and the invariant amplitude $b$. Let $f$ denote the
+original reading at this origin and $U$ the shift in this
+auxiliary law. The whole original process is independent of $b$,
+since its conditional law before taking limits is fixed.
+Write $P_u$ for multiplication by the indicator of label $u$.
+These projections sum to the identity and $P_u$ commutes with $U^u$. Indeed,
+outside at most $k$ run ends an occurrence of label $u$ forces
+that same label at distance $u$. Stationarity makes the resulting
+inclusion an equality almost surely.
+
+For any fixed integer lag $j$, at most $|j|k$ positions along the
+output cross a run end. At all other positions the two output signs
+have the same multiplier, and the underlying sites are $ju$ apart.
+Summing over the original positions, using the permutation property,
+gives
+\[
+            \mu_z=\sum_{1\le |u|\le M}
+                            \mu_{P_u(bf),\,U^u}.
+\]
+Here the second subscript denotes the unitary used. By additivity
+and the preceding projection observation,
+\[
+     (\mu_z)_c(\T)=\sum_u\|P_u(bf)_c\|_2^2
+                     =\|(bf)_c\|_2^2=s\,\lim\E_t b^2 ,
+\]
+where the last equality follows from
+$\mu_{bf,U}=\mu\,\lim\E_t b^2$. Thus
+$\E z_r^2=(1-s)\lim\E_t b^2$.
+
+In the first experiment Theorem~\ref{join} bounds
+$\lim\E_t A_x(t)$ on the selected subset by $\sqrt{s(1-s)}$.
+A fixed positive fraction exceeding this by $\epsilon$ would
+contradict that estimate. In the second put $R=\lim\E_t A_x(t)^2$.
+Then $\E xyz=R$ and
+\[
+                        R^2\le s^2(1-s)R.
+\]
+This gives $R\le s^2(1-s)$, also when $R=0$.
+The proof on every convergent subsequence implies the full
+assertions. To obtain the uniform bounds use weak compactness of
+the spectral probabilities and
+\[
+ \tfrac14-s(1-s)=(s-\tfrac12)^2,\qquad
+ \tfrac4{27}-s^2(1-s)=(s-\tfrac23)^2(s+\tfrac13).
+\]
+For exact dimension use Lemma~\ref{band}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{late}]
+Suppose the indicated step and length do not exist for some $B,d_0$.
+Each fixed progression shape of step $d\ge d_0$ then obeys the bound
+with constant $4B+10$ at all sufficiently late starts.
+At smaller steps split into $\lceil d_0\rceil$ progressions,
+so all fixed shapes have eventual bounds with a common enlarged
+constant. The proof of Theorem~\ref{finite} still applies on these
+windows. For any fixed shape at most a fixed number of starts
+can violate the eventual bound away from the seam. In a rearranged
+word one must also discard starts crossing a cut, and sum the
+fixed exceptional counts over the finitely many signed strides.
+The permutation property ensures these exclusions cost $o(N)$
+starts altogether. Thus the limiting moment hypothesis is unchanged.
+This contradicts the test, passing to a subsequence if needed.
+
+Select a residue with arbitrarily late high scores in the indicated
+direction. If $D_x(d)<\infty$, over any $H$ successive starts in
+that residue the sum of scores in the chosen direction is at most
+$lD_x(d)$, by summing down each column of the row. Thus for
+$H>lD_x(d)$ one score is nonpositive. Between a nonpositive score
+and a later high one, take the last visits to all levels of
+parity $l$ in $(B\sqrt d,(4B+10)\sqrt d)$. Every level occurs
+since sliding changes the score by zero or two in either direction.
+These last visits occur in order and every intervening score
+is strictly higher than the earlier selected value.
+\end{proof}
+
+
+\section{Three different records}
+
+One can also start with different words $x,y,z$ of length $N$
+each satisfying \eqref{cap}. Use
+\[
+ A_{xy:z}(t)=\max_{z'}\left|\frac1N\sum_{i<N}
+                                    x_i y_{i+t} z'_i\right|,
+           \qquad R_{xy:z}=\big(\E_t A_{xy:z}(t)^2\big)^{1/2},
+\]
+where $z'$ can be any of the permitted rearrangements of $z$.
+Each of the following three terms has its own choice of predictors.
+
+\begin{corollary}\label{three}
+Uniformly for the three words,
+\[
+                R_{xy:z}+R_{yz:x}+R_{zx:y}
+                                \le 2/\sqrt3+o_{C,M,k}(1).
+\]
+Along any sequence on which their three spectral probabilities
+converge, write $a,b,c$ for the respective critical masses.
+Then $\limsup R_{xy:z}^2\le ab(1-c)$, with the analogous statements
+in cyclic order. In particular, when all three limiting spectra
+are exact dimensional, at most one of the three terms can fail
+to tend to zero.
+\end{corollary}
+\begin{proof}
+The second experiment in Theorem~\ref{finite} used the first
+two spectral probabilities only to get independent stationary
+inputs, and the third only to compute the critical mass after
+permutation. With three records it thus yields the claimed
+directional bounds. By Cauchy--Schwarz, putting $u=a+b+c$,
+\begin{align*}
+  \big(\sqrt{ab(1-c)}+\sqrt{bc(1-a)}+\sqrt{ca(1-b)}\big)^2
+   &\le (ab+bc+ca)(3-u)\\
+   &\le u^2(3-u)/3\le4/3,
+\end{align*}
+using $4-u^2(3-u)=(u-2)^2(u+1)$. Subsequence compactness gives
+uniformity, and for $a,b,c\in\{0,1\}$ at most one upper bound is
+nonzero.
+\end{proof}
+
+For example, extract the three records from a single signing at
+three fixed positive strides, allowing unrelated starting points.
+A fixed positive excess over $2/\sqrt3$ along unbounded lengths
+forces an unbounded normalized score on an ordinary progression
+in that signing. Indeed a fixed cap for the signing gives fixed
+caps on all three records with constants multiplied by the square
+roots of their strides. The bounds leave open the case where
+all these product tests have small scores.
+
+\paragraph{Scope of verification.}
+The accompanying Lean file checks finite estimates for the
+frequency split, preservation of the quadratic weight, the two
+correlation bounds, the three-record calculation and the numerical thresholds. The estimates
+on spectral measures, the earlier convolution lemmas and the
+passage to stationary processes remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{pairs} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/persistence/Pairs.pdf}{The information in a product of two signings}.
+\bibitem{returns} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/checkpoints/Returns.pdf}{How often can a long sign block have a near copy?}
+\bibitem{triple} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/advances/Triple.pdf}{Three copies at independent offsets}.
+\bibitem{sh} Pablo Shmerkin,
+\href{https://arxiv.org/abs/1907.07121}{$L^q$ dimensions of self-similar measures, and applications: a survey}, Theorem 2.2.
+\end{thebibliography}
+\end{document}

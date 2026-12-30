@@ -1,0 +1,403 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The steps forced by a compact Lie extension}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Forced steps]{The steps forced by a compact Lie extension}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{abstract}
+Consider a compact Lie extension of an ergodic base that has
+no eigenvalues of arbitrarily high power-of-two order.
+For any measurable sign observation, almost every path has
+infinite discrepancy at every step divisible by one fixed power
+of two. The power can be chosen independently of the observation.
+For a finitely generated eigenvalue group we obtain arbitrarily
+long chains of two-point gains at a fixed step except for periodic
+codings. There is no smoothness assumption. On a compact uniquely ergodic
+base we give a version for every initial point, even for maps
+and observations with suitably small discontinuity sets.
+This concerns true sign codings. Quantitative correlation with
+real observables requires other methods.
+\end{abstract}
+\maketitle
+
+\section{A sign cannot hide a missing period}
+
+Write $D_x(d)$ for the supremum of absolute sums on all finite
+arithmetic progressions of positive step $d$ in a signing
+$x=(x_n)_{n\ge0}$.
+For a probability-preserving transformation $S$ write $U$ for
+composition with $S$. A dyadic eigenvalue is one of order
+$2^j$, including order one. We use the ordinary measurable
+eigenvalues in $L^2$, and all probability spaces are standard.
+
+\begin{lemma}\label{forced}
+Suppose $S$ is invertible and ergodic and has no dyadic
+eigenvalue of order greater than $2^b$. For every measurable
+sign $f$, almost every path $x_n=f(S^n y)$ has
+\[
+                D_x(d)=\infty\qquad\text{for every }2^b\mid d .
+\]
+\end{lemma}
+\begin{proof}
+Fix such $d$. If bounded on a positive-measure set, $D_x(d)$
+is at most a fixed finite bound there after passing to a
+positive-measure subset. This bound holds almost surely,
+since the event is forward invariant and $S$ is ergodic.
+Take the integer height
+\[
+ H(y)=-\min_{m\in\Z} S_m(y),\qquad S_0=0,\qquad
+ S_{m+1}(y)-S_m(y)=f(S^{md}y).
+\]
+All these sums, including those with negative $m$, are bounded
+on a conull set by invariance and countable intersection.
+Then $H(S^dy)=H(y)+f(y)$ by shifting the index. Hence
+$v=(-1)^H$ satisfies $U^dv=-v$. This is the measurable
+parity argument of \cite{phase}.
+On the finite-dimensional invariant space spanned by
+$v,Uv,\ldots,U^{d-1}v$ there is an eigenvalue $\lambda$
+with $\lambda^d=-1$. Its order divides $2d$ and does not
+divide $d$, so raising it to the odd part of $d$ gives
+an eigenvalue of order $2^{1+\nu_2(d)}$. This contradicts
+the assumption. Intersect over all $d$.
+\end{proof}
+
+\paragraph{An exact criterion at one step.}
+For a fixed ergodic system, all measurable sign observations
+give almost surely infinite discrepancy at step $d$ if and only
+if the system has no eigenvalue $\lambda$ with $\lambda^d=-1$.
+In fact necessity of such an eigenvalue for bounded discrepancy
+was just proved. Conversely if $F$ is a corresponding eigenfunction,
+normalize it to modulus one. Split the unit circle into two
+opposite half-open semicircles and take the sign of the semicircle
+containing $F$. Moving forward by $d$ reverses the sign, so all
+sums at that step have modulus at most one almost surely.
+If the largest dyadic order is $2^b$, a single coding works for
+every step $d$ not divisible by $2^b$ with a common bound $2^b$.
+Take an eigenfunction of order $2^b$ and use the same semicircles.
+Along step $d$ the orbit of its value is a regular polygon of
+even order at most $2^b$, which sums to zero in this coding.
+
+\section{Which extensions can add periods?}
+
+Let $G$ be a compact Lie group and $A:Y\to G$ measurable.
+Consider the transformation
+\[
+                  T(y,g)=(Sy,A(y)g),
+\]
+with the same ergodic base as in Lemma~\ref{forced}. We allow
+every invariant probability on $Y\times G$ projecting to the
+given base probability.
+
+\begin{theorem}\label{extension}
+There is a fixed $m\ge b$ such that every ergodic extension
+measure has no dyadic eigenvalue of order greater than $2^m$.
+Consequently under every extension measure and for every fixed
+measurable observation with sign values almost surely, almost every
+coded path has infinite discrepancy at every step divisible by $2^m$.
+\end{theorem}
+\begin{proof}
+We give the compact-fibre argument explicitly. An ergodic extension
+measure exists by taking an ergodic component of the product with
+Haar measure. Its disintegration $(\mu_y)$ satisfies
+$\mu_{Sy}=(L_{A(y)})_*\mu_y$ almost surely for left multiplication
+$L$. The probability $(L_{g^{-1}})_*\mu_y$ is invariant as a
+function of $(y,g)$, hence almost surely a constant probability
+$\sigma$. For almost every $y$ choose $g_0$ with
+$\mu_y=(L_{g_0})_*\sigma$. Then
+$(L_{h^{-1}})_*\sigma=\sigma$ for $\sigma$-almost every $h$
+by substituting $g_0h$ for $g$. Thus $\sigma$ gives full
+measure to its closed left stabilizer $K$, and by invariance
+is Haar on $K$. No measurable choice of $g_0$ is necessary.
+
+Right multiplication by any $h\in K$ preserves the extension
+measure and commutes with $T$. It acts on an eigenspace by a scalar
+$\chi(h)$ since all eigenspaces are one-dimensional by ergodicity.
+This character is continuous: right translation is strongly
+continuous on $L^2$, first on bounded products of base functions
+and continuous fibre functions, then by density.
+If the eigenvalue has order $2^j$, an eigenfunction $F$ may be
+normalized so that $F^{2^j}=1$ almost surely. It follows that
+$\chi$ has finite image and is trivial on the identity component.
+Since the closed subgroup $K$ is a Lie group by the closed
+subgroup theorem \cite[Theorem 3.13]{lie}, it has finitely many
+components by compactness. Let $a$ be the largest exponent
+with $2^a$ dividing their number. The image of $\chi$ has
+order dividing $2^a$.
+
+Now $F^{2^a}$ is invariant under right multiplication by $K$.
+Averaging over $K$ shows that it is a function on the base,
+since the conditional laws are Haar on right $K$-orbits.
+Thus $\lambda^{2^a}$ is an eigenvalue on the base and
+$j\le b+a$.
+
+Finally all ergodic extension measures are right translates
+of one another. Indeed couple two by their relatively independent
+product over the base. This joining is invariant by equivariance
+of both disintegrations, and each ergodic component almost surely
+has the original marginal laws by extremality. On such a component
+$g^{-1}g'$ is invariant, hence constant. Thus one measure is a
+right translate of the other. They have the same spectrum, so
+$m=b+a$ works uniformly. The path conclusion follows on
+ergodic components from Lemma~\ref{forced}.
+\end{proof}
+
+In particular one may use a base rotation by any totally irrational
+vector in any finite-dimensional torus. It has $b=0$, by its
+character basis. No Diophantine condition or regularity of the
+measurable matrix products is needed here.
+For a specified ergodic measure this argument also iterates along
+any fixed finite tower of compact Lie extensions. The bound on
+the dyadic orders increases by at most the successive contributions
+from the component groups.
+
+\section{Arbitrarily long rises at a fixed step}
+
+For a signing let $Y(a,d,l)=\sum_{j<l}x_{a+jd}$. By a chain of
+$k$ starts we mean $a_1<\cdots<a_k$ in a single residue modulo
+$d$, with a fixed length $l$ and direction $\sigma\in\{1,-1\}$.
+The directed scores $\sigma Y(a_i,d,l)$ rise by exactly two
+between selected starts. At each intervening start in this
+residue the directed score must stay strictly above the preceding
+selected score. Delays between selected starts need not be equal.
+
+\begin{theorem}\label{chain}
+Suppose $S$ is invertible and ergodic with finitely generated
+eigenvalue group. Write $q$ for the order of its finite torsion
+subgroup. For any measurable sign $f$, either almost every path
+is $q$-periodic or, for all but finitely many multiples $d$ of
+$q$, almost every path has arbitrarily late chains of any
+requested length at that fixed step, beginning above any
+specified score.
+\end{theorem}
+
+The theorem applies in particular to an ergodic compact Lie
+extension over any finite-dimensional torus rotation with
+rationally independent frequencies together with one.
+The table need only be measurable, and one can take finitely
+many such extensions successively.
+
+\begin{proof}
+The $S^q$-invariant functions are spanned by the $q$ eigenfunctions
+of orders dividing $q$, by Fourier inversion on the cyclic group
+and simplicity of the eigenvalues. Thus there are $q$ equal
+atoms, permuted cyclically, and $S^q$ is ergodic on each one.
+On any such atom its eigenvalue group is exactly the group of
+$q$th powers of eigenvalues of $S$. In one direction restrict
+the eigenfunctions. Conversely extend an eigenfunction of $S^q$
+on the atom by zero and use its first $q$ translates. Their
+span contains a nonzero eigenfunction of $S$ whose eigenvalue
+raised to $q$ gives the specified one. Thus on each atom the
+eigenvalue group is free abelian of finite rank and has no
+nontrivial torsion. Every positive power of this restricted
+transformation remains ergodic by the same argument.
+
+Unless the signing is $q$-periodic almost surely, some atom has
+mean $c$ of $f$ strictly between $-1$ and $1$. Fix that atom
+and its probability law. Write $R=S^q$ on it.
+For $d=qn$ consider the essential oscillations
+\[
+    \omega_l=\operatorname*{ess\,sup}\sum_{j<l} f\circ R^{nj}
+                  -\operatorname*{ess\,inf}\sum_{j<l} f\circ R^{nj} .
+\]
+If these are bounded uniformly in $l$, the sums with $f-c$
+in place of $f$ are uniformly bounded, since they have mean zero.
+Using the negative limsup of the forward sums
+gives a bounded real height with
+$H\circ R^n-H=f-c$. Hence $\exp(\pi i H)$ is an eigenfunction
+of $R^n$ with nonidentity eigenvalue $\exp(\pi i(1-c))$.
+This value must be an $n$th power of an eigenvalue of $R$,
+using the span of the first $n$ translates. Only finitely many
+$n$ are possible since a nonzero vector in a fixed $\Z^r$ is
+divisible by only finitely many positive integers.
+
+For each other $n$ choose $l$ with $\omega_l$ arbitrarily large.
+Choose the direction so the larger directed endpoint is at
+least $\omega_l/2$. The upper and lower endpoint scores are
+integers and occur on sets of positive measure. By ergodicity
+of $R^n$, almost every path beginning on this atom sees both
+arbitrarily late in the fixed residue. Pick a late low score
+followed by a high one. Take the last visits, up to this high
+score, to $k$ consecutive permitted levels ending at the high
+one. Each advance changes the score by $0,2$ or $-2$, so all
+these visits occur in order, and no intervening score returns
+to or drops below the preceding selected value. The first level
+is arbitrarily high if the oscillation was chosen large enough.
+Intersect over the countably many tests and translate through
+the $q$ atoms. This proves Theorem~\ref{chain}.
+\end{proof}
+
+\begin{corollary}
+For any totally ergodic system, every balanced sign observation
+has arbitrarily late chains as in Theorem~\ref{chain} almost
+surely at \emph{every} step $d\ge1$. No finite generation
+assumption is needed.
+\end{corollary}
+\begin{proof}
+Use the whole system in place of the atom, with $q=1$ and
+$c=0$. Bounded oscillations at step $d$ would give the
+eigenvalue $-1$ for $S^d$, contrary to ergodicity of $S^{2d}$.
+The selection of the chain now applies since $S^d$ is ergodic.
+\end{proof}
+
+\paragraph{How often the lengths work.}
+In either result fix a step in the proof with unbounded oscillations
+$\omega_l$. Fix also a requested number of starts and a minimum
+initial score. The exceptional lengths have upper Banach density
+zero, meaning the fraction of exceptions in any interval of $L$
+positive integers tends to zero uniformly as $L\to\infty$.
+
+Indeed take $\omega_0=0$ and $W(L)=\max_{0\le l\le L}\omega_l$.
+The triangle inequality and invariance on the chosen component
+give $|\omega_i-\omega_j|\le\omega_{|i-j|}$. These numbers are
+even and successive changes have size at most two. For any fixed
+positive integer $M$, put $E=\{l\ge1:\omega_l\le M\}$.
+Pick one index in $[0,L]$ for each level
+$0,2M+2,4M+4,\ldots$ through $W(L)$. Their translates of $E$
+are disjoint, since a difference of two elements of $E$ has
+oscillation at most $2M$. Restrict $E$ to an interval of $L$
+integers. The translates fit into at most $2L$ positions, so its
+size there is at most $2L/(1+\lfloor W(L)/(2M+2)\rfloor)$.
+Taking $M$ sufficiently large for the requested scores and
+chain length, every length outside $E$ works by the preceding
+selection of visits. The almost sure assertions hold simultaneously
+by countability.
+
+\paragraph{Why compact Lie extensions preserve finite generation.}
+Use the stabilizer $K$ of Section 2. The map from an eigenvalue
+to the character of right translation on its eigenspace is a
+homomorphism, by taking products of normalized eigenfunctions.
+The kernel is the base eigenvalue group by averaging on $K$.
+The continuous character group of $K$ is finitely generated.
+Indeed on a basis of one-parameter groups from its Lie algebra
+each character is of the form $\exp(2\pi i t v_j)$, giving an
+additive map to a finite-dimensional real vector space. The
+kernel is finite since products of the one-parameter groups
+contain a neighbourhood of the identity, and $K$ has finitely
+many components. The image is discrete: convergence of all
+$v_j$ to zero gives uniform convergence of the characters to one
+on this neighbourhood, using the local product coordinates with
+bounded parameters. It gives uniform convergence on the identity
+component by compactness and connectedness, since finite products
+of the neighbourhood cover that component. Any nontrivial
+character there has the whole circle as its image, a contradiction.
+A discrete subgroup of a finite-dimensional real vector space is
+finitely generated, as one sees by taking a basis of its real
+span from the subgroup and using a bounded fundamental
+parallelepiped. The extension eigenvalue group is therefore
+finitely generated if the base group is. For a torus rotation
+the character basis gives the assertion directly.
+
+\section{Arbitrary initial points}
+
+\begin{corollary}\label{uniform}
+Let $S$ be a uniquely ergodic homeomorphism of a compact metric
+space, with its invariant probability satisfying the hypothesis of
+Lemma~\ref{forced}. Suppose $A$ is Borel with discontinuity set
+of base measure zero. Let $f$ be sign-valued and Borel on
+$Y\times G$, continuous outside a set null for every invariant
+extension measure. With $m$ as in Theorem~\ref{extension}, for
+every $d$ divisible by $2^m$ and every $B>0$ there is $N(d,B)$
+such that the first $N(d,B)$ readings of every coded path contain
+an ordinary progression of step exactly $d$ with absolute sum
+greater than $B$.
+\end{corollary}
+\begin{proof}
+Otherwise take empirical laws from arbitrarily long violating
+segments, using their starting points and lengths. Pass to a
+weak limit. Its projection to the base is the prescribed law
+by unique ergodicity. Hence $T$ is continuous almost everywhere
+under this limit, so the limit is invariant by telescoping and
+weak convergence at functions continuous almost everywhere.
+Each fixed finite list of observations along the orbit is
+continuous almost everywhere for this invariant law, by the
+discontinuity hypothesis and invariance. Its distribution
+therefore also passes to the limit. For any fixed start and
+length the fraction of empirical positions losing the internal
+progression at the right-hand end tends to zero. Intersecting
+the resulting bounds over all starts and lengths contradicts
+Theorem~\ref{extension}.
+\end{proof}
+
+For example the statement includes tables chosen separately on
+finitely many intervals of a circle, with sign readings continuous
+off the required null sets. Since the assertion is uniform in the
+starting point, it applies inside every interval of $N(d,B)$ sites.
+Only individual steps are treated. The hypotheses concern exact
+sign observations, unlike the orthogonality estimate in \cite{angles},
+which also allows arbitrary bounded observations and polynomial
+modulation. The argument cannot rule out a system with a full
+dyadic clock already present.
+
+\paragraph{An individual sequence.}
+Theorem~\ref{chain} also applies to any signing that contains the
+language of a nonperiodic ergodic sign process with finitely
+generated eigenvalue group. More precisely assume every
+positive-probability finite word of that process occurs
+arbitrarily late in the signing. Each chain is witnessed by a
+finite word of positive probability, so the same step and length
+work in the signing. Arbitrarily late translations can be taken
+on a fixed residue by passing to a subsequence of occurrences.
+Using successively longer words, if desired, one residue works
+for arbitrarily long chains at each indicated step.
+
+For example suppose the base is a minimal uniquely ergodic
+homeomorphism with finitely generated eigenvalue group, the
+table $A$ is continuous and the sign observation is continuous
+on the orbit closure under consideration. That orbit closure
+is minimal. Indeed a minimal compact subsystem projects onto
+the base, and all its right translates are minimal and together
+cover the space. Choose one containing the initial point.
+Its forward orbit is dense there, as are all its tails.
+Take any ergodic law on the orbit closure. It has full support.
+If the sign process were $q$-periodic almost surely then
+continuity and full support would give periodicity along
+the original path. Thus each nonperiodic path has the stated
+chain conclusion by applying Theorem~\ref{chain} to the
+extension law. The measure generated by the sign observation
+is a factor and also has finitely generated eigenvalue group.
+Each fixed witnessing word even occurs with bounded gaps, by
+a finite subcover of its translates in the minimal system.
+
+\paragraph{Checks.}
+The file \texttt{Forced.lean} verifies the finite height,
+eigenphase, divisibility and starting-score calculations. The measure theory
+and the full theorems are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{phase} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}{How much of a sign word remains unknown after one is told the entire dyadic phase?}
+\bibitem{angles} Dev Pratap Singh,
+\href{AllAngles.pdf}{Smooth matrix products at every irrational rotation number}.
+\bibitem{lie} Pavel Etingof,
+\href{https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf}{Lie Groups and Lie Algebras}, MIT 18.755 notes, Spring 2024.
+\end{thebibliography}
+\end{document}

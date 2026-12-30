@@ -1,0 +1,824 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Two integer growth rates on any alphabet}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Two integer rates]{Two integer growth rates on any alphabet}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{\overline{\mathbb Q}}
+\begin{document}
+\begin{abstract}
+We exclude a square-root bound for primitive substitutions on
+any finite alphabet when the coded lengths are sums of two
+integer powers with fixed rational coefficients. The two powers
+may be multiplicatively independent and may share prime factors.
+We retain a whole space of residue samples through a possibly
+singular matrix recurrence. The main step handles the negative
+powers in a triangular system. First we transport a single source
+for a fixed number of levels. Polynomial identities then extend
+the conclusion to a growing number of levels chosen using a
+prime valuation. All discrepancy witnesses are ordinary arithmetic
+progressions.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Use the conventions of \cite[Section 1]{one}. In particular the
+alphabet is finite, the substitution is primitive, and every
+letter has a fixed sign-word coding, possibly empty, with at
+least one nonempty output. A signing $x$ is covered if, for each
+level, some tail is a concatenation of that level's coded images.
+Let $\ell_n$ be the coded length column and
+\[
+ D_x(d)=\sup_{a\ge0,\,l\ge1}
+                  \left|\sum_{j=0}^{l-1}x_{a+jd}\right| .
+\]
+
+\begin{theorem}\label{main}
+Suppose on a tail of the levels
+\[
+                  \ell_n=w\lambda^n+v b^n
+\]
+for fixed rational columns and positive integers $\lambda>b\ge1$,
+with $w$ strictly positive. One may first take a power of the
+substitution. Then for every covered signing
+\[
+                  \limsup_{d\to\infty}D_x(d)/\sqrt d=\infty.
+\]
+\end{theorem}
+
+The conclusion also holds if this two-rate condition holds
+just for the column $L_n$ of signed lengths of basis loops of
+the endpoint graph, requiring a nonzero leading column rather
+than positivity. Here loops and the induced action $M$ are as
+in \cite[Sections 3--5]{cycles}. When the loop column uses both
+rates and they are multiplicatively independent, either some
+fixed step has infinite discrepancy or there exist a fixed positive
+integer $g$ and constants $c,\eta>0$ with
+\[
+             D_x(gp)\ge\exp(c p^\eta)
+\]
+for all but $O(Q^{3/5})$ primes $p\in[Q,2Q]$.
+
+The case of dependent rates is covered by \cite{bands,moving}.
+The proof of \cite{three} for three letters used one projective
+ratio. We need a whole column here. We explain why the additional
+coordinates do not require any hypothesis on the rank.
+
+\begin{corollary}
+For a primitive substitution with an arbitrary finite alphabet
+and coding as above, the same unboundedness holds whenever the
+rational span of the length columns on a tail has dimension at
+most two. It also suffices to have this bound on the span of
+the columns of loop lengths.
+\end{corollary}
+\begin{proof}
+Take the stable span, dropping the transient powers. The induced
+operator is invertible there. Its characteristic polynomial is
+integral by using the saturated lattice. The Perron eigenvalue
+occurs simply and has strictly largest modulus. For an irreducible
+characteristic polynomial use \cite[Theorem 1]{one}. In the
+remaining case the two eigenvalues are distinct nonzero integers.
+Square to remove a possible negative sign and apply
+Theorem~\ref{main} to the resulting two powers.
+\end{proof}
+
+\section{Reductions on the loops}\label{reduce}
+
+Suppose all the individual discrepancies are finite. Take a
+power and discard initial levels as in \cite[Section 2]{one},
+so that the kernel of the loop matrix $M$ is the kernel of all
+its positive powers. This preserves the form of the hypothesis.
+In loop coordinates the leading rate is the Perron root, by
+taking a directed cycle. Write
+\[
+                  L_n=w'\lambda^n+v' b^n .
+\]
+When both columns are nonzero, they are independent eigenvectors
+of $M$ for the indicated rates, by comparing two successive
+levels. The gcd $g_n$ of $L_n$ satisfies $2g_n\mid g_{n+1}$ by
+the sampled parity argument of \cite{one}, which did not use
+the irreducibility of a length recurrence. This excludes $b=1$
+when $v'\ne0$, since a fixed integer linear form removing the
+leading column but not the other would be a nonzero constant
+divisible by every $g_n$.
+
+When only the leading rate is present, or the two are
+multiplicatively dependent, lift the coefficient columns through
+the loop map $J$ to rational eigenvectors of the original count
+matrix as in \cite[Section 6]{cycles}. The error after lifting
+evolves on $\ker J$, the space of vertex differences, where
+powers are bounded. The original lengths therefore have the
+common-base form with bounded errors, and the leading coefficients
+are positive by primitivity. The local theorem of \cite{moving}
+gives the result, including when the tiles are used with arbitrary
+adjacencies on a tail. We henceforth take both columns nonzero
+and $\lambda,b$ multiplicatively independent.
+
+Write $x_n=X^{\lambda^n}$, $y_n=X^{b^n}$, using lower-case $x$
+also as a formal variable when it occurs with $y$.
+Use $\phi(x,y)=(x^\lambda,y^b)$, $\sigma f=f\circ\phi$,
+and subscript $n$ for evaluation at $(x_n,y_n)$. A fixed
+rational exponent denominator can be cleared by substituting
+$X^a$ for $X$ with fixed integer $a$. In particular the prefix
+matrix on loops after clearing the length coefficients is
+$\mathcal B(x_n,y_n)$ for a fixed integer Laurent matrix.
+Finite sets of distinct exponent pairs separate on a tail,
+by comparing the fast powers first.
+
+\paragraph{The two prime supports.}
+We show that every prime of one rate divides the other. This
+extends the two-prime obstruction of \cite{seven} to generically
+singular matrices. Suppose $p$ divides just one rate. A nonzero
+Laurent polynomial $F(x,y)$ cannot vanish on a sequence of
+specializations
+\[
+             F(\zeta^{\lambda^n},\zeta^{b^n})=0
+\]
+with $n\to\infty$, $\zeta$ primitive of order $l p^k$, $k\to\infty$,
+where $l$ is a fixed sufficiently large auxiliary prime avoiding
+both rates. Indeed use integral coefficients and take $l$ larger
+than the number of terms and all absolute differences of
+corresponding exponents. Separate the primitive $l$th and $p^k$th
+roots. Group terms by the exponent on the $l$th root. The
+minimal polynomial over the other cyclotomic field has degree
+$l-1$, and at least one class is empty. Thus each occupied group
+has sum zero on the $p^k$th root. Two distinct terms in a group
+must then coincide in exponent modulo $p^{k-1}$, by the polynomial
+$1+Z^{p^{k-1}}+\cdots+Z^{(p-1)p^{k-1}}$. A fixed such pair on a
+subsequence must agree exactly in the coordinate whose rate is
+a $p$-adic unit. Agreement modulo $l$ then forces agreement also
+in the other coordinate, a contradiction.
+
+Take the products of $J_0$ and $J_0+1$ consecutive prefix matrices
+where $J_0$ is sufficiently large for their generic ranks to
+agree, as in the delayed sampling argument of \cite{one}. Choose
+one nonzero minor of the required size for each. With $l$ chosen
+for both, the minors are nonzero on the above grids at every
+starting level beyond one fixed threshold, for all large $k$.
+Indeed unbounded levels were just handled, and any finite list
+of high levels gives fixed nonzero one-variable polynomials.
+Thus the transitions remain injective on the stabilized images.
+But at a fixed sufficiently high starting level the full sign
+and length columns are independent at these roots for large $k$,
+whereas eventually they must be dependent at each such root
+by the loop argument, including after the fixed power substitution
+in $X$. This contradiction proves equality of the prime supports.
+
+Put $m=\gcd(\lambda,b)>1$. Use the delayed sampling construction
+of \cite[Section 2]{one} with the two present coordinates.
+It used only separation, divisibility and the loop identities.
+After increasing the fixed rescaling, $m^n\mid a g_{n-J_0}$
+because $m^{n-J_0}$ divides the rescaled $L_{n-J_0}$.
+We obtain a nonzero exterior column $U_n$ defined projectively
+over $\Q(X^{m^n})$, of Laurent degrees $O(\lambda^n)$,
+with the prime bound of \cite[Section 2]{one} at a fixed spacing
+$g$. In a rational basis of the exterior power of the stable
+image the matrix update is invertible. A basis and left inverse
+are fixed rational templates. In particular these coordinate
+changes also preserve the projective field after clearing fixed
+denominators.
+
+\section{A triangular form with matrix blocks}\label{sec:gauge}
+
+Here $\lambda>b>1$ are integers,
+$\phi(x,y)=(x^\lambda,y^b)$ and $\sigma F=F\circ\phi$.
+Use $\K=\overline{\mathbb Q}$ and
+$\mathcal E=\bigcup_{J\ge1}\K(y^{1/J})$.
+Write $\mathcal F$ for the field of series
+\[
+          F=\sum_{q\in J^{-1}\mathbb Z,\ q\ge q_0} F_q(y)x^q,
+       \qquad F_q\in\K(y^{1/J}),\qquad
+       p(F_q)\le C(1+\max(q,0)),
+\]
+where $p(a)$ is the nonnegative pole order at $y=0$, with
+$p(0)=0$. The integer $J$ and the bound $C$ may depend on the
+series. For matrices take the maximum pole order over the entries.
+Indeed $p$ takes at most the maximum under addition and at most
+the sum under multiplication. To invert a nonzero series, factor
+out the leading term. In the remaining unit with constant one,
+each coefficient of positive degree $q$ has pole order at most
+$C' q$, since those degrees are bounded away from zero.
+The geometric expansion preserves this bound. Addition and
+multiplication also preserve membership, by using a common
+denominator and factoring out fixed powers of $x$. Both
+$\sigma$ and its inverse preserve the field.
+
+\begin{lemma}\label{lem:gauge}
+For every $D\in\mathrm{GL}_n(\mathcal F)$ there are
+$H\in\mathrm{GL}_n(\mathcal F)$ and a block upper triangular
+matrix $\Theta$ with
+\[
+                         D H=(\sigma H)\Theta .
+\]
+Each diagonal block is invertible over $\mathcal E$.
+All entries strictly above the block diagonal are finite sums
+of nonpositive rational powers of $x$ with coefficients in
+$\mathcal E$.
+\end{lemma}
+
+\begin{proof}
+We first record a contraction used twice. Suppose a matrix
+unknown $G$ is required to have strictly positive $x$-order and
+\[
+                  G=U+\sum_{i=1}^s V_i\,(\sigma^i G)\,W_i
+\]
+where $U$ has strictly positive order and the finitely many
+coefficients $V_i,W_i$ have nonnegative order in $\mathcal F$.
+The zero matrix has infinite order. Starting with zero, successive
+differences have orders growing at least by a factor $\lambda$,
+so iteration stabilizes at each degree on a fixed mesh
+$J^{-1}\mathbb Z$. To check the pole bound, suppose the input
+at degree $q>0$ costs at most $Cq$. A contribution at degree
+$d=u+\lambda^i q+v$, from degrees $u,v\ge0$ of the two
+coefficients, costs at most
+\[
+                   C b^i q+C_0(2+u+v).
+\]
+Choose $C\ge C_0$ to cover $U$ and satisfy
+$C(\lambda-b)/J\ge2C_0$. The cost is then at most $Cd$.
+Here $p(\sigma^i a)=b^i p(a)$ for $a\in\mathcal E$.
+The limit therefore belongs to $\mathcal F$.
+
+For $n\ge1$ act on rows by $Lv=(\sigma v)D$. Choose $v$ such
+that $v,Lv,\ldots,L^{n-1}v$ form a basis. In detail, let each
+entry of $v$ be a polynomial in $x$ of degree less than $n$
+with separate indeterminates fixed by $\sigma$. Before multiplying
+the rows by the respective invertible products of matrices, the
+coefficient map to the rows uses a Vandermonde matrix on
+$x,x^\lambda,\ldots,x^{\lambda^{n-1}}$. Thus the determinant of
+the desired rows is a nonzero polynomial in the indeterminates.
+They may be specialized in the infinite constant field $\K$.
+Write
+\[
+                      \sum_{i=0}^{n} a_i L^i v=0 ,
+                    \qquad a_0 a_n\ne0 .
+\]
+The first coefficient is nonzero because $L$ is invertible and
+semilinear, so the rows from $Lv$ through $L^n v$ are also
+independent.
+
+For each nonzero $a_i$ let $d_i$ be its $x$-order. Set
+\[
+        u=\max_{\substack{1\le i\le n\\a_i\ne0}}
+                      \frac{d_0-d_i}{\lambda^i-1},
+       \qquad A_i=x^{\lambda^i u-d_0-u}a_i,
+       \qquad \alpha_i=[x^0]A_i .
+\]
+All the $A_i$ have nonnegative order, $\alpha_0\ne0$, and the
+last index $r$ with $\alpha_r\ne0$ is positive.
+Let $e_1,\ldots,e_r$ be the standard rows of length $r$.
+Use the matrix $B$ with rows
+\[
+                  e_2,\ldots,e_r,\quad
+                -\alpha_r^{-1}\sum_{j=0}^{r-1}\alpha_j e_{j+1}.
+\]
+This is invertible over $\mathcal E$ by $\alpha_0\ne0$, including
+when $r=1$. Write $C_0=I$ and $C_{i+1}=(\sigma C_i)B$.
+Then $e_1 C_i=e_{i+1}$ for $0\le i<r$, while $e_1 C_r$ is the
+last row of $B$. This follows by iteration because the first
+$r-1$ rows of $B$ are constant. Hence
+$\sum_i\alpha_i e_1 C_i=0$.
+
+Seek a row $f=x^u(e_1+G)$ satisfying
+\[
+                      \sum_i a_i(\sigma^i f)C_i=0 .
+\]
+After removing the common power $x^{d_0+u}$, the equation is
+\[
+           G=-A_0^{-1}\sum_i A_i e_1 C_i
+              -\sum_{i=1}^n(A_i/A_0)(\sigma^i G)C_i .
+\]
+Its first term has strictly positive order by the preceding
+identity. The contraction gives $G$ of strictly positive order
+in $\mathcal F$.
+
+Define $Y$ with $n$ rows and $r$ columns by
+\[
+                 (L^i v)Y=(\sigma^i f) C_i
+                          \qquad(0\le i<n).
+\]
+The recurrence and the equation for $f$ imply the same equality
+for $i=n$. Thus
+$(\sigma L^i v)DY=(\sigma L^i v)(\sigma Y)B$
+for $0\le i<n$, proving $DY=(\sigma Y)B$.
+The first $r$ prescribed rows on the right, after removal of
+the respective powers $x^{\lambda^i u}$, form a matrix with
+constant term $I_r$. Hence $Y$ has rank $r$. Complete its
+columns to a basis. The transformed matrix has first diagonal
+block $B$ and is zero below this block. Induct on the remaining
+invertible block.
+
+Finally, in order of increasing block distance $j-i>0$, let
+$Q$ be the current $(i,j)$ block and $B_i,B_j$ the diagonal
+blocks. Use a change of basis equal to the identity except for
+a block $P$ in position $(i,j)$. This replaces $Q$ by
+$Q+B_i P-(\sigma P)B_j$. All other affected blocks are at
+strictly larger distance, by upper triangularity. If $Q_+$ is
+the positive-degree part, solve
+\[
+               P=-B_i^{-1}Q_+ + B_i^{-1}(\sigma P)B_j
+\]
+by the same contraction. The resulting block is $Q-Q_+$, a
+finite sum as required. The successive changes compose by
+multiplication, proving the lemma.
+\end{proof}
+\section{The vertical columns}\label{columns}
+
+A fixed finite list of series of Section~\ref{sec:gauge} specializes
+to Laurent series in $X$ on a fixed fractional mesh at all large
+levels. Indeed the orders from a term of positive horizontal
+degree $q$ are at least $q\lambda^n-C(1+q)b^n$. First degrees
+therefore separate from all higher ones, also in each fixed
+field identity. The specializations use exponents in
+$(m^n/J)\Z$ for a fixed $J$. In the following argument we clear
+fixed denominators by enlarging the power substitution in $X$.
+Equivalently one may replace $x,y$ in every template by
+$x^J,y^J$. This commutes with $\phi$.
+
+Apply Lemma~\ref{lem:gauge} to the invertible matrix obtained in
+Section~\ref{reduce}, writing the resulting column in the basis
+$H$. This gives projective columns $W_n$ of Laurent series over
+$\K$, defined over $\K((X^{m^n}))$, evolving by the specializations
+of $\Theta$. We shall eliminate the strictly negative horizontal
+powers on this particular trajectory.
+
+We use a fact about a nonzero bottom group of coordinates $V_n$
+which already evolves projectively by an invertible matrix
+$B(y_n)$ over $\K(y_n)$. For fixed $n$, use the inverse
+updates from $n+j$, where $b^n\mid m^{n+j}$ by equality of
+the prime supports. The matrices involved use only powers of
+$X^{b^n}$. Thus there are representatives $v_n(Y)$ over
+$\K((Y))$ giving $V_n$ at $Y=y_n$, with
+\begin{equation}\label{slow}
+                  v_{n+1}(Y^b)\parallel B(Y)v_n(Y).
+\end{equation}
+
+\begin{lemma}\label{orbit}
+The representatives can be chosen from a fixed finite-dimensional
+vector space over the constant field $\K$. Moreover, for any
+fixed matrix $F(Y)$ over $\K((Y))$, either $F v_n=0$ eventually
+or its nonvanishing levels have bounded gaps.
+\end{lemma}
+\begin{proof}
+Choose a basis of the span of the columns over $\K((Y))$
+from among them. In these coordinates group the points according
+to their nonzero positions. Within one such group choose a
+reference point. For any two positions in the group the ratio
+of their coefficients divided by the corresponding ratio at
+the reference is constant in $Y$. Indeed for each $j$ apply
+the common product of $j$ matrices from \eqref{slow} to all
+points and basis vectors. Each image is proportional to a
+column over $\K((Y^{b^j}))$. Scaling the basis columns cancels
+in the double ratio, as does scaling the points. Solving for
+coordinates by minors puts this double ratio in
+$\K((Y^{b^j}))$ for every $j$. Their intersection is $\K$.
+After one scalar normalization each column of the group is
+therefore a constant linear combination of fixed columns.
+There are only finitely many groups.
+
+For the last assertion the rank of any fixed-length consecutive
+block of columns is unchanged when shifted one place, since
+the common matrix is invertible and substitution $Y\mapsto Y^b$
+preserves ranks. The ranks as functions of block length eventually
+stabilize to the rank of the entire list. Thus every sufficiently
+long consecutive block spans the same space. A fixed map
+killing a whole such block kills all the columns.
+\end{proof}
+
+We will use two consequences repeatedly. In a fixed finite-dimensional
+space of Laurent series over the constants, nonzero orders are
+bounded above and below. For the upper bound use the decreasing
+subspaces on which more and more initial coefficients vanish.
+The same bounds hold for quotients of two such nonzero series.
+Normalize $v_n$ to minimum order zero, allowing finitely many
+monomial shifts in the list of generators. The multipliers
+$h_n$ defined by
+\[
+                 B(Y)v_n(Y)=h_n(Y)v_{n+1}(Y^b)
+\]
+then have bounded orders in absolute value, by the fixed matrix
+and its inverse.
+
+\section{Removing the negative powers}\label{remove}
+
+Start with the last nonzero block, whose index is constant
+on a tail by block triangularity. Work upwards one block at
+a time. Suppose the lower group has already been made vertical
+on this trajectory. The update for this group and the next
+block above it has the form
+\[
+       \begin{pmatrix}
+           A(y)&F_0(y)+\sum_{u<0}x^u F_u(y)\\
+           0&B(y)
+       \end{pmatrix},
+\]
+where $A,B$ are invertible. Any terms removed from the lower
+group that vanish on the actual columns can simply be set
+to zero there. This does not alter the remaining upper
+coordinates or require a matrix identity off the trajectory.
+
+We can put all negative exponents in a single band
+\[
+                       -\lambda R<u<-R
+\]
+for some positive irrational $R$. Take $R$ larger than the
+original absolute values. Replacing the upper coordinate by
+itself minus $x^u C(y)$ times the lower group adds $A C$ to
+$F_u$ and adds $-(C\circ (y\mapsto y^b)) B$ to $F_{\lambda u}$.
+Take $C=-A^{-1}F_u$ and repeat on the terms in $(-R,0)$.
+Each moves only finitely often. These changes produce only
+nonpositive powers in any higher rows. We may clear denominators
+before this step so that the $u$ are integers.
+
+Write the upper component now as $z_n$ when the bottom is
+$v_n(y_n)$ as in Lemma~\ref{orbit}. Then
+\begin{equation}\label{advance}
+ h_n(y_n)z_{n+1}
+       = A(y_n)z_n+F_0(y_n)v_n(y_n)
+                         +\sum_{u<0}x_n^u F_u(y_n)v_n(y_n).
+\end{equation}
+Every coordinate of $z_n$ uses only powers of $X^{m^n}$.
+For some $\epsilon>0$ and large $n$,
+\begin{equation}\label{bound}
+                   \ord z_n\ge(-R+\epsilon)\lambda^n
+\end{equation}
+where order of a column is the least entry order. Indeed the
+most negative source at level $i$ has order at least
+$(-\lambda R+c)\lambda^i-O(b^i)$ for a fixed $c>0$.
+Propagation to level $n$ loses at most $O(\sum_{j<n} b^j)=O(b^n)$
+uniformly in $i$. Start at a fixed sufficiently late level and
+use $i\le n-1$.
+
+\paragraph{Comparing the sources.}
+Fix an integer $k\ge1$ and put
+\[
+ A_j(Y)=A(Y^{b^{j-1}})\cdots A(Y),\qquad
+ B_j(Y)=B(Y^{b^{j-1}})\cdots B(Y),\qquad A_0=B_0=I .
+\]
+On propagation from $n$ to $n+k$, use $Y=y_n$.
+The output, before scalar normalization, has lower column
+$B_k(Y)v_n(Y)$ and upper column
+\begin{equation}\label{spread}
+ A_k(Y) z_n+
+ \sum_{0\le j<k}\sum_{u\le0} X^{u\lambda^{n+j}}
+           A_{k-j-1}(Y^{b^{j+1}}) F_u(Y^{b^j}) B_j(Y)v_n(Y).
+\end{equation}
+All negative sources have distinct horizontal exponents by the
+choice of the band. The formula is exact, with the $h_i$
+absorbed by the choice of output scale.
+
+For a chosen negative $u$ set
+\[
+        a_{u,k}(Y,v)=A_{k-1}(Y^b)F_u(Y)v,\qquad
+        b_k(Y,v)=B_k(Y)v .
+\]
+Compare any component of $a_{u,k}$ with any nonzero component
+of $b_k$, writing $R_{u,k}(Y,v)$ for this quotient.
+We claim that for each fixed $k$ and all sufficiently large $n$,
+\begin{equation}\label{coset}
+       X^{u\lambda^n} R_{u,k}(X^{b^n},v_n(X^{b^n}))
+                      \ \in\ \K((X^{m^{n+k}})).
+\end{equation}
+
+Indeed divide \eqref{spread} by the chosen lower component and
+subtract the result after replacing $X$ by $\zeta X$, with
+$\zeta$ a primitive $m^{n+k}$th root. The difference vanishes
+by the projective support of the output. The first input term
+and the terms with $u=0$ have order at least
+$(-R+\epsilon/2)\lambda^n$ by \eqref{bound}. For each negative
+source the difference of its two contributions has order, if
+nonzero,
+\[
+                      u\lambda^{n+j}+O_k(b^n).
+\]
+To see this, $\zeta^{b^n}$ ranges over a fixed finite set for
+fixed $k$, as its order divides $m^k$. With $v_n$ in the space
+of Lemma~\ref{orbit}, the vertical numerators and denominators,
+including rotated ones, thus belong to fixed finite-dimensional
+spaces over $\K$. Clearing a pair of denominators still gives
+a finite-dimensional space, even allowing arbitrary constant
+phases. The orders of the nonzero vertical differences are
+therefore bounded in both directions. For large $n$ the indicated
+orders are distinct and below that of the input term. None can
+occur in a zero sum. Taking $j=0$ proves \eqref{coset}.
+
+Suppose $F_u v_n$ is not eventually zero. For some fixed integer
+$H$ it is nonzero at least once every $H$ levels, by
+Lemma~\ref{orbit}. If a prime $p\mid b$ satisfies
+$\nu_p(\lambda)<\nu_p(b)$, choose $k$ with
+$k\nu_p(m)>\nu_p(u)$. Every exponent of the indicated nonzero
+source has the form $u\lambda^n+j b^n$ with $j\in\Z$ and for
+large $n$ has $p$-valuation $\nu_p(u)+n\nu_p(m)$. This contradicts
+\eqref{coset}, since both transporting matrices are invertible.
+We are left with $m=b$, so write $l=\lambda/b\in\N$.
+
+\paragraph{Uniformity in the later level.}
+Write $r$ for the dimension of the constant-space list of
+representatives in Lemma~\ref{orbit}. For fixed $k$ compare
+as in \eqref{coset}, choosing components of least order in
+both nonzero columns. A linear image of our space has at
+most $r$ possible finite minimum orders, since columns of
+distinct orders are linearly independent over the constants.
+Hence there are at most $r^2$ possible orders of the resulting
+ratios, even though the values of these orders may depend on $k$.
+
+If $p\mid b$ has $\nu_p(\lambda)=\nu_p(b)$, then by \eqref{coset} only $r^2$ residues
+of $u l^n$ modulo $p^{k\nu_p(b)}$ can occur on the nonvanishing
+levels sufficiently far out, for each fixed $k$. Indeed after
+dividing the exponents by $b^n$, the least order of the ratio
+plus $u l^n$ is divisible by $b^k$. But choose $k$ so large
+that $u l^n$ has distinct residues modulo $p^{k\nu_p(b)}$ over
+any $(r^2+1)H$ consecutive indices. This follows by considering
+the finitely many nonzero $u(l^j-1)$ for gaps $j$ in this range,
+since $l$ is a unit at $p$. The bounded gaps of the
+nonvanishing levels give a contradiction.
+
+Consequently we may assume $\nu_p(\lambda)>\nu_p(b)$ for every
+$p\mid b$. For fixed $k$ we have $b^k\mid l^n$ eventually.
+Thus \eqref{coset} forces every ratio $R_{u,k}(Y,v_n(Y))$ to
+be invariant under $Y\mapsto\xi Y$ for a primitive $b^k$th
+root $\xi$. We need this conclusion simultaneously for all $k$.
+Represent $v_n$ by its $r$ constant coordinates. Clear the two
+denominators in the rotation identity and compare Laurent
+coefficients. Each equation is homogeneous quadratic in those
+coordinates. This includes all pairs of components, with zero
+denominators giving automatic equations. Across all $k$ these
+equations span a space of dimension at most $r(r+1)/2$.
+Select a finite basis from the list. Since each basis equation
+holds on a tail, all the equations hold on a common tail. Therefore
+for all sufficiently large $n$ we have
+\begin{equation}\label{all}
+       R_{u,k}(Y,v_n(Y))\in\K((Y^{b^k}))\quad\text{for every }k\ge1 .
+\end{equation}
+Make the threshold common to all negative $u$, including those
+for which the contribution eventually vanishes.
+
+\paragraph{The final separation.}
+Choose a prime attaining
+\[
+          \gamma=\min_{p\mid b}\frac{\nu_p(\lambda)}{\nu_p(b)}.
+\]
+By equality of prime supports and multiplicative independence,
+$\gamma<\log_b\lambda$, since the latter is a weighted average
+of the displayed ratios. Take $\gamma<\theta<\log_b\lambda$
+and now use $n+k=\lfloor\theta n\rfloor$. We have
+$b^{n+k}=o(\lambda^n)$.
+
+In \eqref{spread} divide by a lower component of minimum order.
+By \eqref{all} the source from level $n+j$ with exponent $w<0$
+is supported in
+\[
+                    w\lambda^{n+j}+b^{n+k}\Z.
+\]
+Indeed apply \eqref{all} at that starting level with delay $k-j$.
+The intermediate factor from $B_j(Y)v_n(Y)$ cancels with the
+same scalar in the final lower component. The class of
+$u\lambda^n$ is nonzero and disjoint from all the other source
+classes. At our chosen prime, the valuations of
+$u-w\lambda^j$ are bounded uniformly for $j\ge0$ except for
+$w=u,j=0$: these differences never vanish by the band, and for
+large $j$ the valuation is just that of $u$. So their valuations
+after multiplication by $\lambda^n$ are below
+$(n+k)\nu_p(b)$ for large $n$, as is the valuation of $u\lambda^n$.
+
+The chosen source has a nonzero entry of order
+$u\lambda^n+O(b^{n+k})$ whenever $F_u v_n\ne0$. In fact the
+initial nonzero column $F_u(Y)v_n(Y)$ has bounded minimum
+order by finite dimensionality, and each product of vertical
+matrices and its inverse has pole cost $O(b^{n+k})$ in $X$ by a
+geometric sum. The same bounds apply to the order of the chosen
+lower component. The input term and zero-degree sources still
+have order at least $(-R+\epsilon/2)\lambda^n$. The selected
+exponent cannot cancel and is forbidden by the support of the
+output. This is the last contradiction.
+
+All negative terms therefore act by zero on the actual lower
+column on a tail. The enlarged group now has an invertible
+vertical update. Repeating for all blocks and ignoring identically
+zero final coordinates proves that the original exterior line
+has the form
+\begin{equation}\label{form}
+                       [U_n]=[H(x_n,y_n)v_n(y_n)] ,
+\end{equation}
+after fixed rescaling. Here $H$ is of full column rank over
+$\mathcal F$ and $v_n$ satisfies \eqref{slow} for some fixed
+invertible vertical matrix. The rational basis of the stable
+image and all changes of variables are included in $H$.
+
+\section{Recovering rational functions}
+
+We use \cite[Section 2]{three} over $\K$ in the following form.
+Let $f_i(x,y)$ be a finite list of series in $\mathcal F$ independent
+over the rational function field, and $g_j(z)$ a finite list of
+Laurent series over $\K$ independent over $\K(z)$. Work with
+integral exponents by a fixed power substitution throughout,
+allowing Laurent shifts. If $b^{n+k}/\lambda^n$ tends to a
+positive irrational number, then
+\[
+                  f_i(x_n,y_n)\,g_j(X^{b^{n+k}})
+\]
+are independent against polynomial relations of degrees
+$O(\lambda^n)$ for large $n$ on this subsequence. The cited
+strip argument works without change over this field: the
+independent variables separate, the linear pole bound permits
+truncation, and the dimension comparison and the minor argument
+are over a field. The version with $g_1=1$ does not need $k$.
+When clearing denominators first take a common power for the
+fixed series and use ordinary rational functions in the new
+variables for the independence tests.
+
+Take a basis $f_i$ for the entries of $H$ over $\K(x,y)$ and
+write $H=\sum f_i H_i$ with rational matrices. Take $g_j$ a
+basis over $\K(z)$ of the span of all scalar coordinates of
+the $v_n(z)$, possible by Lemma~\ref{orbit}. Thus
+\[
+                         v_N(z)=\sum_j g_j(z) w_{j,N}(z)
+\]
+where the columns $w_{j,N}$ are rational of uniformly bounded
+degree and have a common fixed denominator. Expand the finitely
+many constant-space generators in this basis. The ranks of the
+matrices of columns $w_{j,N}$ can change, but rank one is
+equivalent to $v_N$ being projectively rational. Indeed ratios
+over $\K(z)$ are precisely the proportionalities of the
+coefficient rows over that field. Projective rationality passes
+both ways in \eqref{slow}. For the forward direction use
+$\K(Y)\cap\K((Y^b))=\K(Y^b)$, by the basis of powers $1,\ldots,Y^{b-1}$.
+
+Choose a subsequence $n,k$ as above, with $k>0$, by irrationality
+of $\log_b\lambda$. Invert the vertical update from $N=n+k$
+to $n$. This gives
+\[
+                   [v_n(y_n)]=[D_n(X)v_N(X^{b^N})]
+\]
+where $D_n$ is an invertible rational matrix of degree
+$O(b^N)=O(\lambda^n)$ after common clearing of denominators.
+The degree estimate sums the individual costs $O(b^j)$.
+
+Take all two-row minors of the right side of \eqref{form}
+against the actual Laurent polynomial column $U_n$. Expanding
+both bases and clearing denominators costs degree $O(\lambda^n)$.
+Independence of the products implies that every column
+\[
+                H_i(x_n,y_n)D_n(X)w_{j,N}(X^{b^N})
+\]
+is proportional to $U_n$ or zero. Some constant combination of
+the $H_i$ has full column rank over $\K(x,y)$, since the generic
+combination has a nonzero minor as witnessed by $H$. Its high
+specializations retain this rank. Thus the $w_{j,N}$ together
+have rank only one, proving projective rationality. In particular
+one of these nonzero columns, before evaluation, represents $v_N$
+with uniformly bounded degree. Rationality propagates as above
+to all levels, and the fixed basis formula gives the same uniform
+degree bound at each of them.
+
+Finally use the version with just the $f_i$ directly on
+\eqref{form}, with these bounded-degree representatives for
+$v_n$. Each $H_i(x_n,y_n)v_n(y_n)$ is zero or proportional to
+$U_n$, and some is nonzero. This is the bounded-support conclusion
+of \cite[Section 5]{one}. Just as there, normalize by a common
+monomial and gcd, apply Galois conjugation and use separation
+on a fixed finite support to take primitive integral Laurent
+representatives. By \cite[Section 6]{one}, propagation now gives
+a scalar product with factors from a finite list after removal
+of numerical contents, and bounded gaps between factors vanishing
+at $(1,1)$. That section uses only finite torus pullback, separation
+of monomials, stability of $\ker M$ and eventual collapse at
+roots, all established here.
+
+\section{The prime comparison on the diagonal}
+
+We verify the modifications needed to use the changing-list test
+of \cite[Section 7]{one}. Write $T=\operatorname{diag}(\lambda,b)$,
+$l=(\lambda^{n_*},b^{n_*})^\top$ with $n_*$ the fixed starting
+level. The specialization at index $i$ has exponents $l^\top T^i u$.
+Fixed distinct pairs separate at high levels. The small-value
+estimate, the finite list and the truncation estimates in that
+test apply as written.
+
+\paragraph{A normal not on an axis.}
+For a convex mixture of the logarithms of moduli consider the
+same alternatives, positive mean or a nonzero Fourier sum on an
+orbit. If the mean is zero all positive-weight factors are
+cyclotomic products in monomials, up to units, by Boyd's theorem
+as in \cite{one}. If any positive-weight factor vanishes on the
+kernel of a primitive character with both coordinates nonzero,
+use that normal in the argument of \cite{one}. Its primitive
+directions have lengths growing at least as
+$(\lambda/b)^{|j|/2}$, since an integer vector with both
+coordinates nonzero has product of coordinates at least one
+in modulus. The negative orbit indices are finite.
+
+\paragraph{An axial zero.}
+Otherwise there is a zero factor through the origin with axial
+normal, in additive coordinates. The axial Fourier coefficients
+of the mixture are those of its one-dimensional marginal average
+in the other variable. Nonaxial factors contribute zero to the
+nonconstant coefficients of that average. Write the remaining
+one-variable logarithm as
+$\sum_{j\ge1} c_j\log|1-e(jt)|$ up to a constant, with finitely
+many nonzero real $c_j$, where $e(t)=\exp(2\pi i t)$. This follows by factoring the cyclotomic
+polynomials by inclusion-exclusion. We have $\sum c_j>0$
+by the order of vanishing at one. At positive frequencies
+\[
+      a_n=-\frac1{2n}\sum_{j\mid n} j c_j,\quad
+      |a_n|\ll1/n,\quad
+      \sum_{n\le R}a_n=-\tfrac12\sum_j c_j\log R+O(1),
+\]
+by the Fourier series of the logarithm, obtained for instance
+by radial limits. For $d=\lambda$ or $b$ on this axis, some
+sum $\sum_{i\ge0}a_{kd^i}$, $d\nmid k$, must be nonzero.
+Otherwise summing these zero sums for $k\le R$ bounds the
+last displayed partial sum by $O(1)$ since each omitted tail
+costs $O(1/R)$. Thus the compactness argument of \cite{one}
+again gives finitely many test frequencies and a uniform gain.
+
+\paragraph{The two ranges of indices.}
+In the quadratic weight of that proof choose $0<\rho<\omega<1$
+with $\lambda^\rho>b$. For a vector with nonzero first coordinate
+the expanding coordinate dominates at the late indices as before.
+For $i\ge\lceil\rho n\rceil$ a frequency
+$w+T^iu$ in the combined test has first coordinate divisible
+by $\lambda^{\lceil\rho n\rceil}$, and its second coordinate
+is $O((J+1)b^n)$ with $J$ polynomial in $n$. Hence its projection
+onto $l$ can vanish only if the vector is zero. For the earlier
+indices a nonzero frequency $w$ of the weight with nonzero
+first component dominates the projected approximant frequency
+as in \cite{one}.
+
+For a test on the second axis, the linear and quadratic orbit
+calculations instead use growth $b^j$ and the same separated
+indices. In the early range a nonzero frequency of the weight
+has second component $w_2$ of magnitude comparable to $b^r$
+with $r\ge\lceil\omega n\rceil$. Suppose
+\[
+           l_1\lambda^i u_1+l_2 b^i u_2+l_2 w_2=0,
+              \qquad |u_1|,|u_2|\le J .
+\]
+The term in $u_2$ is negligible compared with $w_2$, so
+$u_1\ne0$ and $i=r\log_\lambda b+O(\log n)$.
+Pick a prime $p\mid b$ with
+$\nu_p(\lambda)/\nu_p(b)>\log_b\lambda$, by the strict weighted
+average argument. If $u_2\ne0$, its term has strictly smallest
+$p$-valuation since the least active index $a$ satisfies $a-i\gg n$, so $\nu_p(w_2)\ge a\nu_p(b)$, and $i\gg n$.
+If $u_2=0$, the valuation of $w_2$ is at most
+$r\nu_p(b)+O(1)$, since there are only one or two active digits,
+fixed up to sign, and $1\pm b^j$ is a unit at $p$ for $j\ge1$.
+The term in $u_1$ then has strictly larger valuation. Both
+cases contradict equality. This handles every frequency in
+the weight.
+
+The exclusion of primes by counting nonzero integer projections
+and the final small-value estimate are unchanged. We obtain an
+exterior coordinate of size at least
+$\exp(c_1 Q^\eta)$ for all but $O(Q^{3/5})$ primes in
+$[Q,2Q]$. At each such prime the upper estimate from the
+fixed residue samples is $O((1+pD_x(gp))^s)$ for fixed $s,g$,
+as in \cite[Section 2]{one}. This proves the quantitative
+assertion and Theorem~\ref{main}. Because the large scores
+come from finite tiles, the chain estimate of
+\cite[Sections 9--10]{one} also applies here.
+
+\paragraph{Scope.}
+The accompanying Lean checks cover selected finite calculations.
+In particular the formal changes of basis, specialization and the
+full prime argument remain written proofs. The general endpoint
+for arbitrary signings remains open.
+
+\begin{thebibliography}{9}
+\bibitem{one} Dev Pratap Singh, \href{OneRate.pdf}{One irreducible length recurrence on any alphabet}.
+\bibitem{cycles} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/three-letters/Cycles.pdf}{Three cycles suffice on any alphabet}.
+\bibitem{three} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/three-letters/ThreeLetters.pdf}{Every primitive substitution on three letters}.
+\bibitem{seven} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/Seven.pdf}{Two different primes and seven-letter images}.
+\bibitem{bands} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/digits/Bands.pdf}{A spectral obstruction to sign words built at several rates}.
+\bibitem{moving} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/digits/Moving.pdf}{Bounded errors in a hierarchy of sign words}.
+\end{thebibliography}
+\end{document}

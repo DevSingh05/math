@@ -1,0 +1,670 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A half-scale bound for returns of a sign sequence}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Returns of a sign sequence]{A half-scale bound for returns of a sign sequence}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{abstract}
+An approximate period of a sign sequence suppresses the growth
+of its Fourier entropy over a whole interval of resolutions.
+Under a square-root bound on arithmetic progression sums, a list
+of sublinear size cannot cover half of the available scales.
+We quantify the deficit on the complementary scales by counting
+pairs of rational centres. For example, returns with error
+$O(q^{-1/3})$ at a sequence of shifts growing at most by squaring
+force scores of order at least $\sqrt{d\log d}$ at arbitrarily large steps $d$. When each step separately
+has finite discrepancy we obtain rising chains on a single row
+longer than every fixed multiple of the square root of its step.
+The result applies to singular spectra, with a hypothesis on
+the returns. The unrestricted problem remains open.
+\end{abstract}
+\maketitle
+
+\section{A criterion for a single signing}
+
+For a sequence $x$ of signs on the nonnegative integers write
+\[
+  S(a,d,l)=\sum_{j<l}x_{a+jd},\qquad
+  D(d)=\sup_{a\ge0,l\ge1}|S(a,d,l)|.
+\]
+All progressions are ordinary, and logs are to base two. Take
+a sequence of finite windows $w$ of $x$, with lengths $N\to\infty$.
+At each shift $q$ measure the smaller error between copying all
+signs and reversing all signs by setting
+\[
+ e(q)=\limsup_{N\to\infty}
+ \min_{\sigma=\pm1} \frac1N
+      \#\{0\le i<N-q:w_{i+q}\ne\sigma w_i\}.
+\]
+The limsup is along this one sequence of windows. The windows
+may all be prefixes.
+
+\begin{theorem}\label{main}
+Fix $0<\beta<1$, $A\ge1$, and let $q_i$ be strictly increasing
+positive integers satisfying
+\[
+                 e(q_i)\le A q_i^{-\beta},
+              \qquad q_{i+1}\le A q_i^{(1+\beta)/(1-\beta)}.
+\]
+Then for some $c>0$, at arbitrarily large $d$,
+\[
+                  D(d)\ge c\sqrt{d\log d}.
+\]
+If $q_{i+1}\le A q_i^\theta$ with
+$1<\theta<(1+\beta)/(1-\beta)$, put
+\[
+       \lambda=\min\left(1,\frac{\beta\theta}
+                                    {(1+\beta)(\theta-1)}\right).
+\]
+For each $\epsilon>0$, at arbitrarily large $d$ we have
+$D(d)\ge d^{\lambda-\epsilon}$. In particular $\lambda>1/2$.
+If $\theta<1+\beta$ we have the stronger conclusion $D(d)\ge c\,d$
+at arbitrarily large steps, with $c>0$ allowed to decrease.
+\end{theorem}
+
+If every $D(d)$ is finite, the first assertion gives arbitrarily
+large steps $d$ with the following property. One can fix a length
+$l$, a residue modulo $d$ and a direction $\sigma=\pm1$ and find
+arbitrarily late chains of at least
+$c'\sqrt{d\log d}$ starts in increasing order on that
+residue. The directed score $\sigma S(a,d,l)$ starts above this
+same threshold and gains exactly two between successive selected
+starts. Every intervening score on the row stays strictly above
+the earlier selected one. The power estimate has the analogous
+conclusion with threshold $d^{\lambda-\epsilon}$, or $c'd$ when
+$\theta<1+\beta$.
+The starts need not be equally spaced. Every reading within an
+individual progression is present.
+
+By a union bound, one return at $q$ with error about $q^{-1/3}$
+gives runs of order $q^{1/3}$ identical signs at step $q$
+for a copy or at step $2q$ for a sign reversal.
+The theorem uses many returns together. It gives no prescribed
+relation between the witnessing step $d$ and any particular $q_i$.
+Also, a spectral measure can be singular without giving returns
+of this quality.
+
+\section{A finite-scale spectral statement}
+
+Let $M\ge1$ be an integer. Let $\mu$ be a probability on
+$\T=\R/\Z$, and $C\ge1$. Put
+$K_l(t)=\sum_{0\le j<l}\e^{2\pi\mathrm{i}jt}$. We assume
+\begin{equation}\label{budget}
+       \int |K_l(dt)|^2\,d\mu(t)\le C^2d
+       \quad(1\le d\le2^{M/2},\quad 1\le dl\le2^M).
+\end{equation}
+Write $H_s$ for the entropy in bits of the masses of the
+$2^s$ dyadic cells of depth $s$. Use half-open cells throughout.
+Let $q$ be a positive integer, $z\in\T$ and $0<e<1$ such that
+\begin{equation}\label{tail}
+                 \mu\{\dist{qt-z}>u\}\le8e/u
+                           \qquad(0<u\le1/2).
+\end{equation}
+Associate the interval of depths
+\[
+         [\lceil\log q\rceil,\ \lfloor\log(q/e)\rfloor)
+                       \ \cap\ [0,M)
+\]
+to this triple, using the empty set if the endpoints are reversed.
+The interval records successive transitions from depth $s$ to $s+1$.
+
+\begin{theorem}\label{union}
+Take any $r$ triples as above, and let $V$ be the length of
+the union of their intervals. There are absolute $c_0,C_0>0$ with
+\begin{equation}\label{combined}
+      V-\frac M2+\frac{c_0 M}{C^2}
+                   \le C_0(1+r+\log C).
+\end{equation}
+\end{theorem}
+
+The estimate builds on the cusp tests of \cite{returns} and the
+two forbidden entropy rates of \cite{matrices}. It is important
+to have a quantitative upper bound on entropy growth over
+\emph{arbitrary intervals} of depths, since the selected intervals
+need not begin at zero or account for most of the growth.
+
+\paragraph{The lower bound and the returns.}
+First, every interval of length $2^{-M}$ has mass
+$\ll C^2 2^{-M/2}$. Indeed for $U=2^{M/2}$ at its centre choose
+$1\le d\le U$ by Dirichlet approximation, giving
+$\dist{dt}\le 2/U$ on the interval. Take $l=\lceil U/16\rceil$.
+The geometric sum has modulus at least $l/2$ there and $dl\le2^M$.
+Thus
+\begin{equation}\label{floor}
+                       H_M\ge M/2-2\log C-O(1).
+\end{equation}
+
+If $[s,h)$ is contained in one of the return intervals then
+\begin{equation}\label{small}
+                              H_h-H_s\ll 1 .
+\end{equation}
+For a random $t$ of law $\mu$ let $J\ge0$ be the first integer
+with $\dist{qt-z}\le2^J e$. Its mean is bounded absolutely
+by \eqref{tail}, and its entropy is at most $1+\E J$ by
+comparison with the geometric law $2^{-j-1}$. In any cell of
+depth $s$ the argument $qt$ has range at most one before reduction.
+For fixed $J=j$, at most three subintervals of length
+$2^{j+1}e/q$ suffice to cover the possible points. If
+$2^je\ge1/2$ use the entire cell, of length at most $1/q$.
+Thus the number of possible depth-$h$ cells is $O(2^j)$ since
+$2^h e/q\le1$. Reveal $J$ first in the conditional entropy
+given the cell at depth $s$. This proves \eqref{small}.
+
+\section{The deficit on unoccupied scales}
+
+We claim that for all $0\le s\le h\le M$,
+\begin{equation}\label{deficit}
+             H_h-H_s \le (1-c_1/C^2)(h-s)+O(1)
+\end{equation}
+with absolute constants and $0<c_1<1/2$. We give the details
+because detecting just one loss in a block of $O(\log C)$ levels
+by total variation can give a weaker dependence on $C$.
+
+For $0<\rho<1/16$ set $U_s=2^{s/2}$ and
+\[
+  B_s=\{t:\exists d\in\N,\ 1\le d<\rho U_s,\quad
+                                      \dist{dt}<\rho/U_s\}.
+\]
+Then
+\begin{equation}\label{cusp}
+                       \mu(B_s)\ll C^2\rho^4.
+\end{equation}
+Indeed use $l=\lceil U_s/(8\rho)\rceil$ for each $d$. We have
+$dl\le2^s$ whenever the range is nonempty. The modulus of
+$K_l(dt)$ is at least $l/2$ on the corresponding arc condition.
+Sum \eqref{budget} over $d$.
+
+\begin{lemma}\label{desc}
+Let $I$ be any cell of depth $s$ not contained in $B_s$.
+For some absolute $b_0$ and every integer
+$b\ge b_0+20\log(1/\rho)$, set $u=s+b$.
+Among the descendants of $I$ at depth $u$, mark the cells
+containing a reduced rational in the middle half of $I$ whose
+denominator lies in $[\rho U_u/2,3\rho U_u/4]$. The relative
+proportion marked lies between $c_2\rho^2$ and $2\rho^2$
+for an absolute $c_2>0$. Each marked cell lies in $B_u$.
+\end{lemma}
+\begin{proof}
+Here is the lattice argument of \cite[Section 3]{returns}, keeping
+track of $\rho$. Lift $I$ to the line with centre $t_0$. The
+determinant-one lattice
+\[
+             (q/U_s,\ U_s(qt_0-a)),\qquad q,a\in\Z ,
+\]
+has shortest length at least $\rho/2$. Otherwise a shortest vector
+has $q\ne0$, and reversing the sign to have $q>0$ gives
+$U_s|qt-a|\le\rho/2+q/(2U_s)<\rho$ throughout $I$,
+contradicting the hypothesis. It has a fundamental parallelogram
+of diameter $O(1/\rho)$. Take a shortest nonzero vector, of
+length $O(1)$ by Dirichlet, complete it to a basis and reduce
+the parallel component of the second vector. The perpendicular
+component has length at most $2/\rho$.
+
+Put $R=\rho U_u/U_s$ and use the rectangle
+$[R/2,3R/4]\times[-R/16,R/16]$. The count of lattice points
+in its dilate by $1/j$ equals
+\[
+          \frac{R^2}{32j^2}
+                  +O\left(\frac{R}{j\rho}+\frac1{\rho^2}\right),
+\]
+by the area of the boundary strip at the stated diameter. Subtract
+the counts for $2\le j\le2R/\rho$ to lower bound the primitive
+count, using the shortest length for the upper cutoff. Since
+$\sum_{j\ge2}j^{-2}<1$, what remains is $\gg R^2$ for large
+absolute $b_0$. Indeed the total error
+$O((R/\rho)\log(2R/\rho)+R/\rho^3)$ is then small compared to
+$R^2$ since $R\ge2^{b_0/2}\rho^{-9}$. The resulting fractions
+lie within $1/(8U_s^2)$ of $t_0$. All reduced fractions tested
+are separated by at least $1/(\rho^2 U_u^2)$, so they occupy
+distinct cells. The same separation bounds their count by
+$1+\rho^2 U_u^2/U_s^2\le2R^2$. Dividing by $2^b$ gives both
+claimed proportions. Within each marked descendant containing
+$a/q$, $\dist{qt}\le q/U_u^2<\rho/U_u$, proving containment.
+\end{proof}
+
+\paragraph{Many chances to see a rational.}
+Set $b=\lceil b_0+20\log(1/\rho)\rceil$, $m=\lceil\rho^{-2}\rceil$
+and $L=b+2m$. For every $I$ as in Lemma~\ref{desc}, use the marked
+descendants at the $m$ depths
+\[
+                        u=s+b+2j,\qquad 0\le j<m .
+\]
+Use uniform probability inside $I$ for the next calculation.
+At any two different selected depths $u<v$ the probability of
+being marked at both is at most $4\rho^4$. Indeed, the denominator
+ranges are disjoint, so a common point requires distinct reduced
+centres at distance at most $1/U_u^2$ and at least
+$1/(\rho^2 U_u U_v)$. Thus $\rho^2 U_v/U_u\ge1$ if overlap occurs.
+Inside a marked cell at depth $u$ the number of finer centres is
+at most $1+\rho^2(U_v/U_u)^2\le2\rho^2(U_v/U_u)^2$, by their
+mutual separation. The fraction of this cell marked at depth
+$v$ is therefore at most $2\rho^2$, proving the product bound.
+
+The number of marks has mean at least $c_2$ and second moment
+at most $2m\rho^2+4m^2\rho^4\le20$. By Cauchy--Schwarz, the
+union of the marked cells thus occupies at least a fixed
+fraction $c_3>0$ of each such $I$. The union can be expressed
+using only depth-$(s+L)$ cells.
+
+Choose $\rho=c_4/C$ with $c_4$ small absolutely. Suppose $s+L\le M$.
+Compare the true probabilities at depth $s+L$ with those formed
+by dividing every depth-$s$ cell's mass equally among all of
+its descendants. The latter law gives the union of the marks
+over eligible parents mass at least $c_3(1-\mu(B_s))\ge c_3/2$.
+The true mass of those marks is $O(m C^2\rho^4)\le c_3/4$ by
+\eqref{cusp} and the choice of $c_4$. Hence the two probability
+vectors differ in total variation by at least $c_3/4$. Their
+relative entropy in bits, in the order true versus equal shares,
+is exactly
+\[
+                            L+H_s-H_{s+L}.
+\]
+By Pinsker's inequality it is at least a fixed positive constant.
+Iterating over disjoint blocks of $L\ll C^2$ levels, charging the
+remainder at one bit per level, proves \eqref{deficit}.
+
+\begin{proof}[Proof of Theorem~\ref{union}]
+Partition $[0,M)$ at the endpoints of the $r$ intervals.
+Each of the at most $2r+1$ pieces either lies in one return
+interval or is disjoint from all. Apply \eqref{small} on the
+former pieces and \eqref{deficit} on the latter. Adding and
+using \eqref{floor} gives
+\[
+         M/2-2\log C-O(1)
+            \le (1-c_1/C^2)(M-V)+O(1+r).
+\]
+Rearranging gives \eqref{combined} with $c_0=c_1/2$ after
+increasing the absolute constant on the right.
+\end{proof}
+
+\section{Back to the signs}
+
+For a word $w$ of length $N\ge 2^M$, extended by zero on $\Z$,
+define
+\[
+ d\mu(t)=N^{-1}\left|\sum_{k<N}w_k\e^{2\pi\mathrm{i} k t}\right|^2\,dt,
+ \qquad C^2=\max_{\substack{1\le d\le2^{M/2}\\1\le dl\le2^M}}
+       \frac1{Nd}\sum_{a\in\Z}
+                    \left|\sum_{j<l}w_{a+jd}\right|^2 .
+\]
+Parseval gives \eqref{budget}
+and $C\ge1$.
+
+For $\sigma=\pm1$ put $z=0,1/2$, respectively, and suppose
+\[
+       N^{-1}\big(q+\#\{0\le i<N-q:w_{i+q}\ne\sigma w_i\}\big)
+                         \le e<1 .
+\]
+Then \eqref{tail} holds. Indeed, for $j\ge1$, telescoping in
+$\ell^1$, followed by $|a|^2\le2|a|$ for $|a|\le2$, gives
+\[
+ \int|\e^{2\pi\mathrm{i} j(qt-z)}-1|^2\,d\mu(t)
+     =\frac1N\sum_{i\in\Z}|w_{i+jq}-\sigma^j w_i|^2\le4je.
+\]
+Here the one-step $\ell^1$ sum counts the two boundary pieces
+and twice the mismatches. On $\dist{qt-z}>u$ the average of
+the integrands over $1\le j\le J=\lceil1/u\rceil$ is at least
+one, by the geometric sum bound $1/(2u)$. This proves the tail
+estimate. In particular it costs $O(1)$ entropy to reveal the
+successive bits between frequencies of resolution $1/q$ and
+$e/q$. The sign alphabet is what allows the use of the linear
+cost $je$ in place of the quadratic cost $j^2e$.
+
+\paragraph{Counting occupied scales.}
+Set $a_i=\log q_i$ and start late enough to have $a_i\ge1$
+and $2Aq_i^{-\beta}<1$. Fix $J$ large and use
+$M=\lceil(1+\beta)a_J\rceil$.
+Take $\theta=(1+\beta)/(1-\beta)$ for the first conclusion of
+Theorem~\ref{main}, and the stated $\theta$ for the second.
+We must count how much of $[0,M)$ is covered by
+$[a_i,(1+\beta)a_i)$ up to $i=J$. On $[a_i,a_{i+1})$
+the covered length is at least
+\[
+   \min(\beta a_i,a_{i+1}-a_i)
+      \ge \min(1,\beta/(\theta-1))(a_{i+1}-a_i)-O_{A,\beta,\theta}(1),
+\]
+since $a_{i+1}\le\theta a_i+\log A$. The error is needed only
+when $a_{i+1}>(1+\beta)a_i$, at most $O_\beta(\log M)$ times.
+The last interval contributes $\beta a_J$ more. Thus coverage
+is at least $\lambda M-O(\log M)$, with $\lambda$ as in
+Theorem~\ref{main}, equal to $1/2$ at the boundary. Hereafter
+constants may also depend on the given sequence.
+
+Take a minimal subcollection with the same union. Its cardinality
+is $O_\beta(\log M)$. No first and third of three successive
+retained intervals can meet, since then their union contains
+the middle one. This bounds the cardinality by geometric growth
+on each of the odd and even sublists. Use the corresponding shifts
+$q_i$ and $e_i=2Aq_i^{-\beta}$. Rounding endpoints and shortening
+the right ends by $\log(2A)$ costs only $O(\log M)$ in total.
+For every sufficiently large $N$ along the given windows all
+of the finitely many returns satisfy the one-step error bound
+with some sign choices, since $J$ is fixed first. We have
+\[
+             V\ge\lambda M-O(\log M),\qquad r=O(\log M).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Pass to a subsequence along which the spectral probabilities of the
+windows converge weakly to $\mu$ and all the return orientations
+are eventually fixed, one shift at a time. For each fixed $q_i$
+used above, the estimate with $e_i=2Aq_i^{-\beta}$ passes to $\mu$.
+Indeed the integrands in the telescoping estimate are continuous.
+Thus $\mu$ has the tail bound \eqref{tail} at all those shifts.
+In particular we can use the same probability measure throughout.
+
+For every $h\ge1$ let
+\[
+             C_h^2=\max_{\substack{1\le d\le 2^{h/2}\\1\le dl\le2^h}}
+                          \frac1d\int|K_l(dt)|^2\,d\mu(t).
+\]
+These budgets are nondecreasing and at least one. We prove
+\begin{equation}\label{harmonic}
+                     \sum_{h=1}^T C_h^{-2}\ll \log(2T)
+                                      \qquad(T\ge1).
+\end{equation}
+It is important to charge each range of depths at its own budget.
+Using $C_M$ throughout would lose a factor of $\sqrt{\log M}$ in
+the boundary estimate.
+
+First work at a selected horizon $M=\lceil(1+\beta)a_J\rceil$.
+For $1\le j\le M$ let $u_j$ indicate that the transition
+$[j-1,j)$ is outside all the retained return intervals. The
+number of these transitions is at most $M/2+O(\log M)$ by the
+coverage bound. On the other hand, for each $1\le t\le M$,
+\[
+         \sum_{j=1}^t u_j
+            \ \ge\ H_t-O(\log M)
+            \ \ge\ t/2-O(\log M+\log C_M).
+\]
+Indeed the $O(\log M)$ covered pieces in a prefix cost only
+$O(1)$ bits each by \eqref{small}, and \eqref{floor} applies
+at depth $t$ with budget $C_t$.
+
+Put $w_j=C_{\min(2j,M)}^{-2}$. Divide the uncovered pieces
+also at the powers of two in the index $j$, giving only
+$O(\log M)$ pieces altogether. On an uncovered piece ending
+at transition $h$, we have $h\le2j$ throughout. Use
+\eqref{deficit} there with $C=C_h$, losing at least
+$c_1\sum w_j$ bits on that piece up to an absolute additive
+error. Consequently
+\[
+             H_M\le \frac M2 - c_1\sum_{j=1}^M w_j u_j
+                                +O(\log M).
+\]
+Comparison with \eqref{floor} gives
+$\sum w_j u_j\ll\log M+\log C_M$. By summation by parts the
+prefix lower bound gives
+\[
+         \sum_{j=1}^M w_j(u_j-1/2)
+                      \ge -O(\log M+\log C_M),
+\]
+since $w_j$ is nonincreasing and $w_1\le1$. Indeed with
+$A_t=\sum_{j=1}^t(u_j-1/2)$ the left side is
+$w_M A_M+\sum_{t<M}(w_t-w_{t+1})A_t$.
+Pairing even and following
+odd indices yields
+\[
+     \sum_{h=1}^M C_h^{-2}\le1+2\sum_{j=1}^M w_j
+                                   \ll \log(2M)+\log C_M.
+\]
+
+To get \eqref{harmonic}, for large $T$ choose the largest
+selected horizon $M\le T$ with $C_M\le T$. At least the first
+horizon qualifies. The next strictly larger selected horizon
+$M'$ is $O(M)$ by the spacing hypothesis. The sum through
+$\min(T,M')$ is at most $M'/M$ times the sum through $M$,
+by monotonicity. If $M'\le T$, all budgets from $M'$ onwards
+exceed $T$, so the remaining sum is at most $1/T$.
+This proves \eqref{harmonic}.
+
+In particular $C_h\gg\sqrt h$ for arbitrarily large $h$, since
+otherwise the reciprocal sum would exceed every fixed multiple
+of the harmonic series on a tail. When $\lambda>1/2$, we also
+have at every selected horizon
+\[
+      2\log C_M\ge(\lambda-1/2)M-O(\log M)
+\]
+by \eqref{floor} and the cost of the return intervals alone,
+counting the other transitions at one bit each.
+
+Fix $h$ and take any pair $d,l$ reaching $C_h^2$. There are
+arbitrarily late starts in the signing with absolute score
+at least $s=C_h\sqrt d/2$. Indeed Parseval on the windows,
+followed by the weak limit, gives mean square $C_h^2d$ when
+we sum over all starts on the zero extension and divide by $N$.
+At most $2dl$ clipped starts contribute at most $2dl^3$ in
+total before normalization. If only a bounded set of internal
+starts in the signing reached $s$, the limiting mean square would
+be at most $s^2$.
+
+If every $D(d)$ is finite, the witnessing steps go to infinity
+along any sequence with $C_h\to\infty$. Since $d\le 2^{h/2}$,
+the boundary and power bounds on $C_h$ give the first two
+assertions. For the power estimate, take $h=M$ and absorb
+the logarithmic error by decreasing the exponent by an
+arbitrarily small amount.
+
+\paragraph{Closer spacing of the returns.}
+Suppose $\theta<1+\beta$. Thin the shifts by retaining the first
+one at least twice the previous retained one. With $q,q'$ now
+successive retained shifts, we still have
+$q'\le A2^\theta q^\theta$. Choose $\theta-1<\gamma<\beta$.
+For each retained shift, the set where
+$\dist{qt-z}>q^{-\gamma}$ has $\mu$-mass $O_A(q^{\gamma-\beta})$.
+These errors are summable. Thus almost every point eventually
+lies in the union of the arcs of radius $q^{-1-\gamma}$
+about the $q$ preimages of $z$ at every retained level.
+Each such arc can meet at most one arc at the next level
+once $q$ is large, since
+\[
+                   2q^{-1-\gamma}+2(q')^{-1-\gamma}<1/q'.
+\]
+Their diameters tend to zero. From each sufficiently late
+starting level, every initial arc therefore accounts for at
+most one point lying in the unions at all later levels.
+This puts full mass on a countable set.
+
+Take an atom of mass $p>0$ at $t$. If $t$ is rational, the
+geometric sum at its denominator equals $l$ for every length
+$l$, so the discrepancy there is infinite by the same mean-square
+transfer. Otherwise there are arbitrarily large $d$ with
+$\dist{dt}\le1/d$ by Dirichlet approximation. For
+$l=\lfloor d/8\rfloor$ we have $|K_l(dt)|\ge l/2$ and hence
+$\int |K_l(dv)|^2\,d\mu(v)\gg p d^2$. The window argument
+above gives arbitrarily late scores of modulus at least $c'd$.
+
+\paragraph{One row.}
+When all $D(d)$ are finite, fix a common direction and residue
+giving arbitrarily late scores above a positive threshold $s$
+of the indicated order. Any $H$ consecutive starts in this row
+have total score in that direction at most $lD(d)$ by summing down
+the $l$ columns. Thus arbitrarily late scores above $s$ are
+preceded within $\lceil 2lD(d)/s\rceil+1$ advances by a score
+below $s/2$. Take the last visits before the high score to the
+integers of parity $l$ between $s/2$ and $3s/4$, as in
+\cite{flat}. They all occur, in order, since a single slide
+changes a sum by $0$ or $\pm2$. The score after each selected
+start stays strictly above it up to the high score. There are
+$\gg s$ visits. In the power case first use a smaller $\epsilon$
+to absorb the constant.
+
+If instead some $D(q)$ is infinite, the inequality
+$D(q)\le bD(bq)$ gives the discrepancy assertions at every
+multiple of $q$.
+\end{proof}
+\begin{corollary}\label{profile}
+Under the hypotheses of Theorem~\ref{main} define, at each
+integer cutoff $h\ge1$,
+\[
+  Z_h=\max_{\substack{1\le d\le2^{h/2}\\1\le dl\le 2^h}}
+                     \limsup_{a\to\infty}\frac{|S(a,d,l)|^2}{d}.
+\]
+For all $T\ge1$ and $\kappa>0$,
+\[
+        \sum_{h=1}^T\frac1{Z_h}\ll\log(2T),
+      \qquad
+        \sum_{\substack{1\le h\le T\\ Z_h<\kappa h}}\frac1h
+                                  \ll\kappa\log(2T).
+\]
+Thus the boundary estimate is witnessed at a large fraction of
+the cutoffs, when each cutoff is weighted by its reciprocal.
+This does not count distinct witnessing steps.
+\end{corollary}
+\begin{proof}
+For each fixed shape the limiting mean square used in the proof
+is at most the limsup of the squared scores at late starts, by
+the clipped-start estimate above. Thus $Z_h\ge C_h^2$ and
+\eqref{harmonic} applies. The second estimate follows from
+$1/h<\kappa/Z_h$ on the indicated set.
+\end{proof}
+
+\section{A density obstruction for approximate periods}
+
+One can also ask at which scales a shift is
+available without specifying a rate of growth for the shifts.
+Suppose $D(d)\le B\sqrt d$ for all $d$, with $B\ge1$.
+There are absolute positive constants $c,K$ such that the set
+\[
+       \{s\in\N:\ \exists\,1\le q\le 2^s,\quad
+                   e(q)<2^{-KB^2}q\,2^{-s}\}
+\]
+has upper natural density at most $1/2-c/B^2$.
+
+Indeed $C\le\sqrt2 B$ in the finite spectral statement since
+every clipped start gives an internal progression or zero,
+and at most $2N$ starts are nonempty. For $h=\lfloor KB^2\rfloor$
+and each indicated $s\le M-h$ fix one witnessing shift. For all
+sufficiently long windows the return interval of that shift with
+error parameter $q2^{-s-h}$ contains $[s,s+h)$. Thus the entropy
+cost over those $h$ levels is $O(1)$ by \eqref{small}. For the
+other $s$ it is at most $h(1-c_1/(2B^2))+O(1)$ by
+\eqref{deficit}. Sum the increments over all $s=0,\ldots,M-h$.
+Each of the single-step increments in $H_M$ is counted $h$ times,
+apart from endpoints costing $O(h^2)$. Divide by $Mh$ and take
+a subsequence attaining the upper density $p$. By \eqref{floor},
+\[
+             1/2\le(1-p)(1-c_1/(2B^2))+O(1/h).
+\]
+Choosing $K$ large enough proves the bound.
+
+\section{An example with singular continuous spectrum}
+
+We give an example for which every individual discrepancy is
+finite, yet Theorem~\ref{main} gives a chain exponent arbitrarily
+close to one. Fix $0<\beta<1$. The choice $\beta<1/2$ is
+particularly interesting since a single return alone then
+gives a union-bound estimate below the square-root scale.
+The construction uses only two sign words per level but allows
+unbounded numbers of copies.
+
+Start with $W_0=(+1)$ and write $q_j=|W_j|$. Let $h_j$ be the
+least positive multiple of $j+1$ at least $q_j^\beta$. Use the
+recursion
+\[
+       W_{j+1}=W_j^{\,2h_j}\,(-W_j)^{\,2h_j},
+              \qquad q_{j+1}=4h_j q_j ,
+\]
+where the powers denote concatenation and the minus sign
+reverses the signs in place. Take the sequence $x$ with all the
+$W_j$ as prefixes. It is tiled by $\pm W_j$ at each level.
+Since $q_j\ge4^j$, we have $h_j\asymp_\beta q_j^\beta$.
+Every fixed $d$ divides $q_j$ eventually, and then a full
+level-$(j+1)$ tile sums to zero on every residue modulo $d$.
+Indeed the displacement of its second half is divisible by $d$
+and its signs are opposite. Only the two end pieces can contribute
+to any progression of step $d$, so $D(d)<\infty$.
+
+Inside any level-$(j+1)$ tile, the sign at displacement $q_j$
+is identical to the original sign except possibly at the last
+$q_j$ sites of each half. Hence on the prefixes
+$e(q_j)\le1/(2h_j)$. The spacing exponent can be taken to be
+$1+\beta$ in Theorem~\ref{main}, giving $\lambda=1$. In particular,
+for each $\epsilon>0$ there are arbitrarily large steps $d$
+with chains of at least $d^{1-\epsilon}$ selected starts as above.
+
+This signing has zero entropy. The number of length-$n$ words
+is bounded by $q_j 2^{2+n/q_j}$ for each $j$, by choosing the
+offset and the tile signs. Take $n\to\infty$ first, then $j\to\infty$.
+We check that every weak limit of the spectral probabilities of
+its prefixes is singular continuous. With
+$P_w(t)=\sum_{k<|w|}w_k\e^{2\pi\mathrm{i}kt}$ we have
+\[
+             \|P_{W_j}\|_\infty/q_j\le c^j,\qquad
+                           c=\sqrt{16/27}<1.
+\]
+Indeed in passing to the next level the four quarters are a
+word, the same word again and their two negatives. The normalized
+multiplier is bounded by $|1+z-z^2-z^3|/4$ for
+$z=\e^{2\pi\mathrm{i}h_jq_jt}$, by the trivial bound on the
+$h_j$ repeated copies in each quarter. The squared modulus is
+$4u^2(1-u)\le16/27$ with $u=(1+\Re z)/2$.
+
+Consequently on any length-$n$ window the modulus divided by $n$
+is at most $c^j+2q_j/n$. If $\nu$ is a limiting prefix spectral
+probability, this gives, for each $t_0$ and fixed $n,j$,
+\[
+ \nu(\{t_0\})\le \int |K_n(t-t_0)/n|^2\,d\nu(t)
+                          \le(c^j+2q_j/n)^2 .
+\]
+Indeed by Parseval the integral before passage to the limit is
+the mean squared normalized exponential sum over translated
+length-$n$ windows, with at most $2n$ clipped boundary terms.
+Let $n$ then $j$ tend to infinity to exclude atoms. Finally
+$\int |\e^{2\pi\mathrm{i} q_jt}-1|^2\,d\nu\le 2/h_j$ by the
+agreement estimate, so the absolutely continuous part has zero
+mass by the Riemann--Lebesgue lemma. This also shows that
+the conclusion of countable spectral support in the closer
+spacing argument cannot in general extend from
+$\theta<1+\beta$ to $\theta=1+\beta$.
+
+
+\paragraph{Verification.}
+The finite estimates in \texttt{Resets.lean} include the separation
+and overlap of rational centres, the second moment, the scale
+budget, the power threshold, the transfer to actual scores and the
+four-quarter contraction in the example.
+The file \texttt{Harmonic.lean} checks finite summation by parts,
+the weighted deficit comparison, a tail bound, separation of
+successor arcs and the energy lower bound from an atom.
+The Fourier and entropy arguments, the lattice count and the
+asymptotic deductions remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{returns} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/checkpoints/Returns.pdf}{How often can a long sign block have a near copy?}.
+\bibitem{matrices} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/three-letters/Matrices.pdf}{Products of unitary matrices along a rotation}.
+\bibitem{flat} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/three-letters/Flat.pdf}{Fourier mass and long chains on a single row}.
+\end{thebibliography}
+\end{document}

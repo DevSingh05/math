@@ -1,0 +1,208 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array,microtype,xcolor,needspace}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=27mm,bottom=24.8mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={A lower bound of 11.66 for the growth rate of 25314-avoiding permutations}]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.7pt plus .5pt minus .6pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Growth of 25314-avoiding permutations]{A lower bound of 11.66 for the growth rate of 25314-avoiding permutations}
+\author{Dev Pratap Singh}
+\date{Second edition, 30 December 2026}
+\subjclass[2020]{Primary 05A05. Secondary 05A16}
+\keywords{Permutation patterns, Stanley--Wilf limit, insertion encoding, weighted paths}
+\begin{document}
+\begin{abstract}
+We raise the unconditional lower bound on the Stanley--Wilf limit for $25314$ from $11.25$ to $11.66$. The construction groups slots set aside by a finite insertion process. Several slots may split a single permutation of a new interval of values. A restriction on where a $312$ can cross a cut, together with a test on the original separators, permits these fillings without creating $25314$. The certificate uses $3190578$ states and exact integer arithmetic.
+\end{abstract}
+\maketitle
+
+\section{The bound}
+A permutation avoids $\beta$ if no subsequence has relative order $\beta$. Write $a_n$ for the number of $25314$-avoiding permutations of length $n$ and $L(\beta)$ for the limit of the $n$th roots of the avoidance counts for $\beta$. We use the usual existence and finiteness theorem \cite[(1.1)]{F}.
+
+\begin{theorem}\label{main}
+For classical permutation avoidance,
+\[
+ L(25314)=L(41352)\ge \frac{583}{50}=11.66.
+\]
+\end{theorem}
+Reversing positions gives the equality. Frazier \cite[Theorem 1.1, (1.5)]{F} proved the unconditional lower bound $687893907563/62500000000$. In the first edition \cite{S}, we obtained $45/4$ by deferring some open slots and filling them independently. The present gain over that edition is $41/100$.
+
+In the insertion encoding of Albert, Linton and Ru\v{s}kuc \cite{ALR}, the open slots are the runs of positions yet to be filled. Bounded access with unbounded total width occurs already in \cite[Definition 15]{ALR}. In a different enumeration problem, \'Ulfarsson \cite[Theorem 2.14 and Remark 2.15]{U} factors counts using a protected tail. We use Frazier's threshold updates and dominance rules within the active prefix. We recall the argument because the new completions need information about the slots at the instant of deferral.
+
+The main change is that consecutive deferred slots may share a single interval of values, even when part of the filling on the left is larger than part of the filling on the right. For example two slots in a group can receive the entries $2$ and $1$ in that order, standardized within their group. The first edition required increasing order between slots.
+
+\section{Active slots and forbidden triples}
+Start with a single slot. At each step place the next integer, starting with $1$, in a slot $S_s$. A move $(s,\ell,r)$ leaves a slot to the left of the new entry if $\ell=1$ and to its right if $r=1$, with $\ell,r\in\{0,1\}$. Each slot promises a nonempty run in the completed permutation. Thus the completed permutation determines the moves by revealing its entries in order of value \cite[Lemma 3.2]{F}.
+
+During the first $n$ moves, called the core, we insert only in an active prefix $S_0,\ldots,S_{m-1}$ of the open slots. All other slots are deferred until the end. Write $B_0$ for the possibly empty block of placed entries before $S_0$ and $B_d$ for the nonempty block between $S_{d-1}$ and $S_d$ for $1\le d<m$. Label everything after $S_{m-1}$ by the boundary index $m$. We store no data about this suffix.
+
+A forbidden occurrence has entries in positional order
+\[
+ x_2,\ x_5,\ x_3,\ x_1,\ x_4,\qquad x_1<x_2<x_3<x_4<x_5.
+\]
+When $x_4$ is placed, only $x_5$ is still to come. This suggests two minima, each taken to be $\infty$ for the empty set.
+\begin{itemize}
+\item For $1\le d<m$, let $P_d$ be the least $c<d$ for which some entry of $B_c$ exceeds an entry of $B_d$.
+\item For $0\le a<m$, let $T_a$ be the least $d$ with $a<d<m$ for which placed entries $x_1<x_2<x_3$ occur in positional order $x_2,S_a,x_3,x_1$ with $x_1\in B_d$.
+\end{itemize}
+
+Following Frazier \cite[Definitions 3.4 and 4.1]{F}, store thresholds $p_d,t_a$ in the same ranges as $P_d,T_a$, together with $p_0=\infty$. Our state consists of $m$ and these two arrays. We require only
+\begin{equation}\label{inv}
+ t_a\le T_a,\qquad
+ P_d\le a<d\ \Longrightarrow\ (p_d\le a\ \text{or}\ t_a\le d).
+\end{equation}
+Initially $p_0=t_0=\infty$. A core move must satisfy
+\begin{equation}\label{guard}
+ 0\le s<m,\qquad s<\min_{0\le a<m}t_a,\qquad m+\ell+r-1\ge1.
+\end{equation}
+In particular we may close the rightmost active slot whenever another survives and the threshold test passes.
+
+\begin{lemma}\label{safe}
+Under \eqref{inv}, an insertion with $s<\min_a t_a$ in an active slot cannot serve as $x_4$ in a forbidden occurrence in any completion by larger values.
+\end{lemma}
+\begin{proof}
+The positions of $x_5$ and $x_4$ are separated by the already placed $x_3,x_1$. Thus $x_5$ would belong to an earlier slot $S_a$, necessarily active. The triple ending at $x_1$ gives $t_a\le T_a\le s$.
+\end{proof}
+
+\section{Updating the active prefix}
+We give the update in full to verify that the weaker information in \eqref{inv} suffices after each cut. The geometry is that of \cite[Lemma 3.3]{F}. For a move passing \eqref{guard}, put
+\[
+ h=\ell+r-1,\qquad m'=m+h,\qquad z=s+\ell.
+\]
+Before any cut, the new entry has block index $z$. Old block $d$ has new index $\delta(d)=d$ for $d\le s$ and $\delta(d)=d+h$ for $s<d\le m$. Set $\delta(\infty)=\infty$. In particular $\delta(m)=m'$, and $z=m'$ places the new entry in the untracked suffix.
+
+New slot $k$ has parent $\sigma(k)=k$ for $k<s$, $\sigma(k)=s$ for $s\le k<s+\ell+r$, and $\sigma(k)=k-h$ otherwise. Counting new slots with parent less than $d$ gives
+\begin{equation}\label{geo}
+ \delta(d)\le k\quad\Longleftrightarrow\quad d\le\sigma(k).
+\end{equation}
+Also $k<z$ implies $\sigma(k)=k$.
+
+Start both new arrays at $\infty$. To tighten an entry with a value means to replace it by the smaller of the two. For each $1\le d<m$ put $b=\delta(d)$ and $c=\delta(p_d)$.
+\begin{itemize}
+\item If $c<b<m'$, tighten $p'_b$ with $c$.
+\item If $d>s$ and $z<b$, tighten $p'_b$ with $z$.
+\item If $d>s$, tighten $t'_a$ with $b$ for each $c\le a<z$.
+\end{itemize}
+For every new slot $k$, tighten $t'_k$ with $\delta(t_{\sigma(k)})$.
+
+The upper bound $b<m'$ in the first rule matters when the rightmost active slot closes. For example, with a square denoting a slot, the moves $(0,1,1),(0,0,1),(1,0,0)$ give
+\[
+ \square \quad\longrightarrow\quad \square 1\square \quad\longrightarrow\quad 2\square 1\square \quad\longrightarrow\quad 2\square 13.
+\]
+The old inversion $2,1$ ends in a block now beyond the active prefix. In the two rules requiring $d>s$ we automatically have $z\le b<m'$. Any finite old $t_a$ exceeds $s$ by \eqref{guard}, so $\delta(t_a)<m'$ as well. For $a=\sigma(k)$ this shifted threshold exceeds $k$ by \eqref{geo}.
+
+\begin{lemma}\label{update}
+The update preserves \eqref{inv}.
+\end{lemma}
+\begin{proof}
+Consider a triple for new slot $k$. If all three entries are old, they formed a triple for slot $\sigma(k)$ by \eqref{geo}. The final entry was in some old block $d<m$, since the old suffix stays in the suffix. Monotonicity gives $t'_k\le\delta(t_{\sigma(k)})\le\delta(d)$.
+
+Otherwise $x_3$ is the new maximum. Then $k<z$, so $\sigma(k)=k$, and $x_1$ lies in an old block $d>s$. Since $P_d\le k<d$, either $p_d\le k$ or $t_k\le d$. In the first case $\delta(p_d)\le k<z$ and the third rule applies. In the second case the parent update applies. Both give $t'_k\le\delta(d)$.
+
+Now take an inversion across slot $k$ ending in an interior block $b$. Its smaller entry is old, in some block $d$ with $\delta(d)=b$. If its larger entry is new then $d>s$ and $z\le k<b$, so the second rule gives $p'_b\le k$. Otherwise the inversion crossed slot $\sigma(k)$ by \eqref{geo}. Thus $p_d\le\sigma(k)$ or $t_{\sigma(k)}\le d$. In the first case $\delta(p_d)\le k<b<m'$ and the first rule gives $p'_b\le k$. In the second case $t'_k\le b$.
+\end{proof}
+
+We next apply two dominance steps as in \cite[Definition 4.1 and Theorem 4.2]{F}. Visit $b=m'-1,\ldots,1$ in that order. If $d=t'_b$ is finite, tighten $t'_a$ with $d$ for every $p'_d\le a<b$. This only strengthens \eqref{inv}. Next, for each $1\le d<m'$, increment $p'_d$ while $p'_d<d$ and $t'_{p'_d}\le d$. Replace a result at least $d$ by $\infty$. Every skipped index $a$ already satisfies $t'_a\le d$, preserving the disjunction.
+
+
+
+\section{The cut and the groups}
+In this section use $m,p,t$ for the temporary width and thresholds after the update and both dominance steps. For $1\le k\le\min(23,m)$ put
+\[
+ C(k)=7[m>1\ \text{and}\ p_1=0]+8[t_0\ne\infty]+\sum_{j=1}^{k-1} c_j ,
+\]
+where brackets denote indicators, the first test is false for $m=1$, and
+\[
+\begin{aligned}
+ c_j={}&1+[p_j=\infty\ \text{or}\ p_j\ne p_{j-1}]
+       +[t_j\ne\infty\ \text{and}\ t_j\ne t_{j-1}]\\
+      &+3[p_j=j-1\ \text{and}\ p_{j-1}\ne\infty]
+       +3[p_j=\infty\ \text{and}\ t_{j-1}\le j].
+\end{aligned}
+\]
+Choose the largest such $k$ with $C(k)\le30$. There is always the choice $k=1$. If $k<m$, decrease $k$ by one repeatedly while $k>1$, $m-k<4$ and $t_{k-1}=\infty$. Reject the move if $m-k>7$. These parameters determine a particular finite computation. The extra reductions can put several slots into one group.
+
+Defer slots $k,\ldots,m-1$. End a group at each deferred slot $a$ with $t_a$ finite, and at the final slot if there is one. Thus every member of a group except possibly its last has $t_a=\infty$ at this time. Record the group lengths on the move. If $k=m$, there is no group.
+
+Retain the first $k$ entries of each array, replacing every remaining $t_a\ge k$ by $\infty$. Both conditions in \eqref{inv} persist, since every relevant pair or triple now ends in a block $d<k$ and every threshold at most $d$ is retained. Subsequent insertions in the active prefix are strictly to the left of the newly deferred slots. In particular the placed entries between consecutive slots in a group remain exactly the old separators until the group is filled.
+
+\section{Permitted fillings}
+After $n$ core moves, fill the remaining active slots with successive singletons from left to right. Each insertion uses slot zero and passes the threshold test. Use the updates without further cuts until the last singleton ends the active phase.
+
+Fill deferred groups in their final order from left to right. For a group of $j$ slots choose $j\le N\le11$, then a permutation of the next $N$ unused values with $j-1$ cuts dividing it into $j$ nonempty consecutive pieces. Assign these pieces to the slots in order. Require that the permutation avoids $25314$ and that no cut separates the first two entries of an occurrence of $312$ from its last entry. In other words, a cut is forbidden if some value after it lies strictly between two values forming an inversion before it.
+
+\begin{lemma}\label{completion}
+Every completed permutation avoids $25314$. For fixed $n$ the moves and all the chosen fillings, including their cuts, are recoverable from the permutation.
+\end{lemma}
+\begin{proof}
+Suppose there is an occurrence $x_2,x_5,x_3,x_1,x_4$ with $x_1<\cdots<x_5$. By Lemma~\ref{safe}, $x_4$ was placed in a deferred group. Since $x_5$ precedes it and is larger, $x_5$ belongs to the same group. Every entry to the left of that group, and every old separator inside it, is smaller than every group value. If $x_1$ belongs to the group, its interval of values contains $x_2,x_3$ as well, contradicting avoidance by the chosen permutation.
+
+Otherwise $x_1$ is an old separator. If $x_3$ is a group value, the triple $x_5,x_3,x_4$ forms a $312$ separated after its second member by the cut at that separator. This is forbidden. In the remaining case $x_3$ is also an old separator. Since $x_2<x_3$, the entry $x_2$ too was already placed at deferral. At that instant the slots $a,b$ eventually containing $x_5,x_4$ satisfy $a<b$. The triple $x_2,S_a,x_3,x_1$ gives $t_a\le b$ by \eqref{inv}. This contradicts $t_a=\infty$ because $a$ is not the last slot of the group.
+
+Recover the moves by revealing the values through $n$. These determine every group. The maximal runs of still unrevealed positions give the individual slot fillings, so concatenating the pieces of each group also recovers its permutation and cuts.
+\end{proof}
+
+\section{From marked cuts to a matrix}
+Put $\lambda=583/50$ and $x=1/\lambda$. Let $c_{N,j}$ count the allowed permutations with the cuts for one group of $j$ slots and length $N$, taking it to be zero when $N<j$. For each avoiding permutation with $h$ permitted cut positions the number of choices is $\binom{h}{j-1}$, since each cut is tested separately on the original word. Define
+\[
+ H_j=\left\lfloor 10^6\sum_{N=1}^{11} c_{N,j}x^N\right\rfloor,\qquad 1\le j\le7 .
+\]
+Take the directed graph of reachable states with initial vertex $o$ and one edge per retained core move, counting parallel moves separately. For an edge start at $w=10^9$ and, for each group size $j$ on the edge in order from left to right, replace $w$ by $\lfloor wH_j/10^6\rfloor$. Let $B_{uv}$ sum the final integers $w$ over edges from $u$ to $v$, and set $A=B/10^9$.
+
+\begin{lemma}\label{tail}
+For each $n\ge0$ we have
+\[
+ \sum_{d\ge n}a_dx^d\ge x^{23+n}(A^n\mathbf1)_o .
+\]
+\end{lemma}
+\begin{proof}
+The normalized edge weight is bounded above by the product of the filling polynomials at $x$. The choices are independent across groups, since Lemma~\ref{completion} checks every combination and the group sizes determine the number of slots in each. The core contributes $x^n$, and at most $23$ singleton insertions contribute at least $x^{23}$. Sum over paths, using injectivity for this fixed $n$.
+\end{proof}
+
+\section{Integer verification}
+Use the integer columns $v_0=10^{12}\mathbf1$ and $v_{i+1}=\lfloor Bv_i/11660000000\rfloor$ with componentwise flooring.
+
+\begin{proposition}\label{cert}
+The graph has $3190578$ states and $157522358$ edges. We have $v_{315}\ge v_{314}$ with $v_{314}(o)=8722158186813$.
+\end{proposition}
+\begin{proof}
+The standalone program \texttt{CheckGroups.cpp} enumerates permutations through length eleven. For possible positions $b,d$ of $x_5,x_1$, take the least value before $b$ exceeding $x_1$ and the greatest value after $d$ below $x_5$. There is an occurrence with those positions exactly when both extrema exist and a value strictly between them occurs strictly between $b$ and $d$. The extrema can then serve as $x_2,x_4$. For each remaining permutation the cut test checks whether some suffix value lies between the entries of a prefix inversion. The seven resulting $H_j$ in order are
+\[
+ 106784,\quad28263,\quad10140,\quad4107,\quad1694,\quad657,\quad222.
+\]
+
+The program constructs the reachable graph in breadth-first order. It compares both arrays on all live indices, using hashes only for lookup. A bit in position $j-1$ of the seven low bits of an edge code marks a group ending at the $j$th newly deferred slot. The remaining bits give the destination. After each row a size check limits the graph to four million states. Each row contributes at most $92$ moves, so even counting an extra row, codes and offsets fit signed $32$-bit integers.
+
+For clarity, $c_{N,j}\le N!2^{N-1}$, so the integer numerator before scaling in the computation of $H_j$ is below $11\cdot1024\cdot583^{11}$, using $x<1/11$. The program checks that the numerator is below $583^{11}$ before multiplying by $10^6$. Both bounds fit unsigned $128$-bit arithmetic. Group products before division are at most $10^{15}$. Each vector coordinate is checked to be below $2^{90}$ before use, so every row numerator is below $92\cdot10^9\cdot2^{90}<2^{128}$. On the last update the initial coordinate rises to $8732780157512$ and no coordinate decreases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+With $v=v_{314}$ and $M=\max_i v(i)$, Proposition~\ref{cert} gives $Av\ge\lambda v$. Nonnegativity gives $x^n A^n\mathbf1\ge v/M$ by induction. By Lemma~\ref{tail} the counting series has tails bounded below by $x^{23}v(o)/M>0$. The radius of convergence is therefore at most $50/583$, proving the assertion.
+\end{proof}
+
+The Lean supplement checks the conversion of the supplied group counts to integer weights, the numerical comparisons and the abstract matrix implication. The enumeration and vector computation use C++, while the combinatorial and analytic arguments are given above.
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{9}
+\bibitem{ALR} M.~H.~Albert, S.~Linton and N.~Ru\v{s}kuc, \emph{The insertion encoding of permutations}, \href{https://doi.org/10.37236/1944}{Electron. J. Combin. 12 (2005)}, R47.
+\bibitem{F} Z.~Frazier, \emph{Unconditional lower bounds above 11 for the simple length-5 permutation classes}, \href{https://hexagonmath.org/pdf/2612.02247v1}{Hexagon 2612.02247v1}, 2026.
+\bibitem{S} D.~P.~Singh, \emph{A lower bound of 11.25 for the growth rate of 25314-avoiding permutations}, \href{https://github.com/DevSingh05/math/blob/e86729b62c093a10d2f270eefe5175c65e2a58ec/growth-25314/Growth.pdf}{first edition}, 30 December 2026.
+\bibitem{U} H.~A.~S.~\'Ulfarsson, \emph{Protected tails and polynomial-time enumeration of permutations avoiding a direct sum of an increasing pattern and 231}, \href{https://arxiv.org/abs/2609.15642v2}{arXiv:2609.15642v2}, 2026.
+\end{thebibliography}
+\end{document}

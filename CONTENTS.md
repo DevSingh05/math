@@ -89,3 +89,4 @@
 | 83 | [Binary ranks and Selmer groups](https://devsingh05.github.io/math/results/selmer-ranks/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
 | 84 | [Many peaks in permutation intervals](https://devsingh05.github.io/math/results/permutation-ranks/) | Combinatorics / Probability | Proof | Lean 4 · selected steps | Related prior work |
 | 85 | [Growth of permutations avoiding 25314](https://devsingh05.github.io/math/results/growth-25314/) | Combinatorics | Bounds | Lean 4 · selected steps | Related prior work |
+| 86 | [Distinguishing primitive characters on components and at primes](https://devsingh05.github.io/math/results/primitive-characters/) | Algebra / Number theory / Probability | Proof | Lean 4 · selected steps | Related prior work |

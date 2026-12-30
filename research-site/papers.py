@@ -40,12 +40,13 @@ LOCAL_TEX = {GROWTH_25314: 'Growth.tex', PERMUTATION_RANKS: 'Ranks.tex', PRIME: 
              SEL_PRESCRIPTION: 'Selmer-Prescription.tex', SHARP_SUPPORT: 'Sharp-Support.tex',
              PAIRED_SHA: 'Paired-Sha.tex', JACOBI_TOWERS: 'Jacobi-Towers.tex',
              INTERPOLATION: 'Thresholds.tex', COVERING: 'Covering.tex', SPECTRUM: 'Spectrum.tex', JACOBI: 'Jacobi-Index.tex', PROGRESSION: 'Chords.tex'}
-GEOMETRY_NOTES = {'circular-slices': 'Circle.tex', 'perimeter-diagram': 'Perimeter.tex', 'sharp-inner-area': 'Inner-Area.tex', 'square-boundary-partitions': 'Square-Partitions.tex', 'cheeger-nonagon': 'Nonagon.tex', 'disk-packing-deficit': 'Disk-Packing.tex'}
+GEOMETRY_NOTES = {'primitive-characters': 'Characters.tex', 'circular-slices': 'Circle.tex', 'perimeter-diagram': 'Perimeter.tex', 'sharp-inner-area': 'Inner-Area.tex', 'square-boundary-partitions': 'Square-Partitions.tex', 'cheeger-nonagon': 'Nonagon.tex', 'disk-packing-deficit': 'Disk-Packing.tex'}
 LOCAL_TEX.update(GEOMETRY_NOTES)
 GLOBAL_NUMBERING = {BALLS, AUTO, PROGRESSION} | REED_MULLER_PAPERS | AMSART_PAPERS
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    'primitive-characters': ('86', 'Distinguishing primitive characters on components and at primes', '30 December 2026', 'Algebra'),
     GROWTH_25314: ('85', 'A lower bound of 11.25 for the growth rate of 25314-avoiding permutations', '30 December 2026', 'Combinatorics'),
     PERMUTATION_RANKS: ('84', 'Many peaks in the ranks of permutation pattern intervals', '30 December 2026', 'Combinatorics'),
     'circular-slices': ('82', 'Sharp root counts in circular regions and two moments of an odd sample', '30 December 2026', 'Geometry'),

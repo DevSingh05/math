@@ -1,0 +1,318 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The missing directions in a nearly maximal row}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Missing directions]{The missing directions in a nearly maximal row}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{\overline{\mathbb Q}}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{abstract}
+For a length-$R$ row of signs, bounds on progression sums
+inside the row force a common subspace of Fourier directions
+on which all admissible rows have little energy. We give a finite
+estimate for the resulting entropy loss with no additive constant.
+A square-root bound with constant $C$ on physical progressions
+forces a loss of order at least $\log(R/(C^2q))/(C^2q)$ at
+every step $q$ once $R$ is a sufficiently large multiple of
+$C^2q$. This holds for arbitrary distributions of starting
+positions. A converse gives large scores on intact progressions.
+\end{abstract}
+\maketitle
+
+\section{How close to maximal?}
+
+Let $X=(X_0,\ldots,X_{R-1})$ have any probability law on sign
+vectors. Take
+\[
+ A=R^{-1}\E XX^*,\qquad
+ S=-\tr(A\log A),\qquad \Delta=\log R-S.
+\]
+These are natural logarithms with $0\log0=0$. We use bounds
+$M_h\ge1$ on all absolute sums inside $X$ along progressions
+of index step $h$, almost surely. When $X$ is obtained by
+sampling the signing $x$ at physical step $q$, every such sum
+uses one intact progression of step $qh$. There is no restriction
+on the law of the start.
+
+The examples in \cite{half,near} show why an error tending to
+zero in entropy can be significant. Here we detect a loss even
+when it is much smaller than one. For $h\ge1$, use Euler's
+totient $\varphi(h)$ with $\varphi(1)=1$.
+
+\begin{theorem}\label{finite}
+Put $L=2^{14}$. Choose any finite list $\mathcal H$ of distinct
+positive steps with
+\[
+        \varphi(h)\ge h/4,\qquad 2Lh M_h^2\le R.
+\]
+Let $V=\sum_{h\in\mathcal H}M_h^{-2}$ and
+$v=\min(V,1)$. There is an orthogonal projection $P$ on
+$\C^R$ of rank $m\ge Rv/(16L)$ such that
+\begin{equation}\label{short}
+                 \|P w\|^2\le m/8
+\end{equation}
+for every sign vector $w$ satisfying the given bounds.
+In particular
+\[
+           \Delta\ge v/(64L),\qquad
+               R\tr(A^2)-1\ge v/(64L).
+\]
+The projection can be chosen using only the list and bounds.
+\end{theorem}
+
+The second conclusion follows from the first inequality on
+$\Delta$ since Jensen's inequality gives
+$\Delta\le\log(R\tr(A^2))\le R\tr(A^2)-1$.
+
+\section{A grid that every admissible row misses}
+
+For $z\in\T=\R/\Z$ write $\|z\|_{\T}$ for distance to the nearest
+integer and $\e(z)=\exp(2\pi i z)$. Fix any shift $\theta$.
+Use the orthonormal Fourier basis on the grid of frequencies
+$t_j=\theta+j/R$, $0\le j<R$. For a sign vector $w$ let
+\[
+      p_j=\frac1{R^2}\left|\sum_{n<R}w_n\e(nt_j)\right|^2.
+\]
+These are its energy fractions, with total one. If $a h\le R$
+with $a$ a positive integer, then
+\begin{equation}\label{wrap}
+  \sum_{j<R}p_j\left|\sum_{i<a}\e(iht_j)\right|^2
+                           \le4M_h^2.
+\end{equation}
+Indeed multiply the two polynomials. When collecting by residues
+of the exponent modulo $R$, the terms at residue $b$ are
+\[
+  \sum_{\substack{i<a\\0\le b-ih<R}}w_{b-ih}
+    +\e(R\theta)
+        \sum_{\substack{i<a\\0\le b+R-ih<R}}w_{b+R-ih}.
+\]
+There is at most one wrap. Each piece uses consecutive indices
+of $i$ and is an allowed progression or empty. The constant
+phase applies to the entire second piece. Parseval on the grid
+therefore gives \eqref{wrap}.
+
+Take $a_h=\lceil L M_h^2\rceil$, so $a_h h\le R$. Let $U_h$
+be the union of the closed arcs of radius $r_h=1/(2h a_h)$
+about the reduced fractions of denominator $h$ on the circle.
+The geometric sum on these arcs has modulus at least $2a_h/\pi$,
+using the sine formula, including the limiting value at the
+centre. Hence for every grid shift
+\begin{equation}\label{weight}
+                 \sum_{j:t_j\in U_h}p_j
+                   \le\pi^2 M_h^2/a_h^2 .
+\end{equation}
+
+If $V>1$ take the shortest initial list with sum at least one,
+so its sum is at most two. In all cases let $V'$ be the sum
+for the retained steps, with $v\le V'\le2$. For their union $U$
+we claim
+\[
+                       |U|\ge V'/(16L)
+\]
+in Lebesgue probability. Each individual measure is at least
+$1/(8LM_h^2)$. For $h\ne k$, differences of centres are
+nonzero multiples of $1/\operatorname{lcm}(h,k)$ modulo one.
+Each value occurs at most $\gcd(h,k)$ times, by counting before
+the restriction to reduced fractions. There are therefore at
+most $2hk(r_h+r_k)$ pairs of intersecting arcs. Each overlap
+has length at most $2\min(r_h,r_k)$. Thus
+$|U_h\cap U_k|\le8hk r_hr_k=2/(a_h a_k)$. Subtracting all
+pairwise overlaps costs at most $(V'/L)^2$, proving the claim.
+This use of rational centres is related to the entropy arguments
+of Davis \cite{davis} and \cite{resets}.
+
+Average the number of grid frequencies in $U$ over $\theta$.
+Some shift gives at least $R|U|$ of them. Take $P$ to be the
+projection onto these Fourier vectors, with the sign of the
+frequency chosen as in $p_j$. By \eqref{weight} the energy
+fraction of every admissible vector in this projection is at
+most $\pi^2 V'/L^2\le |U|/8$. This proves \eqref{short}.
+
+Let $t=m/R$. In the selected basis the diagonal of $A$ gives
+probabilities with mass $b\le t/8$ on the selected set.
+Their entropy is at least $S$ by concavity, since the change
+from eigenvalues to diagonal entries is doubly stochastic.
+Their relative entropy against uniform is at least
+\[
+             -b-\log(1-t+t e^{-1})\ge t/4.
+\]
+For the first inequality compare with the probability proportional
+to the uniform law multiplied by $e^{-1}$ on the selected set,
+using nonnegativity of relative entropy. This finishes
+Theorem~\ref{finite}.
+
+\section{A logarithm from several denominators}
+
+\begin{corollary}\label{gap}
+There are absolute constants $c>0$, $A_0>1$ with the following
+property. For $K\ge1$ suppose every internal sum at index step
+$h$ has modulus at most $K\sqrt h$ almost surely. Then for
+$R\ge A_0 K^2$,
+\[
+                   \Delta\ge\frac c{K^2}\log(R/K^2).
+\]
+In particular a physical square-root cap with constant $C\ge1$
+gives this bound with $K=C\sqrt q$ for every law of a
+length-$R$ row at step $q$.
+\end{corollary}
+
+\begin{proof}
+Use $M_h=K\sqrt h$ for
+$h\le H=\lfloor\sqrt{R/(2LK^2)}\rfloor$. Those with
+$\varphi(h)\ge h/4$ have harmonic sum $\gg\log H$ for large
+$H$. Indeed
+\[
+ \sum_{h\le H}(1-\varphi(h)/h)
+   \le H\sum_{p\ {\rm prime}}p^{-2}
+   \le H\sum_{n=2}^\infty n^{-2}< 0.65 H.
+\]
+The first inequality is the union bound over prime divisors.
+A positive proportion in every prefix is therefore good and
+partial summation proves the assertion. For sufficiently large
+$A_0$, Theorem~\ref{finite} gives
+\[
+           \Delta\gg\min\{1,K^{-2}\log(R/K^2)\}.
+\]
+This alone gives the corollary when the second entry of the
+minimum is bounded by any fixed absolute constant.
+
+For completeness, to handle the other range use the interval
+entropy bound in \cite[Section 3]{resets}. Give the circular grid
+$j/R$ the probabilities $\E p_j$ with $\theta=0$. By \eqref{wrap}
+this measure satisfies the finite budget of that paper with
+constant $2K$ through depth $M=\lfloor\log_2 R\rfloor$.
+Its depth-$M$ dyadic entropy in bits is at most
+$(1-c_0/K^2)M+O(1)$ for an absolute $c_0>0$.
+Each cell contains at most two of the grid points. Adding one
+bit and converting to natural units gives
+$\Delta\ge c_0\log R/K^2-O(1)$, again using that the diagonal
+entropy bounds $S$ from above. This proves the corollary when
+$K^{-2}\log(R/K^2)$ exceeds a sufficiently large absolute constant.
+\end{proof}
+
+\section{Finding one progression}
+
+Write $D_x(d)$ for the supremum of absolute sums on step $d$ in
+a fixed signing $x$. Take any law of length-$R$ rows at step $q$,
+including a law supported on limits of rows. Since the alphabet
+is finite, every positive-probability word then occurs in $x$.
+For $R\ge1$ we have the finite implication
+\begin{equation}\label{inverse}
+ \max_{\substack{w\ {\rm in\ the\ support}\\
+               a+(m-1)h<R}}
+ \frac{|\sum_{i<m}w_{a+ih}|^2}{qh}
+ \ \gg\ \frac{\log(1+R\Delta)}{q\,\Delta},
+\end{equation}
+where $a\ge0$, $h,m\ge1$ and the right side at zero is $R/q$.
+In fact let $K^2$ be the maximum in \eqref{inverse} multiplied
+by $q$. It is at least one. If $R<A_0K^2$ the claim follows
+from $\log(1+x)\le x$. Otherwise Corollary~\ref{gap} gives
+$K^2\Delta\ge c\log(R/K^2)>0$. Put $z=K^2\Delta$. Then
+$R\Delta\le z\exp(z/c)$, so
+$\log(1+R\Delta)\le z/c+\log(1+z)\le(1+1/c)z$.
+A maximizing window is already one progression of step $qh$ in $x$.
+
+In particular, $\limsup_{d\to\infty}D_x(d)/\sqrt d=\infty$
+holds if at unbounded $q$ we have $R/q\to\infty$ and
+$\Delta=o(\log(R/q)/q)$. To see this, put $A=R/q$.
+If $q\Delta\le A^{-1/2}$ the bound follows by monotonicity
+of $\log(1+t)/t$ and evaluation at $t=\sqrt A$. Otherwise the
+numerator in \eqref{inverse} is at least $(\log A)/2$.
+For instance $R=q^2$ and $\Delta=O(1/q)$ force a normalized
+score $\gg\sqrt{\log q}$. The successful step
+$d=qh$ can be taken at most $q^3$ since $h\le R$ suffices in
+the maximum. Thus the gain is also $\gg\sqrt{\log d}$.
+
+\section{Many steps from one row law}
+
+In the example $R=q^2$, $\Delta\le C_1/q$, we can locate many
+steps that work. Fix $1\le B\le\sqrt{\log q}$ and $H=\lfloor
+q^{1/3}\rfloor$. Let $\mathcal B$ consist of the $h\le H$ for
+which no row in the support contains a step-$h$ sum exceeding
+$B\sqrt{qh}$ in modulus. Then
+\begin{equation}\label{many}
+                    \sum_{h\in\mathcal B}\frac1h
+                         \ll_{C_1} B\sqrt{\log q}.
+\end{equation}
+Thus for $B=o(\sqrt{\log q})$ the failures account for a
+vanishing part of the harmonic weight. Taking
+$B=c_1\sqrt{\log q}$ for a sufficiently small positive $c_1$
+gives a fixed positive share of successes even at this gain.
+The row in the support may depend on $h$.
+
+To prove \eqref{many}, repeat the rational-arc argument with
+$\eta_h=\varphi(h)/h$, $M_h^2=B^2 qh$ and
+$a_h=\lceil L M_h^2/\eta_h\rceil$ for $h\in\mathcal B$.
+We have $1/\eta_h\le1+\log_2 h$ by ordering the distinct
+prime divisors and bounding the $i$th from below by $i+1$.
+Thus $ha_h\le R$ throughout for large $q$. Put
+\[
+     W=\sum_{h\in\mathcal B}\frac{\eta_h^2}{M_h^2},
+       \qquad V=\sum_{h\in\mathcal B}\frac1{M_h^2}=o(1).
+\]
+The individual arc measures sum to at least $W/(2L)$.
+By Cauchy--Schwarz the overlaps cost at most
+\[
+   L^{-2}\Big(\sum_{h\in\mathcal B}\eta_h/M_h^2\Big)^2
+       \le VW/L^2.
+\] The energy fraction is bounded by
+$\pi^2 W/L^2$ as before. The same entropy comparison gives
+$W\ll\Delta$, hence $\sum_{h\in\mathcal B}\eta_h^2/h\ll_{C_1} B^2$.
+Also $\sum_{h\le H}\eta_h^{-2}/h\ll\log(2H)$. Indeed expand
+$\eta_h^{-2}$ as a sum over squarefree divisors with coefficients
+that multiply over primes and equal $(1-1/p)^{-2}-1=O(1/p)$
+at $p$. The harmonic sum over multiples of a divisor $d$ is
+at most $(1+\log H)/d$, and the remaining product converges
+by comparison with $\sum p^{-2}$. One more Cauchy--Schwarz
+inequality proves \eqref{many}.
+
+\paragraph{Limitations.}
+An additive deficit $o(1)$ on its own is too large an error
+at polynomial lengths. And the near-maximality required at most
+steps by \cite[Section 6]{rows} has error $o(\log R)$, with
+length comparable to step. We do not know how to obtain the
+hypothesis of \eqref{inverse} with diverging right side
+for an arbitrary signing. The order $(\log q)/q$ at $R=q^2$ is attained by a
+finite law for the internal constraints of one row in \cite{match}.
+The companion formal files check selected finite parts of the argument. The Fourier and entropy
+deductions are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{davis} Cinna Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/entropy/}{The entropy threshold for progression discrepancy}.
+\bibitem{match} Dev Pratap Singh, \href{Match.pdf}{A matching upper bound for the entropy loss on one row}.
+\bibitem{rows} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/cascade/Rows.pdf}{Discrepancy from low-dimensional rows}.
+\bibitem{resets} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/singular/Resets.pdf}{A half-scale bound for returns of a sign sequence}.
+\bibitem{half} Dev Pratap Singh, \href{Half.pdf}{Nearly maximal rows at spectral dimension one half}.
+\bibitem{near} Dev Pratap Singh, \href{NearMax.pdf}{Nearly maximal row entropy with singular spectrum}.
+\end{thebibliography}
+\end{document}

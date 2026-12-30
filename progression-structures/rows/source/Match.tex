@@ -1,0 +1,586 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A matching upper bound for the entropy loss on one row}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[A matching upper bound]{A matching upper bound for the entropy loss on one row}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{\overline{\mathbb Q}}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\begin{abstract}
+For a row of $q^2$ signs taken at physical step $q$, we construct
+a law obeying the square-root bound on every progression inside
+the row. The entropy of its normalized second moment matrix is
+within $O((\log q)/q)$ of the maximum. A lower bound of this
+order holds by the missing-directions theorem. A stopped walk in
+the cube maintains the progression bounds. Its expected loss of
+covariance is estimated using both the number of constraints and
+the probability that an individual coordinate is still active.
+The construction works for any fixed polynomial range of
+row lengths. A further version attains the matching order
+simultaneously at many prime steps in one periodic signing.
+We also attain this order at infinitely many steps in a single
+zero-entropy signing with singular continuous spectrum and
+finite discrepancy at every step.
+\end{abstract}
+\maketitle
+
+\section{The finite question}
+
+Read a row $w=(w_0,\ldots,w_{N-1})$ of signs on a progression
+of step $q$. If the original signing satisfies a uniform
+square-root bound, then
+\begin{equation}\label{test}
+ \left|\sum_{j=0}^{l-1}w_{a+jh}\right|\le C\sqrt{qh}
+ \qquad(a\ge0,\ l,h\ge1,\ a+(l-1)h<N).
+\end{equation}
+Indeed the physical step of this sum is $qh$. How evenly can
+a random row satisfying these inequalities spread its energy
+over all $N$ directions?
+
+For any law on $w$ write
+\[
+ M=\E ww^\top,\qquad A=M/N,\qquad
+ \Delta=\log N+\tr(A\log A).
+\]
+Logarithms are natural, with $0\log0=0$. The eigenvalues of $A$
+have sum one. Their entropy deficit $\Delta$ satisfies
+\begin{equation}\label{hs}
+  0\le\Delta\le\log(N\tr(A^2))\le N\tr(A^2)-1
+                      =N^{-1}\|M-I\|_{\HS}^2 ,
+\end{equation}
+by Jensen's inequality with the eigenvalues as weights.
+The squared Hilbert--Schmidt norm is the sum of squares of the
+matrix entries.
+
+\begin{theorem}\label{main}
+For each fixed real $b\ge1$ and integers $q\le N\le q^b$ there
+is a law on sign vectors satisfying \eqref{test} almost surely
+with $C=C_b$, for which
+\begin{equation}\label{target}
+                  \|M-I\|_{\HS}^2\ll_b
+                         N\frac{\log(2N/q)}q .
+\end{equation}
+The law can also be taken as the length-$N$ marginal of a
+stationary sign process with all its windows obeying
+\eqref{test}, on increasing $C_b$ by an absolute factor.
+\end{theorem}
+
+For $N=q^2$ this gives $\Delta\ll(\log q)/q$. The converse
+$\Delta\gg_C(\log q)/q$ holds for every law satisfying
+\eqref{test} with $C$ fixed, for sufficiently large $q$,
+by \cite[Corollary 2]{missing}. More generally the bounds match
+up to constants depending on $b$ and the fixed cap whenever
+$N/q\to\infty$ within the range of Theorem~\ref{main}.
+Thus one cannot strengthen the order of the lower bound
+using only internal progression constraints on a single row.
+Theorem~\ref{many} treats a sparse collection of physical
+steps simultaneously. Compatibility at all scales in
+Erd\H{o}s problem 177 remains open.
+
+Our construction uses the idea of a walk that protects constraints
+as they approach their boundaries, as in Lovett and Meka
+\cite{lm}. We use a small positive variance in the protected
+directions so that the number of sites set aside for a later
+round can be controlled by a determinant. A second estimate
+controls the accumulated covariance error. In the earlier
+entropy problem \cite{price} the entropy counted different words.
+Here the quantity being optimized is the entropy of the
+eigenvalues in \eqref{hs}.
+
+\section{One round}
+
+Assume $q$ is sufficiently large in terms of $b$. The remaining
+finitely many cases allow an increase of the constants.
+Start from a point in $[-1,1]^N$. Let $S_0$ be the set of
+fractional sites, those with values in $(-1,1)$, of size $m$.
+Everything in the round is conditional on the initial point.
+We only move sites in $S_0$, and all block sums used for
+constraints in this round refer to increments from this point.
+
+\paragraph{Blocks.}
+For each $1\le h\le N$ list the sites of $S_0$ in each residue
+modulo $h$ in increasing order. Let $L_h$ be the least power
+of two at least $qh$. For $j=0,1,\ldots,\log_2 L_h$, use
+every complete aligned block of length $s=2^{-j}L_h$ in each
+list, starting at a multiple of $s$ in the zero-based indexing
+of the list. Each block is represented by its incidence row in
+$\R^N$, even if some of its coordinates cease moving later.
+
+At $j=0$ protect each block from the start by adding it to
+a list of constraints. For $j>0$ add the row at the first
+time its absolute increment sum reaches
+\[
+                       t_{h,j}=\sqrt{L_h}\,2^{-j/4}.
+\]
+Once added, it stays on the list throughout the round.
+At each $h$ there are fewer than $2m$ nonempty blocks in total
+when $m>0$, by summing the counts $m/s$ over powers of two.
+
+\paragraph{Motion and stopping.}
+Let $S$ be the currently active sites, initially $S_0$, and
+let $D$ be the matrix of the listed rows restricted to $S$.
+Write
+\begin{equation}\label{matrix}
+       H=I+N^{20}D^\top D,\qquad V=H^{-1}.
+\end{equation}
+The active sites move by Brownian motion with instantaneous
+covariance $V$. All other sites stay fixed. Remove a site when
+it reaches $-1$ or $1$. In addition, whenever an active
+diagonal entry $V_{ii}$ is less than $1/2$, remove that site
+from $S$ and defer it to the next round. Make these removals
+one at a time in a fixed order, recalculating $V$ after each one.
+At simultaneous events first add all newly reached constraints,
+then remove boundary sites, then check for deferrals. Check
+also at time zero. Stop at time $T=200\log N$, keeping all
+positions fixed if $S$ becomes empty.
+
+This is a bounded continuous martingale. It can be constructed
+using successive independent standard Brownian motions multiplied
+by $V^{1/2}$ and stopped at the next event or at time $T$.
+There are only finitely many additions and removals. We use
+two elementary facts about this construction. For any fixed
+linear functional, the expected squared increment from a stopping
+time to a later time, conditionally on the past, equals the
+conditional expectation of its integrated variance rate. If
+the integrated variance from that stopping time to the end is
+bounded by $v>0$, the probability that the absolute increment
+ever reaches $u>0$ is at most
+\begin{equation}\label{tail}
+                          2\exp(-u^2/(2v)).
+\end{equation}
+Indeed, for the scalar increment $Z$ and its integrated variance
+$J$, $Z^2-J$ is a martingale and
+$\exp(\lambda Z-\lambda^2J/2)$ is a nonnegative supermartingale.
+These assertions follow on each Brownian segment by the Gaussian
+increment identities and optional stopping, and concatenate by
+conditional expectation. Stop at the first crossing of $u$,
+take $\lambda=u/v$, and repeat for $-Z$.
+
+Since $0\prec V\preceq I$, a block of length $s$ has variance
+rate at most $s$. A protected block has rate at most $N^{-20}$,
+as seen from $DVD^\top\preceq N^{-20}I$ by singular values.
+These estimates continue to hold after any further changes.
+By \eqref{tail} and a union bound over at most $2N^2$ blocks,
+except with probability $O(N^{-12})$ every block changes by
+at most $N^{-4}$ in sum after it is protected. On this event
+the increment on every progression in \eqref{test} has absolute
+sum $O(\sqrt{qh})$. Indeed its intersection with $S_0$ is an
+interval in one ordered list. Decompose the interval into
+complete aligned blocks of size $L_h$ and at most two blocks
+of each smaller size, by taking maximal contained dyadic blocks
+up to this size. At each smaller size only blocks whose parent
+crosses an endpoint can occur. The total error is at most
+$N\cdot N^{-4}+2\sum_{j\ge1}t_{h,j}\ll\sqrt{qh}$.
+
+\section{How many sites remain fractional?}
+
+Write $r(t)$ for the number of listed rows by time $t$, and
+$D_0=\log(2N/q)$. We need both
+\begin{align}
+               \E r(t)&\ll \frac{mD_0}q(1+t^4),\label{expected}\\
+                  r(T)&\ll \frac m q(\log N)^7
+                 \quad\text{except with probability }O(N^{-12}).
+                 \label{rankhp}
+\end{align}
+For $j\ge1$ a particular block becomes protected by time $t>0$
+with probability at most
+\[
+       2\exp(-t_{h,j}^2/(2st))
+             =2\exp\big(-2^{j/2}/(2t)\big)
+\]
+by \eqref{tail}. For every $j\ge0$ the number of candidate
+blocks at fixed $h$ is at most $m/s\le2^jm/(qh)$. A nonempty
+list at this scale requires
+\[
+          qh/2^j\le s\le 1+N/h\le2N/h ,
+            \qquad h\le (2^{j+1}N/q)^{1/2}.
+\]
+Summing in $h$ gives at most $O(2^jm(D_0+j)/q)$ candidates.
+Use this directly at $j=0$ and multiply by the probability
+bound at $j\ge1$. Since $\exp(-u)\le 24u^{-4}$ for $u>0$,
+the remaining sum is $O(mt^4 D_0/q)$, proving \eqref{expected}.
+For \eqref{rankhp}, the probability that any row at $2^j>(\log N)^6$
+is protected through time $T$ is at most
+$4N^2\exp(-(\log N)^2/400)=O(N^{-12})$.
+At the other scales just sum the counts, using $D_0+j\ll\log N$.
+
+Each deferral divides $\det H$ by at least two. Indeed deletion
+of a coordinate leaves a principal submatrix and the determinant
+ratio is the corresponding diagonal entry of $H^{-1}$ by the
+cofactor formula. Boundary removals can only decrease the
+determinant. Each new row $u^\top$ multiplies it by
+\[
+              1+N^{20}u^\top V u\le1+N^{21}
+\]
+by the matrix determinant lemma. The determinant is one before
+listing any rows and always at least one, with empty determinant
+one. Thus the number of deferrals is at most
+$r(T)\log_2(1+N^{21})$.
+
+We also need a uniform bound on the survival time of one
+coordinate. Given the history at any time at which it is active,
+its expected remaining active time is at most two. Indeed the
+conditional mean of its final value is its current value, and the
+conditional variance is at most one since the values stay in
+$[-1,1]$. Its variance rate is at least $1/2$ until removal.
+Thus by conditional Markov's inequality its chance of remaining
+active for another four time units is at most $1/2$. Iteration
+gives
+\begin{equation}\label{survive}
+                    \PP(i\in S(t))\le 2^{-\lfloor t/4\rfloor}.
+\end{equation}
+At $T$ the probability of any such survivor is $O(N^{-12})$
+by a union bound. Together with \eqref{rankhp} and the
+determinant bound, this leaves at most $O(m(\log N)^8/q)$
+fractional sites with probability $1-O(N^{-12})$.
+
+Now start at the origin and use $k=\lfloor b\rfloor+1$ rounds,
+resetting the list and starting each round from the point reached
+in the preceding one. On a joint good event of probability
+$1-O_b(N^{-12})$ all the preceding bounds on progression
+increments and numbers remaining hold. Indeed their conditional
+failure estimates are uniform in the starting point.
+On this event the number remaining at the end is at most
+\[
+         N\left(\frac{C_1(\log N)^8}{q}\right)^k=o(1)
+\]
+for an absolute $C_1$, since $N\le q^b$ and $k>b$.
+Thus the point is a signing for sufficiently large $q$.
+Summing the increments gives \eqref{test} simultaneously
+for all progressions, including those crossing any number
+of the aligned blocks.
+
+\section{Covariance of the walk}
+
+It is important to estimate the walk before conditioning on
+success. Regard all instantaneous matrices as $N$ by $N$
+by padding with zeros, and write $I_S$ for the diagonal projection
+onto the current active sites. In a given round put
+\[
+              P(t)=I_{S(t)}-V(t),\qquad J(t)=\E P(t).
+\]
+Here the expectation includes the randomness in earlier rounds.
+From \eqref{matrix}, $0\preceq P(t)\preceq I_{S(t)}$ and its
+rank is at most $r(t)$, since on $S$ it equals $N^{20}D^\top D V$.
+By \eqref{expected} with $m\le N$ and \eqref{survive},
+\[
+      \tr J(t)\ll ND_0(1+t^4)/q,\qquad
+      \|J(t)\|_{\op}\le 2^{-\lfloor t/4\rfloor}.
+\]
+For the second bound use the diagonal entries of $\E I_{S(t)}$.
+Both bounds hold in every round. The nonnegative eigenvalues
+of $J$ give $\|J\|_{\HS}^2\le\|J\|_{\op}\tr J$. Consequently
+\begin{equation}\label{integrate}
+ \left\|\int_0^T J(t)\,dt\right\|_{\HS}
+ \ll \sqrt{ND_0/q}\int_0^\infty
+            (1+t^2)2^{-\lfloor t/4\rfloor/2}\,dt
+ \ll\sqrt{ND_0/q}.
+\end{equation}
+The survival estimate removes dependence on the logarithmic
+duration of the round.
+
+Independently round any remaining fractional sites at the end
+to signs with conditional means equal to their current values.
+The resulting vector $W$ has second moment matrix $M_0$
+with diagonal entries one. Its off-diagonal entries are unchanged
+by the last rounding. Orthogonality of successive martingale
+increments and the integrated covariance identity give, off
+the diagonal,
+\[
+      (M_0)_{ij}=\sum_{\text{rounds}}\int_0^T \E V_{ij}(t)\,dt
+          =-\sum_{\text{rounds}}\int_0^T J_{ij}(t)\,dt .
+\]
+The covariance identity follows for cross terms by polarization.
+Deleting diagonal entries only decreases the Hilbert--Schmidt
+norm, so \eqref{integrate} gives
+$\|M_0-I\|_{\HS}\ll_b\sqrt{ND_0/q}$. Condition on the joint
+good event. This changes each second moment entry by
+$O_b(N^{-12})$ since the products are bounded by one.
+The cost in Hilbert--Schmidt norm is $O_b(N^{-11})$.
+This proves \eqref{target} and the finite assertion.
+
+\section{Stationarity at a fixed horizon}
+
+Mix the good law equally with its global sign reversal to give
+zero means without changing its second moments. Concatenate
+independent such words in both directions and translate the
+origin by an independent uniform offset modulo $N$. The law
+is stationary. Each window meets at most two words, so splitting
+an internal progression at the boundary proves \eqref{test}
+with at most twice the constant. At any fixed alignment the
+window's second moment matrix is block diagonal with one or
+two principal submatrices of $M$, by independence and centring.
+Its squared distance to the identity is at most twice the
+right side of \eqref{target} up to the same constant. Averaging
+over the offset preserves this bound by convexity. This proves
+Theorem~\ref{main}.
+
+One may interlace $q$ independent copies of this stationary
+process, one on each residue modulo $q$. A unit shift then
+cyclically permutes the copies and shifts one by a single site,
+so the process on physical sites is again stationary. Every
+length-$N$ row of step $q$ obeys the internal tests almost surely.
+Neither arbitrarily long windows for the same process nor tests
+at physical steps not divisible by $q$ are part of this conclusion.
+
+\section{Many physical steps in the same signing}
+
+There is also a version that retains near-maximal entropy at
+many different physical steps at once. It uses the same walk
+on physical positions, keeping several lists simultaneously.
+
+\begin{theorem}\label{many}
+Fix $0<\epsilon<1$. Let $\mathcal P$ be any nonempty set of at most
+$Q^{1-\epsilon}$ primes in $[Q,2Q]$, for sufficiently large
+integer $Q$. There is a periodic signing such that, for every
+$q\in\mathcal P$, every length-$q^2$ row of physical step $q$
+obeys \eqref{test} with $C=C_\epsilon$. Taking the start uniformly
+in a period, the respective entropy deficits satisfy
+\[
+        \frac{1}{|\mathcal P|}\sum_{q\in\mathcal P}
+                  \Delta_{q,q^2}\ll_\epsilon \frac{\log Q}{Q}.
+\]
+Thus one signing attains the order of the lower bound at
+least half the chosen steps simultaneously.
+\end{theorem}
+
+\begin{proof}
+Take a physical word length $N=8Q^3$ and put $p=|\mathcal P|$.
+Use a separate set of block tests for each $q\in\mathcal P$.
+In its tests, replace the lists of sites modulo $h$ by lists
+modulo $qh$, keeping the same lengths $L_h$ and thresholds.
+Use $1\le h\le N/q$. There are at most $2N^2p$ candidates.
+At each fixed $(q,h,j)$ their number is still at most
+$2^jm/(qh)$ since the residue lists together have $m$ entries.
+Summing the estimates over the $p$ choices gives
+\[
+      \E r(t)\ll \frac{mp\log N}Q(1+t^4),
+      \qquad r(T)\ll \frac{mp(\log N)^7}Q
+\]
+with the same exceptional probability $O(N^{-12})$ for the
+second bound. The union bounds still hold since the list has
+polynomial size and both tails there decrease faster than every
+power of $N$. All constraints enter the same matrix. Thus the
+fraction left after one successful round is
+$O(p(\log N)^8/Q)$, and any fixed number of rounds greater than
+$3/\epsilon$ suffices. The proof of \eqref{integrate}, summing
+the trace costs before taking square roots, gives a sign law
+with
+\[
+                N^{-1}\|M-I\|_{\HS}^2\ll_\epsilon p\log Q/Q .
+\]
+The increment bounds hold for all internal sums of physical
+steps $qh$ in the specified lists. Applying the preceding
+stationarization keeps the estimate up to an absolute factor
+and doubles the discrepancy constant.
+
+We can realize this last conclusion in one periodic signing.
+Take a long finite list of independent words of the symmetrized
+law and repeat it cyclically. For fixed parameters the empirical
+distribution of adjacent pairs of words tends almost surely to
+the product distribution, by the strong law applied separately
+to even and odd pair starts. Including the closing pair has
+vanishing cost. Sampling uniformly in a period thus gives
+length-$N$ second moments arbitrarily close to those in the
+stationary construction, while all bounds on progression sums
+continue to hold exactly with the same doubled constant.
+Choose a long enough list, absorbing the approximation into
+the implied constant.
+
+Write $r(n)$ for the average product at shift $n$ in this
+periodic signing. Each row in the statement fits within $N$
+physical positions since $q^3\le N$. The second moment
+estimate for consecutive physical positions gives
+\[
+         2\sum_{n=1}^{N-1}(1-n/N)|r(n)|^2
+                       \ll_\epsilon p\log Q/Q.
+\]
+For a step $q\in\mathcal P$, \eqref{hs} applied to its row
+bounds the deficit by
+\[
+ 2\sum_{j=1}^{q^2-1}(1-j/q^2)|r(jq)|^2
+    \le 2\sum_{\substack{1\le n<N\\q\mid n}}
+                    (1-n/N)|r(n)|^2.
+\]
+An integer $n<N$ has at most three distinct prime divisors
+at least $Q$ when $Q>8$. Summing and dividing by $p$ proves
+the claim.
+\end{proof}
+
+In particular the assertion can be applied to sets of size
+$\lfloor Q^{1-\epsilon}\rfloor$ by the prime number theorem.
+The signing depends on the scale and is periodic, so the
+conclusion is restricted to the specified finite tests.
+
+\section{Sharp losses at infinitely many steps in one signing}
+
+A different way of combining the finite models keeps the
+same signing across infinitely many scales. The steps will be
+widely separated.
+
+\begin{theorem}\label{inf}
+There is one uniformly recurrent signing with zero word entropy,
+uniform word frequencies, singular continuous coordinate spectrum
+and finite discrepancy at each step, with the following property.
+For an unbounded sequence of steps $q$, every length-$q^2$ row
+obeys \eqref{test} with the same absolute constant, and the law
+at a uniform limiting start has
+\[
+                       \Delta_{q,q^2}\asymp(\log q)/q .
+\]
+The spectral probability can be carried by a set of Hausdorff
+dimension zero.
+\end{theorem}
+
+\begin{proof}
+We use signed copies of words as in \cite{rows}. Start with the
+one-letter word $W_1=(+1)$. At stage $j$ let $m=|W_j|$ and take
+$q=m^2$. We construct a list of signs telling us which orientation
+of $W_j$ to use in each of the consecutive copies forming
+$W_{j+1}$. Here orientation means either the word itself or
+its termwise sign reversal.
+
+First apply the finite walk to a vector of length $N=mq^2$,
+with the following adjustment. For each $h$ use lists modulo
+$mh$ instead of $h$, still taking $L_h$ to be the least power
+of two at least $qh$. Thus the bound on increment sums along
+index step $mh$ is $O(\sqrt{qh})$. All the counts in the first
+proof still apply because there are at most $|S_0|/s$ blocks at
+a given scale and the length of each list is at most $1+N/h$.
+Also $N\le q^3$. Consequently we have a symmetrized law on
+length-$N$ multiplier words with
+\[
+        \|M-I\|_{\HS}^2/N\ll(\log q)/q
+\]
+and the indicated almost sure bounds at steps $mh$. Use the
+stationary concatenation of independent such words. On a
+length-$q^2$ row at multiplier step $m$, the entropy deficit
+is bounded by the normalized squared Hilbert--Schmidt error
+of this row's second moments, itself $O((\log q)/q)$.
+Indeed the lag $km$ has weight $1-k/q^2=1-km/N$,
+so the sum of squares is a sub-sum of the consecutive-window
+estimate.
+
+Take a concatenation $U$ of many of these length-$N$ words
+so that the cyclic products at each lag $km$, $1\le k<q^2$,
+averaged over starts in $U$, differ from the corresponding
+stationary correlations by at most $q^{-4}$. This is possible
+by the adjacent-pair argument above. Require also
+$|U|\ge 10N q^4$, and negate the whole list if needed to start
+with a plus. Use $(U,-U)$ as the multiplier word forming
+$W_{j+1}$, taking the number of length-$N$ words in $U$
+divisible by $j!$. For any subsequent concatenation of
+$\pm W_{j+1}$ the multiplier sequence at level $j$ consists
+of signed copies of $U$. On each copy, changing from cyclic
+products to actual products at those lags costs at most
+$2N/|U|$ in the average. Moreover every length-$N$ multiplier
+window meets at most two of the original length-$N$ words up
+to sign, so the bounds on all its internal steps $mh$ hold
+with at most twice the constant.
+
+On passing to physical sites a step $q=m^2$ leaves the offset
+within $W_j$ fixed, and the multiplier index advances by $m$.
+Thus these estimates hold for every physical length-$q^2$
+row at step $q$, with the required bounds on internal sums.
+For correlations the low signs cancel. In the sum of squares
+over at most $q^2$ lags the termwise error $O(q^{-4})$
+contributes $O(q^{-6})$ in squared norm. This proves the
+upper bound on the deficit by \eqref{hs}. The lower bound is
+\cite[Corollary 2]{missing} for large $q$.
+
+Before beginning the next stage, insert one additional level.
+Write $V=W_{j+1}$ for the word just formed, $P_j=|V|$, and
+replace $W_{j+1}$ by $A_j$ copies of $V$ followed by $A_j$
+copies of $-V$, with $A_j\ge P_j^{4j}$.
+This is still a concatenation of signed copies of the word
+used in the previous paragraph and so preserves its conclusions.
+At each level the first tile is positive, and the two signs
+of the preceding word occur equally often. The nested limit
+therefore has uniform frequencies. Indeed for a fixed test
+word of length $l$ the frequencies in either sign of a new
+word agree up to $O(l/|W_j|)$ by ignoring starts crossing old
+tile boundaries. Count complete new words in long intervals,
+then let $j$ tend to infinity. Every finite subword occurs
+in some prefix $W_j$, hence has bounded gaps. Specifying the
+initial offset and tile signs costs at most
+$\log_2|W_j|+2+l/|W_j|$ bits for any length-$l$ subword,
+proving zero word entropy. Every step $d$ eventually divides
+$|W_j|$, by the factorial requirement. The next word has zero
+sum on each residue modulo $d$ by balance, so only two partial
+words contribute to any step-$d$ sum. This proves finiteness.
+
+Let $\mu$ be the spectral probability with Fourier coefficients
+the limiting correlations $r(k)$. It has no atoms. At the tested
+steps the preceding sum of squares gives
+\[
+        \sum_{|k|<q^2}(1-|k|/q^2)|r(kq)|^2=1+O((\log q)/q).
+\]
+The sum integrates the Fej\'er kernel of order $q^2$ at
+$q(t-u)$ against $\mu(t)\mu(u)$. An atom of mass $\alpha$
+alone would contribute at least $q^2\alpha^2$.
+At the inserted levels $r(P_j)\ge1-2/A_j$, since a shift
+of $P_j$ stays in a run of identical words except on at most
+one copy per run of $A_j$ copies. Hence
+$\int\|P_j t\|_{\T}^2\,d\mu(t)\ll A_j^{-1}$, where the norm
+denotes distance to an integer. Outside $P_j$ arcs of radius
+$P_j^{-1-j}$ around the $P_j$-th roots in additive coordinates,
+the mass is $O(P_j^{2j}/A_j)$. These losses are summable,
+and the limsup of the covers has Hausdorff dimension zero,
+by summing the costs $P_j(2P_j^{-1-j})^s$ for every $s>0$.
+This proves the spectral assertion.
+\end{proof}
+
+The long repetitions make the discrepancy large at other
+steps. For example at step $P_j$ one can read $A_j$ identical
+signs. The sharp estimates at the chosen steps hold only up to
+the given horizon, leaving the unrestricted question open.
+
+\paragraph{Verification.}
+The accompanying \texttt{Match.lean} treats the matrix update
+and removal identities, variance and rank estimates, and
+selected finite inequalities. The stochastic construction, expectation
+bounds and passage to the sign law are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{rows} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/cascade/Rows.pdf}{Discrepancy from low-dimensional rows}.
+\bibitem{missing} Dev Pratap Singh,
+\href{Missing.pdf}{The missing directions in a nearly maximal row}.
+\bibitem{lm} Shachar Lovett and Raghu Meka,
+\href{https://doi.org/10.1137/130929400}{Constructive discrepancy
+minimization by walking on the edges}, SIAM Journal on Computing
+44 (2015), 1573--1582.
+\bibitem{price} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/EntropyPrice.pdf}{The price of entropy near its maximum in progression discrepancy}.
+\end{thebibliography}
+\end{document}

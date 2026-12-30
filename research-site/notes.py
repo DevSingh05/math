@@ -142,6 +142,11 @@ def render_note(r, source, rev, page, route):
                 '<p><strong>Advancing the start.</strong> <a href="advances/README.md">Can a large lead keep growing on one progression?</a> The five new papers include a prime-step estimate for three-letter substitutions with irrational growth.</p>'))
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>30 December.</strong> <a href="persistence/README.md">How long can a lead last?</a> Three papers accompany the <a href="https://devsingh05.github.io/math/results/progression-discrepancy/read/#statement-10">seventh edition</a>, which gives 1.2580504 and a bound on consecutive advances.</p>'))
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>30 December.</strong> <a href="three-letters/README.md">How far can one row climb?</a> The new proof covers all primitive three-letter substitutions. The Fourier test gives long chains on a single row at nearly every step under its hypothesis.</p>'))
+        if src in ('progression-structures/persistence/README.md','progression-structures/advances/README.md','progression-structures/checkpoints/README.md'):
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Further results.</strong> <a href="../three-letters/README.md">All three-letter rules and long chains</a> includes the proof for unequal lengths and the logarithmic density result.</p>'))
         if src == 'progression-structures/advances/README.md':
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>Later results.</strong> <a href="../persistence/README.md">How long can a lead last?</a> explains a quantitative result under the same cap. The new general multiplier is 1.2580504.</p>'))
@@ -245,6 +250,10 @@ def render_note(r, source, rev, page, route):
                     dest = main + 'zero-entropy/window/persistence/'
                 if target == 'progression-structures/persistence/Checks.md':
                     dest = main + 'zero-entropy/window/persistence/verification/'
+                if target == 'progression-structures/three-letters/README.md':
+                    dest = main + 'zero-entropy/words/'
+                if target == 'progression-structures/three-letters/Checks.md':
+                    dest = main + 'zero-entropy/words/verification/'
                 if routes.setdefault(dest, target) != target:
                     raise ValueError(f'Route collision for {dest}')
                 if target not in done:

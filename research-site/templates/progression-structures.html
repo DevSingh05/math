@@ -1,5 +1,9 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<p><strong>All primitive three-letter substitutions.</strong> Even when the replacements have different lengths, no such colouring can keep every lead within a fixed multiple of the square root of the step. A separate Fourier test reaches much longer chains for other colourings. The general question remains open.</p>
+<div class="row"><a href="note/zero-entropy/words/index.html">How far can one row climb?</a><span>Seven papers</span></div>
+<div class="row"><a href="#last-visits">See how the last visits make a chain</a><span>Interactive</span></div>
+<div class="row"><a href="note/zero-entropy/words/verification/index.html">What the proofs cover</a><span>127 Lean checks</span></div>
 <p><strong>How long can a lead last?</strong> In a colouring with a uniform square-root bound, a large score can stay above its starting value for at least a constant times d / log² d consecutive advances. Both the length and the step stay fixed.</p>
 <div class="row"><a href="../progression-discrepancy/read/index.html#statement-10">Theorem 10 on keeping a gain</a><span>Seventh edition</span></div>
 <div class="row"><a href="note/zero-entropy/window/persistence/index.html">Why the proof loses two logarithms</a><span>Three papers</span></div>
@@ -52,6 +56,118 @@
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Runs.pdf">Choosing a finite list of scales before seeing the signs</a><span>PDF · 3 pp.</span></div>
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Eight.pdf">Rules of size at most eight with one shorter image</a><span>PDF · 6 pp.</span></div>
 </section>
+<section id="last-visits" aria-labelledby="lv-title">
+<style>
+#last-visits{background:#f1f6f6;border:1px solid #c0d8d9;border-radius:16px;margin:32px 0;padding:clamp(13px,4vw,27px);font:16px/1.5 var(--sans,system-ui);color:#15373e}
+#last-visits h2{font-size:clamp(23px,4vw,32px);line-height:1.16;margin:0 0 12px}
+#last-visits p{font:inherit;margin:12px 0}
+#last-visits .lv-choices{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+#last-visits button{min-height:44px;min-width:44px;background:white;border:1px solid #85a9ad;border-radius:9px;color:#103d46;padding:9px 12px;font:600 14px/1.2 var(--sans,system-ui);cursor:pointer}
+#last-visits button[aria-pressed=true],#last-visits #lv-next{background:#075963;color:white;border-color:#075963}
+#last-visits button:disabled{opacity:.5;cursor:default}
+#last-visits :focus-visible{outline:3px solid #aa4600;outline-offset:2px}
+#last-visits #lv-plot{width:100%;height:auto;display:block;overflow:visible}
+#last-visits .lv-frame{border:1px solid #c4dada;border-radius:10px;background:white;padding:12px 6px}
+#last-visits #lv-meta{font-size:15px;margin:12px 0 4px;font-weight:600}
+#last-visits .lv-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 18px;font-size:13px}
+#last-visits .lv-legend b:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#00746c}
+#last-visits .lv-legend b+b:before{background:#b1470b}
+#last-visits .lv-values{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px;font-size:14px;padding:12px 0 2px}
+#last-visits output{font:650 21px/1.4 var(--mono,monospace);display:block}
+#last-visits input{width:100%;min-height:32px;margin:8px 0 0;accent-color:#075963}
+#last-visits summary{font-weight:650;font-size:15px;cursor:pointer}
+#last-visits pre{font:14px/1.65 var(--mono,monospace);background:white;color:#15373e;border-radius:6px;white-space:pre-wrap;padding:12px;overflow-wrap:anywhere}
+#last-visits .lv-small{font-size:14px}
+</style>
+<h2 id="lv-title">The last time the score was six</h2>
+<p>Each point represents a whole arithmetic progression. As you move right, one sign leaves and one enters. The step and length stay fixed. Look for the last time the score visits each level.</p>
+<div class="lv-choices" role="group" aria-label="Example replacement rule">
+<button type="button" data-rule="0" aria-pressed="true">Two rates</button>
+<button type="button" data-rule="1" aria-pressed="false">Tribonacci</button>
+<button type="button" data-rule="2" aria-pressed="false">Equal lengths</button>
+</div>
+<p id="lv-meta"></p>
+<div class="lv-frame">
+<svg id="lv-plot" role="img" viewBox="0 0 600 269" aria-label="Every score and the last visit to each level"></svg>
+<div class="lv-legend"><b>Last visits</b><b>Current start</b></div>
+</div>
+<div class="lv-values" role="status"><div>First site<output id="lv-site"></output></div><div>Score<output id="lv-score"></output></div><div>Score / √d<output id="lv-ratio"></output></div></div>
+<input type="range" id="lv-position" min="0" max="26" value="13" aria-label="Advances from the first start">
+<div class="lv-choices">
+<button type="button" id="lv-prev">Previous visit</button>
+<button type="button" id="lv-next">Next visit</button>
+<button type="button" id="lv-begin">Start over</button>
+</div>
+<p id="lv-why"></p>
+<details>
+<summary>How the signs were made</summary>
+<p class="lv-small" id="lv-code"></p>
+<pre id="lv-rules"></pre>
+<p class="lv-small">Read A as +−, B as −+ and C as +−−+. Sites are numbered from zero. The examples use selected finite windows. They illustrate the argument for choosing starts. The proof for arbitrarily long chains is separate.</p>
+</details>
+<p><a href="note/zero-entropy/words/index.html">Read the results and proofs</a></p>
+<script>
+(function(){
+ const lab=document.querySelector('#last-visits'), el=id=>lab.querySelector('#lv-'+id);
+ const examples=[
+ {names:['ACABCAC','BABCCBABBAC','CCABACA'],repeat:6,n:2,d:15,l:40,start:297,end:26},
+ {names:['AB','AC','A'],repeat:1,n:14,d:33,l:41,start:87,end:19},
+ {names:['ABC','BCA','CAB'],repeat:1,n:7,d:11,l:26,start:199,end:24}];
+ const keys=Array.from(lab.querySelectorAll('button[data-rule]'));
+ let rule,scores,visits,position;
+ function choose(index){
+   rule=examples[index];el('title').textContent=index===0?'The last time the score was six':'Which starts belong to the chain?'
+   keys.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.rule)===index)));
+   const dict=rule.names.map(v=>v.repeat(rule.repeat)), seeds=['+-','-+','+--+'];
+   const expand=(w,map)=>Array.from(w,z=>map[z.charCodeAt(0)-65]).join('');
+   let word='A';
+   for(let i=0;i<rule.n;i++)word=expand(word,dict);
+   const x=expand(word,seeds);
+   scores=Array.from({length:rule.end+1},(_,i)=>{
+    let sum=0;for(let j=0;j<rule.l;j++)sum+=x[rule.start+(i+j)*rule.d]==='+'?1:-1;return sum;
+   });
+   visits=scores.map((_,i)=>i).filter(i=>scores.lastIndexOf(scores[i])===i);
+   el('meta').textContent='Step '+rule.d+' · '+rule.l+' terms · '+visits.length+' selected starts';
+   el('rules').textContent=rule.names.map((v,i)=>'ABC'[i]+' → '+(rule.repeat===1?v:'('+v+') × '+rule.repeat)).join('\n');
+   el('code').textContent='Begin with A. Replace all letters simultaneously for '+rule.n+' rounds, then convert the letters to '+x.length.toLocaleString('en-US')+' signs.'+(rule.repeat===1?'':' Each parenthesized string repeats six times.');
+   el('position').max=rule.end;
+   position=index===0?13:0;draw();
+ }
+ function draw(){
+   const d=rule.d,s=scores[position],m=Math.max(...scores),final=rule.end;
+   const xy=i=>[44+538*i/final,226-202*scores[i]/m];
+   let body='';
+   for(let i=0;i<=3;i++){
+    const q=Math.round(i*m/3),y=226-202*q/m;
+    body+='<path d="M44 '+y+'H582" stroke="#d5e3e4" stroke-width="2"/><text x="32" y="'+(y+7)+'" font-size="22" text-anchor="end" fill="#305c62">'+q+'</text>';
+   }
+   const loc=xy(position);
+   body+='<path d="M'+loc[0]+' 15V235" stroke="#b1470b" stroke-width="2" stroke-dasharray="6 4"/>';
+   body+='<polyline fill="none" stroke="#6b8d98" stroke-width="3.6" points="'+scores.map((_,i)=>xy(i).join(',')).join(' ')+'"/>';
+   scores.forEach((v,i)=>{const [x,y]=xy(i),last=visits.includes(i);
+    body+='<circle cx="'+x+'" cy="'+y+'" r="'+(last?7.5:4.25)+'" fill="'+(last?'#00746c':'#6b8d98')+'"><title>'+i+' advances · score '+v+'</title></circle>';});
+   body+='<circle cx="'+loc[0]+'" cy="'+loc[1]+'" r="10" fill="#b1470b" stroke="white" stroke-width="3"/>';
+   body+='<text x="44" y="259" fill="#305c62" font-size="21">0</text><text x="310" y="259" fill="#305c62" font-size="21" text-anchor="middle">Advances</text><text x="582" y="259" fill="#305c62" font-size="21" text-anchor="end">'+final+'</text>';
+   el('plot').innerHTML=body;
+   el('plot').setAttribute('aria-label','Scores in order '+scores.join(', ')+'. Last visits at advances '+visits.join(', ')+'.');
+   el('position').value=position;el('site').value=rule.start+position*d;
+   el('score').value=String(s);el('ratio').value=(s/Math.sqrt(d)).toFixed(2);
+   const last=scores.lastIndexOf(s);
+   el('why').textContent=position===final?'The last score is '+s+'. The selected starts gained exactly two points each time.':
+     last===position?'After '+position+' advances the score is '+s+'. From here every later score in the example is higher. The next selected start gains two points.':
+       'The score returns to '+s+' after '+last+' advances. Keep that later start for the chain.';
+   el('prev').disabled=position===0;el('next').disabled=position===final;
+ }
+ keys.forEach(b=>b.onclick=()=>choose(+b.dataset.rule));
+ el('position').oninput=e=>{position=+e.target.value;draw()};
+ el('begin').onclick=()=>{position=0;draw()};
+ el('prev').onclick=()=>{position=visits.filter(i=>i<position).pop()??0;draw()};
+ el('next').onclick=()=>{position=visits.find(i=>i>position)??rule.end;draw()};
+ choose(0);
+})();
+</script>
+</section>
+
 <section id="advance-row" aria-labelledby="ar-title">
 <style>
 #advance-row{font:16px/1.55 var(--sans,system-ui);background:#f7f4ed;border:1px solid #ddd5c4;color:#2b342e;padding:clamp(14px,3.3vw,28px);border-radius:15px;margin:28px 0}

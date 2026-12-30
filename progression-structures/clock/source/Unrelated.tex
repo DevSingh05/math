@@ -1,0 +1,416 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Predicting scores from other steps}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Predicting scores from other steps]{Predicting scores from other steps}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\begin{document}
+\newcommand{\e}{\mathrm e}
+\newcommand{\card}{\operatorname{card}}
+\begin{abstract}
+Suppose one signing law satisfies a square-root bound on
+progression sums. Given all its periodic information, can one
+predict scores at a range of steps from actual scores at other
+steps? We prove a lower bound for the mean squared prediction
+error with no limit on how often any one input is used. The
+coefficient cost is averaged over targets and uses mean square
+over the observer. The result applies to nearby steps and small
+remainders from rational multiples. If the upper entropy dimension
+of the spectrum exceeds one half, it applies along a subsequence
+to arbitrary competing steps of comparable size whose ratios to
+the targets avoid a fixed list of small denominators.
+\end{abstract}
+\maketitle
+
+\section{Many targets may use the same input}
+
+Use a stationary law $\PP$ of two-sided signs $x$ with shift $T$,
+and put
+\[
+  f(x)=x_0,\qquad S_{d,l,u}(x)=\sum_{0\le j<l}f(T^{u+jd}x).
+\]
+Assume that for some fixed $C\ge1$ we have
+\begin{equation}\label{cap}
+                 |S_{d,l,u}|\le C\sqrt d
+       \qquad(d,l\ge1,\ u\in\Z)
+\end{equation}
+almost surely. The main mean-square conclusions actually need
+only $\|S_{d,l,u}\|_2\le C\sqrt d$.
+Use any stationary joining with an observer $Y$ as in
+\cite{readout}, an ergodic distal system with eigenvalues
+all roots of unity. We allow its entire state, for instance
+every periodic phase of an ergodic signing. All systems are
+invertible on standard probability spaces.
+
+Fix $K\ge1$ and an integer $D\ge1$, and take targets
+$d\in I=(D/2,D]\cap\Z$. Give each target a finite list of
+observations with fixed positive steps $e_{d,v}$, lengths
+$1\le l_{d,v}\le D$ and integer offsets $u_{d,v}$.
+Predict by
+\[
+ P_d=b_d(Y)+\sum_v a_{d,v}(Y)S_{e_{d,v},l_{d,v},u_{d,v}},
+ \qquad K_d=\sum_v\|a_{d,v}\|_2,\qquad
+                     \sum_{d\in I} K_d^2\le K^2 D .
+\]
+Coefficients and intercepts may be arbitrary square-integrable
+functions of the observer. The lists can grow with $D$. The
+condition controls the input coefficients in total without
+requiring a separate budget at each input step. Indeed a
+single observed score may be used by every predictor.
+Compared with \cite[Section 6]{readout}, we will use disjoint
+unions of rational translates to deal even with frequencies
+outside a fixed good set.
+
+\begin{theorem}\label{main}
+For each fixed integer $J\ge1$ there are $c,\lambda,\rho>0$
+depending only on $C,K,\PP,J$ such that the following holds for all
+large $D$. Take a set $\mathcal A$ of positive integers with
+$\sum_{k\in\mathcal A} k\le\rho D^2$. At each input $e=e_{d,v}$
+suppose that for some positive integers $a,b\le J$ one has
+\[
+                          |ae-bd|\in\mathcal A.
+\]
+Then with $L=\lfloor\lambda D\rfloor$,
+\begin{equation}\label{err}
+          \sum_{d\in I}\E|S_{d,L,0}-P_d|^2\ge cD^2 .
+\end{equation}
+\end{theorem}
+
+One may use all neighbouring steps with $0<|e-d|\le c_1D$
+for a small enough constant $c_1$. One may also use the step
+$2d+1$, or the same nonzero additive displacement of size
+$o(D^2)$ for all targets provided the input steps stay positive.
+Exact rational alignments with zero remainder are excluded from
+the test.
+
+\section{A spectral comparison}
+
+Let $\mu$ be the spectral probability of $f$ and $U$ the
+composition operator for the source. Write $\|t\|_{\T}$ for
+distance to an integer. We use two facts from the proof in
+\cite{readout}. First,
+\begin{equation}\label{moment}
+            \int\|dt\|_{\T}^{-2}\,d\mu(t)\le 2\pi^2 C^2d .
+\end{equation}
+Indeed average squared geometric sums in their length and
+apply Fatou's lemma, with divergence at the poles. By Dirichlet
+approximation at the centre of an arc of length $s$, it follows
+that its mass is $O(C^2\sqrt s)$, so the measure is atomless.
+By \cite[Theorem 2]{rational} the measure is carried by
+countably many rational transversals, meaning Borel subsets of
+$\T$ with no two different points differing by a rational.
+
+Second, let $F$ be such a transversal, of positive
+$\mu$-mass $\gamma$. Take disjoint Borel $F_d\subset F$ and set
+\[
+        R_d=F_d+\Q/\Z,\qquad
+        V_d=\ind_{F_d}(U) S_{d,L,0}.
+\]
+The indicator denotes spectral projection. The $R_d$ are
+pairwise disjoint. By \cite[Theorem 1]{distal} the conditional
+mean of $V_d$ given $Y$ is zero and its conditional second
+moment is the constant $\|V_d\|_2^2$. For the first claim the
+projection to the observer would otherwise have a nonzero
+continuous spectral measure on a transversal.
+If the input sum is spectrally restricted to $R_d^c$, it is
+conditionally orthogonal to $V_d$. Indeed decompose that part into
+disjoint pieces over countably many transversals. Each single
+piece together with $F_d$ is still a transversal. Apply the
+conditional inner product identity to the cyclic space generated
+by the sum of the two vectors, projecting to their disjoint
+supports to recover each one. Then pass to the limit in $L^2$,
+hence in $L^1$ for the products. For any input component $B$,
+conditional Cauchy--Schwarz gives
+\begin{equation}\label{bilinear}
+   |\E[\overline{V_d}a(Y) B]|
+       \le\|a\|_2\|V_d\|_2\|B\|_2 .
+\end{equation}
+The same bound for the expectation of the absolute product
+justifies multiplying conditional identities by unbounded
+coefficients in $L^2$.
+
+Here is a common choice of parameters. We allow restriction to
+a Borel subset $F^{(D)}\subset F$ of mass at least $\gamma_0>0$
+for the $D$ under consideration. For the first theorem take
+$F^{(D)}=F$. Select $M$ large enough, depending only on
+$C,\gamma_0$, that except on a set of mass at most $\gamma_0/8$
+every $t$ has some $d\in I$ with $\|dt\|_{\T}\le M/D$.
+Indeed choose $D'=\lfloor D/2\rfloor$ and a Dirichlet
+approximant of denominator $q\le D'$ with
+$\|qt\|_{\T}\le1/D'$. The union of these events for
+$q<\tau D'$ has mass $O(C^2\tau^2)$ by \eqref{moment}.
+Outside it take $d=q\lfloor D/q\rfloor$ and $M=10/\tau$.
+With $\lambda=1/(8M)$ the geometric sum
+$K_L(dt)=\sum_{j<L}\exp(2\pi i jdt)$ has modulus at least
+$L/2$ on every selected resonance.
+
+We can afford to restrict $F^{(D)}$ further and then partition
+the remaining resonances by choosing one such $d$ at each point.
+Provided the resulting $F_d$ have total mass at least $\gamma_0/2$,
+\begin{equation}\label{size}
+ Z=\sum_d\|V_d\|_2^2\ge c_0 D^2,\qquad
+      \|V_d\|_2\le C\sqrt D,\qquad
+      c_0=\gamma_0\lambda^2/32
+\end{equation}
+for large $D$.
+For $\eta>0$ choose a finite set $\mathcal R\subset\Q/\Z$
+so that the translates $F+r$ with $r\notin\mathcal R$
+together have mass at most $\eta$. This works because all
+the translates are disjoint. Let $Q$ be a common denominator
+of the selected shifts. For a large constant $A$ set
+\[
+       B_{d,e}=F_d\cap\{t:\|Qet\|_{\T}\le QA/D\},
+       \qquad
+       \omega_d=\max_{v}\sum_{r\in\mathcal R}
+                                  \mu(B_{d,e_{d,v}}+r)
+\]
+with maximum zero for an empty list.
+On $u=t+r$ with $t\in F_d\setminus B_{d,e}$ and
+$r\in\mathcal R$ one has $\|eu\|_{\T}>A/D$.
+Hence the geometric sum of any allowed input at this
+frequency has modulus at most $D/(2A)$. On the rest use the
+bound $D$ by length. Writing
+$T_d=\bigcup_{r\notin\mathcal R}(F_d+r)$, the $L^2$ norm of an
+input restricted to $R_d$ is therefore at most
+\[
+             D\left(\sqrt{\mu(R_d)}/(2A)
+                       +\sqrt{\mu(T_d)}+\sqrt{\omega_d}\right).
+\]
+Offsets contribute only phases. By \eqref{bilinear}, \eqref{size}
+and Cauchy--Schwarz in $d$, using $\sum_d\mu(T_d)\le\eta$,
+\begin{equation}\label{cost}
+     \left|\sum_d \E[\overline{V_d}P_d]\right|
+        \le CKD^2\left(1/(2A)+\sqrt\eta+\sqrt{\sum_d\omega_d}\right).
+\end{equation}
+Choose $\eta$ small and $A$ large to make the first two terms
+cost at most $c_0D^2/4$. If $\sum\omega_d=o(1)$, the real
+inner product of the residual with $(V_d)_d$ is at least
+$Z/2$ for large $D$. Cauchy--Schwarz gives \eqref{err}
+with $c=c_0/4$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+With the above parameters exclude
+\[
+       \bigcup_{k\in\mathcal A}
+         \{t:\|Qkt\|_{\T}\le QJ(A+M)/D\}.
+\]
+This costs $O(C^2Q^3J^2(A+M)^2\rho)$ by \eqref{moment},
+at most $\gamma_0/8$ for small enough $\rho$. For any
+remaining target point $t\in F_d$ and indicated $e$,
+\[
+          a\|Qet\|_{\T}\ \ge\
+            \|Q(ae-bd)t\|_{\T}-Qb\|dt\|_{\T}
+                           > QJA/D .
+\]
+Thus every $B_{d,e}$ is empty, proving the result.
+\end{proof}
+
+\section{Dropping the small-remainder condition}
+
+We now give up proximity and pay for it by a condition on the
+spectrum. For integers $D\ge2$ divide the circle into $D^2$
+equal half-open cells. Fix $1\le s<2$. Assume that for some
+$\delta>0$, along an unbounded sequence of $D$, there are
+numbers $\xi_D\to0$ with
+\begin{equation}\label{thin}
+   \mu\left(\bigcup_{\substack{\text{cells }B\\
+                  \mu(B)\le \xi_D D^{-s}}} B\right)\ge\delta.
+\end{equation}
+For instance this holds along a subsequence if the upper dyadic
+entropy dimension exceeds $s/2$, as verified below.
+
+\begin{theorem}\label{far}
+Assume \eqref{thin}. Fix $B_0\ge1$. Along a subsequence there
+are constants $c,\lambda>0$ and an integer $K_0$ such that
+\eqref{err} holds with $L=\lfloor\lambda D\rfloor$ for every
+predictor with the stated coefficient budget using only
+\[
+               1\le e_{d,v}\le B_0 D^s,\qquad
+             d/\gcd(d,e_{d,v})\ge K_0 .
+\]
+All constants and the subsequence are independent of the
+observer and the predictors.
+\end{theorem}
+
+The second test just excludes rational ratios $e/d$ with
+small reduced denominator. In particular when $s=1$ one can
+use all input steps at most $B_0D$ coprime to their respective
+targets. If the light mass condition holds for all large $D$
+then the result holds for all large $D$, with no subsequence.
+
+\begin{proof}
+Choose a finite disjoint list of rational transversals missing
+mass below $\delta/2$. One of them, $F$, sees mass at least
+$\gamma_0>0$ of the union in \eqref{thin} along a subsequence.
+Use the intersection as $F^{(D)}$. Run the spectral comparison
+above. In addition, we may discard from $F$ a set of mass
+at most $\gamma_0/8$ so that for every remaining Borel subset
+$E$ one has
+\begin{equation}\label{density}
+                \sum_{r\in\mathcal R}\mu(E+r)\le C_1\mu(E)
+\end{equation}
+with a finite constant. Indeed restrict the sum of translated
+measures to $F$, discard a $\mu$-null supporting set for its
+singular part, and truncate its integrable density relative to
+$\mu$ at a sufficiently high value. The finite set of shifts
+is fixed before doing this.
+
+Finally exclude
+\[
+          \bigcup_{1\le k\le QD/K_0}
+                            \{t:\|kt\|_{\T}\le M/D\}.
+\]
+For $K_0$ fixed and large this costs at most $\gamma_0/8$
+by \eqref{moment}, since the mass is $O(C^2M^2Q^2/K_0^2)$.
+Select the $F_d$ as before. This leaves more than the required
+total mass $\gamma_0/2$.
+
+Consider $t\in B_{d,e}$ in $[0,1)$, and integers $a,b$ with
+\[
+                 |dt-a|\le M/D,\qquad |Qet-b|\le QA/D .
+\]
+For large $D$ one has $0\le a\le d$. The determinant
+$k=Qea-db$ satisfies
+\begin{equation}\label{det}
+           |k|\le Q(A+Me/D)=O(D^{s-1}).
+\end{equation}
+It cannot vanish. If it did, the reduced denominator $r$ of
+$a/d$ would divide $\gcd(d,Qe)$, so
+$r\le Q\gcd(d,e)\le QD/K_0$. Then
+$\|rt\|_{\T}\le M/D$, contrary to the last exclusion.
+
+Let $g=\gcd(d,Qe)$. Only nonzero multiples of $g$ can occur
+as $k$. At each such value the congruence $Qea\equiv k\bmod d$
+has at most $g$ solutions modulo $d$ and hence at most $2g$
+solutions in $[0,d]$. Summing over the nonzero multiples in
+\eqref{det} gives $O(D^{s-1})$ possible numerators in total,
+with no dependence on $g$. Consequently $B_{d,e}$ meets at most
+$O(D^{s-1})$ cells, since
+$|t-a/d|\le2M/D^2$. All these cells are light by construction,
+so $\mu(B_{d,e})\ll\xi_D/D$. By \eqref{density},
+$\sum_d\omega_d\ll\xi_D=o(1)$, uniformly even when different
+inputs are used at every target. This proves the theorem.
+
+If \eqref{thin} holds throughout, choose $\gamma_0$ as
+$\delta/2$ divided by the size of the finite list. At each $D$
+one of the same finitely many sets $F$ works. Choose $M$ and
+$\lambda$ in common, and enlarge $Q,K_0,C_1$ to work for all
+of them, using common multiples for $Q$. All estimates are
+then uniform.
+\end{proof}
+
+\paragraph{The dimension test.}
+Let $H_n$ denote the base-two entropy of the depth-$n$ dyadic
+partition under $\mu$, and
+$\overline\alpha=\limsup_n H_n/n$. If $\overline\alpha>s/2$
+take $D=2^j$ along a subsequence with
+$H_{2j}\ge(s+2\tau)j$ for some $\tau>0$ with $s+2\tau<2$.
+This is possible since each extra digit changes entropy by at
+most one. At most $D^{s+\tau}$ cells have mass exceeding
+$D^{-s-\tau}$. Writing $p$ for the mass outside those cells,
+first record membership there and then the cell, to get
+\[
+       H_{2j}\le 1+(1-p)(s+\tau)j+2pj.
+\]
+Thus $p$ is bounded below, giving \eqref{thin}.
+If instead $\liminf_n H_n/n>s/2$, the same reasoning works
+for all large integers $D$ because the entropy of the $D^2$ equal
+cells differs by at most $\log_2 3$ from that of the dyadic
+cells at depth $\lfloor2\log_2 D\rfloor$, since a cell of
+either partition meets at most three of the other.
+
+There is a stronger obstruction at $s=1$. Suppose that for
+every fixed $\lambda>0$ small enough there are predictors with
+the same budget $K$ at every large $D$, using steps at most
+$B_0D$, whose minimum reduced denominator tends to infinity
+and whose total squared error is $o(D^2)$.
+Then for each $\delta>0$ there is a finite $B_\delta$ such
+that for all sufficiently large $D$, at most $B_\delta D$
+cells together carry mass at least $1-\delta$.
+Otherwise choose a sequence with the union of any $jD$ cells
+carrying less than $1-\delta$ at the $j$th scale.
+The cells of mass at most $1/(jD)$ have mass at least $\delta$
+in total. Apply Theorem~\ref{far}, choosing $M$ larger at the
+start if a smaller fixed $\lambda$ is needed. This contradicts
+the error assumption. In particular the dyadic entropy dimension
+must equal $1/2$, since the arc bound gives $H_n\ge n/2-O(1)$
+and the dimension test excludes every larger upper dimension.
+
+\section{A positive fraction of missed scores}
+
+Under the pointwise assumption \eqref{cap}, in either theorem
+with all input steps at most $B_0D$ for fixed $B_0$, a uniform
+target and a sample from the joining give absolute error at
+least $c'\sqrt D$ with probability at least $c'>0$.
+This holds even for the mean-square coefficient budget used
+in this paper. The constant $c'$ may depend on $B_0$ and the
+constants from the respective theorem.
+
+Indeed put $U_d=\sum_v|a_{d,v}(Y)|$, so $\|U_d\|_2\le K_d$.
+Clip each intercept to the disk of radius
+$C\sqrt D(1+\sqrt{B_0}U_d)$ by nearest-point projection.
+It is square-integrable, and pointwise this change cannot
+increase the error since the target minus the weighted inputs
+lies in that disk. For the new residual $Z_d$,
+\[
+       |Z_d|\le 2C\sqrt D(1+\sqrt{B_0}U_d),\qquad
+       \Re\sum_d\E[\overline{V_d}Z_d]\ge c_0D^2/2 .
+\]
+The second inequality follows from the same comparison as
+\eqref{cost}. For any $B\ge1$, by the constant conditional
+second moment of $V_d$ the terms on $U_d>B$ cost at most
+\[
+    2 C^2 D\sum_d
+       \E[(1+\sqrt{B_0}U_d)\ind_{\{U_d>B\}}]
+       \le 2 C^2 (1+\sqrt{B_0})K^2D^2/B .
+\]
+Take $B$ sufficiently large. On the remaining events,
+Cauchy--Schwarz and $\sum_d\|V_d\|_2^2\le C^2D^2$
+give $\sum_d\E[|Z_d|^2\ind_{\{U_d\le B\}}]\gg D^2$.
+On these events $|Z_d|$ is at most a fixed multiple of $\sqrt D$.
+Splitting at a small multiple of $\sqrt D$ proves the
+probability assertion and hence the same for the original
+predictors.
+
+\paragraph{Scope.}
+These obstructions concern a prescribed class of predictions.
+No such accurate prediction rule is known to follow from the
+square-root assumption itself. The unrestricted problem
+remains open. The formal checks concern finite determinant,
+coefficient and numerical estimates only. The spectral and
+dimension arguments and the assembly of the proof are written
+mathematics.
+
+\begin{thebibliography}{9}
+\bibitem{readout} Dev Pratap Singh, \href{Readout.pdf}{Reading a block from two height records}.
+\bibitem{distal} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/cubes/Distal.pdf}{What a tower of compact groups can learn from the signs}.
+\bibitem{rational} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}{All prime dilations of a square-root word}.
+\end{thebibliography}
+\end{document}

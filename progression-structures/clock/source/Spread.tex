@@ -1,0 +1,308 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The variance of sums after the clock is known}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Conditional variances]{The variance of sums after the clock is known}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{\overline{\mathbb Q}}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\begin{abstract}
+For a row of signs with a given law, how does a small entropy
+deficit of its second moment matrix translate into actual
+progression sums? We show that most of a logarithmically weighted
+list of multipliers retain essentially the full mean square of
+independent signs, even after conditioning, if the deficit is small
+enough. This holds at a specified length for each multiplier and
+at most starts, in the sense of a proportion tending to one.
+The test cuts away rational frequencies with large cancellation
+of numerator and denominator. That step avoids a divisor loss
+in the comparison between different steps.
+\end{abstract}
+\maketitle
+
+\section{From one matrix to many sums}
+
+Let $W=(W_0,\ldots,W_{R-1})^\top$ have any probability law on
+signs, possibly obtained by conditioning. Set
+\[
+ M=\E WW^\top,\quad A=M/R,\quad
+ \Delta=\log R+\tr(A\log A).
+\]
+Use natural logarithms with $0\log0=0$. Thus $\Delta$ measures
+the loss from maximum entropy of the eigenvalues of $A$.
+Let $H\ge2$, $T\ge1$, and choose positive integers
+\[
+                1\le l_h\le 2Th,\qquad 1\le h\le H .
+\]
+Write $L=\sum_{h\le H}1/h$. The weight of $h$ is $1/(Lh)$.
+For $0\le a<R$ with $a+(l_h-1)h<R$, define
+\[
+              V_h(a)=\frac1{l_h}\E\left|\sum_{i<l_h} W_{a+ih}\right|^2 .
+\]
+
+\begin{theorem}\label{test}
+For every integer $J\ge2$, the following estimate holds with
+an absolute constant:
+\begin{equation}\label{estimate}
+ \frac1{RL}\sum_{h\le H}\frac1h
+       \sum_{a:\,{\rm valid}}(1-V_h(a))_+
+ \ll J^{-1/2}+\sqrt{\Delta(1+T\log(2J)/L)}.
+\end{equation}
+If $M\preceq C I$, $C\ge1$, one may use $|1-V_h(a)|$ instead,
+with the implied constant then depending on $C$.
+\end{theorem}
+
+Here $(s)_+=\max(s,0)$, and $a$ runs over the valid starts just
+defined. In particular if $R\ge4TH^2$ then each inner sum has
+at least $R/2$ terms. It is enough to have
+$\Delta(1+T/L)\to0$ for the weighted average shortfall to vanish.
+The conclusion is uniform over the length choices. The count of
+overlapping arcs develops the rational-centre comparison of
+Davis \cite{davis}.
+
+The distinction from \cite{missing} is that we test the energy
+of a sum beginning at a particular start and having a prescribed
+length. We do not maximize over the sums in a row.
+
+\section{Keeping the useful part of each progression}
+
+Use counting measure on $\Z$ and probability measure on
+$\T=\R/\Z$, writing $\e(t)=\exp(2\pi i t)$.
+Let $u_h\in\ell^2(\Z)$ be $1/\sqrt{l_h}$ on
+$0,h,\ldots,(l_h-1)h$ and zero elsewhere. Its Fourier transform
+is
+\[
+          U_h(t)=l_h^{-1/2}\sum_{i<l_h}\e(iht).
+\]
+Partition the circle into the $h$ nearest-centre cells of $b/h$,
+$0\le b<h$, using either convention for endpoints. Keep a frequency $t$ precisely when the
+nearest centre satisfies $\gcd(b,h)\le J$.
+Write $E_h$ for the retained set and let $v_h$ have Fourier
+transform $\mathbf1_{E_h}U_h$. Only the proof uses these truncated
+vectors. Every score in the theorem uses the original $u_h$.
+
+Two estimates will be used. First,
+\begin{equation}\label{tails}
+             \sum_{h\le H}h^{-1}\|u_h-v_h\|_2^2\ll L/J .
+\end{equation}
+The $h$ cells each have mass $1/h$ under $|U_h|^2 dt$ by
+periodicity. The discarded proportion from the gcd test is
+at most $\sum_{e\mid h,\,e>J}1/e$ by counting the multiples
+of $e$ among the numerators. Summed with weight $1/h$ this
+costs at most $L\sum_{e>J}e^{-2}\le L/J$.
+
+Second, put $F_h=h^{-1}|U_h|^2\mathbf1_{E_h}$. We claim
+\begin{equation}\label{count}
+                \int_{\T}\left(\sum_{h\le H} F_h\right)^2
+                         \ll TL\log(2J)+L^2 .
+\end{equation}
+For equal centres of reduced denominator $r$, write the
+two lifting denominators as $h=ru$ and $k=rv$, with $u,v\le J$.
+On its retained cell $F_h$ has integral $1/h^2$ and supremum
+at most $l_h/h\le2T$. Thus the integral of the product for
+this pair of cells is at most $2T/(r^2\max(u,v)^2)$.
+Summing over the $\varphi(r)\le r$ centres and using
+$\sum_{u,v\le J}\max(u,v)^{-2}\ll\log(2J)$ gives the first
+term.
+
+For different centres, in the cell of $b/h$ at distance $s$
+from its centre the geometric sum gives
+\[
+ F_h(t)\ll\frac{l_h}h\min(1,(hl_hs)^{-2})
+ \ll\frac{l_h}h\sum_{i\ge0}4^{-i}
+           \mathbf1_{\{s\le 2^i/(hl_h)\}} .
+\]
+At the centre take the minimum to be one. Differences of centres
+of denominators $h,k$ lie on a grid of mesh
+$1/\operatorname{lcm}(h,k)$, with multiplicities at most
+$\gcd(h,k)$ by the kernel of the difference homomorphism.
+For radii $r_h=2^i/(hl_h)$ and $r_k=2^j/(kl_k)$ at most
+$2hk(r_h+r_k)$ ordered pairs of unequal centres can intersect,
+since their differences are nonzero. Each intersection has length
+at most $2\min(r_h,r_k)$. The resulting bound is $8hk r_hr_k$,
+valid even for large radii. Multiplying by
+$4^{-i-j}l_hl_k/(hk)$ gives $O(2^{-i-j}/(hk))$.
+Summing gives the $L^2$ term in \eqref{count}.
+
+\section{Testing all starting positions}
+
+Extend $M-I$ by zero off its $R$ coordinates. If there is no upper
+bound on $M$, first replace the eigenvalues $\lambda$ of $M$ by
+$\min(\lambda,1)$ before subtracting the identity, and call the
+resulting extended operator $B$. In the bounded case simply
+take $B=M-I$ on the window. In both cases
+\begin{equation}\label{norms}
+       \|B\|_{\op}\ll1,\qquad \|B\|_{\HS}^2\ll R\Delta ,
+\end{equation}
+allowing dependence on $C$ in the bounded case. Indeed
+$R\Delta=\sum_\lambda(\lambda\log\lambda-\lambda+1)$ by the
+trace identity. On $[0,C]$ the summand dominates
+$(\lambda-1)^2/(2C)$ by the second derivative and continuity.
+For clipping it suffices to use $C=1$ on $[0,1]$, since larger
+eigenvalues contribute zero after clipping.
+
+Write $u_{h,a}$ and $v_{h,a}$ for translates by $a$. For a
+valid start we need only bound
+$|\langle B u_{h,a},u_{h,a}\rangle|$, since clipping can only
+decrease the original quadratic form. Replacing the two
+arguments by $v_{h,a}$ costs on average $O(J^{-1/2})$
+by \eqref{norms}, \eqref{tails} and Cauchy--Schwarz, as all
+vector norms are at most one.
+
+Put arbitrary weights $|s_{ha}|\le1$ on $0\le a<R$, taking
+weight zero for invalid starts. Let
+\[
+             P=\sum_{h,a}h^{-1}s_{ha}v_{h,a}v_{h,a}^*.
+\]
+Expanding its Hilbert--Schmidt norm and using Parseval in
+the difference of the two starting positions gives
+\begin{align*}
+ \|P\|_{\HS}^2
+ &\le\sum_{h,k\le H}\frac1{hk}\sum_{0\le a,b<R}
+                   |\langle v_{h,a},v_{k,b}\rangle|^2\\
+ &\le R\int_{\T}\left(\sum_{h\le H}
+             \frac{|U_h(t)|^2\mathbf1_{E_h}(t)}h\right)^2dt\\
+ &\ll R(TL\log(2J)+L^2).
+\end{align*}
+Indeed each difference occurs at most $R$ times. The inner
+products at all differences are Fourier coefficients of the
+product of two bounded transforms, one conjugated. The last
+line uses $|U_h|^2\le l_h\le2Th$ and \eqref{count}.
+Choose the weights to sum absolute values. The desired sum
+after replacement is at most $\|P\|_{\HS}\|B\|_{\HS}$.
+Divide by $RL$ and use \eqref{norms} to prove \eqref{estimate}.
+
+\section{Two or more steps from the same start}
+
+Here is a bilinear extension. Suppose $M\preceq C I$.
+Let $d_i(h)$, $1\le i\le b$, be positive integer step lists,
+each with multiplicities at most $C_0$ and
+\[
+             h/C_0\le d_i(h)\le C_0h,\qquad 1\le h\le H.
+\]
+For each $i,h$ use a normalized vector of consecutive readings
+at step $d_i(h)$ of any positive length at most $C_0Th$.
+Translate the vector by $a+t_i(h)$, with arbitrary fixed
+integer offsets $t_i(h)$. Write $Z_{i,h,a}$ for the normalized
+sum of signs, and $u_{i,h,a}$ for the corresponding unit vector.
+Use only starts $0\le a<R$ keeping both vectors in the window.
+For fixed $i,j$,
+\begin{equation}\label{cross}
+ \frac1{RL}\sum_{h\le H}\frac1h\sum_{a:\,{\rm valid}}
+  \left|\E Z_{i,h,a} Z_{j,h,a}
+           -\langle u_{i,h,a},u_{j,h,a}\rangle\right|
+       \ll_{C,C_0} J^{-1/2}+\sqrt{\Delta(1+T\log(2J)/L)}.
+\end{equation}
+Indeed the two estimates \eqref{tails} and \eqref{count}
+still hold for each list with constants depending on $C_0$,
+by enlarging the denominator range and counting multiplicities.
+Use the actual length in the transform, noting that
+it is at most $C_0^2 T d_i(h)$. If lengths differ between
+repeated denominators, split each list into at most $C_0$
+injective sublists and use the triangle inequality in $L^2$. In $P$ use $v_{i,h,a}v_{j,h,a}^*$ in place of the
+square. Its squared norm is bounded by the geometric mean
+of the two preceding double sums of squared inner products, by
+Cauchy--Schwarz on the pairs of indices. The fixed offsets
+do not change the upper bound of $R$ per difference. This
+proves \eqref{cross}.
+
+For instance take $d_i(h)=u_i h+v_i$ with positive integer
+slopes and nonnegative integer intercepts, no two forms
+proportional. At different indices the gcd of the two steps
+divides the fixed nonzero determinant in absolute value.
+Their progressions therefore intersect in at most $O(1+T)$
+points by counting multiples of the least common multiple in
+an interval of length $O(Th^2)$. The inner product of their
+unit vectors is $O(1/h)$, negligible on harmonic average as
+$H$ grows. This includes the consecutive steps $h,h+1$.
+For proportional steps the overlap term is retained.
+
+\section{After revealing a clock}
+
+Take a two-sided stationary sign law with any jointly stationary
+side information $Y$. Condition on the entire state of its
+invertible measure-preserving shift. At physical step $p$ use
+$W=(X_{jp})_{0\le j<R}$ and put
+\[
+ M(Y)=\E[WW^\top\mid Y],\qquad
+ \bar\Delta=\E\left[\log R+\tr\big((M(Y)/R)\log(M(Y)/R)\big)\right].
+\]
+For the single list of Theorem~\ref{test}, take $4TH^2\le R$.
+Apply the theorem separately to each conditional law. By
+stationarity, each valid start gives the same expectation of
+the shortfall as start zero. There are at least $R/2$ valid
+starts for each $h$. Jensen gives
+\begin{equation}\label{conditional}
+ \frac1L\sum_{h\le H}\frac1h
+  \E\left(1-\frac{\E[|\sum_{j<l_h} X_{jph}|^2\mid Y]}{l_h}\right)_+
+    \ll J^{-1/2}+\sqrt{\bar\Delta(1+T\log(2J)/L)} .
+\end{equation}
+Under a uniform operator bound, absolute values work as well.
+The same averaging applies to \eqref{cross} whenever a fixed
+positive fraction of starts is valid for each pair and the
+operator bound holds. In particular if
+$\bar\Delta(1+T/L)\to0$ the errors tend to zero by first fixing
+$J$ and then letting it grow. No uniform rate in $J$ is needed
+for this implication.
+
+\paragraph{An implication for one progression.}
+Take $R=p^2$, $H=\lfloor p^{1/3}\rfloor$ and suppose
+$\bar\Delta=o((\log p)/p)$ at unbounded $p$. Choose $b_p\to\infty$
+slowly so $b_p^2\le\log p$ and $b_p^2 p\bar\Delta=o(\log p)$.
+Take $T=4b_p^2p$ and $l_h=\lceil Th\rceil$.
+Then with probability tending to one over the side information
+and an independent harmonic choice of $h$, the conditional
+mean square is at least $l_h/2$. Thus there is positive
+conditional probability of an absolute score exceeding
+$b_p\sqrt{ph}$ at precisely this length and starting at zero.
+This improves the location information in \cite[Section 4]{missing}.
+If the law comes from limits of translates of a signing, every
+positive-probability finite pattern occurs there, giving
+unbounded normalized discrepancy on intact progressions.
+We do not know how to force the small deficit for every signing.
+Indeed at a fixed horizon the order $(\log p)/p$ can be attained
+under all internal tests by \cite{match}.
+
+\paragraph{What this measures.}
+The theorem is about second moments. In particular zero limiting
+cross terms do not assert independence. The companion checks
+verify selected finite inequalities and counts. The analytic
+steps and applications to stationary laws are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{missing} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/rows/Missing.pdf}{The missing directions in a nearly maximal row}.
+\bibitem{match} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/rows/Match.pdf}{A matching upper bound for the entropy loss on one row}.
+\bibitem{davis} Cinna Davis, \href{https://itsdavis.com/solved-conjectures/results/erdos-177-discrepancy/entropy/}{The entropy threshold for progression discrepancy}.
+\end{thebibliography}
+\end{document}

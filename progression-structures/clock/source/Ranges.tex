@@ -1,0 +1,831 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={One signing across infinitely many ranges of steps}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Infinitely many ranges]{One signing across infinitely many ranges of steps}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{\overline{\mathbb Q}}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\var}{\operatorname{Var}}
+\begin{abstract}
+We construct one uniformly recurrent signing of zero word entropy
+with finite discrepancy at every step. On a set of steps of
+divergent harmonic sum it has discrepancy little-oh of the square
+root, at all lengths. The set has enough distinct rational centres
+that a square-root bound there already forces zero word entropy.
+At infinitely many prime bands we obtain a transition between
+small scores at the first multiples and much larger scores at
+most later multiples in harmonic measure. At one origin and one length, positive fractions of the prime
+steps in this experiment give large scores of either sign with
+conditional probability bounded away from zero, even when the
+entire periodic factor is known. At other bands we
+attain the sharp entropy loss in a joint test of many steps.
+\end{abstract}
+\maketitle
+
+\section{The two tests}
+
+Write $D_x(d)$ for the supremum of absolute sums in a signing $x$
+on finite arithmetic progressions of step $d$. We use the
+stationary law determined by uniform limiting word frequencies.
+An observer $Z$ is the entire state of a distal system in a
+stationary joining, as in \cite{band}, including in particular
+any finite or infinite collection of periodic phases. We use
+invertible systems on standard probability spaces. At each
+experiment the observer may be chosen anew. Natural logarithms
+are used throughout. For integers $q,R\ge1$ put
+\[
+ W_{q,R}=(x_0,x_q,\ldots,x_{(R-1)q})^\top,\quad
+ M_{q,R}(Z)=\E[W_{q,R}W_{q,R}^\top\mid Z],
+ \quad A_{q,R}=M_{q,R}(Z)/R .
+\]
+Write $\Delta_{q,R}(Z)=\log R+\tr(A_{q,R}\log A_{q,R})$
+for the random entropy deficit of the eigenvalues,
+with $0\log0=0$. We distinguish this from the ordinary Shannon
+entropy $H(\cdot\mid Z)$ of a list of signs, averaged over $Z$.
+
+\begin{theorem}\label{first}
+Fix $b\ge2$, $0<\epsilon<1$ and any positive integer function $G$.
+There is a single uniformly recurrent signing $x$ with uniform
+word frequencies, zero word entropy, continuous spectral probability
+carried by a set of Hausdorff dimension zero, and $D_x(d)<\infty$
+at every step. It has all the following properties.
+
+\smallskip\noindent
+{\bf A set requiring zero entropy.}
+There is a set $S$ with
+\[
+    \sum_{d\in S}1/d=\infty,\qquad
+    D_x(d)/\sqrt d\longrightarrow0\quad(d\to\infty,\ d\in S).
+\]
+In fact $\max_{1\le h\le d^b}D_x(dh)/\sqrt{dh}\to0$ there.
+Every closed shift-invariant family of signings with a common
+bound $C\sqrt d$ on $S$ has zero word entropy.
+
+\smallskip\noindent
+{\bf Sharp conditional losses on many rows.}
+At infinitely many pairs $m,P$ with $m\to\infty$ and
+$\log P\asymp m$, take
+$\mathcal Q=\{mp:P\le p<2P,\ p\ {\rm prime}\}$.
+For each $q\in\mathcal Q$,
+\begin{equation}\label{caps}
+          D_x(qh)\ll\sqrt{qh}\qquad(1\le h\le q^b).
+\end{equation}
+Moreover
+\begin{equation}\label{avg}
+ \frac1{|\mathcal Q|}\sum_{q\in\mathcal Q}
+       \sup_{Z,\ 1\le R\le q^b}\E\Delta_{q,R}(Z)
+                    \ll\frac{\log(mP)}{mP}.
+\end{equation}
+At $R=q^2$ every conditional law incurs a deficit
+$\gg \log(q)/q$ almost surely. These steps have the common
+factor $m$, but no two divide one another.
+
+For any finite set $I$ of distinct multiples of $m$ in
+$[0,G(mP)]$ one also has
+\begin{equation}\label{shannon}
+         H((x_i)_{i\in I}\mid Z)\ge(1-\epsilon)|I|\log 2 .
+\end{equation}
+This includes the union of the readings of any number of the
+rows from the same origin within that horizon, counting each
+distinct site once. One may take $G$ as large as desired before
+constructing $x$. The constants in the estimates may depend
+on $b,\epsilon$.
+\end{theorem}
+
+Here is the test at actual primes, with no common factor.
+Let $H(Q),J(Q)$ be positive integer functions and $u(Q)\ge1$
+a real function. Assume
+\begin{equation}\label{scales}
+   J(Q)\le Q^{1/3},\qquad
+   u(Q)^2\log(2H(Q))=o(\log J(Q)),\qquad J(Q)\to\infty.
+\end{equation}
+We can discard a finite initial range when imposing these conditions.
+
+\begin{theorem}\label{prime}
+The signing of Theorem~\ref{first} can be chosen to satisfy the
+following further conclusions for any one choice of the functions
+in \eqref{scales}. At an unbounded sequence of dyadic $Q$,
+\begin{equation}\label{small}
+ \max_{\substack{Q\le p<2Q,\ p\ {\rm prime}\\1\le h\le H(Q)}}
+                     \frac{D_x(ph)}{\sqrt{ph}}\longrightarrow0 .
+\end{equation}
+Choose $p$ uniformly among these primes, and independently choose
+$1\le h\le J(Q)$ with probabilities proportional to $1/h$.
+Put $l=\lceil16u(Q)^2ph\rceil$. With probability tending to one
+over $p,h$ and the observer state, both inequalities hold:
+\begin{equation}\label{big}
+ \PP\left\{\sigma\sum_{i<l}x_{iph}>u(Q)\sqrt{ph}
+                     \ \middle|\ Z\right\}\ge c
+                   \qquad(\sigma=+1,-1)
+\end{equation}
+for a fixed $c>0$. The conditional probabilities are taken
+for the specified pair $p,h$. One can use a different observer
+for each pair.
+\end{theorem}
+
+For example take $H(Q)=\lfloor\exp(\sqrt{\log Q})\rfloor$,
+$J(Q)=\lfloor Q^{1/3}\rfloor$ and $u(Q)=(\log Q)^{1/5}$.
+The first part bounds every length on every indicated early
+multiple. The second part finds large scores on later multiples,
+with the conditional probability statement for a typical
+harmonically weighted choice. It does not assert that a prescribed
+later multiple works. Each successful sum uses all readings along
+a single progression.
+
+The examples here all have unbounded normalized discrepancy by a
+separate repetition argument. We are studying how much of the
+necessary behaviour can coexist in one signing. The unrestricted
+problem of Erd\H{o}s remains open.
+
+\section{Making a hierarchy with an unrevealed choice}\label{hierarchy}
+
+We give details because a distribution on one large word may
+lose its randomness if a later periodic phase is revealed.
+We use two alternating kinds of levels. In one we mix labels
+as in \cite[Section 3]{band}. In the other we keep a whole
+word of multipliers whose law is independent of the low label.
+
+Start with the two opposite one-letter tiles. The incoming
+tiles at stage $j\ge1$ have length $s=s_j$ and $a$ labels.
+Each label has a paired label for the opposite word.
+Repeated words with different labels are allowed.
+Choose a sufficiently large multiple $L$ of $a\,j!$ with
+$L\ge 2^{j+2}$. Take a finite uniform list of strings of
+$L$ incoming labels with the following properties.
+\begin{enumerate}
+\item Every string has equally many copies of every label.
+\item The label at each position is uniform.
+\item The joint law at distinct positions differs by at most
+$2^{-j}$ in total variation from independent uniform labels.
+\item A pairing of the strings acts by the label involution at
+every position.
+\end{enumerate}
+One can take $2aL^{10}$ strings for large $L$. Sample $L^{10}$
+uniform balanced strings, adjoin their translates by cyclic
+permutations of the label alphabet, then include their opposites.
+The expected pair law before these operations is within $1/L$
+of independence, by sampling without replacement. The empirical
+laws approximate it simultaneously at all pairs of positions
+with positive probability for large $L$ by Chebyshev and a union
+bound, with $a,j$ fixed. The two operations preserve the estimate.
+
+Concatenate the indicated tiles and repeat the resulting string
+of length $P_0=sL$ in physical sites exactly $A$ times, with
+$A\ge P_0^{4(j+1)}$ arbitrarily large. This gives an intermediate
+tile $W$ of length $m=P_0 A$. Its labels are the paired strings
+above. All lower bounds on $m$ at a stage can be imposed here.
+
+Choose independently a word $V$ of $n$ signs with a symmetric
+rational law specified later. Use a uniform list of labels for
+this law. For each label of $W$ and each label of $V$ form a
+new tile of length $s_{j+1}=2mn$:
+\begin{equation}\label{tile}
+                 W\otimes(V,-V).
+\end{equation}
+Here $W\otimes V$ concatenates the copies $V_i W$ in order.
+Use the product of the two uniform label lists. Pairing the
+$W$ label alone gives the opposite tile. At every child position
+a uniform parent produces a uniform child label, even when
+$V$ is kept fixed. In particular we may fix a nested sequence
+of prefixes through these levels. Let $x$ be its limit.
+
+\paragraph{Basic properties.}
+Every incoming label occurs in every intermediate tile of this
+stage. Every finite pattern occurs in some incoming prefix, hence
+has bounded gaps. Within an intermediate tile the frequencies of
+any fixed pattern of length $l$ are independent of the label up
+to $O(l/s)$ by ignoring starts crossing child boundaries. Counting
+whole intermediate tiles in long intervals, then letting $s$
+increase, proves uniform frequencies. There are at most
+$m(2aL^{10})^{2+l/m}$ words of length $l$. Since
+$\log(2aL^{10})/m\to0$, the word entropy is zero.
+Every fixed $d$ eventually divides $s$ by the factorial
+requirement. Every intermediate tile at that stage sums to
+zero on each residue modulo $d$ by the pairing and equal counts.
+Only the two end tiles contribute, proving $D_x(d)<\infty$.
+
+\paragraph{All periodic information.}
+Use the inverse limit clock $Y$ of the cyclic offsets modulo
+all the tile lengths, with uniform law and addition by one.
+At a fixed clock value choose the label of the tile containing
+the origin uniformly at every level, with the labels related by
+descent. These prescriptions are consistent because each child
+position takes every label uniformly from the level above.
+Every finite window is eventually inside the containing tile for
+almost every clock by increasing lengths and nested boundaries.
+The path determines the whole two-sided labelled process $X$.
+It is stationary, since in shifting the origin the new path has
+uniform marginals at each level by descending from a common
+ancestor. Its sign law is the one given by the uniform word
+frequencies. In particular, conditionally on $Y$, any specified
+stage-$j$ tile of length $2mn$ has the product law of its two
+labels $W,V$. Individual signs are conditionally fair.
+
+We verify the relative mixing condition of \cite[Section 4]{band}.
+For bounded functions $f,g$ of the clock and a fixed containing
+label, each of conditional mean zero, we claim
+\[
+        \frac1N\sum_{k=1}^N
+             \|\E[(f\circ T^k)\overline g\mid Y]\|_1\to0 ,
+\]
+where $T$ is the shift. For large $k$ use the first common
+ancestor of positions $0,k$, whose level tends to infinity.
+If it is the intermediate tile of stage $j$, its two children
+are nearly independent conditionally on the clock except when
+their indices agree modulo $L$. If it is the tile \eqref{tile},
+condition further on its multiplier label. Its copies of $W$
+can be identical up to sign. Descend one more level to the two
+incoming labels. Their indices in the repeated string now
+determine their joint law up to label involutions prescribed by
+the fixed multiplier. Distinct indices modulo $L$ again give
+total variation error at most $2^{-j}$ from independent uniform
+labels. Descending to the desired lower level preserves this
+bound, since the maps at each site preserve uniform marginals.
+
+In either case an exception requires $|k-tP_0|<s$ for some
+$t\ge1$, since the two sites are in distinct incoming children.
+For this stage at most $4N/L$ such $k$ occur up to $N$,
+by counting multiples through $N+s$ and using $N>P_0-s$ when
+there are any. Since $L\ge2^{j+2}$ the sum of the tails of these
+densities tends to zero. This proves the claim. Approximation
+and Cauchy--Schwarz extend it to arbitrary conditionally centred
+$L^2$ functions.
+
+Thus all eigenfunctions are clock functions and $X$ is ergodic:
+the part of any eigenfunction orthogonal to the clock would
+contradict this condition by pairing it with itself. As in
+\cite[Section 4]{band}, for any distal observer and any bounded
+function $f$ on $X$ we have
+\begin{equation}\label{free}
+                 \E[f\mid Y,Z]=\E[f\mid Y].
+\end{equation}
+That proof uses precisely the relative mixing condition just
+verified, proceeding through compact extensions by unitary
+matrix coefficients. Joinings given only for the signs may be
+lifted by disintegration. In particular all the estimates below
+for the clock pass to observers by averaging, with entropy
+concavity for information inequalities.
+
+\paragraph{Spectrum.}
+The sign is orthogonal to the clock, so its spectral probability
+$\mu$ has no atoms. At lag $P_0$ its correlation is at least
+$1-2/A$, by the copies within each intermediate tile. Hence
+$\int\|P_0 t\|_{\T}^2\,d\mu(t)\ll A^{-1}$, with the norm denoting
+distance to an integer. Outside the $P_0$ arcs of radius
+$P_0^{-j-2}$ at multiples of $1/P_0$, the mass is
+$O(P_0^{2j+2}/A)$, summable over stages. The limsup of these
+covers has dimension zero by summing their costs for any positive
+exponent. At this same step the signing contains $A$ identical
+readings on one progression.
+
+\section{What one stage buys}\label{stage}
+
+Use the rounding lemma of \cite[Section 2]{band} with
+$\eta=\epsilon\log(2)/2$. Given any finite set of multiplier steps
+$r$ and positive costs $g(r)$ satisfying
+$\sum_r g(r)^{-2}\le1$, we may take $n$ arbitrarily large
+subject to any prescribed finite divisibilities. We obtain a
+symmetric rational law on $V$ supported on words with every
+internal step-$r$ sum bounded absolutely by $C g(r)$, and
+\begin{equation}\label{rounded}
+   H(V)\ge n(\log 2-\eta),\qquad
+   \E\exp(c|\langle v,V\rangle|^2)\le C\quad(\|v\|_2\le1).
+\end{equation}
+The constants depend only on $\epsilon$. This input builds on
+the reciprocal-square rounding method of Samuel Korsky.
+
+\paragraph{The step in physical sites.}
+For a physical step $d$, put $g_0=\gcd(m,d)$, $k=m/g_0$ and
+$r=d/g_0$. In a half tile $W\otimes V$, split the progression
+into $k$ progressions by its index modulo $k$. The offset inside
+$W$ is constant in each and the multiplier index steps by $r$,
+because $kd=mr$. If $r\mid n$, the other half cancels every
+complete residue sum, since $d\mid mn$. A segment inside a
+whole tile crosses at most two halves and all complete tiles
+cancel in a longer row. Thus
+\begin{equation}\label{lift}
+                       D_x(d)\le4Ck g(r)
+\end{equation}
+whenever the multiplier step is listed and $r\mid n$.
+These bounds survive every later stage.
+
+\paragraph{Conditional laws of sparse samples.}
+Let $I$ be a finite set of sites at mutual distances at least $m$,
+inside an interval of length at most $mn$. Given $Y$, each
+half tile met by $I$ supplies distinct multiplier coordinates,
+with their signs changed according to $W$. The multiplier is
+independent of $W$. Therefore, for coefficients of squared norm
+at most one,
+\begin{equation}\label{subg}
+     \E\left[\exp\left(c'\left|\sum_{i\in I}v_i x_i\right|^2\right)
+                             \,\middle|\,Y\right]\le C'.
+\end{equation}
+Indeed at most two halves are met. Apply \eqref{rounded} in each,
+then use $\exp(c(a+b)^2/4)\le(\exp(ca^2)+\exp(cb^2))/2$.
+No independence of the two halves is necessary.
+
+If $I\subset[0,G_*]$ and $G_*/(mn)\le\epsilon/2$, then
+\begin{equation}\label{joint}
+                  H((x_i)_{i\in I}\mid Y)
+                     \ge(1-\epsilon)|I|\log2 .
+\end{equation}
+To see this, write $e_t=\log2-H(V_t\mid V_0,\ldots,V_{t-1})$.
+Their sum is at most $n\eta$ by the chain rule. At a clock
+placing all readings inside a single half, condition further on
+$W$. The entropy loss is at most the sum of the $e_t$ on the
+sampled multiplier positions, since revealing fewer previous
+symbols only increases entropy. Each fixed physical position,
+as the half-tile offset varies uniformly, sees each multiplier
+index with probability $1/n$. Thus after averaging these losses
+cost at most $\eta|I|$. The remaining clock values cost at most
+$G_*|I|\log(2)/(mn)$, proving \eqref{joint}.
+
+\paragraph{The common covariance estimate.}
+Set
+\[
+       \Phi(k)=\E|\E[x_0 x_k\mid Y]|^2 .
+\]
+We have, uniformly at this stage,
+\begin{equation}\label{pool}
+           \sum_{1\le k\le n/2}\Phi(mk)\ll1,\qquad
+           \sum_{1\le k\le mn/2}\Phi(k)\ll m.
+\end{equation}
+For the first sum, the conditional second moment matrix of
+$n$ readings at step $m$ has operator norm $O(1)$ by
+\eqref{subg}, almost surely by testing a countable dense set.
+Its trace is $n$, so its squared Hilbert--Schmidt norm is
+$O(n)$. The expected squared entries at distance $k$ are
+$\Phi(mk)$ by stationarity. For the second sum take $mn$
+consecutive readings. The conditional matrix has operator
+norm $O(m)$ by grouping coefficients modulo $m$ and applying
+Cauchy--Schwarz. The same trace comparison proves the estimate.
+By \eqref{free} and conditional Jensen, for all the observers
+under consideration,
+\begin{equation}\label{loss}
+ \E\Delta_{q,R}(Z)
+ \le\E\big(R\tr(A_{q,R}^2)-1\big)
+ \le2\sum_{1\le k<R}\Phi(kq).
+\end{equation}
+The first bound is Jensen's inequality on the eigenvalues
+with their own weights. The second uses stationarity.
+All these statements hold for the final signing, not just the
+intermediate tiles.
+
+\section{The steps sharing a factor}
+
+Use three kinds of stages in rotation, all with the same
+$\epsilon$. The factor $m$ at each stage can be chosen as large
+as needed relative to all previous data. For the first two kinds
+take a parameter $0<\alpha\le1$ and write $B=4(b+2)$.
+In the multiplier law list \emph{all} integers
+\[
+      1\le r\le \exp(B\alpha m),\qquad
+                   g(r)^2=2B\alpha m r .
+\]
+Take $\alpha m$ sufficiently large. The reciprocal-square sum
+is at most one by the harmonic sum bound. Choose $n$ divisible
+by every listed step. If
+\[
+       e^{\alpha m}\le r\le e^{2\alpha m},\qquad d=mr,
+\]
+then $rh$ is listed whenever $h\le d^b$, by requiring
+$\log m\le\alpha m$. Equation~\eqref{lift} with $k=1$ gives
+\begin{equation}\label{all}
+           D_x(dh)\ll_{b,\epsilon}\sqrt\alpha\sqrt{dh}
+                       \quad(1\le h\le d^b).
+\end{equation}
+
+\paragraph{Divergent harmonic sum.}
+At the $i$th stage of the first kind use $\alpha=1/i$.
+Include in $S$ the steps $mr$ from this range with
+$\varphi(r)\ge r/4$. They contribute $\gg\alpha$ to the
+harmonic sum. Indeed a fixed positive fraction in every
+sufficiently long initial interval passes that test, since
+\[
+       \sum_{r\le t}(1-\varphi(r)/r)
+         \le t\sum_{p\ {\rm prime}}p^{-2}<0.65t
+\]
+by the union bound and $\sum_{n\ge2}n^{-2}<0.65$.
+Partial summation on the indicated range proves the claim,
+as $\alpha m$ can be arbitrarily large. Require also
+$e^{\alpha m}$ to exceed every earlier step of $S$.
+Thus \eqref{all} gives the asserted strict saving and the
+harmonic sum diverges.
+
+We check why this set cannot carry a uniform square-root bound
+in a positive-entropy family. For $d=mr$ mark all divisors
+$e$ of $d$ with $e/\gcd(e,m)=r$. Their totients sum to
+$m\varphi(r)\ge d/4$. Indeed among the $d$th roots of unity,
+the $m$th power map sends exactly $m$ points to each $r$th
+root. Count those with image of exact order $r$ by their own
+orders $e$. These marks are disjoint within a stage by the
+definition and across stages since every new mark is at least
+$r$. The disjoint-divisor criterion of \cite[Section 8]{moving}
+now applies, since $\sum_{d\in S}1/d=\infty$.
+The use of distinct divisors matters: a divergent harmonic
+sum alone would not suffice for that conclusion.
+
+\paragraph{Sharp entropy loss over prime ratios.}
+At every stage of the second kind use $\alpha=1$. Choose $n$
+large enough that $G(mP)\le\epsilon mn/2$ for every dyadic
+$P=2^t$ with $[P,2P]\subset[e^m,e^{2m}]$. Require also
+$p(mp)^b\le n/2$ for every prime in this range. By
+\eqref{pool} and \eqref{loss},
+\[
+       \sum_{e^m\le p\le e^{2m},\ p\ {\rm prime}}
+              \sup_{Z,\,R\le(mp)^b}\E\Delta_{mp,R}(Z)
+                 \ll_{b,\epsilon}1 .
+\]
+Indeed any $s=pk$ counted has $s\le p(mp)^b\le p^{2b+1}$,
+so at most $2b+1$ possible prime divisors $p$ can contribute
+at that $s$. Among $\gg m$ disjoint dyadic bands some band
+therefore costs $O(1/m)$. It contains $\asymp P/\log P$
+primes by the prime number theorem. This proves \eqref{avg}.
+The matching lower bound follows from \cite[Corollary 2]{missing}
+with $K=C\sqrt q$: every internal step-$h$ sum in the length-$q^2$
+row is bounded by $C\sqrt{qh}$ by \eqref{all}, and the bound
+holds throughout the support, hence also in each conditional
+law almost surely. Finally \eqref{joint} gives \eqref{shannon}.
+This completes Theorem~\ref{first}, leaving the third kind of
+stage free for the prime experiment.
+
+\section{Prime steps with no common factor}
+
+At a stage of the third kind keep $m$ fixed for the moment.
+For dyadic $Q$ sufficiently large define
+\[
+       w_Q=\frac{\log(2H(Q))}{\log Q},\qquad
+       z_Q=\frac{u(Q)^2\log Q}{\log J(Q)}.
+\]
+We have $z_Q\ge1$ and $z_Q w_Q\to0$ by \eqref{scales}.
+In particular $\sum_Q z_Q^{-1}=\infty$ over dyadic $Q$,
+since eventually $z_Q^{-1}\ge w_Q\ge\log(2)/\log Q$.
+Choose a finite consecutive set of such bands, denoted $\mathcal D$,
+so far out that all $Q>m$, $z_Q w_Q\le m^{-12}$ and
+\[
+                    m^5\le\sum_{Q\in\mathcal D}z_Q^{-1}\le m^5+1.
+\]
+All the bands may be required to be later than the bands
+already used. For every prime $Q\le p<2Q$ in these bands list
+the following multiplier steps and costs:
+\[
+           r=pt,\qquad 1\le t\le H(Q),\qquad g(r)^2=r/m^4 .
+\]
+A repeated step keeps the same cost. By the upper bound
+$O(Q/\log Q)$ for the number of primes, the reciprocal-square
+sum is at most
+\[
+   C m^4\sum_{Q\in\mathcal D}w_Q
+                  \le C m^{-8}(m^5+1)<1
+\]
+for large $m$. Take $n$ divisible by all listed steps and
+large enough for $p^5\le mn/2$ at every selected prime.
+
+For $d=ph$ with $h\le H(Q)$ the quantity $g_0$ in
+\eqref{lift} is $\gcd(h,m)$ since $p>m$. Thus
+$r=ph/g_0$ is listed, and \eqref{lift} gives
+\[
+               D_x(ph)\ll (m/g_0)\sqrt{ph/g_0}/m^2
+                           \le \sqrt{ph}/m
+\]
+up to an absolute factor depending on $\epsilon$. This proves
+\eqref{small} in all the bands of this stage.
+
+\paragraph{Finding a band with enough variance.}
+Write $\delta_p=\E\Delta_{p,p^4}(Y)$, using the full clock of
+the construction. By \eqref{pool}, \eqref{loss} and the fact that
+an integer $k p\le p^5$ has at most five such prime factors,
+\[
+          \sum_{Q\in\mathcal D}\ \sum_{Q\le p<2Q}\delta_p\ll m ,
+\]
+where hereafter $p$ runs only over primes. The clock law on
+these windows, including the conditional second moments on
+different tiles, could depend on later stages. We select the
+successful band only after the entire construction. Some
+$Q\in\mathcal D$ satisfies
+\begin{equation}\label{choice}
+               z_Q\sum_{Q\le p<2Q}\delta_p\ll m^{-4}
+\end{equation}
+by the lower bound on $\sum z_Q^{-1}$.
+Use the conditional comparison in \cite[Section 5]{spread}
+with parameters
+\[
+       R=p^4,\quad T=16u(Q)^2p,\quad
+       H=J(Q),\quad l_h=\lceil Th\rceil .
+\]
+In this application $4TH^2\le R$ for large $Q$ by
+\eqref{scales}. The conditional matrix has operator norm $O(1)$
+by \eqref{subg} since $p\ge m$. For $L_*=\sum_{h\le H}1/h$,
+the prime average of $\delta_p(1+T/L_*)$ is at most
+\[
+     O\left(\frac{\log Q}{Q}\left(1+\frac{u(Q)^2Q}{\log J(Q)}\right)
+                      \sum_{Q\le p<2Q}\delta_p\right)=o(1)
+\]
+by \eqref{choice}. Apply the comparison at each prime with a
+fixed truncation parameter, average by Jensen, then let that
+parameter tend to infinity. Writing $S=\sum_{i<l_h}x_{iph}$,
+we have shown
+\begin{equation}\label{conditional}
+     \E_{p,h}\E\left|\frac{\E[S^2\mid Y]}{l_h}-1\right|\to0 .
+\end{equation}
+This line uses the harmonic law of $h$. By \eqref{free} and
+contraction in $L^1$, \eqref{conditional} holds with any observer
+in place of $Y$, even one chosen separately for each pair.
+
+The conditional law of every finite window given $Y$ is
+symmetric under simultaneous sign reversal: descend from a
+containing ancestor, which is uniform on paired opposite labels.
+This persists given $Z$ by \eqref{free}. The fourth moment of
+$S/\sqrt{l_h}$ given $Z$ is uniformly bounded by \eqref{subg},
+since the row fits in $mn$ physical sites and the sites are
+separated by at least $m$. Outside a set of probability $o(1)$
+in \eqref{conditional}, its second moment is at least $1/2$.
+The part with absolute value at most $1/4$ contributes at
+most $1/16$ to this second moment. Cauchy--Schwarz on the
+remainder gives a fixed positive lower bound on its probability.
+By symmetry each tail receives half of that probability. As
+$u(Q)\sqrt{ph}\le\sqrt{l_h}/4$, this is \eqref{big}.
+It completes Theorem~\ref{prime}.
+
+\paragraph{Sharing one origin.}
+The probability statement also implies a simultaneous assertion.
+Give each pair $(p,h)$ its product weight from Theorem~\ref{prime}.
+For each direction, with probability $1-o(1)$ over a single
+observer, the conditional expected weight of successful pairs at
+the same start is at least $c/2$. Indeed the conditional weight
+of pairs failing the probability inequality tends to zero in
+mean. Since the successful weight lies between zero and one,
+it exceeds $c/4$ with conditional probability at least $c/4$ on
+those observer states. Each such success is a finite list of
+inequalities at one origin and therefore occurs arbitrarily late
+in $x$ by uniform recurrence. The origins for the two directions
+may differ.
+
+\section{One origin and one length across the prime band}\label{origin}
+
+In the second assertion of Theorem~\ref{prime} we may also
+make the lengths independent of the prime, and force both
+directions in the same experiment.
+
+\begin{theorem}\label{simultaneous}
+Let $\mathcal P$ be the primes in the successful band $[Q,2Q)$,
+$N=|\mathcal P|$. For a sufficiently large fixed $A_0$ use
+\[
+   l_h=\lceil A_0 u(Q)^2 Qh\rceil,\qquad
+   S_p=\sum_{i=0}^{l_h-1} x_{iph}\quad(p\in\mathcal P).
+\]
+There are fixed $\lambda,c>0$ with the following property.
+A single observer may use its state and the multiplier $h$
+to choose any list of at most $\exp(\lambda N)$ vectors
+$\eta\in\{-1,1\}^{\mathcal P}$. With probability tending to one
+over the harmonic choice of $h$ and the observer state, the
+following event has conditional probability at least $c$.
+For every listed vector and both $\sigma=\pm1$ simultaneously,
+\[
+      \#\{p\in\mathcal P:\sigma\eta_p S_p>
+                                  u(Q)\sqrt{ph}\}\ge cN .
+\]
+In particular take the list containing only the all-plus vector.
+For a proportion tending to one in harmonic measure of $h$,
+there are arbitrarily late common starts giving a positive
+fraction of the primes in each direction at once.
+\end{theorem}
+
+\begin{proof}
+In choosing the bands impose also $\log Q\ge m^2$. The proof of
+\eqref{conditional} works unchanged with $T=A_0u(Q)^2Q$
+for every fixed $A_0\ge1$. Set $Y_p=S_p/\sqrt{l_h}$.
+We first prove, almost surely given the observer, the estimate
+\begin{equation}\label{allsg}
+ \E\left[\exp\left(c_2\left|\sum_{p\in\mathcal P}a_pY_p\right|^2\right)
+                  \,\middle|\,Z\right]\le C_2
+                 \qquad\left(\sum_pa_p^2=1,\ a_p\in\R\right)
+\end{equation}
+with constants independent of $A_0$. We may require $n$ as
+large as necessary before proceeding to the next stage.
+For large $Q$ the union is inside an interval of $mn$ sites
+by the earlier $p^5$ requirement.
+
+Within each row the readings occupy distinct $m$-tiles.
+For distinct primes $p,p'$ the number of pairs of readings
+in a common $m$-tile is at most
+\[
+       (2m+1)(l_h/p'+1)\ll m l_h/Q .
+\]
+Indeed $|h(pi-p'j)|<m$ allows at most $2m+1$ differences
+$pi-p'j$. Each fixes $i\bmod p'$ by coprimality, and $i$
+then determines $j$. We used $l_h\ge Q$.
+
+Give each reading of row $p$ weight $|a_p|/\sqrt{l_h}$.
+The sum over $m$-tiles of the squares of their total weights
+is therefore
+\[
+       \le \sum_p a_p^2+
+        O\left(\frac{m}{Q}\Big(\sum_p |a_p|\Big)^2\right)
+               \ll 1 +mN/Q\ll1
+\]
+by the prime count. Conditional on the clock and then on the
+low word in each half separately, these totals bound the
+absolute coefficients of its multiplier signs. Use
+\eqref{rounded} with the constant norm allowance just proved.
+The two-half argument for \eqref{subg} and then \eqref{free}
+give \eqref{allsg}. Taking a countable dense set of coefficients
+first permits all the choices of the observer.
+
+By \eqref{conditional}, for a proportion tending to one of
+$(h,Z)$ we have
+\[
+       \E[D_2\mid Z]\ge1/2,\qquad
+       D_r=N^{-1}\sum_{p\in\mathcal P}|Y_p|^r .
+\]
+Fix such a pair for the rest of the proof. From \eqref{allsg},
+$\E[D_4\mid Z]\le C_3$ with a fixed $C_3\ge1$. As $D_2^2\le D_4$,
+Cauchy--Schwarz gives probability at least $1/(16C_3)$ of
+$D_2\ge1/4$. By Markov, with probability at least $1/(32C_3)$
+we have both $D_2\ge1/4$ and $D_4\le M=32C_3^2$. Then
+\[
+       D_1\ge D_2^{3/2}/D_4^{1/2}\ge\alpha=1/(8\sqrt M)
+\]
+by interpolation. For any one of the guesses use
+$a_p=\eta_p/\sqrt N$ in \eqref{allsg}. The conditional probability
+that $|N^{-1}\sum_p\eta_p Y_p|>\alpha/2$ is at most
+$C_2\exp(-c_2\alpha^2 N/4)$. Thus for small enough fixed
+$\lambda>0$, all guesses pass this last test together with the
+two moment tests with probability at least $1/(64C_3)$ for
+large $Q$.
+
+For either direction and every guess the mean of the positive
+parts of $\sigma\eta_pY_p$ is now at least $\alpha/4$.
+Terms greater than $\alpha/8$ therefore carry mean at least
+$\alpha/8$, so their fraction is at least
+$\alpha^2/(64\sqrt M)$ by Cauchy--Schwarz and $D_2\le\sqrt M$.
+Fix $A_0$ large enough that $\sqrt{2/A_0}\le\alpha/8$, possible
+because all constants just used are independent of $A_0$.
+Then $u(Q)\sqrt{ph/l_h}\le\sqrt{2/A_0}$ and the stated conclusion
+follows by reducing $c$. For the constant list the event is
+specified by finitely many signs. Use the trivial observer and
+uniform recurrence to obtain the last assertion.
+\end{proof}
+
+\section{Many nonmultiple steps at one common length}
+
+We can make the common-origin conclusion hold for a whole
+rectangle of distinct steps. In this section both the length
+and the origin are identical for every entry of the rectangle.
+
+\begin{theorem}\label{rectangle}
+Along the successful bands of Theorem~\ref{prime} there are dyadic
+integers $V=J(Q)^{1-o(1)}$ with $2V\le J(Q)$ for which the
+following holds. Put
+\[
+ \mathcal D=\{ph:Q\le p<2Q,\ p\ {\rm prime},\ V\le h<2V\},
+ \quad D=QV,\quad B=|\mathcal D|,\quad
+ l=\lceil A_1 u(Q)^2D\rceil
+\]
+with a sufficiently large fixed $A_1$. The $B\asymp D/\log D$
+steps lie in $[D,4D)$ and none divides another.
+There are constants $\lambda,c>0$ such that an observer may
+specify any list of at most
+$\exp(\lambda B/\log(2V))$ vectors $\eta\in\{-1,1\}^{\mathcal D}$.
+Except on a set of observer states of probability $o(1)$, the
+following event has conditional probability at least $c$.
+For every listed vector and both directions simultaneously,
+\begin{equation}\label{result}
+    \#\left\{d\in\mathcal D:
+             \sigma\eta_d\sum_{i<l}x_{id}>u(Q)\sqrt d\right\}
+                      \ge c B\qquad(\sigma=+1,-1).
+\end{equation}
+The list may depend on the observer state.
+\end{theorem}
+
+In particular, for each fixed $0<\beta<1/2$ we can choose
+$J(Q)=\lfloor Q^{1/3}\rfloor$, $u(Q)=(\log Q)^\beta$ and
+$H(Q)=\lfloor\exp((\log Q)^\gamma)\rfloor$ with
+$0<\gamma<1-2\beta$. There are then arbitrarily late starts
+with scores of order at least $\sqrt D(\log D)^\beta$ in
+\emph{both} directions on positive fractions of the tested steps,
+at the common length $l\asymp D(\log D)^{2\beta}$, using the
+list consisting of the all-plus vector and uniform recurrence.
+In contrast, every early multiple from \eqref{small} has small
+normalized discrepancy even when all lengths are allowed.
+These are statements about our constructed signing.
+
+\begin{proof}
+For $h\le J(Q)$ now take $l_h=\lceil A_1u(Q)^2 Q\,2^{\lfloor
+\log_2 h\rfloor}\rceil$. These lengths in \eqref{conditional}
+are at most $2Th$ for $T=A_1u(Q)^2Q$. The comparison
+of \cite{spread} allows arbitrary shorter lengths. We obtain
+the same mean absolute error tending to zero for the full clock.
+For each full dyadic block $[V,2V)$ let $e_V$ be the mean over
+its $h$ and the primes of this $L^1$ error using uniform
+weights. Each block contributes at least $e_V/2$ before the
+harmonic normalization. The average of $e_V$ over the full
+blocks tends to zero. By Markov's inequality all but a vanishing
+fraction have $e_V=o(1)$, choosing a common threshold tending to
+zero. Take the last such block. Then $\log V/\log J(Q)\to1$.
+The same estimate holds for every observer by \eqref{free}.
+The products $ph$ are distinct and incomparable by divisibility:
+the primes exceed every multiplier, so divisibility requires
+the same prime, and two distinct multipliers in this interval
+cannot divide each other.
+
+Write $Y_d=l^{-1/2}\sum_{i<l}x_{id}$. We check the exponential
+bound for a fixed signed sum of all $Y_d$. For $d=ph$ and
+$d'=p'h'$ let $g=\gcd(h,h')$. An encounter in an $m$-tile
+requires $|id-jd'|<m$. At a fixed possible difference the
+number of such pairs $0\le i,j<l$ is at most
+$1+l\gcd(d,d')/d'$, by the congruence for $i$. If $p=p'$,
+only difference zero is possible and $\gcd(d,d')=pg$.
+For distinct primes $\gcd(d,d')=g$ and there are at most
+$2m+1$ possible differences. Thus the count divided by $l$ is
+\[
+             \ll\begin{cases}
+                      g/V,&p=p',\\
+                      mg/(QV),&p\ne p'.
+                  \end{cases}
+\]
+This includes the diagonal. Using
+\[
+ \sum_{V\le h,h'<2V}\gcd(h,h')
+ \le\sum_{r\le2V} r\lfloor 2V/r\rfloor^2
+ \ll V^2\log(2V)
+\]
+and writing $N$ for the number of primes, the sum over all pairs
+of these normalized counts is $O((N+mN^2/Q)V\log(2V))$,
+which is $O(B\log(2V))$. This bounds the sum over low tiles
+of the squared absolute weight totals in $\sum_d\eta_dY_d$.
+The proof of \eqref{allsg} now gives
+\[
+ \PP\left\{\left|\sum_d\eta_dY_d\right|>tB\,\middle|\,Z\right\}
+       \le C_4\exp(-c_4 t^2 B/\log(2V)).
+\]
+The individual fourth moments remain uniformly bounded.
+All the rows fit inside $mn$ sites by $2V\le Q^{1/3}$, the
+growth condition on $u$, and the choice of $n$.
+
+Use the preceding two-moment argument with averages over these
+$B$ entries, the displayed tail estimate and the list size in
+the theorem. The constants in the tail and moment bounds are
+independent of $A_1\ge1$. Take $A_1$ large enough that
+$u(Q)\sqrt{d/l}\le 2/\sqrt{A_1}$ is below the resulting
+positive threshold. This proves \eqref{result}.
+\end{proof}
+
+\paragraph{Information in the directions alone.}
+Assign either sign to zero and let $U$ be the vector of the
+signs of the $B$ scores. Then
+$H(U\mid Z)\gg B/\log(2V)$. Indeed give the observer the list
+of the most probable $\lfloor\exp(\lambda B/\log(2V))\rfloor$
+vectors of signs in its conditional law. Event \eqref{result}
+excludes all these answers, so the remaining mass is bounded
+below except on the stated exceptional observer states.
+Each remaining atom has mass at most the reciprocal of the
+list length. This proves the claim.
+
+\paragraph{Scope.}
+The companion formal checks cover finite identities and estimates
+including the transfer from multipliers to physical sites.
+The limiting system, analytic inputs and conditional comparisons
+are written proofs. These results permit the small and large
+multipliers to occur on different steps. They give no general
+contradiction for an unrestricted signing.
+
+\begin{thebibliography}{9}
+\bibitem{band} Dev Pratap Singh, \href{Band.pdf}{All prime steps after revealing the periodic structure}.
+\bibitem{spread} Dev Pratap Singh, \href{Spread.pdf}{The variance of sums after the clock is known}.
+\bibitem{missing} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/rows/Missing.pdf}{The missing directions in a nearly maximal row}.
+\bibitem{moving} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/overlap/Moving.pdf}{Moving every step by one can destroy positive entropy in progression discrepancy}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,685 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={All prime steps after revealing the periodic structure}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[All prime steps in one band]{All prime steps after revealing the periodic structure}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{\overline{\mathbb Q}}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\begin{abstract}
+One signing can obey a square-root bound at all lengths for
+every integer step in a large dyadic interval, and at all
+multiples of its prime steps through a prescribed polynomial
+cutoff. At the prime steps it attains the sharp order of
+the entropy loss on average. This persists after conditioning on all periodic information, or even
+on any stationary distal observer. The signing can have zero
+word entropy, singular continuous spectrum of Hausdorff dimension
+zero and finite discrepancy at every step. It depends on the
+interval. The proof adds a convex exponential test to the
+reciprocal-square rounding argument and realizes a finite sign
+law by balanced words over a clock. For summable reciprocal squares
+we also obtain a single stationary law with bounded second moment
+matrices after conditioning on any zero-entropy observer.
+\end{abstract}
+\maketitle
+
+\section{One signing, all the primes in a band}
+
+Use natural logarithms. Write $D_x(d)$ for the supremum of absolute
+sums of a signing $x$ along all finite progressions of step $d$.
+At step $q$ and length $R$ put
+$W_{q,R}=(x_0,x_q,\ldots,x_{(R-1)q})^\top$, using the stationary
+law of the signing. For side information $Z$ set
+\[
+ A_{q,R}(Z)=R^{-1}\E[W_{q,R}W_{q,R}^\top\mid Z],
+ \qquad
+ \Delta_{q,R}(Z)=\log R+\tr(A_{q,R}(Z)\log A_{q,R}(Z)).
+\]
+Use $0\log0=0$. The deficit is that of the entropy of the
+eigenvalues. It is a random variable. Write $H(W\mid Z)$ for
+the ordinary conditional Shannon entropy, including the average
+over $Z$.
+
+An observer here can be the entire state of a distal system in
+a stationary joining with the sign process. Use the tower definition
+of \cite{distal}, starting at a point, taking compact homogeneous
+extensions and increasing inverse limits up to any countable
+ordinal. This includes revealing the entire periodic factor with
+no bound on the periods. There is no restriction on the eigenvalues
+of the observer. All spaces in joinings are standard, and the
+transformations are invertible and probability preserving.
+
+\begin{theorem}\label{main}
+Fix $B\ge2$, $0<\epsilon<1$. For each sufficiently large integer
+$Q$ and each positive integer $G$ there exists one uniformly
+recurrent signing with uniform word
+frequencies, zero word entropy and $D_x(d)<\infty$ at every step.
+Its coordinate spectral probability is continuous and carried by a set
+of Hausdorff dimension zero. The following assertions hold at once.
+\begin{enumerate}
+\item We have $D_x(d)\le C\sqrt d$ at every integer step
+$Q\le d\le2Q$, and also at every $d\le(2Q)^{B+1}$ divisible
+by a prime in $[Q,2Q]$. The bounds apply to every length.
+\item Even after revealing an observer $Z$ one has
+\begin{equation}\label{summed}
+   \sum_{\substack{Q\le q\le2Q\\q\ {\rm prime}}}
+             \sup_{1\le R\le q^B}\E\Delta_{q,R}(Z)\le C .
+\end{equation}
+One can choose a different observer and joining for each term.
+Moreover, with one observer for each prime and arbitrary $t>0$,
+\[
+   \sum_{\substack{Q\le q\le2Q\\q\ {\rm prime}}}
+              \PP\Big\{\max_{1\le R\le q^B}\Delta_{q,R}(Z)>t\Big\}
+                                          \le C/t.
+\]
+\item At every integer step $1\le q\le G$ and length $1\le R\le G$
+we have $H(W_{q,R}\mid Z)\ge (1-\epsilon)R\log 2$.
+For every sign guess $v$ of length $R$ based on $Z$ and every
+$t>0$, almost surely
+\[
+   \PP\{|\langle v,W_{q,R}\rangle|\ge tR\mid Z\}
+                       \le C\exp(-c t^2 R).
+\]
+\end{enumerate}
+The constants $C,c>0$ depend only on $B,\epsilon$.
+\end{theorem}
+
+For $R=q^2$ the mean deficit over the primes is $O((\log Q)/Q)$
+by the prime number theorem. Conversely the missing-directions
+bound \cite[Corollary 2]{missing} gives a lower bound of this order
+for every one of the conditional laws, since all their rows pass
+the internal tests. Thus the upper bound has the right order on
+average. The estimates above are uniform in the observer. The
+second estimate allows the length to depend on the revealed
+state, with a tail bound in place of an expectation.
+There is also a bound
+\begin{equation}\label{composites}
+   \sum_{Q\le q\le2Q}\sup_{1\le R\le q^B}\E\Delta_{q,R}(Z)
+                    \le Q^{o(1)}
+\end{equation}
+over all the steps, as will follow in the proof.
+The construction in \cite[Section 6]{match} treated a list
+of at most $Q^{1-\eta}$ primes for fixed $\eta>0$ in a periodic
+signing. A periodic observer could then give away the entire
+signing.
+
+Here the signing is allowed to change with $Q$ and $G$.
+A single signing and constant working at all lengths and steps
+are not obtained. Indeed our examples have arbitrarily long
+runs of repeated words at other scales and unbounded normalized
+discrepancy.
+
+\section{Adding subgaussian bounds to the rounding}
+
+We use the reciprocal-square method of Korsky \cite{korsky},
+in the high-entropy form of \cite{price}. To keep track of
+the quantifiers we give the argument for a general finite envelope.
+
+\begin{lemma}\label{round}
+Let $\eta>0$. Fix a finite nonempty set $E$ of positive steps,
+weights $g(d)>0$ with $\sum_{d\in E}g(d)^{-2}\le1$,
+and any positive length $n$ divisible by a fixed
+integer $m=m(\eta)$. There is a symmetric rational probability
+law on sign words $V$ of length $n$ such that
+\begin{align}
+ &\left|\sum_{j<l} V_{a+jd}\right|\le C_\eta g(d)
+            &&(d\in E,\ \text{all internal progressions}),\label{finite}\\
+ &\E\exp(c_\eta\langle u,V\rangle^2)\le C_\eta
+            &&(\|u\|_2=1),\label{sg}\\
+ &H(V)\ge n(\log 2-\eta). \label{sh}
+\end{align}
+The first assertion holds on the whole support. The constants
+are independent of $n,E,g$.
+\end{lemma}
+
+\begin{proof}
+Here are the precise inputs from \cite[Sections 4--6]{price}.
+Choose $m\ge2$ fixed for the moment. There is a strictly lower
+triangular matrix $P$, a symmetric compact convex body $\mathcal K$
+and an even density $f$ supported there. For $T=I-P$,
+\begin{itemize}
+\item $\|Px\|_\infty\le1/4$ and $\|Px\|_2^2\le n/m$ in
+$\mathcal K$, and $Tx$ satisfies the progression bounds
+\eqref{finite} with a constant depending on $m$.
+\item $\|T\|_{\op}\ll1$, and $f$ is a centred Gaussian with
+covariance $\Sigma\preceq C_m I$ multiplied by an even
+log-concave weight and renormalized.
+\item With $c_4$ the absolute constant in the rounding criterion
+of that paper, we may take
+\[
+           \|\partial_i\sqrt f\|_2^2\le c_4/(8m)
+                       \qquad (0\le i<n).
+\]
+\end{itemize}
+For the extra slack in the last assertion one simply decreases
+the parameter $c_6$ in the column bounds there, choosing the
+filter parameter $\theta$ smaller, then the constants in the
+thresholds and the box size larger. The bound for $T$ follows
+from the bounded symbol $G(2-G)$ and $\Sigma\preceq(m/\theta)I$
+from the constant term in the precision symbol. The factor
+$\sqrt{\sum g(d)^{-2}}$ appearing in that argument is at most
+one. The density may be replaced by any even density on a
+smaller symmetric compact convex body satisfying
+$\|\partial_i\sqrt f\|_2^2\le c_4/m$. For each such body, the
+rounding and counting argument gives at least
+$2^n\exp(-C_5 n/m)$ different sign vectors $V=Tx$ from points
+of that body, with $C_5$ absolute. The rounding centres use
+the same clipped $Px$ and the same likelihood estimate.
+
+For $x$ of law $f$, every $\langle u,Tx\rangle$, $\|u\|_2=1$,
+has absolute value stochastically dominated by the absolute
+value of a centred Gaussian of variance $O_m(1)$. Indeed whiten
+the Gaussian and project on that direction. The marginal density
+is reweighted by an even log-concave function by Pr\'ekopa's
+theorem, as in \cite[Section 5]{price}. The weight is decreasing
+in absolute value. For any finite list of unit vectors $u_i$
+and probability weights $\lambda_i$ put
+\[
+            J(x)=\sum_i\lambda_i
+                       \exp(c\langle u_i,Tx\rangle^2).
+\]
+This is even and convex. For sufficiently small $c=c(m)>0$
+we have
+\[
+               \E_f J+\E_f\|\nabla J\|_2^2\ll_m 1 .
+\]
+Indeed use convexity of the squared norm to average the individual
+bounds. At $z=\langle u_i,Tx\rangle$ the squared gradient of a
+summand without its weight is at most
+$4c^2\|T\|_{\op}^2z^2\exp(2cz^2)$.
+
+Multiply $\sqrt f$ by a cutoff $\chi(J)$, equal to one up to
+$A$, linear down to zero at $2A$, and zero thereafter. For $A$
+large in terms of $m$, its squared norm is at least $1/2$ by
+Markov. After normalization the new squared derivative norm in
+each coordinate is at most
+\[
+            4\|\partial_i\sqrt f\|_2^2+
+                       4 A^{-2}\E_f\|\nabla J\|_2^2\le c_4/m .
+\]
+The weak derivative estimate follows by the product rule and
+the Lipschitz cutoff on the compact support. Apply the criterion
+on $\mathcal K\cap\{J\le2A\}$. A uniform distribution on the
+successful sign vectors puts mass at most $2^{-n}\exp(C_5 n/m)$
+on any one vector, and the weighted average of the exponential
+tests is at most $2A$.
+
+For any finite test list we can impose these bounds simultaneously
+on the same law. Indeed take the compact convex set of probability
+laws on the sign vectors satisfying \eqref{finite} with the stated
+mass bound. Its image under the list of expectations must intersect
+the box of values at most $2A$ coordinatewise. Otherwise strict
+separation from that downward closed box gives nonnegative weights,
+which after normalization contradict the preceding paragraph.
+Compactness now works for all unit vectors at once. Symmetrize
+by global sign reversal. Taking $C_5/m<\eta/2$ leaves room to
+approximate by a symmetric rational distribution on the same
+support. At fixed $n$ the exponential tests are uniformly bounded
+by $\exp(cn)$, and entropy is continuous, so this approximation
+costs at most one in \eqref{sg} and $n\eta/2$ in \eqref{sh}.
+\end{proof}
+
+\section{Realizing the law without giving it away to a clock}
+
+Represent the law of $(V,-V)$, with $V$ from
+Lemma~\ref{round}, by a uniform list of $c_0$ words
+of length $n_0=2n$, allowing repetitions. Each word
+is called a tile and the indices are its labels. At each site
+the sum over labels is zero by symmetry. We now build a signing
+from this list. At every level $j\ge0$ there will be $c_j$
+labels for tiles of length $n_j$.
+
+\paragraph{Making a larger tile.}
+Fix $j$, put $a=c_j$, and take $L=L_j$ a sufficiently large
+multiple of $a(j+1)!$, with $L\ge 2^{j+2}$ and $L\ge a$.
+Choose a list of $a L^{10}$ strings of $L$ labels satisfying
+the following conditions.
+\begin{enumerate}
+\item Each string contains each label equally often.
+\item At any one position the label under the uniform law on
+strings is uniform among the $a$ labels.
+\item At any two distinct positions the label pair is within
+$2^{-j}$ in total variation of two independent uniform labels.
+\end{enumerate}
+For this, sample $L^{10}$ independent uniform balanced strings
+and include all $a$ translates of every string under cyclic
+addition to its labels. Before taking translates the expected
+pair law is sampling without replacement from the balanced
+multiset. It differs from the independent law by at most $1/L$
+in total variation, by coupling two positions with and without
+replacement. At fixed $a,j$, Chebyshev's inequality for the
+empirical probability of each pair and a union bound over
+$O(a^2L^2)$ choices give the third property for large $L$.
+Averaging translates preserves this property and enforces
+the second one exactly.
+
+For each string concatenate its $L$ tiles and repeat the result
+$A_j$ times, where $A_j$ is any integer at least
+$P_j^{4(j+1)}$ and $P_j=n_jL_j$. This gives $c_{j+1}=aL^{10}$
+labels of length $n_{j+1}=P_jA_j$. Choose a first tile at each
+level starting with the previous first tile, possible by the
+second property. The limit of these prefixes is a signing $x$.
+We also use its two-sided stationary law, described below.
+
+Each finite pattern belongs to a prefix and hence has bounded
+gaps in $x$ by the first property. For words of length $l$, the
+frequencies in any two level-$(j+1)$ tiles differ by $O(l/n_j)$
+by ignoring starts across level-$j$ boundaries. Counting full
+tiles in longer windows and then increasing $j$ proves uniform
+frequencies. The number of distinct length-$l$ words is at most
+$n_j c_j^{2+l/n_j}$ for each $j$, by choosing the starting
+offset and the labels. Since $\log c_j/n_j\to0$, this proves
+zero word entropy. Each $d$ eventually divides $n_j$ by the
+factorials. The expansion of every level-$(j+1)$ tile contains
+every level-zero label equally often at each aligned subposition
+of length $n_0$ in a level-$j$ tile, by successive use of the
+second property and the balance of the top string. Thus the sum
+of signs over its level-$j$ children is zero at every fixed
+offset in such a child. It follows that all residue sums modulo
+$d$ vanish in each full level-$(j+1)$ tile. At most two end
+tiles can contribute to any progression sum at step $d$, proving
+$D_x(d)<\infty$.
+
+\paragraph{Keeping the labels.}
+The clock $Y$ is the inverse limit of the cyclic groups of
+orders $n_j$, with the uniform probability and addition by one.
+It specifies the offsets $o_j$ of the origin in the containing
+tiles, with $o_{j+1}\equiv o_j\bmod n_j$ and $0\le o_j<n_j$.
+Given the entire clock, choose a coherent random path of
+containing labels, uniform at every level. This law is determined
+on any initial segment by choosing the highest label uniformly
+and descending through the indicated offsets. Consistency holds
+by the second property. Almost surely every finite window about
+zero is eventually inside the containing tile, since the
+probability of straddling its boundary tends to zero. Thus we
+have a two-sided labelled sequence, with all the labels at all
+sites of each fixed level obtained by descent. Shifting by one
+preserves its law. Indeed at almost every clock, the label at
+any new origin is uniform at every fixed level by descent from
+a common ancestor, and coherence determines the conditional
+path law at the shifted clock. Write $X$ for this system and
+$T$ for its shift. Its sign law is the uniform frequency law
+above, since every factor belongs to the same language and
+word frequencies converge uniformly.
+
+In particular, given $Y$, either half of a level-zero tile at any
+specified block position has precisely the law of $V$, by symmetry.
+The sign at the origin has conditional mean zero. The long
+repetitions force the spectral measure $\mu$ of the sign to
+be carried by a set of Hausdorff dimension zero. In fact the
+correlation at lag $P_j$ is at least $1-2/A_j$ by comparing
+the successive copies within a level-$(j+1)$ tile. Hence
+$\int \|P_j t\|_{\T}^2\,d\mu(t)\ll A_j^{-1}$, with
+$\|u\|_{\T}$ denoting distance to an integer. The mass outside
+the $P_j$ arcs of radius $P_j^{-j-2}$ about multiples of
+$1/P_j$ is $O(P_j^{2j+2}/A_j)$ by Markov. The errors are
+summable. The limsup of the covers has dimension zero by
+summing the $s$-costs for any $s>0$. Reading at step $P_j$
+also gives $A_j$ equal signs, so the discrepancy conclusion
+of the unrestricted question holds for these examples.
+
+\section{Information beyond the clock}
+
+We verify directly the independence property of the realization.
+For any $f,g\in L^2(X)$ of conditional mean zero given $Y$,
+\begin{equation}\label{rel}
+ \frac1N\sum_{k=1}^N
+       \left\|\E[(f\circ T^k)\overline g\mid Y]\right\|_1
+                         \longrightarrow0.
+\end{equation}
+First suppose they are bounded functions of the clock and the
+containing label at some fixed level $s$. For $k>n_s$, take
+the first level $j+1$ at which the two sites lie in the same
+tile, determined by the clock. The sites occupy different
+level-$j$ children, and $j$ tends to infinity uniformly as
+$k$ grows. Except when the two child indices coincide modulo
+$L_j$, their law conditional on the clock is within $2^{-j}$
+of independent uniforms, since the parent label is uniform.
+The two level-$s$ labels are deterministic functions of these
+children and the clock, so the same bound on dependence holds
+after descent.
+
+A collision modulo $L_j$ requires $|k-bP_j|<n_j$ for some integer
+$b\ge1$. For each $j$ these exceptional lags in $[1,N]$ number
+at most $4N/L_j$, since $bP_j<N+n_j$ and the count is zero
+if $N<P_j-n_j$. The union for $j\ge J$ has upper density
+at most $\sum_{j\ge J}4/L_j$, which tends to zero. This proves
+\eqref{rel} in the indicated case. Bounded functions of the
+clock and a finite path are dense. Subtract the conditional
+means and use Cauchy--Schwarz to pass to $L^2$.
+
+No eigenfunction orthogonal to the clock can satisfy
+\eqref{rel} with itself unless it vanishes. The projection onto
+the clock commutes with the shift, so all eigenfunctions are
+clock functions and the system is ergodic since the clock is.
+As the sign is orthogonal to the clock, its spectral measure
+has no atoms. This proves singular continuity.
+
+\begin{lemma}\label{distal}
+In any stationary joining with a distal observer $Z$ as above,
+for any bounded $f$ on $X$,
+\[
+                    \E[f\mid Y,Z]=\E[f\mid Y].
+\]
+\end{lemma}
+\begin{proof}
+If the joining is given only for the signing, lift it by the
+conditional law of the labelled system given the signing.
+This is stationary by uniqueness of disintegration.
+Induct over the observer tower, starting from the trivial factor.
+Assume the identity at stage $Z_0$ and take one compact
+homogeneous extension. Use a bounded vector of fibre functions
+$a$ transforming under the shift by
+$a\circ T=U(Z_0)a$ with $U$ unitary, writing $T$ for the
+joined transformation. Such vectors span a dense subspace
+on the fibre by Peter--Weyl, as in \cite[Section 2]{distal}.
+Put
+\[
+          v=\E[a\mid X,Z_0]-\E[a\mid Y,Z_0].
+\]
+It transforms by the same unitary rule. By the induction
+hypothesis $v$ is approximable in $L^2$ by finite sums of
+$f_i(X)b_i(Y,Z_0)$, with bounded vector coefficients,
+bounded scalar functions and $\E[f_i\mid Y]=0$. Indeed
+approximate by products and subtract their conditional means
+given $Y,Z_0$.
+
+For each $k$ the inner product of $v\circ T^k$ with $U_k v$ is
+$\|v\|_2^2$, where $U_k$ is the iterated unitary. Upon replacing
+$v$ by the approximation the error is uniformly small by
+unitarity. For each pair of terms in the approximation, condition
+on $Y,Z_0$. The conditional expectation of the product of the scalar functions from
+$X$ is precisely the one in \eqref{rel}, by the induction
+hypothesis. All other factors are bounded functions of $Y,Z_0$.
+Thus the average in $k$ tends to zero by \eqref{rel}.
+Taking arbitrarily close approximations gives $v=0$.
+By testing products of the fibre functions with functions of
+$Y,Z_0$, this proves the identity at the new stage. At a limit
+stage use convergence of conditional expectations.
+\end{proof}
+
+\section{The sum over all prime steps}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $\eta=\epsilon(\log 2)/2$ in Lemma~\ref{round}.
+Put $H=(2Q)^{B+1}$ and let $E$ consist of the integers
+in $[Q,2Q]$ and all $ph\le H$ with $p$ prime in $[Q,2Q]$
+and $h\ge1$. We have
+\[
+             \sum_{d\in E}\frac1d
+              \le 2+(1+\log H)\sum_{Q\le p\le2Q}\frac1p
+              \ll_B 1
+\]
+where the sum on the right is over primes. This uses only
+the elementary upper bound $O(Q/\log Q)$ for their number
+by counting prime factors of the central binomial coefficient.
+Take $g(d)=C_B\sqrt d$ with $C_B$ sufficiently large.
+Choose $n$ a sufficiently large multiple of $m(\eta)$ and of
+every member of $E$, with $n>2H+2G^2/\epsilon$.
+Use the law of Lemma~\ref{round} and realize its opposite
+pairs by the preceding construction.
+
+Every step $d\in E$ divides $n$. Thus every level-zero tile
+$(V,-V)$ has sum zero on every residue modulo $d$. Only two
+end tiles contribute to an arbitrary step-$d$ sum, each in at
+most two pieces of $V$ up to sign. This proves the first claim
+by \eqref{finite}. In particular all internal progressions in
+every length-$q^B$ row (rounding down) at any prime step
+$q\in[Q,2Q]$ satisfy the required bounds, since an internal
+index step $h$ has physical step $qh\le H$ unless the sum is
+a singleton, for which the bound is automatic.
+
+For all the row shapes indicated in the theorem the physical span
+$(R-1)q+1$ is at most $n/2$. Any length-$n$ window meets at
+most two tile halves. Given
+the full clock $Y$, a length-$n$ window has the subgaussian
+bound \eqref{sg} with adjusted constants. Indeed split the
+unit vector of coefficients into two vectors and pad each
+by zeros on the corresponding half tile. Both vectors have norms
+at most one. Their contributions $a,b$ obey
+\[
+        \exp(c_\eta(a+b)^2/4)\le
+        \tfrac12\big(\exp(c_\eta a^2)+\exp(c_\eta b^2)\big).
+\]
+No independence between those tiles is needed. The conditional
+law given $Y,Z$ is the same as the conditional law given $Y$,
+by Lemma~\ref{distal}. Thus the exponential bound holds also
+given $Z$, simultaneously for every unit vector by continuity
+and countable approximation. Use the guessed signs divided by
+$\sqrt R$ at the selected sites and zero elsewhere. Markov's
+inequality proves the prediction estimate.
+
+For Shannon entropy it suffices to condition on $Y,Z$ and thus on
+$Y$. For starts that keep the row inside one half tile, the law is the
+corresponding subvector of $V$. Group such offsets $a$ in
+$[0,n)$ into the $R$ classes $\lfloor a/q\rfloor\bmod R$.
+Rows within a class are disjoint, by different residues modulo
+$q$ or by a spacing of at least $qR$ within the same residue.
+Hence the total loss from $R\log2$ summed over the rows of one
+class is at most $n\eta$ by subadditivity and \eqref{sh}. Indeed
+add the unused sites as singleton groups with nonnegative losses.
+The remaining $(R-1)q$ starting offsets cost at most $R\log2$
+each. Averaging over the uniform offset bounds the total loss by
+\[
+                         R\eta + \frac{qR^2}{n}\log 2 ,
+\]
+proving the asserted bound for large $Q$.
+
+For the remaining conclusion write
+\[
+       M(Y)=\E[(x_i x_j)_{0\le i,j<n}\mid Y],\qquad
+       \Phi(k)=\E|\E[x_0 x_k\mid Y]|^2.
+\]
+The conditional exponential bound gives $0\preceq M(Y)\preceq
+C I$ almost surely by testing every unit vector. Since
+$\tr M(Y)=n$ we have $\tr(M(Y)^2)\le Cn$. By stationarity
+the expected square of each entry at lag $k$ is $\Phi(k)$,
+so
+\begin{equation}\label{pool}
+         2\sum_{k=1}^{n-1}(1-k/n)\Phi(k)\le C,
+             \qquad\sum_{1\le k\le n/2}\Phi(k)\le C .
+\end{equation}
+For the trace-one matrix of a row conditional on $Z$, Jensen's
+inequality on its eigenvalues yields
+\[
+       \Delta_{q,R}(Z)
+          \le \log\big(R\tr(A_{q,R}(Z)^2)\big)
+          \le R\tr(A_{q,R}(Z)^2)-1.
+\]
+By another Jensen inequality and Lemma~\ref{distal},
+\[
+       \E\Delta_{q,R}(Z)
+        \le 2\sum_{j=1}^{R-1}(1-j/R)\Phi(jq)
+        \le 2\sum_{\substack{k\le H\\q\mid k,\ k>0}}\Phi(k).
+\]
+In particular the same majorant works for every joining.
+An integer up to $H$ has at most $B+2$ distinct prime factors
+at least $Q$ for sufficiently large $Q$ depending on $B$. Summing the last bound and applying \eqref{pool}
+gives \eqref{summed}. Using all the $q$ in the interval instead,
+the same counting argument incurs a factor at most
+$\max_{1\le k\le H}\tau(k)=Q^{o(1)}$ by the divisor bound,
+proving \eqref{composites}. For each individual $q$ and $R$
+in this range, the operator inequality also gives
+$\Delta_{q,R}(Z)\le\log C$ almost surely, by testing the
+corresponding principal submatrix and conditioning down to $Z$.
+
+We finally allow the length to depend on the observer.
+For a fixed observer at step $q$ let
+\[
+    F_q(Z)=\sum_{j=1}^{\lfloor q^B\rfloor}
+                     |\E[x_0x_{jq}\mid Z]|^2 .
+\]
+The preceding bound gives $\sum_q\E F_q\le C$ over the selected
+primes, even if the observers vary with $q$. Let $S$ be the
+observer transformation. Expanding the off-diagonal square
+sum before expectation and using stationarity gives
+\[
+          \Delta_{q,R}(Z)
+                 \le\frac{2}{R}\sum_{i=0}^{R-1}F_q(S^{iq}Z).
+\]
+For a nonnegative function $F$ on a stationary system, the
+chance that any of the first $L$ initial averages exceeds $u>0$
+is at most $\E F/u$. Indeed, along an orbit mark each of the
+first $N$ starting times admitting such an average. Take the
+first uncovered mark and a witnessing interval, then skip to
+its end and repeat. The disjoint intervals cover all marks and
+stay inside the first $N+L$ sites. The number of marks times
+$u$ is at most the sum of the function over those sites.
+Integrate and let $N$ increase. Apply this with transformation
+$S^q$, $L=\lfloor q^B\rfloor$, $u=t/2$ and sum over $q$.
+\end{proof}
+
+\section{One stationary law at all lengths for summable weights}
+
+The finite subgaussian estimate also has an infinite version, with
+a different entropy requirement. Here the sign process itself can
+have positive entropy. Its observer may be any stationary system
+of zero measure entropy. All spaces used in joinings are standard.
+
+\begin{theorem}\label{global}
+Let $E\subseteq\N_{>0}$, $g:E\to(0,\infty)$ and $\sum_{d\in E}g(d)^{-2}\le1$.
+Given $\eta>0$, there is a stationary sign law of entropy rate at
+least $\log 2-\eta$ satisfying $D_x(d)\le C_\eta g(d)$ for all
+$d\in E$ almost surely. It satisfies \eqref{sg} on every finite
+interval with the same constants. In any joining with a zero-entropy
+observer $Z$, for all $m\ge1$ one has
+\[
+            \E[(x_i x_j)_{0\le i,j<m}\mid Z]\preceq C_\eta I
+                        \qquad\text{almost surely}.
+\]
+For each finite $B\ge1$ we also have, with suprema over all
+such observers and joinings,
+\begin{align*}
+  &\lim_{q\to\infty}\ \sup_{Z,\,R\ge1}\E\Delta_{q,R}(Z)=0,\\
+  &\sum_{p\ {\rm prime}}\ \sup_{Z,\,1\le R\le p^B}
+                      \E\Delta_{p,R}(Z)<\infty .
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+In Lemma~\ref{round} take $E\cap[1,n]$ as $n$ tends to infinity
+through the allowed multiples. The empty case permits independent
+fair signs. Put the origin uniformly in the random word and extend
+arbitrarily outside it. A weak subsequential limit is stationary,
+and the progression and exponential tests pass to it since each
+fixed window meets the ends with vanishing probability. For any
+fixed $m$, divide the word into disjoint blocks of length $m$
+in each of the $m$ alignments. Subadditivity bounds the sum of
+losses from $m\log 2$ within each alignment by $n\eta$. Averaging
+over alignments, then using concavity at the random origin and
+passing to the limit, gives the entropy assertion.
+
+We give the conditioning argument since the distribution of a
+rare observer event need not be typical. Fix a block length $m$
+and a unit vector $u\in\R^m$. Let $A$ be any observer event.
+Write $W_i$ for the length-$m$ block at position $im$, and
+$I_i$ for the indicator of the event at that same time. For every
+$\delta>0$ the vector $(I_i)_{0\le i<N}$ belongs with probability
+$1-o(1)$ to a list of at most $\exp(\delta N)$ possibilities.
+Indeed its entropy is $o(N)$ by the zero-entropy hypothesis,
+using the first $mN$ consecutive observations. Use Markov on
+the negative logarithm of the realized probability.
+
+For any fixed list member supported on $J$ of size $k>0$, the
+$k$ vectors inserting $u$ in the specified disjoint blocks are
+orthonormal. In their span take a $1/2$-net of the unit sphere
+of size at most $5^k$ by packing balls. The largest absolute
+inner product on this net is at least half the norm of the
+projection. Thus \eqref{sg} gives
+\[
+  \PP\left\{\sum_{i\in J}\langle u,W_i\rangle^2
+                          > K(k+\delta N)\right\}
+      \le C_\eta 5^k\exp(-c_\eta K(k+\delta N)/4).
+\]
+For $k=0$ the event is empty. Taking $K$ sufficiently large in
+terms of $\eta$ and summing over the list gives $o(1)$.
+On any exceptional event the sum divided by $N$ is at most $m$.
+Applying the estimates with the realized list member, averaging
+and using stationarity gives
+\[
+          \E[\mathbf1_A\langle u,W_0\rangle^2]
+                \le K(\PP(A)+\delta)+o(1).
+\]
+Let $N\to\infty$, then $\delta\downarrow0$. As $A$ is arbitrary,
+the matrix bound follows by a countable dense set of vectors.
+
+For fixed $Z$ put $\Phi_Z(k)=\E|\E[x_0x_k\mid Z]|^2$. The trace
+argument in \eqref{pool} for arbitrarily large windows gives
+$\sum_{k\ge1}\Phi_Z(k)\le C_\eta$. This also holds with
+$\sup_Z\Phi_Z(k)$ inside the sum. Indeed for any finite set
+of indices choose near-maximizing joined observers separately
+and form their conditionally independent product over the sign
+process. This joining is stationary by disintegration. Its joint
+observer has zero entropy, by subadditivity on product partitions
+and approximation by such partitions. Conditioning on all those
+observers can only increase each squared norm. Take the suprema
+and increase the index set. Writing $\Psi(k)=\sup_Z\Phi_Z(k)$
+now gives
+\[
+                 \E\Delta_{q,R}(Z)
+                      \le2\sum_{1\le j<R}\Psi(jq).
+\]
+Use the summable tail for the first claim. For the second, each
+$k=jp$ with $j<p^B$ has at most $B+1$ possible prime divisors
+$p>k^{1/(B+1)}$. This proves both estimates.
+\end{proof}
+
+In this last theorem the weights can make all individual
+discrepancies finite, for instance by taking a sufficiently
+large multiple of $g(d)=\sqrt d\,\log(2d)$ at every step.
+The square-root envelope itself does not satisfy the summability
+assumption. The sign law in Theorem~\ref{global} is different
+from the zero-entropy example in Theorem~\ref{main}.
+
+\paragraph{Scope of verification.}
+The accompanying Lean file checks finite estimates used in the
+rounding, opposite pairs, the collision argument, conditioning
+and the sum over steps.
+The rounding theorem used as input, analytic estimates, symbolic
+construction, joinings and the complete implications are written
+arguments. The unrestricted problem remains open.
+
+\begin{thebibliography}{9}
+\bibitem{price} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/EntropyPrice.pdf}{The price of entropy near its maximum in progression discrepancy}.
+\bibitem{korsky} Samuel Korsky,
+\href{https://hexagonmath.org/pdf/2612.00414v1}{The Sharp Exponent for Arithmetic Progression Discrepancy}, Sections 2--3.
+\bibitem{match} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rows/Match.pdf}{A matching upper bound for the entropy loss on one row}.
+\bibitem{missing} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rows/Missing.pdf}{The missing directions in a nearly maximal row}.
+\bibitem{distal} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/cubes/Distal.pdf}{What a tower of compact groups can learn from the signs}.
+\end{thebibliography}
+\end{document}

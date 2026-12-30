@@ -1,0 +1,598 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The information in a product of two signings}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Two signings]{The information in a product of two signings}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}\newcommand{\ind}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\begin{document}
+\begin{abstract}
+Take two sign words having square-root discrepancy bounds on ordinary
+arithmetic progressions. Shift one by a uniform cyclic offset and
+multiply them pointwise. A third word with a square-root bound that
+predicts this product with fixed positive advantage must share
+arbitrarily much block information with \emph{each} input, with high
+probability. In the stationary version even two of the three pair laws
+being absolutely continuous over their product marginals forces the
+third moment to vanish. A frequency transfers in one direction only.
+The two inputs must concentrate near the critical exponent $1/2$,
+while a correlated output must receive mass on more dispersed
+frequencies. This gives a two-input obstruction without resolving
+unrestricted progression discrepancy.
+\end{abstract}
+\maketitle
+
+\section{An obstruction for two copies}
+
+Call a word $x$ of $N$ signs admissible for $C\ge1$ if
+\[
+                 \left|\sum_{j<m}x_{a+jd}\right|\le C\sqrt d
+\]
+on every internal progression with integer step $d\ge1$. For a pair
+$x,y$ let $I_b(x;y)$ denote the mutual information in nats of their
+length-$b$ blocks at a common uniform cyclic origin. Explicitly, take
+the joint empirical frequencies $p_{uv}$ of the two block names $u,v$
+and their marginal frequencies $p_u,q_v$. Then
+\[
+          I_b(x;y)=\sum_{u,v:p_{uv}>0}p_{uv}
+                                    \log\frac{p_{uv}}{p_u q_v}.
+\]
+This statistic is computed separately for each pair of words.
+Write $y^{(t)}_i=y_{i+t\bmod N}$.
+
+\begin{theorem}\label{pair}
+Given $C,K,\epsilon>0$ and $\delta>0$, there is a fixed $b$ such that,
+for every sufficiently large $N$ and all $x,y$ admissible for $C$,
+the following holds for at least a proportion $1-\delta$ of the
+offsets $t$. Every word $z$ admissible for $C$ with
+\[
+            \left|\frac1N\sum_{i<N}x_i y^{(t)}_i z_i\right|\ge\epsilon
+\]
+satisfies $I_b(x;z)>K$ and $I_b(y^{(t)};z)>K$.
+The inputs can be equal, and the choice of $z$ may depend on $t$.
+\end{theorem}
+
+In fact for some $c_\epsilon>0$ we may simultaneously take
+$K=c_\epsilon\log\log\log b$ and
+$\delta=(\log\log b)^{-c_\epsilon}$ for all sufficiently large
+$b$ and all $N\ge b$.
+
+For instance, the conclusion applies to $z=xy^{(t)}$ itself if
+that word is admissible. Any fixed larger cap for $z$ can be included
+by increasing $C$. Thus a product which shares at most $K$ nats of
+information with even one input, at the stated block length, must have
+a large score on an intact progression except at the exceptional offsets.
+
+\begin{theorem}\label{three}
+For any $C,K,\epsilon>0$, some fixed $b$ works as follows for all
+sufficiently large $N$. If $x,y,z$ are three admissible words with
+$\left|\sum_{i<N}x_i y_i z_i\right|\ge\epsilon N$, at least two of
+the three pairs have $I_b>K$.
+\end{theorem}
+
+Here is a test of one signing with no products in the conclusion.
+Fix positive integer strides $a_1,a_2,a_3$. Extract three lists
+of $N$ consecutive readings at the respective strides, allowing
+their starts to vary with $N$. Suppose at arbitrarily large $N$
+the average of their pointwise product has modulus at least a fixed
+$\epsilon>0$, and at least two pairs have block mutual information
+$o(\log\log\log b)$ with $b=b(N)\to\infty$, $b\le N$.
+Then the original signing has unbounded $D(d)/\sqrt d$ at arbitrarily
+large steps $d$, where $D(d)$ is the supremum of all ordinary
+absolute sums of step $d$. Indeed if the original cap held, each
+list would have cap $C\sqrt{a_i}$, contradicting the quantitative
+form of Theorem~\ref{three} proved below. A bound only for large
+steps also gives one for every step, by splitting progressions into
+a fixed number of subprogressions.
+
+We shall prove both using a statement about joinings. A stationary
+process $X$ of signs satisfies the mean-square bound if
+\begin{equation}\label{cap}
+       \E\left|\sum_{j<m}X_{jd}\right|^2\le C^2d\qquad(d,m\ge1).
+\end{equation}
+
+\begin{theorem}\label{stationary}
+Suppose the three two-sided processes $X,Y,Z$ are jointly stationary
+and each satisfies \eqref{cap}. Write $P_X$ for the full process law
+and similarly for the joint laws. Suppose
+\[
+             P_{XY}\ll P_X\otimes P_Y,\qquad
+             P_{XZ}\ll P_X\otimes P_Z
+\]
+where $\ll$ in this display means absolute continuity. Then
+$\E[X_iY_jZ_k]=0$ for all integers $i,j,k$.
+No independence of $Y$ and $Z$ is assumed.
+\end{theorem}
+
+In particular, if two independent stationary processes obey
+\eqref{cap}, their pointwise product cannot obey it unless the
+joint law of the product with each input is mutually singular
+to the product of the corresponding marginals.
+Indeed put $Z=XY$. If $P_{XZ}$ has an absolutely continuous
+part of positive mass, restrict the triple to that part and
+normalize. To do so use a set of full $P_X\otimes P_Z$ measure
+on which the singular part vanishes, intersecting its countably
+many shifts to make it invariant. The new law is stationary and
+still satisfies \eqref{cap} with a larger constant. Its $XZ$ and
+$XY$ projections are absolutely continuous relative to the old
+product marginals, the latter by independence. They are also
+absolutely continuous relative to the new product marginals, since
+one can restrict each coordinate to the set where its new density
+relative to its old law is positive. The theorem now contradicts
+$X_0Y_0Z_0=1$. The other pair is symmetric.
+
+
+If each of the three pairs is independent, every triple of readings,
+one from each process, consists of independent fair signs. Indeed
+\eqref{cap} implies zero means, and the seven nonconstant moments
+then vanish.
+
+\section{Separating incoming and outgoing frequencies}
+
+For a stationary observable $f$ write $\mu_f$ for its spectral
+measure, with $\int e(ht)\,d\mu_f(t)=\E[\bar f(f\circ T^h)]$
+where $e(t)=\exp(2\pi i t)$ and $T$ is the shift. The coordinate
+spectral probabilities satisfy
+\begin{equation}\label{inv}
+                 \int\dist{dt}^{-2}\,d\mu(t)\le B d
+                             \qquad(d\ge1)
+\end{equation}
+with $B\ll C^2$, by averaging the squared geometric sums in
+\eqref{cap} over lengths and applying Fatou's lemma. This implies
+$\mu(I)\ll_B\sqrt{|I|}$ for every interval, by taking $d\le
+\lceil |I|^{-1/2}\rceil$ with $\dist{dt}\le3\sqrt{|I|}$ on $I$
+using Dirichlet approximation at its centre.
+
+For $N=2^n$ and a probability $\nu$ with \eqref{inv}, let $E_N(\nu)$ be
+the union of the half-open grid cells of length $1/N$ with
+\[
+                        \nu(I)> N^{-1/2}L_N^{-1},
+ \qquad L_N=\exp\left(\frac{\log N}{\sqrt{\log\log N}}\right).
+\]
+We consider only large $N$. Thus $E_N(\nu)$ uses at most
+$N^{1/2}L_N$ cells. Write $P_N f$ for the orthogonal spectral
+projection of $f$ on $E_N(\mu_f)$ when $\mu_f$ is a probability.
+For signs these projections can be taken real since the measures are
+symmetric and give zero mass to grid endpoints.
+
+\begin{lemma}\label{out}
+If $\mu,\sigma,\nu$ are spectral probabilities satisfying \eqref{inv},
+then $(\mu*\sigma)(E_N(\nu))\to0$.
+\end{lemma}
+\begin{proof}
+Use the restricted fourth moment estimate of \cite[Sections 3--4]{ret}
+as stated for measures in \cite[Section 2]{triple}. For every fixed
+$\eta>0$ and large $N$ there are submeasures $\mu',\sigma'$ each
+losing at most $\eta$ of mass with
+\[
+   \sum_{|h|\le 2N}\big(|\widehat{\mu'}(h)|^4+
+                        |\widehat{\sigma'}(h)|^4\big)
+                           \ll_{B,\eta} N^{1/2-2\gamma}
+\]
+for some $\gamma>0$. Here $\widehat\mu(h)=\int e(-ht)\,d\mu(t)$.
+For $\lambda'=\mu'*\sigma'$ the sum of squared Fourier coefficients
+up to $2N$ obeys the same bound by Cauchy--Schwarz. Integrate
+the Fej\'er kernel of order $\lfloor N/2\rfloor$ against two copies
+of $\lambda'$ at their difference. The kernel is nonnegative and
+at least a constant times $N$ when both arguments lie in the same
+cell. Thus $\sum_I\lambda'(I)^2\ll_{B,\eta}N^{-1/2-2\gamma}$.
+By the cell count and Cauchy--Schwarz, the mass in question is at
+most $2\eta+O_{B,\eta}(N^{-\gamma}\sqrt{L_N})$. Let $\eta$ decrease.
+\end{proof}
+
+\begin{lemma}\label{in}
+Suppose $\mu,\nu$ satisfy \eqref{inv} and let $H\in L^2(\mu\otimes\nu)$.
+If the image of $|H|^2(\mu\otimes\nu)$ under addition on $\T$ satisfies
+\eqref{inv} with any finite constant, then
+\[
+                \int_{y\notin E_N(\nu)} |H(x,y)|^2
+                                               \,d\mu(x)d\nu(y)=o(1).
+\]
+The analogous conclusion holds for $x$. In particular any such
+nonzero image requires a positive amount of mass near the critical
+cell size in both inputs at \emph{every} sufficiently large scale.
+\end{lemma}
+\begin{proof}
+Let $\nu_N$ be the restriction of $\nu$ to the lighter cells. For
+every $R\ge N$ we have
+\[
+ \sum_{|h|\le R}|\widehat\mu(h)|^2\ll_B R^{1/2},\qquad
+ \sum_{|h|\le R}|\widehat{\nu_N}(h)|^2
+                 \ll R N^{-1/2}L_N^{-1}.
+\]
+Indeed a probability or subprobability giving at most $a$ to
+each arc of length $1/R$ has sum of squares $\ll Ra$, by integrating
+the Fej\'er kernel of order $2\lceil R\rceil+1$ and summing the bound
+$O(R(1+R\dist t)^{-2})$ over such arcs. For the second estimate any
+arc in question meets at most two cells up to endpoints.
+
+Use a rational approximation test as in \cite[Section 3]{triple}.
+Put $Q=\lfloor\sqrt N\rfloor$. For fixed $0<\beta<1/10$ and a
+smooth $0\le\phi\le1$ of positive integral supported in $(-1,1)$,
+put one bump $\phi((t-a/d)Q^2/\beta)$ at each reduced fraction
+with $Q\le d<2Q$, $0\le a<d$, periodizing modulo one.
+Let $P_Q$ be the sum of these bumps and $b_Q$ its mean. We have
+\begin{align*}
+    0\le P_Q\le1,\quad b_Q\gg_\phi\beta,\qquad
+    |\widehat P_Q(h)|&\ll_{\phi,\beta} Q^{-1}
+      \tau(|h|)(1+|h|/N)^{-4} \quad(h\ne0),\\
+    \int P_Q\,d\omega&\ll_{B'}\beta^2
+        \quad\text{for any }\omega\text{ obeying \eqref{inv} with } B'.
+\end{align*}
+Here $\tau$ counts divisors. The reduced fractions are separated by
+at least $1/(4Q^2)$. A positive fraction of the pairs $1\le a<Q\le d<2Q$
+are coprime by subtracting common divisors $j\ge2$ and using
+$\sum_{j\ge2}j^{-2}<1$. M\"obius inversion bounds the sum of
+exponentials at $d$ by $\sum_{j\mid d,\ j\mid h}j$ in modulus.
+Summing over $d$ and using the decay of the rescaled bumps gives
+the Fourier bound. The last estimate follows by summing \eqref{inv}
+at $\dist{dt}\le2\beta/Q$.
+
+We claim that for any fixed $F\in L^1(\mu\otimes\nu)$,
+\begin{equation}\label{weak}
+        \int F(x,y)(P_Q(x+y)-b_Q)\,d\mu(x)d\nu_N(y)=o(1).
+\end{equation}
+For $F=e(ux+vy)$, the absolute sum of products
+$|\widehat\mu(-h-u)\widehat{\nu_N}(-h-v)|$ through $R\ge N$ is
+$O_{B,u,v}(R^{3/4}N^{-1/4}L_N^{-1/2})$, by Cauchy--Schwarz at
+$2R$ for large $N$. For all $1\le |h|\le N^2$,
+$\tau(|h|)\le \exp(O(\log N/\log\log N))$. Indeed primes up to
+$\sqrt{\log N}$ contribute a logarithm $O(\sqrt{\log N}\log\log N)$
+and larger ones occur with total multiplicity $O(\log N/\log\log N)$.
+Thus using $R=N$ and successive doublings in the Fourier bound costs
+$O_{\phi,\beta,B,u,v}(L_N^{-1/2+o(1)})$ in total. For $|h|>N^2$
+even the trivial bound $|\widehat P_Q(h)|\ll_{\phi,\beta}
+(1+|h|/N)^{-4}$ suffices. Density of trigonometric polynomials
+proves \eqref{weak}, since the varying product measures are dominated
+by $\mu\otimes\nu$.
+
+Apply \eqref{weak} with $F=|H|^2$. By positivity the integral with
+$P_Q$ is $O_{B'}(\beta^2)$ using the full image measure. Divide by
+$b_Q$ and take the limsup to get $O_{B',\phi}(\beta)$. Let $\beta$
+decrease to zero.
+\end{proof}
+
+\section{Why the direction matters}
+
+\begin{proof}[Proof of Theorem~\ref{stationary}]
+Write $x,y,z$ for the three readings at fixed indices and use the
+same letters for the corresponding functions of the individual
+paths. We will evaluate their product in two orders.
+
+First consider $\E[x(y-P_Ny)z]$. On the $X,Y$ pair space let $w$
+be the density of its actual law with respect to the product law.
+It is invariant almost surely by stationarity. For $M>0$ the function
+\[
+       b=\ind_{\{w\le M\}}w\,\E[z\mid X,Y]
+\]
+on the product space, taken zero when $w=0$, satisfies \eqref{cap}
+there with constant $\sqrt M C$. Indeed for the squared norm of any
+finite sum of translates one uses $\ind_{\{w\le M\}}w^2\le Mw$,
+then conditional Jensen, as conditioning on the two full paths
+commutes with the shift. In particular its spectral measure obeys
+\eqref{inv}. Project $b$ onto the closed tensor product of the
+cyclic subspaces of $x$ and $y$, formed using all integer translates
+in each separate process. This space reduces the simultaneous shift.
+Its spectral model is $L^2(\mu_x\otimes\mu_y)$, with $x\otimes y$
+represented by one and simultaneous shift by multiplication by
+$e(s+t)$. Thus the representative $H$ of that projection has
+addition image of $|H|^2(\mu_x\otimes\mu_y)$ dominated by the spectrum
+of $b$. By Lemma~\ref{in} the inner product of $b$ with
+$x\otimes(y-P_Ny)$ tends to zero. This treats the set $w\le M$
+of the original expectation. The remainder is at most
+$\PP_{XY}(w>M)^{1/2}$ in modulus, by boundedness of $x,z$ and
+$\|y-P_Ny\|_2\le1$ under the unchanged marginal. Now let $M$ increase.
+
+For $\E[x(P_Ny)z]$ instead use the density $w'$ on the $X,Z$
+pair space. The squared norm in the original joint law of the
+projection of $\ind_{\{w'\le M\}}xz$ onto frequencies in $E_N(\mu_y)$
+is at most
+\[
+                  M(\mu_x*\mu_z)(E_N(\mu_y)).
+\]
+Indeed for every linear combination of translates the squared norm
+is bounded by $M$ times that for $x\otimes z$ under the product law.
+Spectral domination follows by approximation of square roots of
+continuous nonnegative functions by trigonometric polynomials.
+Lemma~\ref{out} makes this bound tend to zero. By orthogonality
+this projection suffices when pairing with $P_Ny$. The remainder
+again costs at most $\PP_{XZ}(w'>M)^{1/2}$. This proves the theorem.
+\end{proof}
+
+\section{A quantitative test on finite blocks}
+
+The finite statements admit a rate in the block length. Put
+$H(b)=\log\log\log b$ for $b$ sufficiently large. All logarithms are natural.
+
+\begin{lemma}\label{block}
+Let $X,Y,Z$ be random sign words of length $N\ge b$, jointly invariant
+under simultaneous cyclic rotation. Suppose each word is admissible
+with constant $C$ almost surely. If $|\E X_0Y_0Z_0|\ge\epsilon>0$,
+then
+\[
+              \max(I_b(X;Y), I_b(X;Z))\ge c_\epsilon H(b)
+\]
+for $b$ sufficiently large in terms of $C,\epsilon$. Here the
+mutual informations refer to the first $b$ sites in each input.
+\end{lemma}
+
+\begin{proof}
+Use the spectral probabilities $\mu,\nu,\sigma$ of $X_0,Y_0,Z_0$
+on the cyclic grid of mesh $1/N$. For each $\omega$ among them
+we have
+\[
+       \int\left|\sum_{i<l}e(idt)\right|^2d\omega(t)\le4C^2d
+                          \qquad(dl\le b).
+\]
+This follows by cutting at the seam. For $1\le N_0\le b$ we have
+$\omega(I)\ll_C1/\sqrt{N_0}$ on intervals of length $1/N_0$, by
+approximating the centre as above and using a geometric sum of
+length $\lfloor\sqrt{N_0}/24\rfloor$. Small $N_0$ are trivial. We also have
+\[
+     \omega\{t:\exists 1\le d<\rho U,\ \dist{dt}<\rho/U\}
+                       \ll C^2\rho^4
+                \qquad (U\le\sqrt b,\ 0<\rho<1/16).
+\]
+Indeed take $l=\lfloor U/(8\rho)\rfloor$ and sum over $d$,
+with $U\ge1$. Thus the restricted fourth moment lemma of
+\cite[Sections 3--4]{ret} applies to $\mu$ at any large cutoff
+$N_0\le b$ with constants independent of $b$. In that proof one
+uses just the two displayed types of estimates through resolution
+$1/N_0$ and the inverse theorem of Shmerkin.
+
+Fix a small constant $\eta>0$ in terms of $\epsilon$, and let
+$\gamma>0$ be its fourth moment saving for $\mu$. Use scales
+$Q_j=2^{R^j}$ for a sufficiently large fixed integer $R$, keeping
+the $j$ with
+\[
+         (\log b)^{1/3}\le R^j\le(\log b)^{2/3}.
+\]
+Their number $L$ is comparable to $\log\log b$. Write $N_j=Q_j^2$
+and take $0<\alpha<\min(\gamma,1/4)$ with $1/R<\alpha/10$.
+For each $j$ form a symmetric union $E_j$ of all cells of size
+$1/N_j$ whose $\nu$-mass exceeds $N_j^{-1/2-\alpha}$ and their
+reflections. There are at most $2N_j^{1/2+\alpha}$ intervals.
+When including reflected endpoints, use the reflected half-open
+convention. Let $E$ consist of the points in at least $L/2$ of the $E_j$. Decompose
+$Y_0=y_{\rm heavy}+y_{\rm light}$ by spectral projection onto
+$E$ and its complement, respectively. Both projections are functions
+of $Y$, with norms at most one. Write $\nu'$ for the spectral measure of
+$y_{\rm light}$. Its restriction to $E_j^c$ gives each grid cell
+at scale $N_j$ at most $N_j^{-1/2-\alpha}$.
+
+\paragraph{A small set at many resolutions.}
+We construct a set $A$ with
+\begin{equation}\label{sep}
+           \sigma(A)\ll_C L^{-1/4},\qquad
+           (\mu*\nu')(A^c)\ll_C L^{-3/4}.
+\end{equation}
+Put $\beta=L^{-1/4}$, $P_j=P_{Q_j}$ from Lemma~\ref{in} and
+$m_j$ its mean. Then $c\beta\le m_j\ll\beta$, $0\le P_j\le1$
+and $\int P_j\,d\sigma\ll_C\beta^2$ by taking geometric sums
+of length $\lfloor Q_j/(24\beta)\rfloor$. The tested spans are
+less than $b$ for large $b$.
+
+Write $\lambda=\mu*\nu'$. For each $j$ let $\lambda_j=\mu*\omega$ for any
+$0\le\omega\le \nu'|_{E_j^c}$. Uniformly over these choices,
+\begin{equation}\label{fast}
+ \left|\int e(ht)(P_j(t)-m_j)\,d\lambda_j(t)\right|
+                  \le Q_j^{-\alpha/2}
+                      \qquad (|h|\le N_j).
+\end{equation}
+Indeed in the proof of \eqref{weak} replace $L_{N_j}$ by
+$N_j^\alpha$ and bound both sums of squares up to $2N_j$
+using the cell estimates at $N_j$. Through $2^{i+1}N_j$ we can
+multiply these bounds by $O(2^i)$, still using the same cells.
+The Cauchy--Schwarz cost through that range is therefore
+$O_C(2^i Q_j^{1-\alpha})$, also after either shift by $h$ using
+the next doubling. Up to frequency $N_j^2$ the divisor bound is
+$Q_j^{o(1)}$. The constants in the bump decay bound grow at
+most polynomially in $1/\beta$, also $Q_j^{o(1)}$ uniformly.
+Summing with the factor $Q_j^{-1}(1+|n|/N_j)^{-4}$ and treating
+the tail trivially proves \eqref{fast}.
+
+For $i<j$, the Fourier series of $P_i-m_i$ has absolute sum
+$O_\phi(Q_i^2)$, by summing the rescaled bump bounds individually.
+The tail beyond $N_j$ has absolute sum
+$O_\phi(Q_i^2(\beta N_j/N_i)^{-3})$ by fourth-order decay.
+Since $Q_i\le Q_j^{1/R}$, \eqref{fast} gives
+\[
+       \left|\int(P_i-m_i)(P_j-m_j)\,d\lambda_j\right|
+                               =o(L^{-3}).
+\]
+For the diagonal the corresponding second moments cost $O(\beta)$ each
+since $P_j^2\le P_j$ and by \eqref{fast} at zero. Hence
+\[
+ \iint\left|\sum_{j:\,y\notin E_j}
+          (P_j(x+y)-m_j)\right|^2\,d\mu(x)d\nu'(y)\ll L\beta.
+\]
+For the mixed terms $i<j$ use $\omega=\nu'|_{E_i^c\cap E_j^c}$.
+Take $A=\{\sum_jP_j\ge cL\beta/4\}$. For $\nu'$-almost every $y$,
+at least half the indices occur in the displayed sum. If $x+y\notin A$
+the absolute value inside it is at least $cL\beta/4$ by nonnegativity.
+Thus $\lambda(A^c)\ll 1/(L\beta)$ and Markov under
+$\sigma$ gives $\sigma(A)\ll_C\beta$, proving \eqref{sep}.
+
+\paragraph{Localizing the tests.}
+Put $r=\lfloor b/5\rfloor$. For any stationary observable $V$ write
+\[
+             \mathcal F_r V(t)=r^{-1/2}\sum_{i<r}
+                         V\circ T^i\, e(-it).
+\]
+In each realization its squared norm on the circle is the average
+of the first $r$ squared values. Its expected square at $t$ is
+$K_r*\mu_V(t)$ where $K_r$ is the Fej\'er kernel of order $r$.
+Inner products are preserved after integration over $t$ and sampling.
+
+We use two elementary consequences. First,
+\begin{equation}\label{smear}
+        (K_r*\sigma)(A)\ll_C L^{-1/4},\qquad
+        (K_r*\lambda)(A^c)\ll_C L^{-3/4}.
+\end{equation}
+Indeed the density $K_r$ has mass $O(r^{-1/2})$ beyond distance
+$r^{-1/2}$. All bump sums have Lipschitz constants $b^{o(1)}$.
+Changing the argument by at most $r^{-1/2}$ therefore costs
+$o(L\beta)$ in their sum, and the proof of \eqref{sep} works
+with either threshold $cL\beta/8$ or $3cL\beta/8$.
+
+Second, spectral projections onto sets with $b^{o(1)}$ boundary
+points can be replaced on an input by functions of the window of
+radius $r$, with $L^2$ error $O(b^{-1/10})$. Use the multiplier
+$K_r*\ind_F$ in place of $\ind_F$. Outside the $r^{-1/2}$
+neighbourhoods of the endpoints the pointwise error is
+$O(r^{-1/2})$, while their mass is $O_C(b^{-1/4+o(1)})$ by the
+arc bound. This applies to $E$. It applies also to the restricted
+measures $\mu_j$ of $\mu$ losing at most $\eta$ and satisfying
+the fourth moment estimate at $2N_j$. Indeed the proof of the
+restricted estimate in \cite[Section 4]{ret} takes a restriction
+by counting hits of sets
+\[
+    \{t:\exists\,1\le d<\rho 2^{s/2},\
+                           \dist{dt}<\rho 2^{-s/2}\}
+\]
+up through $s\le\log_2(2N_j)$. Their combined number of endpoints
+is $O(N_j)$, uniformly $b^{o(1)}$.
+
+\paragraph{Two uses of the pair density.}
+Write $M=L^{1/4}$ and let $t_1,t_2$ be the probabilities under the
+actual laws of the $b$-blocks of $X,Y$ and $X,Z$, respectively,
+that their densities relative to the corresponding product laws
+exceed $M$. Take blocks beginning at $-r$, which contain every
+local window above used at the first $r$ times. On the complementary
+event an expected nonnegative function of the two blocks costs
+at most $M$ times its expectation under independence. The latter
+may be calculated with the full independent processes.
+
+Pair $\mathcal F_r(X_0 y_{\rm light})$ with $\mathcal F_r Z_0$.
+On $A$ the contribution is bounded by $\sqrt{(K_r*\sigma)(A)}$
+since $|X_0|=1$ and $\|y_{\rm light}\|_2\le1$. On $A^c$ the
+part where the first density exceeds $M$ has modulus at most
+$\sqrt{t_1}$ by Cauchy--Schwarz, since the second transform
+has squared norm one in every sample. For the rest replace
+$y_{\rm light}$ by its local approximation and use the first
+density bound. Under independence the true product has spectrum
+$\lambda$ and the same approximation error applies. Thus
+\[
+     |\E X_0 y_{\rm light} Z_0|
+     \le \sqrt{t_1}+\sqrt{(K_r*\sigma)(A)}
+          +\sqrt{M(K_r*\lambda)(A^c)}
+          +O((1+\sqrt M)b^{-1/10})
+     \le \sqrt{t_1}+o(1).
+\]
+
+For the heavy part let $E_j^+$ be the $r^{-1/2}$ neighbourhood
+of $E_j$ and let $F$ be the set of points belonging to at least
+$L/2$ of the $E_j^+$. Then $(K_r*\mu_{y_{\rm heavy}})(F^c)
+\ll r^{-1/2}$. Under the independent law,
+\[
+               (K_r*(\mu_j*\sigma))(E_j^+)
+                    \ll_{C,\eta} N_j^{(\alpha-\gamma)/2}+r^{-1/2}.
+\]
+Indeed the sum of fourth powers of the coefficients of $\sigma$
+through $2N_j$ is bounded by its second moment sum, $O_C(\sqrt{N_j})$.
+As in Lemma~\ref{out}, the cell square sum for $\mu_j*\sigma$ is
+$O_{C,\eta}(N_j^{-1/2-\gamma})$. The enlarged set, even with one
+further enlargement by $r^{-1/2}$, meets $O(N_j^{1/2+\alpha})$
+cells. Cauchy--Schwarz and the Fej\'er tail give the bound.
+
+For each $j$ measure the norm of $\mathcal F_r(X_0Z_0)$
+on $E_j^+$ over the joint space of samples and frequencies. The
+part with second density above $M$ costs at most $\sqrt{t_2}$
+in norm since the product is sign-valued. On the rest replace
+$X_0$ by its spectral projection with spectrum $\mu_j$, losing
+at most $\sqrt\eta$ in norm since $|Z_0|=1$. Replace that projection
+by its local approximation and use the second density bound. As
+in the light estimate the total approximation cost is
+$O((1+\sqrt M)b^{-1/10})$. The remaining bound is the square
+root of $M$ times the preceding independent mass, hence $o(1)$,
+uniformly in $j$. Thus
+\[
+   \|\ind_F\mathcal F_r(X_0Z_0)\|_2^2\le
+   \frac2L\sum_j \|\ind_{E_j^+}\mathcal F_r(X_0Z_0)\|_2^2
+       \le 2(\sqrt{t_2}+\sqrt\eta+o(1))^2 .
+\]
+Pairing against $\mathcal F_r y_{\rm heavy}$ and using its negligible
+mass off $F$ proves
+$|\E X_0 y_{\rm heavy} Z_0|\le\sqrt2(\sqrt{t_2}+\sqrt\eta)+o(1)$.
+Take $\eta=\epsilon^2/100$. The two estimates force
+$\max(t_1,t_2)\ge\epsilon^2/100$ for large $b$. A density $w$ has
+$\int w\log w\ge t\log M-1/e$ if mass $t$ lies above $M$,
+using $u\log u\ge-1/e$. Since $\log L=H(b)+O_{C,\epsilon}(1)$
+this completes the proof.
+\end{proof}
+
+\section{Application to one relative offset}
+
+For Theorem~\ref{three} use Lemma~\ref{block} with a common uniform
+cyclic rotation of the three words. Thus for all large $b$ and
+all $N\ge b$ the lower bound on the second largest mutual
+information is at least $c_\epsilon H(b)$.
+
+For Theorem~\ref{pair}, suppose a proportion at least $\delta$
+of offsets have a competitor as in the theorem with at least one
+of the two mutual informations at most $c_\epsilon H(b)/2$.
+Keep a set $E_0$ of proportion at least $\delta/2$ where the
+same one is small, say the one with $x$. Select a competitor
+for each such offset and reverse its overall sign as needed
+to make the correlation positive. Take the uniform law on
+$E_0$ followed by a common uniform cyclic rotation. Each rotated
+input has a law independent of the chosen offset, and the joint
+input law is dominated by $2/\delta$ times the product law since
+without restriction to $E_0$ the two rotations are independent.
+Hence their block mutual information is at most $\log(2/\delta)$.
+The mutual information of the first input with the competitor is
+at most its average over offsets by the chain rule, since the
+first input is independent of the offset. It therefore remains at
+most $c_\epsilon H(b)/2$. Rotating the second input at the seam
+may cost a factor two in the discrepancy bound, so use Lemma~\ref{block}
+with constant $2C$ throughout. This contradicts the lemma for large
+$b$. It proves Theorem~\ref{pair} with $K=c_\epsilon H(b)/2$,
+and all $N\ge b$. Since the only cost of the offset restriction was
+$\log(2/\delta)$, we can take
+$\delta=(\log\log b)^{-c_\epsilon/4}$ in this proof and decrease
+the constant in the quantitative statement.
+
+\paragraph{What remains.}
+Large mutual information can come from the choice of phase alone.
+The theorem gives a necessary condition for a competing word and
+does not exclude such a competitor in general. The accompanying
+\texttt{Pairs.lean} checks finite estimates for the frequency
+partition, the multiscale variance, both uses of the information
+bound and the final contradiction. The spectral estimates,
+inverse theorem and passage to two rotated words are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{ret} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/checkpoints/Returns.pdf}{How often can a long sign block have a near copy?}
+\bibitem{triple} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/advances/Triple.pdf}{Three copies at independent offsets}.
+\bibitem{sh} Pablo Shmerkin,
+\href{https://arxiv.org/abs/1907.07121}{$L^q$ dimensions of self-similar measures, and applications: a survey}, Theorem 2.2.
+\end{thebibliography}
+\end{document}

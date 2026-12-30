@@ -1,0 +1,139 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={How long can the large score persist?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Persistence of a large score]{How long can the large score persist?}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+A bound of order $t$ on the mean square of every $t$-term sum
+gives a useful maximal estimate with a loss of two logarithms.
+We give periodic examples with unit sign increments showing
+that these two logarithms are necessary for that inference,
+even with a square-root bound on the full range of the walk.
+We use a single row. Simultaneous constraints from other steps
+are outside the example.
+\end{abstract}
+\maketitle
+
+For signs $x_i$, $i\in\Z$, write
+\[
+             S(a,l)=\sum_{i=0}^{l-1}x_{a+i}.
+\]
+The parameter $D$ represents a large step in a progression argument.
+Here only the readings on one row are modelled, so consecutive indices
+are one reading apart. We take the starting index $a$ uniformly modulo
+the period, with no other randomness.
+
+\begin{theorem}
+There are arbitrarily large integers $D$ and periodic signs of period
+$2D$ with the following properties, with absolute implied constants.
+\begin{enumerate}
+\item $|S(a,l)|\le3\sqrt D$ for every start and length, and
+$\E_a |S(a,t)|^2\ll t$ for every integer $t\ge1$.
+\item For each fixed $\epsilon>0$ and sufficiently large such $D$,
+for every integer $l\in[D,1.1D]$ there are at least $D/10$ starts
+with $S(a,l)>(2-\epsilon)\sqrt D$.
+\item There exists $H\asymp D/(\log D)^2$ such that for every
+$a,l$ there is a $0\le j<H$ with $S(a+j,l)\le1$, and another
+such $j$ with $S(a+j,l)\ge-1$.
+\item $\E_a\max_{0\le j\le H}|S(a,j)|^2\gg H(\log H)^2$.
+\end{enumerate}
+\end{theorem}
+
+Thus one cannot infer a longer interval of uniformly large scores
+from a second moment estimate for each length, bounded range and
+many large initial scores. The assertion concerns these inputs
+alone. The signs have no uniform bound on their arithmetic progression
+sums at arbitrary steps. At their period even a single residue
+gives arbitrarily large scores.
+
+\begin{proof}
+Let $H$ tend to infinity through multiples of four. Use natural
+logarithms. Set $m=\lceil(\log H)^2\rceil$, $D=mH$,
+$R=32\sqrt H$ and $L=\log(1+H/(2R))\sim(\log H)/2$. Define the
+$H$-periodic profile
+\[
+        P(a)=L^{-1}\log(1+r(a)/R),\qquad r(a)=\operatorname{dist}(a,H\Z).
+\]
+Let $B$ be a continuous $2D$-periodic piecewise linear function,
+equal to zero on $[0,D]$, equal to $2\sqrt D$ on $[5D/4,7D/4]$,
+and linear on the remaining two intervals per period.
+Use $Y(a)=B(a)P(a)$.
+
+Since the profile takes values in $[0,1]$, the Lipschitz constant
+of $Y$ is at most
+\[
+            8/\sqrt D+2\sqrt D/(RL)\longrightarrow1/8.
+\]
+At integer $a$ round $Y(a)$ to the nearest integer of parity $a$,
+taking the lower in a tie, to obtain $Z(a)$. This is $2D$-periodic.
+Successive differences are odd integers of modulus less than three,
+so $x_a=Z(a+1)-Z(a)$ is a sign. We have
+$S(a,l)=Z(a+l)-Z(a)$ and $-1\le Z(a)\le2\sqrt D+1$.
+At multiples of $H$, $Z(a)=0$. During $H$ consecutive advances
+the right endpoint hits a multiple of $H$, giving score at most
+one. The left endpoint also hits a multiple, giving score at
+least minus one.
+
+On the plateau $[5D/4,7D/4]$, outside $r(a)<H/8$, we have
+$P(a)\ge1-(\log4)/L$. Thus $Z(a)\ge(2-o(1))\sqrt D$
+at a fixed positive fraction of all sites. From each such site
+a forward move by less than $H$ reaches zero. This proves the
+assertion for the maximal second moment.
+
+Taking $l=D$ and $a\in[D/3,D/2]$ with
+$r(a)\ge H/8$ gives $S(a,D)\ge(2-o(1))\sqrt D$ on at least
+$D/10$ sites. In fact, for every $l\in[D,1.1D]$ the same
+argument works on the sites in $[D/3,D/2]$ satisfying
+$r(a+l)\ge H/8$. These sets can depend on $l$.
+
+For each fixed $t$, the change of $B$ contributes
+$O(\min(D,t^2/D))=O(t)$ to the mean square of the change of $Y$.
+The change of the logarithm in $P$ has modulus at most
+\[
+  \log\left(1+\frac{t}{R+\min(r(a),r(a+t))}\right).
+\]
+Bounding the square of this maximum by the sum of two squares,
+and using uniformity of both endpoints modulo $H$, gives mean
+square of the logarithmic change at most
+\[
+   \frac4H\sum_{j\ge0}\log^2(1+t/(R+j))
+    \le \frac4H\int_0^\infty\log^2(1+t/u)\,du\ll t/H .
+\]
+Indeed $R\ge1$, the summand decreases, and the integral at $t=1$
+converges at both ends. Thus the profile contributes
+$O(Dt/(HL^2))=O(t)$ to the mean square of the change of $Y$.
+Rounding adds a bounded error in the $L^2$ norm. This proves the
+remaining assertion.
+\end{proof}
+\paragraph{Verification.}
+The file \texttt{Spans.lean} checks five finite statements covering
+the parity rounding, a visit to the trough, telescoping and the
+product estimate. The logarithmic integral and asymptotic comparisons
+remain written arguments.
+\end{document}

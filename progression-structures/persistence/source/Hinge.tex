@@ -1,0 +1,327 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Two consecutive run lengths and one choice per cycle}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Two consecutive run lengths]{Two consecutive run lengths and one choice per cycle}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{abstract}
+In a signing with square-root bounds on ordinary progressions,
+a change of one in the starting site must often change the score
+by order $\sqrt d$. The two scores have the same step $d$ and
+length. At some fixed bounded distance between the starts, we also force large scores of opposite signs. We show how to accumulate these differences using only
+two consecutive step sizes, alternating runs of lengths $q$ and
+$q+1$ in a prescribed format. There is just one binary choice per
+four runs. A common $q$ of order $D$ suffices at a positive fraction
+of the steps of order $D$. A plan of $k$ cycles can gain at least
+$cj\sqrt D$ on every prefix of $j$ cycles. We also give an
+unconditional square-root gain in the number of cycles. The
+remaining freedom to change step is essential to the proofs.
+\end{abstract}
+\maketitle
+
+\section{The scores}
+
+Let $x$ be a signing of the nonnegative integers. Write
+\[
+ S_d(a,q)=\sum_{0\le i<q} x_{a+id},\qquad
+ D_x(d)=\sup_{a\ge0,\ q\ge1}|S_d(a,q)|.
+\]
+Given $d\ge1$ put $e=d+1$. Count the sign at the departure
+of each jump. Write a superscript for the number of consecutive jumps of a given size.
+A cycle consists of either of the two lists
+\[
+             A=d^q e^q d^{q+1} e^{q+1},\qquad
+             B=d^{q+1} e^q d^q e^{q+1}.
+\]
+The two lists have $4q+2$ readings each and end at the same
+physical distance $P=(2q+1)(2d+1)$ from the start.
+Only $q$ consecutive readings differ between the lists, each by one site. In fact, for scores starting at $a$, putting
+$b=a+qd+d$ gives
+\begin{equation}\label{swap}
+                 A(a)-B(a)=S_e(b+1,q)-S_e(b,q).
+\end{equation}
+The first $q+1$ departure sites coincide, from $a$ through
+$a+qd$. The next $q$ start at $b+1$ in $A$ and $b$ in $B$
+and are $e$ apart in both. The remaining sites agree.
+
+A plan for $k$ cycles is a binary word $w$ of length $k$.
+Write $W(a,d,q,w)$ for the sum along the concatenated lists and
+$R(d,q,k)$ for the supremum of its absolute value over $a,w$.
+All densities of starts below are upper natural densities.
+We first state the result under the cap
+\begin{equation}\label{cap}
+                  D_x(h)\le C\sqrt h\qquad(h\ge1)
+\end{equation}
+for fixed $C\ge1$.
+
+\begin{theorem}\label{main}
+There is a constant $c>0$ depending only on $C$ with the following
+property. For every sufficiently large integer $D$ put
+$m=\lfloor D/2\rfloor$. The following works with $q=m$. More
+generally, given any integer $u\ge1$ it works with one common choice of
+$q\in\{u,u+m\}$.
+
+There are at least $cD$ steps $cD\le d<D$ for which
+\begin{enumerate}
+\item The ordinary difference $S_{d+1}(b+1,q)-S_{d+1}(b,q)$ is
+at least $c\sqrt D$ on a fraction at least $c$ of starts $b$, and
+at most $-c\sqrt D$ on another such set.
+\item For each $k\ge1$ and either orientation $\sigma=\pm1$,
+a fraction at least $c$ of starts $a$ admit a plan $w$ with
+\[
+      \sigma W(a,d,q,w_{[0,j)})\ge c j\sqrt D
+                                     \qquad(1\le j\le k).
+\]
+The plan chooses at each cycle the list with larger directed
+score. It may depend on $x,a,d,q,\sigma$.
+\end{enumerate}
+For fixed $k,\sigma$, at a fraction at least $c$ of starts the
+second assertion holds simultaneously at $cD$ of the steps,
+allowing a separate plan at each.
+\end{theorem}
+
+For $q=m$ the span of $k$ cycles is at most $4kD^2$.
+Allowing $u$ arbitrarily large shows that the relative difference
+in run lengths can be made arbitrarily small. The earlier
+switching result \cite{switch} uses equal physical widths with
+no binary choices but gives no bound on the first successful
+width. Here we control the widths and permit one choice per
+cycle. For ordinary progressions, \cite{wings} gives repeated
+two-point gains by moving the start by $d$ at a time. The first
+part of Theorem~\ref{main} compares starts one site apart.
+
+\begin{theorem}\label{uncond}
+For every signing $x$ there is $c_x>0$ such that, for each
+$k\ge1$,
+\[
+            \limsup_{d\to\infty}
+              \sup_{q\ge1}\frac{R(d,q,k)}{\sqrt d}
+                         \ge c_x\sqrt k .
+\]
+If every $D_x(d)$ is finite, for every cutoff $d_0$ and all
+sufficiently large $D$ depending on $x,d_0$, one has with
+$m=\lfloor D/2\rfloor$
+\[
+       \sum_{d_0\le d<D}R(d,m,k)\min(R(d,m,k),D_x(d+1))
+                              \ge c_x k D^2
+\]
+simultaneously for all $k\ge1$.
+\end{theorem}
+
+\section{An exact contrast between adjacent sites}
+
+Use a translation invariant mean $\E$ on finite-window functions
+of the starting site $a$, obtained by passing to a single
+subsequence of prefix lengths along which every finite word has
+a frequency. This exists by diagonal selection. Translation
+invariance follows by discarding the ends and applies to every
+fixed finite set of sites, however large.
+
+Set $y_a=x_{a+1}-x_a$, $\rho=\E y_a^2$, and write
+$Q_e(a,l)=\sum_{i<l} y_{a+ie}$. If every constant run has length
+at most $H$, each $H+1$ consecutive sites include a change, so
+$\rho\ge4/H$. This applies with $H=\lfloor C\rfloor$ under
+\eqref{cap}.
+
+\begin{lemma}\label{triangle}
+For $m=\lfloor D/2\rfloor$ and $\rho>0$, all sufficiently large
+$D$ satisfy
+\[
+                \sum_{2\le e\le D}\E Q_e(a,m)^2
+                                  \ge \rho D^2/32.
+\]
+\end{lemma}
+\begin{proof}
+Let $U,V$ be independent and uniform on $0,\ldots,D-1$ and
+$e=|U-V|$. Include the value zero temporarily. For $1\le h<m$,
+\[
+  \E_{U,V}\E[y_a y_{a+he}]
+           =D^{-2}\E\left(\sum_{i<D} y_{a+hi}\right)^2\ge0
+\]
+by translation invariance and symmetry of the autocorrelation.
+Thus $\E_{U,V}\E Q_e(a,m)^2\ge m\rho$. Removing the diagonal
+$U=V$ costs $m^2\rho/D$. Removing $e=1$ costs at most $8/D$
+by telescoping. Every remaining step has probability at most
+$2/D$, proving the claim.
+\end{proof}
+
+For any $u\ge1$,
+\[
+            Q_e(a,m)=Q_e(a,m+u)-Q_e(a+me,u).
+\]
+By the square inequality and translation invariance one of the
+two lengths $q=u,u+m$ satisfies the lemma's lower bound with
+$32$ replaced by $128$. This works with $q=m$ as well.
+
+\section{From contrast to gains}
+
+Under \eqref{cap} we have $|Q_e(a,q)|\le2C\sqrt D$ for $e\le D$.
+Consequently at least $c_1D$ steps $2\le e\le D$ have
+$\E Q_e(a,q)^2\ge c_1D$ for some $c_1=c_1(C)>0$.
+Discarding the smallest steps still leaves $\gg_C D$ choices
+with $d=e-1\gg_C D$. Then
+\[
+                    \E|Q_e(a,q)|\ge c_2\sqrt D .
+\]
+The contrast has mean zero, so each of its positive and negative
+parts has half this mean. Their upper bounds give the required
+proportions in the first assertion of Theorem~\ref{main}.
+
+For a fixed retained step and orientation put
+$F(a)=\max(\sigma A(a),\sigma B(a))$. Each list has mean zero
+by $\E x_a=0$, a consequence of the cap at step one. Hence by
+\eqref{swap}
+\[
+  \E F(a)=\tfrac12\E|Q_e(a,q)|\ge c_2\sqrt D/2,\qquad
+                      |F(a)|\le4C\sqrt D.
+\]
+Call a start good if all its first $k$ partial sums of
+$F(a+iP)$ exceed or equal their lengths times $c_2\sqrt D/4$.
+A fraction at least $c_2/(16C)$ of starts is good. Indeed
+subtract $c_2\sqrt D/4$ from $F$ and scan $N$ terms along a
+row of step $P$. At a bad start skip a witnessing segment of
+length at most $k$ whose sum is negative. At a good start
+charge at most $4C\sqrt D$ and advance by one. Allow $k$ final
+terms at this same cost. Average over starts and divide by $N$,
+then let $N$ increase. This proves the claim.
+The maxima at the successive cycles are attained simultaneously
+since the two lists have the same endpoints. Averaging the
+number of successful steps over starts gives the simultaneous
+assertion, decreasing the constant. In particular one common
+plan and one common start then work for at least $cD/2^k$ of the
+steps, by counting the possible plans. All proportions just proved
+hold on the same subsequence of prefix lengths.
+\qed
+
+\paragraph{Without a cap.}
+For $d=e-1$ and any $q,k$ put $R=R(d,q,k)$. Two plans differing
+only at the first cycle give $|Q_e(a,q)|\le 2R$ for all sufficiently
+late starts, by \eqref{swap}. The oscillation between the largest
+and smallest plan sums at an origin is the sum of the $k$
+absolute contrasts, again by the common endpoints. Therefore
+\[
+      k\E|Q_e(a,q)|\le 2R,\qquad
+      k\E Q_e(a,q)^2\le4R\min(R,D_x(e)).
+\]
+If constant runs are unbounded the first assertion of
+Theorem~\ref{uncond} holds by taking a long constant segment.
+Otherwise $\rho>0$. If at some fixed step the contrast is
+unbounded over all starts and lengths, it is unbounded at
+every multiple by splitting into progressions, even after
+discarding finitely many starts. The first assertion follows
+from \eqref{swap} by taking the multiple as $e$.
+In all other cases removing any fixed initial steps costs
+$O_{x,d_0}(1)$ in Lemma~\ref{triangle}. Summing the last
+inequality with $q=m$ proves the asserted product bound when
+every individual discrepancy is finite, and in general gives
+$\sum_{d_0\le d<D}R(d,m,k)^2\gg_x k D^2$. As $\sum_{d<D}d\le
+D^2/2$, this proves the limsup statement too.
+
+\section{When the two unaltered scores have opposite signs}
+
+A large difference does not require a change of sign. There is
+a way to force that change too, if the distance between the starts
+can be any fixed integer through a bound depending only on $C$.
+
+\begin{theorem}\label{opp}
+Under \eqref{cap} one can fix $1\le h< H=\lceil 2C^2\rceil$
+and constants $c,\delta>0$ depending only on $C$ so that for
+all sufficiently large $D$ and \emph{every} integer $q$ with
+$\delta D/2\le q\le\delta D$ there are at least $cD$ steps
+$cD\le e\le D$ for which a fraction at least $c$ of starts satisfy
+\[
+                S_e(a,q) S_e(a+h,q)\le -cD .
+\]
+In particular both ordinary scores have modulus $\gg_C\sqrt D$.
+The value of $h$ can depend on the signing and is fixed across
+all these scales.
+\end{theorem}
+\begin{proof}
+Put $r(h)=\E x_a x_{a+h}$. Expanding the square of the length-$H$
+sum at step one gives
+\[
+               H+2\sum_{h=1}^{H-1}(H-h)r(h)\le C^2 .
+\]
+Choose $h$ with $r(h)\le-\gamma$ where $\gamma=1/(2H)$.
+Using the independent $U,V$ above, for any $1\le j<q$,
+\[
+ \left|\E_{U,V}\E x_a x_{a+h+j(U-V)}\right|
+   =D^{-2}\left|\E
+       \left(\sum_{i<D}x_{a+ji}\right)
+       \left(\sum_{i<D}x_{a+h+ji}\right)\right|
+      \le C^2 j/D^2 .
+\]
+At negative offsets the mean denotes the value after translating
+both sites forward by a fixed amount. The two orientations of
+each pair of distinct indices in the two length-$q$ sums account
+for both signs of $U-V$. With $e=|U-V|$ this proves
+\[
+ \E_{U,V}\E S_e(a,q)S_e(a+h,q)
+                         \le q r(h)+C^2 q^3/D^2 .
+\]
+Remove the diagonal $U=V$, which contributes $q^2 r(h)/D$.
+For $\delta\le1/4$ with $C^2\delta^2\le\gamma/4$, the remaining
+weighted sum is at most $-\gamma q/2$. Each step has weight at
+most $2/D$ and the product lies in $[-C^2 e,C^2e]$ at a nonzero
+step. Thus a positive fraction of the steps have mean product
+at most $-\gamma q/4$, and these have $e\gg_C D$. On each such
+step a positive fraction of starts give product at most
+$-\gamma q/8$ by the same bound, proving the theorem.
+\end{proof}
+
+\section{Why the list of choices matters}
+
+A periodic plan repeated $j$ times can be read in columns.
+If the period has $t$ cycles, it gives $(4q+2)t$ progressions
+of step $tP$ and length $j$. Thus \eqref{cap} bounds the score by
+\[
+                       C(4q+2)t\sqrt{tP}.
+\]
+A plan with the prefix guarantee through $k\ge2t$ cycles must
+therefore have $k\ll_C q^{3/2}t^{3/2}$ if it agrees throughout
+with a period-$t$ list, by using the first $t\lfloor k/t\rfloor$
+cycles. This obstruction applies even though the two lists have
+the same endpoints and differ by one-site changes on a single
+block of readings. We have no reduction that keeps the full
+linear gain on an ordinary progression.
+
+\paragraph{Formal checks.}
+The file \texttt{Hinge.lean} checks the exact list identity, the
+triangular estimate given its diagonal costs, the choice between
+two lengths, oscillation of the plan scores, the finite prefix scan
+and two bounds for the opposite scores. The limiting averages and the complete
+argument are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{switch} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/advances/Switch.pdf}{When two steps occupy the same interval}.
+\bibitem{wings} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/advances/Wings.pdf}{Changing the exact score on an intact progression}.
+\end{thebibliography}
+\end{document}

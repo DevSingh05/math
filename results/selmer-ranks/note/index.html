@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary rank functions from simultaneous Selmer groups · Dev Pratap Singh</title>
+<meta name="description" content="Fix a positive integer m. The paper constructs one elliptic curve for each subset of m labels and specifies the allowed primes. As one squarefree twist varies, differences of ordinary dual isogeny Selmer dimensions give exactly the rank fun"><link rel="canonical" href="https://devsingh05.github.io/math/results/selmer-ranks/note/">
+<meta property="og:title" content="Binary rank functions from simultaneous Selmer groups"><meta property="og:description" content="Fix a positive integer m. The paper constructs one elliptic curve for each subset of m labels and specifies the allowed primes. As one squarefree twist varies, differences of ordinary dual isogeny Selmer dimensions give exactly the rank fun">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/selmer-ranks/note/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a aria-current="page" href="../../../catalogue/index.html">Index</a><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="../../../about/index.html">About</a><a href="https://github.com/DevSingh05/math">GitHub</a></nav></header>
+<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 83</p><a href="../../../results/selmer-ranks/index.html">Overview</a><a href="../../../results/selmer-ranks/read/index.html">Read online</a><a href="../../../results/selmer-ranks/read/index.html#pdf">Paper (PDF)</a><a aria-current="page" href="../../../results/selmer-ranks/note/index.html">Research note</a><p>On this page</p><a href="#how-many-primes-does-a-twist-need">How many primes does a twist need?</a><a href="#a-sharp-class-group-bound">A sharp class group bound</a><a href="#when-the-extra-prime-is-necessary">When the extra prime is necessary</a><a href="#scope-and-reproducibility">Scope and reproducibility</a><a href="#acknowledgment">Acknowledgment</a></div></nav><div class="mast"><a href="../index.html">← 83 / Result overview</a></div><article class="reading"><div class="note-label">Note 83 · Paper</div><h1 id="binary-rank-functions-from-simultaneous-selmer-groups">Binary rank functions from simultaneous Selmer groups</h1>
+<details class="contents sections"><summary>Sections in this note</summary><ul><li><a href="#how-many-primes-does-a-twist-need">How many primes does a twist need?</a></li><li><a href="#a-sharp-class-group-bound">A sharp class group bound</a></li><li><a href="#when-the-extra-prime-is-necessary">When the extra prime is necessary</a></li><li><a href="#scope-and-reproducibility">Scope and reproducibility</a></li><li><a href="#acknowledgment">Acknowledgment</a></li></ul></details><p>Dev Pratap Singh · 30 December 2026 · Preprint</p>
+<p><a href="https://devsingh05.github.io/math/results/selmer-ranks/read/">Read online</a> · <a href="https://github.com/DevSingh05/math/blob/370ba1aa93caaeed29c91882f9f18db4709298cf/selmer-ranks/Selmer-Ranks.pdf">PDF</a> · <a href="https://github.com/DevSingh05/math/blob/370ba1aa93caaeed29c91882f9f18db4709298cf/selmer-ranks/Selmer-Ranks.tex">LaTeX</a></p>
+<h2 id="how-many-primes-does-a-twist-need">How many primes does a twist need?</h2>
+<p>Take a collection of subspaces over the two-element field. For each subset of the collection, record the dimension of its sum. Theorem 1 constructs a fixed family of elliptic curves, one per subset. A single squarefree twist realizes the entire list by differences of ordinary dual isogeny Selmer dimensions. Every twist from the specified prime sets gives a list of this form.</p>
+<p>Let B be the sum of the individual dimensions, and k the dimension of the sum of all the subspaces. The minimum number of prime factors in this family is exactly B if some linear functional is nonzero on every nonzero subspace in the list. Otherwise it is B + 1. The criterion can be evaluated from the list of dimensions alone.</p>
+<h2 id="a-sharp-class-group-bound">A sharp class group bound</h2>
+<p>For N prime factors, the <a href="https://arxiv.org/abs/1806.06250">Rédei formula</a> bounds the narrow 4-rank of the real quadratic field by N − 1. With the Selmer profile fixed, the sharp maximum in this family is N − 1 − (B − k) for every feasible positive N. For two identical subspaces of dimension k and N = 2k, this lowers the upper bound from 2k − 1 to k − 1.</p>
+<h2 id="when-the-extra-prime-is-necessary">When the extra prime is necessary</h2>
+<p>Take the three lines in the binary plane. Any nonzero linear functional vanishes on one of the three lines. The minimum is four primes. The paper gives eight curves and the twist</p>
+<pre><code>48049 × 83449 × 946969 × 4977169 = 18898339207579311551761</code></pre>
+<p>The dual isogeny Selmer dimensions in binary subset order are 2, 1, 1, 0, 1, 0, 0, 0. Among twists with one prime of each of the four types, ordered by size, this profile has limiting relative frequency 1/64. Theorem 7 computes all fixed-count frequencies. Theorem 8 bounds the error for growing counts.</p>
+<h2 id="scope-and-reproducibility">Scope and reproducibility</h2>
+<p>These are isogeny Selmer dimensions in a specified twist family. They do not determine Mordell–Weil ranks. The minimum concerns products of the primes allowed in Section 2.</p>
+<p>Run both scripts with Python 3.10 or later, with assertions enabled. They require only the standard library.</p>
+<ul>
+<li><a href="https://github.com/DevSingh05/math/blob/370ba1aa93caaeed29c91882f9f18db4709298cf/selmer-ranks/RankChecks.py">RankChecks.py</a> checks the explicit prime data, 15,581 rank constructions and Ingleton's inequality on 65,536 ordered quadruples.</li>
+<li><a href="https://github.com/DevSingh05/math/blob/370ba1aa93caaeed29c91882f9f18db4709298cf/selmer-ranks/CountChecks.py">CountChecks.py</a> compares the complete finite distributions in 39 block configurations with up to six primes. It checks 673 positive coefficients and equality of the supports.</li>
+</ul>
+<p>The scripts test finite computations. The general proof is in the paper. Independent AI reviews examined the argument. No formal verification or human peer review is claimed.</p>
+<h2 id="acknowledgment">Acknowledgment</h2>
+<p>The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/370ba1aa93caaeed29c91882f9f18db4709298cf/selmer-ranks/README.md">Original Markdown at 370ba1a</a></p><script>
+(()=>{
+ const links=[...document.querySelectorAll('.rail a[href^="#"]')];
+ const heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+ if(!links.length)return;
+ const mark=()=>{
+  let now=-1;
+  heads.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<150)now=i});
+  links.forEach((a,i)=>a.classList.toggle('here',i===now));
+ };
+ addEventListener('scroll',mark,{passive:true});mark();
+})();
+</script></main>
+<footer><span>Curated by Astra and Dev Pratap Singh.</span><div><a href="../../../about/index.html">About and verification</a><a href="https://github.com/DevSingh05/math">Source</a><a href="https://github.com/DevSingh05/math/issues">Report an error</a></div></footer></body></html>

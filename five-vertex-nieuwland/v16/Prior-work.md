@@ -1,0 +1,39 @@
+# Prior work and scope
+
+Review date 28 December 2026. Searches covered the original statements and proof repositories, arXiv abstracts and full text, mathematical reference entries, GitHub and Hexagon. I used variants of “five vertices”, “triangular bipyramid”, “minimum Nieuwland number”, “uniform enlargement”, “capped tetrahedron”, “oblique square pyramid”, “generic perturbation”, and the numerical candidate. I did not locate an earlier proof of the full five-vertex comparison or the exact capped interval in the material checked. Search coverage and indexing are incomplete.
+
+## What is already established
+
+- [Bence Hervay’s statement of the problem](https://bence.io/research/first-hypernopert-and-sub-projects/#the-lowest-nieuwland-numbers-with-4-5-and-6-vertices) distinguishes the evaluated solid from the minimization over all shapes. His [fixed-solid proof](https://github.com/bence-hervay/nopert-nieuwland-lean/blob/6e5b9fbf5f24845b10e50ae981332e99f04acc06/Polyhedra/Other/LowestNuTriangularBipyramid/Result.lean) is the source of the target. The [explorer](https://bence.io/nieuwland-explorer/constraints/lowest-nu-triangular-bipyramid) documents the two limiting poses. The present work uses his height parameter and exact pose data.
+- [Tom Murphy VII and contributors](https://github.com/tom7/noperts/blob/df575cc1ba80616d9adc09bfce7f7c2aaedfc0c6/proof/Minimality/FewVertices.lean) establish Rupertness for full-dimensional hulls of at most five points. Their result supplies the pointwise input for the uniform theorem in the inherited project. Their [minimality account](https://github.com/tom7/noperts/blob/df575cc1ba80616d9adc09bfce7f7c2aaedfc0c6/minimality.md) also describes the six-point case.
+- [Dev Pratap Singh’s tetrahedron paper, v3](https://devsingh05.github.io/math/results/tetrahedron-nieuwland/#rev-0737de5419be) gives the sharp four-vertex stability inequality. The five-point comparison reuses the tetrahedral obstruction and the near-degenerate and close-to-candidate results in the previous Passage project.
+
+## Nearby methods
+
+Jakob Steininger and Sergey Yurkevich developed [an algorithmic approach to the Rupert problem](https://arxiv.org/abs/2112.13754). Albin Fredriksson investigated [nonlinear optimization for the Rupert property](https://arxiv.org/abs/2210.00601). Raj Gosain and Benjamin Grimmer studied [highly optimized polyhedral passages](https://arxiv.org/abs/2509.08190), including the regular tetrahedron pose used here. Kavin Satheeskumar and Liam Benoit studied [quadratic feasibility and polar duality](https://arxiv.org/abs/2608.14912). General projection search, nonlinear optimization, finite covering and the regular pose are established tools.
+
+## What this project adds to its previous version
+
+The main additions are the compact attainment proof for five genuinely extreme vertices, the matching obstruction and passage for an inclusion interval around the regular tetrahedron, the complete square-base family at arbitrary slant, a larger local certificate, and the reduction of the original comparison to growing blocks of generic integer data. The specific thresholds, proof files and tests are recorded in the archive. No claim of first discovery follows from these searches.
+
+## Version 12
+
+The sharp five-vertex comparison is still described as a numerical conjecture in [Hervay’s account](https://bence.io/research/first-hypernopert-and-sub-projects/#the-lowest-nieuwland-numbers-with-4-5-and-6-vertices). The uniform excess proved in this edition is much smaller than the proposed sharp excess.
+
+The width of polygons of diameter one was studied by A. Bezdek and F. Fodor in *On convex polygons of maximal width*, Archiv der Mathematik 74 (2000), pp. 75–80. See also [Bingane’s discussion](https://arxiv.org/pdf/2010.02490). The five-direction certificate here uses a designated diameter, rational data and a finite support-change argument. The oblique construction develops the earlier planar waist idea into a quantitative bound via the signed energy estimate and the two cases for affine coefficients.
+
+## Version 13
+
+For related planar optimization see [Timothy M. Chan and Isaac M. Hair, Convex Polygon Containment, SoCG 2024](https://doi.org/10.4230/LIPIcs.SoCG.2024.34). The version 13 formal argument treats five projected points, including degeneracies, and composes the finite linear test with the two three-dimensional choices of plane. The older aggregate results for the second version 11 sweep and the dependent version 12 sweep are withdrawn. This edition starts the replacement before the affected decisions.
+
+## Version 14
+
+The new analytic comparisons use the straight-line passage definition and the equatorial model from the preceding editions. The projection search builds on the fixed-shape reduction of version 13. Its four-row method and its elimination of translations by balanced triples are described in the accompanying proof archive. The fixed-plane obstruction concerns variation of the solid while keeping its two projection planes fixed. It places no upper bound on the optimum over all choices of planes.
+
+## Version 15
+
+The pole choice uses the classical affine-dependence argument for Radon’s theorem. In three dimensions, five extreme points admit a partition into a pair and a triple with intersecting convex hulls. A zero coefficient is allowed. The [equatorial reduction](Lean/Radon15Chart.lean) combines this argument with relabeling and the earlier passage invariance proofs. The normal-coordinate estimates and the projection experiments build on the two-view test in version 13. See [Bence Hervay’s formulation and fixed-solid results](https://bence.io/research/first-hypernopert-and-sub-projects/#the-lowest-nieuwland-numbers-with-4-5-and-6-vertices) for the distinction between evaluating the candidate and proving global minimality.
+
+## Version 16
+
+This edition uses the preceding equatorial normalization, the pole-line projection and the four-constraint argument for planar similarity. For a triangular opening the active constraints imply an alignment with a side. See [the planar contact argument](Lean/Tri16Tie.lean). The [grid proof](Lean/Grid16.lean) works in new product coordinates. For the original conjecture and the reference value see [Bence Hervay’s discussion](https://bence.io/research/first-hypernopert-and-sub-projects/#the-lowest-nieuwland-numbers-with-4-5-and-6-vertices).

@@ -1,0 +1,683 @@
+# The five-vertex minimum is attained
+
+How much can a convex solid grow and still slide through a straight tunnel in the original? The two copies can start in different orientations. The moving copy keeps its orientation during the slide. The supremum of scales with positive clearance is the Nieuwland number $\nu(K)$.
+
+**Some solid with five extreme vertices attains the minimum $m$.** The [uniform theorem](Lean/Broad13Boost.lean) gives strict passage at $1+10^{-24}$ for every full-dimensional hull of five points. Together with the earlier example at the tetrahedron value, this gives
+
+$$
+1+10^{-24}<m\le 2\sqrt3-\sqrt6.
+$$
+
+The [version 13](https://devsingh05.github.io/math/results/five-vertex-nieuwland/#rev-cb26a6db3e2d) guarantee for all shapes is unchanged. [Bence Hervay](https://bence.io/research/first-hypernopert-and-sub-projects/#the-lowest-nieuwland-numbers-with-4-5-and-6-vertices) evaluated the proposed minimizer, a triangular bipyramid, at $s\approx1.00722382534237$. **The comparison with every five-vertex solid remains open.**
+
+[Illustrated summary (PDF)](https://devsingh05.github.io/math/five-vertex-nieuwland/v16/Global-five.pdf) · [Proof bundle (ZIP)](https://devsingh05.github.io/math/five-vertex-nieuwland/v16/Proof.zip) · [Current Lean results](Lean/Passage16.lean)
+
+**Version 16.** The [bounded region from version 15](https://devsingh05.github.io/math/results/five-vertex-nieuwland/#rev-c8b3fec0f5ba) has eight shape coordinates. A new projection test works for every height split and every crossing point at once. It lets us subdivide just five coordinates. A separate proof covers **every equatorial triangle in the bounded region** when the six pole coordinates lie within an explicit tolerance. The global comparison is still open.
+
+## Varying three coordinates at once
+
+Choose a longest side of the equatorial triangle as the unit edge. With $H,u,v>0$, write the triangle and the two poles as
+
+$$
+ (0,0,0),\qquad (1,0,0),\qquad (a,H,0),
+$$
+
+$$
+ (x,y,-u),\qquad (p,q,v).
+$$
+
+The [normal form](Lean/Radon15Chart.lean) lets us assume that the pole segment meets the closed triangle. Set $d=p-x$, $e=q-y$ and $T=u+v$. These describe the displacement from the lower pole to the upper pole. The remaining choices are the fraction $r=u/T$ and the point $(X,Y,0)$ where the segment meets the triangle.
+
+In [the new coordinates](Lean/Grid16Cube.lean), the crossing point has
+
+$$
+ X=a\beta+(1-\beta)\alpha,\qquad Y=H\beta,
+$$
+
+where $0\le\alpha,\beta\le1$. The boundary $\beta=1$ is included. Write $C=(X,Y,0)$ and $w=(d,e,T)$. The poles are $C-rw$ and $C+(1-r)w$, with $0<r<1$.
+
+### Looking along the pole segment
+
+The two poles project to a single point of the moving triangle. Put $S=d^2+e^2+T^2$. In this view an equatorial edge with components $(b,c,0)$ has [squared projected length](Lean/Grid16Metric.lean) equal to $E(b,c)/S$, where
+
+$$
+ E(b,c)=(b^2+c^2)T^2+(be-cd)^2.
+$$
+
+Choose a longest projected edge by taking
+
+$$
+ M=\max\{E(1,0),E(a,H),E(a-1,H)\}.
+$$
+
+A parallelogram formed from this edge and the pole segment gives a [sufficient test](Lean/Grid16Ray.lean) at $\lambda=697/692$, which is strictly larger than the proposed minimum $s$.
+
+$$
+ \lambda^2(HTS+M)^2\le SM^2.
+$$
+
+This test uses just $a,H,d,e,T$. If it succeeds, **every** allowable choice of $\alpha,\beta,r$ has $\nu\ge\lambda$. In one [worked example](Lean/Grid16Examples.lean), restricting the calculation to the original unit edge fails while choosing a longest projected edge gives at least $1.24$. Another example fails the three-edge test and still reaches at least $1.01$ by a different fit.
+
+### Certifying a whole cell at its two endpoints
+
+In a closed cell of the five coordinates, let $z$ bound $HT$ from above. Calculate a lower bound for each of the three edge expressions, then take the largest lower bound $k$. The maximizing edge can change inside the cell. For $k>0$, check
+
+$$
+ \lambda^2(zS+k)^2-Sk^2\le 0
+$$
+
+at both ends of an interval enclosing $S$. The left side is convex in $S$, so both endpoint checks suffice throughout the interval. The inequality forces $\sqrt S\ge\lambda$, making it safe to replace $k$ by the larger $M$. The [proof over the reals](Lean/Grid16Cell.lean) establishes the conclusion on the entire cell. The endpoints here belong to a single scalar interval for $S$. An arbitrary projection test on shapes need not have this property.
+
+### The initial five-coordinate subdivision
+
+Subdivide $[0,1]^2\times[-8,8]^2\times[0,8]$ into 256 equal intervals per coordinate. Each of the resulting [closed cells](Lean/Grid16Index.lean) retains the full range of the other three coordinates. The table gives the first decision for each cell in this initial pass.
+
+| First decision | Cells |
+| --- | ---: |
+| Triangle or altitude excluded | 418,524,430,336 |
+| Pole distance excluded | 333,843,170,760 |
+| Thickness excluded | 29,158,603,496 |
+| Earlier angle inequality excluded | 90,537,771,336 |
+| New endpoint test succeeds | 221,488,449,276 |
+| Pending after this pass | 5,959,202,572 |
+| Total | 1,099,511,627,776 |
+
+The [first screens](Lean/Grid16Screen.lean) leave 227,447,651,848 cells for the endpoint test, which accepts about 97.38% of them. The pending cells account for **0.541986316603% of this raw coordinate volume**. This denominator includes invalid triangles and degenerate configurations. The coordinates differ from those of previous lattice searches. The fraction gives no estimate of the work left.
+
+The counts are external integer calculations. Direct enumeration and subdivision of the pending parents from the coarser grid agree. Lean checks the continuous criteria and the [equivalence to solving the pending cells](Lean/Grid16.lean) independently of these totals. A [separate transverse bound](Lean/Grid16Reach.lean) forces $|e|<3.417$ in any exception, with $|e|<3.945H$ if $\sqrt S\ge1.2$. Those cuts are additional to the table.
+
+### The slope test
+
+Instead of building the opening from the pole segment, keep the opening parallel to the equator. The [moving view](Lean/Tri16Slope.lean) still looks down the pole line, with the image of the unit edge horizontal. Put
+
+$$
+ J=\sqrt{T^2+e^2},\qquad D=\sqrt S,\qquad W=J/D,\qquad K=T/J.
+$$
+
+The projected vertices are $(0,0)$, $(W,0)$ and $(b,HK)$, where
+
+$$
+ b=aW-\frac{Hde}{JD}.
+$$
+
+For an enlargement $z$, [a horizontal translation works](Lean/Tri16Cone.lean) if the following four inequalities hold.
+
+$$
+ zW\le1,\qquad zK\le1,\qquad z(b+(1-a)K)\le1,\qquad z(W-b+aK)\le1.
+$$
+
+Only the ratios $d/T$ and $e/T$ affect the projected coordinates. For example, [a sufficient range](Lean/Tri16Bands.lean) for $z=1.008$ is $H\le0.32$, $4|e|\ge3T$ and $4|d|\ge3J$. This allows every positive total height with those slopes, every height split and every crossing in the triangle.
+
+For a closed cell, bound $W,K,|de|/(JD)$ from above by $w,k,l$ using [squared interval bounds](Lean/Tri16Prism.lean). Test $zw\le1$ and $zk\le1$. When $de\le0$, the last two inequalities follow by [testing](Lean/Tri16Cell.lean)
+
+$$
+ z\bigl(aw+(1-a)k+H_{\max}l\bigr)\le1
+$$
+
+at the two endpoints of the $a$ interval. For $de\ge0$, interchange $w,k$ in this weighted sum. Both signs work at zero.
+
+### What remains after both tests
+
+At $z=1.008$ the slope test clears **1,880,140,312** more cells. Direct counting and a separate refinement of the signed grid agree at five resolutions. Both are external arithmetic computations. The [proof archive](https://devsingh05.github.io/math/five-vertex-nieuwland/v16/Proof.zip) includes both programs.
+
+| Stage | Cells left |
+| --- | ---: |
+| After the first projection test | 5,959,202,572 |
+| After the slope test | 4,079,062,260 |
+| Representatives under two reflections | 1,019,765,565 |
+
+The second row occupies **0.370988551367%** of the enclosing product chart, including inadmissible parameters. Reflection reduces repeated work without changing which geometries are represented. These counts do not measure the fraction of the proof left.
+
+[Two reflections](Lean/Orbit16.lean) allow $a\le1/2$ and $d\ge0$ simultaneously. Reversing the unit edge replaces $a$ by $1-a$ and $d$ by $-d$. Exchanging the poles reverses both $d$ and $e$. At this even resolution, each orbit of closed cells has four members. Points on a dividing plane belong to a retained cell as well.
+
+[The combined theorem](Lean/Passage16.lean) states that the full comparison is equivalent to solving the four-parameter placement test for the shapes satisfying `Remaining`. That definition excludes the cells already handled and the shapes covered by the additional arguments below, including similar copies. At most the displayed number of representative cells are needed. **A proof for all the remaining shapes is still missing.**
+
+## Every equator for a specified range of pole positions
+
+Let $H\ge0.0086$ with $a^2+H^2\le1$ and $(1-a)^2+H^2\le1$. For each pole, compare its two horizontal coordinates and positive height with the fixed reference values
+
+$$
+ (0.5,0.288675135,0.64525335).
+$$
+
+Measure each of the six changes separately in absolute value. Each must be at most the following tolerance.
+
+- For $H\ge0.8660154$, use $0.00001$.
+- For $H<0.8660154$, use the smaller of $0.0128$ and $(0.8660254-H)/10$.
+
+[The comparison](Lean/Trial16Pole.lean) gives $\nu\ge s$ with equality only for a copy of the proposed minimizer up to similarity. It requires no crossing assumption. In the second case the bound is at least $1.00722384$. In particular, for $H\le0.7380254$ each change can reach $0.0128$. Even the smallest allowed tolerance is at least $0.000001$.
+
+The proof splits the lower range of altitudes into [thirteen intervals](Lean/Trial16Atlas.lean). Another [35 certificates](Lean/Trial16Wing.lean) extend the ranges of the third vertex’s horizontal coordinate to the limits allowed by the unit edge. [Joining the intervals](Lean/Trial16Join.lean) and [reflecting across the midpoint](Lean/Trial16Band.lean) cover the full range of $a$. At the upper end a [comparison of nine squared distances](Lean/Trial16Tip.lean) handles a neighborhood containing the proposed minimizer.
+
+## Exchanging vertices in the opening
+
+Another approach maps the moving copy into the horizontal equatorial triangle. Prescribing the images of its three vertices can determine the enlargement exactly, leaving just the two pole images to check. For $k\ge0$ put
+
+$$
+ L(k)=\frac{\sqrt{4+k^2}+k}{2}.
+$$
+
+For an [exchange of the endpoints](Lean/Core16Involution.lean) of the unit edge keeping the apex fixed, use $k=(1-2a)/H$, $b=\sqrt{kL(k)}$ and $c=b/L(k)$. The moving point $(X,Y,Z)$ goes to
+
+$$
+ (1-X-kY+cZ,\quad Y+bZ).
+$$
+
+Both $b$ and $c$ may change sign together. The two rows are perpendicular and have common length $L(k)$. The [converse](Lean/Core16Limit.lean) shows that this scale is forced by the three specified images. A second [exchange](Lean/Core16Pivot.lean) fixes the origin and swaps the other endpoint with the apex. It uses $k=(1-a^2-H^2)/H$.
+
+For this second exchange take $b=\sqrt{k(L(k)+H)}$ and $c=ab/(L(k)+H)$. The two image coordinates are
+
+$$
+ aX+(H+k)Y+cZ,\, HX-aY+bZ.
+$$
+
+Each exchange column gives a range where the construction proves $\nu\ge1.007224$. Here the marked edge only has to have length one, so a different edge may be longer. Both pole heights range independently over $(0,0.67]$.
+
+| Input | [Endpoints](Lean/Core16Band.lean) | [Apex](Lean/Core16Cross.lean) |
+| --- | --- | --- |
+| $a$ | $[0.48,0.4933]$ | $[0.49,0.5]$ |
+| $H$ | $[0.81,0.92]$ | $[0.84,0.8588]$ |
+| $x,p$ | $[0.47,0.61]$ | $[0.475,0.56]$ |
+| $y,q$ | $[0.16,0.315]$ | $[0.125,0.30]$ |
+
+[Allowing the third image to move](Lean/Core16Slide.lean) gives [eight further ranges](Lean/Core16Bands.lean). Combining the constructions gives the following [central comparison](Lean/Core16.lean).
+
+| Coordinate | Range |
+| --- | --- |
+| $a$ | $[0.46,0.5]$ |
+| $H$ | $[0.84,0.8661]$ |
+| $x,p$ | $[0.475,0.56]$ |
+| $y,q$ | $[0.2867,0.30]$ |
+| $u,v$ | $(0,0.6455]$ |
+
+Throughout this box the four-parameter test succeeds if **$a\le0.4986$ or $H\le0.8588$**. The corner outside these two inequalities occupies $511/52200$ of this particular rectangular box. That fraction applies only to the table above.
+
+### A placement that provably fails
+
+Suppose $0.4997\le a\le0.5003$, $H\ge0.84$, $y\le0.43u$ and $q\le0.43v$. Require both endpoints of the unit edge to map to those endpoints, in either order, and all images to lie in the horizontal equatorial triangle. Under these restrictions [no orthogonal projection with translation](Lean/Core16Block.lean) can reach $1.00722$. On the overlap with the second exchange’s box, [exchanging the apex instead](Lean/Core16Cross.lean) gives at least $1.007224$.
+
+## When edge directions miss a passage
+
+For a chosen triangular opening, the four variables of a planar similarity describe rotation with scale and two translations. At a maximum, [four independent constraints](Lean/Vertex13.lean) can be active simultaneously. As the triangle has only three sides, [two distinct projected points can be taken on the same side](Lean/Tri16Tie.lean). This explains the finite search over edge alignments for fixed planes.
+
+Take the five points
+
+$$
+ A=(0,0,0),\quad B=(1,0,0),\quad C=(1/2,1/2,0),
+$$
+
+$$
+ D=(1/2,0,1/2),\qquad E=(1/2,1/2,-1/4).
+$$
+
+Use $ABC$ as the opening and look from $E$ towards the midpoint of $AD$. [Lean checks](Lean/Tri16Example.lean) that the selected placement inequalities hold up to the exact scale $3\sqrt2/4\approx1.06066017$, giving a lower bound for this solid. An external integer check tried viewing along each pair of vertices, using every vertex triangle as the opening, every projected edge alignment and both relative signs. Those choices failed even at $1.007223825342$. This failure is confined to that family of views and openings.
+
+The [orthogonal frames](Lean/Tri16Axes.lean) give a [placement test](Lean/Tri16Cost.lean) using [signed polynomial comparisons](Lean/Tri16Sign.lean). The following counts are verified proposals at $1.00722384$ with boundary contact allowed. The midpoint search includes the original edge directions.
+
+| Sample set | Inputs | Edge views | With midpoints |
+| --- | ---: | ---: | ---: |
+| Exterior feet from v15 | 5,760 | 5,746 | 5,760 |
+| Earlier search from v14 | 7,680 | 3,903 | 5,475 |
+| Interior feet from v16 | 7,680 | 5,355 | 5,879 |
+
+The midpoint choices recover all 14 exterior misses. They still miss many nearly symmetric shapes. The general projection search below found strict placements for every v16 sample. All three rows are separate arithmetic checks of individual shapes.
+
+## Stress testing the bounded region
+
+Passage searched eight populations of 960 scalene bipyramids with unequal positive heights and both feet strictly inside the equator. All 7,680 distinct inputs satisfy the numerical bounds of the version 15 window and lie outside the six-coordinate tolerance above. The search did not decide every exclusion up to similarity.
+
+Every input had a strict rational placement at $1.00722384$. Independent optimization methods agreed on 3,360 signed pairs of views in 1,680 revisits, with 11,308,608 four-row systems checked. In 493 revisits one sign could not reach unit scale. The smallest fixed-plane value among 80 finalists was approximately $1.007638108061$. This gives a lower bound on the passage number of that particular shape.
+
+Lean verifies [eighty closed neighborhoods](Lean/Trial16Finals.lean) of the finalists. The smallest coordinate radius is $0.00007$. The [combined test](Lean/Trial16.lean) applies throughout these neighborhoods. They contain 1,685 of the sample points. The sample statistics are separate from the formal comparisons.
+
+## Results from version 15
+
+**Version 15.** Call the perpendicular projection of a pole onto the equatorial plane its foot. Even when both feet lie outside the triangle, a large sideways displacement can help the moving copy fit. The new proofs give estimates in terms of the **distance between the poles**, allow unrestricted motion along an edge in several height ranges, and cover a full eight-dimensional region with both feet outside. For an equilateral triangle, they also give the exact comparison and equality condition over a larger range of independent heights and offsets.
+
+## Looking along the line through the poles
+
+Choose three points as the equatorial triangle. Call the other two points the poles. Write $A$ for the longest equatorial side and $D>0$ for the distance between the poles. Assume the hull has full dimension and the [line through the poles](Lean/Chord15Line.lean) meets the closed triangle. The intersection can be beyond either end of the pole segment. There is no bound on the distance of either pole foot from the triangle.
+
+[The first estimate](Lean/Chord15Estimate.lean) is
+
+$$
+\nu\ge\frac{D}{(\sqrt3/2)D+A}.
+$$
+
+In particular, $D\ge7.89A$ gives $\nu\ge1.00728$ and $D\ge10A$ gives $\nu\ge1.035$. The comparison with Hervay’s number follows in both ranges.
+
+To see why the length of an oblique segment matters, look directly along it. Both poles project to the same point, already inside the projected triangle. [Choose a longest side](Lean/Chord15Plane.lean) of this projected triangle, of length $L$. Its [perpendicular width](Lean/Chord15Width.lean) is at most $\sqrt3 L/2$. For the opening, take a plane containing the pole direction and parallel to that projected side. Convex combinations of the pole segment and the corresponding equatorial edge form a [parallelogram](Lean/Chord15Blend.lean). For a trial scale $t$, the two fractions of this opening needed by the moving image are bounded by $t\sqrt3/2$ and $tA/D$. At the displayed scale these two upper bounds sum to one.
+
+### How far can this opening go?
+
+For a unit equilateral triangle and a perpendicular pole segment of length $D\ge1$, the construction uses a rectangle of side lengths $r$ and $(1-r)D$. Allow all allocations $0\le r\le1$, all planar rotations, both signs and every translation. The [two orthogonal widths](Lean/Chord15Roll.lean) of a unit equilateral triangle sum to at least $1+\sqrt3/2$. The [exact maximum in these rectangles](Lean/Chord15Sharp.lean) is $D/(1+\sqrt3 D/2)$.
+
+For centered poles at equal heights of $3.9$ this maximum is about $1.005802948$, below $s$. The same solid has $\nu\ge1.01$ by [a different fit using both poles](Lean/Pair14.lean). This separates the limit of the rectangle construction from the passage number of the solid.
+
+### A second estimate from area
+
+Now set the longest side to one. Denote the altitude to that side by $H$. Suppose the poles lie on opposite sides of the plane, at positive heights $u,v$, and their segment meets the triangle. Put $T=u+v$. The [projected area](Lean/Chord15Area.lean) is $HT/(2D)$, while the [longest projected side](Lean/Chord15Altitude.lean) has length at least $H$. The [second bound](Lean/Chord15.lean) is therefore
+
+$$
+\nu\ge\frac{D}{1+T/H}.
+$$
+
+For example, take the unit edge on the first coordinate axis from the origin and the third vertex $(0.5,0.8,0)$. Put the poles at $(-0.7,0.4,-0.4)$ and $(1.7,0.4,0.4)$. Both feet are outside the triangle. The pole segment meets it at $(0.5,0.4,0)$. Here $T=H=0.8$ and $D=\sqrt{6.4}$, giving **$\nu\ge\sqrt{1.6}$**.
+
+## Intermediate heights and unbounded motion along an edge
+
+Take a unit equatorial edge, the third vertex $(a,H,0)$ and poles $(x,y,-u)$ and $(p,q,v)$ with $H,u,v>0$. Here $a$ is arbitrary and the chosen edge need not be longest. The pole line need not meet the triangle. The estimates here apply to the full hull even if one of the five points is redundant.
+
+Let $W$ bound the span of $0,H,y,q$ and let $B\ge |p-x|$. Put $T=u+v$ and $z=BW/T$. [The estimate](Lean/Strip15Height.lean) gives $\nu\ge1/C$ with
+
+$$
+C=\frac WT+\max\left(T+\frac z2,\frac T2+z\right).
+$$
+
+The formula allows any common displacement of the two feet parallel to the unit edge. To remove the constraint on their separation as well, suppose $\nu<1.0073$. The [width estimate in arbitrary coordinates](Lean/Strip15Thickness.lean) forces $W>0.0086|p-x|$. Thus taking $B=W/0.0086$ gives $\nu\ge\min(1.0073,1/C)$ without restrictions on $x$ or $p$.
+
+The [proved ranges](Lean/Strip15Bands.lean) include the following. Every positive split of $T$ between the two heights is allowed.
+
+| $W$ at most | Range of $T$ | $\lvert p-x\rvert$ at most | $\nu$ at least |
+| ---: | --- | ---: | ---: |
+| 0.055 | 0.58 to 0.62 | any | 1.0073 |
+| 0.05 | 0.445 to 0.72 | any | 1.0073 |
+| 0.0425 | 0.30 to 0.81 | any | 1.0073 |
+| 0.03 | 0.15 to 0.90 | any | 1.0073 |
+| 0.02 | 0.07 to 0.945 | any | 1.0073 |
+| 0.125 | 0.30 to 0.70 | 1 | 1.01 |
+| 0.16 | 0.30 to 0.70 | 0.5 | 1.01 |
+| 0.18 | 0.30 to 0.70 | 0.25 | 1.01 |
+| 0.20 | 0.30 to 0.70 | 0 | 1.01 |
+
+### Why the sign matters
+
+Project the host onto the $XZ$ plane. A [parallelogram inside the opening](Lean/Strip15Fit.lean) comes from combining the unit edge with the projected pole segment. To check containment, subtract $(p-x)/T$ times the vertical coordinate from the horizontal one. The parallelogram becomes a rectangle. Test both moving views $(X,Y,Z)\mapsto(Z,\pm Y)$. If the same pole attains the horizontal maximum for both signs, its two shear terms cancel. Otherwise at least one maximum comes from a point of nonpositive height. Applying the same argument to the minima yields [the better of two signs](Lean/Strip15Sign.lean).
+
+The guaranteed scale $1/C$ is [sharp for this construction](Lean/Strip15Sharp.lean) when $B=|p-x|$. The two signs, translation and fraction assigned to each segment may all depend on the shape. Even with $a=1/2$, $H=W$, $x=0$ and $p=B$, the best scale guaranteed over the positive splits and $y,q\in[0,W]$ is exactly $1/C$. Other views can do better.
+
+For [one example](Lean/Strip15.lean), take $a=0.30$, $H=0.16$ and poles $(-0.04,0.16,-0.20)$ and $(0.46,0,0.20)$. Optimizing translation and allocation gives a maximum of **1** for one sign and **5/3** for the other. The passage number of this solid is at least $5/3$.
+
+## Large displacements across the edge
+
+In the same unit-edge coordinates let $F$ bound the span of $0,1,a,x,p$. Suppose $0\le vy+uq\le HT$. This requires only the second coordinate of the crossing to be in $[0,H]$. Using the component of the pole segment perpendicular to the unit edge, [a different pair of views](Lean/Hunt15Fit.lean) gives
+
+$$
+\nu\ge \frac{\sqrt{(q-y)^2+T^2}}{(1+|p-x|)F+HT}.
+$$
+
+For $H\le0.8661$, the [height-independent criterion](Lean/Hunt15Shear.lean)
+
+$$
+(1+|p-x|)F\le0.4837|q-y|
+$$
+
+implies $\nu\ge1.008$. With $a,x,p\in[0,1]$, a separation $|q-y|\ge4.14$ suffices. This decreases to $2.28$ when $|p-x|\le0.1$.
+
+### A construction that stops just short
+
+Set $a=0.5$, $H=0.8$ and take poles $(0.5,-0.45,1.156)$ and $(0.5,1.25,-1.156)$. For these views, even after optimizing the mixing fraction and translation, the [exact limit in the resulting rectangle](Lean/Hunt15Sharp.lean) is
+
+$$
+\frac{\sqrt{1.7^2+2.312^2}}{2.8496}\approx1.007063765812.
+$$
+
+This is below $s$. A [different placement](Lean/Hunt15Camera.lean) gives $\nu\ge1.00722384$ for the same solid and every independent perturbation of its eight free coordinates by up to $0.04$.
+
+### A region with both pole feet outside
+
+The following coordinates vary independently, with the unit edge fixed as before.
+
+| Coordinate | Minimum | Maximum |
+| --- | ---: | ---: |
+| Third vertex $a$ | 0.48 | 0.49 |
+| Third vertex $H$ | 0.79 | 0.81 |
+| Upper pole $p$ | 0.475 | 0.495 |
+| Upper pole $q$ | −0.09 | −0.07 |
+| Upper height $v$ | 0.3 | 1.5 |
+| Lower pole $x$ | 0.475 | 0.495 |
+| Lower pole $y$ | 0.87 | 0.89 |
+| Lower height $u$ | 0.3 | 1.5 |
+
+[All five points are extreme](Lean/Hunt15Pierce.lean). Both feet are strictly outside the triangle, yet the pole segment crosses its interior. Splitting only the two height intervals gives [nineteen closed subregions](Lean/Hunt15Atlas.lean). The [combined result](Lean/Hunt15.lean) proves $\nu\ge1.00722384$ throughout the whole box.
+
+## Independent heights over an equilateral triangle
+
+Return to an equilateral triangle of circumradius one. Let $h,b$ be the positive pole heights on opposite sides, and let $r,t$ be the two lateral distances from the axis through the center. Both lateral directions are free. The [exact comparison and equality condition](Lean/Drift15.lean) hold when all three conditions below are satisfied.
+
+- Each height is positive and at most $1.11765$.
+- Both lateral distances are at most $0.5$.
+- At least one lateral distance is at most $0.36475$.
+
+The heights may differ by an arbitrarily large factor. If $\nu<1.00722384$ in this family, then both lateral distances are at most **0.00009** and both heights lie between **1.11757 and 1.11765**.
+
+The proof first [reflects the moving image](Lean/Drift15Reflect.lean) when needed, then [exchanges the roles of the poles](Lean/Drift15Broad.lean). Next choose the pole with the smaller score, comparing $h-0.9r$ to $b-0.9t$. Collapse its edge to an equatorial vertex in the moving projection. The two possible host directions are $120$ degrees apart. [One set of inequalities](Lean/Drift15EarlyScore.lean) handles selected heights up to $1.095$ and [a second set](Lean/Drift15Score.lean) handles the higher range. A [local distance comparison](Lean/Drift15Near.lean) gives the exact bound in the remaining neighborhood, where equality forces similarity to Hervay’s candidate.
+
+## What the searches checked
+
+Passage tested 5,760 distinct scalene bipyramids in six populations with exterior pole feet. The trials included crossings within one thousandth of the altitude from the unit edge. All samples admitted strict rational placements at $1.00722384$. For 1,260 revisits, both signs gave 2,520 optimizations for fixed planes. Enumeration of 8,940,672 four-row systems agreed with the independent planar calculation. In 90 revisits one sign failed even to reach unit scale.
+
+A separate check tested the pole estimates on 27,000 inputs, including very large displacements. It found that using the longest original edge can fail. For instance, take the triangle $(0,0),(1,0),(0.5,0.8)$ and poles $(-4.5,0.2,-0.5),(5.5,0.2,0.5)$. The unit side projects to length $1/\sqrt{101}$ in the pole view. Choosing a longest projected edge instead gives both bounds.
+
+A further exact check reconstructed 7,875 parallelogram placements with large common offsets. These are individual arithmetic checks. The continuous region proofs above are independent of the sample records. Version 15 makes no new count of the unresolved global grid boxes.
+
+## Why this coordinate system covers every candidate
+
+Take any full-dimensional solid with exactly five extreme vertices. A [normalized affine dependence](Lean/Radon15.lean) among the five vertices has coefficients whose sum is zero. Each sign must occur at least twice. Otherwise the lone vertex of one sign would be a convex combination of the others.
+
+Choose a sign occurring exactly twice and take those two vertices as the poles. Normalize each side of the relation by its total weight. This gives a common point of the [open pole segment and the closed equatorial triangle](Lean/Radon15Cross.lean). A zero coefficient allows the crossing to lie on an edge. This includes quadrangular pyramids.
+
+After [choosing a longest equatorial edge](Lean/Radon15Base.lean), a [change of coordinates](Lean/Radon15Chart.lean) brings the five points to
+
+$$
+(0,0,0),\quad (1,0,0),\quad (a,H,0),\quad (x,y,-u),\quad (p,q,v).
+$$
+
+Here $H,u,v>0$, $0\le a\le1$, $a^2+H^2\le1$ and $(1-a)^2+H^2\le1$. Only the crossing must lie in the closed triangle. Neither pole foot has to be inside. Let $T=u+v$ and $D=\sqrt{(p-x)^2+(q-y)^2+T^2}$.
+
+Every exception to the proposed lower bound has a representative satisfying
+
+$$
+ 0.0086\max(1,D)<\min(H,T),\qquad H\le0.8661,
+$$
+
+$$
+ D<7.89,\qquad D<s(1+T/H).
+$$
+
+The [lower estimates](Lean/Radon15Bounds.lean) use thickness in two directions. The span normal to the equator is $T$. In a direction perpendicular to both the unit edge and the pole line, the span is at most $H$. The upper estimates follow from the two pole bounds. The crossing also gives $-D\le x,p\le 1+D$ and $-D\le y,q\le H+D$.
+
+[The theorem `window_iff`](Lean/Passage15.lean) makes the full comparison at the exact contact value equivalent to solving the four-parameter test on the remaining part of this bounded region. It still has eight shape coordinates. The four continuous parameters describe the two views for a fixed shape.
+
+## The version 15 comparison
+
+[The version 15 proof](Lean/Passage15.lean) adds the new sufficient conditions to the earlier exclusions. Within this union, the theorem `local_result` gives the bound $s$ and the equality condition. For full-dimensional members, `disk_solution` supplies solutions to the four-parameter test. By `counterexample_iff`, failure would require a global minimizer outside the proved regions even up to similarity. The open step is to rule out every such shape.
+
+## Results from version 14
+
+[Version 14](https://devsingh05.github.io/math/results/five-vertex-nieuwland/#rev-44052437e8fd) established the following comparisons for independent vertex movements, laterally displaced poles and scalene equators.
+
+## Moving all five vertices
+
+The [centered family in version 13](Lean/Shape13All.lean) has an equilateral triangle of circumradius one and two poles on the perpendicular through its center. Write the vertices as
+
+$$
+ (-\sqrt3/2,-1/2,0),\quad (\sqrt3/2,-1/2,0),\quad (0,1,0),
+$$
+
+$$
+ (0,0,-h),\qquad (0,0,b),\qquad h,b>0.
+$$
+
+Now move each vertex independently by Euclidean distance at most **0.000000076**. The triangle may become scalene and the poles may move off the axis in different directions. For every resulting full-dimensional hull $Q$, [Lean proves](Lean/Tube14.lean) that $\nu(Q)\ge s$. Equality requires $Q$ to be similar to Hervay’s candidate.
+
+Here $s$ denotes the exact contact scale. There is no bound on the ratio of the reference heights. The tolerance is measured in units of the original equatorial circumradius.
+
+Relabel the reference poles so $h\le b$. The [transfer proof](Lean/Tube14Transfer.lean) gives larger tolerances in several ranges. Each row gives a sufficient condition, so when rows overlap the larger applicable tolerance may be used.
+
+| Reference heights | Distance allowed per vertex |
+| --- | ---: |
+| All $0<h\le b$ | 0.000000076 |
+| $h+b\le0.17$ | 0.00001 |
+| $1.11727\le h\le1.11773$ and $b-h\le0.0001$ | 0.00001 |
+| $h\ge1.11773$ | 0.00000019 |
+| $h\ge1.13$ | 0.0000165 |
+| $b\ge1.26$ | 0.0000125 |
+| $b\ge1.5$ | 0.00004 |
+| $b\ge3$ | 0.00014 |
+
+### How the clearance is preserved
+
+Suppose the reference hull contains a ball of radius $r$ centered at $z$. If every vertex moves by less than $tr$ with $0<t<1$, [the perturbed hull](Lean/Perturb5.lean) lies between copies of the original scaled about $z$ by $1-t$ and $1+t$. To preserve strict passage at $s$, a sufficient lower bound for the reference passage number is any number greater than $s(1+t)/(1-t)$.
+
+The proof combines [interior balls](Lean/Tube14Ball.lean) with [bounds adapted to the height range](Lean/Tube14Rates.lean). Across the bounded ranges, 1,093 [camera certificates](Lean/Tube14Board.lean) supply [the needed reference estimates](Lean/Tube14Profile.lean). For very small total height, a [direct projected rectangle](Lean/Tube14Flat.lean) works even after the movements. Close to the proposed minimizer, there need not be spare clearance in the reference shape. A [direct comparison of squared distances](Lean/Tube14Center.lean) gives the larger tolerance in the central range and preserves the equality condition.
+
+## Two poles free to move sideways
+
+Keep the equatorial triangle exactly equilateral with circumradius one. Write the poles as $(x,y,-h)$ and $(u,v,b)$, and let
+
+$$
+ a=\max\{\sqrt{x^2+y^2},\sqrt{u^2+v^2}\}.
+$$
+
+For **every pair of lateral displacements with $a\le0.18$**, [the proposed bound and equality condition hold](Lean/Offset14.lean) when both heights lie independently in $[1.117609,1.117614]$. The four lateral coordinates have no alignment requirement.
+
+The same conclusion holds for $1.095\le h,b\le1.1177$ when $|h-b|\le0.04a$. A further case covers heights in $[1.11759,1.11763]$ with difference at most $0.0000056$. In the range with $|h-b|\le0.04a$ and $0.00002\le a\le0.18$, the passage number stays strictly above $s$ after [independent additional movements](Lean/Offset14Stable.lean) of up to $0.0000000017$ per vertex.
+
+### Collapsing an edge in the moving shadow
+
+Use the pole with the larger displacement first. By symmetries of the equatorial triangle it can be written $(X,-Y,-h)$ with $X\ge0$ and $Y\ge a/2$. Put $W=\sqrt{h^2+(1+Y)^2}$. Before normalization, use the rows
+
+$$
+ \left(0,\frac hW,-\frac{1+Y}W\right),
+ \qquad
+ \pm\left(1,\frac{X(1+Y)}{W^2},\frac{Xh}{W^2}\right).
+$$
+
+Both rows annihilate the difference between the first pole and $(0,1,0)$. The first row has unit length, and the perpendicular second row has length at least one. A [choice among three host directions](Lean/Offset14Host.lean) controls the pole positions in the opening. The proof [bounds the other projected points](Lean/Offset14Margins.lean) and [normalizes the second row](Lean/Offset14Chart.lean) by shortening the image toward a segment in the host shadow.
+
+For an explicit [test of that choice](Lean/Offset14Test.lean), take pole coordinates $(0,-0.05,-1.11761)$ and $(0,0.05,1.117612)$. The first host direction fails for both signs of the displayed moving rows, at every scale at least one and for every translation. Changing the host direction gives a fit at $1.00722384$.
+
+## A scalene triangle with a common pole foot
+
+Change the normalization for this family. Set one equatorial side to length one and take the vertices
+
+$$
+ (0,0,0),\quad(1,0,0),\quad(c,H,0),
+$$
+
+$$
+ (x,y,-u),\qquad(x,y,v).
+$$
+
+Assume $H,u,v>0$, $0\le c,x\le1$ and $0\le y\le H$. The common foot $(x,y)$ can be outside the triangle. With no restriction on the ratio of pole heights, the [all-heights estimate](Lean/Scalene14.lean) gives
+
+$$
+ \nu\ge\frac{\sqrt{4/5}}{4/5+H}.
+$$
+
+For $H\le0.088$ this gives $\nu\ge1.00723$. If $x$ and $y/H$ are in $[1/3,2/3]$ and $u/2\le v\le2u$, then $H\le0.154$ gives $\nu\ge1.0073$.
+
+The [moving projection](Lean/Scalene14Cross.lean) uses a pair of perpendicular segments. The width constant $\sqrt{4/5}$ is [sharp for this two-segment estimate](Lean/Scalene14Sharp.lean). The proof uses [different openings](Lean/Scalene14Host.lean) for short, intermediate and tall poles. The [perturbation result](Lean/Scalene14Stable.lean) allows the two feet to separate. For instance, when $H\le0.088$, moving each of the five vertices independently by up to $0.0000007\min(H,u+v)$ preserves $\nu\ge1.007224$.
+
+## Any equatorial triangle with independent pole feet
+
+Keep the same equatorial coordinates, now choosing a **longest equatorial side** as the unit segment. The poles have heights $u,v>0$ on opposite sides. Their perpendicular feet may lie independently anywhere in the closed triangle, including on its edges. Put $B=\max(u,v)$ and $T=u+v$.
+
+| Sufficient condition | Lower bound for $\nu$ |
+| --- | ---: |
+| $B\ge3.1$ | 1.0073 |
+| $B\ge4$ | 1.03 |
+| $u,v\ge3$ | 1.01 |
+| $T\le H/8$ | 1.008 |
+| $H\le0.10$ and $0.30\le T\le0.70$ | 1.01 |
+
+In the first two rows the shorter pole can be arbitrarily short. Projecting the moving copy onto the equatorial plane gives exactly the triangle. In the host, use the projection onto the plane through the unit edge perpendicular to the equator. The taller pole and the two endpoints give a triangle in this opening. [Take the farther endpoint as origin](Lean/Oblique14Reach.lean) and [turn the moving edge](Lean/Oblique14.lean) parallel to the segment from that origin to the projected pole. For $B\ge3$, this [gives $\nu\ge r$](Lean/Oblique14All.lean) whenever $r\ge1$ and
+
+$$
+ r(0.5B+0.8661B^2)\le B^2+0.3365.
+$$
+
+For the third row, label the unit edge so $c\le1/2$. [Use both poles](Lean/Pair14Gate.lean) in the host projection. Depending on their positions along the edge, one can [place the moving triangle directly](Lean/Pair14Aperture.lean) or [turn it](Lean/Pair14Turn.lean). [Convexity then includes both feet](Lean/Pair14.lean).
+
+For the last two rows, view the moving copy along the unit edge. Its two perpendicular spans are at most $H$ and $T$. [Fitting the resulting rectangle](Lean/Oblique14Span.lean) into the equator or into the taller pole’s projected triangle gives
+
+$$
+ \nu\ge\max\left\{\frac{1}{H+T/H},\frac{1}{T+H/B}\right\}.
+$$
+
+### Where the single triangle fails
+
+Take $c=0.5$, $H=0.866$ and poles $(0.42,0.26,-3)$ and $(0.5,0.21,3)$. Use the upper pole’s projected triangle with vertices $(0,0),(1,0),(0.5,3)$. Send the moving point $(x,y,z)$ to
+
+$$
+ \frac{(0.5x+3y,\ 3x-0.5y)}{\sqrt{9.25}}.
+$$
+
+With this orientation fixed, [optimizing the translation and allowing boundary contact](Lean/Oblique14Sharp.lean) gives the exact maximum scale
+
+$$
+ \frac{3\sqrt{9.25}}{9.0775}\approx1.005138397.
+$$
+
+This falls below $s$. Using both poles gives $\nu\ge1.01$ for the very same solid.
+
+## Why testing the endpoints can fail
+
+A finite check for each fixed pair of projection planes does not imply that the shapes accepted by those planes form a convex set. Consider the scalene example
+
+$$
+ (0,0,0),\quad(1,0,0),\quad(0.51,0.85,0),
+$$
+
+$$
+ (0.49,0.28,0.65),\qquad(t,0.29,-0.68).
+$$
+
+Fix the projection planes given by the host and moving quaternions $(-15,-10,1,2)$ and $(-7,-4,-4,15)$ in scalar-first order. Optimize over **every planar rotation, translation and enlargement** separately for each relative handedness, allowing boundary contact. [Lean verifies the six exact maxima](Lean/Search14Sharp.lean). Their rounded values are
+
+| Last pole coordinate $t$ | Positive sign | Negative sign |
+| --- | ---: | ---: |
+| [0.49](Lean/Search14Example.lean) | 1.007269474 | 0.995877094 |
+| [0.50](Lean/Search14Side50.lean) | 1.003884388 | 1.003812368 |
+| [0.51](Lean/Search14Side51.lean) | 0.999501202 | 1.011976477 |
+
+At the two endpoints opposite choices of sign clear the conjectured scale. At the midpoint even the better choice falls below $1.004$. The [nonconvexity result](Lean/Search14All.lean) holds for this fixed pair of planes at every requested scale from $1.004$ through $1.00726$.
+
+**The midpoint itself passes.** A different pair of views covers a [closed eight-dimensional box](Lean/Search14Region.lean) at $1.00722384$. The first two vertices stay fixed. The third vertex’s two horizontal coordinates and the first pole’s three coordinates can each move by $0.002$ in either direction. The final pole satisfies $0.488\le t\le0.512$, and each of its other coordinates can move by $0.002$. Throughout this region the triangle is scalene and both poles are displaced from its circumcenter axis.
+
+### Checking the optimization
+
+For an upper bound, [three supporting inequalities](Lean/Search14Dual.lean) with normals summing to zero eliminate the two translation coordinates. The resulting inequalities restrict the planar rotation and scale. A [finite angular check](Lean/Search14Fan.lean) bounds the maximum squared scale. The [matching placements](Lean/Search14Placement.lean) are [checked in the original views](Lean/Search14Bridge.lean).
+
+Passage tested 7,680 distinct configurations in eight targeted populations, including sheared, unequal-height and obtuse examples. All had strict rational placements at $1.00722384$. In 1,680 follow-up trials, the two handedness choices gave 3,360 optimizations for fixed planes. An independent enumeration of 13,145,374 four-row systems matched every one of those optima. In 243 trials one sign failed at unit scale while the other exceeded the test scale.
+
+These are external checks on selected examples. They give no frequency estimate or extra global coverage. The [version 13 remainder](https://devsingh05.github.io/math/results/five-vertex-nieuwland/#rev-cb26a6db3e2d) is unchanged.
+
+## Version 14 and the four-parameter test
+
+[The version 14 proof](Lean/Passage14.lean) defines a region with seven cases, including the eight-dimensional box above. The theorem `local_result` gives $\nu\ge s$ throughout this region, with equality only for a solid similar to Hervay’s candidate. For each full-dimensional member, `disk_solution` gives a solution to the [four-parameter test](Lean/Passage13.lean). It consists of two points in closed disks describing the projection planes, one sign and four independent tight constraints.
+
+For any search plan and trace, `counterexample_iff` gives an equivalent condition for failure of the conjectured comparison. A surviving box must contain a screened grid point with a nearby normalized global minimizer that meets the earlier exclusions, lies outside this region even up to similarity and has no solution to the four-parameter test. It remains to rule out such a minimizer.
+
+## Earlier proofs and the grid correction
+
+The following sections summarize [version 13](Lean/Passage13.lean). The factor of 10,000 refers to the change in the uniform excess between versions 12 and 13. The new geometric results do not change the counts in that version’s replacement search.
+
+### Correction to the earlier grid reports
+
+**I withdraw the coverage and remainder counts from the second sweep in version 11 and the version 12 search that used its output.** The earlier first sweep of version 11 left 138,947,734 boxes. That is the point from which the corrected search starts.
+
+The error was in an external program bounding a linear function on the moving copy. Normalize the endpoints of a diameter to $(0,0,0)$ and $(1,0,0)$ and write the third point as $(a,h,0)$. In direction $(x,y,z)$ its contribution is $xa+yh$. The program omitted $xa$. An underestimate can make an invalid placement appear to fit. In [one explicit example](Lean/Correction13.lean), the incomplete rule accepts an orientation that fails even at scale one for every translation. Lean verifies a different placement for the same five-vertex input at $1.00722384$.
+
+I rechecked the recorded orientations using all three coordinates of every moving point. For the triangle tests the audit gives the following counts.
+
+| External test | Rechecked | Failed |
+| --- | ---: | ---: |
+| Version 11, second sweep | 55,206,950 | 41,610,626 |
+| Version 12, quarters | 771,371,157 | 642,198,296 |
+| Version 12, eighths | 702,096,385 | 599,432,880 |
+
+The corrected rule accepted 13,596,324 tests from version 11, 129,172,861 quarter tests and 102,663,505 eighth tests. In version 12, 1,241,631,176 of 1,473,467,542 recorded triangle tests failed. A failed test means the proposed certificate did not justify dropping that box. Another orientation or a finer partition may succeed. These counts refer to tests, whose boxes differ in size. The corrected test cannot recover regions omitted earlier in the traversal.
+
+The error does **not** affect the [version 12 uniform bound](Lean/Uniform12.lean), the [real regions proved in Lean](Lean/Bulk12.lean) or the [128 earlier box proofs](Lean/Twin11.lean). Their statements and proofs do not rely on the removed counts. Historical releases retain their original wording. This correction supersedes their affected numerical claims.
+
+## A width bound in every direction
+
+Normalize the diameter to one. Choose the point farthest from its line, at distance $h$. The projection onto the plane of those three points contains a triangle of base one and height $h$.
+
+Suppose a slab of thickness $kh$ contains the solid. Its normal can point **in any direction**. Use that normal as the vertical coordinate of the moving shadow. Its span is at most $kh$. A horizontal coordinate perpendicular to both the normal and the diameter has span at most $2h$.
+
+A second choice is to project the points onto the plane perpendicular to the slab normal, [normalize a longest projected chord](Lean/Broad13Width.lean) and apply the earlier [five-direction estimate](Lean/Shape12Width.lean). The projected diameter is at most one. Undoing the normalization therefore gives a [horizontal span](Lean/Broad13Frame.lean) of at most $0.9510566$.
+
+A rectangle of height $\alpha h$ and width $1-\alpha$ fits in the original triangle for $0\le\alpha\le1$. Choosing the smaller horizontal span yields the [all-direction inequality](Lean/Broad13Slab.lean)
+
+$$
+\nu(K)\ge \frac{1}{\min(2h,0.9510566)+k}.
+$$
+
+If $\nu(K)<1.0073$, the earlier [thickness estimate](Lean/Shape12Slab.lean) gives $h>1/113$. Substituting in the inequality shows that **every directional span exceeds $0.0086$**. For $h\le0.3$, one checks the endpoints of the concave quadratic $h(1-2.0146h)$. For larger $h$ the second span bound suffices.
+
+## One center with many sets of weights
+
+Choose an affine dependence among the five points $P_i$ with coefficients $r_i$ satisfying
+
+$$
+\sum_i r_i=0,\qquad \sum_i r_iP_i=0,\qquad \sum_i |r_i|=1.
+$$
+
+Each $|r_i|\le1/2$. Take a center with weights $b_i=(1-|r_i|)/4$. Given any supporting plane, choose a furthest point $P_j$. The weights $b_i+\varepsilon r_i/4$ represent the same center for either sign $\varepsilon$. They stay nonnegative. Pick the sign giving $P_j$ weight $1/4$.
+
+The center is therefore at least a quarter of the directional span from each supporting plane. This proves [the ball of radius $1/468$](Lean/Broad13Flex.lean). A second estimate applies to a prescribed center. If each weight is at least $117d$ for $d>0$, then $117\cdot0.0086>1$ gives a [ball of radius $d$](Lean/Broad13Ball.lean).
+
+## A larger affine step
+
+For three or four coplanar active points there are at most six connecting segments. Suppose the other points can move at most $1.01$ along a common transverse direction to centers of balls of radius $\delta$ in the hull. For $0<\delta\le1/500$, [seven adjustments](Lean/Broad13Axes.lean) suffice. Each segment can rule out at most one of them. The [chord selection](Lean/Broad13Choose.lean) and [affine map](Lean/Broad13Map.lean) use the surviving direction.
+
+The new step coefficient is $0.49$. The [signed energy estimate](Lean/Broad13Energy.lean) writes the remainder as a sum of squares with nonnegative coefficients. This [expansion on a plane](Lean/Broad13Pass.lean) gives the [passage bound](Lean/Broad13Gain.lean)
+
+$$
+\nu(K)>1+\frac{\delta^2}{615}.
+$$
+
+A first choice of weights gives [strict passage at $1+10^{-25}$](Lean/Broad13Uniform.lean). The [stronger argument](Lean/Broad13Stronger.lean) uses the threshold $\rho=16/10^{10}$ and two choices of center.
+
+- **Every $|r_i|\ge\rho$.** Choose the sign so two coefficients are positive. The segment joining their vertices crosses the opposite triangle at $O$. Move $O$ one percent toward the midpoint of the segment. Give each endpoint weight $0.005$ and each triangle vertex weight $1.98|r_i|$. The center stays on the same line, and all weights are at least $1.98\rho$. Use $\delta=1.98\rho/117$.
+- **Some $|r_i|<\rho$.** Another coefficient has magnitude at least $0.2499$. Flatten one point into the plane of three others. At least $0.99/468$ of radius remains, so take $\delta=1/500$. The transfer back costs a factor of at most $1+4.02\rho$.
+
+The [two inequalities](Lean/Broad13Pivot.lean) both give the guaranteed excess $10^{-24}$, independently of the grid.
+
+## Four continuous parameters for the two views
+
+For a fixed solid, choose its two projection planes. A [closed unit disk](Lean/Disk13.lean) describes each plane using an upper-hemisphere normal
+
+$$
+(x,y,\sqrt{1-x^2-y^2}).
+$$
+
+Once the planes are fixed, [two relative signs](Lean/Pair13.lean) account for handedness. Let $H_i$ be the host points and $Q_j$ the moving points after selecting the sign. The remaining scale, planar rotation and translation can be combined in the map
+
+$$
+(X,Y)\longmapsto (pX+qY+u,\ pY-qX+v).
+$$
+
+Its squared scale is $p^2+q^2$. For each ordered host pair take a perpendicular $n$ to its difference. For each moving vertex the transformed point must have scalar product with $n$ at most $\max_i n\cdot H_i$. The [polygon test](Lean/Panel13.lean) shows that these inequalities suffice even when some projected points coincide or are collinear.
+
+For five vertices the formula produces at most 125 rows, including repetitions and zero rows. The [feasible set](Lean/Sim13.lean) in $(p,q,u,v)$ is a bounded polytope. From any feasible point the [active-constraint argument](Lean/Vertex13.lean) can reach a vertex without decreasing squared scale. At that vertex [four independent tight rows](Lean/FourContacts.lean) determine all four unknowns. The four contacts need not involve four different moving vertices. Solve the nonsingular systems and check each answer against every row.
+
+The [exact criterion](Lean/AllViews13.lean) states that $\nu(K)>s$ for $s>0$ precisely when some two disk points, relative sign and valid four-row choice give squared scale greater than $s^2$. The [compactness proof](Lean/ContactLimit13.lean) shows that a placement with boundary contact exists at the supremum. So for every $s>0$ the [weak comparison](Lean/Optimal13.lean) $\nu(K)\ge s$ also reduces to one pair of disk points, one sign and one valid four-row choice, with squared scale at least $s^2$. This includes the exact proposed scale itself.
+
+This reduces the search over placements for one solid to four continuous coordinates and finite choices. The two disks still range continuously, and the shapes in the conjecture also vary. For earlier work on planar similarity and polygon containment see [Timothy M. Chan and Isaac M. Hair, SoCG 2024](https://doi.org/10.4230/LIPIcs.SoCG.2024.34).
+
+## Independent pole heights
+
+Take an equilateral triangle of circumradius one. Place the two poles on its central perpendicular on opposite sides at heights $h,b>0$. [The comparison for this family](Lean/Shape13All.lean) allows the heights to vary independently. It gives $\nu\ge s$ at Hervay’s proposed value for the entire positive quadrant and shows that equality requires similarity to the proposed bipyramid. The [height ranges](Lean/Shape13Range.lean) and [certified subdivisions](Lean/Shape13Join.lean) meet without a gap. Identifying the value at the candidate also uses [Hervay’s separate upper certificate](https://github.com/bence-hervay/nopert-nieuwland-lean/blob/6e5b9fbf5f24845b10e50ae981332e99f04acc06/Polyhedra/Other/LowestNuTriangularBipyramid/Result.lean). Solids with an arbitrary equator or displaced poles still require a global argument.
+
+After interchanging poles if needed, let $h\le b$. A projection along an edge makes one equatorial point coincide with the lower pole. A small rotation uses the extra height of the taller pole. The proof checks 105 polynomial coefficients, uses 1,042 exact camera certificates in thirteen regions and handles $b\ge15$ by fitting a rectangle into a triangle. For example, $1\le h\le1.25$ and $h+0.01\le b\le1.26$ give $\nu\ge1.0073$.
+
+## Version 13 replacement search
+
+The corrected search starts from all **138,947,734 boxes** left by the first version 11 sweep. It checks all coordinates of each moving vertex. The independent integer replay removed **57.98285%** of those input tuples and closed 32,911,345 whole parent boxes.
+
+| Disposition | Share of incoming tuples |
+| --- | ---: |
+| Projection certificates | 57.35307% |
+| Geometric exclusions | 0.62952% |
+| Thin regions | 0.00026% |
+| Still open | 42.01715% |
+
+Subdivision and merging left **708,531,160 rectangles** containing **0.08610556%** of the original raw lattice. A single parent can leave several smaller rectangles. This grid contains geometrically impossible tuples. Its retained share gives no estimate of the fraction of the proof left.
+
+A [two-apex test](Lean/Sweep13.lean) permits a three-dimensional moving frame. The [sixty sample regions](Lean/Sweep13Samples.lean) have separate Lean proofs on continuous boxes. The large search counts require external integer verification. A complete global certificate is still missing.
+
+## Earlier results and versions
+
+The [attainment proof](Lean/GlobalFive.lean) excludes collapse to a line, flattening and loss of a vertex. The [tetrahedron comparison](https://devsingh05.github.io/math/results/tetrahedron-nieuwland/) and a [shallow cap](Lean/CapFamily.lean) supply the upper bound. Every [square-base pyramid](Lean/SlantAll.lean) has passage number at least $1.00723$.
+
+The [rational covering criterion](Lean/RationalCover.lean) gives a finite certificate formulation for the sharp bound with rigidity. Later proofs allow [varying rotations](Lean/MovingSpin.lean), [moving sight lines](Lean/SheetSound.lean) and [all rolls for a triangular opening](Lean/RollGeometry.lean). The [version 12 geometric results](Lean/Passage12.lean) include [displaced poles](Lean/Ana12Near.lean). The revision history on [entry 74](https://devsingh05.github.io/math/results/five-vertex-nieuwland/) retains the dated releases and their archived proof downloads.
+
+## Reproducing the proof
+
+Download the [proof bundle](https://devsingh05.github.io/math/five-vertex-nieuwland/v16/Proof.zip) and follow the instructions in `Lean/README.md`. The [entry point](Lean/Passage16.lean) brings together 1123 project modules. See the [verification record](Verification.txt), [axiom audit](Audit/Lean.txt) and [kernel replay](Audit/Replay.txt). The proof of the uniform bound is independent of the numerical searches. The numerical checks on the targeted populations are separate from the Lean proofs. The [version 13 archive](https://devsingh05.github.io/math/five-vertex-nieuwland/v13/Proof.zip) contains the earlier grid guide. The two withdrawn decision streams are used only to reproduce the correction. No journal peer review is recorded.
+
+The proof uses Bence Hervay’s definitions and exact contact data, and the qualitative passage theorem of [Tom Murphy VII and the Noperts contributors](https://github.com/tom7/noperts/blob/df575cc1ba80616d9adc09bfce7f7c2aaedfc0c6/proof/Minimality/FewVertices.lean). The archive gives the full source credits and license texts. [Related work](Prior-work.md) · [Checksums](SHA256SUMS)

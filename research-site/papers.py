@@ -289,6 +289,8 @@ class Edition:
             tex = re.sub(r'\\lbl'+BRACED, lambda m:r'\textbf{'+m[1]+'.} ', tex)
             tex = tex.replace(r'\par}', '}')
         elif self.slug in GEOMETRY_NOTES:
+            # The print proof ends flush right. Keep the square in the reader.
+            tex = tex.replace(r'\hfill$\square$', r'$\square$')
             msc = re.search(r'\\subjclass\[2020\]'+BRACED,preamble)[1]
             keywords = re.search(r'\\keywords'+BRACED,preamble)[1]
             tex = tex.replace(r'\maketitle',r'\emph{2020 Mathematics Subject Classification.} '

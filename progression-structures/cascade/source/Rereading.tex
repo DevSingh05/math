@@ -1,0 +1,527 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={A clock that rereads any prescribed sign sequence}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[A clock that rereads signs]{A clock that rereads any prescribed sign sequence}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\begin{document}
+\begin{abstract}
+Write down any sequence of signs. Read one sign at a time, sometimes
+reading the same sign again. Advance to the next sign exactly when
+the power of two dividing the current reading of a dyadic clock
+has odd exponent. For almost
+every initial clock reading the resulting sequence has unbounded
+discrepancy divided by the square root of the step on ordinary
+arithmetic progressions. The prescribed sequence need not be typical
+for any invariant measure. In a finite version we allow an arbitrary
+polynomial phase of fixed degree, chosen after seeing the clock,
+and bound the expected best correlation with all words satisfying
+a square-root bound. The proof changes from reading time to the
+index in the prescribed sequence, then uses the spectral effect
+of changing back. For readings of nontrivial powers of a particular
+zero-entropy transformation with singular continuous spectrum,
+we obtain a bound uniform in the initial clock reading.
+\end{abstract}
+\maketitle
+
+\section{Repeating or skipping signs}
+
+Let $K=\Z_2$ be the dyadic integers with Haar probability $dy$.
+One can sample $y$ by independent fair binary digits, starting at
+the units digit. Write $T y=y+1$. The clock displays $y+1$ at
+its first tick. Take
+\[
+ p(y)=v_2(y+1)\bmod 2 \in\{0,1\}.
+\]
+The value at $-1$ can be set to zero. For either $k=p$ or $k=1+p$
+put
+\[
+ m_n(y)=\sum_{i=0}^{n-1}k(T^i y),\qquad x_n(y)=b_{m_n(y)}.
+\]
+The input $b=(b_j)_{j\ge0}$ is an arbitrary fixed sequence of signs.
+Start by reading $b_0$. For $k=p$ we advance or repeat, and for
+$k=1+p$ we advance one or two places. At $y=0$ the first rule
+begins with readings
+\[
+ b_0,b_0,b_1,b_1,b_1,b_1,b_2,b_2,b_3,b_3,b_4,b_4,b_4,b_4.
+\]
+Only the initial clock reading is random. In the first rule,
+after a possible initial partial run, each input position is read
+either twice or four times.
+
+For any signing $x$ on the nonnegative integers put
+\[
+ D_x(d)=\sup_{a\ge0,\ l\ge1}
+           \left|\sum_{j=0}^{l-1}x_{a+jd}\right|.
+\]
+\begin{theorem}\label{main}
+For either rule, for every fixed $b$, almost surely in $y$,
+\[
+             \limsup_{d\to\infty}\frac{D_{x(y)}(d)}{\sqrt d}=\infty.
+\]
+\end{theorem}
+Here every sum uses a single intact progression in the output.
+The exceptional set may depend on $b$. In particular this does
+not settle the unrestricted two-colour question of Erd\H{o}s.
+
+Write $\e(t)=\exp(2\pi i t)$ and $\T=\R/\Z$. Let $\mathcal W_N(C)$
+consist of all words $a_0,\ldots,a_{N-1}$ with $|a_i|\le1$
+such that every internal arithmetic progression of positive step
+$d$ has sum at most $C\sqrt d$ in modulus.
+
+\begin{theorem}\label{finite}
+For every fixed $C\ge1$ and integer $s\ge0$,
+\begin{equation}\label{test}
+ \lim_{N\to\infty}
+ \sup_{|b_j|\le1}
+ \E_y\sup_{\substack{a\in\mathcal W_N(C)\\
+                 P\in\R[t],\ \deg P\le s}}
+ \left|\frac1N\sum_{n<N} a_n\e(P(n)) b_{m_n(y)}\right|=0 .
+\end{equation}
+This holds more generally for any bounded measurable
+$k:K\to\Z_{\ge0}$ satisfying the following two conditions.
+\begin{enumerate}
+\item There is a fixed $H$ such that almost surely some increment
+in every $H$ consecutive times is positive.
+\item For infinitely many $j$ there are two consecutive integers
+each taken by $m_{2^j}(y)$ with probability at least $\eta$,
+where $\eta>0$ is fixed.
+\end{enumerate}
+\end{theorem}
+
+Only finitely many input terms matter at each $N$. They can be
+chosen afresh at each length, before the clock is sampled.
+The comparison word and phase can depend on the sampled clock.
+For sign inputs, with probability tending to one the proportion
+of agreements with every sign competitor in $\mathcal W_N(C)$
+is within any fixed tolerance of one half. In particular the
+probability that the entire output prefix belongs to this class
+tends to zero, by using the output itself as competitor.
+For fixed $b$ this excludes a bound at every step almost surely,
+by taking the union over integer $C$. A bound for all large steps
+also bounds every smaller step since $D_x(d)\le hD_x(hd)$ for
+any positive integer $h$. This proves Theorem~\ref{main}
+from Theorem~\ref{finite}.
+
+\paragraph{Checking the two rules.}
+Among four consecutive states there is one with $y=1$ modulo four,
+so the integer $y+1$ being tested equals $2$ modulo four and $p=1$. For $p$ the identity
+\[
+ \sum_{i<2^j}p(y+i)=A_j+(-1)^j p(\lfloor y/2^j\rfloor),
+ \qquad A_0=0,\quad A_{j+1}=2^j-A_j
+\]
+holds almost surely. Here the floor drops the first $j$ digits.
+Indeed $p(2u)=0$ and $p(2u+1)=1-p(u)$, so the two terms starting
+at $y+2i$ sum to $1-p(\lfloor y/2\rfloor+i)$.
+The high digits are again Haar and $\PP(p=1)=1/3$, by summing
+$2^{-r-1}$ over positive odd $r$. The second condition therefore
+holds with $\eta=1/3$ at every scale, and adding one to the speed
+just adds $2^j$ to the sum.
+
+\section{Two consequences of the same pair of return times}
+
+Let $k$ satisfy the two hypotheses. We shall use the following
+fact twice. For $t\in\T$ the unitary on $L^2(K)$
+\[
+               V_t f(y)=\e(tk(y))f(Ty)
+\]
+has no eigenfunction other than zero when $t\ne0$.
+Indeed a nonzero eigenfunction of eigenvalue $\lambda$ can be
+normalized to have modulus one by ergodicity of $T$. Since
+$T^{2^j}$ tends strongly to the identity on functions, iteration
+would give
+\[
+              \|\e(t m_{2^j})-\lambda^{2^j}\|_2\longrightarrow0.
+\]
+Strong convergence follows first on functions of finitely many
+digits and then by density. On the two positive-probability
+atoms the two values would both approach the same phase, although
+their distance is always $|\e(t)-1|$.
+
+\subsection*{First use, changing to input time}
+For any bounded measurable $\phi$ on $K$ and arbitrary complex
+numbers $|c_m|\le1$ we claim
+\begin{equation}\label{average}
+ \frac1N\sum_{n<N}\int_K \phi(T^ny)c_{m_n(y)}\,dy
+  =\frac{\int_K\phi\,dy}{aN}\sum_{0\le m<aN}c_m+o(1),
+ \qquad a=\int_K k\,dy .
+\end{equation}
+The error is uniform in the entire list $c$. This matters when
+$b$ is chosen without a stationarity assumption.
+
+Let $B=\{k>0\}$ and $T_B$ be first return on $B$. For $z\in B$
+write $r(z)$ for the number of steps since the preceding visit to
+$B$. Up to null sets, the disjoint blocks
+$T^{-i}z$, $0\le i<r(z)$, partition $K$ as $z$ runs through $B$.
+In particular $r\le H$. Put
+$\Phi(z)=\sum_{0\le i<r(z)}\phi(T^{-i}z)$.
+On the space of pairs $(z,l)$ with $z\in B$ and $0\le l<k(z)$
+use the probability $d\xi=dz\,d\#(l)/a$. The transformation $W$
+advances one level, moving from the top to $(T_B z,0)$.
+This tower preserves $\xi$ and is ergodic since $T_B$ is ergodic.
+It is weakly mixing. In fact an eigenfunction for $\e(t)$ on the
+tower restricts at level zero to a function $F$ with
+$F(T_Bz)=\e(t k(z))F(z)$. Extend $F$ constantly through each
+preceding block ending at $z$. Then $F(Ty)=\e(t k(y))F(y)$,
+so $V_{-t}$ has a fixed vector and $t=0$.
+
+For each $m\ge1$,
+\begin{equation}\label{count}
+ A_m:=\int_K\sum_{n\ge0:\ m_n(y)=m}\phi(T^n y)\,dy
+   =a\int (\ind_{l=0}r)\, (\ind_{l=0}\Phi)\circ W^m\,d\xi .
+\end{equation}
+Indeed every initial point in a block ending at $z$ sees the
+same list of future complete blocks, starting in input time at
+$k(z)$. A complete block ending at $z'$ contributes precisely
+$\Phi(z')$ at its input index. The tower lands at level zero
+exactly at those indices. There are $r(z)$ initial points per
+block in this change of variables, each integrated against $dz$.
+The restriction $m\ge1$ discards the initial partial block.
+
+Since $\int_B r\,dz=1$ and $\int_B\Phi\,dz=\int_K\phi\,dy$,
+weak mixing gives
+\[
+        \frac1M\sum_{1\le m\le M}
+           |A_m-a^{-1}\textstyle\int_K\phi\,dy|\longrightarrow0.
+\]
+In the original sum one may replace $0\le n<N$ by
+$1\le m_n(y)<aN$. The number of indices changed is at most
+$H(|m_N(y)-aN|+3)$, since each index value occurs at most $H$
+times and the values are nondecreasing. The ergodic theorem
+makes its integral $o(N)$. This proves~\eqref{average}.
+
+\subsection*{Second use, returning to reading time}
+Let $(Z,\rho,S)$ be any invertible probability-preserving system
+on a standard probability space. Equip
+\[
+               R(y,z)=(Ty,S^{k(y)}z)
+\]
+with product measure $dy\,d\rho$. Say that a Borel set $E\subset\T$
+is a dyadic transversal if no two distinct points of $E$ differ
+by an element of $\Z[1/2]/\Z$.
+
+\begin{lemma}\label{spectral}
+Every spectral measure of $R$ restricts to a purely atomic
+measure on every countable union of dyadic transversals.
+The only eigenvalues are dyadic roots of unity. If $S$ is
+ergodic then $R$ is ergodic.
+\end{lemma}
+
+\begin{proof}
+Decompose the unitary of $S$ into a countable orthogonal sum
+of cyclic spaces, each represented on an $L^2(\sigma)$ by
+multiplication by $\e(t)$. On each corresponding space
+$L^2(\sigma;L^2(K))$ the unitary of $R$ acts by $V_t$ at $t$.
+For a section the spectral measure is the integral of its
+fibre spectral measures, by testing Fourier coefficients and
+then using uniqueness. Measurability follows first on continuous
+tests by uniform approximation and then for Borel sets.
+
+For fixed $t$ and one dyadic transversal $E$, the spectral
+subspace of $V_t$ over $E$ has dimension at most one. Indeed if
+$f$ belongs to it then $\chi f$ has spectral support shifted by
+the frequency of $\chi$ for each character $\chi$ of $K$.
+For a nonconstant character these supports are disjoint. Thus
+$\int\chi|f|^2=0$, so $|f|^2$ is constant. By polarization the
+product $f\bar g$ of any two such vectors is constant as well.
+This rules out two orthogonal unit vectors. A one-dimensional
+spectral subspace gives an eigenvector, which has already been
+excluded for \emph{every} $t\ne0$. In particular the projection
+over $E$ vanishes on every such fibre. This uniform vanishing
+permits integration even for a continuous $\sigma$.
+At $t=0$ only the pure point spectrum of $T$ remains. Taking
+$E$ to be a singleton also locates all eigenvectors, including
+the invariant vectors. These last are constant in $y$ and
+$S$-invariant in $z$. This proves all claims.
+\end{proof}
+
+\section{The comparison with a square-root word}
+
+We give the details for the polynomial factor because it is
+allowed to depend on the clock. In any stationary system, for a
+coordinate $f$ satisfying
+\begin{equation}\label{cap}
+      \E\left|\sum_{j<l} f\circ U^{jd}\right|^2\le C^2 d
+                         \qquad(l,d\ge1)
+\end{equation}
+under the transformation $U$, its spectral measure $\mu_f$ obeys
+\[
+       \int_{\T}\dist{dt}^{-2}\,d\mu_f(t)\le2\pi^2 C^2d.
+\]
+Here $\dist{t}$ denotes distance to an integer. Average the
+squared geometric sum over lengths and use Fatou's lemma. The
+pointwise limit off the poles is $2/|1-\e(dt)|^2$, with divergence
+at the poles. Dirichlet approximation now excludes atoms. By the
+transversal theorem of \cite[Theorem 2]{rational} the measure
+is carried by countably many dyadic transversals. The finite-prime
+case of \cite[Section 19]{count} suffices here. These transversals
+are Haar null by their disjoint dyadic translates. The same
+conclusions hold under $U^L$ for any fixed $L\ge1$, by applying
+the estimate to steps $Ld$.
+
+\begin{lemma}\label{join}
+Suppose $S$ is ergodic. Consider an ergodic stationary joining
+of the product system $R$ in Lemma~\ref{spectral}, a coordinate
+$f$ satisfying~\eqref{cap}, and a phase $w$ whose successive
+values are the exponentials of a real polynomial of degree at
+most $s$, with coefficients allowed to depend on the point.
+For every bounded observation $g$ of $R$ one has
+$\E[fwg]=0$.
+\end{lemma}
+
+\begin{proof}
+Use $U$ also for composition by the joining transformation.
+Write
+\[
+ U^n w=\e\left(\sum_{j=0}^s \binom nj z_j\right),
+ \qquad U z_j=z_j+z_{j+1}\pmod1,\qquad z_{s+1}=0.
+\]
+These coordinates in $\T$ are determined by finite differences.
+Work downwards from the top index. Whenever the higher
+coordinates are all on a fixed rational grid, a fixed positive
+multiple of the current coordinate is invariant and hence
+constant. Thus either all positive-index coordinates are on
+fixed rational grids or there is a highest $r\ge1$ with $z_r$
+a constant irrational modulo a finite rational grid, and all
+higher coordinates on such grids.
+Choose $Q$ divisible by $s!$ times a common denominator of
+the grids. In $U^{Qn}w$ the rational contributions at those
+indices disappear, since the denominator divides
+$\binom{Qn}j$ for $1\le j\le s$. Re-expanding in the binomial
+basis, there is either a constant phase along $U^Q$ or
+\[
+ V^n w=\e\left(\sum_{j=0}^r \binom nj\zeta_j\right),
+ \qquad V=U^Q,\quad \zeta_r=\beta
+\]
+with $\beta$ a fixed irrational. This follows also by taking
+successive differences at spacing $Q$.
+
+For the constant or linear case the spectrum of $wg$ under $V$
+is a translate of that of $g$ under $V$, by cancellation of $w$
+in the autocorrelations. This spectrum restricts to a purely
+atomic measure on each dyadic transversal. Indeed translations
+preserve transversals and the inverse image under multiplication
+by $Q$ of one such set splits into finitely many transversals.
+For the latter split into intervals of length $1/Q$ so that
+multiplication is injective on each. Apply Lemma~\ref{spectral}.
+Spectral singularity with $\overline f$ proves the claim.
+
+For $r\ge2$, the vector $(\zeta_1,\ldots,\zeta_{r-1})$ is Haar
+and independent of $R$. To see this, test a nontrivial character
+of the vector against a bounded function $b$ of $R$. Its
+successive values under $V$ are polynomial phases of positive
+degree with fixed irrational leading coefficient, by considering
+the lowest index with nonzero coefficient in the character.
+For degree one the correlation is zero by the mean ergodic theorem
+and absence of irrational eigenvalues of $R^Q$. At higher degree
+the same conclusion follows by induction. Average the products
+of the character and $b$ over translates by $V$. For each fixed
+positive lag the inner products of these translates vanish by the
+induction hypothesis applied to the differenced phase and
+$(V^h b)\bar b$. The average therefore tends to zero in $L^2$.
+This induction works for any polynomial phase with fixed irrational
+leading coefficient and measurable lower coefficients.
+
+Consequently $\E[(V^h(wg))\overline{wg}]=0$ for every $h\ge1$,
+by integrating the factor $\e(h\zeta_1)$. Thus the spectrum is
+a multiple of Haar measure, again singular to the spectrum of
+$\overline f$ under $V$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+If the result fails, choose lengths tending to infinity and inputs
+with the expected supremum bounded below by a fixed positive number.
+Use the closed complex unit disk as alphabet. Extend inputs on
+both sides, and choose the comparison words and phases measurably
+within $1/N$ of the optimum, absorbing a constant phase to make
+the correlation real and nonnegative. Countable dense choices
+suffice. Extend comparison words by zero.
+
+Use $Z$ equal to the two-sided input shift space, with shift $S$.
+Average the following records over $y$ and over $0\le n<N$:
+\[
+   (T^n y,\ S^{m_n(y)}b,\ S^n a,\ S^n(\e(P(j)))_{j\in\Z}).
+\]
+Take a weak limit, passing also to a weak limit $\rho$ of the
+empirical input measures at $0\le m<a_*N$, where
+$a_*=\int k$. This last measure is stationary by telescoping.
+The marginal on the first two coordinates is exactly $dy\,d\rho$
+by~\eqref{average}, first on product tests. The whole limit is
+stationary under the skew rule $R$ and ordinary shifts in the
+other two coordinates, again by telescoping. For measurable $k$
+approximate its finite partition in measure by a clopen partition
+of $K$. The clock marginal is always Haar, so for bounded continuous
+tests the resulting error is uniformly small before and after
+the limit.
+
+Every fixed internal progression test passes to the limiting
+comparison sequence because a fixed window meets the ends with
+vanishing probability. The condition on the phases is closed by
+vanishing of the difference of order $s+1$ in $\T$. In almost
+every ergodic component these properties still hold. Also the
+marginal on the first two coordinates in such a component is
+$dy\,d\rho'$ for some ergodic component $\rho'$ of $\rho$.
+Indeed decomposing $\rho$ first gives a decomposition of the
+product into ergodic measures by Lemma~\ref{spectral}. Uniqueness
+of ergodic decomposition gives the assertion.
+Apply Lemma~\ref{join} with the comparison reading $f$ and the
+input reading $g$ at zero. The limiting correlation must vanish,
+contradicting its positive lower bound.
+\end{proof}
+
+\section{An example without exceptional clocks}
+
+For the two explicit speeds $k=c+p$, $c\in\{0,1\}$, consider
+the corresponding tower $W$ of Section 2. Call $b$ generic
+for $\rho$ if its empirical sequence measures converge weakly
+to that stationary law, using any extension on the negative side.
+
+\begin{theorem}\label{powers}
+Suppose $b$ is generic for a law $\rho$ which is a factor of
+$W^r$ for some integer $r\ge2$, or which is strongly mixing.
+Then
+\[
+ \lim_{N\to\infty}\sup_{y\in K}
+ \sup_{\substack{a\in\mathcal W_N(C)\\P\in\R[t],\ \deg P\le s}}
+ \left|\frac1N\sum_{n<N}a_n\e(P(n))b_{m_n(y)}\right|=0 .
+\]
+For signs Theorem~\ref{main} then holds at every clock reading.
+In particular for any measurable sign observable $g$ of the tower,
+almost every $\omega$ gives such an input $b_j=g(W^{rj}\omega)$.
+For $g$ nonconstant modulo null sets this process has zero entropy and, after
+centring, singular continuous spectrum.
+\end{theorem}
+\begin{proof}
+Take $j$ even and write $L_j=c2^j+A_j$. For each fixed $r\ge1$
+the block identity gives
+\[
+ m_{r2^j}(y)=rL_j+D_r(\lfloor y/2^j\rfloor),
+ \qquad D_r(u)=\sum_{i<r}p(u+i).
+\]
+Here $L_j\to\infty$, since $A_j=(2^j-(-1)^j)/3$ by induction.
+With $W$ also denoting its unitary on functions we have weakly
+\[
+             W^{rL_j}\longrightarrow P_r(W),
+ \qquad P_r(z)=\int_K z^{-D_r(u)}\,du,\quad |z|=1 .
+\]
+Indeed for $(y,l)$ in the tower one has
+$W^{m_{r2^j}(y)}(y,l)=(T^{r2^j}y,l)$ provided $l$ remains
+valid at the endpoint. Failure has vanishing measure by strong
+convergence of $T^{r2^j}$ to the identity. For a bounded test
+$F$ and $0\le h\le r$, extend $W^{-h}F$ by zero on invalid levels.
+Its evaluation at $(T^{r2^j}y,l)$ differs from its evaluation
+at $(y,l)$ by $o(1)$ in $L^2$. On the event
+$D_r(\lfloor y/2^j\rfloor)=h$ the first evaluation is exactly
+$W^{rL_j}F(y,l)$ off the exceptional set. Finally the event
+depends only on the high digits, so its integral against any
+fixed integrable function of $y$ tends to its probability times
+the integral of that function, by approximation using low digits.
+This applies with level indicators included. Sum over $h$ and
+use density.
+
+In particular $P_1(z)=(2+z^{-1})/3$ never vanishes. This excludes
+any absolutely continuous spectral part of $W$, since there
+the weak limit would vanish by the Riemann--Lebesgue lemma.
+Weak mixing excludes atoms off constants. Both properties pass
+to powers since $z\mapsto z^r$ preserves null sets and is finite
+to one. A finite observation depending on the level and a fixed
+number of low digits has only $O(N)$ words of length $N$. Take
+$2^j$ just larger than $HN+H$. The initial level and low $j$
+digits determine the word except for the speed at a possible
+single visited value with $y+1=0\bmod 2^j$. There are two choices for
+this speed. General finite observations are approximated in
+probability by these. If the error is $\epsilon$ on an alphabet
+of size $q$, the entropy per letter increases by at most
+$-\epsilon\log\epsilon-(1-\epsilon)\log(1-\epsilon)+\epsilon\log q$
+by recording errors and the correct letters there. This proves
+zero entropy, also for fixed powers by taking a longer word.
+Ergodicity of $W^r$ gives the typical-input assertion.
+
+Every joining of $W$ and $W^r$, $r\ge2$, is the product. Indeed
+conditional expectation from the second system to the first gives
+a contraction $J$ with $WJ=JW^r$. Taking powers $L_j$ yields
+\[
+             P_1(W)J=JP_r(W)
+             \quad\Longrightarrow\quad
+             J\big(P_1(W^r)-P_r(W)\big)=0.
+\]
+The Laurent polynomial $P_1(z^r)-P_r(z)$ is nonzero. With positive
+probability $0<D_r<r$, since $p(u)=0$ and $p(u+1)=1$ when $u=0\bmod 4$.
+Its finitely many roots carry no spectrum on the centred space,
+so the operator in parentheses has dense range there. Thus $J$
+kills the centred space. For a factor of $W^r$ compose the
+conditional expectation with projection onto that factor.
+For strongly mixing input the corresponding weak limit on the
+centred space is zero, and $P_1(W)$ is invertible. This again
+gives only the product joining.
+
+Finally allow the initial clock to vary with $N$. Any limiting
+law on $K\times Z$ of the empirical records in the preceding proof
+has Haar first marginal by uniform distribution on each finite
+clock and is $R$-invariant, since $k$ is continuous except at
+one Haar-null point. Its conditional input laws satisfy
+$\nu_{Ty}=S_*^{k(y)}\nu_y$ almost everywhere. Lift to a joining
+of $W$ and $S$ by putting conditional input law $S_*^l\nu_y$ at
+tower point $(y,l)$. Invariance holds across each return, since
+the intervening zero speeds leave the conditional law unchanged.
+Its input marginal is $\rho$. Indeed the integral of a continuous
+test $F$ against this marginal is the limit of
+\[
+ \frac{1}{aN}\sum_{n<N}\sum_{0\le l<k(T^n y)}
+     F(S^{m_n(y)+l}b)
+   =\frac{1}{aN}\sum_{m<m_N(y)}F(S^m b),
+ \qquad a=\int_K k .
+\]
+Here $m_N(y)/N\to a$ uniformly by finite-clock approximation
+outside a residue of arbitrarily small density. Genericity gives
+the claimed marginal. The joining is therefore a product, forcing
+$\nu_y=\rho$ on $B$ by level zero and everywhere almost surely
+by the zero-speed rule. Thus the marginal needed in the proof
+of Theorem~\ref{finite} is again exactly the product. The rest
+of that proof applies unchanged.
+\end{proof}
+
+\paragraph{Scope of the checks.}
+The accompanying \texttt{Rereading.lean} checks the integer block
+recursion for one and several blocks, the two possible digits,
+finite estimates separating the phases, the exact input-index sum
+in the tower argument and an intermediate count in the polynomial
+test. The measure theory, spectral argument and limiting passage
+are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/results/erdos-177/}{Sign sequences with square-root progression discrepancy},
+Section 19, including the finite-prime approach of Cinna Davis.
+\bibitem{rational} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}{All prime dilations of a square-root word}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,969 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,top=1.0in,bottom=1.0in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Discrepancy from low-dimensional rows}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Low-dimensional rows]{Discrepancy from low-dimensional rows}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sH}{\mathcal S}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{abstract}
+A progression of fixed shape, read at a random start, gives a random
+sign vector. How many dimensions are needed to approximate such
+vectors? We compare the entropy of their second moment matrix to the
+entropy of a dilated Fourier measure, with an absolute additive error.
+A rectangular array combines two steps on the same scales and gives a lower bound for their joint cost in terms of their greatest common divisor. For three consecutive steps near $R$, a square-root discrepancy bound forces at least one length-$R$ row entropy above $(1/2+\epsilon)\log R$ for a fixed $\epsilon>0$. The test allows the observer to select a subspace using partial information about the start. We
+construct one signing with zero entropy and finite discrepancy at
+each step whose correlations tend to zero, uniformly over limiting
+window laws. Its spectral measure is continuous and carried
+by a set of Hausdorff dimension zero. Given any finite target
+for each step in advance, we can ensure the signing has rising
+chains of at least the requested size at every step. The
+unrestricted square-root question remains open.
+\end{abstract}
+\maketitle
+
+\section{The cost of fitting rows}
+
+For signs $x_0,x_1,\ldots$ let
+\[
+ S(a,d,l)=\sum_{j=0}^{l-1}x_{a+jd},
+ \qquad D(d)=\sup_{a\ge0,\,l\ge1}|S(a,d,l)|.
+\]
+A chain of size $s$ uses one step $d$, length $l$, residue modulo $d$
+and direction $\sigma\in\{1,-1\}$. There are at least $s$ selected
+starts on the residue in increasing order. The first directed score
+$\sigma S(a,d,l)$ is at least $s$ and each subsequent selected score
+gains exactly two. Between consecutive selected starts every directed
+score on that row is strictly above the earlier selected score.
+Every reading in each progression is present.
+
+Take windows $w$ of the signing, of lengths $N\to\infty$. For fixed
+integers $q\ge1$, $R\ge2$ choose a uniform internal start $A$ and put
+\[
+ Y_A=R^{-1/2}(w_{A+jq})_{0\le j<R},\qquad
+ \rho_{q,R}=\lim_{N\to\infty}\E Y_A Y_A^*,
+ \qquad S_{q,R}=-\tr(\rho_{q,R}\log\rho_{q,R}).
+\]
+Work along one subsequence where all limits exist. The matrix is
+positive semidefinite of trace one, so $S_{q,R}$ is the entropy
+in bits of its eigenvalues. We use $0\log0=0$.
+
+At integer depth $M\ge1$ take disjoint intervals $[s_i,h_i)\subset[0,M)$
+with integer endpoints. For each interval choose $q_i,R_i$ with
+$q_i\le 2^{s_i}$ and $q_i R_i\ge 2^{h_i}$. Let $r$ count the intervals
+and put
+\[
+ G_M=\sum_i(h_i-s_i-S_{q_i,R_i}).
+\]
+Thus a row that fits in few dimensions can save bits over a range
+of scales. The test adds the savings at different steps.
+
+\begin{theorem}\label{test}
+Suppose all $D(d)$ are finite.
+\begin{enumerate}
+\item If $G_M\ge\lambda M-o(M)$ with $r=o(M)$ along unbounded
+horizons $M$, where $\lambda>1/2$, then for every $\epsilon>0$
+there are arbitrarily large $d$ with arbitrarily late chains of
+size $d^{\lambda-\epsilon}$.
+\item Suppose $G_M\ge M/2-O(\log M)$ with $r=O(\log M)$ on an
+increasing unbounded sequence of horizons with bounded successive
+ratios. Suppose also that for some $b>0$ the unoccupied part of
+each $[0,t)$, $1\le t\le M$, has length at least $bt-O(\log M)$.
+Then there are arbitrarily large $d$ with arbitrarily late chains
+of size $c\sqrt{d\log d}$ for some $c>0$.
+\end{enumerate}
+At each such $d$ the length, residue and direction are common to
+the arbitrarily late chains. If some $D(q)$ is infinite the stated
+lower bounds on $D(d)$ itself hold at all multiples of $q$.
+\end{theorem}
+
+For instance, take $q_j=2^{2^{j+1}}$, $R_j=2^{2^j}$ for $j\ge0$.
+If $S_{q_j,R_j}\le\tfrac14\log R_j+O(1)$ the second part applies.
+Indeed use $[2^{j+1},3\cdot2^j)$ through $j=J$, with
+$M=3\cdot2^J$. The total saving is at least
+$\tfrac34(2^{J+1}-1)-O(J)$ and at least a third of each prefix is
+unoccupied. This includes rows that lie within mean squared distance
+$1/8$ of a fixed subspace of dimension at most $R_j^{1/7}$, as follows from Theorem~\ref{adaptive}. The subspace can vary with $j$.
+
+Here is a consequence for two steps of comparable size. Their
+two intervals of scales would overlap almost completely in the
+test above. We sample both steps on one rectangle.
+
+\begin{theorem}\label{pair}
+For $R\le a,b\le2R$ put $g=\gcd(a,b)$. If $D(d)\le C\sqrt d$
+for all $d$ with $C\ge1$, then for an absolute $c_1>0$,
+\begin{equation}\label{gcd}
+ S_{a,R}+S_{b,R}\ge
+ \log(R/g)+\frac{c_1}{C^2}\log g-2\log C-O(1).
+\end{equation}
+For the next two assertions assume only that each $D(d)$ is finite.
+\begin{enumerate}
+\item If at unbounded $R$ one can choose $a,b$ as above with
+$S_{a,R}+S_{b,R}\le\log(R/g)-\eta\log R$ for some $\eta>0$,
+then arbitrarily large $d$ admit arbitrarily late chains of size
+$d^{(1+\eta)/2-\epsilon}$ for every $\epsilon>0$.
+\item Suppose $S_{a,R}+S_{b,R}\le\log(R/g)+O(\log\log R)$
+and $g\ge R^\delta$ for a fixed $\delta>0$ on an increasing
+unbounded sequence of $R$ with bounded successive ratios of
+$\log R$. Then arbitrarily large $d$ admit arbitrarily late
+chains of size $c\sqrt{d\log d}$ for some $c>0$.
+\end{enumerate}
+\end{theorem}
+
+For example, if the two rows of steps $R$ and $R+1$ each have
+entropy at most $0.45\log R$ infinitely often at the same $R$,
+the chain exponent can be taken arbitrarily close to $0.55$.
+The progressions giving the chains can have a different step
+from either input. Equation~\eqref{gcd} also says that for a
+signing with the square-root bound any two steps in this range
+with entropies at most $(1/2-\eta)\log R$ must have greatest
+common divisor $\gg_C R^{2\eta}$.
+
+For three nearby steps there is a strict gain even at the
+half-entropy threshold.
+
+\begin{theorem}\label{three}
+Suppose $D(d)\le C\sqrt d$ for all $d$. There is a constant
+$\kappa=\kappa(C)>0$ such that, for every sufficiently large
+integer $R$, every $R\le q\le2R$ and every integer
+$1\le h\le R^\kappa$,
+\[
+             \sum_{i=0}^2 S_{q+ih,R}\ge(3/2+\kappa)\log R .
+\]
+\end{theorem}
+
+If all three entropies for steps $q,q+1,q+2$ with $R\le q\le 2R$ are at most
+$(1/2+o(1))\log R$ along an unbounded sequence of $R$, then
+$D(d)/\sqrt d$ is unbounded. When the individual discrepancies
+are finite this gives arbitrarily late chains larger than any
+fixed multiple of $\sqrt d$ at arbitrarily large $d$. The gain
+comes from the additive relation between three frequencies. The
+two-step estimate alone would allow equality at one half.
+Corollary~\ref{threegeneral} extends the gain to any three
+distinct steps in an interval of fixed length.
+
+\begin{theorem}\label{adaptive}
+For each window let a finite message $Z$ depend arbitrarily on the
+start $A$, with randomization allowed. On receiving $Z=z$, choose a
+complex subspace of dimension at most $k$ in $\C^R$, $1\le k\le R$,
+with orthogonal projection $P_z$. Put $p=\E\|P_ZY_A\|^2$. Then
+\[
+ S_{q,R}\le\liminf_{N\to\infty}
+       \{ I(A;Z)+1+p\log k+(1-p)\log R\}.
+\]
+Here $I$ denotes mutual information in bits, and $k$ is fixed in the limit. The message and
+subspaces may be redesigned separately on each window.
+\end{theorem}
+
+\begin{theorem}\label{example}
+Let $F$ be any function from the positive integers to the positive
+integers. There exists a uniformly recurrent signing of zero
+word entropy with $D(d)<\infty$ for
+every $d$ and
+\[
+ \lim_{h\to\infty}\limsup_{N\to\infty}\sup_{a\ge0}
+     \left|N^{-1}\sum_{n=a}^{a+N-1}x_n x_{n+h}\right|=0.
+\]
+The shift orbit closure is uniquely ergodic. Its coordinate
+spectral probability is continuous and carried by a set of
+Hausdorff dimension zero. For \emph{every} $d$ there are
+arbitrarily late chains of size at least $F(d)$ at that step.
+For every finite collection of steps the chains can all use
+the same length, with different starts allowed. There are
+arbitrarily large such lengths. At each fixed choice of length
+given by the construction, the selected starts of a chain can
+all be translated together by multiples of its step with bounded
+gaps between successful translations.
+\end{theorem}
+
+In particular even the better of copying and reversing all signs at
+a large fixed shift has limiting success close to one half. The
+order of limits matters. No uniform claim for shifts varying with
+the window length is intended.
+
+\section{Comparing two entropies}
+
+Write $\e(t)=\exp(2\pi\mathrm{i}t)$ and $\T=\R/\Z$. Along the
+chosen subsequence take a weak limit
+\[
+    N^{-1}\left|\sum_{j<N}w_j\e(jt)\right|^2dt\ \longrightarrow\ \mu .
+\]
+By comparing the Fourier coefficients, with a bounded number of end
+terms at each fixed shift, we have
+\[
+ \rho_{q,R}=\int v(qt)v(qt)^*\,d\mu(t),\qquad
+ v(u)=R^{-1/2}(\e(ju))_{0\le j<R}.
+\]
+The sign convention is harmless since the measure is symmetric.
+Let $H_s$ be the entropy of the depth-$s$ dyadic cell of $t$ under
+$\mu$. All partitions use half-open cells.
+
+\begin{lemma}\label{compare}
+Let $H$ be the entropy of $\lfloor R\{qt\}\rfloor$, with braces
+denoting fractional part. Uniformly in $q,R$ and the measure,
+\[
+                 |S_{q,R}-H|\ll1 .
+\]
+Consequently $H_h-H_s\le S_{q,R}+O(1)$ whenever
+$q\le 2^s$ and $qR\ge 2^h$ with $s\le h$.
+\end{lemma}
+\begin{proof}
+Write $p_i$ for the nonzero cell probabilities in $H$, retaining
+their original indices. Write $l_j$ for the positive eigenvalues of
+$\rho_{q,R}$ with orthonormal eigenvectors $u_j$. Put
+\[
+ t_{ij}=\E\big[|u_j^*v(qt)|^2\mid\lfloor R\{qt\}\rfloor=i\big].
+\]
+Each row sums to one, since the kernel gets zero weight almost
+surely. Also $\sum_i p_i t_{ij}=l_j$. For a point $y$ in cell $i$
+and $z$ in cell $k$ on the divided circle, the geometric sum gives
+\[
+ |v(y)^*v(z)|^2\ll (1+\operatorname{dist}_R(i,k))^{-2},
+\]
+where distance is cyclic on the $R$ indices. Averaging $y$ in
+cell $i$ according to the conditional law and $z$ independently
+according to the full law of $\{qt\}$ gives
+\[
+ \sum_j t_{ij}l_j\ll \sum_k p_k(1+\operatorname{dist}_R(i,k))^{-2}.
+\]
+Thus $\sum_{i,j}t_{ij}l_j\le B$ for an absolute $B$.
+Concavity of the logarithm gives
+\[
+ H-S_{q,R}=\sum_{i,j}p_i t_{ij}\log\frac{l_j}{p_i}\le\log B .
+\]
+
+Conversely the diagonal of $\rho_{q,R}$ in the orthonormal basis
+$v(k/R)$ has entropy at least $S_{q,R}$ by concavity of
+$-u\log u$ applied to the squared entries of a unitary matrix.
+This diagonal is the law obtained by sampling $y=\{qt\}$, then
+sampling $k$ with probabilities $|v(k/R)^*v(y)|^2$. Given the cell
+$i$ of $y$ the entropy of $k$ is bounded absolutely by the same
+inverse-square estimate. Indeed compare to probabilities proportional
+to $(1+\operatorname{dist}_R(i,k))^{-2}$ and sum the convergent
+logarithmic moment. This proves the reverse inequality.
+
+In one depth-$s$ cell the range of $qt$ has length at most one
+before reduction. Given the cell of $\{qt\}$ of width $1/R$, there
+are at most two intervals of length at most $1/(qR)$ for $t$ there.
+These meet at most four depth-$h$ cells. Conditional entropy now
+gives the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{adaptive}]
+For a positive semidefinite trace-one matrix write $\sH(\rho)=-\tr\rho\log\rho$.
+We first give an elementary information inequality. For unit
+vectors $v_i$ and probability vectors $a,b$, write
+$\rho=\sum_i a_i v_i v_i^*$ and $\tau=\sum_i b_i v_i v_i^*$.
+Assume $b_i>0$. Then
+\begin{equation}\label{data}
+ \tr\rho(\log\rho-\log\tau)\le\sum_i a_i\log(a_i/b_i).
+\end{equation}
+We include a derivation to track the coefficient of the message
+cost. Work on the span of the vectors and first assume $a_i>0$.
+For $u>0$ maximize over matrices $X$ the expression
+\[
+ F_u(X)=2\Re\tr(\rho X)-\tr(X^*\tau X)-u\tr(X^*X\rho).
+\]
+Writing $h_i=\Re(v_i^*Xv_i)$ and bounding both squared norms
+$\|Xv_i\|^2,\|X^*v_i\|^2$ below by $h_i^2$ shows that the
+maximum is at most $\sum_i a_i^2/(b_i+u a_i)$ by completing squares.
+For eigenpairs $(r_j,f_j)$ of $\rho$ and $(t_k,g_k)$ of $\tau$
+the exact maximum, by completing squares in $g_k^*Xf_j$, is
+\[
+                  \sum_{j,k}\frac{r_j^2|g_k^*f_j|^2}{t_k+u r_j}.
+\]
+Subtract $1/(1+u)$ from both bounds and integrate from zero to
+infinity, using
+$\int_0^\infty((z+u)^{-1}-(1+u)^{-1})\,du=-\ln z$.
+Division by $\ln2$ gives \eqref{data}. Approximation by
+$(1-\delta)a+\delta b$ removes the positivity assumption on $a$.
+
+Apply \eqref{data} with the vectors $Y_i$ indexed by starts, $b$
+their uniform start law and $a$ the conditional start law given $Z=z$.
+Denote the corresponding conditional matrix by $\rho_z$ and the
+unconditional matrix by $\tau$. Averaging yields
+\[
+                \sH(\tau)\le I(A;Z)+\E\sH(\rho_Z).
+\]
+Use a basis respecting the chosen subspace to bound each last
+entropy by its diagonal entropy. The two groups have masses
+$p_z=\tr(P_z\rho_z)$ and $1-p_z$ and sizes at most $k$ and $R$.
+Their combined entropy is at most
+$1+p_z\log k+(1-p_z)\log R$. Average and use continuity in
+fixed dimension to conclude.
+\end{proof}
+
+\section{Adding the savings}
+
+Let $K_l(t)=\sum_{j<l}\e(jt)$ with $j$ starting at zero. Define
+\[
+ C_h^2=\max_{1\le d\le2^{h/2},\ 1\le dl\le2^h}
+                \frac1d\int |K_l(dt)|^2\,d\mu(t).
+\]
+These numbers are at least one and nondecreasing. We use two
+entropy bounds from \cite[Sections 2 and 3]{returns}. For an
+absolute $c_0>0$ and $0\le s\le h$,
+\begin{equation}\label{budgets}
+ H_h\ge h/2-2\log C_h-O(1),\qquad
+ H_h-H_s\le(1-c_0/C_h^2)(h-s)+O(1).
+\end{equation}
+Only the second assertion of Theorem~\ref{test} needs the second
+bound. For the first bound let $U=2^{h/2}$. At the centre of each
+depth-$h$ cell Dirichlet approximation gives $1\le d\le U$ with
+$dt$ within $1/U$ of an integer, hence within $2/U$ throughout the
+cell. For $l=\lceil U/16\rceil$ the geometric sum has modulus at
+least $l/2$ there, using the trivial case $l=1$ for small $U$.
+Since $dl\le U^2$, the cell mass is $O(C_h^2/U)$, giving the bound.
+
+\begin{proof}[Proof of Theorem~\ref{test}]
+At horizon $M$, label the transition $[j-1,j)$ by $u_j=1$ when
+unoccupied and by $u_j=0$ otherwise. By Lemma~\ref{compare} applied
+on each occupied interval,
+\begin{equation}\label{save}
+ H_M\le M-G_M+O(r),\qquad
+ 2\log C_M\ge G_M-M/2-O(1+r).
+\end{equation}
+This already gives $2\log C_M\ge(\lambda-1/2)M-o(M)$ in the
+first assertion.
+
+In the second assertion divide the unoccupied intervals further
+at powers of two, giving $O(\log M)$ pieces. On each piece
+$[s,h)$ every transition index $j$ satisfies $h\le2j$. Apply
+the second bound in \eqref{budgets} to that piece, and write
+$w_j=C_{\min(2j,M)}^{-2}$. We get
+\[
+ H_M\le M-G_M-c_0\sum_{j=1}^M w_j u_j+O(\log M),
+ \qquad \sum_{j=1}^M w_j u_j\ll \log M+\log C_M.
+\]
+By hypothesis the partial sums of $u_j-b$ are bounded below
+by $-O(\log M)$. Summation by parts and $1\ge w_1\ge\cdots\ge w_M$
+give $b\sum_{j=1}^M w_j\le\sum_{j=1}^M w_j u_j+O(\log M)$.
+Pairing each even index with the following odd one therefore gives
+\[
+             \sum_{h=1}^M C_h^{-2}\ll \log(2M)+\log C_M .
+\]
+For large $T$ choose the largest selected $M\le T$ with $C_M\le T$.
+The next selected horizon $M'$ is $O(M)$. Through $\min(T,M')$
+the sum is bounded by $M'/M$ times the sum through $M$, by
+monotonicity. If $M'\le T$ all later budgets exceed $T$, costing
+at most $1/T$. Thus $\sum_{h\le T}C_h^{-2}\ll\log(2T)$.
+Consequently $C_h\gg\sqrt h$ infinitely often, by comparison with
+the harmonic series.
+
+At each witnessing horizon $h$ take a maximizing pair $d,l$.
+The mean square of the scores in the windows tends to $d C_h^2$
+by expanding the integral. For fixed $d,l$, at most $2dl$ clipped
+terms of size at most $l^2$ in the squared sum disappear on
+division by $N$. Hence there are arbitrarily late scores of absolute
+value at least $s=\sqrt d C_h/2$. When all $D(d)$ are finite the
+witnessing steps tend to infinity as $C_h\to\infty$. Since
+$d\le 2^{h/2}$, the bounds just obtained give the claimed orders
+for $s$, with a smaller $\epsilon$ first in the power case.
+
+One residue and one direction occur arbitrarily late at that
+threshold. The sum of directed scores over any consecutive group
+of starts on that residue is at most $l D(d)$ by summing down
+the $l$ columns. Each sufficiently late high score is therefore
+preceded within $\lceil2lD(d)/s\rceil+1$ advances by a score
+below $s/2$. Take the last visits before the peak to each
+integer of parity $l$ in $[s/2,3s/4]$. A slide changes the sum by
+zero or two in absolute value. Thus the visits exist in order,
+with the required intervening scores, giving chains of size
+$\gg s$. Finally $D(q)\le mD(mq)$ by splitting into $m$ rows.
+\end{proof}
+
+\section{Combining steps on the same scales}
+
+To prove Theorem~\ref{pair} we use the following extension of
+Lemma~\ref{compare}. Choose positive integer strides $u_1,\ldots,u_k$
+and lengths $R_i\ge2$. For independent uniform indices
+$0\le j_i<R_i$ let
+\[
+ n=\sum_i u_i j_i,\qquad L=1+\sum_i u_i(R_i-1),\qquad
+     \alpha_n=\PP\Big\{\sum_i u_i j_i=n\Big\},\qquad
+     \Delta=L\sum_{n=0}^{L-1}\alpha_n^2 .
+\]
+Here $\Delta\ge1$ records the loss from sampling the interval
+of length $L$ unevenly.
+
+\begin{lemma}\label{grid}
+For $q\le2^s$ and $qL\ge2^h$ with $s\le h$,
+\[
+        H_h-H_s\le\sum_i S_{qu_i,R_i}+\log\Delta+O(1)
+\]
+with an absolute error independent of the number of strides.
+Consequently in Theorem~\ref{test} a row can be replaced by this
+array, using $L$ in place of its length and charging the right side
+without the $O(1)$ in place of its entropy.
+\end{lemma}
+\begin{proof}
+Use the unit vector
+$V(y)=\bigotimes_i v_{R_i}(u_i y)$, where the subscript specifies
+the length in Lemma~\ref{compare}. Let
+$\rho=\int V(qt)V(qt)^*\,d\mu(t)$. In the tensor product of
+eigenbases for $\rho_{qu_i,R_i}$ the diagonal is a joint law
+whose marginals are the respective eigenvalue lists. Indeed sums
+over all the other basis indices contribute one in the integrand.
+Thus by diagonal entropy and subadditivity,
+$\sH(\rho)\le\sum_i S_{qu_i,R_i}$. One may also charge just the
+entropy of this joint law when the coordinates are dependent.
+
+Put $P(y)=\sum_n\alpha_n\e(ny)$ and $F=|P|^2$. Then
+$|V(y)^*V(z)|^2=F(z-y)$. By Parseval and Cauchy--Schwarz,
+\[
+ \int_{\T} F=\sum_n\alpha_n^2,\qquad
+ \int_{\T}|F'|\le2\|P'\|_2\|P\|_2\le4\pi L\sum_n\alpha_n^2 .
+\]
+For any fixed $z$ the sum over the $L$ equal cells $I$ of
+$\sup_{y\in I} F(z-y)$ is at most
+$L\int F+\int |F'|\le(1+4\pi)\Delta$, by bounding each supremum
+by the cell average plus the variation. Hence for the weights in
+the proof of Lemma~\ref{compare}, now with $V$ and $L$ cells,
+$\sum_{i,j}t_{ij}l_j\le(1+4\pi)\Delta$, by integrating in $z$
+against the law of $\{qt\}$. The same logarithm and conditional
+entropy arguments prove the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pair}]
+Take $q=g$, $u_1=a/g$, $u_2=b/g$, and both lengths equal to $R$.
+Then $gL\asymp R^2$. Two pairs with the same position have second
+indices congruent modulo $a/g$ by coprimality, and the second
+index determines the first. Thus the multiplicity is at most
+$1+Rg/a\le1+g$, so $\max_n\alpha_n\le (1+g)/R^2$ and
+$\Delta\ll1$. For $g=1$ the positions are all distinct.
+
+Set $s=\lceil\log g\rceil$, $M=\lfloor\log(gL)\rfloor$. For
+large $R$ the grid lemma gives
+\[
+        H_M\le H_s+S_{a,R}+S_{b,R}+O(1).
+\]
+Under the square-root bound $C_h\le C$ for every $h$ by the
+mean-square transfer. Applying \eqref{budgets} at $M$ and on
+$[0,s)$ gives \eqref{gcd}. For the two chain assertions use
+the one interval $[s,M)$ in Theorem~\ref{test} with the grid
+cost. Its saving is at least $(1+\eta)\log R-O(1)$ in the first
+case and $\log R-O(\log\log R)$ in the second. In the latter
+case its unoccupied prefix has length at least $\delta\log R$.
+Since $M=2\log R+O(1)$ the horizon condition follows, passing
+to successive record horizons if necessary.
+\end{proof}
+
+\section{The strict gain for three steps}
+
+We give a finite graph argument first. All sumsets below are in
+an abelian group.
+
+\begin{lemma}\label{graph}
+Let $A,Z$ each have at most $M$ elements, with at least
+$2pM^2$ edges in $A\times Z$, $p>0$. Suppose the edge sums
+$x+z$ take at most $M$ values. There are subsets $A',Z'$ retaining
+at least $p^2 M^2/8$ edges for which
+\[
+         |(Z'-A')+(Z'-A')|\ll p^{-32}M.
+\]
+\end{lemma}
+\begin{proof}
+Discard left vertices of degree below $pM$. At least $pM^2$
+edges remain. Call an ordered pair of left vertices bad if they
+share fewer than $\tau M$ neighbours, $\tau=p^3/200$.
+Choose a uniform right vertex, padding to $M$ vertices by
+isolated ones. Its neighbourhood $U$ has expected size at least
+$pM$, and the expected number $b(U)$ of bad ordered pairs in it
+is at most $\tau M^2$. Fix a choice with
+\[
+       |U|-100 b(U)/(p^2M)\ge pM/2 .
+\]
+Discard from $U$ vertices with more than $p^2 M/16$ bad partners
+in $U$. The remainder $A'$ has size at least $pM/4$ since at
+most $16|U|/100$ vertices were discarded. Take $Z'$ to be the
+right vertices with at least $p^2M/8$ neighbours in $A'$. This
+retains the required number of edges.
+
+For any $x,x'\in A'$ there are at least $pM/8$ vertices
+$y\in A'$ good with both. Choose a common neighbour $z_1$ for
+$x,y$ and $z_2$ for $y,x'$. This gives at least
+$(pM/8)(\tau M)^2$ representations of $x-x'$ as
+\[
+       (x+z_1)-(y+z_1)+(y+z_2)-(x'+z_2).
+\]
+For fixed endpoints the four edge sums recover the choices in
+order. Counting the at most $M^4$ possible tuples gives
+$|A'-A'|\ll p^{-7}M$. Likewise for $x\in A', z\in Z'$ choose
+one of at least $p^2M/16$ neighbours $y\in A'$ of $z$ good with
+$x$, and a common neighbour $w$ of $x,y$. The triples in
+$x+z=(x+w)-(y+w)+(y+z)$ give $|A'+Z'|\ll p^{-5}M$.
+
+Put $B=Z'\cup(-A')$. Choose a nonempty $X\subset A'$ minimizing
+$L=|X+B|/|X|$, so $L\ll p^{-8}$. We recall the short growth
+argument of Petridis~\cite{pet}. For any finite $F$ one has
+$|X+B+F|\le L|X+F|$. Add the translates $X+f$ one at a time.
+If $Y\subset X$ is the part whose translate is already present,
+then $Y+B+f$ is already present on the sumset side. The increase
+there is at most $|X+B|-|Y+B|\le L(|X|-|Y|)$ by minimality.
+Iterating gives $|4B|\le|X+4B|\le L^4|X|$, where $4B$ denotes
+fourfold addition. The required sumset lies in $4B$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{three}]
+We use only $C_m\le C$ at every depth $m$. This follows from
+the hypothesis by the mean-square transfer in the proof of
+Theorem~\ref{test}. In particular, failure of the entropy conclusion
+for every positive $\kappa$ forces $C_m\to\infty$, giving the
+stated consequence for arbitrarily late chains by the same transfer.
+The arc bound from \eqref{budgets} gives $\mu(I)\ll_C |I|^{1/2}$.
+We use the restricted fourth moment estimate of
+\cite[Sections 3 and 4]{copies}, also stated for measures in
+\cite[Section 2]{triple}. The inverse moment condition
+\[
+      \int\|dt\|_{\T}^{-2}\,d\mu(t)\ll C^2d\qquad(d\ge1)
+\]
+follows by averaging $|K_l(dt)|^2$ over lengths and using
+Fatou's lemma. The norm denotes distance to the nearest integer.
+Away from the pole the squared numerator $|1-\e(ldt)|^2$ averages
+to two, and at the pole the geometric sum has modulus $l$.
+Thus for some $0<\gamma=\gamma(C)<1/4$, at each large $R$
+there is a measure $0\le\nu\le\mu$ of mass at least $7/8$ with
+\[
+             \sum_{|n|\le 2R}|\widehat\nu(n)|^4
+                          \ll_C R^{1/2-2\gamma}.
+\]
+This input relies on the inverse theorem of Shmerkin
+\cite[Theorem 2.2]{sh}. For $\lambda=\nu*\nu$ it implies
+\begin{equation}\label{energy}
+      \sum_I\lambda(I)^2\ll_C R^{-1/2-2\gamma}
+\end{equation}
+over the $R$ equal cells. Indeed the Fej\'er kernel of order
+$\lfloor R/2\rfloor$ on the difference of two points in one
+cell is $\gg R$, and elsewhere nonnegative. Its integral against
+$\lambda\otimes\lambda$ on differences is bounded above by
+the displayed fourth moment.
+
+Take $\kappa=\gamma/10000$ and $\delta=100\kappa$. Assume the
+claimed inequality fails at some large $R$. For $t$ of law $\mu$
+write $X_i=\lfloor R\{(q+ih)t\}\rfloor$ and let $L_i$ be the
+negative base-two logarithm of the marginal probability of the
+realized $X_i$. Work in $\Z/R\Z$ for the indices.
+Every pair of distinct indices has joint cell masses
+$\ll_C R^{-1+\kappa}$. Indeed the difference of the two phases
+puts $t$ in $O(h)$ intervals of length $O(1/(hR))$. In each,
+one original phase condition restricts $t$ to $O(1)$ intervals
+of length $O(1/R^2)$ since its multiplier lies in $[R,3R]$.
+Use the arc bound.
+
+There are at most $R2^{-v}$ pairs of cells with
+$L_i+L_j<\log R-v$, since each has product of marginal masses
+greater than $2^v/R$. Using the joint mass bound and integrating
+the resulting tail gives
+\[
+ \E(\log R-L_i-L_j)_+\le \kappa\log R+O_C(1).
+\]
+Also $\sum_i\E L_i\le(3/2+\kappa)\log R+O(1)$ by
+Lemma~\ref{compare}. Summing over the three unordered pairs,
+\[
+  \sum_{i<j}\E|L_i+L_j-\log R|
+                   \le8\kappa\log R+O_C(1).
+\]
+Each $|L_i-(\log R)/2|$ is at most half the sum of those three
+absolute deviations. By Markov's inequality, with probability
+at least $3/4$ all three $X_i$ lie in their respective lists
+of cells with $L_i\le(1/2+\delta)\log R$. Each list has at
+most $R^{1/2+\delta}$ entries.
+
+On this event, using mass from $\nu$, make a graph of the pairs
+$(X_0,X_2)$ between the first and last lists. Its sums belong
+to the doubled middle list with an error in $\{-1,0,1\}$ from
+rounding, by the exact relation between the three phases.
+Use $M=\lceil4R^{1/2+\delta}\rceil$. Drop all pairs whose
+mass on the event is below $R^{-1-3\delta}$. This loses
+$O(R^{-\delta})$ mass. Thus there are $\gg_C R^{1-\kappa}$
+edges by the joint mass bound, and Lemma~\ref{graph} applies
+with $p\gg_C R^{-2\delta-\kappa}$.
+
+The retained edges in that lemma carry $\nu$-mass at least
+\[
+       (p^2 M^2/8) R^{-1-3\delta}\gg_C R^{-5\delta-2\kappa}.
+\]
+For a point giving such an edge, $2ht$ lies within $1/R$
+of a difference in $(Z'-A')/R$ on the circle. Therefore for
+two such points, their sum lies in a union of
+\[
+           O(h p^{-32} M)\ll_C R^{1/2+65\delta+33\kappa}
+\]
+cells of width $1/R$, by pulling back the double sumset
+neighbourhood under multiplication by $2h$. Its $\lambda$-mass
+is at least a constant times $R^{-10\delta-4\kappa}$. But
+Cauchy--Schwarz and \eqref{energy} bound that mass above by
+$O_C(R^{-\gamma+(65\delta+33\kappa)/2})$. This is impossible
+for large $R$ by our choice of constants.
+\end{proof}
+
+\begin{corollary}\label{threegeneral}
+Fix an integer $H\ge2$. Under the same square-root bound, for
+some $\kappa_H>0$ depending only on $C,H$ and every sufficiently
+large $R$, we have
+\[
+ S_{q,R}+S_{q+ah,R}+S_{q+bh,R}
+                     \ge(3/2+\kappa_H)\log R
+\]
+whenever $R\le q\le2R$, $1\le a<b\le H$ and $1\le h\le R^{\kappa_H}$.
+In particular among any $H+1$ consecutive steps in $[R,2R]$
+at most two have entropy at most $(1/2+\kappa_H/4)\log R$.
+\end{corollary}
+\begin{proof}
+Use $\kappa_H=\gamma/(10000H)$ in place of $\kappa$ and set
+$\delta=100\kappa_H$. The joint mass and list arguments are
+unchanged up to constants depending on $H$. This time take
+the two endpoint lists as integers in $[0,R)$, multiplying
+the first by $b-a$ and the last by $a$. These maps are injective
+in $\Z$. For the retained pairs the sums
+$(b-a)X_0+aX_2$ take at most $O_H(R^{1/2+\delta})$ integer
+values since modulo $R$ they agree with $bX_1$ to within $b$.
+Thus use the graph in $\Z$ with $M$ increased by a constant
+factor depending on $H$.
+
+In the proof of Lemma~\ref{graph} the same growth argument gives
+$|(2b)B|\ll_H p^{-16b}M$ for the $(2b)$-fold sumset.
+For retained endpoints, $(b-a)(aX_2)-a((b-a)X_0)$ belongs
+to $bB$ by repeated addition. Dividing this integer by $R$
+approximates $a(b-a)bh t$ modulo one to within $O_H(1/R)$.
+Thus the same pairs of points give a sum in at most
+\[
+ O_H(hp^{-16b}M)\ll_{C,H}
+ R^{1/2+(1+32H)\delta+(1+16H)\kappa_H}
+\]
+cells. Their total mass is again $\gg_{C,H}R^{-10\delta-4\kappa_H}$.
+This contradicts \eqref{energy} by Cauchy--Schwarz since
+$10\delta+4\kappa_H+((1+32H)\delta+(1+16H)\kappa_H)/2<\gamma$.
+\end{proof}
+
+\section{A construction with vanishing correlations}
+
+We build large balanced sign words $a$ with two features. All
+their nontrivial aperiodic correlations are small. Yet any
+length-$B$ observation in a concatenation of $a$ and $-a$, where
+$B=|a|$, is easy to approximate by a common subspace. A random
+frequency on each of several long pieces gives both properties.
+
+\begin{lemma}\label{block}
+For every sufficiently large integer $j$ put
+\[
+ T=2^{j!},\qquad K=\lceil T(\log T)^3\rceil,\qquad
+ L=2^T j!,\qquad B=KL .
+\]
+There is a word $a$ of length $B$ with first sign positive and
+sum zero. With $c_s=\sum_{n=0}^{B-s-1}a_n a_{n+s}$ it satisfies
+\begin{equation}\label{split}
+      |c_s|+|c_{B-s}|\ll B/\log T\qquad(1\le s<B).
+\end{equation}
+For any law on length-$B$ subwords of concatenations of $a$ and
+$-a$, let $Y$ be the resulting vector divided by $\sqrt B$. Then
+\begin{equation}\label{rank}
+                 \sH(\E YY^*)\le2\log K+O(1).
+\end{equation}
+All implied constants are absolute.
+\end{lemma}
+
+\begin{proof}
+Split the word into $K$ consecutive pieces of length $L$.
+Independently on each piece choose $U,V$ uniform and independent
+on $\T$. At local indices $0\le n<L$ write the signs
+$f(nU+V)$ where $f(t)=\operatorname{sgn}\cos(2\pi t)$, with
+either choice at zeros. Each pair of distinct signs is independent
+and unbiased, including on a single piece. Indeed the two phases
+there are jointly uniform, since the integer matrix with rows
+$(n,1),(m,1)$ has nonzero determinant for $m\ne n$ and acts
+surjectively on the torus.
+
+Before any edits, each $c_s$ therefore has mean zero. Changing
+one piece changes it by at most $4L$. For clarity, reveal the
+pieces successively and consider the increments of the conditional
+expectation of $c_s$. Each has conditional mean zero and absolute
+value at most $4L$, so its conditional exponential moment at $v$
+is at most $\cosh(4Lv)\le\exp(8L^2v^2)$, by convexity.
+Multiplying the bounds and optimizing Markov's inequality gives
+\[
+ \PP\{|c_s|> B/\log T\}\le
+                   2\exp\{-K/(32(\log T)^2)\}.
+\]
+The union over all $s$ has probability tending to zero since
+$\log B\sim T$. Also the full sum of signs has variance $B$, so
+has absolute value at most $B^{3/4}$ with probability tending to one.
+
+We need one further property before fixing the pieces. For each
+$m=2^v$, $v=0,1,\ldots$, replace $f$ on every piece by its Fourier
+sum $f_m$ through frequencies $|h|\le m$. The expected mean squared
+error over the word is $\|f-f_m\|_2^2\ll 1/m$, since direct
+integration gives Fourier coefficients $O(1/|h|)$ off zero.
+With probability at least $1/2$ this squared error is at most
+$C m^{-1/2}$ simultaneously at all these cutoffs. Indeed Markov's
+inequality and the summability of $2^{-v/2}$ suffice for a large
+absolute $C$. Fix a choice satisfying all three estimates.
+
+The length $B$ is even. Flip at most $B^{3/4}$ entries to balance
+the signs, and negate the whole word if necessary to start with
+a plus. Each flip changes a lag sum by at most four, proving
+\eqref{split}. Negate the approximants too if necessary. Their
+mean squared error on the edited word is
+$O(m^{-1/2}+B^{-1/4})$ by the squared triangle inequality.
+
+For a length-$B$ observation cut its index set into $Km$ fixed
+consecutive parts of lengths differing by at most one. It suffices
+to consider $m\le\sqrt B$, when $Km\le B$ for large $j$.
+On each part allow the span of the sampled exponentials
+$\e(h U_i n)$ for $|h|\le m$ and all $K$ chosen frequencies
+$U_i$. The total dimension is at most $3K^2m^2$. The subspace is
+the same at every start. The observation crosses at most two
+words, and the parts straddling boundaries between original pieces
+have combined length $O(B/m)$. Use zero on those parts. On all
+other parts the appropriate translated and signed approximant
+belongs to the span, since a translation contributes a constant
+phase at each frequency. The squared errors on these parts sum
+to at most twice the total error on one word. Thus for normalized
+observations the squared distance to the subspace is $O(m^{-1/2})$.
+
+Write the eigenvalues of $\E YY^*$ in decreasing order. The mass
+beyond rank $3K^2 4^v$ is $O(2^{-v/2})$. Indeed for any projection
+of that rank the projected energy is bounded above by the sum
+of the largest eigenvalues, as is seen in an eigenbasis. Ranks
+at least $B$ have no tail. Sample an eigenvalue index with its
+own probability and let $J$ be the first $v\ge0$ whose rank bound
+contains it. Then $\E J=O(1)$ and $H(J)\le1+\E J$ by comparison
+with the geometric law $2^{-v-1}$. Revealing $J$ first gives
+entropy at most
+$H(J)+\log(3K^2)+2\E J$, proving \eqref{rank}.
+\end{proof}
+
+\begin{lemma}\label{reserve}
+Fix a word $W$ of length $Q\ge1$ and prescribe any finite
+prefix of tile signs beginning with a plus. For all sufficiently
+large parameters in Lemma~\ref{block}, a balanced word $a$ can
+be chosen satisfying that lemma and the prefix prescription,
+so that in
+\[
+             W'=(a_0 W)(a_1 W)\cdots(a_{B-1} W)
+\]
+for every $Q<d\le BQ$ at least one residue modulo $d$ has
+nonzero sum.
+\end{lemma}
+
+\begin{proof}
+Start with Lemma~\ref{block}. Impose the prefix and reserve
+$m=\lfloor\sqrt B\rfloor$ consecutive pairs of tile signs after
+it. Each pair consists of two opposite signs, in either order.
+Restore balance by flipping signs outside those positions. This
+is possible independently of the pair orientations, since only
+$O(\sqrt B)$ positions were prescribed or reserved, the original
+word was balanced, and the length is even. The total number
+of changes is $O(\sqrt B)$, taking $B$ large relative to the
+fixed prefix. This preserves \eqref{split}. The proof of
+\eqref{rank} still works with the same order of error, since
+a normalized observation meets at most two words and the new
+squared error costs an additional $O(B^{-1/2})$, absorbed for
+$m'$ up to $\sqrt B$ in the approximation at cutoff $m'$.
+
+Orient the pairs independently and fairly. Each contributes a
+random sign times the residue vector of $(W,-W)$ translated
+to the appropriate starting site. For $d>Q$ this vector is
+nonzero, since its site $Q$ is alone in its residue within the
+pair. Put $t=\lceil4\log B\rceil$. If $d\ge2Qt$, the first $t$
+pair vectors have disjoint supports after reduction modulo $d$.
+Conditional on the other pairs, at most one choice of their
+orientations makes the total vector zero. These steps therefore
+cost at most $BQ\,2^{-t}$ in failure probability.
+
+For $Q<d<2Qt$, use the pairs at indices $0,d,2d,\ldots$ among
+the reserved pairs, with indexing beginning at zero. Their
+vectors before orientation are identical, since consecutive pair
+starts are $2Q$ apart. After conditioning on all other choices,
+vanishing of the total vector specifies at most one value for
+the sum of these independent signs. The largest binomial
+probability is $O(\sqrt{d/m})$ by the central binomial estimate.
+The sum over this range is $O((Qt)^{3/2}/\sqrt m)=o(1)$ with
+$Q$ fixed. Thus all tests hold simultaneously for some choice.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{example}]
+Start with $W_0=(1)$ and $Q_{-1}=0$. Write $Q_j=|W_j|$.
+At stage $j$ suppose the word $W_j$ has a nonzero residue sum
+for every $Q_{j-1}<d\le Q_j$. This holds initially.
+We first prescribe a finite prefix of the next word of tile
+signs, beginning with a plus, to handle all $1\le d\le Q_j$.
+Set $M_j=\max_{1\le d\le Q_j}F(d)$.
+
+First suppose $W_j$ has a residue $r$ with nonzero sum at $d$.
+In a section of $d$ consecutive tiles $\pm W_j$ beginning at
+a tile index divisible by $d$, choose signs to make each tile's
+contribution on residue $r$ nonnegative. The first one gives
+at least one. Repeat the section $4M_j$ times, so the row
+on that residue has length $l=4M_j Q_j$ and score
+$P\ge4M_j$. Put an identical run with all signs reversed
+immediately before it. Both runs are aligned modulo $d$.
+Use disjoint sections for the finitely many target steps,
+padding by plus tiles to achieve the alignments.
+
+On the concatenated row of length $2l$, the length-$l$ windows
+go from $-P$ to $P$ in changes of zero or two in absolute value.
+Take the last visits, up to the final window, to the even scores
+$2M_j,2M_j+2,\ldots,4M_j$. They occur in order, and between
+two of them the score stays strictly above the earlier one.
+
+Suppose instead that every residue sum of $W_j$ at step $d$
+is zero. Necessarily $d\le Q_{j-1}$. The preceding stage already
+put a step-$d$ progression of score at least $4F(d)$ within
+$W_j$. Its score is a difference of two prefix sums on its
+residue, so some prefix on that residue has sum $S$ with
+$|S|\ge2F(d)$. Reserve another disjoint section beginning at a
+tile index divisible by $d$. A window of length $l=4M_jQ_j$
+on this residue starting at its first site sees $4M_j d$
+full tiles, hence has score zero. Give the first tile and the
+tile immediately after those full tiles opposite signs, so
+that the chosen prefix initially contributes $-|S|$.
+Moving the start by the number of readings in that prefix
+replaces it by its negative at the other end, giving a score
+$2|S|\ge4F(d)$. Last visits to the even scores from $2F(d)$
+to $4F(d)$ again give a chain. Thus every step through $Q_j$
+has a witness at the common length $l$, including a score at
+least $4F(d)$ to use in the induction.
+
+Use Lemma~\ref{reserve} with $W=W_j$ and the prescribed prefix.
+Choose its parameter $k_j$ strictly increasing, as large as
+needed at each stage. Write $B_j,K_j,T_j$ for the data of
+Lemma~\ref{block} at parameter $k_j$, and $a_j$ for the resulting
+word of multipliers. Set
+\[
+ W_{j+1}=(a_{j,0}W_j)(a_{j,1}W_j)\cdots(a_{j,B_j-1}W_j),
+ \qquad Q_{j+1}=B_jQ_j .
+\]
+The lemma supplies the next induction hypothesis. Each chain
+recurs with bounded gaps because both $W_{j+2}$ and $-W_{j+2}$
+contain $W_{j+1}$ by balance. For a fixed $d$ choose $i\ge j+1$ with $d\mid Q_i$,
+possible by the factorial in the block lengths. Every
+$\pm W_{i+1}$ contains a positive copy of $W_i$, at a tile
+boundary divisible by $d$. Its prefix $W_{j+1}$ gives the
+same chain with the same residue. Since $Q_j\to\infty$, any
+finite set of steps is covered at all sufficiently late stages.
+
+The first sign convention gives a nested sequence of prefixes.
+Their limit $x$ is tiled by $\pm W_j$ at every level. Each fixed
+$d$ eventually divides $Q_j$ by the factorial factor. The balance
+of $a_j$ then gives sum zero on every residue modulo $d$ of each
+full level-$(j+1)$ tile. Only two partial tiles can contribute to a
+step-$d$ sum, so $D(d)<\infty$. For each $j$ the number of distinct
+length-$n$ subwords is at most $Q_j2^{2+n/Q_j}$ by specifying the
+offset and tile signs. Taking $n\to\infty$ then $j\to\infty$ proves
+zero word entropy. Every finite factor belongs to some prefix
+$W_j$ and hence recurs with bounded gaps. For a fixed word of
+length $n$ the internal frequencies in $W_{j+1}$ and $-W_{j+1}$
+agree to within $O(n/Q_j)$, since the numbers of the two signs
+of $W_j$ are equal and we may discard starts crossing their
+boundaries. In any long interval, counting complete level-$(j+1)$
+tiles adds at most $O(n/Q_{j+1})$ in boundary error and a vanishing
+end error at fixed $j$. Taking $j\to\infty$ gives uniform
+frequencies, proving unique ergodicity.
+
+To see the correlation bound, take $Q_j\le h<Q_{j+1}$. Condition
+on the low offset $u=n\bmod Q_j$. The higher tile index advances
+by $s=\lfloor(u+h)/Q_j\rfloor$, where $1\le s\le B_j$. The low
+sign product is now fixed. For $s<B_j$ average over one complete
+cycle of the digit $i=\lfloor n/Q_j\rfloor\bmod B_j$, starting
+at $i=0$. The two higher tile signs cancel in the product when
+there is no carry. In the carry part their product is a fixed sign
+$\eta$. Thus the absolute average is
+\[
+          |c_s+\eta c_{B_j-s}|/B_j\ll 1/\log T_j .
+\]
+For $s=B_j$ the digit is unchanged and the next higher index
+advances by one. Use the identical calculation with digit $j+1$
+and shift one. Over a full aligned level-$(j+2)$ tile this proves
+the desired bound after averaging in $u$. For arbitrary intervals
+of $N$ starts there is an additional error at most $2Q_{j+2}/N$.
+This tends to zero for fixed $h$, uniformly in location. Now let
+$h\to\infty$.
+
+Every limiting spectral measure $\mu$ therefore satisfies
+$\widehat\mu(h)\to0$ as $|h|\to\infty$. Such a measure has no
+atoms. Indeed for any $t_0$, integrating $K_n(t-t_0)/n$ against
+$\mu$ tends to zero by the Fourier coefficients and to
+$\mu(\{t_0\})$ by bounded convergence.
+
+At step $Q_j$ a length-$B_j$ row is, up to a common sign, a
+length-$B_j$ subword of a concatenation of $\pm a_j$. Thus
+Lemma~\ref{block} gives $S_{Q_j,B_j}\le2\log K_j+O(1)$ for
+every window limit. Between depths $\lceil\log Q_j\rceil$
+and $\lfloor\log Q_{j+1}\rfloor$ use Lemma~\ref{compare}. A
+rounding gap costs at most one bit. At
+$M=\lfloor\log Q_{J+1}\rfloor$ this gives
+\[
+ H_M\le\sum_{j=0}^J (2\log K_j+O(1))
+                    \le (2+o(1))\log M .
+\]
+Indeed $M\sim T_J$, $\log K_j=k_j!+O(\log(k_j!))$ and
+$\sum_{j<J}k_j!=o(k_J!)$. At each of these depths retain the cells of mass
+at least $2^{-\sqrt M}$. There are at most $2^{\sqrt M}$ of
+them, while the discarded mass is at most $H_M/\sqrt M$.
+Along a subsequence these losses are summable. Almost every point
+is eventually retained by Borel--Cantelli, and the limsup of
+the retained cells has Hausdorff dimension zero, by the covers
+of cost $\sum_M 2^{\sqrt M-sM}$ for each $s>0$.
+This proves the spectral assertion.
+
+For comparison, the entropy bound alone already forces a chain
+of size $d/(\log d)^{1+\epsilon}$ infinitely often for every
+$\epsilon>0$, even without the prefix prescriptions or reserve.
+Indeed \eqref{budgets} gives
+$\log C_M\ge M/4-(1+o(1))\log M$. At a maximizing step $d$
+the chain size has logarithm at least
+$\frac12\log d+M/4-(1+o(1))\log M$. If $\log d<M/4$ this
+eventually exceeds $\log d$. Otherwise $\log M\le\log\log d+2$
+and $M/4\ge(\log d)/2$. These steps tend to infinity because
+each individual discrepancy is finite.
+\end{proof}
+
+\paragraph{Verification.}
+The file \emph{Rows.lean} checks the finite entropy comparison
+from the spectral weights and their overlap bound, the scalar
+variational inequality for the message cost, the carry estimate, the grid overlap sum, injectivity for coprime steps, the three-step exponent comparison, the fourth-power bound for the double difference set from the two path estimates and the budget rearrangements. The file \emph{Plant.lean} checks finite residue sums and amplification by repeating aligned tiles. The two bounds on the number of bad orientations are checked in
+\emph{Reserve.lean}, and \emph{Same.lean} checks the prefix and
+window identities in the common-length argument. The path counts, matrix identities, probability estimates, Fourier analysis and limiting arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{returns} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/singular/Resets.pdf}{A half-scale bound for returns of a sign sequence}.
+\bibitem{copies} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/checkpoints/Returns.pdf}{How often can a long sign block have a near copy?}
+\bibitem{triple} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/advances/Triple.pdf}{Three copies at independent offsets}.
+\bibitem{pet} Giorgis Petridis,
+\href{https://arxiv.org/abs/1101.3507}{New proofs of Pl\"unnecke-type estimates for product sets in groups}.
+\bibitem{sh} Pablo Shmerkin,
+\href{https://arxiv.org/abs/1907.07121}{$L^q$ dimensions of self-similar measures, and applications: a survey}, Theorem 2.2.
+\end{thebibliography}
+\end{document}

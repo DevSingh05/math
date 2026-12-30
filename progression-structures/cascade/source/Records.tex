@@ -1,0 +1,254 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The cost of recording all the walks}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[The cost of recording all the walks]{The cost of recording all the walks}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\begin{document}
+\begin{abstract}
+Take a stationary signing satisfying a square-root bound on every
+arithmetic progression. For each odd step up to $D$, record the heights
+of its residue walks modulo four. Store also the phase of the largest
+dyadic step. A list capturing a fixed positive share of the origins
+needs at least order $D^2$ entries, even with a small positive fraction
+of entire rows wrong. Two later visits to one label make the present
+label predict a long uninterrupted block of signs. The two visits can
+occur at different times for every prediction.
+\end{abstract}
+\maketitle
+
+\section{How many records are needed?}
+
+Let $Y$ be a minimal two-sided subshift of signs, $T$ the left shift,
+and $\PP$ an ergodic invariant probability on $Y$. Write
+\[
+ D_Y(d)=\sup_{x\in Y,\,m\ge1}
+          \left|\sum_{j=0}^{m-1} x_{jd}\right|.
+\]
+Assume first that each $D_Y(d)$ is finite. For each step $d\ge1$
+take the integer walk $S_0=0$, $S_{j+1}-S_j=x_{jd}$ on $\Z$ and set
+$H_d(x)=-\min_{j\in\Z} S_j$. Recentring gives
+\begin{equation}\label{walk}
+       H_d(T^{i+d}x)=H_d(T^i x)+x_i .
+\end{equation}
+The functions are measurable and take values between $0$ and $D_Y(d)$.
+
+For a positive integer $D$ put $h=2^{\lfloor\log_2 D\rfloor}$.
+Our record at the origin consists of
+\begin{itemize}
+\item the parities of $H_h(T^j x)$ for $0\le j<h$,
+\item for each odd $d\le D$, the row of values $H_d(T^j x)\bmod4$
+      for $0\le j<d$.
+\end{itemize}
+A label is a proposed record. It matches if all the parities are correct
+and at most $\lfloor D/1000\rfloor$ odd rows are wrong. In a wrong row
+there is no restriction on the errors. Define $M_\delta(D)$ as the
+least number of labels matching a set of probability at least $\delta$.
+
+\begin{theorem}\label{main}
+If $D_Y(d)\le C\sqrt d$ for all $d$, then for every fixed
+$0<\delta\le1$,
+\[
+                    M_\delta(D)\gg_{Y,\PP,C,\delta}D^2.
+\]
+In particular the Shannon entropy of the record is at least
+$(2-o(1))\log D$ in natural units. Given its dyadic parities it
+still has conditional entropy at least $(1-o(1))\log D$.
+\end{theorem}
+
+For example, suppose $Y$ has at most $K n^\beta$ different words of
+length $n$. If a reader of one $n$-word can supply a matching label
+with a fixed positive success probability, even with the observation
+window placed at an arbitrary fixed offset, then
+$n\gg D^{2/\beta}$. Indeed the list of all its answers suffices.
+By comparison, reading the phase alone gives $n\gg
+D^{1/(\beta-1/2)}$ by \cite[Section 3]{fibre}. The exponent for the
+full record is stronger for $\beta>1$.
+
+If a one-sided signing has such a minimal subsystem in its limits of
+late translates, failure of the quadratic bound for any fixed $\delta$
+forces $\limsup_{d\to\infty}D_x(d)/\sqrt d=\infty$. Here $D_x(d)$
+takes the supremum over all starts and lengths in the signing.
+Indeed a bound for large steps implies a bound at each smaller step
+by splitting into residue classes of a larger multiple. Such bounds
+pass to the limit system, and every finite witness there occurs
+arbitrarily late in the original signing. The conclusion concerns a
+single ordinary progression for each requested multiplier.
+
+\section{Two later visits}
+
+Put $B=\lfloor D^2/100\rfloor$ and take $1\le n\le B$.
+The following lemma uses only the integer relation \eqref{walk}.
+In particular it works with different initial heights in different
+samples. The polynomial for a path of $a$ signs $w_0,\ldots,w_{a-1}$
+is $\sum_{j<a} w_j X^j$.
+
+\begin{lemma}\label{paths}
+Suppose two samples match the same label at time zero. In the
+first sample two later times $a,a+r$ with $n\le a<a+r\le B$
+match a common label. In the second sample two times $b,b+s$ with
+$n\le b<b+s\le B$ match a common label. Neither later label has
+to agree with any other label outside its pair. For all sufficiently
+large $D$ the two samples have identical first $n$ signs.
+\end{lemma}
+
+\begin{proof}
+Retain the odd steps for which all six matches are exact on that row.
+Fix one such step $d$, and work first modulo both $4$ and $X^d-1$.
+Set $A_i=\sum_{j<d} H_d(T^{i+j}x) X^j$. Then
+$X A_{i+1}=A_i+x_i$ by \eqref{walk}. Hence if $U,P$ are the
+polynomials of the first and second pieces of respective lengths
+$a,r$, we have
+\[
+ X^a A_a=A_0+U,\qquad P=(X^r-1) A_a.
+\]
+For the second sample use $V,Q$ of lengths $b,s$. Since the initial
+readings agree, the integer polynomial
+\begin{align*}
+ F={}&(U-V)(X^r-1)(X^s-1)\\
+     &-X^a P(X^s-1)+X^b Q(X^r-1)
+\end{align*}
+vanishes modulo $4$ and $X^d-1$ together.
+
+The same expression on all plus signs vanishes identically, as one
+sees by multiplying by $X-1$. Replace every sign $w$ by the bit
+$(1-w)/2$ in the four paths and call the resulting expression $G$.
+By linearity $F=-2G$. Remainders on division by $X^d-1$ are integral,
+so $G$ vanishes modulo $2$ and $X^d-1$ together.
+
+Over an algebraic closure of $\mathbb F_2$, the union of the sets of
+$d$-th roots of unity for odd $d\le D$ has at least $D^2/32$
+elements for large $D$. Indeed for odd $d$ there are $\varphi(d)$
+roots of exact order $d$, since the roots are distinct and form a
+cyclic group. Among pairs of positive odd integers up to $D$, the
+number sharing a divisor greater than one is at most
+\[
+   \sum_{t=3}^D (D/(2t)+1)^2
+       \le D^2/8+O(D\log D).
+\]
+This leaves at least $D^2/8-O(D\log D)$ coprime pairs. Taking those with
+the first entry at most the second gives the stated lower bound.
+
+Omitting up to $6\lfloor D/1000\rfloor$ steps loses at most
+$6D^2/1000$ roots. This leaves at least
+$\max(a,b)+r+s$, since the latter is at most $2B$.
+The degree of $G$ is strictly below this number unless $G=0$.
+Thus $G$ is identically zero over $\mathbb F_2$. Reducing modulo
+$X^n$ removes both later paths, and $(X^r-1)(X^s-1)$ is a unit
+there. The two initial bit words therefore agree through position
+$n-1$, as claimed.
+\end{proof}
+
+\section{From a predictor to a list bound}
+
+The first part of a record fixes the phase modulo $2h$. Indeed
+$(-1)^{H_h(T^i x)}$ reverses after $h$ steps by \eqref{walk}.
+It has exact period $2h$ since every proper divisor of $2h$ divides
+$h$. Its cyclic orbit is fixed almost surely by ergodicity, and its
+first $h$ entries specify its translate. Thus there are $2h$ equally
+likely phases.
+
+We use the following estimate from the proof of the phase decoder
+theorem in \cite[Section 3]{fibre}. For every $\eta>0$ there is
+$A_\eta<\infty$ such that any list of $M$ prescribed pairs of an
+$n$-word and a phase modulo $2h$ has probability at most
+\begin{equation}\label{pair}
+                     \eta + A_\eta M/(2h\sqrt n).
+\end{equation}
+Indeed outside one exceptional event of probability at most $\eta$,
+the conditional probability of any given word on each dyadic fibre
+is bounded by $A_\eta/\sqrt n$, in the sense that the event of the
+word is intersected with the good set before conditioning. Integrate
+over the specified phase and sum over the pairs. This use of the
+estimate allows several phases for the same word.
+
+Fix a list of $M$ labels and assign every match to its first
+matching label. In a block of $B$ consecutive origins mark all
+assigned origins. Except possibly for the last $M+n$ marked
+origins, each marked origin has more than $M$ later marks at
+distance at least $n$. Two of them have the same assignment.
+By Lemma~\ref{paths}, for each possible initial label there is
+only one initial $n$-word among all such successes, even in
+different samples. Consequently the marks outside the exception
+belong to a single list of at most $M$ word and phase pairs.
+By stationarity and \eqref{pair}, the probability of a match is
+at most
+\[
+         (M+n)/B+\eta+A_\eta M/(2h\sqrt n).
+\]
+Choose $\eta=\delta/4$ and $n=\lfloor\delta B/4\rfloor$.
+This proves the claimed quadratic lower bound. For the entropy
+claim the records of probability greater than $D^{-2+\epsilon}$
+are fewer than $D^{2-\epsilon}$ and thus carry vanishing total
+mass. Let $\epsilon$ decrease to zero and subtract $\log(2h)$
+for the conditional statement.
+
+\section{A separate obstruction on one path}
+
+For the next assertion take any sequence of signs from time zero
+onwards, with any integer heights satisfying \eqref{walk}. Keep the
+complete integer rows for every $d\le D$. Let $R(D)$ count the
+distinct complex roots of unity of orders at most $D$.
+Consider $D_0\le\cdots\le D_L$. Suppose that at each scale $i$
+the initial rows return exactly after $q_i>0$ signs. Then
+\[
+ q_0>D_L\quad\text{or}\quad
+ q_i+q_{i+1}>R(D_i)\text{ for some } i<L.
+\]
+Indeed let $P_i$ encode the first $q_i$ signs. At each root $z$
+of order $d\le D_i$, telescoping gives
+$P_i(z)=(z^{q_i}-1)A_0(z)$ for the step $d$.
+If all adjacent sums are small, interpolation as above gives the
+same rational function $P_i/(X^{q_i}-1)$ at every scale. If
+$q_0\le D_L$, the final representation has no pole at any
+$q_0$-th root of unity, since every such root that also zeros
+its denominator zeros its numerator and is a simple denominator
+root. Hence $P_0$ vanishes at all $q_0$ roots, impossible by its
+degree and its nonzero constant term.
+
+\paragraph{Verification and scope.}
+The companion \texttt{Bridge.lean} checks the elimination of the initial
+reading, the all-plus cancellation, the passage from integer remainders
+to roots in characteristic two, the interpolation and coefficient
+comparison given the roots and degree bounds, the omission bound and
+the final scalar inequality.
+The companion \texttt{Scales.lean} checks the integer-row argument
+over the complex numbers from the walk relation, given the sets
+of roots and their cardinality bounds. The assembly of the congruences from the walk data, the count
+of roots, the list argument and the spectral input are written proofs. The quadratic lower bound still allows large lists.
+No contradiction for an unrestricted signing follows here.
+
+\begin{thebibliography}{1}
+\bibitem{fibre} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Fibre.pdf}
+{How much of a sign word remains unknown after one is told the entire
+dyadic phase?}, 28 December 2026, Section 3.
+\end{thebibliography}
+\end{document}

@@ -435,7 +435,7 @@ class Edition:
         if first_interpolation or self.slug in AMSART_PAPERS or self.slug == PROGRESSION:
             counts = (self.total, len(self.contents), len(doc.xpath('.//section[@class="statement"]')),
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
-            expected = {BASIS_CONTAINERS: (7, 10, 5, 1, 6, 11),
+            expected = {BASIS_CONTAINERS: (9, 12, 7, 3, 10, 15),
                         MACHINES: (8, 11, 12, 3, 15, 14),
                         GROWTH_35142: (4, 9, 5, 4, 9, 3),
                         GROWTH_25314: (7, 11, 10, 5, 16, 6),
@@ -591,6 +591,8 @@ def make_page(slug, math, tensors, site, portfolio=False):
             fields['DATE'] = day.strftime('%d %B %Y').lstrip('0')
             if len(versions)>1:
                 fields['DATE'] += ' · '+versions[-1]['bound']['edition']
+    if slug == BASIS_CONTAINERS and source.parent.name.startswith('v'):
+        fields['DATE'] += ' · ' + source.parent.name
     result=re.sub('@@([A-Z]+)@@',lambda m:fields[m[1]],(ROOT/'paper-template.html').read_text())
     assert '@@' not in result
     (folder/'index.html').write_text(re.sub(r'(?m)^[ \t]+$', '', result))

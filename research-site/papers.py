@@ -32,8 +32,9 @@ PERMUTATION_RANKS = 'permutation-ranks'
 GROWTH_25314 = 'growth-25314'
 GROWTH_35142 = 'growth-35142'
 MACHINES = 'extended-machines'
-AMSART_PAPERS = {MACHINES, GROWTH_35142, GROWTH_25314, PERMUTATION_RANKS, SELMER_RANKS, SELMER_FOUR, JOINT_TWISTS, CONDUCTORS, SPIN_FAMILIES, SEL_PRESCRIPTION, SHARP_SUPPORT, JACOBI, PAIRED_SHA, JACOBI_TOWERS}
-LOCAL_TEX = {MACHINES: 'Machines.tex', GROWTH_35142: 'Frontier.tex', GROWTH_25314: 'Growth.tex', PERMUTATION_RANKS: 'Ranks.tex', PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
+BASIS_CONTAINERS = 'container-bases'
+AMSART_PAPERS = {BASIS_CONTAINERS, MACHINES, GROWTH_35142, GROWTH_25314, PERMUTATION_RANKS, SELMER_RANKS, SELMER_FOUR, JOINT_TWISTS, CONDUCTORS, SPIN_FAMILIES, SEL_PRESCRIPTION, SHARP_SUPPORT, JACOBI, PAIRED_SHA, JACOBI_TOWERS}
+LOCAL_TEX = {BASIS_CONTAINERS: 'Bases.tex', MACHINES: 'Machines.tex', GROWTH_35142: 'Frontier.tex', GROWTH_25314: 'Growth.tex', PERMUTATION_RANKS: 'Ranks.tex', PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
              JOINT_TWISTS: 'Joint-Twists.tex',
              SELMER_FOUR: 'Selmer-Four.tex',
@@ -48,10 +49,11 @@ GLOBAL_NUMBERING = {BALLS, AUTO, PROGRESSION} | REED_MULLER_PAPERS | AMSART_PAPE
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    BASIS_CONTAINERS: ('89', 'Finite bases and maximal basis width in extended permutation machines', '30 December 2026', 'Combinatorics'),
     MACHINES: ('88', 'Effective bases and enumeration for extended permutation machines', '30 December 2026', 'Combinatorics'),
     GROWTH_35142: ('87', 'A lower bound of 12.1875 for the growth rate of 35142-avoiding permutations', '30 December 2026', 'Combinatorics'),
     'primitive-characters': ('86', 'Distinguishing primitive characters on components and at primes', '30 December 2026', 'Algebra'),
-    GROWTH_25314: ('85', 'A lower bound of 11.66 for the growth rate of 25314-avoiding permutations', '30 December 2026', 'Combinatorics'),
+    GROWTH_25314: ('85', 'A lower bound of 11.67 for the growth rate of 25314-avoiding permutations', '30 December 2026', 'Combinatorics'),
     PERMUTATION_RANKS: ('84', 'Many peaks in the ranks of permutation pattern intervals', '30 December 2026', 'Combinatorics'),
     'circular-slices': ('82', 'Sharp root counts in circular regions and two moments of an odd sample', '30 December 2026', 'Geometry'),
     'perimeter-diagram': ('75', 'The perimeter, diameter and inradius diagram for planar convex bodies', '29 December 2026', 'Geometry'),
@@ -293,6 +295,9 @@ class Edition:
                               + msc + '.\n\n' + r'\emph{Key words and phrases.} '+ keywords + '.')
             tex = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}',self.picture,tex,flags=re.S)
         elif self.slug in AMSART_PAPERS:
+            if self.slug == GROWTH_25314:
+                # Page-space directives apply only to the print edition.
+                tex = re.sub(r'\\Needspace\{\d+\\baselineskip\}', '', tex)
             keywords = re.search(r'\\keywords'+BRACED,preamble)[1]
             msc = re.search(r'\\subjclass\[2020\]'+BRACED,preamble)[1]
             tex = tex.replace(r'\maketitle', r'\emph{2020 Mathematics Subject Classification.} '
@@ -430,9 +435,10 @@ class Edition:
         if first_interpolation or self.slug in AMSART_PAPERS or self.slug == PROGRESSION:
             counts = (self.total, len(self.contents), len(doc.xpath('.//section[@class="statement"]')),
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
-            expected = {MACHINES: (8, 11, 12, 3, 15, 14),
+            expected = {BASIS_CONTAINERS: (7, 10, 5, 1, 6, 11),
+                        MACHINES: (8, 11, 12, 3, 15, 14),
                         GROWTH_35142: (4, 9, 5, 4, 9, 3),
-                        GROWTH_25314: (5, 10, 6, 3, 9, 4),
+                        GROWTH_25314: (7, 11, 10, 5, 16, 6),
                         PERMUTATION_RANKS: (5, 9, 6, 1, 7, 6),
                         INTERPOLATION: (11, 18, 7, 8, 24, 21), JACOBI: (7, 13, 6, 4, 10, 11),
                         JOINT_TWISTS: (11, 19, 10, 16, 25, 11),

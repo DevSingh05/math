@@ -4683,7 +4683,7 @@
   {
     "number": 85,
     "slug": "growth-25314",
-    "title": "A lower bound of 11.66 for the growth rate of 25314-avoiding permutations",
+    "title": "A lower bound of 11.67 for the growth rate of 25314-avoiding permutations",
     "short_title": "Growth of permutations avoiding 25314",
     "scope": "answer",
     "result": "bounds",
@@ -4699,7 +4699,7 @@
       "Combinatorics"
     ],
     "origin": "Paper",
-    "teaser": "Filling several gaps together raises the unconditional lower bound from 11.25 to 11.66.",
+    "teaser": "Counting cuts in larger fillings raises the unconditional lower bound from 11.66 to 11.67.",
     "related": [
       "growth-35142",
       "permutation-ranks",
@@ -4710,13 +4710,13 @@
     "supplements": 0,
     "credit": "",
     "evidence": [
-      "The certificate uses 3,190,578 states and 157,522,358 edges. No coordinate decreases on the 315th update.",
-      "A separate implementation reproduced the graph, the counts of fillings and the comparison. AI reviews examined the proof and earlier work."
+      "The same 3,190,578 states and 157,522,358 edges now carry larger completion weights. No coordinate decreases at step 472.",
+      "Separate AI reviews checked the proof and earlier work. Independent calculations reproduced the seven weights and graph certificate."
     ],
     "case": null,
-    "lean_link": "https://github.com/DevSingh05/math/blob/de9a9acf46d77f3f4b99e22de7fee1d7d76808d4/growth-25314/v2/Groups.lean",
-    "lean_scope": "Lean checks the weight calculation from the supplied counts, the numerical comparisons and the abstract path estimate. The C++ program checks the finite enumeration and integer iteration. The combinatorial and analytic arguments are on paper.",
-    "overlap": "The proof uses the insertion encoding of Albert, Linton and Ruškuc and the update and dominance rules of Zachary Frazier. The second edition fills groups of deferred slots together.",
+    "lean_link": "https://github.com/DevSingh05/math/blob/115dfb8bc71f1db4aba3aeabf3710abb1487565a/growth-25314/v3/Marked.lean",
+    "lean_scope": "Lean checks the abstract matrix implication and numerical improvements. The C++ program computes the weights and verifies the finite certificate. The injection and generating functions are proved on paper.",
+    "overlap": "The proof builds on the insertion encoding of Albert, Linton and Ruškuc, the threshold rules of Zachary Frazier and substitution decomposition. The third edition counts permitted cuts in inflations.",
     "series": null,
     "tracked_bound": {
       "label": "Certified lower bound",
@@ -4752,6 +4752,20 @@
         "links": {
           "Proof": "https://github.com/DevSingh05/math/blob/de9a9acf46d77f3f4b99e22de7fee1d7d76808d4/growth-25314/v2/Growth.tex",
           "Verification": "https://github.com/DevSingh05/math/blob/de9a9acf46d77f3f4b99e22de7fee1d7d76808d4/growth-25314/v2/CheckGroups.cpp"
+        }
+      },
+      {
+        "edition": "v3",
+        "date": "2026-12-30",
+        "pin": "115dfb8bc71f1db4aba3aeabf3710abb1487565a",
+        "value": "1167/100",
+        "previous": "583/50",
+        "change": "Improved bound",
+        "pdf": "https://github.com/DevSingh05/math/blob/115dfb8bc71f1db4aba3aeabf3710abb1487565a/growth-25314/v3/Growth.pdf",
+        "detail": "Counting cuts in larger fillings raises the unconditional lower bound from 11.66 to 11.67.",
+        "links": {
+          "Proof": "https://github.com/DevSingh05/math/blob/115dfb8bc71f1db4aba3aeabf3710abb1487565a/growth-25314/v3/Growth.tex",
+          "Verification": "https://github.com/DevSingh05/math/blob/115dfb8bc71f1db4aba3aeabf3710abb1487565a/growth-25314/v3/CheckGroups.cpp"
         }
       }
     ]
@@ -4901,6 +4915,7 @@
     "origin": "Paper",
     "teaser": "Which permutations can a machine produce if the list it holds must avoid certain patterns?",
     "related": [
+      "container-bases",
       "growth-35142",
       "growth-25314",
       "permutation-ranks"
@@ -4917,6 +4932,44 @@
     "lean_link": "https://github.com/DevSingh05/math/blob/bf6d5d9e7d8afbde0f7943f8771d9079e0373981/extended-machines/Witness.lean",
     "lean_scope": "Lean checks the finite searches in Proposition 5. The interpretation of the program and the general theorems are proved on paper.",
     "overlap": "The paper addresses Vatter’s Problem 5.13 under additional hypotheses. It builds on Albert, Homberger, Pantone, Shar and Vatter for leftmost removal, Columbus Labs for generalized stacks and Braunfeld for logical encodings.",
+    "series": null
+  },
+  {
+    "number": 89,
+    "slug": "container-bases",
+    "title": "Finite bases and maximal basis width in extended permutation machines",
+    "short_title": "Finite bases and maximal width",
+    "scope": "answer",
+    "result": "proof",
+    "outcome": "Proof",
+    "extent": "Maximal width at every fixed removal bound from two onwards, and an exact classification for the Fibonacci container",
+    "lean": "part",
+    "method": "analysis",
+    "verification": "Argument and checks",
+    "verdict": "Preprint",
+    "area": "Combinatorics",
+    "topic": "Combinatorics",
+    "subjects": [
+      "Combinatorics"
+    ],
+    "origin": "Paper",
+    "teaser": "Can a holding list with a fixed insertion bound have minimal forbidden outputs starting with an arbitrarily large maximum?",
+    "related": [
+      "extended-machines",
+      "permutation-ranks"
+    ],
+    "pdf": true,
+    "has_note": true,
+    "supplements": 0,
+    "credit": "",
+    "evidence": [
+      "The Python program compares the four families with actual histories for removal bounds two through four and lengths up to eight. Separate AI reviews examined the proof and prior work.",
+      "Maximal basis width alone does not determine whether the counting series is rational."
+    ],
+    "case": null,
+    "lean_link": "https://github.com/DevSingh05/math/blob/c55eb0a5153de2b481553c6c88029b5cbbe6400c/container-bases/Blocks.lean",
+    "lean_scope": "Lean checks removals from the two five-entry templates and their four-entry obstructions. The general results are proved in the paper.",
+    "overlap": "Columbus Labs bound the width for maximal containers. The example uses a proper subclass. The construction builds on oscillations and inflations studied by Vatter, Albert, Brignall and others. Albert, Homberger, Pantone, Shar and Vatter treat leftmost removal.",
     "series": null
   }
 ]

@@ -1,0 +1,250 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array,microtype,xcolor,needspace}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=25mm,top=26mm,bottom=24mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Effective bases and enumeration for extended permutation machines}]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.7pt plus .5pt minus .6pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Effective bases for extended permutation machines]{Effective bases and enumeration for extended permutation machines}
+\author{Dev Pratap Singh}
+\date{30 December 2026}
+\subjclass[2020]{Primary 05A05. Secondary 05A15, 68Q45}
+\keywords{Permutation patterns, restricted containers, generalized stacks, monadic second-order logic, algebraic generating functions}
+\begin{document}
+\begin{abstract}
+A machine reads increasing input, keeps its holding list in a permutation class and can remove any of the first $s$ entries. We give an effective basis theorem when the container is monadic second-order definable and has bounded insertion rank. The output class is definable on arbitrary permutations. Its ordinary basis and the output class have effectively algebraic counting series, and finiteness of the basis is decidable. The maximum displacement width of basis elements is eventually affine on residue classes of their lengths. Boundedness is decidable and in the bounded case the basis series is effectively rational. The basis algorithm also applies after allowing any fixed number of deletions. The key step recovers the order of every intermediate list from monadic sets recording changes in the depth of one token at a time.
+\end{abstract}
+\maketitle
+
+\section{Extended containers}
+A permutation is a finite set with two strict linear orders, by position and by value. We write it as a word in position order on the values $1,\ldots,n$. A pattern is obtained by restricting both orders to a subset, then renumbering values in increasing order. A class is a downset for this relation. Its ordinary basis consists of the minimal permutations outside it. For a set $B$ of permutations, $\operatorname{Av}(B)$ consists of permutations containing no member of $B$.
+
+An extended $(\mathcal C,s)$-machine \cite[Problem 5.13]{V} reads $1,\ldots,n$ in order. It can send the next input directly to output by a bypass, insert it anywhere in a holding list while keeping that list in $\mathcal C$, or remove any of the first $s$ held entries to output. Initially and finally the list is empty. Write $G$ for the set of all complete outputs, over all lengths. Deleting tokens throughout a history leaves a valid history on the remaining tokens, since removal ranks can only decrease. Thus $G$ is a class.
+
+Write $\mathcal C_r$ for the class in which every entry has fewer than $r$ smaller entries to its left. Equivalently, it avoids all length-$r+1$ patterns ending in their maximum. Insertion of a new maximum in $\mathcal C_r$ is allowed exactly in slots $0,\ldots,r-1$ subject to availability, numbering from the left starting at zero. Earlier entries gain no smaller predecessor. This is the maximal container for that insertion bound.
+
+Throughout, $r,s$ are fixed positive integers and $\mathcal C$ is a nonempty class contained in $\mathcal C_r$, supplied by a monadic second-order (MSO) sentence on the two orders. This logic quantifies elements and sets of elements. Every finite list of forbidden patterns gives an MSO sentence by forbidding tuples of the corresponding order types. Our hypotheses on the supplied class are promises.
+
+\begin{theorem}\label{main}
+From these data one can construct an MSO sentence for membership in $G$ on all finite permutations. Both $G$ and its ordinary basis have effective bijective encodings by regular languages of finite labelled binary trees. Their ordinary generating functions by length are effectively algebraic. One can decide whether the basis is finite and list it if finite. Given two such machines one can decide inclusion, equality and Wilf-equivalence of their output classes.
+\end{theorem}
+
+For a nonempty permutation $\pi$ put $w(\pi)=1+\max_i(\pi_i-i)$. Let $W(n)$ denote the maximum of $w$ over the basis elements of length $n$, leaving it undefined if there are none.
+
+\begin{theorem}\label{envelope}
+There is a computable period such that, on each residue class, $W(n)$ is eventually either undefined everywhere or given by a computable affine function of $n$. The thresholds are effective. One can decide boundedness of $W$ and, when bounded, compute a uniform bound and a rational generating function for the basis.
+\end{theorem}
+
+Vatter asks for a basis theorem for extended machines \cite[Problem 5.13]{V}. Theorems~\ref{main} and~\ref{envelope} give an algorithmic answer under the stated rank and definability hypotheses. Containers of unbounded insertion rank remain outside the theorem. The constructions can require very large automata.
+
+For $s=1$, Albert, Homberger, Pantone, Shar and Vatter \cite[Theorem 1.1 and Proposition 1.2]{AH} give a direct basis description and a canonical schedule. In this case membership already follows by testing, for every output point, the subpermutation to its right and below it against the container sentence. For $\mathcal C=\mathcal C_r$, Columbus Labs \cite[Theorem 1.1]{CL} prove algebraicity of the output series. Their classification \cite[Theorem 1 and Corollary 4]{CB} includes infinite bases, answering the finite-basis question following Problem 5.13 negatively. Their supplementary arguments \cite{CW,CR} give bounded basis width and rational basis enumeration in the maximal case.
+
+The key step for proper containers is the order test in Section~2. The unrestricted bottom-deletion criterion of \cite[Proposition 3.3]{CL} can fail here. Once membership is available, one can already combine the output predicate with the diagram encoding of \cite[Theorem 5.1 and Sections 5.4--6]{CL}. We give a direct binary tree construction using the ordinary matching of parentheses. It also gives a smaller bound for the treewidth of endpoint diagrams. The use of least representatives and marked extensions follows Braunfeld's work on geometric grid classes \cite[Sections 3--5]{B}.
+
+\section{Recovering the holding list}
+Call a left-to-right maximum of an output a record. Name each token by its input value. The following normalization extends the lazy schedule of \cite[Lemmas 2.2 and 2.4]{CL}.
+\begin{lemma}\label{lazy}
+Every achievable output admits a history in which precisely the records bypass. Immediately before each record, the intervening unread smaller values are inserted in order. Each nonrecord is removed at its output turn. This specifies the order of all named events.
+\end{lemma}
+\begin{proof}
+Work along the required output from the left. If the next token is held, postpone all pushes before its removal until just after it. Its removal rank can only drop. In replaying the pushes, use their former positions relative to the surviving entries. The intermediate lists are the former ones with that token deleted, so they belong to $\mathcal C$. If the token is unread, read only through that token, postponing subsequent pushes in the same way, and use a bypass in place of any immediate insertion and removal. After replay the original history can resume. Proceeding from one output to the next gives a history reading exactly through the largest value already output after each normalized output step, before further pushes. The unread output targets are exactly the records.
+\end{proof}
+
+Omit bypasses for the moment. Each nonrecord $x$ has two events, insertion $a(x)$ and removal $b(x)$. Order insertions by value and removals by position. The insertion of $x$ precedes the removal of $y$ exactly when the first record larger than $x$ precedes $y$ in output order. The event sequence is therefore first-order definable on two copies of the nonrecords. A token $y$ is held just before $e$ when $a(y)<e\le b(y)$ in event order. On any fixed number of copies, an element quantifier expands into a finite choice of copy and an element quantifier. A set quantifier uses one set per copy.
+
+Guess a slot $j(e)$ at each event by finitely many unary labels. Require $0\le j<r$ at insertions and $0\le j<s$ at removals, with $j$ at most the current height at insertion and strictly below it at removal. These are first-order conditions after labelling, as each test against a fixed integer uses only boundedly many witnesses.
+
+For each nonrecord $x$ require a set $A$ of other nonrecords. Let $d(e)$ count those members of $A$ held just before $e$. Impose
+\begin{equation}\label{ends}
+ d(a(x))=j(a(x)),\qquad d(b(x))=j(b(x)).
+\end{equation}
+At every event strictly between the endpoints require the following conditions.
+\begin{itemize}
+\item At $e=a(y)$ require $y\in A$ if and only if $j(e)\le d(e)$.
+\item At $e=b(y)$ require $j(e)\ne d(e)$, and $y\in A$ if and only if $j(e)<d(e)$.
+\end{itemize}
+The number $d(e)$ can be arbitrarily large. We only compare it to bounded slots. The order of quantification is crucial. We first choose the slot labels simultaneously, then require for each $x$ that some set $A$ passes its tests.
+
+\begin{lemma}\label{tracker}
+For height-legal labels, these tests are equivalent to removing the intended token at every removal, ignoring the container predicate. If $x,y$ are held together and $x$ was inserted first, then $y$ precedes $x$ in the list exactly when $y$ belongs to a passing set for $x$. All passing sets agree on this bit.
+\end{lemma}
+\begin{proof}
+In a valid history take the tokens that lie to the left of $x$ at some time when held together with it. Relative order never changes during an overlap. This set passes.
+
+Conversely, execute the labels until a first wrong removal, if one exists. For any token $x$ still held, and any passing set for it, $d$ equals the true number of entries to its left just after insertion, by \eqref{ends}. Each intervening insertion increases both counts by one precisely when its slot is at most the old depth of $x$. At a correct intervening removal, both decrease by one precisely when the removal is to the left of $x$. Thus at the first wrong removal, the test at the final endpoint of the intended token forces its true slot. This contradicts the choice of the removal.
+
+The count argument does not need the identities of the older tokens guessed at the initial endpoint. Membership of a younger co-held token is forced at its own insertion by the actual depth at that time. This proves the last assertions.
+\end{proof}
+
+Now test the sentence for $\mathcal C$ on every list just before an event, also allowing the final empty list. Restrict element and set variables to the active tokens, inherit the value order and define position order by Lemma~\ref{tracker}, using a fresh existential set test for the earlier of each co-held pair. Because the bit is unique for fixed labels, this defines a single relation even under negations and nested quantifiers. Every configuration after an insertion is tested before the next event. Bypasses never change a list. Together with Lemma~\ref{lazy}, this gives the promised membership sentence, including the cases of an empty output and of outputs with only records.
+
+\section{Two obstructions in a proper container}
+Take $\mathcal C=\operatorname{Av}(123,213,132)$ and $r=s=2$. A token is eligible in the unrestricted peeling test if it has fewer than $r$ companions when inserted and fewer than $s$ when removed.
+
+\begin{proposition}\label{obstructions}
+For this container, deleting an eligible token can leave a feasible schedule even when the original schedule is infeasible. Moreover no machine with only leftmost removals, with any hereditary container, generates $G$.
+\end{proposition}
+\begin{proof}
+Consider $51324$. The ordinary held tokens are inserted in order $1,2,3,4$ and removed in order $1,3,2,4$. Token $2$ has just one companion at each endpoint. On deleting it, the holding lists after pushes can be $1,13,413$, and the removals succeed. In the full schedule, $1$ must still be in the first two positions after the fourth push. After either the second or third push it must be first, since a further insertion in either allowed slot would move it from second to third. The lists after two and three pushes would therefore be $12$ and $132$. The latter is forbidden. In $\mathcal C_2$ one could continue to $4132$ and succeed.
+
+For the second assertion consider $\beta=416235$. At the bypass of $4$, the list has to be $231,312$ or $321$. Only $312$ permits the removal of $1$. Inserting $5$ in either of the first two slots of the remaining $32$ puts $2$ third, preventing the required removal after $6$. All single deletions are possible. In order of deleted position, the standardized results are
+\[
+ 15234,\quad35124,\quad41235,\quad31524,\quad31524,\quad41523.
+\]
+Using the event convention of Section~2, the slot word $010110$ works in cases one, two, three and six, and $001010$ in cases four and five. Thus $\beta$ is a basis element. By \cite[Theorem 1.1]{AH} every ordinary basis element for a leftmost-removal machine starts with its maximum, whereas $\beta$ starts with $4$.
+\end{proof}
+
+\section{One tree per output}
+In this section first use the maximal container $\mathcal C_r$. Expand each bypass in a lazy schedule into an insertion at slot zero and an immediate removal at slot zero. The resulting word of insertions $U$ and removals $D$ is a Dyck word. Every adjacent $UD$ represents an expanded bypass. Conversely, impose this slot-zero convention at every such peak. Each run of insertions then ends by outputting the largest input value so far. Every subsequent removal before a new insertion is smaller. Thus the output determines the entire unlabelled word via its records, as in \cite[Lemma 2.4]{CL}.
+
+Encode a Dyck word by a full plane binary tree. The empty word gives a leaf, and the first-return factorization $U\,L\,D\,R$ gives an internal node with subtrees for $L,R$. Label that node by the two slots used at the displayed $U,D$. These events are paired by ordinary parenthesis matching. Their physical tokens may differ. Events are represented on two copies of the internal nodes. Their time order is MSO-definable by ancestry and the left and right branches, since each node is first visited before its left subtree and revisited between the subtrees. Ancestry is reachability along child edges.
+
+\begin{lemma}\label{wires}
+From these labels MSO can test legality in the maximal machine and interpret the output permutation on the internal nodes.
+\end{lemma}
+\begin{proof}
+Put $k=\max(r,s)$. Keep $k-1$ front registers, initially blank, followed by an ordinary last-in first-out store, initially empty. At an insertion, insert the fresh token at its slot in the register list, then send the last of the resulting $k$ entries to the store. At a removal, append the returned top item of the store to the registers, then remove the entry at the indicated slot. In either direction the remaining $k-1$ items become the new registers. The store handles blanks exactly as it handles real tokens. Its return item is always the one sent at the matching insertion in the ordinary parenthesis matching.
+
+At every step the registers followed by the store in top-first order give the physical list followed by $k-1$ blanks. This holds initially and is preserved by both operations. The exact legality tests are that every register before the insertion slot is occupied, and that the item chosen for removal after appending the return is occupied. This description includes $k=1$.
+
+To express the simulation, make $k$ vertices at each event, for the incoming register items and one fresh token or one store return. The slot label specifies a bijection to the $k$ output ports, namely the new registers and one sent or emitted item. Draw a directed edge for each register continuation to the next event and for each item sent to the store to its matching return vertex. This uses only a fixed number of copies and local tests on labels, time succession and parenthesis matching. The edges form disjoint paths increasing in time. A vertex carries a real token if reached from a fresh input. Reachability from $u$ to $v$ says that every forward-closed set containing $u$ contains $v$. This expresses the legality tests above.
+
+For each input follow its path to the vertex routed to the emitted port at its removal. In a legal complete word all fresh tokens are emitted. Insertion times give the value order and emission times the position order. Identifying an insertion with its internal node gives the interpretation.
+\end{proof}
+
+On each shape choose the lexicographically least legal labelling in event order with the given output. Existence of a smaller labelling giving the same output is an MSO test. Guess its slots by sets, check the same peak and legality conditions, and compare the two physical insertion-to-removal matchings. Equality of matchings is equivalent to equality of outputs on the common shape. We have used the definable least-choice principle of \cite[Section 4]{B}.
+
+Finally impose the membership sentence of Section~2 on the interpreted output. This test asks for some legal history for the smaller container. The canonical labelling itself need only realize the output in the maximal machine. In particular the artificial state between the two events of a bypass never has to belong to the smaller container. By the MSO characterization of regular languages of finite ranked trees \cite{D,TW}, these requirements give an effective regular language. Every output of length $n$ is represented exactly once with $n$ internal nodes.
+
+\section{Basis elements and deletion distance}
+Write $\delta_G(\pi)$ for the fewest entries whose deletion leaves a member of $G$. A fixed bound on this number is MSO-definable on arbitrary permutations. Existentially specify the entries to delete and relativize the sentence for $G$ to the remaining elements and their subsets. The same operation permits the basis test
+\begin{equation}\label{basis}
+ \pi\notin G,\qquad \pi\setminus\{x\}\in G\quad\text{for every entry }x .
+\end{equation}
+Here deletion includes standardization. Since $G$ is hereditary and includes the empty permutation, \eqref{basis} is exact and every basis element has $\delta_G=1$.
+
+\begin{theorem}\label{extensions}
+Fix $h\ge0$ and an MSO sentence $\theta$ on permutations. The permutations satisfying $\theta$ and $\delta_G=h$ have a computable regular tree language of unique codes, with $n-h$ internal nodes for length $n$. Their counting series is effectively algebraic.
+\end{theorem}
+\begin{proof}
+Use the canonical tree of the permutation remaining after deletion of $h$ points. Name the new points $1,\ldots,h$ in their relative position order and specify their relative value order by a permutation stored at the root. For each of the two orders place each new point in a gap of the old order by marking the next old point, or by a terminal bit at the root if there is none. This works for the leaf tree. Require exactly one such choice per point and order, with gaps weakly increasing in the declared order on new points. Shared gaps are resolved by that order. All these marks use a finite alphabet.
+
+Interpret the enlarged permutation by adding $h$ distinguished root copies. Check $\theta$, exact deletion distance and the condition that the added points are the lexicographically first successful deletion tuple in position order. The latter test quantifies over tuples of the same fixed length in the enlarged structure. This MSO condition gives a bijection, since a successful canonical deletion determines the old permutation and both sets of marks uniquely. This extends the marked-point strategy of \cite[Definition 3.5 and Proposition 3.8]{B}. The algebraicity assertion follows from the system below.
+\end{proof}
+
+For any deterministic bottom-up automaton on these trees, let $F_i$ count the trees reaching state $i$ by internal nodes. Then
+\begin{equation}\label{system}
+ F_i=c_i+zP_i(F),\qquad Y_i=zF_i,\qquad Y_i=zc_i+P_i(Y),
+\end{equation}
+where $c_i$ counts leaf labels and $P_i$ sums one quadratic monomial per transition from two child states with a specified parent label. The Jacobian of $Y-zc-P(Y)$ in $Y$ at the origin is the identity. The unique series solution at the origin is algebraic by the standard proper-system theorem for algebraic series \cite[Theorem 18]{BC}. The required series is the sum of accepting $F_i$ multiplied by $z^h$. These systems themselves are effective specifications.
+
+\begin{proposition}\label{test}
+For two such automata with $N$ states in total and the same $h$, equality of the two counting sequences through length $h+2^N-1$ implies equality at every length.
+\end{proposition}
+\begin{proof}
+Use their disjoint systems \eqref{system}. Let $H$ be the difference of the two sums of accepting $Y_i$. By the analytic implicit function theorem, near zero all solutions form one analytic graph over $z$. If $H$ on that graph is nonzero of order $d$, then for every sufficiently small nonzero complex $\epsilon$, the linear equation $H=\epsilon$ cuts it in $d$ distinct isolated points near zero. Indeed the function is $z^d$ times an analytic unit, which admits a local $d$th root. The affine B\'ezout bound for isolated solutions gives $d\le 2^N$ from $N$ equations of degree at most two and one linear equation. The first difference in the actual series would be at $h+d-1$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Use $h=0$ for outputs and $h=1$ with \eqref{basis} for basis elements. Finiteness is decidable by checking for a cycle of productive states in accepting contexts. Such a cycle can be repeated to increase tree size, while in its absence heights are bounded by the number of states and the trees can be listed. Apply the second machine's negated membership sentence to the first machine's output code and check emptiness to decide inclusion. Two inclusions decide equality. Wilf-equivalence means equality of length counts, so Proposition~\ref{test} applies. This finite test is in terms of constructed automata and can be very large. General equality tests for proper systems are treated in \cite[Theorem 2]{BC}.
+\end{proof}
+
+\section{Where the basis elements can lie}
+We now prove the width assertion without extracting coefficients of the algebraic series. A linear set of nonnegative integer vectors has the form
+\[
+ u+\mathbb N v_1+\cdots+\mathbb N v_p ,
+\]
+where $\mathbb N$ includes zero. A semilinear set is a finite union of linear sets.
+
+\begin{lemma}\label{marked}
+For the family in Theorem~\ref{extensions}, fix a number of distinguished entries and an MSO predicate on the marked permutation. The tuples of length, positions and values of the marks that can occur form an effectively semilinear set.
+\end{lemma}
+\begin{proof}
+Choose the marks in the interpreted permutation. Each can be an internal node or one of the $h$ added points. Require the predicate and annotate each internal node with bits saying for each mark whether it precedes that mark in each order. All bits can be checked by MSO. Split into finitely many cases according to the order comparisons of added points with the marks. In each case the desired coordinates are nonnegative linear combinations of node-label counts plus constants. For instance a position is one plus the number of preceding internal points and the number of preceding added points.
+
+The preorder words of the accepted labelled trees have a context-free grammar. Use a variable for each state, with rules giving a leaf label or a parent label followed by two child variables according to transitions. Start from the accepting states. Effective Parikh conversion \cite[Theorem 1.1]{EP} computes a finite automaton with the same label-count vectors. These form an effectively semilinear set, as is seen by converting to a regular expression. Union and sum preserve finite unions of linear sets. For a star, choose which linear sets are used at least once, add one base from each chosen set, and allow arbitrary further copies of those bases and all their periods. Applying the stated coordinate maps finishes the construction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{envelope}]
+Apply Lemma~\ref{marked} to the basis with a single arbitrary mark, giving triples $(n,i,v)$. The affine conclusion also follows from Bogart, Goodrick and Woods \cite[Corollary 1.16, Property 3a]{BGW}. Indeed the semilinear triples give a Presburger family in $n$, and the maximizing coordinates are bounded by $n$, so the eventual polynomials have degree at most one. We give the effective period calculation directly. We must maximize $1+v-i$ at fixed $n$. Consider one linear set. Every nonzero period has positive length coordinate, since otherwise some fixed length would admit infinitely many triples. Discard zero period vectors. A set without remaining periods contributes only a singleton.
+
+Write $a_j$ for the length of period $j$ and $b_j$ for its increase in $v-i$, which may be negative. Choose a period $p$ maximizing $b_j/a_j$. In maximizing the score we may assume each other period appears fewer than $a_p$ times. Indeed, $a_p$ copies of period $j$ can be exchanged for $a_j$ copies of period $p$ at the same length without decreasing the score. There are now finitely many choices apart from the number of copies of $p$. Each choice gives an arithmetic ray of lengths with an affine score. On residue classes modulo a common multiple of the steps, finitely many affine scores eventually have a fixed ordering, and the starting lengths and intersections give computable thresholds. This proves the first assertion and decides boundedness, including an empty basis.
+
+For the last assertion take any computed positive bound $H$ on $w$ and use the suffix ranks of Albert, Atkinson and Ru\v{s}kuc \cite[Section 2]{AAR},
+\[
+ d_i=1+|\{j>i:\pi_j<\pi_i\}|.
+\]
+They satisfy $\max_i d_i=w(\pi)$, as also used in \cite{CR}. Indeed if $M_i=\max_{j\le i}\pi_j$ then $d_i\le M_i-i+1$. On a record we have equality, and both $M_i-i$ and $\pi_i-i$ attain their maxima at records.
+
+The valid words over $1,\ldots,H$ satisfy $d_i\le n-i+1$, a regular suffix condition. Recover the next entry by taking the $d_i$-th smallest unused value. The value comparison at marked positions $i<j$ is regular. Keep the rank of $\pi_i$ among itself and the as yet unused values, initialized at $d_i$. At an intervening digit decrease this rank by one exactly when the digit is strictly smaller. At $j$, the digit is strictly smaller than the current rank exactly when $\pi_j<\pi_i$. This finite-state relation is MSO-definable by quantifying its run. Consequently the basis sentence pulls back to MSO on words and gives an effective regular language, also by viewing words as unary trees. Since the encoding is bijective and length preserving, its ordinary generating function is rational and computable by the transfer matrix.
+\end{proof}
+
+\begin{corollary}\label{errors}
+Fix $h\ge0$. The class $G^{+h}$ of permutations that become outputs after at most $h$ deletions has an effectively algebraic counting series, as does its basis. For this basis one can decide finiteness and the conclusions of Theorem~\ref{envelope} still hold.
+\end{corollary}
+\begin{proof}
+Membership is the MSO test $\delta_G\le h$ and is hereditary by restriction of a successful deletion. Sum the disjoint exact-distance series from Theorem~\ref{extensions} for distances zero through $h$. Any basis element has distance exactly $h+1$, since deleting any single entry already gives distance at most $h$. Apply the same theorem at $h+1$ with the basis test for $G^{+h}$. The finiteness algorithm and the proof of Theorem~\ref{envelope} now apply verbatim.
+\end{proof}
+
+\begin{corollary}\label{recognize}
+It is decidable whether $G$ can be generated by a machine with only leftmost removals and an arbitrary hereditary container. It is also decidable whether $G$ is equal or Wilf-equivalent to the output class of an unrestricted generalized stack of some positive widths, without specifying those widths in advance.
+\end{corollary}
+\begin{proof}
+For the first question, test the basis language for an element whose first entry is not its maximum. This MSO test decides the question by \cite[Theorem 1.1]{AH}. Indeed if every basis permutation starts with its maximum, remove that entry from each and use the resulting forbidden patterns to define the container. They are nonempty since a singleton can bypass.
+
+For the second question, $G$ omits a permutation of some length $m$, which we can find by enumeration. Indeed the binary tree description gives at most $4^n(rs)^n$ words of length $2n$ with labels, whereas $n!$ eventually exceeds this bound. If either width is at least $m$, the unrestricted stack generates all permutations of length $m$. With unrestricted insertion up to that size, insert the tokens into the desired final order and remove from the front. With unrestricted removal up to that size, insert at the front and remove in the desired order. Thus it suffices to apply Theorem~\ref{main} to finitely many pairs of widths below $m$.
+\end{proof}
+
+\section{Width of the event graph}
+This final width is a different invariant. For a complete schedule of the unrestricted $(r,s)$-stack with ordinary insertions and removals, put one vertex at each event. Join successive events and the two events belonging to each token, ignoring parallel edges. This is the graph of \cite[Definition 2.3]{CL}. The published bound \cite[Theorem 4.1]{CL} is $12k-1$ for $k=\max(r,s)$. Their bound $3k-1$ at an intermediate step is for a planarization. Splitting crossing vertices into two strand vertices in its decomposition and then contracting the subdivided strands would already yield $6k-1$.
+
+\begin{proposition}\label{width}
+Every nonempty realizable schedule, including those that are not lazy, has event graph of treewidth at most $3k-1$.
+\end{proposition}
+\begin{proof}
+The time path together with ordinary parenthesis matching is outerplanar. Triangulating the polygon in time order and taking the weak dual gives a tree decomposition with bags of size at most three. Two events can use a single bag.
+
+Replace each event in every bag by its $k$ incoming vertices in the construction of Lemma~\ref{wires}. Every routing edge runs along time adjacency or an ordinary matching edge. Each vertex inherits the connected set of bags of its event. Mark at each event the vertex for the fresh or emitted token. Add edges between these marked vertices at successive times, also covered by the bags. The resulting decomposition has bag size at most $3k$.
+
+Delete the paths of blanks. Each token path joins two distinct marked vertices and has no marked vertex internally. Contract along each path until just one edge remains between its endpoints, retaining their identities. The resulting minor is precisely the event graph. Treewidth cannot increase under these operations.
+\end{proof}
+
+There is a second deduction using Firman, Gutowski, Kryven, Okada and Wolff \cite[Lemma 11]{FG}. We give the comparison since the general geometric estimate predates the stack bound. For four or more events take the same polygon triangulation extending ordinary matching. For any link joining positions $i<j$, no interior event has its ordinary mate strictly outside $[i,j]$. Enlarge the open interval by those endpoints having mates in its interior. This gives a contiguous balanced factor, possibly empty. If the initial height is $h$, then the bottom $\max(0,h-k+1)$ initial items are untouched. Indeed pushes start at height at least $h$ and removals at height at least $h+1$. At most $k-1$ old tokens can leave, and equally many new ones remain. Every actual matching edge piercing the link has just one endpoint in the factor. Thus at most $2(k-1)$ edges pierce a link. Adding the closing time edge gives a convex drawing with triangle piercing number at most $6(k-1)$. The cited lemma and integrality give $\lfloor(6(k-1)+5)/2\rfloor=3k-1$. The case $k=1$ is already outerplanar. We assert no optimality.
+
+\section*{Finite checks}
+The accompanying program \texttt{check.py} compares arbitrary schedules, the monadic tests and the register representation for seven machines through length six. It tests $1004002$ slot assignments, counting repeated assignments across machines, and checks the deletions of Proposition~\ref{obstructions}. With $r=s=2$, the maximal container gives $116$ and $628$ outputs at lengths five and six. For the extra restriction $132$ the counts are $112$ and $568$. The proofs for arbitrary lengths do not depend on these experiments.
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{99}
+\bibitem{AAR} M.~H.~Albert, M.~D.~Atkinson and N.~Ru\v{s}kuc, \emph{Regular closed sets of permutations}, \href{https://arxiv.org/abs/math/0209022v1}{arXiv:math/0209022v1}, 2002.
+\bibitem{AH} M.~H.~Albert, C.~Homberger, J.~Pantone, N.~Shar and V.~Vatter, \emph{Generating permutations with restricted containers}, \href{https://doi.org/10.1016/j.jcta.2018.02.006}{J. Combin. Theory Ser. A 157 (2018)}, 205--232.
+\bibitem{BC} N.~Balaji, L.~Clemente, K.~Nosan, M.~Shirmohammadi and J.~Worrell, \emph{Multiplicity problems on algebraic series and context-free grammars}, \href{https://arxiv.org/abs/2304.14145v2}{arXiv:2304.14145v2}, 2023.
+\bibitem{BGW} T.~Bogart, J.~Goodrick and K.~Woods, \emph{Parametric Presburger arithmetic: logic, combinatorics, and quasi-polynomial behavior}, \href{https://doi.org/10.19086/da.1254}{Discrete Analysis (2017)}, paper 4.
+\bibitem{B} S.~Braunfeld, \emph{Decidability in geometric grid classes of permutations}, \href{https://doi.org/10.1090/proc/17083}{Proc. Amer. Math. Soc. 153 (2025)}, 987--1000.
+\bibitem{CL} Columbus Labs, \emph{Algebraic enumeration of generalized stack permutations}, \href{https://github.com/ColumbusLabs/generalized-stack-sorting/blob/45aeb8812237bba2b3f2b25fc0f7e285f8b34497/papers/algebraicity/generalized-stack-algebraicity.pdf}{14 October 2026}.
+\bibitem{CB} Columbus Labs, \emph{Finite and infinite bases for generalized stacks}, \href{https://github.com/ColumbusLabs/generalized-stack-sorting/blob/45aeb8812237bba2b3f2b25fc0f7e285f8b34497/papers/classification/classification.pdf}{14 October 2026}.
+\bibitem{CW} Columbus Labs, \emph{A global width bound for generalized-stack bases}, \href{https://github.com/ColumbusLabs/generalized-stack-sorting/blob/45aeb8812237bba2b3f2b25fc0f7e285f8b34497/docs/generalized-basis-width.md}{supplement at revision 45aeb88}.
+\bibitem{CR} Columbus Labs, \emph{Every fixed generalized-stack basis has a rational generating function}, \href{https://github.com/ColumbusLabs/generalized-stack-sorting/blob/45aeb8812237bba2b3f2b25fc0f7e285f8b34497/docs/generalized-basis-rationality.md}{supplement at revision 45aeb88}.
+\bibitem{D} J.~Doner, \emph{Tree acceptors and some of their applications}, \href{https://doi.org/10.1016/S0022-0000(70)80041-1}{J. Comput. System Sci. 4 (1970)}, 406--451.
+\bibitem{EP} J.~Esparza, P.~Ganty, S.~Kiefer and M.~Luttenberger, \emph{Parikh's Theorem: A simple and direct automaton construction}, \href{https://arxiv.org/abs/1006.3825v3}{arXiv:1006.3825v3}, 2011.
+\bibitem{FG} O.~Firman, G.~Gutowski, M.~Kryven, Y.~Okada and A.~Wolff, \emph{Bounding the treewidth of outer $k$-planar graphs via triangulations}, \href{https://doi.org/10.4230/LIPIcs.GD.2024.14}{GD 2024}, article 14.
+\bibitem{TW} J.~W.~Thatcher and J.~B.~Wright, \emph{Generalized finite automata theory with an application to a decision problem of second-order logic}, \href{https://doi.org/10.1007/BF01691346}{Math. Systems Theory 2 (1968)}, 57--81.
+\bibitem{V} V.~Vatter, \emph{An assortment of problems in permutation patterns}, \href{https://doi.org/10.46298/dmtcs.17543}{Discrete Math. Theor. Comput. Sci. 28:1 (2026)}, article 10.
+\end{thebibliography}
+\end{document}

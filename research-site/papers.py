@@ -30,8 +30,9 @@ SELMER_FOUR = 'selmer-four'
 SELMER_RANKS = 'selmer-ranks'
 PERMUTATION_RANKS = 'permutation-ranks'
 GROWTH_25314 = 'growth-25314'
-AMSART_PAPERS = {GROWTH_25314, PERMUTATION_RANKS, SELMER_RANKS, SELMER_FOUR, JOINT_TWISTS, CONDUCTORS, SPIN_FAMILIES, SEL_PRESCRIPTION, SHARP_SUPPORT, JACOBI, PAIRED_SHA, JACOBI_TOWERS}
-LOCAL_TEX = {GROWTH_25314: 'Growth.tex', PERMUTATION_RANKS: 'Ranks.tex', PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
+GROWTH_35142 = 'growth-35142'
+AMSART_PAPERS = {GROWTH_35142, GROWTH_25314, PERMUTATION_RANKS, SELMER_RANKS, SELMER_FOUR, JOINT_TWISTS, CONDUCTORS, SPIN_FAMILIES, SEL_PRESCRIPTION, SHARP_SUPPORT, JACOBI, PAIRED_SHA, JACOBI_TOWERS}
+LOCAL_TEX = {GROWTH_35142: 'Frontier.tex', GROWTH_25314: 'Growth.tex', PERMUTATION_RANKS: 'Ranks.tex', PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
              JOINT_TWISTS: 'Joint-Twists.tex',
              SELMER_FOUR: 'Selmer-Four.tex',
@@ -46,6 +47,7 @@ GLOBAL_NUMBERING = {BALLS, AUTO, PROGRESSION} | REED_MULLER_PAPERS | AMSART_PAPE
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    GROWTH_35142: ('87', 'A lower bound of 11.75 for the growth rate of 35142-avoiding permutations', '30 December 2026', 'Combinatorics'),
     'primitive-characters': ('86', 'Distinguishing primitive characters on components and at primes', '30 December 2026', 'Algebra'),
     GROWTH_25314: ('85', 'A lower bound of 11.25 for the growth rate of 25314-avoiding permutations', '30 December 2026', 'Combinatorics'),
     PERMUTATION_RANKS: ('84', 'Many peaks in the ranks of permutation pattern intervals', '30 December 2026', 'Combinatorics'),
@@ -421,7 +423,8 @@ class Edition:
         if first_interpolation or self.slug in AMSART_PAPERS or self.slug == PROGRESSION:
             counts = (self.total, len(self.contents), len(doc.xpath('.//section[@class="statement"]')),
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
-            expected = {GROWTH_25314: (5, 8, 5, 3, 8, 3),
+            expected = {GROWTH_35142: (4, 8, 6, 3, 9, 3),
+                        GROWTH_25314: (5, 8, 5, 3, 8, 3),
                         PERMUTATION_RANKS: (5, 9, 6, 1, 7, 6),
                         INTERPOLATION: (11, 18, 7, 8, 24, 21), JACOBI: (7, 13, 6, 4, 10, 11),
                         JOINT_TWISTS: (11, 19, 10, 16, 25, 11),

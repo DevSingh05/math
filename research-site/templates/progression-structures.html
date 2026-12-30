@@ -1,5 +1,9 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<p><strong>Can a nearly repeating word keep the scores small?</strong> If copies or sign reversals recur accurately enough and often enough, the multiplier must be unbounded. In one zero-entropy example every step separately has a finite bound, yet step 23 already gives a lead of 298. The unrestricted question remains open.</p>
+<div class="row"><a href="note/zero-entropy/words/visits/index.html">Long chains with singular spectrum</a><span>Six papers</span></div>
+<div class="row"><a href="#singular-row">Examine the 150 starts at step 23</a><span>Interactive</span></div>
+<div class="row"><a href="note/zero-entropy/words/visits/verification/index.html">What was checked</a><span>142 Lean checks</span></div>
 <p><strong>All primitive three-letter substitutions.</strong> Even when the replacements have different lengths, no such colouring can keep every lead within a fixed multiple of the square root of the step. A separate Fourier test reaches much longer chains for other colourings. The general question remains open.</p>
 <div class="row"><a href="note/zero-entropy/words/index.html">How far can one row climb?</a><span>Seven papers</span></div>
 <div class="row"><a href="#last-visits">See how the last visits make a chain</a><span>Interactive</span></div>
@@ -56,6 +60,122 @@
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Runs.pdf">Choosing a finite list of scales before seeing the signs</a><span>PDF · 3 pp.</span></div>
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Eight.pdf">Rules of size at most eight with one shorter image</a><span>PDF · 6 pp.</span></div>
 </section>
+<section id="singular-row" aria-labelledby="sr-title">
+<style>
+#singular-row{margin:30px 0;padding:clamp(13px,3vw,28px);border-radius:14px;background:#f6f4ed;border:1px solid #d9d4c6;color:#1b333a;font:16px/1.48 var(--sans,system-ui)}
+#singular-row h2{font-size:clamp(24px,4vw,32px);line-height:1.16;margin:0 0 12px}
+#singular-row p{font:inherit;margin:10px 0}
+#singular-row .sr-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:14px 0}
+#singular-row button{min-height:44px;min-width:44px;background:white;border:1px solid #91a9ad;border-radius:8px;color:#123e47;padding:9px 12px;font:600 14px/1.25 var(--sans,system-ui);cursor:pointer}
+#singular-row button[aria-pressed=true],#singular-row #sr-more{background:#164b5e;color:white;border-color:#164b5e}
+#singular-row button:disabled{opacity:.5;cursor:default}
+#singular-row :focus-visible{outline:3px solid #ae4708;outline-offset:2px}
+#singular-row svg{width:100%;height:auto;display:block}
+#singular-row .sr-card{background:white;border:1px solid #e4e0d6;padding:10px 4px 12px;border-radius:9px}
+#singular-row .sr-legend{display:flex;justify-content:center;gap:6px 16px;flex-wrap:wrap;font-size:13px}
+#singular-row .sr-legend b:before{content:'';display:inline-block;margin-right:6px;background:#85959c;width:12px;height:4px;vertical-align:middle}
+#singular-row .sr-legend b+b:before{background:#057267}
+#singular-row .sr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center;margin:11px 0 0;font-size:13px}
+#singular-row output{font:600 clamp(18px,3vw,24px)/1.3 var(--mono,monospace);display:block}
+#singular-row #sr-at{font-size:14px;color:#4b575a}
+#singular-row input{min-height:32px;width:100%;accent-color:#164b5e}
+#singular-row summary{cursor:pointer;font-weight:600}
+#singular-row .sr-note{font-size:14px}
+</style>
+<h2 id="sr-title">A lead of 298 at step 23</h2>
+<p>Slide one window along the same residue row. Every advance drops one sign and adds another. The gray line gives every score. The green line joins the last visit to each selected level.</p>
+<div class="sr-controls" role="group" aria-label="Step">
+<strong>Step</strong>
+<button type="button" data-step="23" aria-pressed="true">23</button>
+<button type="button" data-step="50" aria-pressed="false">50</button>
+<button type="button" data-step="100" aria-pressed="false">100</button>
+</div>
+<p id="sr-meta"></p>
+<div class="sr-card">
+<svg viewBox="0 0 640 295" id="sr-chart" role="img" aria-label="How the score changes as the start advances"></svg>
+<div class="sr-legend"><b>All scores</b><b>Selected starts</b></div>
+<div class="sr-stats" role="status">
+<div>First site<output id="sr-site"></output></div>
+<div>Score<output id="sr-value"></output></div>
+<div>Score / √d<output id="sr-ratio"></output></div>
+</div>
+</div>
+<p id="sr-at"></p>
+<input type="range" id="sr-slide" min="0" max="406" value="406" aria-label="Number of advances by one reading">
+<div class="sr-controls">
+<button type="button" id="sr-less">Previous</button>
+<button type="button" id="sr-more">Next</button>
+<button type="button" id="sr-first">First</button>
+<button type="button" id="sr-last">Peak</button>
+</div>
+<p id="sr-detail"></p>
+<details>
+<summary>Rebuild the 36,864 signs</summary>
+<p class="sr-note">Start with one plus. Take two copies followed by two copies with every sign flipped. Repeat this instruction using four copies of each kind, then twelve and finally twenty-four. Those four rounds give 4, 32, 768 and 36,864 signs.</p>
+<p class="sr-note">This page computes the scores from the resulting signs. The three displayed steps are examples chosen for their large scores. The proof at arbitrarily large steps uses the infinite construction.</p>
+</details>
+<p><a href="note/zero-entropy/words/visits/index.html">Read the singular-spectrum results</a></p>
+<script>
+(function(){
+ const root=document.querySelector('#singular-row'),q=id=>root.querySelector('#sr-'+id);
+ const settings={23:[768,9358,-1],50:[384,8456,1],100:[192,7304,-1]};
+ const buttons=Array.from(root.querySelectorAll('[data-step]'));
+ let word=[1];
+ for(const count of [2,4,12,24]){
+   const half=Array.from({length:word.length*count},(_,i)=>word[i%word.length]);
+   word=half.concat(half.map(x=>-x));
+ }
+ let d,length,finish,dir,residue,scores,selected,idx;
+ function selectStep(step){
+   d=step;[length,finish,dir]=settings[d];residue=finish%d;scores=[];
+   let total=0;
+   for(let i=0;i<length;i++)total+=word[residue+i*d];
+   for(let start=residue;start<=finish;start+=d){
+     scores.push(dir*total);
+     if(start<finish)total+=word[start+length*d]-word[start];
+   }
+   selected=[];
+   for(let u=scores[0];u<=scores[scores.length-1];u+=2)selected.push(scores.lastIndexOf(u));
+   idx=scores.length-1;
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.step)===step)));
+   q('slide').max=idx;
+   q('meta').textContent=length+' terms · '+selected.length+' selected starts · '+(dir===1?'Plus lead':'Minus lead');
+   q('title').textContent='A lead of '+scores[idx]+' at step '+d;
+   paint();
+ }
+ function paint(){
+   const first=residue+d*idx,score=scores[idx],rank=selected.indexOf(idx);
+   q('site').value=String(first);q('value').value=String(score);
+   q('ratio').value=(score/Math.sqrt(d)).toFixed(2);q('slide').value=idx;
+   q('at').textContent=idx+' advances · '+(rank<0?'Between selected starts':'Selected start '+(rank+1)+' of '+selected.length);
+   q('detail').textContent='Sites '+first+' through '+(first+(length-1)*d)+', every '+d+' places. '+(length+score)/2+' signs for the chosen side and '+(length-score)/2+' against.';
+   q('less').disabled=idx<=selected[0];q('more').disabled=idx===scores.length-1;
+   const min=Math.min(0,...scores), max=Math.max(...scores);
+   const xy=i=>[61+553*i/(scores.length-1),245-221*(scores[i]-min)/(max-min)];
+   let svg='';
+   for(let i=0;i<=3;i++){
+    const v=Math.round(max*i/3), y=245-221*(v-min)/(max-min);
+    svg+='<path d="M61 '+y+' H615" stroke="#ccd8db" stroke-width="1.7"/><text x="51" y="'+(y+7)+'" fill="#274a51" text-anchor="end" font-size="22">'+v+'</text>';
+   }
+   svg+='<polyline points="'+scores.map((_,i)=>xy(i).join(',')).join(' ')+'" fill="none" stroke="#84949d" stroke-width="4"/>';
+   svg+='<polyline points="'+selected.map(i=>xy(i).join(',')).join(' ')+'" fill="none" stroke="#057267" stroke-width="3.3"/>';
+   const [x,y]=xy(idx);
+   svg+='<path d="M'+x+' 14V248" stroke="#b34116" stroke-width="2" stroke-dasharray="5 5"/><circle cx="'+x+'" cy="'+y+'" r="9" stroke="white" stroke-width="2" fill="#b34116"/>';
+   svg+='<text x="61" y="279" fill="#274a51" font-size="21">0</text><text x="335" y="279" fill="#274a51" text-anchor="middle" font-size="21">Advances</text><text x="615" y="279" fill="#274a51" text-anchor="end" font-size="21">'+(scores.length-1)+'</text>';
+   q('chart').innerHTML=svg;
+   q('chart').setAttribute('aria-label',q('meta').textContent+'. Current score '+score+' after '+idx+' advances. The peak is '+max+'.');
+ }
+ buttons.forEach(b=>b.onclick=()=>selectStep(+b.dataset.step));
+ q('less').onclick=()=>{idx=selected.filter(i=>i<idx).pop()??selected[0];paint()};
+ q('more').onclick=()=>{idx=selected.find(i=>i>idx)??scores.length-1;paint()};
+ q('first').onclick=()=>{idx=selected[0];paint()};
+ q('last').onclick=()=>{idx=scores.length-1;paint()};
+ q('slide').oninput=e=>{idx=+e.target.value;paint()};
+ selectStep(23);
+})();
+</script>
+</section>
+
 <section id="last-visits" aria-labelledby="lv-title">
 <style>
 #last-visits{background:#f1f6f6;border:1px solid #c0d8d9;border-radius:16px;margin:32px 0;padding:clamp(13px,4vw,27px);font:16px/1.5 var(--sans,system-ui);color:#15373e}

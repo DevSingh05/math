@@ -391,6 +391,51 @@ may be no absolutely continuous part to use in Lemma~\ref{test}.
 The results impose no conclusion of unboundedness for all
 zero-entropy signings.
 
+\section{Steps with few prime factors}
+
+There is a summability version of the test on sparse sets. Keep
+\eqref{hyp}, $0<v<\eta$ and a fixed integer $m\ge1$. For each
+$d$ with at most $m$ distinct prime factors let $l_d$ be the first
+positive length for which arbitrarily late scores of modulus
+greater than $v\sqrt{l_d}$ fail to occur. Omit a step when there
+is no such length. Then
+\[
+                              \sum_d\frac1{l_d}<\infty .
+\]
+Indeed use the same weak limit $\mu$ as in Section 3. Every listed
+step has $\int F_{l_d}(dt)\,d\mu(t)\le v^2$, since a strict excess
+would give arbitrarily late starts by the same Parseval argument.
+If the sum diverges, use weights $w_d=1/l_d$ in the proof of
+Lemma~\ref{test}, taking all listed steps through increasing
+cutoffs. The cost of removing centres is now uniformly small
+at each step by the following estimate.
+\[
+ \sum_{\substack{k\mid d\\ k>K}}1/k
+   \le K^{-1/2}\prod_{p\mid d}(1-p^{-1/2})^{-1}
+   \le K^{-1/2}(1-2^{-1/2})^{-m}.
+\]
+The distinct-centre bound is unchanged, and equal centres cost
+at most $K/W$ since $w_d l_d=1$. Here $W$ is the increasing
+partial sum of weights. The same weak convergence to a constant
+arbitrarily close to one gives the contradiction, since the
+absolutely continuous mass is at least $\eta^2>v^2$.
+
+For example fix any $R>0$. All lengths through $Rp\log\log p$
+work at every prime $p\ge3$ outside a set $E$ with
+$\sum_{p\in E}1/(p\log\log p)<\infty$. Indeed on the exceptional
+set $l_p\le Rp\log\log p$. In particular
+$\sum_{p\le X,\,p\in E}1/p=o(\log\log X)$ by splitting at a fixed
+cutoff and then making the remaining tail arbitrarily small.
+Choosing $R$ large as in Section 1 gives, for every $B>0$,
+\[
+  \sum_{\substack{3\le p\le X,\ p\ {\rm prime}\\
+                 D(p)\le B\sqrt{p\log\log p}}}\frac1p
+                =o(\log\log X).
+\]
+The same selection of last visits gives chains exceeding
+$B\sqrt{p\log\log p}$ outside an exceptional set of this size
+if every individual discrepancy is finite.
+
 \paragraph{Checks.}
 The file \texttt{Broad.lean} checks selected finite estimates
 for the grid comparison, the transfer to scores and the

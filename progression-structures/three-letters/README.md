@@ -45,7 +45,7 @@ $$
 
 If there are arbitrarily long words with $L(w)$ bounded below by a fixed positive number, the test applies. It also allows probability distributions over words, as specified in the paper.
 
-[Long chains at nearly every step](Broad.pdf) shows that under this condition, for each fixed $B>0$, the steps where $D_x(d)\le B\sqrt{d\log d}$ have logarithmic density zero. That means their total weight through $X$, giving step $d$ weight $1/d$, is $o(\log X)$. If every individual discrepancy is finite, we can force chains longer than $B\sqrt{d\log d}$ on a single row outside such an exceptional set. The hypothesis covers all positive-entropy signings and some with zero entropy. There is no proof that it holds for arbitrary signings.
+[Long chains at nearly every step](Broad.pdf) shows that under this condition, for each fixed $B>0$, the steps where $D_x(d)\le B\sqrt{d\log d}$ have logarithmic density zero. That means their total weight through $X$, giving step $d$ weight $1/d$, is $o(\log X)$. If every individual discrepancy is finite, we can force chains longer than $B\sqrt{d\log d}$ on a single row outside such an exceptional set. At prime steps the paper also gives a separate estimate for lengths through a constant times $p\log\log p$. The hypothesis covers all positive-entropy signings and some with zero entropy. There is no proof that it holds for arbitrary signings.
 
 ## Two other directions
 

@@ -36,12 +36,13 @@ LOCAL_TEX = {PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              SEL_PRESCRIPTION: 'Selmer-Prescription.tex', SHARP_SUPPORT: 'Sharp-Support.tex',
              PAIRED_SHA: 'Paired-Sha.tex', JACOBI_TOWERS: 'Jacobi-Towers.tex',
              INTERPOLATION: 'Thresholds.tex', COVERING: 'Covering.tex', SPECTRUM: 'Spectrum.tex', JACOBI: 'Jacobi-Index.tex', PROGRESSION: 'Chords.tex'}
-GEOMETRY_NOTES = {'perimeter-diagram': 'Perimeter.tex', 'sharp-inner-area': 'Inner-Area.tex', 'square-boundary-partitions': 'Square-Partitions.tex', 'cheeger-nonagon': 'Nonagon.tex', 'disk-packing-deficit': 'Disk-Packing.tex'}
+GEOMETRY_NOTES = {'circular-slices': 'Circle.tex', 'perimeter-diagram': 'Perimeter.tex', 'sharp-inner-area': 'Inner-Area.tex', 'square-boundary-partitions': 'Square-Partitions.tex', 'cheeger-nonagon': 'Nonagon.tex', 'disk-packing-deficit': 'Disk-Packing.tex'}
 LOCAL_TEX.update(GEOMETRY_NOTES)
 GLOBAL_NUMBERING = {BALLS, AUTO, PROGRESSION} | REED_MULLER_PAPERS | AMSART_PAPERS
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    'circular-slices': ('82', 'Sharp root counts in circular regions and two moments of an odd sample', '30 December 2026', 'Geometry'),
     'perimeter-diagram': ('75', 'The perimeter, diameter and inradius diagram for planar convex bodies', '29 December 2026', 'Geometry'),
     'sharp-inner-area': ('72', 'Inner area at fixed diameter and circumradius through every feasible depth', '28 December 2026', 'Geometry'),
     JOINT_TWISTS: ('80', 'Joint Selmer dimensions of quadratic twists', '29 December 2026', 'Number theory'),

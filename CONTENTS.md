@@ -85,3 +85,4 @@
 | 79 | [One ramified prime](https://devsingh05.github.io/math/results/spin-families/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
 | 80 | [Joint Selmer dimensions](https://devsingh05.github.io/math/results/joint-twists/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
 | 81 | [Four-torsion and Selmer dimensions](https://devsingh05.github.io/math/results/selmer-four/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
+| 82 | [Sharp root counts in circular regions and two moments of an odd sample](https://devsingh05.github.io/math/results/circular-slices/) | Geometry / Analysis / Algebra | Proof | Lean 4 · selected steps | Related prior work |

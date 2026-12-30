@@ -1,0 +1,840 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=26mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\author{Dev Pratap Singh}
+\date{Second edition, 30 December 2026}
+\hypersetup{pdftitle={Sharp root counts in circular regions and two moments of an odd sample}}
+\title[Root counts and two moments]{Sharp root counts in circular regions\\ and two moments of an odd sample}
+\subjclass[2020]{Primary 30C15, 52A20, Secondary 26C10, 05E05}
+\keywords{stable polynomial, coefficient slice, unit circle, coincidence theorem, power sum}
+\begin{document}
+\begin{abstract}
+Debus, Riener and Schabert ask how their bounds for half-planes change on circular regions.
+For monic polynomials with roots in a closed disk or its closed exterior and $k$ complex affine constraints,
+a local extreme point has at most $k$ interior roots with multiplicity and at most $2k+1$ distinct boundary roots.
+A single exposed point of a disk slice attains both counts with simple roots.
+When the constraints fix the first coefficients, these counts characterize exposedness even for repeated boundary roots.
+We deduce a simultaneous coincidence theorem and determine two sharp moment bounds
+for odd samples of unit vectors whose sum has length less than one.
+The second power sum and the second elementary symmetric function have the same maximizers
+up to a threshold given by a cubic. For sum of length at most one, we
+determine the entire complex second-moment region. It is nonconvex
+at every length strictly between zero and one. Membership reduces to
+a cubic root test.
+\end{abstract}
+\maketitle
+\section{The extra boundary root}
+Write a monic polynomial as
+\[
+ F(T)=T^n+f_1T^{n-1}+\cdots+f_n.
+\]
+We consider the coefficient vectors for which all roots belong to a fixed set $D$ and
+$k$ complex affine equations in the $f_j$ hold. Call this set a slice. Following
+Debus, Riener and Schabert \cite{drs}, a point is locally extreme if it is an extreme
+point of the convex hull of the slice restricted to some neighborhood of the point.
+Convexity here is real. We count interior roots with multiplicity and boundary roots
+without multiplicity, writing $b$ and $m$ for the two counts.
+
+For closed half-planes, Theorem 1.8 of \cite{drs} gives $b\le k$ and $m\le 2k$.
+Question 3.1 there asks for an extension to circular regions and for a corresponding
+coincidence theorem. A fractional change of variable can lose degree or change
+the leading coefficient. We work in monic coordinates throughout the proof of the
+root counts. This costs one real direction on the circle, and the cost is necessary.
+
+\begin{theorem}\label{thm:counts}
+Let $D$ be a closed disk of positive radius or the closed exterior of such a disk.
+At every locally extreme point of a slice,
+\[
+                    b\le k,\qquad m\le 2k+1.
+\]
+For every $k\ge 1$ both bounds hold with equality at a single exposed point
+with simple roots in the closed unit disk. In particular the sharp uniform bound
+on the number of distinct roots is $3k+1$.
+\end{theorem}
+
+For an open disk or open exterior the interior bound alone applies.
+
+\begin{lemma}\label{lem:reverse}
+Let $Q$ be monic of degree $m\ge1$ with simple roots of modulus one and put
+$c=Q(0)$. For a polynomial $H$ of degree at most $m$ write
+$H^*(T)=T^m\overline{H(1/\overline T)}$. The real space
+\[
+ \mathcal{V}_Q=\{H:\deg H<m,\ H(0)=0,\ H=cH^*\}
+\]
+has dimension $m-1$. For all sufficiently small $H$ in this space,
+$Q+H$ has $m$ simple roots of modulus one.
+\end{lemma}
+\begin{proof}
+We have $|c|=1$ and $Q=cQ^*$. Each reflected pair of intermediate coefficients
+of $H$ contributes two real parameters, and a middle coefficient, if present,
+contributes one. The equation $Q+H=c(Q+H)^*$ pairs roots by reciprocal
+conjugation. A simple root continues uniquely near its original position.
+Its partner tends to that same position and hence coincides with it.
+This applies in disjoint neighborhoods of all $m$ roots.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:counts}]
+A complex affine change of variable followed by division by the fixed leading coefficient
+reduces the boundary to the unit circle. We use the simple-factor argument
+of Riener and Schabert \cite{rs} and its half-plane adaptation in \cite{drs}.
+
+Write $F=PG$, with $P$ the product of the $b$ interior factors, keeping
+all copies. If $b>k$, the complex space of polynomials $h$ of degree below $b$
+contains a nonzero member for which $Gh$ annihilates the linear parts of all
+constraints. All roots of $P\pm\varepsilon h$ stay in the interior by continuity,
+even at multiple roots. For small real $\varepsilon>0$ this expresses $F$
+as the midpoint of two distinct arbitrarily close points of the slice.
+
+Next write $F=Qg$ where $Q$ takes one copy of each distinct boundary root.
+If $m>2k+1$, then $\dim_{\mathbb R}\mathcal{V}_Q>2k$. Some nonzero $H$ in that
+space makes $gH$ annihilate the same linear parts. Lemma~\ref{lem:reverse}
+applied to $Q\pm\varepsilon H$ gives the same contradiction.
+\end{proof}
+
+\section{Exposing both counts}
+We can prescribe all the interior roots in the sharp example. Write
+$\|P\|_2$ for the Euclidean norm of the coefficient vector. Below, reversal
+of each monic polynomial uses its own degree. We use a standard coefficient
+contraction from Robinson's energy delay theorem, as in Section 3 of
+\cite{energy}. We include the short norm calculation.
+
+\begin{proposition}\label{prop:sharp}
+In the closed unit disk prescribe $f_1,\ldots,f_k$. Write $F_0=PQ$, where
+$P$ is the monic product of its interior factors and $Q$ the monic product of
+its boundary factors. If
+\[
+              b=\deg P\le k,\qquad h=\deg Q\le 2k+1,
+\]
+then $F_0$ is exposed in its slice. Thus when all boundary roots are simple,
+these two inequalities, local extremality and exposedness are equivalent
+conditions, taking the inequalities together.
+\end{proposition}
+\begin{proof}
+Write $c=Q(0)$, so $|c|=1$ and $Q=cQ^*$. For any $F$ in the slice and
+$|T|<1$, the quotient
+\[
+ \frac{F(T)}{F^*(T)}=\prod_{j=1}^n\frac{T-z_j}{1-\overline{z_j}T}
+\]
+has modulus at most one, since the $z_j$ are the roots and $|z_j|\le1$.
+Set $A=P^*F/F^*$. The first $b+1$ Taylor coefficients $u_j=[T^j]A$,
+$0\le j\le b$, are affine in $F$. Indeed, the coefficients of $F^*$ through
+degree $b$ are fixed, starting with the constant one. Integrating
+$|A|^2\le |P^*|^2$ on circles of radii tending to one gives
+\[
+ \sum_{j=0}^b |u_j|^2\le \sum_{j\ge0}|[T^j]A|^2
+ \le \|P^*\|_2^2=\|P\|_2^2.
+\]
+At $F_0$ we have $A=cP$. Put $p_j=[T^j](cP)$. The real affine functional
+$\operatorname{Re}\sum_{j=0}^b u_j\overline{p_j}$ therefore attains
+$\|P\|_2^2$ at $F_0$. By Cauchy--Schwarz this is the maximum, and equality
+forces $u_j=p_j$ throughout and all later Taylor coefficients of $A$ to
+vanish. Hence $P^*F=cPF^*$.
+
+As $P$ and $P^*$ have no common root, write $F=P Q_1$. Cancelling gives
+$Q_1=cQ_1^*$ in degree $h$. Monic division determines the first
+$\min(k,h)$ coefficients after the leading one in $Q_1$, since the
+corresponding coefficients of $F$ are prescribed. Reflection and the fixed
+constant $c$ determine the rest because $h\le 2k+1$. Thus $Q_1=Q$.
+The converse for simple boundary roots follows from Theorem~\ref{thm:counts}'s
+upper bounds, since every exposed point is locally extreme.
+\end{proof}
+
+Taking $b=k$ distinct interior roots and $h=2k+1$ distinct boundary roots
+completes the proof of Theorem~\ref{thm:counts}. The points can be prescribed
+arbitrarily before fixing the slice. In particular $P(T)(T^{2k+1}-1)$
+works for any monic $P$ of degree $k$ with distinct interior roots. At $k=1$
+we get an exposed quartic with the three cube roots of unity and any one
+interior point. The sufficient condition in Proposition~\ref{prop:sharp}
+counts boundary roots with multiplicity. We return to repeated roots in
+Theorem~\ref{thm:expose}.
+
+\begin{corollary}\label{cor:real}
+For real monic polynomials, $k$ real affine equations and a closed disk or
+closed exterior symmetric about the real axis, the bounds are $b\le k$
+and $m\le 2k+2$. Both hold with equality at an exposed point with simple
+roots of a closed disk slice.
+\end{corollary}
+\begin{proof}
+Use real perturbations for the interior factor. On the normalized circle take
+one copy of each of the $p$ distinct nonreal conjugate pairs. Their product
+is real palindromic of degree $2p$. The real palindromic directions preserving
+both ends have dimension $p$, so Lemma~\ref{lem:reverse} gives $p\le k$.
+At most two real points remain. For sharpness take $Q=T^{2k+2}-1$ and a real $P$ with $k$ distinct
+roots in $(-1,1)$ in the preceding proof. The additional middle coefficient
+of $Q_1$ is real and equal to its own negative since $c=-1$.
+\end{proof}
+
+\subsection{Repeated boundary roots}
+When many copies of a boundary root occur, the coefficient norm argument
+may expose an entire face. We first separate the multiplicities on this
+face. We then control the loss away from it to obtain a single exposing
+functional on the original slice.
+
+\begin{theorem}\label{thm:expose}
+On the slice prescribing the first $k$ nonleading coefficients of monic
+polynomials with roots in a closed disk, a polynomial is exposed if and
+only if it is locally extreme. These properties hold precisely when
+$b\le k$ and $m\le2k+1$, where $m$ counts distinct boundary roots.
+\end{theorem}
+\begin{proof}
+An exposed point is locally extreme, so only sufficiency of the counts
+remains. Translation and scaling preserve the form of these constraints
+by triangularity. Use the unit disk and assume $\deg Q>2k+1$ in the
+notation of Proposition~\ref{prop:sharp}, the other case being proved.
+Let the target be
+$F_0=PQ$ as before, $b=\deg P$ and $c=Q(0)$. Write
+\[
+ U(F)=\big([T^j]P^*F/F^*\big)_{j=0}^b,\qquad p=U(F_0)=cP,\qquad
+ \Delta(F)=\|P\|_2^2-\operatorname{Re}\langle U(F),p\rangle .
+\]
+We identify polynomials of degree at most $b$ with their coefficient
+vectors. These formulas make sense off the slice too. On the slice
+$U,\Delta$ are affine over the reals. The norm estimate in Proposition~\ref{prop:sharp} gives,
+for every monic polynomial with roots in the disk,
+\[
+ 2\Delta(F)\ge\|U(F)-p\|_2^2.
+\]
+Equality $\Delta=0$ forces $F=PQ_1$ with $Q_1=cQ_1^*$, so all roots of
+$Q_1$ are on the circle by reciprocal conjugation.
+
+\emph{Selecting the multiplicities.}
+Let $E$ consist of the distinct boundary roots of $F_0$. We use the
+classical support polynomial for the trigonometric moment curve, as in
+Corollary 5.4 of \cite{orbit}. Choose a complex
+polynomial $G$ of degree at most $m$ with
+\[
+ \operatorname{Re}G(z)=\prod_{\zeta\in E}|z-\zeta|^2\quad(|z|=1)
+\]
+by taking the constant and twice the positive frequencies. Put
+$M(F)=\sum_{F(z)=0}\operatorname{Re}G(z)$, counting multiplicities.
+This is smooth in the coefficients and is affine on the slice, since in Newton's expression for any power
+sum through order $2k+1$ each monomial contains at most one factor from
+the unfixed coefficients, counted with multiplicity. On $\Delta=0$ the
+minimum of $M$ on the slice is $M(P)=M(F_0)$. Indeed equality forces all
+remaining roots to belong to $E$. The fixed first $k$ power sums, their
+conjugates and the degree then fix their multiplicities by the Vandermonde
+matrix on $E$ with exponents $-k,\ldots,k$. Any $m$ consecutive rows form a nonsingular matrix, so equality gives $F=F_0$.
+
+\emph{Varying the interior factor.}
+Vary the interior
+factor $P$ to a nearby monic $Y$ of degree $b$, initially keeping all
+remaining roots on the circle and denoting their monic factor's constant by
+$d$. On this set $U$ is the truncation through order $b$ of $dP^*Y/Y^*$.
+Its differential in $(Y,d)$ at $(P,c)$ is injective. Indeed a kernel
+vector $(H,ic\alpha)$, with $\deg H<b$ and $\alpha$ real, forces
+\[
+ i\alpha PP^*+HP^*-PH^*=O(T^{b+1}),
+\]
+where $H^*$ uses length $b$. The polynomial on the left is the negative of
+its reversal of length $2b$ and hence vanishes. Coprimality yields $P\mid H$,
+so $H=0$ and $\alpha=0$.
+
+Consequently a real linear functional $\ell$ on the range space of $U$
+can be chosen so that the differential of
+$M(Y)-M(P)-\ell(U-p)$ in $(Y,d)$ vanishes at $(P,c)$. Here $M(Y)$ sums
+over just the interior factor and is smooth in its coefficients even at
+multiple roots. The injective differential bounds the distance to $(P,c)$
+by a constant times $\|U-p\|_2$ locally. The second derivative of the corrected expression is bounded locally. Taylor's theorem and nonnegativity
+on the circle now give
+\[
+ \Phi(F):=M(F)-M(F_0)-\ell(U(F)-p)\ge -C\Delta(F)
+\]
+near $F_0$ so long as the other roots remain on the circle. The estimate holds without imposing the coefficient equations.
+
+\emph{Inward motion.}
+Replace one boundary root $\zeta$ by $r\zeta$.
+At $F_0$ the derivative at $r=1$ of $P^*F/F^*$ is
+\[
+ cP(T)\frac{1+\bar\zeta T}{1-\bar\zeta T}.
+\]
+Taking the real coefficient inner product with $cP$ through order $b$
+gives $|P(\zeta)|^2$, by expansion of the geometric series. Thus
+$\partial_r\Delta=-|P(\zeta)|^2<0$. By continuity this derivative is bounded
+away from zero in the negative direction for each of the labeled boundary
+roots near $F_0$, including repetitions. The derivatives of $\Phi$ there
+are bounded. Projecting these roots radially to the circle and integrating
+the derivative bounds along the resulting radial segments gives $\Phi\ge-C'\Delta$ near $F_0$ for all roots
+in the closed disk.
+
+Indeed the sum of radial displacements is controlled by a constant times
+the increase of $\Delta$ from the projected tuple to the given one. The
+change of $\Phi$ is bounded by a constant times that same sum.
+
+Finally $\Phi$ is strictly positive at every other point of the slice
+where $\Delta=0$. Compactness therefore permits increasing $C'$ to obtain
+the same inequality on the entire slice. For any $\lambda>C'$ the real
+affine functional $\Phi+\lambda\Delta$ has its unique minimum at $F_0$.
+\end{proof}
+
+\section{Simultaneous coincidence}
+A symmetric multiaffine polynomial in $n$ variables is a linear combination
+of the elementary symmetric functions $e_0=1,e_1,\ldots,e_n$, by grouping
+monomials according to degree. Its value on the roots of $F$ is therefore
+affine in the coefficient vector. Theorem 2.3 of \cite{drs} treats a polynomial
+in $k$ such functions on a closed half-plane with counts $k+2$ and $2(k+2)$.
+Their proof via Proposition 2.14 already preserves all $k$ values at once.
+We improve these two counts and treat disks and exteriors.
+
+\begin{theorem}\label{thm:coincidence}
+Let $D$ be a closed disk of positive radius, its closed exterior or a closed half-plane.
+Given $k\ge1$ symmetric multiaffine polynomials and a tuple in $D^n$, there is a
+tuple in $D^n$ preserving all their values, with at most $k$ interior
+coordinates counted with multiplicity and at most $2k+1$ distinct boundary
+coordinates. For a disk or exterior we can require in addition that either
+all coordinates are on the boundary or at most $2k$ distinct boundary
+coordinates occur. In particular $3k$ distinct coordinates suffice in those
+two cases.
+\end{theorem}
+\begin{proof}
+In a nonempty closed unit disk slice choose a maximizer of the modulus
+of a complex affine functional, breaking ties by maximizing the Euclidean
+norm of the coefficient vector. Compactness follows by taking the image
+of the closed polydisk under the coefficient map and imposing closed
+conditions. The chosen point is extreme in the convex hull. Indeed in
+any convex representation by slice points with positive weights all
+must maximize the modulus, and strict convexity of the squared norm
+then forces every point to coincide with the chosen one.
+
+For a disk, normalize to the unit disk and prescribe the given values.
+For the exterior, normalize to $|z|\ge1$ and set $w_j=1/z_j$. Multiply
+each prescribed equation by $\prod_j w_j$. The result is again symmetric
+multiaffine on clearing denominators. Choose the above maximizer for
+the constant coefficient $F(0)$ of the polynomial with the new coordinates
+as roots. In the exterior case its modulus is positive by the original tuple,
+so inversion back is possible. Theorem~\ref{thm:counts} applies to both cases.
+
+Suppose $b>0$ and $m=2k+1$. Write $F=PQg$ where $P$ contains all interior
+roots, $Q$ contains each distinct boundary root once, and $g$ contains the
+remaining copies. Denote by $L$ the joint linear part of the equations.
+The real map
+\[
+             \mathcal{V}_Q\longrightarrow\mathbb C^k,\qquad H\longmapsto L(PgH)
+\]
+is injective by the midpoint argument and hence bijective by dimension.
+For any sufficiently small change of $P$ to a monic $\widetilde P$ of the
+same degree this map stays invertible with $\widetilde P$ in place of $P$.
+Thus the equation
+\[
+ L(\widetilde P g H)=L((P-\widetilde P)gQ)
+\]
+has a solution tending to zero with the change. Increase $|P(0)|$ slightly
+by changing its constant coefficient. The interior roots stay inside,
+and $Q+H$ retains its unit roots and constant coefficient. This increases
+$|F(0)|$ within the slice, a contradiction.
+
+For the closed upper half-plane write $z_j=i(1+w_j)/(1-w_j)$. Clear
+the denominators with $B=\prod_j(1-w_j)$ and maximize $|B|$ with the same
+tie rule. This affine functional of the coefficients is nonzero on the
+starting tuple, so the maximizing tuple avoids the pole. Applying
+Theorem~\ref{thm:counts} and transforming back proves the assertion.
+An affine change covers every other half-plane.
+\end{proof}
+
+For an open disk or half-plane, enclose the given finite tuple in a closed
+disk inside the region. For the half-plane one may take a sufficiently
+large disk tangent to a parallel line strictly below the tuple in upper
+half-plane coordinates. In an open exterior increase the excluded radius
+slightly. This gives at most $3k$ distinct coordinates in all three open
+cases. We make no sharpness claim for these coincidence bounds.
+
+\section{Odd samples on the circle}
+Now $k$ denotes an even integer at least four, and $n=k+1$. Take $n$ complex
+numbers of modulus one, with repetitions allowed, and put
+\[
+ S=\sum_j z_j,\qquad r=|S|,\qquad p_2=\sum_j z_j^2,\qquad
+ e_2=\sum_{i<j}z_i z_j=\frac{S^2-p_2}{2}.
+\]
+Throughout this section and the next assume $0\le r<1$. With arbitrary
+positive masses of sum $n$ the centered sum of squares gives
+$|p_2-S^2/n|\le n-r^2/n$ by the triangle inequality, with the sums
+interpreted as weighted sums. Thus $|p_2|\le n$ and
+$|S^2-p_2|\le n+(1-2/n)r^2$. Antipodal masses $(n\pm r)/2$ give the
+first equality, and equal masses at conjugate points of real part $r/n$
+give the second. An odd number of unit masses changes both answers.
+
+\begin{theorem}\label{thm:moments}
+The exact maximum of $|e_2|$ is
+\[
+                  \frac{k-1+r^2}{2}-\frac{(1-r)^2}{k}.
+\]
+Let $r_k$ be the unique root in $(0,1)$ of
+\[
+                  k(k+1)r-k+2(1-r)^3=0.
+\]
+For $r\le r_k$ the exact maximum of $|p_2|$ is $k-1-2(1-r)^2/k$.
+Both maxima in this range occur precisely at the same configurations.
+For $r>r_k$ the maximizers separate and the exact maximum of $|p_2|$
+is given by the interior root in Theorem~\ref{thm:rule} below.
+\end{theorem}
+
+\begin{lemma}\label{lem:single}
+For fixed complex $S$ with $|S|<1$, every maximizer of
+$|\alpha p_2+\beta|$, $\alpha,\beta\in\mathbb C$ and $\alpha\ne0$, has
+exactly three distinct entries, of multiplicities $1,k/2,k/2$.
+\end{lemma}
+\begin{proof}
+The feasible set is compact and the construction below shows nonemptiness.
+If there are four distinct entries, take one copy of each. Their monic
+quartic has the form
+\[
+           T^4-bT^3+cT^2-d\overline b T+d,\qquad |d|=1,\quad c=d\overline c.
+\]
+Add $t\sqrt d$ to $c$, with $t$ real. Lemma~\ref{lem:reverse} preserves
+all four roots on the circle for both signs of small $t$. The sum is
+unchanged and $p_2$ changes by $-2t\sqrt d$. The squared objective is
+strictly convex on this line and cannot have a local maximum at zero.
+One or two directions give a sum of length at least one by parity.
+
+Write $z_j=e^{i\theta_j}$. A supporting functional for the modulus at
+the chosen maximum shows the same tuple maximizes
+$\operatorname{Re}(\lambda p_2)$ for some $\lambda\ne0$. If the maximum
+is zero, every feasible tuple has the same $p_2$ and any such direction
+works. The sum constraint has real rank two since three distinct unit
+vectors cannot all lie on one line through the origin. Thus for some real
+$A,B$ the function
+\[
+       f(\theta)=\operatorname{Re}(\lambda e^{2i\theta})-A\cos\theta-B\sin\theta
+\]
+satisfies $f'(\theta_j)=0$. At any repeated angle, velocities $1,-1$
+on two copies and zero elsewhere are tangent to the constraint.
+Regularity gives a feasible curve with these velocities. The second
+derivative test for the Lagrangian gives $2f''(\theta_j)\le0$.
+
+The nonzero trigonometric polynomial $f'$ has at most four zeros counted
+with multiplicity in a period, by multiplication by $e^{2i\theta}$.
+With at least three distinct zeros there are either four simple zeros
+with alternating crossings or one double and two simple zeros with
+opposite crossings. Indeed the number of sign changes is even.
+In both cases at most two zeros have $f''\le0$. Thus some direction is
+a singleton. The other counts differ by at most $1+r<2$ by the reverse
+triangle inequality. Their sum is even, so they are equal.
+\end{proof}
+
+\section{The transition and all equality cases}
+Rotate the singleton to $1$ and call the other directions $A,B$.
+For the rotation-invariant objectives below set
+\[
+ v=\frac{k}{2}(A+B),\qquad s=|v|^2,\qquad
+ a=1-r^2,\qquad L=(1-r)^2,\quad U=(1+r)^2.
+\]
+Since $|1+v|=r$, we have $2\operatorname{Re}v=-(a+s)$ and $L\le s\le U$.
+Conversely the entire interval occurs. Up to conjugation take
+\begin{equation}\label{eq:tuple}
+ v=-\frac{a+s}{2}+i\sqrt{s-\frac{(a+s)^2}{4}},\qquad
+ A,B=\frac v{\sqrt s}\left(\frac{\sqrt s}{k}\pm i\sqrt{1-\frac{s}{k^2}}\right).
+\end{equation}
+Indeed $4s-(a+s)^2=(s-L)(U-s)$ and $0<s<4$.
+The chord with the given nonzero midpoint is unique. These formulas,
+with one copy of $1$ and $k/2$ copies of each of $A,B$, determine a
+configuration for each $s$ up to the stated symmetries and permutation.
+A final rotation realizes any prescribed sum of modulus $r$.
+
+Using $AB=v^2/s$ gives
+\[
+ p_2=1-(k-2s/k)v^2/s,\qquad e_2=v+Hv^2/s,\qquad
+ H=\frac{k+(1-2/k)s}{2}.
+\]
+Their squared moduli on this family are respectively
+\begin{align*}
+ P(s)&=(k+1-2s/k)^2-(k-2s/k)(a+s)^2/s,\\
+ E(s)&=s+H^2-(a+s)H.
+\end{align*}
+The derivatives are
+\begin{align*}
+ D(s)=P'(s)&=\frac{ka^2}{s^2}-k-4-\frac{4r^2}{k}
+                     +\frac{4(k+2)s}{k^2},\\
+ E'(s)&=-\frac12(1-2/k)\big(a+(1+2/k)s\big)<0.
+\end{align*}
+
+\begin{theorem}\label{thm:rule}
+For $0\le u\le1$ put $G_u=(1-u)P+4uE$. Take $s_*=L$ if
+$G_u'(L)\le0$. Otherwise take the unique root of $G_u'(s_*)=0$ in $(L,U)$.
+Then
+\[
+                 \max |p_2-uS^2|^2=G_u(s_*)-u(1-u)r^4 .
+\]
+Every maximizer and only a maximizer is given by \eqref{eq:tuple}
+at $s_*$, allowing permutations, rotations and conjugation.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:single} applies on fixing the sum at any maximum.
+Expanding the square gives the asserted objective since $S^2-p_2=2e_2$.
+For $u=1$ the derivative is negative. For $u<1$, the derivative $G_u'$
+is strictly convex since $D''=6ka^2/s^4$ and $E'$ is affine. Also
+\[
+ D(U)=\frac{-4kr}{(1+r)^2}-4-\frac{4r^2}k+
+          \frac{4(k+2)(1+r)^2}{k^2}
+ \le -4r-4+\frac32(1+r)^2<0.
+\]
+Thus $G_u'(U)<0$. If the derivative is nonpositive at $L$, it is negative
+throughout the open interval. Otherwise it crosses zero exactly once,
+since the slope at any zero before $U$ is bounded above by the negative
+secant slope to $U$. This proves the rule, including the one-point
+interval at $r=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moments}]
+At $u=1$ we obtain $s=L$ and $v=-(1-r)$, which gives the stated
+maximum of $|e_2|$. At $u=0$ the transition is determined by
+\[
+ k^2(1-r)^2D(L)=4(k+1-r)\big(k(k+1)r-k+2(1-r)^3\big).
+\]
+The cubic factor is strictly increasing on $[0,1]$ with opposite
+signs at the two ends. Up to its root we have
+$\sqrt{P(L)}=k-1-2(1-r)^2/k$. Beyond the root we have
+$\sqrt{P(s_*)}$ with $L<s_*<U$ as claimed.
+\end{proof}
+
+For five points with zero sum the two maxima are $5/4$ and $5/2$ for
+$|e_2|$ and $|p_2|$ respectively. The configuration with one point at
+$1$ and two copies of each conjugate point of real part $-1/4$
+already appears in MichaelT's question \cite{mo} about small centroids.
+The calculation here proves its extremality and uniqueness up to symmetry.
+For five points with $r=1/2$, the elementary maximum is $25/16$ and
+the cubic factor is positive, so the second power sum requires a different
+configuration.
+
+\section{The full second-moment region}
+Bounds for the modulus of every affine function of a complex variable
+can recover at most its closed convex hull. We show that this limitation
+matters even for five points with prescribed sum $1/2$. The region
+itself admits a cubic membership test.
+
+We consider the unitary version of a matrix moment question. For comparison,
+Bik, Czapli\'nski and Wageringel \cite{bcw} study real orthogonal matrices
+and the corresponding Minkowski sums for a real moment curve. There the
+nonreal eigenvalues occur in conjugate pairs. We impose no such pairing.
+The present problem is a planar section of the sum of $n$ copies of
+the curve $z\mapsto(z,z^2)$ in $\mathbb C^2$, $|z|=1$. The first edition
+\cite{first} determined the maxima in Sections~4 and~5. Its reduction
+to three directions applied to convex objectives. Here we must control
+even the boundary points that admit no supporting line.
+
+Write $n=k+1$ with $k\ge4$ even. After rotation fix $S=r$ real and put
+\[
+ \mathcal{R}_{n}(r)=\left\{\sum_{j=1}^n z_j^2:\ |z_j|=1,\
+                                \sum_{j=1}^n z_j=r\right\}.
+\]
+For a nonzero original sum the inverse rotation of the second moment
+is multiplication by $(S/|S|)^2$. Write $\mathbb D$ for the open unit disk.
+
+\begin{theorem}\label{thm:region}
+For $0<r<1$ define
+\begin{equation}\label{eq:map}
+ F(z)=z^2+\frac2k(r-z)^2-k\frac{z(z-r)}{1-rz}.
+\end{equation}
+Let $\xi$ be the unique root in $(r,1)$ of
+\begin{equation}\label{eq:cross}
+ H(u)=\big((k+2)u-2r\big)(1-2ru+r^2)-k^2(u-r)=0 .
+\end{equation}
+Then
+\[
+ \mathcal R_n(r)=F(\overline{\mathbb D}),\qquad
+ \partial\mathcal R_n(r)=
+       \{F(z): |z|=1,\ \operatorname{Re} z\ge\xi\}.
+\]
+The boundary is a simple closed curve. The region it encloses is
+nonconvex. Its intersection with the real axis is exactly
+\begin{equation}\label{eq:real}
+ \left[1-k+\frac{2(1-r)^2}{k},\ \frac{r(1-r\xi)}{\xi-r}\right].
+\end{equation}
+Every boundary realization consists of one copy of the indicated $z$
+and $k/2$ copies of each endpoint of the unit-circle chord with midpoint
+$(r-z)/k$. The positive real endpoint has two choices of singleton,
+interchanged by conjugation. All other boundary values have one.
+
+At $r=0$ the region is the closed disk of radius $k-1-2/k$ about zero.
+At $r=1$ it is the closed disk of radius $k$ about $1$.
+\end{theorem}
+
+For $0<r<1$ the test for membership of $w$ is simply whether
+\[
+    (1-rz)\big(kz^2+2(r-z)^2-kw\big)-k^2z(z-r)=0
+\]
+has a root in the closed unit disk. A root in the open disk serves as a
+membership witness. Only a boundary parameter in the theorem is asserted
+to be a singleton of a realizing tuple.
+
+\subsection{Ruling out a fourth direction}
+Throughout the boundary argument take $0<r<1$.
+
+\begin{lemma}\label{lem:four}
+Every realization of a boundary point of $\mathcal R_n(r)$ uses exactly
+three directions, with multiplicities $1,k/2,k/2$.
+\end{lemma}
+\begin{proof}
+With five or more distinct directions, the differential in the angles of
+the joint map $(S,p_2)$ has real rank four. Indeed a nonzero annihilating
+functional would give a nonzero real trigonometric polynomial with only
+frequencies one and two vanishing in all these directions. This is impossible
+by the degree bound used in Lemma~\ref{lem:single}. The submersion theorem
+then makes the value interior even on fixing $S$.
+
+With four distinct directions choose one copy of each, writing the
+quartic as in Lemma~\ref{lem:single} with coefficients $b,c,d$.
+For small changes of the unimodular constant $d$ and of the real
+parameter $t$ in $c=t\sqrt d$, the four roots stay on the unit circle
+by simplicity and reciprocal conjugation. Use a continuous local square
+root and keep $b$ fixed. If $c\ne0$ these two parameters vary $c$ over
+a neighborhood, and the four squares sum to $b^2-2c$. Thus the point
+is interior.
+
+If $c=0$, vary $d$ alone. The sum and the second moment both stay fixed.
+Any chosen root that moves away from a repeated value gives a realization
+with at least five distinct directions, since one unchosen copy stays
+behind. A fixed root $x$ must satisfy $1-\overline b x=0$ by the
+coefficient of $d$ in the quartic. Thus $x=b$ and there is at most one
+such direction. If no repeated direction can move, all $n-4$ extra copies
+must equal $b$, forcing $|S|=n-3$. This proves the exclusion.
+
+With three distinct directions $x_1,x_2,x_3$, the sum
+$b=x_1+x_2+x_3$ is nonzero. Otherwise these directions are equilateral,
+and the squared modulus of any integral combination is an integer.
+One copy of each direction forms a cubic
+\[
+          T^3-bT^2+d\overline b T-d,\qquad |d|=1.
+\]
+Varying $d$ along the circle preserves unit roots and gives the sum
+of squares $b^2-2d\overline b$. Thus the differential of $p_2$ on
+the smooth fixed-sum manifold has rank at least one. At a boundary
+value it must have rank exactly one.
+
+Choose a nonzero real linear component of $p_2$ annihilating this
+differential. Its Hessian restricted to the kernel of the differential
+of $p_2$ must be semidefinite. To see this, use the other, regular
+component as one local coordinate. If there were opposite signs on
+the kernel, two points with this first coordinate fixed would give
+strictly opposite deviations in the second coordinate. Moving the
+first coordinate a little keeps these strict deviations. Segments
+in the remaining local coordinates and the intermediate value theorem
+then give a rectangle about the value.
+
+Change sign if necessary to take the Hessian nonpositive on that
+kernel. The multiplier argument of Lemma~\ref{lem:single} now applies.
+The split velocities at a repeated angle annihilate both moments,
+so each repeated angle has $f''\le0$. There are at most two such
+zeros of $f'$. This proves the existence of a singleton, and parity
+and the reverse triangle inequality give the other two multiplicities.
+One or two directions are impossible as before.
+\end{proof}
+
+Conversely, each $|z|=1$ realizes the tuple in
+Theorem~\ref{thm:region}. The midpoint of the indicated chord is
+nonzero and has modulus below one. The product of its endpoints is
+$(r-z)/(r-\overline z)$. Summing squares gives \eqref{eq:map}.
+In particular
+\begin{equation}\label{eq:sandwich}
+ \partial\mathcal R_n(r)\ \subseteq\ F(\partial\mathbb D)\
+                 \subseteq\ \mathcal R_n(r).
+\end{equation}
+
+\section{Two loops and one inward corner}
+\begin{lemma}\label{lem:loops}
+The only distinct points of the unit circle with equal $F$-values
+are the conjugate pair with real part $\xi$ in \eqref{eq:cross}.
+The arc $\operatorname{Re}z\ge\xi$ traces the outer of two nested
+Jordan curves. Both curves are positively oriented as $\arg z$ increases.
+\end{lemma}
+\begin{proof}
+Suppose $z,w$ are distinct and write $zw=h^2$, $z+w=2u h$, where
+$|h|=1$ and $-1<u<1$. The divided difference condition is
+\[
+  ((k+2)u-2r/h)(1-2ruh+r^2h^2)=k^2(u-r\operatorname{Re}h).
+\]
+If $h$ is nonreal, the imaginary part divided by $2r\operatorname{Im}h$
+gives
+\[
+             1-r^2=(k+2)u(u-r\operatorname{Re}h).
+\]
+In particular $u\ne0$. Write $c=\operatorname{Re}h$. The real part
+after subtraction of the right side is
+\[
+ (k+2)u(1-2ruc+r^2(2c^2-1))-2r((1+r^2)c-2ru)-k^2(u-rc).
+\]
+Substituting $rc=u-(1-r^2)/((k+2)u)$ reduces this to
+$(k-2)(1-r^2)(u^2-1)/u$, which cannot vanish.
+
+Thus $w=\overline z$. Take $h=1$, so the remaining equation is
+\eqref{eq:cross}. Put $D(u)=1-2ru+r^2$. On $|z|=1$, $u=\operatorname{Re} z$,
+\[
+ F(z)=z^2+\left(\frac2k-\frac{k}{D(u)}\right)(z-r)^2,\qquad
+ \operatorname{Im}F(z)=\frac{2\operatorname{Im}z}{kD(u)}H(u).
+\]
+The quadratic $H$ is strictly concave, with $H(r)=kr(1-r^2)>0$
+and $H(1)<0$. Also $H(-1)>0$ because
+$(k+2+2r)(1+r)<k^2$ for $k\ge4$. Hence the unique crossing
+occurs at $\xi\in(r,1)$, and its image is
+$B=r(1-r\xi)/(\xi-r)>0$ by the first formula for $F$.
+
+Each of the two closed arcs between the preimages of $B$ therefore
+traces a Jordan curve. They meet only at $B$. Their other real points are
+\[
+ F(1)=1-k+2(1-r)^2/k < F(-1)=1-k+2(1+r)^2/k < 0 .
+\]
+Both arcs cross the real line from above to below at these respective
+points by the imaginary part formula. On each loop the open real interval
+from its left endpoint to $B$ is inside, by the two transverse crossings
+of the line. The orientations are positive. Since $F(-1)$ lies inside the
+first loop, the second loop except for $B$ lies entirely inside it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:region}]
+The two nested loops have two bounded complementary regions. Indeed
+the connected plane graph with the common point as vertex and two
+edges has three faces by Euler's formula. The real intervals
+$(F(1),F(-1))$ and $(F(-1),B)$ lie in the two bounded faces.
+By \eqref{eq:sandwich} each face is either wholly feasible or wholly
+infeasible. Compactness rules out the unbounded one.
+
+To meet both bounded faces use a singleton $1$ together with $k/2$
+conjugate pairs of real parts $y_i$ with $\sum_i y_i=(r-1)/2$.
+The second moment is $1-k+4\sum_i y_i^2$. Equal real parts give
+$F(1)$. At a vertex of the box slice all but at most one $y_i$
+have modulus one, giving a value at least $k-3>0$.
+The box slice is convex, so both bounded faces are met.
+This proves the boundary and real interval assertions. Uniqueness of
+the singleton parameter away from the crossing follows from
+Lemmas~\ref{lem:four} and~\ref{lem:loops}. The argument principle
+gives the disk image description as well. The two positive loops
+give total winding numbers one and two on the bounded faces and zero
+outside. The rational function has no pole in the closed disk.
+
+For nonconvexity consider $X(u)=\operatorname{Re}F(z)$ for $|z|=1$,
+$\operatorname{Re}z=u$. Explicitly
+\[
+ X(u)=2u^2-1+\left(\frac2k-\frac{k}{D(u)}\right)
+                       (2u^2-1-2ru+r^2).
+\]
+Differentiating and using $H(\xi)=0$ gives
+\[
+ X'(\xi)=
+ \frac{4(k-2)(\xi-r)\big(k+1+r^2-(k+2)r\xi\big)}
+      {k^2 D(\xi)}>0 .
+\]
+Here the last factor in parentheses is at least $(1-r)(k+1-r)$.
+For $u$ just above $\xi$ the midpoint of two conjugate boundary
+values is real and strictly larger than $B$, hence infeasible.
+
+At $r=0$ the same box argument gives the real interval from
+$1-k+2/k$ to zero. Rotation and Theorem~\ref{thm:moments} give
+the claimed disk. At $r=1$, place one point at $1$ and use $k/2$
+antipodal pairs. The second moment runs over the disk of radius $k$
+about $1$, since the sum of two unit vectors fills the disk of radius
+two and adding further unit circles increases that radius by one each
+time. For the reverse inclusion, at any noncollinear tuple the sum
+map has rank two. Approximate it by tuples with sum real and slightly
+below one. Theorem~\ref{thm:moments} applied to $2|e_2|=|S^2-p_2|$
+gives the disk bound on passing to the limit. A collinear tuple with
+sum $1$ has $p_2=n$.
+\end{proof}
+
+\begin{corollary}\label{cor:five}
+For five unit complex numbers of sum $1/2$, one has
+\[
+ \max_{p_2\in\mathbb R}p_2=\frac{23+3\sqrt{97}}{16}
+  <\frac{11}{16}+\frac{3\sqrt3}{2}=\max\operatorname{Re}p_2 .
+\]
+In particular $p_2=657/200$ passes every upper bound for the modulus
+of an affine function of $p_2$ valid on this fiber, yet is impossible.
+\end{corollary}
+\begin{proof}
+Here $\xi=(\sqrt{97}-5)/8$, giving the first maximum by
+\eqref{eq:real}. For the other maximum it suffices to use the
+singleton configurations. This reduction already follows from
+Lemma~\ref{lem:single} of the first edition by maximizing
+$|C+p_2|$ and passing to the limit as $C\to+\infty$ in
+$(|C+p_2|^2-C^2)/(2C)$. In this case
+\[
+ X(u)=\frac{96u^3+120u^2-152u-41}{8(4u-5)},\qquad
+ X'(u)=\frac{3(4u-7)(16u^2+8u-11)}{2(4u-5)^2}.
+\]
+The maximum on $[-1,1]$ occurs at $u=(2\sqrt3-1)/4$.
+Substitution gives the stated value. The rational number lies
+strictly between these maxima by squaring. The larger maximum is
+the midpoint of conjugate attainable values, so the rational number
+belongs to the convex hull. Convexity of each affine modulus proves
+the last assertion.
+\end{proof}
+
+\section{A local test in odd rank}
+For a unitary matrix of odd size $n\ge5$, let $S$ be its trace and
+$B$ the trace on its second exterior power. Its square has trace
+$S^2-2B$. Given $|S|\le1$, choose $|\omega|=1$ with $\omega S=|S|$.
+By Theorem~\ref{thm:region} these two traces occur together precisely when
+\[
+                \omega^2(S^2-2B)\in\mathcal R_n(|S|).
+\]
+Sufficiency follows by taking a diagonal matrix and undoing the
+rotation. At $S=0$ the choice of $\omega$ makes no difference.
+
+For a local application, suppose a multiset of Satake parameters has
+cardinality $n$ and every parameter has modulus one. Use the block
+Hecke normalization $T_i=Q^{i(n-i)/2}e_i$ of \cite{satake}, with $Q$
+the residue cardinality. Apply the test with
+\[
+                 S=Q^{-(n-1)/2}T_1,\qquad B=Q^{-(n-2)}T_2 .
+\]
+For instance in rank five, $T_1=Q^2/2$ and $T_2$ real imply
+\[
+                       T_2\ge -\frac{19+3\sqrt{97}}{32}Q^3.
+\]
+The second block eigenvalue after normalization is $e_2$. The quadratic
+coefficient of the reciprocal Euler polynomial is $S^2-e_2$.
+The test gives necessary conditions under the stated
+unit-modulus assumption. Its sufficiency and the sharp example concern
+unrestricted unitary spectra. We assume no global realization theorem
+and establish no general temperedness assertion.
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{9}
+\bibitem{bcw}
+A.~Bik, A.~Czapli\'nski and M.~Wageringel,
+\emph{Semi-algebraic properties of Minkowski sums of a twisted cubic segment},
+\href{https://arxiv.org/abs/1905.05983v2}{arXiv:1905.05983v2}.
+\bibitem{drs}
+S.~Debus, C.~Riener and R.~Schabert,
+\emph{Slices of stable polynomials and connections to the Grace--Walsh--Szeg\H{o} theorem},
+J. Symbolic Comput. \textbf{133} (2026), 102488.
+\href{https://doi.org/10.1016/j.jsc.2025.102488}{Journal article},
+\href{https://arxiv.org/abs/2402.05905v3}{arXiv:2402.05905v3}.
+\bibitem{energy}
+L.~Ephremidze, W.~H.~Gerstacker and I.~Spitkovsky,
+\emph{On Robinson's Energy Delay Theorem},
+Trans. A. Razmadze Math. Inst. \textbf{171} (2017), 16--23.
+\href{https://doi.org/10.1016/j.trmi.2016.12.004}{Journal article},
+\href{https://arxiv.org/abs/1610.06310}{arXiv:1610.06310}.
+\bibitem{mo}
+MichaelT, \emph{Points on a circle with near-zero centroid},
+\href{https://mathoverflow.net/q/480824}{MathOverflow question 480824},
+17 October 2024.
+\bibitem{rs}
+C.~Riener and R.~Schabert,
+\emph{Linear slices of hyperbolic polynomials and positivity of symmetric polynomial functions},
+J. Pure Appl. Algebra \textbf{228} (2024), 107552.
+\href{https://arxiv.org/abs/2203.08727}{arXiv:2203.08727}.
+\bibitem{orbit}
+R.~Sanyal, F.~Sottile and B.~Sturmfels,
+\emph{Orbitopes}, Corollary 5.4.
+\href{https://arxiv.org/abs/0911.5436}{arXiv:0911.5436}.
+\bibitem{first}
+D.~P.~Singh, \emph{Sharp root counts in circular regions and two moments
+of an odd sample}, \href{https://github.com/DevSingh05/math/blob/ce78478408cf2cabf89a3ac3e43c025e110d2952/circular-slices/Circle.pdf}{first edition}, 30 December 2026.
+\bibitem{satake}
+Anonymous, \emph{GL$_n$ over number fields},
+\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean\#L8661-L8662}{Satake parameter convention},
+revision 9924a353b78b, lines 8661--8662 of \texttt{Challenge.lean}.
+\end{thebibliography}
+\end{document}

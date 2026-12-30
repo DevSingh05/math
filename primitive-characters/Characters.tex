@@ -1,0 +1,709 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[a4paper,margin=28mm,top=27mm,bottom=26mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\author{Dev Pratap Singh}
+\date{30 December 2026}
+\hypersetup{pdftitle={Distinguishing primitive characters on components and at primes}}
+\title[Primitive characters on components]{Distinguishing primitive characters\\ on components and at primes}
+\subjclass[2020]{Primary 20C15, Secondary 22C05, 11F80, 11F70}
+\keywords{primitive representation, trace, component group, multiplicity one}
+\begin{document}
+\begin{abstract}
+Let $d_n$ be the least fraction of elements distinguishing two inequivalent
+primitive irreducible complex characters of degree $n$ in a finite group.
+We prove that the minimum exists, that $d_{ap}\le 2d_a/3$ for every prime
+$p$, and that passing to compact groups with Haar probability leaves $d_n$
+unchanged. If at least one projective image is infinite, the sharp compact
+minimum is instead the least $d_{n/p}$ over prime divisors $p$ of $n$.
+The sequence $d_n$ tends to zero in density but has limit superior
+$(1-e^{-1})/2$, contrary to a suggestion of Martin and Walji.
+We determine $d_p$ exactly for a set of primes of relative density one.
+The proof counts cosets of a normal subgroup and applies also to
+$\ell$-adic representations. Under explicit parameter and distribution
+hypotheses we obtain the predicted $2/7$ lower bound for trace
+disagreement of noninduced cuspidal representations in rank three.
+\end{abstract}
+\maketitle
+
+\section{The two minima}
+All representations in the group-theoretic results are complex and finite
+dimensional. For a compact group they are continuous. An irreducible
+representation is \emph{primitive} if it admits no decomposition into
+two or more nonzero subspaces permuted by the group. Equivalently, it
+is not induced from a proper subgroup of finite index. Indeed the
+summands are permuted transitively and the representation is induced
+from the stabilizer of a summand. Conversely, induction supplies the
+summands. For a continuous representation a block stabilizer is open,
+since the orbit of the block is finite.
+
+For a pair $V,W$ of inequivalent primitive irreducibles of degree $n$
+on a compact group $G$ put
+\[
+   D(V,W)=\Pr_{g\in G}\{\chi_V(g)\ne\chi_W(g)\},\qquad
+   S(V)=\Pr_{g\in G}\{\chi_V(g)\ne0\}
+\]
+using normalized Haar measure. Define $d_n$ as the infimum of $D$
+over \emph{finite} groups and all such pairs. This is the primitive
+constant denoted by $d_n^\natural$ in Martin and Walji \cite{mw}.
+Their Theorem 1.3 gives $d_1=1/2$, $d_2=1/4$ and $d_3=2/7$.
+In particular monotonicity in the usual ordering of the degrees fails.
+
+\begin{theorem}\label{thm:two}
+The finite infimum is attained. For every positive integer $a$ and
+every prime $p$,
+\[
+                         d_{ap}\le \frac23 d_a.
+\]
+The minimum of $D$ over compact groups is $d_n$. For $n>1$,
+restricting to pairs with at least one infinite projective image gives
+the exact minimum
+\[
+                b_n=\min_{p\mid n,\ p\ \mathrm{prime}} d_{n/p}
+                       \ \ge\ \frac32 d_n .
+\]
+If $D<3d_n/2$, the identity component of the joint image acts by the
+same scalars on both spaces. In particular $b_n=1/2$ for prime $n$,
+and $b_4=b_6=1/4$.
+\end{theorem}
+
+The constants $d_n$ for general $n$ need not be evaluated to use the
+reduction. The issue is that the connected component can leave a
+multiplicity space of a proper divisor degree. The first inequality
+makes the resulting finite problem strictly more restrictive. We do
+not claim the factor $2/3$ is optimal.
+
+Theorem~\ref{thm:prime} determines $d_p$ for almost all primes $p$.
+Thus the question of growth in degree has two different answers.
+Corollary~\ref{cor:limits} gives the exact limit superior as well as
+convergence in density. The classification of finite primitive linear
+groups of prime degree is the major input in that part of the proof.
+
+For $\ell$-adic Galois representations we use the algebraic Chebotarev
+theorem. For automorphic representations the application is conditional
+on the hypotheses of Section~\ref{sec:transfer}. No general reciprocity
+theorem is proved or independently verified here.
+
+\section{A comparison under divisibility}
+\begin{lemma}\label{lem:product}
+Suppose $L$ is a primitive irreducible of a finite group $H$, and the
+elements on which its trace is nonzero generate $H$. For every primitive
+irreducible $R$ of a finite group $B$, the external tensor product
+$R\boxtimes L$ is primitive on $B\times H$.
+\end{lemma}
+\begin{proof}
+The product is irreducible. If it is induced from a proper subgroup
+$J$, both projections of $J$ are surjective. Indeed, if its first
+projection were $B'<B$, induction in stages through $B'\times H$
+would give an irreducible intermediate module $R'\boxtimes L'$
+and hence $R$ induced from $B'$. The other case is symmetric.
+It follows that $N=\{h:(1,h)\in J\}$ is normal in $H$ and proper.
+For $h\notin N$ no conjugate of $(1,h)$ belongs to $J$, so an induced
+character vanishes there. This contradicts the generating assumption.
+\end{proof}
+
+\begin{lemma}\label{lem:aux}
+For each prime $p$ the preceding lemma admits a choice with
+$\dim L=p$ and $S(L)\le 2/3$.
+\end{lemma}
+\begin{proof}
+For $p\ge5$ take the deleted permutation representation of $A_{p+1}$.
+It is irreducible by double transitivity. A transitive action on
+between two and $p$ blocks would be faithful by simplicity and
+impossible by order. The trace vanishes on permutations with exactly
+one fixed point. Their proportion is
+\[
+ \sum_{j=0}^p\frac{(-1)^j}{j!}+\frac{p-1}{p!}\ \ge\ \frac13 .
+\]
+Indeed the signed number of derangements of $p$ letters is
+$\det(J-I)=(-1)^{p-1}(p-1)$ for the all-ones matrix $J$.
+Use this to count the even derangements and bound the alternating
+sum by its partial sum through $j=3$. Nonzero trace occurs on
+nonidentity elements, which with their conjugates generate this
+simple group.
+
+For $p=3$ take the rotation representation of $A_5$ on the
+icosahedron. A reducible complex representation here would have
+a line constituent, necessarily trivial. Distinct rotation axes
+exclude this, and simplicity and order again preclude blocks.
+The twenty elements of order three have zero trace, and the
+involutions have nonzero trace.
+
+For $p=2$ take the inverse image of the cube rotation group $S_4$
+in $\mathrm{SU}(2)$ under the standard double cover. Its natural
+module is irreducible since the group is nonabelian. A permuted
+pair of lines would give an abelian subgroup of index at most two,
+impossible even in the quotient $S_4$. The lifts of the nine
+involutions, and only these, have zero trace, by the half-angle
+formula. The support contains the central kernel and lifts of all
+three-cycles and four-cycles, which generate the quotient.
+\end{proof}
+
+Apply the lemmas to both members of a primitive pair of degree $a$.
+Inequivalence is preserved and the new discrepancy is the old one
+multiplied by $S(L)$. Starting in degree one this gives examples in
+every degree. Taking infima proves the divisor inequality.
+
+\begin{proposition}\label{prop:finite}
+The infimum $d_n$ is positive and is attained by a finite pair.
+\end{proposition}
+\begin{proof}
+Orthogonality and $|\chi_V-\chi_W|\le2n$ give $d_n\ge1/(2n^2)$,
+the general estimate recalled in \cite{mw}. For every finite primitive
+$V$ one has $S(V)\ge2d_n$. Indeed, pull back to $G\times C_2$ and
+compare with the sign twist. Their discrepancy is $S(V)/2$ and their
+block systems are unchanged.
+
+By Jordan's theorem on finite linear groups, each image has an
+abelian normal subgroup of bounded index in terms of $n$.
+Such a subgroup acts by scalars since its weight spaces are permuted.
+Thus the intersection $N$ of the two projective kernels has bounded
+index. On $N$ the ratio of the scalar characters has some order $r$.
+In a coset of $N$ on which at least one trace is nonzero, equality of
+traces holds on at most a fraction $1/r$. Consequently
+\[
+              D(V,W)\ge(1-1/r)S(V)\ge 2(1-1/r)d_n .
+\]
+If $r\ge3$ this is at least $4d_n/3$. For $r\le2$ the discrepancy is
+an integer multiple of $1/(r[G:N])$. A sequence approaching the
+positive infimum thus eventually takes values in a fixed finite set.
+\end{proof}
+
+\section{Trace comparison on cosets}
+Let $G$ now be any group and let $K$ be normal of finite index.
+For a trace $\chi_V$ write $S_K(V)$ for the fraction of cosets of $K$
+on which it is not identically zero. Let $D_K(V,W)$ be the analogous
+fraction for the difference of traces. Neither definition requires a
+measure on $K$.
+
+\begin{theorem}\label{thm:coset}
+For inequivalent primitive irreducibles of degree $n$,
+$D_K(V,W)\ge d_n$ and $S_K(V)\ge 2d_n$.
+If $K$ acts nonscalarly on either representation then $D_K(V,W)\ge b_n$.
+If $K$ acts by different scalar characters then $D_K(V,W)\ge 2d_n$.
+When $K$ acts by the same scalars on both, the discrepancy is realized
+by a pair of finite primitive representations of degree $n$.
+\end{theorem}
+\begin{proof}
+An irreducible $K$-submodule exists by finite dimensionality.
+Its translates are irreducible $K$-submodules and span $V$, so the
+restriction is semisimple. As the isotypic components are permuted,
+primitivity leaves just one. Thus
+\[
+                  V|_K=\sigma\otimes I_e,\qquad
+                  W|_K=\tau\otimes I_f
+\]
+for irreducibles $\sigma,\tau$ and divisors $e,f$ of $n$.
+
+Put $\Gamma=G/K$ and choose representatives $t_x$ with $t_1=1$.
+Conjugation by $t_x$ preserves the equivalence class of $\sigma$.
+Choose an intertwiner $A_x$ implementing it, with $A_1=I$.
+By Schur's lemma
+\[
+ V(t_x)=A_x\otimes B_x,\qquad
+ \chi_V(t_x h)=\operatorname{tr}(A_x\sigma(h))\operatorname{tr}B_x
+ \quad (h\in K).
+\]
+By Burnside's matrix algebra theorem the first factor is not
+identically zero as a function of $h$. If $\sigma$ and $\tau$
+are inequivalent the corresponding two functions are linearly
+independent. Indeed the two maps from $\mathbb C[K]$ onto the
+matrix algebras have distinct maximal two-sided kernels, since
+a full matrix algebra has only one simple module up to equivalence.
+The Chinese remainder theorem gives surjectivity onto their product.
+
+Rescale $A_x$ and $B_x$ inversely so that $\det B_x=1$.
+Writing $t_xt_y=t_{xy}h_{x,y}$, the representation law yields
+\[
+ B_x B_y=\lambda_{x,y}B_{xy},\qquad
+ A_x A_y=\lambda_{x,y}^{-1}A_{xy}\sigma(h_{x,y}).
+\]
+Here $\lambda_{x,y}^e=1$ and associativity gives the cocycle identity.
+On the finite group $\widehat\Gamma=\mu_e\times\Gamma$ with product
+$(z,x)(w,y)=(zw\lambda_{x,y},xy)$, the representation
+$\widehat B(z,x)=z B_x$ is primitive irreducible. A submodule or a block
+system would lift to one for $V$ by tensoring with the space of $\sigma$.
+The trace formula gives
+\[
+          S_K(V)=S(\widehat B)\ge 2d_e\ge 2d_n .
+\]
+
+If $\sigma$ and $\tau$ are inequivalent, the discrepancy counts
+the union of the two coset supports by linear independence. Otherwise
+identify the two constituent spaces and use the \emph{same} $A_x$
+for both, so $e=f$ and $W(t_x)=A_x\otimes C_x$. The multiplication
+law for $C_x$ has the same multiplier $\lambda_{x,y}$. No second
+determinant normalization is needed. The two representations on
+$\widehat\Gamma$ are inequivalent, since an intertwining isomorphism
+would lift to one between $V$ and $W$. Thus
+\[
+                         D_K(V,W)=D(\widehat B,\widehat C)\ge d_e.
+\]
+If $K$ acts nonscalarly on $V$, then $e$ is a proper divisor of $n$
+and divides $n/p$ for some prime $p\mid n$, so $d_e\ge b_n$.
+The same argument applies to $W$. Equal scalar restrictions correspond
+to $\sigma=\tau$ of dimension one, which gives $e=n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Only the compact assertions remain. Pass to the joint image, a compact
+Lie group, and take $K$ to be its identity component. Traces are real
+analytic. On a connected component the zero set of a nonzero real
+analytic function has measure zero \cite{mit}, applied to the squared
+modulus in local charts. Hence $D=D_K$ and $S=S_K$. Each projective
+image is finite precisely when $K$ acts by scalars on that space.
+
+To attain $b_n$, choose a prime $p$ giving the minimum, and a finite
+extremal pair of degree $n/p$. Tensor both with the standard
+representation of $\mathrm{SU}(p)$ on the direct product. The results
+are irreducible and inequivalent. Connectedness makes every block
+in any proposed block system invariant under $\mathrm{SU}(p)$.
+Each block is therefore the full standard space tensored with a
+multiplicity subspace. These subspaces would give a forbidden block
+system for the finite factor. The projective images are infinite and
+the standard trace is nonzero almost everywhere, so the discrepancy
+is unchanged. Theorem~\ref{thm:coset} supplies all lower bounds.
+\end{proof}
+
+\section{The discrepancy in prime degrees}\label{sec:primes}
+
+After Corollary 1.5 on p.~279 of \cite{mw}, Martin and Walji suggest
+that the primitive constants might tend to zero. Their examples give
+a subsequence tending to zero. We find a different limit along a set
+of primes of relative density one.
+
+For odd primes $p\ge5$ put
+\[
+   s_p=1-\sum_{j=0}^{p}\frac{(-1)^j}{j!}-\frac{p-1}{p!}.
+\]
+This is the trace support proportion of the deleted permutation
+representation of $A_{p+1}$ in Lemma~\ref{lem:aux}. In particular
+$s_p\le 2/3$.
+
+\begin{theorem}\label{thm:prime}
+Let $\mathcal P$ be the set of primes $p>23$ satisfying the following
+conditions.
+\begin{enumerate}
+\item Neither $2p-1$ nor $2p+1$ is a prime power, including primes.
+\item Neither $p-1$ nor $p+1$ is a power of two.
+\item For integers $q\ge2$ and $a\ge3$ one has
+\[
+               p\ne\frac{q^a-1}{q-1},\qquad
+               p\ne\frac{q^a+1}{q+1}.
+\]
+\end{enumerate}
+Then $\mathcal P$ has relative density one among the primes, and
+$d_p=s_p/2$ for every $p\in\mathcal P$.
+\end{theorem}
+
+\begin{proof}[Proof of the density assertion]
+Both quotients exceed $q^{a-1}/2$, giving $O(\sqrt X\log X)$
+possible values up to $X$. The same bound holds for exceptions from
+proper prime powers $2p\pm1$, and powers of two exclude only
+$O(\log X)$ more primes.
+For a fixed sign and a finite set $F$ of odd primes, primality of
+$2p\pm1$ excludes one reduced residue class for $p$ modulo each
+$\ell\in F$, apart from finitely many $p$. The prime number theorem
+in progressions modulo $\prod_{\ell\in F}\ell$ bounds the relative
+upper density by
+\[
+                 \prod_{\ell\in F}\left(1-\frac{1}{\ell-1}\right).
+\]
+This tends to zero as $F$ exhausts the odd primes.
+\end{proof}
+
+\subsection{Possible projective images}
+Fix $p\in\mathcal P$. Let $V$ be a primitive irreducible of degree
+$p$ of a finite group $G$. The restriction to any normal subgroup
+is either scalar or irreducible, by the isotypic decomposition in
+the proof of Theorem~\ref{thm:coset} and primality of $p$.
+
+Write $J$ for the projective image of $V$. Its full inverse image
+in $\mathrm{SL}_p(\mathbb C)$ is finite and primitive, since scalar
+factors leave all subspaces unchanged. Its center is the scalar
+kernel $\mu_p$. Apply Lemma 1.1 and Theorem 1.2 of Dixon and
+Zalesskii \cite{dzprime}, with Theorem 1 of their correction
+\cite{dzcorrect}. We need only the necessary conditions of this
+classification. The socle of $J$, the subgroup generated by its
+minimal normal subgroups, has one of two forms.
+\begin{enumerate}
+\item It is a simple group $T=A_{p+1}$ or
+$T=\mathrm{PSL}_2(p)$, with $T\le J\le\operatorname{Aut}(T)$.
+\item It is $E\cong\mathbb F_p^2$ with $J/E$ acting faithfully
+and irreducibly on $E$ as a subgroup of $\mathrm{SL}_2(p)$.
+\end{enumerate}
+Indeed the other rank-one linear and the symplectic cases require a
+prime power $2p\pm1$ or a power of two $p\pm1$. The unitary cases
+give the quotient with plus signs. The correction adds the case
+of an imprimitive action above a nonabelian socle, with degree
+$(q^a-1)/(q-1)$, where $a=2$ requires $q$ even and thus $p-1$
+a power of two. The exceptional degrees are at most $23$.
+
+\subsection{Absolute traces}
+\begin{lemma}\label{lem:primesupport}
+For $p\in\mathcal P$ and $V$ as above, $S(V)\ge s_p$ and every
+nonzero character value has modulus at least one.
+\end{lemma}
+\begin{proof}
+Choose a unitary model. First suppose the socle is simple.
+We show that the projective action on $T$ lifts to an irreducible
+linear action of $T$. Write $\widetilde T$ for its determinant-one
+inverse image. A Sylow $p$-subgroup of $T$ has order $p$ in both
+cases. Its preimage $P$ is abelian, since $P/\mu_p$ is cyclic and
+$\mu_p$ is central. Extend the tautological character of $\mu_p$ to
+$P$ and induce to $\widetilde T$. The induced representation has
+degree $m=[\widetilde T:P]$ prime to $p$. Its determinant on
+$\mu_p$ is $z\mapsto z^m$. Raising this determinant character to
+a power inverse to $m$ modulo $p$ and dividing the natural action
+by it gives the lift. Irreducibility follows from the normal
+restriction observation.
+
+In each case the lift is uniquely determined up to equivalence.
+For $T=A_{p+1}$ restrict to $A_p$. Its two smallest distinct
+nontrivial irreducible degrees are $p-1$ and $p(p-3)/2$ by
+Lemmas 3.1 and 3.2 of \cite{altdegrees}. Thus there is a fixed
+vector, and Frobenius reciprocity puts the lift in the permutation
+module on $p+1$ letters. It is the deleted permutation module.
+For $T=\mathrm{PSL}_2(p)$ the character tables on p.~298 of
+\cite{mw} give just one irreducible of degree $p$, realized in
+the same way by the doubly transitive action on the projective line.
+
+These permutation actions extend to the full automorphism groups
+$S_{p+1}$ and $\mathrm{PGL}_2(p)$, respectively. The projective
+centralizer of $T$ is trivial. In fact a lift of a centralizing
+operator commutes with the linear action up to a character of $T$,
+which is trivial by perfection, so Schur's lemma applies. Hence
+the permutation model also gives the projective action on $J$,
+since both actions implement the same conjugations on $T$.
+Absolute traces therefore equal the modulus of the number of
+fixed points minus one, with the subtraction inside the modulus.
+
+For $A_{p+1}$ the support proportion is $s_p$. On the odd coset
+it is $s_p+2(p-1)/p!$ by the signed count of Lemma~\ref{lem:aux}.
+On the projective line, elements with exactly one fixed point
+are the nonidentity unipotents, all in $\mathrm{PSL}_2(p)$.
+Indeed after moving that point to infinity the transformation
+is a nontrivial translation. There are $(p+1)(p-1)$ such elements.
+The support proportion is $1-2/p$ on the simple group and one
+on its outer coset.
+
+Now suppose the socle is elementary abelian. Take unitary lifts
+$X_v$ of $v\in E$ with $X_0=I$. Their scalar commutator pairing
+is nondegenerate, since a lift in its radical commutes with the
+irreducible action above $E$ and must be scalar. For $v\ne0$ some
+lift thus conjugates $X_v$ to a nontrivial scalar multiple of itself,
+so $\operatorname{tr}X_v=0$. It follows that the $p^2$ matrices
+$X_v$ are orthogonal for the trace inner product and form a basis
+of the matrix algebra.
+
+Write $L=J/E$. Conjugation by $V(g)$ permutes the basis lines via
+the image $a\in L$ of $g$. On lines indexed by $\ker(a-I)$ the
+multipliers form an additive-group character of this kernel, since
+$X_vX_w$ is proportional to $X_{v+w}$. Taking the trace of
+conjugation gives
+\[
+      |\chi_V(g)|^2\in\{0,|\ker(a-I)|\},
+      \qquad |\chi_V(g)|^2=1\quad\text{if }a-I\text{ is invertible}.
+\]
+If $p\nmid |L|$, only the identity in $L$ has eigenvalue one and
+$|L|\ge3$ by irreducibility. Otherwise $L$ contains a transvection
+and a conjugate with a different fixed line. In a basis along these
+two lines their powers give all upper and lower elementary matrices,
+since the field is prime. Hence $L=\mathrm{SL}_2(p)$. There are
+$p^2$ elements with eigenvalue one, counting the identity and
+$p-1$ transvections for each of $p+1$ lines. Their fraction is
+$p/(p^2-1)<1/3$. Thus in either case $S(V)\ge2/3\ge s_p$.
+\end{proof}
+
+\subsection{Two characters}
+\begin{proof}[Proof of the formula in Theorem~\ref{thm:prime}]
+The deleted permutation module of $A_{p+1}$ and its independent
+sign twist on $A_{p+1}\times C_2$ give $d_p\le s_p/2$ as in
+Proposition~\ref{prop:finite}. For the lower bound we use a
+kernel comparison in the spirit of Sections 3 and 5 of \cite{mw}.
+
+Take a pair $V,W$ of degree $p$ and divide $G$ by the intersection
+of their kernels. If $N=\ker W$ is nontrivial, $V|_N$ is
+nontrivial. Fix a coset $gN$ with $w=\chi_W(g)\ne0$ and let
+$X=\chi_V(gh)$ for uniform $h\in N$. If $V|_N$ is scalar, its
+nontrivial scalar character gives $\Pr(X=w)\le1/2$. Otherwise
+the restriction is irreducible, and matrix coefficient orthogonality
+gives
+\[
+         \mathbb E X=0,\qquad
+         \mathbb E|X|^2=\frac{\operatorname{tr}(V(g)V(g)^*)}{p}=1.
+\]
+With $a=\Pr(X=w)$, Cauchy--Schwarz on the complementary event
+gives
+\[
+      a^2|w|^2\le(1-a)(1-a|w|^2),\qquad
+      a\le\frac1{1+|w|^2}\le\frac12
+\]
+by Lemma~\ref{lem:primesupport}. Averaging gives
+$D(V,W)\ge S(W)/2\ge s_p/2$. The same argument applies with the
+roles exchanged.
+
+We may now assume both representations faithful. Their projective
+kernels both equal $Z=Z(G)$. Different central characters again
+give the half-support bound by averaging on cosets of $Z$.
+Suppose the central characters agree. Let $M$ be the preimage
+of the socle of $J=G/Z$. The restrictions to $M$ are irreducible
+and equivalent. For a simple socle the projective actions agree
+up to conjugacy by the uniqueness proved above. The resulting
+scalar ratio descends to a character of the perfect socle, so is
+trivial. For an elementary abelian socle the traces agree on $Z$
+and vanish on $M\setminus Z$.
+
+Identify the restrictions to $M$. Schur's lemma then gives
+$W=V\otimes\eta$ for a nontrivial character of $G/M$, since
+$V(g)$ and $W(g)$ implement the same conjugation on $M$.
+For a simple socle this forces an outer coset of index two.
+On it the trace support has proportion at least $s_p$, giving
+the bound. For the elementary abelian socle $G/M=L$. If
+$p\nmid |L|$, every coset with $\eta\ne1$ has full trace support,
+giving $D\ge1/2$. Otherwise the exceptional fraction from the
+preceding proof gives
+\[
+               D\ge\frac12-\frac{p}{p^2-1}>\frac13\ge\frac{s_p}{2}.
+\]
+This proves the formula.
+\end{proof}
+
+\begin{corollary}\label{cor:limits}
+The primitive constants satisfy
+\[
+      \limsup_{n\to\infty} d_n=\frac{1-e^{-1}}{2},
+      \qquad \liminf_{n\to\infty} d_n=0 .
+\]
+For every $\varepsilon>0$ the set of integers $n$ with
+$d_n>\varepsilon$ has natural density zero.
+\end{corollary}
+\begin{proof}
+The sign-twist upper bound $d_p\le s_p/2$ holds for every prime
+$p\ge5$, and equality holds on $\mathcal P$. As $s_p\to1-e^{-1}$,
+this gives the prime limsup. Write $\Omega(n)$ for the number of
+prime factors with multiplicity. Theorem~\ref{thm:two} gives
+$d_n\le(2/3)^{\Omega(n)}/2$, at most $2/9$ for composite $n$ and
+tending to zero along powers of two. This proves both limits.
+
+For any fixed finite set of primes $F$, the divisibility indicators
+for a uniform integer in $[1,X]$ tend jointly to independent Bernoulli
+variables with means $1/p$ by the Chinese remainder theorem. The
+limiting count has mean $\mu=\sum_{p\in F}1/p$ and variance at most
+$\mu$. For fixed $m<\mu$ the upper density of $\Omega(n)\le m$ is
+at most $\mu/(\mu-m)^2$ by Chebyshev's inequality. Taking $F$
+with arbitrarily large $\mu$ proves the assertion.
+\end{proof}
+
+\section{Galois representations}
+By Theorem~\ref{thm:coset} a component count suffices. We record
+one unconditional consequence, using Rajan's algebraic Chebotarev
+theorem as stated in \cite[Theorem 2.1]{pr}.
+
+\begin{corollary}\label{cor:galois}
+Let $\rho,\rho'$ be continuous representations of the absolute
+Galois group of a number field over a finite extension of
+$\mathbb Q_\ell$, unramified outside a finite set. Suppose they are
+inequivalent primitive irreducibles of common degree $n$ after
+extension to the algebraic closure of the coefficient field.
+The unramified primes at which the two Frobenius traces differ
+have rational natural density at least $d_n$. If either projective
+image is infinite the density is at least $b_n$.
+\end{corollary}
+\begin{proof}
+Take the joint Zariski closure and let $K$ be the inverse image
+of its geometric identity component. Every component meets the
+image densely in the Zariski topology, since the components are
+open and closed. The trace equality locus is closed, defined over
+the coefficient field and conjugation invariant. Algebraic Chebotarev
+therefore identifies the density of disagreement with $D_K$.
+Theorem~\ref{thm:coset} applies over any algebraically closed field
+of characteristic zero. Its matrix algebra arguments are unchanged
+and the finite representations have models over the algebraic numbers.
+An infinite projective image requires nonscalar restriction to $K$.
+\end{proof}
+
+The bound $d_n$ is sharp when the number field may vary. Indeed
+any finite group $B$ embeds into a symmetric group $S_m$ with
+$m\ge5$. To realize $S_m$ over $\mathbb Q$, prescribe squarefree
+reductions of a monic integral polynomial at three sufficiently large
+primes with factor degrees $(m)$, $(m-1,1)$ and $(2,1,\ldots,1)$.
+The Chinese remainder theorem supplies the polynomial. The Galois
+group is transitive, a point stabilizer is transitive on the other
+letters, and a transposition and its conjugates generate $S_m$.
+Pass to the fixed field of $B$ and pull back a minimizing finite pair.
+Its matrices can be defined over a number field and hence over a
+finite extension of $\mathbb Q_\ell$. Ordinary Chebotarev gives
+the required density.
+
+\section{Conditional transfer to unitary cusp forms}\label{sec:transfer}
+Martin and Walji \cite{mw} suggest, after Corollary 1.6, the cutoff
+$5/7$ for agreement of unramified Euler factors in rank three.
+Walji \cite{walji} discusses the corresponding $2/7$ prediction for
+disagreement of Hecke traces. We state exactly the assumptions under
+which the character result applies. They are motivated by the
+parameter, induction and joint distribution statements in \cite{gln}.
+We take them as hypotheses in their usual mathematical meanings.
+We do not infer them from names of formal declarations.
+
+For a number field $F$ call a unitary cuspidal representation
+\emph{primitive} if it is not automorphically induced from a unitary
+cuspidal representation over a proper finite extension. In prime
+rank this excludes induction of characters. Write $a_v$ for the sum
+of the normalized Satake parameters at an unramified finite place
+and $q_v$ for its absolute norm.
+
+\subsection{Parameter hypotheses}
+Assume the following for the fields under consideration.
+\begin{enumerate}
+\item A common topological parameter group $L_F$ maps continuously onto
+the absolute Galois group. For finite extensions $E/F$ in a fixed
+closure, $L_E$ is the inverse image of the corresponding Galois
+subgroup. Unitary cuspidal representations correspond bijectively
+to equivalence classes of continuous irreducible unitary parameters
+of the same degree, compatibly with induction, character twists and
+the unramified factors of finite Galois parameters. Induction
+compatibility includes induction from arbitrary finite extensions
+when the induced parameter is irreducible.
+\item For each parameter, the map from $L_F$ to the component group
+of its compact image closure factors through a continuous finite
+Galois quotient.
+\item After an imaginary norm twist each unitary form can be normalized
+so that normalized pairs admit the following joint distribution.
+Write $G$ for the closure of the joint parameter image and $a,b$
+for its two traces. There are conjugacy classes $g_v$ equidistributed
+for Haar probability against continuous class functions, in the
+ordering by $q_v$. Outside finitely many places the original traces
+are $q_v^{it}a(g_v)$ and $q_v^{it'}b(g_v)$ for the respective
+real normalization exponents $t,t'$. Twisting back multiplies all
+local eigenvalues by the corresponding phase.
+\end{enumerate}
+
+For orientation, the relevant parts of \cite{gln} are the parameter
+bijection and extension rules (lines 23082--23113), the normalization
+and joint distribution conditions (25402--25455) and the finite
+component condition (25502--25545). Equidistribution is assumed
+only after normalization.
+
+\begin{theorem}\label{thm:auto}
+Under the parameter hypotheses, distinct primitive unitary cuspidal
+representations of $\mathrm{GL}_n$ over $F$ have trace disagreement
+of rational natural density at least $d_n$. If either normalized
+parameter has infinite projective image, the density is at least
+$b_n$. The first bound is sharp when the field may vary.
+In particular in rank three the lower bound is $2/7$, and is $1/2$
+in the infinite projective case. The bound $2/7$ is also sharp for
+disagreement of the local Euler polynomials in rank three.
+\end{theorem}
+\begin{proof}
+An imprimitive parameter has a finite system of blocks, also
+preserved by its compact closure. The identity component fixes
+every block, so a block stabilizer pulls back to $L_E$ for a
+proper finite extension $E/F$ by the component assumption.
+Its action on the block is irreducible by irreducibility of the
+induced module. Induction compatibility contradicts primitivity of
+the form. Conversely, an induced form has an induced parameter.
+Twists preserve block systems, so the two normalized representations
+of the joint image are primitive.
+
+If $t=t'$, the normalized pair is inequivalent. Its trace equality
+set consists of entire components and sets of measure zero on the
+other components. It is therefore a continuity set for Haar measure
+on the conjugacy-class space. Joint equidistribution gives precisely
+the component proportion, and Theorem~\ref{thm:two} applies.
+
+If $\omega=t-t'\ne0$, the normalized representations could even
+coincide. The pairs $(g_v,q_v/X)$ for $q_v\le X$ converge in
+distribution to Haar classes times Lebesgue probability on $[0,1]$.
+Indeed the prime ideal theorem gives the limiting proportion $s$
+of primes with $q_v\le sX$, and equidistribution up to $sX$ gives
+the assertion first for rectangles with continuity boundaries,
+then for continuous functions.
+
+From any sequence $X\to\infty$ extract a subsequence on which
+$X^{i\omega}\to z$. Include $X^{i\omega}$ as a third coordinate in
+the empirical distribution. Its limiting law in that coordinate is
+the point mass at $z$. On $\eta\le s\le1$ for $\eta>0$ the equation
+for equality is
+\[
+                    w s^{i\omega}a(g)=b(g)
+\]
+with $w$ the third coordinate. The equality set has boundary of
+measure zero for this limiting law. On components where both traces
+vanish identically the equation holds everywhere. Elsewhere, outside
+a Haar null set, at least one trace is nonzero and the equation at
+$w=z$ holds for at most countably many $s$. Fubini's theorem proves
+the assertion. Letting $\eta$ decrease to zero gives the same limit
+on every subsequence. The disagreement density is the fraction of
+components on which at least one trace is not identically zero.
+By the support bound it is at least $2d_n$, and at least $2b_n$
+when one projective image is infinite, using its proper multiplicity
+divisor in the proof of Theorem~\ref{thm:coset}.
+
+The finite Galois examples following Corollary~\ref{cor:galois} lift
+to primitive cusp forms under the stated hypotheses. In rank three
+use the two inequivalent degree-three characters of
+$\mathrm{PSL}_2(7)$ from \cite{mw}. They differ on the 48 elements
+of order seven out of 168. Both determinants are trivial by
+perfectness, and for a unitary matrix of size three the second
+elementary coefficient is the determinant times the conjugate trace.
+Thus the Euler polynomials differ on exactly the same classes.
+This gives sharpness, since trace disagreement always forces different
+Euler polynomials.
+\end{proof}
+
+The unconditional rank-three result here concerns character comparison
+and Galois representations. The bound for arbitrary primitive cusp
+forms uses the assumptions above. No arithmetic sharpness assertion
+for the infinite projective case is required.
+
+\section*{Acknowledgment}
+The author used AI tools like Astra to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{9}
+\bibitem{mw}
+K.~Martin and N.~Walji, \emph{Distinguishing finite group characters and
+refined local-global phenomena}, Acta Arith. \textbf{179} (2017), 277--300.
+\href{https://doi.org/10.4064/aa170120-1-5}{Journal article}.
+\bibitem{walji}
+N.~Walji, \emph{A conjectural refinement of strong multiplicity one for
+$\mathrm{GL}(n)$}, \href{https://arxiv.org/abs/1812.11232}{arXiv:1812.11232}.
+\bibitem{pr}
+V.~M.~Patankar and C.~S.~Rajan,
+\emph{On the structure of locally potentially equivalent Galois representations},
+\href{https://arxiv.org/abs/1901.03820v4}{arXiv:1901.03820v4}, Theorem 2.1.
+\bibitem{mit}
+B.~S.~Mityagin, \emph{The zero set of a real analytic function},
+\href{https://arxiv.org/abs/1512.07276}{arXiv:1512.07276}.
+\bibitem{gln}
+Anonymous, \emph{GL$_n$ over number fields},
+\href{https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean}{statement file}, revision 9924a353b78b.
+
+\bibitem{dzprime}
+J.~D.~Dixon and A.~E.~Zalesskii,
+\emph{Finite primitive linear groups of prime degree},
+J. London Math. Soc. (2) \textbf{57} (1998), 126--134.
+\href{https://doi.org/10.1112/S0024610798005778}{doi:10.1112/S0024610798005778}.
+\bibitem{dzcorrect}
+J.~D.~Dixon and A.~E.~Zalesskii,
+\emph{Finite primitive linear groups of prime degree} (correction),
+J. London Math. Soc. (2) \textbf{77} (2008), 808--812.
+\href{https://doi.org/10.1112/jlms/jdm103}{doi:10.1112/jlms/jdm103}.
+\bibitem{altdegrees}
+C.~Bessenrodt, H.~N.~Nguyen, J.~B.~Olsson and H.~P.~Tong-Viet,
+\emph{Complex group algebras of the double covers of the symmetric
+and alternating groups}, Algebra Number Theory \textbf{9} (2015),
+601--628. \href{https://doi.org/10.2140/ant.2015.9.601}{doi:10.2140/ant.2015.9.601}.
+
+\end{thebibliography}
+\end{document}

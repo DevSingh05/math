@@ -1,0 +1,405 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Long chains at nearly every step}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Long chains]{Long chains at nearly every step}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{abstract}
+We give a condition on the Fourier mass of long windows of a
+signing under which $D(d)/\sqrt{d\log d}$ tends to infinity in
+logarithmic density. It suffices that the signing have exponentially
+many distinct windows. For nearly all steps the conclusion holds
+at a prescribed range of lengths. If the discrepancy at each
+such step is finite, one can see more than any prescribed
+multiple of $\sqrt{d\log d}$ successive two-point gains on one
+row, allowing unequal delays between the selected starts. The
+unrestricted square-root question remains open.
+\end{abstract}
+\maketitle
+\enlargethispage{5pt}
+
+\section{Which lengths can be tested together?}
+
+For a signing $x$ of the nonnegative integers write
+\[
+     S(a,d,l)=\sum_{i=0}^{l-1}x_{a+id},
+        \qquad D(d)=\sup_{a\ge0,\,l\ge1}|S(a,d,l)|.
+\]
+Let $w$ be a random word of length $N$ supported on windows
+occurring in $x$. We allow any probability law, including one
+concentrated on a single window. Put $e(t)=\exp(2\pi i t)$ and
+\[
+     f_N(t)=N^{-1}\E\left|\sum_{j=0}^{N-1}w_j e(jt)\right|^2,
+           \qquad L_N=\int_{\T}\sqrt{f_N(t)}\,dt ,
+\]
+where $\T=\R/\Z$ has Haar probability. By Parseval $\int f_N=1$
+and $L_N\le1$. We assume that along a sequence of lengths tending
+to infinity, with a choice of law at each length,
+\begin{equation}\label{hyp}
+                         \liminf L_N\ge\eta>0 .
+\end{equation}
+Our starting point is the test for a positive fraction of the
+scales in \cite{flat}. We replace the fixed tests on each band
+by one length chosen adversarially at each step.
+
+\begin{theorem}\label{main}
+Assume \eqref{hyp}. Fix $R>0$ and $0<v<\eta$.
+Outside a set $E$ of steps of logarithmic density zero,
+\[
+ \text{for every }1\le l\le Rd\log d,\qquad
+        |S(a,d,l)|>v\sqrt l\quad\text{at arbitrarily late }a .
+\]
+If we ask only for $1\le l\le Rd$, the set $E$ can be taken
+to have natural density zero. Here the two meanings are
+$\sum_{d\le X,\,d\in E}1/d=o(\log X)$ and
+$|E\cap[1,X]|=o(X)$, respectively.
+\end{theorem}
+
+For either choice, if $D(d)<\infty$ for a step outside $E$, then for
+each indicated length and each $0<u<v$ there are arbitrarily late
+chains on one residue modulo $d$ of at least
+$\max\{1,\lfloor(v-u)\sqrt l/2\rfloor\}$ starts. In a common direction
+the selected scores begin above $u\sqrt l$ and rise by exactly two
+points at each selected start after the first. Every intervening
+start on this row scores strictly above the preceding selected
+score. The residue and direction may depend on $d,l$.
+
+In particular, for every fixed $B>0$,
+\[
+     \sum_{\substack{2\le d\le X\\ D(d)\le B\sqrt{d\log d}}}
+                                \frac1d=o(\log X).
+\]
+If all $D(d)$ are finite, outside a set of logarithmic density
+zero one can obtain chains longer than $B\sqrt{d\log d}$,
+starting above this same score in the chosen direction. In both
+assertions take $l=\lfloor Rd\log d\rfloor$ for a sufficiently
+large fixed $R$. The spacing between readings is always the
+single step $d$. Only the spacings between selected starts can vary.
+
+\section{A simultaneous test for a measure}
+
+For a probability $\mu$ on the circle let $\alpha$ be the mass
+of its absolutely continuous part. Use the nonnegative polynomials
+\[
+             F_l(t)=l^{-1}\left|\sum_{j<l}e(jt)\right|^2
+                        \qquad(l\ge1)
+\]
+of integral one. All sums of readings start at index zero.
+
+\begin{lemma}\label{test}
+Let $\alpha>0$, $0<\epsilon<\alpha$ and $R>0$.
+For $d\ge2$ put $h(d)=\log d$ or $h(d)=1$. The set $\mathcal B$
+of steps $d$ for which some $1\le l\le Rdh(d)$ has
+\[
+                       \int F_l(dt)\,d\mu(t)<\alpha-\epsilon
+\]
+has logarithmic density zero in the first case and natural
+density zero in the second.
+\end{lemma}
+\begin{proof}
+Suppose otherwise and choose one witnessing $l_d$ per bad step.
+Put $w_d=1/(dh(d))$. For some fixed $0<\delta<1/4$ there are
+disjoint intervals $I_j$ going to infinity with
+\[
+       \sum_{d\in I_j\cap\mathcal B}w_d\ge\delta,\qquad
+       I_j=
+       \begin{cases}
+            [X_j^\delta,X_j],&h(d)=\log d,\\
+            [\delta X_j,X_j],&h(d)=1 .
+       \end{cases}
+\]
+Indeed take arbitrarily large cutoffs with bad harmonic mass
+at least $3\delta\log X_j$ or bad count at least $3\delta X_j$,
+respectively, then discard the initial segment. Only bad steps
+in these intervals will be used.
+
+Fix large positive integers $A,K$, in that order. In
+$F_{l_d}(dt)$ keep only the arcs about $a/d$, $0\le a<d$, with
+\[
+        \gcd(a,d)\le K,\qquad
+        \text{radius }r_d=\frac1d\min\{1/2,A/l_d\}.
+\]
+Call the resulting function $G_d$. Endpoints of arcs have no
+effect on the integrals with respect to Haar probability. In
+all cases take $0\le G_d\le F_{l_d}(dt)$. First the radial
+cut discards at most $1/(2A)$ of the integral, by
+$F_l(t)\le1/(4l\dist{t}^2)$ for $\dist t$ the distance to an
+integer. The centres removed by the gcd cut cost at most
+$\sum_{k\mid d,\,k>K}1/k$ since all grid cells have the same
+mass. In either type of interval
+\[
+ \sum_{d\in I_j} w_d\sum_{\substack{k\mid d\\k>K}}\frac1k
+                  \le \frac2\delta\sum_{k>K}\frac1{k^2}
+                  \le\frac{2}{\delta K}
+\]
+for large $j$. For the first case use $\log d\ge\delta\log X_j$
+and $\sum_{d\le X_j,\,k\mid d}1/d\le(1+\log X_j)/k$.
+For the second use $d\ge\delta X_j$ and at most $X_j/k$
+multiples.
+
+Write $W$ for the sum of the selected weights through a finite
+initial list of these intervals and form
+\[
+                          G=W^{-1}\sum_d w_d G_d .
+\]
+As the list grows $W\to\infty$, and after dropping any finitely
+many initial intervals,
+$\int G\ge 1-1/(2A)-2/(\delta^2K)$. Choose $A,K$ so this
+last lower bound exceeds $1-\epsilon/(2\alpha)$.
+
+We claim $\int G^2\ll_{A,K,R}1$ once $W\ge1$.
+For steps $d,q$ the number of pairs of distinct centres with
+overlapping arcs is at most $2dq(r_d+r_q)$. Indeed the circular
+difference of two grid points is an integer multiple of
+$\gcd(d,q)/(dq)$, and each possible difference arises exactly
+$\gcd(d,q)$ times in the full grids. Each pair contributes at
+most $2l_d l_q\min(r_d,r_q)$ to the unweighted product integral.
+Hence all the distinct-centre terms for this pair of steps cost at
+most $8dq\,l_d l_q r_d r_q\le8A^2$. For equal centres, a reduced
+fraction with denominator $s$ can occur only at $d=ks$ with
+$k\le K$. At each such centre take the square of the sum of the
+weighted contributions on its arcs. Each contribution is at most
+$w_d l_d\le R$, so this square is bounded by $KR$ times the sum.
+The total cost of equal centres after integration and normalization
+is therefore at most $KR/W$.
+
+Pass to a subsequence with $\int G\to\gamma$. Then $G$ converges
+weakly in $L^2$ to the constant $\gamma$. Indeed at each fixed
+nonzero frequency $n$ the Fourier coefficient of $G_d$ tends
+to zero. Group its arcs by $\gcd(a,d)=k\le K$. The centres
+in each group form a complete reduced grid of denominator
+$s=d/k$. The arc profiles are identical translates. The modulus
+of the Fourier coefficient of this group is bounded by its mass
+times
+\[
+    \frac1{\varphi(s)}
+    \left|\sum_{\substack{a\bmod s\\(a,s)=1}} e(na/s)\right|
+        \le\frac{\sum_{b\mid |n|} b}{\varphi(s)}\longrightarrow0.
+\]
+The inequality follows by inclusion-exclusion over divisors of
+$s$, since a full grid of size $b$ sums to zero unless $b\mid n$.
+Also $\varphi(s)^2\ge s/2$ by the prime-power formula.
+This proves convergence on trigonometric polynomials, which
+suffices by the uniform second moment.
+
+With $g$ the density of the absolutely continuous part of $\mu$,
+test first against $\min(g,M)$ and then let $M$ increase. By
+positivity,
+\[
+        \liminf\int G\,d\mu\ge\gamma\alpha>\alpha-\epsilon/2 .
+\]
+But by the choices of the lengths and the pointwise upper bound
+on $G_d$, each such integral is at most $\alpha-\epsilon$.
+This contradiction proves the lemma.
+\end{proof}
+
+\section{Returning to a single signing}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take a weak limit $\mu$ of the probabilities $f_N(t)\,dt$ along the
+chosen lengths. Its absolutely continuous part has mass
+$\alpha\ge\eta^2$. Indeed for $s>0$ take a compact null set
+supporting all but mass $s$ of the singular part and an open
+neighbourhood $U$ of that set of Lebesgue measure less than $s$.
+Cauchy--Schwarz on $U$ and its complement, followed by the weak
+limit bound for the closed complement, gives
+\[
+             \eta\le\sqrt s+\sqrt{\alpha+s}.
+\]
+Let $s$ decrease to zero.
+
+Apply Lemma~\ref{test} with $\epsilon=(\eta^2-v^2)/2$. Fix
+one permitted $d,l$ outside the resulting exceptional set of
+steps. By Parseval with the word extended by zeros,
+\[
+  \lim_{N\to\infty}\frac1N\E\sum_{a:\,{\rm internal}}
+                    S_w(a,d,l)^2
+       = l\int F_l(dt)\,d\mu(t)\ge l(v^2+\epsilon)
+\]
+on the subsequence. Here $S_w$ denotes the sum in $w$.
+At most $2ld$ extra starts occur before restricting to internal
+progressions, each with squared score at most $l^2$.
+Thus for every sufficiently large length on this subsequence some
+window has at least $\epsilon N/(2l)$ starts of absolute score
+greater than $v\sqrt l$. Occurrences of these starts inside $x$
+cannot all stay bounded. The subsequence limit was taken before
+fixing $d,l$, so the exceptional set is common to all the permitted
+lengths.
+\end{proof}
+
+For the chain assertion choose a residue and a direction with
+arbitrarily late high directed scores by pigeonholing. If $D(d)$
+is finite then over any $T$ successive starts on this row the
+sum of the directed scores is at most $lD(d)$, by summing down
+each of the $l$ columns. Every stretch with $T>lD(d)$ thus contains
+a nonpositive score by integrality. Take a late such low point and
+a later score above $v\sqrt l$. As in \cite{flat}, use the last
+visits between them to each integer of parity $l$ in
+$(u\sqrt l,v\sqrt l]$. The score changes only by zero or two
+points in either direction. Hence all these levels are visited
+and after each last visit the path stays strictly higher through
+the high point. If that interval contains no such level, use the
+high point itself. This proves the claim.
+
+\section{A sufficient condition using the number of windows}
+
+Let $p_x(N)$ be the number of distinct length-$N$ words occurring
+in $x$. Then Theorem~\ref{main} applies for any positive
+\[
+                   \eta\le \limsup_{N\to\infty}
+                                      N^{-1}\log p_x(N).
+\]
+To see this use the uniform law on the distinct words $w$.
+For $0\le j<N$ put
+\[
+       p_j=\PP(w_j=1\mid w_0,\ldots,w_{j-1}),\qquad
+       Y_j=w_j-(2p_j-1),\qquad V=\sum_{j<N}\E Y_j^2.
+\]
+The $Y_j$ are orthogonal and $\E w_jY_j=\E Y_j^2$.
+For $P_z(t)=\sum_{j<N} z_j e(jt)$,
+Cauchy--Schwarz in the random word at each frequency gives
+\[
+          V=\int_\T\E[P_w(t)\overline{P_Y(t)}]\,dt
+                 \le \sqrt{NV}\,L_N ,
+\]
+since $\E|P_Y(t)|^2=V$. On the other hand the entropy chain rule
+and Cauchy--Schwarz give
+\[
+ \log p_x(N)=\sum_{j<N}\E H(p_j)\le
+     \sum_{j<N}\E\sqrt{4p_j(1-p_j)}\le\sqrt{NV}.
+\]
+Here $H(p)=-p\log p-(1-p)\log(1-p)$ with the usual endpoint
+values. The elementary bound $H(p)\le2\sqrt{p(1-p)}$ follows
+by applying $\log t\le\sqrt{t-1}$ for $t\ge1$ to $1/p$ and
+$1/(1-p)$. Thus $L_N\ge N^{-1}\log p_x(N)$, including $V=0$.
+This proves the assertion by choosing a subsequence.
+
+\section{An equivalent condition and a low-complexity example}
+
+One can recognize the hypothesis without choosing the windows.
+Let $\Omega$ be the set of two-sided limits of translates of $x$
+about origins tending to infinity. For a shift-invariant probability
+$\nu$ on $\Omega$, let $\sigma_\nu$ be the coordinate spectral
+probability, with moments
+\[
+                \int_{\T}e(ht)\,d\sigma_\nu(t)
+                          =\int_\Omega y_0 y_h\,d\nu(y).
+\]
+Write $g_\nu$ for the density of its absolutely continuous part.
+Let $L_N^*$ be the maximum of $L_N$ over all probability laws on
+the length-$N$ windows of $x$. The maximum exists by continuity
+on a finite-dimensional simplex.
+
+\begin{corollary}\label{equiv}
+We have the identity
+\[
+              \lim_{N\to\infty}L_N^*
+                     =\max_\nu\int_{\T}\sqrt{g_\nu(t)}\,dt .
+\]
+In particular \eqref{hyp} can hold for some positive $\eta$ exactly
+when one of these spectral measures has a nonzero absolutely
+continuous part. For a given $\nu$ with that property the conclusion
+of Theorem~\ref{main} holds for every
+$0<v<\sqrt{\int g_\nu}$.
+\end{corollary}
+\begin{proof}
+For every probability $\sigma=g\,dt+\sigma_s$ on $\T$,
+\[
+             \lim_{m\to\infty}\int_\T\sqrt{F_m*\sigma}
+                               =\int_\T\sqrt g .
+\]
+Indeed $F_m*g\to g$ in $L^1$ by the approximate identity property,
+so the square roots converge in $L^2$. Also $F_m*\sigma_s$ tends
+weakly as measures to $\sigma_s$, hence its square-root integral
+tends to zero by the open-neighbourhood argument from Section 3.
+Use $\sqrt a\le\sqrt{a+b}\le\sqrt a+\sqrt b$ for $a,b\ge0$.
+
+For the lower bound choose the law of $w$ to be that of the
+first $N$ nonnegative coordinates under $\nu$. All its words occur
+in $x$. Expanding the square gives $f_N=F_N*\sigma_\nu$, by
+invariance. This proves the lower bound for the liminf, and also
+the claim about $v$ by applying Lemma~\ref{test} directly to
+$\sigma_\nu$ and repeating the argument from Section 3.
+
+For the other direction take maximizing laws along a subsequence
+giving the limsup. Choose one occurrence in $x$ per word, pick
+a uniform site in the chosen occurrence, and centre $x$ there,
+extending arbitrarily to the left. Any weak limit $\nu$ of
+these centred laws is invariant, since a shift costs only the
+two endpoints in each occurrence. It is supported on $\Omega$,
+since the probability of an origin below any fixed bound tends
+to zero. Pass to that subsequence. The measures $f_N(t)\,dt$
+converge weakly to $\sigma_\nu$ since for any fixed $h$ the
+moments differ from the corresponding correlations of the
+centred names by $O(|h|/N)$. For fixed $m$, Jensen gives
+\[
+                L_N\le\int_\T\sqrt{F_m*f_N}
+                      \longrightarrow\int_\T\sqrt{F_m*\sigma_\nu}.
+\]
+This convergence uses only finitely many Fourier coefficients
+because $F_m$ is a polynomial. Let $m$ increase to conclude.
+\end{proof}
+
+For an example of \eqref{hyp} with only linearly many windows, take
+words $A_0=B_0=(+1)$ and concatenate
+\[
+             A_{j+1}=A_jB_j,\qquad B_{j+1}=A_j(-B_j).
+\]
+Take $x$ to be the limit of the nested $A_j$. The sum of
+the two squared moduli of the Fourier polynomials at level $j$
+is identically $2^{j+1}$, by adding the squared sum and squared
+difference. The equal mixture of these words therefore gives
+$L_{2^j}=1$. Every window of length $2^j$ lies in a consecutive
+pair of level-$j$ words chosen from $\{\pm A_j,\pm B_j\}$, so
+there are at most $16\cdot 2^j$ such windows. Rounding an arbitrary
+length up to the next power of two gives the linear bound.
+This illustrates the Fourier condition only. Separate finiteness
+of $D(d)$ is an additional hypothesis for the chain conclusion.
+
+For a hypothetical signing with a uniform square-root bound,
+the hypotheses of this paper cannot hold. In particular there
+may be no absolutely continuous part to use in Lemma~\ref{test}.
+The results impose no conclusion of unboundedness for all
+zero-entropy signings.
+
+\paragraph{Checks.}
+The file \texttt{Broad.lean} checks selected finite estimates
+for the grid comparison, the transfer to scores and the
+information bound. The passage to limiting measures and the
+complete proofs are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{flat} Dev Pratap Singh,
+\href{Flat.pdf}{Fourier mass and long chains on a single row},
+companion draft.
+\end{thebibliography}
+\end{document}

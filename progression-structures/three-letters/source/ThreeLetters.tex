@@ -1,0 +1,902 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Every primitive substitution on three letters}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Three-letter substitutions]{Every primitive substitution on three letters}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{adj}}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\begin{abstract}
+Replace each of three letters by a nonempty word and repeat. Assume that after some fixed number of rounds every letter produces all three. Code the letters by arbitrary nonempty words of signs. We prove that no signing covered by these words can have bounded discrepancy divided by the square root of the step on ordinary arithmetic progressions. The remaining case after earlier reductions has two independent integer growth rates. We compare the faster coordinate at one level with the slower coordinate at a later level. The ratio can approach an irrational number. A dimension count then rules out a nonrational series in the slower coordinate. The unrestricted problem for two colours is open.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+A substitution on three letters assigns a nonempty word to each letter.
+It is primitive if some fixed iterate of each image contains every
+letter. Choose three nonempty finite words of signs as seeds. To obtain
+the next level, concatenate the current words according to the three
+images. The substitution is fixed, and neither the images nor the
+seeds need have equal lengths. A signing $x$ of the nonnegative
+integers is covered if for each level some tail is a concatenation
+of its three words. The tail and the decomposition can depend on
+the level.
+
+\begin{theorem}\label{main}
+For every primitive substitution on three letters and every covered
+signing,
+\[
+       \limsup_{d\to\infty}\frac{D_x(d)}{\sqrt d}=\infty,
+       \qquad D_x(d)=\sup_{a\ge0,\ m\ge1}
+                \left|\sum_{j=0}^{m-1} x_{a+jd}\right|.
+\]
+\end{theorem}
+
+
+\begin{corollary}\label{chain}
+Fix the substitution and the seeds. For every $B>0$ and $d_0$
+there are a step $d\ge d_0$, a length $l$ and a direction
+$\sigma\in\{-1,1\}$ such that in every covered signing
+\[
+             Y(a)=\sigma\sum_{j<l} x_{a+jd}>4B\sqrt d
+\]
+at a set of starts with bounded gaps on a tail.
+If $D_x(d)<\infty$, there is a fixed residue modulo $d$ with
+arbitrarily late chains of at least $\lceil B\sqrt d\rceil$
+starts in increasing order on that residue. The first selected
+score exceeds $B\sqrt d$, each next selected score is exactly two
+higher, and every intervening score stays strictly above the
+previous selected value. All the progressions have length $l$.
+\end{corollary}
+
+\begin{proof}
+Take a one-sided fixed point of a power of the substitution by
+starting at a letter periodic under the first-letter map. Such a
+point exists by nesting the growing images, and is tiled at every
+original level by expanding a higher iterate. After coding, use
+Theorem~\ref{main} with multiplier $4B+10$ and $d\ge\max(1,d_0)$.
+A tile contains the entire finite witness. By primitivity every
+sufficiently high tile contains it. Thus the same score occurs
+with bounded gaps on a tail of every covered signing.
+
+Choose a residue on which the high score occurs arbitrarily late.
+If $D_x(d)$ is finite, the sum of scores on any $h$ consecutive
+starts in this row has modulus at most $lD_x(d)$, by summing the
+$l$ columns separately. Hence there is a score at most zero in
+each stretch with $h>lD_x(d)$, by integrality. Before a sufficiently
+late high score take the last visits to the first $\lceil B\sqrt d\rceil$
+integers of parity $l$ strictly above $B\sqrt d$. They exist and
+are in order since the score changes by $0$ or $\pm2$ at each
+advance. After each last visit the score stays higher through
+the high score. The visit argument is also useful with a Fourier
+condition on arbitrary words \cite{flat}.
+\end{proof}
+
+In particular the progression witnessing any requested multiplier
+has a single step. There is no bound here on how far one must go to
+see it. The theorem treats one class of signings in Erd\H{o}s
+problem 177. The hypothesis of a three-letter substitution is
+essential to the argument.
+
+We use the irrational-growth theorem \cite{irr} and the scalar estimate
+of \cite{mixed}. For the remaining integer rates $\lambda>b>1$,
+the basic problem is to recover two-variable rational functions
+from polynomials sampled along
+\[
+                            x=X^{\lambda^n},\qquad y=X^{b^n}.
+\]
+The orders of $y$ disappear on dividing by $\lambda^n$. In particular,
+keeping only the first terms at the fast scale can leave a whole
+unknown series in $y$. We first give a lemma for precisely this
+situation.
+
+\section{Series observed at comparable scales}\label{cube}
+
+Throughout, a series in $x$ with coefficients in $\Q(y)$ is called
+admissible here if its coefficient of $x^i$ has pole order at $y=0$
+at most $C(i+1)$ for some fixed $C$. These series belong to
+$\Q(y)[[x]]$. Multiplication and addition preserve this condition.
+Their specializations at the above pair are well-defined as Laurent
+series for large $n$. The same convention applies over $\Q(s)$ for
+an extra parameter $s$, using only series whose coefficients before
+evaluation in $s$ are polynomial in $s$ with the same pole bound.
+
+\begin{lemma}\label{ind}
+Let $L_n,B_n,R_n$ be positive integers, $L_n\to\infty$,
+$B_n/L_n\to0$, $R_n/L_n\to\alpha>0$ irrational.
+Let $f_i(x,y)$, $1\le i\le a$, be admissible and independent over
+$\Q(x,y)$. Let $g_j(z,s)$, $1\le j\le c$, be series in $z$ with
+coefficients in $\Q[s]$, independent over $\Q(s,z)$. Use distinct
+rational values $s_n$, or omit $s$ everywhere and take constant
+coefficients in $\Q$. Then for every fixed $C$, for all sufficiently
+large $n$, the products
+\[
+                f_i(X^{L_n},X^{B_n})\,g_j(X^{R_n},s_n)
+\]
+admit no nonzero linear relation with polynomial coefficients in $X$
+of degrees at most $C L_n$.
+\end{lemma}
+
+We include the case $c=1$, $g_1=1$. Here an unused $R_n$ with the
+required limit can be adjoined. The argument extends the strip
+calculation in \cite[Section 2]{irr} to several unknowns.
+
+\begin{proof}
+First, the products in separate variables are independent over
+$\Q(s,x,y,z)$. After clearing denominators in a putative relation,
+collect each coefficient of $z$. Independence of the $f_i$ persists
+over the purely transcendental extension by $s$ by comparing powers.
+Thus for each $i$ the combination of the $g_j$ is zero. Their
+independence persists after adjoining $x,y$ in the same way.
+
+For an exponent $(i,j,k)$ of $x^i y^j z^k$ put
+$w(i,j,k)=i+\alpha k$ and
+$\pi_n(i,j,k)=iL_n+jB_n+kR_n$. The maps $\pi_n$ are eventually
+injective on every fixed finite set. Indeed a difference with
+$w=0$ has $i=k=0$, and $B_n>0$ separates the remaining exponents.
+
+Suppose there are relations at arbitrarily large $n$. Fix $H>C+10$.
+Truncate each product by keeping the finitely many pairs $i,k\ge0$
+of weight at most $H+3$. Multiply all truncations by a common
+nonzero polynomial in $y$ so they are polynomials in $x,y,z,s$.
+After specialization the omitted terms have order $>H L_n$
+for large $n$. In fact their orders divided by $L_n$ are at least
+\[
+             i+k R_n/L_n - C_1(i+1) B_n/L_n,
+\]
+with $C_1$ fixed, so the bound is uniform even for unbounded $i,k$.
+The common denominator introduces no loss of precision.
+
+Put $C'=C+2$. The space of relations on the specialized truncations
+through order $H L_n$, with arrays supported on $[0,C'L_n]$,
+has dimension at least $L_n$, by shifting one original relation.
+Choose $L_n$ independent coordinate functionals on that space
+among all the arrays. Take a cube $\Omega$ of side $m$ lattice
+points in $\Z^3$. At each integer translate $d$, restrict every
+array to the sites $d+\pi_n(v)$, $v\in\Omega$, padding with zeros.
+The sum over translates of the dimensions of the images is at
+least $m^3 L_n$. Indeed the independent coordinates seen at one
+translate remain independent there and each chosen coordinate is
+seen $m^3$ times.
+
+Read each restriction as a list of polynomials supported on the
+cube. Impose the convolution equations for the multivariate
+truncations at all output sites $v$ with
+$d+\pi_n(v)\le H L_n$. Such an equation already holds wherever
+all its input sites lie inside the cube. The other possibly
+nonzero equations lie in a boundary layer of $O_H(m^2)$ sites,
+including the outside fringe, since the shifts in the truncations
+are fixed. Each costs at most $H L_n+1$ in total dimension across
+all translates, since negative output positions on the line
+contribute zero. Choose $m$ large depending on $H$, then $n$ large.
+The sum of dimensions remaining is positive.
+
+Translate a surviving nonzero list together so that its lowest
+input position on the line is zero. The supports lie in a fixed
+finite set with $0\le w\le C'+1$. The multivariate relation holds
+through weight $H-C'-1$, since $\pi_n/L_n\to w$ on fixed finite
+sets. At infinitely many levels this is a nonzero solution of
+one fixed finite linear system evaluated at $s_n$, hence there is
+one over $\Q(s)$ by the minors criterion, or over $\Q$ when the
+parameter is absent. Restoring the tails and removing the common
+denominator in $y$ does not change this precision in weight.
+
+One last issue is that the finite support set can grow with $H$.
+For a nonzero polynomial row supported in $0\le w\le C'+1$ call
+the minimum weight of its combination of the original products
+its precision, infinite for a zero combination. This is well-defined
+for Laurent polynomial rows by collecting in $x,z$ over $\Q(s,y)$.
+Over the field $\Q(s,x,y,z)$ take the span of all such rows of
+precision at least $h$. As $h$ increases through the integers the
+spaces decrease, and by what we proved they stabilize to a nonzero
+space of dimension $r$. Fix one nonzero row $P$ in it with support
+in the strip. For each arbitrarily large $h$ take a basis of $r$
+rows of precision at least $h$ in the same strip. Multiply $P$ by
+any nonzero $r$-row minor of this basis. By Cramer's rule the result
+is a combination of the basis rows with coefficients of nonnegative
+weight, since these coefficients are also minors with a row replaced
+by $P$. The multiplying minor has weight at most $r(C'+1)$.
+The lowest weights add under multiplication: the leading parts
+in $x,z$ are single monomials with nonzero rational coefficients
+in $s,y$, by irrationality of $\alpha$. Thus $P$ has precision
+at least $h-r(C'+1)$ for every large $h$. This contradicts the
+independence in separate variables.
+\end{proof}
+
+\section{Removing the slowly growing coordinate}\label{good}
+
+Let $\lambda>b>1$ be multiplicatively independent positive integers
+having the same prime divisors. Write $m=\gcd(\lambda,b)$ and
+$\phi(x,y)=(x^\lambda,y^b)$. Subscripts on rational templates
+denote evaluation at $x_n=X^{\lambda^n},y_n=X^{b^n}$. Fixed
+nonzero templates remain nonzero at all sufficiently high levels
+by separation of their finitely many monomials.
+
+A point of the projective line will be said to have a rational
+description if, on a tail of the levels, its two homogeneous
+coordinates come up to scale from fixed rational functions of $x_n,y_n$,
+allowing the following two alternatives. We may use a periodic list
+of templates, or the functions may have one additional rational
+parameter $s_n$ taking distinct values and satisfying $s_{n+1}=T s_n$
+for a fixed invertible rational fractional linear map $T$. A fixed
+change $X\mapsto X^J$ for clearing fractional exponents is allowed.
+
+\begin{lemma}\label{goodlift}
+Let $M(x,y)$ be a rational two by two matrix regular at $x=0$
+over $\Q(y)$ with $M_0(y)=M(0,y)$ invertible there. Suppose that
+projective points $U_n$ over $\Q(X)$ satisfy
+\[
+              U_{n+1}=M(x_n,y_n) U_n
+\]
+on a tail, have rational coordinate ratios of degree $O(\lambda^n)$
+and are defined over $\Q(X^{m^n})$. Then $U_n$ has a rational
+description.
+\end{lemma}
+
+\begin{proof}
+We first separate the $x$ dependence by an invertible matrix
+$H(x,y)$ of formal series with $H(0,y)=I$, satisfying
+\begin{equation}\label{conjugacy}
+           M(x,y) H(x,y)=H(\phi(x,y)) M_0(y).
+\end{equation}
+Iterate the equation $H=M^{-1}(H\circ\phi)M_0$ starting with $I$.
+After $k$ iterations the coefficients below degree $\lambda^k$
+have stabilized, since differences gain this precision under
+composition. The entries are admissible in Section~\ref{cube}.
+Indeed the coefficients of $M^{-1}$ have pole orders at most
+$C(i+1)$ by geometric expansion in $x$. Up to degree $i\ge1$
+take $k$ minimal with $\lambda^k>i$. For a product term of
+partial degrees $i_j$ with $\sum_{j<k}\lambda^j i_j=i$, the
+pole cost including the $M_0$ factors is
+$O(\sum_{j<k} b^j(i_j+1))=O(i)$.
+Thus \eqref{conjugacy} specializes in Laurent series at high levels.
+The specialized $H_n$ is $I$ plus entries of strictly positive
+order, and its entries belong to $\Q((X^{m^n}))$.
+
+Put $V_n=H_n^{-1}U_n$. Then $V_{n+1}=M_0(y_n)V_n$ projectively.
+These points are defined over $\Q((X^{m^n}))$. For fixed large $n$,
+iterate backwards from $n+j$ with $m^{n+j}$ divisible by $b^n$,
+possible by equality of prime supports. All intervening vertical
+matrices are defined over $\Q(X^{b^n})$, so
+$V_n=S_n(y_n)$ with a projective Laurent series over $\Q$, satisfying
+\begin{equation}\label{vertical}
+                 S_{n+1}(Y^b)=M_0(Y) S_n(Y).
+\end{equation}
+
+If two $S_n$ coincide then the sequence is eventually periodic
+by injectivity of substitution. Otherwise choose three distinct
+members. All cross ratios with those three are rational constants:
+by \eqref{vertical} each belongs to $\Q((Y^{b^j}))$ for every $j$,
+whose intersection is $\Q$. This argument applies simultaneously
+to every four distinct members. Hence $S_n(Y)=G(Y)s_n$ for a
+fixed invertible matrix over $\Q((Y))$ and distinct projective
+rational constants $s_n$. The map
+$G(Y^b)^{-1}M_0(Y)G(Y)$ takes three distinct rational constants
+to three distinct rational constants. It is therefore projectively
+one fixed rational fractional linear map $T$, and $s_{n+1}=Ts_n$.
+We omit any initial infinity from this list.
+
+We now show that all $S_n$ are rational in $Y$ on a tail.
+Rationality passes both ways in \eqref{vertical}. In the forward
+direction use $\Q(Y)\cap\Q((Y^b))=\Q(Y^b)$, by writing a rational
+function in the basis $1,Y,\ldots,Y^{b-1}$ over $\Q(Y^b)$.
+Suppose then that none are rational. In the periodic case select
+one class of levels with column representative $g(Y)$ for $S_n$.
+In the distinct case use $g(Y,s)=G(Y)(s,1)^\top$.
+Multiply by a common power of $Y$ to get two power series.
+They are independent over $\Q(Y)$ or $\Q(s,Y)$ respectively.
+Indeed in the distinct case a rational ratio could be specialized
+at all but finitely many of the distinct $s_n$, contradicting
+nonrationality.
+
+Take a subsequence of $n$ and positive integers $k=k(n)$ such that
+\[
+                         b^{n+k}/\lambda^n\longrightarrow\alpha
+\]
+for a positive irrational $\alpha$, requiring $n+k$ in the selected
+class in the periodic case. This is possible by density of irrational
+rotations, using $\log_b\lambda$ divided by the period.
+By \eqref{vertical}, the column $V_n$ is proportional to
+\[
+                 D_n(X) g(X^{b^{n+k}},s_{n+k})
+\]
+with $D_n$ an invertible polynomial matrix over $\Q(X)$ of degrees
+$O(\lambda^n)$. Here and below the scalar parameter is suppressed
+in the periodic case. Indeed clear the denominators separately
+at each inverse step. The total degree cost is
+$O(\sum_{j<k}b^{n+j})=O(\lambda^n)$.
+Choose a nonzero polynomial row $q_n$ of degrees $O(\lambda^n)$
+annihilating the actual point $U_n$. Thus
+\[
+                  q_n H_n D_n\, g(X^{b^{n+k}},s_{n+k})=0.
+\]
+
+Choose a basis $f_i$ of the span of the entries of $H$ over
+$\Q(x,y)$ from among the entries, and write $H=\sum f_i A_i$
+with rational matrices $A_i$. Clearing one fixed common denominator
+in these matrices, the preceding identity contradicts
+Lemma~\ref{ind} with $(L_n,B_n,R_n)=(\lambda^n,b^n,b^{n+k})$.
+Indeed the coefficients after clearing denominators have degrees
+$O(\lambda^n)$ and cannot all vanish. A rational constant combination
+of the $A_i$ is invertible over $\Q(x,y)$ since their generic
+combination has nonzero determinant, as witnessed by $H$.
+It stays invertible under high specialization and cannot be
+annihilated between $q_n$ and $D_n$.
+
+Finally use rational representatives for the periodic $S_n$ or,
+in the distinct case, construct $G$ from the three rational members
+and use its entries in $\Q(Y)$. The two entries of $H(x,y)g(y,s)$
+must now have rational ratio over $\Q(s,x,y)$. Otherwise expand
+them as polynomials of degree at most one in $s$ with admissible
+coefficients. In the span of those coefficients over $\Q(x,y)$
+choose a basis as before. The resulting coefficient matrix of
+the two entries has rank two over $\Q(s,x,y)$ and still has rank
+two after specializing $s_n,x_n,y_n$, since some two-row minor is
+nonzero and the monomials separate. Applying $q_n$ gives a nontrivial
+relation on the basis forbidden by Lemma~\ref{ind} with $g_1=1$.
+The periodic case works on each class with no parameter.
+The rational projective identity specializes on the tail by
+admissibility and nonvanishing of the column, proving the lemma.
+\end{proof}
+
+\section{A projective recurrence at the two rates}
+
+We prove a statement about the recurrence in \cite[Section 3]{irr}
+in which the ratio may be zero or infinity. Assume on a tail that
+\begin{equation}\label{riccati}
+ W_{n+1}=D(x_n,y_n)(1+1/W_n),\qquad
+ W_n\in\mathbb P^1(\Q(X^{m^n})),\quad \deg W_n=O(\lambda^n),
+\end{equation}
+where $D\in\Q(x,y)$ is nonzero. Degree here bounds both entries
+of a reduced polynomial pair. We claim that $W_n$ has a rational
+description.
+
+For a rational template expand in $x$ first, using coefficients
+rational in $y$. If the first degree is $a$ and its coefficient
+has order $c$ at $y=0$, then $\ord D_n=a\lambda^n+c b^n$
+for large $n$. This follows by comparing the finite monomials in
+the numerator and denominator. The same convention is used for
+rational exponents: a fixed denominator can always be cleared by
+one power substitution on $X$. In particular, expressions using
+finitely many fixed earlier levels are allowed. Write $r_n=\ord W_n$,
+with the usual two infinite orders for zero and infinity.
+
+If $a=0$ the map is covered by Lemma~\ref{goodlift}.
+If $a>0$, the orders $d_n=\ord D_n$ are eventually positive
+and strictly increasing. At $r_n\ne0$ the next order is
+$d_n-\max(0,r_n)$ and at $r_n=0$ it is at least $d_n$.
+Thus $0<r_n<d_n$ persists once attained, a negative order or one
+above $d_n$ enters that regime within two steps, and the only other
+possibility is eventual alternation between zero order and $d_n$.
+
+In the persistent regime,
+\[
+       r_n=\frac{a}{\lambda+1}\lambda^n+\frac{c}{b+1}b^n .
+\]
+Indeed the difference alternates in sign and is divisible by
+arbitrarily high powers of any prime dividing $m$, after clearing
+denominators. Write $p_n=X^{r_n}$. The update for $W_n/p_n$ is
+\[
+          U_{n+1}=X^{-d_n}D_n(p_n+1/U_n),
+\]
+whose matrix has invertible constant part in the fast coordinate.
+Here $X^{-d_n}D_n$ has first $x$-degree zero. Apply
+Lemma~\ref{goodlift} after clearing exponents.
+
+In the alternating case, at the zero-order levels,
+\[
+ W_n=\left(\frac{D_{n+1}}{D_n(W_{n+2}-D_{n+1})}-1\right)^{-1}.
+\]
+Differences of unit inputs gain order $d_{n+1}-d_n\gg\lambda^n$.
+If $a<0$, a nonzero order gives permanent $r_{n+1}=d_n<0$
+after at most two steps. In case all orders stay zero, the inverse
+$W_n=(W_{n+1}/D_n-1)^{-1}$ gains order $-d_n\gg\lambda^n$.
+
+For both inverse cases start with $1$ a fixed number of updates
+ahead and invert. For any requested precision $B\lambda^n$, this
+gives a fixed rational approximation to that order for sufficiently
+many updates, with leading $x$-degree zero. To justify a single
+rational description from these approximations, the successive
+inverse compositions also converge formally in $x$ over $\Q(y)$:
+their precision gains in $x$-degree are the corresponding positive
+integers times powers of $\lambda$. Their limit $F$ has rational
+coefficients in $y$ at each degree. In fact $F$ is admissible.
+The inverses use the small factors $1/D$ or $(D\circ\phi)/D$,
+and in the second case also $D\circ\phi$, all of positive
+$x$-degree. Their degree-$i$ coefficients have pole order at
+most $C i$ for fixed $C$. This bound passes through products
+and geometric inversions of units with constant leading term,
+and through substitution by $\phi$ since $b<\lambda$. It thus
+holds on starting with $1$, iterating and taking the limit. For every fixed degree bound,
+the resulting truncation specializes correctly below that bound
+times $\lambda^n$ with one degree of spare precision, by comparing
+with a fixed longer composition and clearing its denominator.
+If $1,F$ are independent over $\Q(x,y)$, the single-variable
+version of Lemma~\ref{ind} gives a contradiction by clearing the
+denominator of $W_n$. If $F$ is rational, approximate
+to a precision above the sum of the degree bounds of $F_n,W_n$
+and cross-multiply to get exact equality. When levels alternate
+the other class follows by the forward update, allowing fixed
+rational monomial exponents.
+
+\section{The case of increasing forward precision}\label{forward}
+
+It remains to consider $a<0$ with $r_{n+1}=d_n$. Use the units
+$U_n=W_{n+1}/D_n$, so
+\[
+             U_{n+1}=1+E_n/U_n,\qquad E=1/D,\qquad
+             e=\ord_x E=-a>0 .
+\]
+Put $\tau=e/(\lambda-1)$. We must keep track of the two scales
+separately. A term of strictly negative $x$-degree can have an
+infinite expansion in $y$.
+
+\paragraph{A narrow interval of negative degrees.}
+At level $n$, start with $1$ at level $n-j$ and apply $j$ successive
+updates. Denote the resulting rational template by $F_j$ in the
+variables $x,y$ of level $n$, with rational monomial exponents
+allowed. Thus
+\[
+      F_0=1,\qquad F_{j+1}(x^\lambda,y^b)=1+E(x,y)/F_j(x,y).
+\]
+Since differences of units gain exactly degree $e$ before
+changing scale, $F_{j+1}-F_j$ has first $x$-degree
+$\tau(1-\lambda^{-j-1})$. The same estimate with an
+$O_j(b^n)$ error in actual order holds for the difference
+between $U_n$ and the specialization of $F_j$, with leading
+order $\tau(1-\lambda^{-j-1})\lambda^n$. Indeed at level $n-j$
+the discrepancy from one has order $\ord E_{n-j-1}$, and the
+following updates add their respective orders.
+
+Fix an irrational $\sigma>0$ with
+$4\sigma<\min(1,\tau,e/\lambda)$. The templates therefore stabilize
+through $x$-degree $\tau-\sigma$. Denote this finite truncation by
+$P(x,y)$, with coefficients rational in a fixed root of $y$.
+Its constant term is one, with all positive degrees at least
+$e/\lambda$. Put
+\[
+       K_n=x_n^{-\tau}(U_n-P_n).
+\]
+For some $\epsilon>0$, $\ord K_n\ge(-\sigma+\epsilon)\lambda^n$
+eventually, by the estimates above with one sufficiently large
+fixed $j$ and the strict gap after the cutoff. We allow the zero
+function. The exact update is
+\begin{equation}\label{exact}
+ K_{n+1}=L_n-\frac{x_n^{-e}E_n K_n}
+                        {P_n(P_n+x_n^\tau K_n)},\qquad
+ L=x^{-\lambda\tau}(1+E/P-P\circ\phi).
+\end{equation}
+In particular $L$ has no degree at or below $-\lambda\sigma$,
+by the order bound on the actual inputs and outputs. If
+$a(y)=-[x^e]E(x,y)$, then, for a fixed $\delta>0$,
+\begin{equation}\label{linear}
+  K_{n+1}=a(y_n)K_n+b_0(y_n)+
+     \sum_{-\lambda\sigma<u<0}x_n^u b_u(y_n)+O(X^{\delta\lambda^n}).
+\end{equation}
+The sum is finite and the $b_u$ are rational in a fixed root
+of $y$. Indeed $x^{-e}E$ has its next possible degree at least
+one, $P-1$ has order at least $(e/\lambda-o(1))\lambda^n$,
+and $x_n^\tau K_n$ has order at least $(\tau-\sigma)\lambda^n$.
+All errors remain of positive degree after multiplication by $K_n$.
+The notation $O(X^r)$ means order at least $r$.
+
+We can ensure that every nonzero negative term in \eqref{linear}
+satisfies
+\begin{equation}\label{narrow}
+                         -\lambda\sigma<u<-\sigma.
+\end{equation}
+If $-\sigma<u<0$ replace $K_n$ by $K_n-x_n^u c(y_n)$ with
+$c=-b_u/a$. The term at $u$ cancels, and one at $\lambda u$
+is added. Process the terms thus generated in decreasing order
+until all are in \eqref{narrow}. This terminates by multiplication
+by $\lambda$, with no equality at either irrational endpoint.
+There are still fixed denominators throughout. The new $K_n$
+corresponds to modifying $P$ by terms of degree $>\tau-\sigma$,
+so \eqref{exact} and the precision bound still hold with
+modified data. The coefficients of nonpositive degree of the
+new $L$ are precisely those just computed: the correction
+to $P$ is above $\tau-\sigma$, so expansion of \eqref{exact}
+changes the linearized calculation only in strictly positive
+degree. In particular $K_n$ is a Laurent series with exponents
+in $(m^n/J)\Z$ for a fixed integer $J$.
+
+\paragraph{Testing a single negative term at many levels.}
+Suppose $b_u\ne0$ for some $u$ in \eqref{narrow}. Fix $k\ge1$.
+At level $n+k$ the full coefficient at horizontal exponent
+$u\lambda^n$ in the iterated formula is
+\[
+              R_k(y_n),\qquad
+              R_k(Y)=b_u(Y)\prod_{j=1}^{k-1}a(Y^{b^j}).
+\]
+Here the statement concerns a finite sum of horizontal monomials
+times rational functions, up to terms of order at least
+$(-\sigma+\epsilon')\lambda^n$ for some $\epsilon'>0$
+and large $n$ depending on $k$. Indeed the input term has at
+least that order even after multiplication by the fixed list of
+vertical factors, which changes the order by $O_k(b^n)$.
+All later negative terms have strictly smaller horizontal
+exponents, separated by \eqref{narrow}, and all other new terms
+have horizontal degree at least zero.
+
+Every exponent $v$ in the Laurent expansion of $R_k(Y)$ satisfies
+\begin{equation}\label{support}
+                    J(u\lambda^n+v b^n)\in m^{n+k}\Z
+                     \quad\text{for all sufficiently large }n.
+\end{equation}
+Enlarge $J$ once to clear all fixed denominators. To see why the
+infinite vertical tails cause no exception, replace $X$ by $X^J$
+and compare the expansion at $X$ and at $\zeta X$ for a primitive
+$m^{n+k}$th root. The output is unchanged. Clear all vertical
+denominators in the difference. Each group now occupies only
+$O_k(b^n)$ positions in width about its horizontal exponent
+in the rescaled variable, and the errors still start strictly
+above the group in question. Thus the difference of the group
+vanishes identically. Comparing its Laurent coefficients gives
+\eqref{support}. This argument works for every fixed $k$, which
+is all that is needed.
+
+If any prime dividing $b$ has $\nu_p(\lambda)\le\nu_p(b)$,
+use \eqref{support} at $n,n+1$ and subtract $b$ times the
+first expression from the second. This gives
+$m^{n+k}\mid Ju(\lambda-b)\lambda^n$, impossible for large $k$,
+since $\nu_p(m)=\nu_p(\lambda)>0$.
+
+In the remaining case $m=b$ and every prime of $b$ has strictly
+larger valuation in $\lambda$. For fixed $k$ and large $n$,
+$b^{n+k}$ divides $Ju\lambda^n$. Thus every exponent of $R_k$
+is in $(b^k/J)\Z$. But
+\[
+            \frac{R_{k+1}(Y)}{R_k(Y^b)}
+                   =\frac{a(Y^b)b_u(Y)}{b_u(Y^b)}
+\]
+is independent of $k$. Its Laurent support is in
+$(b^{k+1}/J)\Z$ for every $k$, so it is a nonzero constant
+$\gamma$. The same holds for each other nonzero $b_w$.
+In fact $b_w/b_u$ is constant: it transforms under $Y\mapsto Y^b$
+by multiplication by a nonzero constant, which forces a rational
+function in a fixed root of $Y$ to have degree zero by comparison
+of degrees.
+
+Divide $K_n$ by $b_u(y_n^{1/b})$ and write the result as $J_n$.
+After increasing the fixed denominator if necessary,
+$J_n$ has support in $(m^n/J)\Z$. Now \eqref{linear} becomes
+\[
+        J_{n+1}=\gamma J_n+f(y_n)
+                +\sum_{w}c_w X^{w\lambda^n}
+                +O(X^{\delta'\lambda^n})
+\]
+with $\delta'>0$, $f$ rational in a fixed root, $c_u=1$ and
+all displayed $w$ in \eqref{narrow}. At exponent $u\lambda^n$
+the input $J_n$ has zero coefficient, by the order bound.
+No later horizontal source can reach this exponent.
+The vertical source has only finitely many possible negative
+exponents $v$ before substitution. For each fixed $v<0$ the
+equation $u\lambda^n=v b^j$ has at most one pair $(n,j)$ by
+multiplicative independence. Choose $n$ sufficiently large to
+exclude every such pair. The nonzero coefficient then persists
+at that fixed negative exponent through every later level,
+contradicting the support restriction. This proves that there are
+no negative terms left in \eqref{linear}.
+
+It follows that in the modified \eqref{exact}, $L$ is regular
+at $x=0$ over the field of vertical rational functions. Rewrite the
+update as a fractional linear map. Its specialization at $x=0$
+is $K\mapsto b_0(y)+a(y)K$, which is invertible. The modified
+$K_n$ have degrees $O(\lambda^n)$ after one fixed rescaling, as
+is clear from their definition using $P_n$. After that rescaling
+Lemma~\ref{goodlift} applies. This proves the rational description
+also for $W_n$, by undoing the change of variables and the single
+level shift. An inverse level shift merely introduces fixed
+fractional exponents and, if necessary, the inverse parameter map.
+
+\section{Substitutions and the prime test}
+
+Suppose Theorem~\ref{main} fails. Write $M$ now for the count matrix
+of the substitution, rows indexed by the letters being replaced.
+The earlier results we use have the following roles.
+\begin{itemize}
+\item Splitting progressions into a fixed number of subprogressions
+extends a bound $C\sqrt d$ to every step after increasing $C$.
+The irrational Perron case is excluded by \cite[Theorem 1]{irr}.
+\item The branching and sampling arguments of \cite{three} give
+a single endpoint vertex and $\rank M=\rank M^2=2$. Here the
+graph has one edge per letter, identifying the terminal and
+initial endpoints across each legal adjacent pair. Two vertices
+reduce to two growing words, three give periodicity. Rank three
+is excluded by the sample sums, and eventual rank one by the
+aligned-block estimate. These reductions use the assumed bound.
+\item The two nonzero eigenvalues are integers, since the Perron
+root is integral and the other is the trace minus the Perron root. The two-prime obstruction of \cite[Section 2]{seven}
+says that each prime dividing their product divides their sum.
+Thus their prime supports coincide. Pass to the square of the
+substitution to make both positive, writing them $\lambda>b>1$.
+Squaring preserves coverage, primitivity and the legal language:
+every factor of a fixed level occurs in all sufficiently high
+images. We keep the notation $M$ for the new matrix.
+\item Let $L_n$ be the length column and $g_n$ its gcd. On a tail,
+\[
+                    L_n=w\lambda^n+v b^n
+\]
+with rational vectors, $w$ strictly positive. The case $v=0$ or
+multiplicative dependence is excluded by the common-base
+theorem \cite[Theorem 1]{bands}. Indeed dependent integer powers
+have a common integral base, by taking the primitive generator of
+the ray of prime exponents. Thus $w,v$ are independent, spanning
+$\operatorname{im}M$, and after a fixed rescaling the length
+monomials are monomials in the two coordinates used above.
+\end{itemize}
+
+Here we detail the reduction to \eqref{riccati} and the removal
+of the scalar parameter, to make clear why changing the spectrum
+of the count matrix causes no extra exception. Write $P_n$ for the
+column of the three sign polynomials and $Z_n$ for the column with
+entries $1-X^{L_{n,i}}$. In the prefix matrix $B_n$, entry $(i,j)$
+is the sum of $X^s$ over all occurrences of $j$ in image $i$,
+with $s$ the total length in level-$n$ tiles before that occurrence.
+Then
+\[
+       B_n Z_n=Z_{n+1},\qquad B_n P_n=P_{n+1},\qquad
+       S_{n+1}=(\ad B_n)^\top S_n,\qquad S_n=P_n\times Z_n .
+\]
+By \cite[Section 2]{torsion}, the determinant of $B_n$ is
+nonzero, and $S_n$ is nonzero and projectively defined over
+$\Q(X^{g_n})$. In fact the rank-two sample theorem there at
+$g=1$ gives nonvanishing. At $g=g_n$ it provides a common
+annihilator for the residue samples and length column, and
+combining the samples gives the projective assertion.
+At each fixed root of unity $S_n$ vanishes eventually, by the
+collapse lemma of \cite{orbits}.
+
+Make a single fixed substitution $X\mapsto X^J$ clearing the
+length coefficients. Then $Z_n,B_n$ are specializations of
+templates $Z,B$ and $S_n$ is projectively defined over
+$\Q(X^{m^n})$, since $m^n\mid Jg_n$. The map
+$C=(\ad B)^\top$ takes the plane $Z^\perp$ isomorphically to
+$Z(\phi)^\perp$. Choose a polynomial row $h$ with each pair of
+\[
+             h,\quad (h\circ\phi) C,\quad
+       (h\circ\phi^2)(C\circ\phi) C
+\]
+independent on $Z^\perp$. At a generic rational point the three
+orbit positions are distinct and the plane maps invertible, so
+this follows by prescribing three values and interpolating.
+Consequently $u_n=h_n S_n$ satisfies
+$u_{n+2}=a_n u_{n+1}+b_n u_n$ with $a_n,b_n$ specializations of
+fixed nonzero rational functions. Consecutive $u$'s cannot both
+vanish identically. Use
+\[
+     W_n=(a_n/b_n)u_{n+1}/u_n,\qquad
+     D_n=a_n a_{n+1}/b_{n+1}.
+\]
+This gives precisely \eqref{riccati}, including the degree bound
+since physical lengths are $O(\lambda^n)$. The two independent
+row values recover the line of $S_n$. Thus that line has a rational
+description. We clear all additional fixed denominators in the
+exponents, increasing $J$ and changing templates accordingly.
+
+\paragraph{Why a changing parameter cannot survive.}
+We include the argument from \cite[Section 5]{irr}. In the
+distinct-parameter case take a Laurent vector $H(x,y,s)$
+representing the line, with rational parameter $s$ updated by
+a fixed invertible fractional linear map $T$. We have
+\[
+             H^\top Z=0,\qquad C H\parallel H(\phi,T s).
+\]
+Indeed these identities hold after specialization at every large
+level with $s=s_n$. Clearing denominators, the monomials separate
+since $\lambda>b$, and the parameter takes infinitely many
+distinct values.
+
+Suppose the line varies. Take two independent indeterminates $s,t$,
+specialize just $x,y$ at level $n$, and take orders at $X=1$ over
+$\Q(s,t)$. For any fixed nonzero expression these orders are
+eventually constant. Substitute $X=\exp u$ and evaluate the first
+nonzero homogeneous Taylor polynomial in logarithmic coordinates
+at $(\lambda^n,b^n)$. Only finitely many of these distinct lines
+can be zeros. Apply this to numerators and denominators, also with
+parameters $T s,T t$.
+
+Normalize the two columns to minimum order zero. Their cross
+product is nonzero of some fixed order $r$, proportional to
+$Z_n$, of order one. Applying $C_n$ to both columns, each gains
+some fixed order $j$ and the cross product has order $2j+r$ by
+the projective identity. But the cross product transforms by
+$(\det B_n)B_n$, and $B_n Z_n=Z_{n+1}$, so $2j$ equals the
+order $a$ of $\det B_n$. We have $a>0$ since $B_n(1)=M$.
+Thus $0<j<a$. The leading column at the next level lies in
+$\ker M^\top$, by multiplying the update by $B_n^\top$ and
+using $a-j>0$. It also lies in $\ker(\ad M)^\top$, by applying
+the next update and using $j>0$. These kernels have trivial
+intersection since $\rank M=\rank M^2=2$. This rules out
+dependence on the parameter.
+
+\paragraph{Contradiction at prime denominators.}
+Choose a period $h$ for the remaining templates, using $h=1$
+for a fixed one. On levels divisible by $h$ let $H(x,y)$ be
+the primitive Laurent vector representing the line, with no
+common nonunit factor and integral coefficients of content one.
+Write $B^{(h)}$ for the product of the prefix matrices evaluated
+at the first $h$ successive iterates, later matrices on the left.
+By separation,
+\[
+             (\ad B^{(h)})^\top H=F\,(H\circ\phi^h)
+\]
+for a nonzero integer Laurent polynomial $F$. Indeed the entries
+of $H$ have only finitely many common zeros on the complex torus,
+so the same is true after the finite monomial map. There can be
+no nonunit denominator. The pullback has content one since
+monomials remain distinct. Clearing the numerical denominator
+and reducing modulo a prime dividing it proves integrality by
+the domain property.
+
+Put $A_1=\lambda^h,A_2=b^h$. On a tail of the levels,
+\[
+ S_{hn}(X^J)=D_0(X)H(X^{A_1^n},X^{A_2^n})
+                   \prod_{i=i_0}^{n-1} F(X^{A_1^i},X^{A_2^i}),
+\]
+where $D_0$ is nonzero rational and all specialized factors are
+nonzero as functions. Here $S$ on the left denotes the original
+cross product before the fixed rescaling. At any primitive
+$p$th root for all large primes, $D_0$ is finite and nonzero,
+and the entries of $H$ do not all vanish since the evaluation
+points have exact order $p$. The left side eventually vanishes.
+So one of the scalar factors vanishes. Partition the monomials of
+$F$ by equality of their exponents modulo $p$ after this
+specialization. Each class has coefficient sum zero by the
+minimal polynomial of the root, since $p$ exceeds the support size.
+Take a partition recurring for infinitely many primes. Within-class
+differences are all orthogonal modulo each such prime to the
+same pair $(A_1^i,A_2^i)$ of units. Thus all pairwise determinants
+of these differences are zero in $\Z$. Some difference is nonzero
+and has both coordinates nonzero. Taking a primitive vector
+$(c_1,c_2)$ in its direction shows $F$ vanishes on the circle
+$x^{c_1}y^{c_2}=1$ in the unit torus.
+
+The scalar test of \cite[Theorem 2]{mixed}, applied with any
+nonzero entry of $H$ and exponent two, now gives a cross product
+entry of modulus greater than $p^2$ at a $p$th root for arbitrarily
+large primes. Yet each tile occurs in the signing by primitivity.
+Grouping its polynomial by residues gives modulus at most
+$pD_x(p)$ there. Each cross product entry has modulus at most
+$4pD_x(p)=O(p^{3/2})$, a contradiction. This proves
+Theorem~\ref{main}.
+
+\section{A quantitative case}
+
+There is more information in the proof when the two integer
+rates are independent. As in the irrational case this is a
+dichotomy. For example, a periodic signing can have infinite
+discrepancy at its period and very small discrepancy at most primes.
+
+\begin{theorem}\label{quant}
+Under the hypotheses of Theorem~\ref{main}, suppose the lengths
+on passing to a power of the substitution are eventually
+$w\lambda^n+v b^n$ for multiplicatively independent integers
+$\lambda>b>1$, with $w,v$ nonzero. Suppose $D_x(q)<\infty$
+for every $q$ separately. Then for some $c,\eta>0$,
+\[
+                         D_x(p)\ge \exp(c p^\eta)
+\]
+for all but $O(Q^{3/5})$ primes $p\in[Q,2Q]$. For every fixed
+$R>1$ and some $\delta_R>0$ the inequality
+$D_x(d)\ge\exp((\log d)^R)$ holds for all but
+$O_R(X^{1-\delta_R})$ integers $d\le X$.
+\end{theorem}
+\begin{proof}
+We verify what remains available under separate finiteness.
+Use the endpoint graph for the power in the hypothesis. The
+vectors $w,v$ are independent rational eigenvectors of the count
+matrix $M$, by the recurrence for the lengths and two consecutive
+levels. For the incidence map $\partial$ and vertex map $F$ of
+the substitution we have $\partial M^\top=F_*\partial$.
+Both eigenvalues $\lambda,b$ occur on the cycle space
+$\ker\partial$ since $F_*$ has bounded powers.
+
+By the cycle argument of \cite[Section 1]{irr}, the restriction
+of $M^\top$ to this space is singular. Indeed use the gcd of
+the seed lengths around directed cycles to assign phases to
+vertices. Sampling the sites of phase zero, the column of sums
+evolves by $M$. It eventually annihilates the cycle space by
+matching the extreme partial sums at legal adjacencies, using
+only finiteness at that gcd. It cannot annihilate this space at
+the start, since some cycle has length an odd multiple of the
+gcd. This proves singularity. Thus there are three independent
+cycles, one vertex, and $\rank M=\rank M^2=2$.
+
+The two-prime proof of \cite[Section 2]{seven} applies under
+separate finiteness here. Its use of the aligned-block obstruction
+when the length vector is an eigenvector is unnecessary, since
+both rates occur. It follows that the two prime supports coincide.
+The polynomial inputs of \cite{torsion,orbits} use only separate
+finiteness in the one-vertex rank-two setting. The entire reduction
+to the scalar product in Section 6 is therefore valid.
+
+For the stronger scalar estimate use \cite[Section 7]{irr} with
+$T=\operatorname{diag}(A_1,A_2)$ and
+$l=(A_1^{i_0},A_2^{i_0})^\top$, starting the product at index
+zero after this change. We spell out why the irreducibility
+condition there can be dropped for this application.
+The zero-circle normal $c$ has two nonzero coordinates. So do all
+its nonzero integer multiples and their forward and backward
+iterates. The same is true of the primitive vector perpendicular
+to $l$. For any integer vector $u$ with both coordinates nonzero,
+\[
+               |\det(u,Tu)|=|A_1-A_2|\,|u_1u_2|\ge1 .
+\]
+Consequently the primitive normals parallel to $T^jc$ have
+length $\gg(A_1/A_2)^{|j|/2}$, and only finitely many backward
+iterates of a fixed multiple of $c$ are integral. For the
+quadratic weight of that proof the expanding coordinate of a
+nonconstant frequency with largest active index $r$ has modulus
+$\gg A_1^r$ and the other coordinate is $O(A_2^r)$, by taking the
+same large separation between indices. The projection onto $l$
+therefore has modulus $\gg A_1^r$ for large $r$. In the grid
+comparison a nonzero vector of $T^{n_0}\Z^2$ perpendicular to $l$
+has second coordinate $\gg(A_1 A_2)^{n_0/2}$ by the determinant
+bound. This gives the same separation in the late range. Finally
+any fixed distinct pair of exponents separates on restriction to
+$l^\top T^j$ for large $j$, since both coordinates of $l$ are
+nonzero. These are the uses of the eigenline condition in that
+proof. The small-value, truncation and prime counts there are
+unchanged. This gives a lower bound $\exp(c_1Q^\eta)$ for a
+cross product entry on each nonexceptional grid. Compare with
+$4pD_x(p)$ and decrease the constant. The final assertion follows
+by the prime-factor summation of \cite[Section 7]{irr}, using
+$D_x(p)\le(d/p)D_x(d)$ for $p\mid d$.
+\end{proof}
+
+\paragraph{Scope of verification.}
+Selected finite steps are checked in the accompanying Lean files.
+The formal series arguments, the passage between scales and the
+use of the earlier spectral and arithmetic inputs remain written
+proofs. No full formalization or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{flat} Dev Pratap Singh,
+\href{Flat.pdf}{Fourier mass and long chains on a single row}.
+\bibitem{irr} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/advances/Irrational.pdf}{Three-letter substitutions with irrational growth}.
+\bibitem{mixed} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/checkpoints/Mixed.pdf}{A rational frequency test and every common image length on three letters}.
+\bibitem{three} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Three.pdf}{A branching argument for three growing words}.
+\bibitem{seven} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Seven.pdf}{Two different primes and seven-letter images}.
+\bibitem{bands} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/digits/Bands.pdf}{A spectral obstruction to sign words built at several rates}.
+\bibitem{torsion} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Torsion.pdf}{A polynomial test on every sampled word}.
+\bibitem{orbits} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Orbits.pdf}{Exceptional seed lengths for substitutions on three letters}.
+\end{thebibliography}
+\end{document}

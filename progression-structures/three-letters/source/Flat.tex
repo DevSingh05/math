@@ -1,0 +1,383 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Fourier mass and chains on a single row}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Fourier mass and long chains]{Fourier mass and long chains on a single row}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\begin{document}
+\begin{abstract}
+Suppose the mean absolute value on the circle of the Fourier
+polynomial of a sign word is at least a fixed multiple of the square
+root of its length, along arbitrarily long windows of a signing.
+If its ordinary progression sums are bounded at every step separately,
+there are chains of order $\sqrt{d\log d}$ increasing scores on
+one row at step $d$, with the length of the progression unchanged.
+At a positive fraction of geometric scales a positive fraction of
+steps work, and every length in a whole interval works.
+We also give an inverse sum bound for nonuniform step budgets and
+a test using the correlations of a family of windows. The Fourier
+mass hypothesis is essential to this argument. The unrestricted
+square-root question remains open.
+\end{abstract}
+\maketitle
+\enlargethispage{3pt}
+
+\section{A test for an intact progression}
+
+Write $S_x(a,d,l)=\sum_{i=0}^{l-1}x_{a+id}$ for signs indexed
+from zero, and $D_x(d)=\sup_{a,l}|S_x(a,d,l)|$, taking only internal
+progressions. For a word $w$ of length $N$ put
+\[
+        P_w(t)=\sum_{j<N}w_j e(jt),\qquad e(t)=\exp(2\pi i t),
+        \qquad L(w)=N^{-1/2}\int_\T|P_w(t)|\,dt
+\]
+with Haar probability. Thus $0<L(w)\le1$. The upper bound is
+Cauchy--Schwarz and Parseval. Use bands $B_j=[4^j,4^{j+1})\cap\N$
+for $j\ge1$ and natural logarithms.
+
+\begin{theorem}\label{chains}
+Let $x$ be an infinite signing having windows $w$ of unbounded
+length with $L(w)\ge\eta>0$. Then
+\[
+                 \limsup_{d\to\infty}
+                  \frac{D_x(d)}{\sqrt{d\log d}}>0 .
+\]
+In fact, for each sufficiently large $J$, at least $cJ$ of the
+bands $B_j$, $J\le j<2J$, have at least $c4^j$ steps $d$ with
+the following property. There is one common integer $A\asymp_\eta J$
+for the whole test. For \emph{every} $Ad\le l\le 2Ad$, arbitrarily
+late starts give
+\[
+                 |S_x(a,d,l)|\ge c\sqrt{d\log d}.
+\]
+Here and below $c>0$ can depend on $\eta$ and may decrease.
+
+If $D_x(d)<\infty$ for a selected step, at each such length
+there are arbitrarily late chains of at least $c\sqrt{d\log d}$
+starts on one residue modulo $d$, in increasing order. The
+scores in one common direction start above $c\sqrt{d\log d}$ and
+increase by exactly two points from each selected start to the next.
+Every intervening start on that row scores strictly above the
+previous selected value.
+\end{theorem}
+
+The gaps within the progression are always $d$. The starts selected
+for a chain need not be equally spaced. In particular the theorem
+does not require a run of consecutive advances all gaining two points.
+If $D_x(d)=\infty$ for some $d$, then it is infinite at every
+multiple by splitting into subprogressions.
+
+The proof also gives a necessary condition on \emph{all} windows
+of a hypothetical colouring. In the next statement one can take
+one word or a probability distribution on words of a given length.
+Put
+\[
+       f(t)=\frac1N\E |P_w(t)|^2,\qquad
+       \mathcal L=\int_\T\sqrt{f(t)}\,dt .
+\]
+This is a probability density by Parseval. Write
+$\mathcal E(d)=\E D_w(d)^2$.
+
+\begin{theorem}\label{energy}
+For $4^{j+1}\le N^{1/3}$ put
+$E_j=\sum_{d\in B_j}\mathcal E(d)/d^2$. Then
+\[
+            \mathcal L^2
+            \sum_{4^{j+1}\le N^{1/3}}\frac{1}{1+E_j}
+                 \ll 1
+\]
+with an absolute implied constant. In particular a square-root
+cap $D_w(d)\le C\sqrt d$ on all words in the distribution implies
+$\mathcal L\ll C/\sqrt{\log N}$ for $C\ge1$, $N\ge2$.
+\end{theorem}
+
+Thus even the condition $L(w)\sqrt{\log N}\to\infty$ along a
+sequence of windows forces an unbounded ratio on ordinary
+progressions. We will also obtain large scores on many steps
+under a growing Fourier entropy deficit. We use the occupation
+of scales in \cite[Section 3]{count} and the successive
+continued-fraction digit tests in \cite{steps}. Our estimates
+allow an arbitrary parameter in each of an arbitrary collection
+of disjoint bands.
+
+\section{Rational hits in separate bands}
+
+Choose finitely many distinct bands indexed by $j\in\mathcal J$.
+Assign real $A_j\ge1$ and set
+\[
+  V=\sum_{j\in\mathcal J} A_j^{-1},\qquad
+  T_d=\{t:\dist{dt}\le1/(32A_jd)\}\quad(d\in B_j).
+\]
+Let $Z$ count how many of the $T_d$ contain the argument, using
+only the selected bands. For Haar probability we have
+\begin{equation}\label{hit}
+                   \PP(Z<V/1024)\le 2\exp(-V/1024).
+\end{equation}
+
+To prove this, ignore rational points and let $q_i$ be the
+convergent denominators, $q_{-1}=0,q_0=1$. After the first $i$
+digits the next digit satisfies, for integers $h\ge1$,
+\[
+      \PP(a_{i+1}\ge h\mid a_1,\ldots,a_i)
+             =\frac{1+u}{h+u},\qquad u=q_{i-1}/q_i .
+\]
+Indeed the remaining coordinate has density proportional to
+$(1+uz)^{-2}$ on $[0,1]$ by the inverse fractional linear map,
+and the event is $z\le1/h$.
+
+At the last denominator $q_i<4^j$, reveal the prefix through $i$
+and just the information $q_{i+1}\ge4^j$ about the next digit.
+This is a partition into events specified by the prefix and a
+lower bound on $a_{i+1}$. These partitions refine one another
+as $j$ increases and the next partition reveals whether $B_j$
+was visited. Writing $v=4^j/q_i>1$, the conditional probability
+of skipping $B_j$ is
+\[
+         \frac{\lceil v-u\rceil+u}{\lceil 4v-u\rceil+u}
+                   \le\frac{v+1}{4v}\le\frac12 .
+\]
+Let $I_j$ indicate a visit. The conditional mean of
+$\exp(-I_j/A_j)$ is at most $\exp(-1/(4A_j))$ since
+$1-\exp(-s)\ge s/2$ for $0\le s\le1$.
+Iteration and Markov give probability at most $\exp(-V/8)$
+that $\sum I_j/A_j<V/8$.
+
+Next, with the usual digit filtration, at each $q_i\in B_j$
+count a success when $a_{i+1}\ge\lceil32 A_j\rceil$.
+This gives a hit at $d=q_i$ since
+$q_i\dist{q_it}\le1/a_{i+1}$. The denominators so used are
+distinct. The conditional probability $\pi_i$ of success is
+at least $1/(33A_j)$. Set $\pi_i=0$ and count no success
+outside the selected bands. The conditional mean of the
+exponential of minus the success indicator is at most
+$\exp(-3\pi_i/5)$ since $1-\exp(-1)>3/5$. Thus if $S$ counts successes,
+$\E\exp(3\sum_i\pi_i/5-S)\le1$. Only a bounded number of
+indices is needed by Fibonacci growth. Except on the preceding
+exceptional set, $\sum\pi_i\ge V/264$.
+As
+$3/(5\cdot264)-1/1024\ge1/1024$, another application
+of Markov proves \eqref{hit}.
+
+\section{Many steps and a common interval of lengths}
+
+Suppose $\mathcal L\ge\eta>0$, $A_j$ are positive integers,
+\begin{equation}\label{assume}
+ V\ge 16384\log(2/\eta),\qquad
+ N\ge 2^{25}\eta^{-2} A_j^2 (4^{j+1})^3
+                  \quad(j\in\mathcal J).
+\end{equation}
+Let $\mu$ have density $f$, put $\kappa=2^{-17}\eta^2$ and call
+$d\in B_j$ strong if $\mu(T_d)\ge\kappa/(A_jd)$. Then
+\begin{equation}\label{many}
+    \sum_{j\in\mathcal J} A_j^{-1}
+                  \sum_{d\in B_j\ {\rm strong}}d^{-1}
+               \ge \eta^2 V/512 .
+\end{equation}
+In fact the integral under $\mu$ of the number of weak hits is
+at most $3\kappa V$ since $\sum_{d\in B_j}1/d\le3$.
+Hence the set with at least $V/2048$ weak hits has $\mu$-mass
+less than $\eta^2/16$. The exceptional set in \eqref{hit} has
+Lebesgue measure at most $\eta^2/16$. Each of the two sets costs
+at most $\eta/4$ in the integral of $\sqrt f$ by Cauchy--Schwarz.
+The complement of their union therefore has Lebesgue measure at
+least $\eta^2/4$ and at least $V/2048$ strong hits everywhere.
+Integrate under Lebesgue measure and use $|T_d|=1/(16A_jd)$
+to get \eqref{many}.
+
+For a strong $d\in B_j$ put $L=A_jd$. We claim that
+\begin{equation}\label{energyall}
+ \E\sum_{a:\,{\rm internal}} S_w(a,d,l)^2\ge \kappa NL/8
+                                  \qquad(L\le l\le2L).
+\end{equation}
+Extend $w$ by zero. Parseval gives
+\[
+        \E\sum_{a\in\Z}S_w(a,d,l)^2
+               =N\int\left|\sum_{i<l}e(idt)\right|^2\,d\mu(t)
+               \ge N L^2\mu(T_d)/4 .
+\]
+Indeed on $T_d$ the phases are within $1/16$ of a turn of zero.
+The clipped starts at the two ends contribute at most
+$2ldl^2\le16L^3d\le\kappa NL/8$ by \eqref{assume}.
+This gives \eqref{energyall}. In particular the expected
+number of internal starts at which
+$|S_w(a,d,l)|\ge \sqrt{\kappa L/16}$ is at least
+$\kappa N/(64L)$, by bounding the square at any start by $4L^2$.
+
+There is also a version using the spectral entropy deficit
+$\Delta=\int f\log f$. Under $V\ge16384(1+\Delta)$ we can use
+$\kappa=2^{-16}$ and replace $\eta^2$ by one in the length
+condition. In \eqref{many} replace $\eta^2/512$ by
+$\exp(-2(1+\Delta))/128$. Indeed an event of Lebesgue
+measure $p$ has $\mu$-mass $r$ with
+$r\log(1/p)\le\Delta+\log2$ by Jensen on the event and its
+complement. Thus the set in \eqref{hit} has $\mu$-mass
+less than $1/8$, as does the excessive weak-hit set.
+The remaining mass is above one half, so the stated bound follows.
+
+\begin{proof}[Proof of Theorem~\ref{chains}]
+Use single-word distributions and $j=J,\ldots,2J-1$.
+Take $A_j=A=\lfloor J/(16384\log(2/\eta))\rfloor$ throughout.
+For any fixed sufficiently large $J$, \eqref{assume} holds on
+all sufficiently long windows in the given sequence. By
+\eqref{many}, summing the proportions of strong steps in the
+bands gives at least $\eta^2J/1536$. Thus a positive fraction
+of the bands each have a positive fraction of strong steps.
+By the finite number of possible lists of strong steps at this
+fixed $J$, one list occurs on arbitrarily long windows.
+For each step on it and each length in the required interval,
+the count after \eqref{energyall} gives arbitrarily late large
+scores in $x$, even if all the windows are prefixes.
+
+Suppose $D_x(d)<\infty$. Fix such a length and one residue and
+direction with arbitrarily late large directed scores, using the
+pigeonhole principle. Let $s>0$ denote the guaranteed threshold.
+Over any $H$ consecutive advances of the starting point by $d$,
+the sum of the $H$ scores is at most $lD_x(d)$ by summing down
+each of the $l$ columns. Thus on the chosen residue row one can
+repeatedly start with a score below $s/2$ and later reach a
+score at least $s$. Take the last visit before that high score
+to each integer of parity $l$ in $[s/2,3s/4]$. Every such
+level must occur because the changes belong to $\{0,2,-2\}$.
+After its last visit the score stays strictly higher up to the
+chosen high score. The visits occur in order and give
+$\gg s\gg_\eta\sqrt{d\log d}$ selected starts.
+\end{proof}
+
+For example if the spectral deficit is $o(\log N)$ along a
+sequence of windows, take all bands with
+$N^{1/8}\le4^j\le N^{1/4}$ and
+$A=\lfloor |\mathcal J|/(16384(1+\Delta))\rfloor$. Then
+$A\to\infty$. The entropy version gives a step in these bands
+with normalized discrepancy $\gg\sqrt A$. The stronger wording
+about arbitrarily late chains above used a fixed positive $\eta$.
+
+\section{Nonuniform budgets}
+
+\begin{proof}[Proof of Theorem~\ref{energy}]
+Let $J$ be the number of eligible bands. Assume $J$ is large,
+since the claim is trivial for bounded $J$. Discard indices
+with $E_j>J$, costing at most one unit in the sum. Write
+$w_j=(1+E_j)^{-1}$ on the remaining list, $W=\sum w_j$,
+and suppose $W>1$. Put
+\[
+ R_d(t)=\min\{\lfloor N/d\rfloor^2,\dist{dt}^{-2}\},\qquad
+     \Phi(t)=1+\sum_j w_j^2\sum_{d\in B_j} R_d(t)/d^2 .
+\]
+The zero-extension Parseval estimate from \cite[Section 3]{count}
+gives $\int R_d f\ll\mathcal E(d)$. Indeed at each length
+$l\le n=\lfloor N/d\rfloor$ there are at most $2N$ nonempty
+starts, each clipped sum bounded by $D_w(d)$. Average the resulting
+geometric sum squares over $l=1,\ldots,n$.
+For $v=\dist{dt}\le1/n$ the first half of these lengths give
+an average $\gg n^2$ using the sine formula. For $v>1/n$ the
+mean of $\sin^2(\pi lv)$ is at least
+$1/2-1/(4nv)\ge1/4$ by the geometric sum bound. Consequently
+\[
+                 \int\Phi f\ll1+\sum_j w_j^2 E_j\ll W .
+\]
+
+For any $1\le A\le W$ use \eqref{hit} with $A_j=A/w_j$,
+which need not be integers. A single hit gives
+$\Phi\ge A^2$, since $\lfloor N/d\rfloor\ge A_jd$ on the
+selected bands for large $N$. Here $A_j\le J(1+J)$ and $d\le N^{1/3}$.
+Thus
+\[
+          \PP(\Phi<A^2)\le 2\exp(-W/(1024A)).
+\]
+Using $\Phi\ge1$ and integrating the tail,
+\[
+       \int \Phi^{-1}\le W^{-2}+
+           4\int_{1/W}^1 u\exp(-Wu/1024)\,du\ll W^{-2}.
+\]
+Cauchy--Schwarz gives $\mathcal L^2\le(\int\Phi f)(\int\Phi^{-1})
+\ll 1/W$. This proves the theorem.
+\end{proof}
+
+\section{A test using one word at many offsets}
+
+For a probability list of length-$N$ sign words $w^i$ with weights
+$p_i$, let
+\[
+       H=\sum_i p_i w^i(w^i)^\top/N .
+\]
+This is a positive matrix of trace one. If its eigenvalues are
+$\lambda_i$, then
+\begin{equation}\label{rank}
+ \Delta\le\log N+\sum_i\lambda_i\log\lambda_i
+        \le\log\left(N\sum_i\lambda_i^2\right).
+\end{equation}
+Indeed $f(t)=N v(t)^*Hv(t)$ with
+$v(t)_j=e(jt)/\sqrt N$. Apply convexity of $u\log u$ to the
+eigenvalues multiplied by $N$ with weights given by the squared
+coordinates of $v(t)$ in the eigenbasis. Their integrals are
+$1/N$. The second inequality follows by Jensen. In particular
+a signing with ensembles of windows of lengths $N\to\infty$
+whose matrices have entropy at least $(1-o(1))\log N$ has
+unbounded normalized discrepancy.
+
+There is a uniform converse constraint on nearly orthogonal windows.
+Suppose all these words satisfy the ordinary square-root bound with
+constant $C\ge1$. Then for some $\delta=\delta(C)>0$ and all
+sufficiently large $N$,
+\[
+       \sum_{i,j} p_i p_j |\langle w^i,w^j\rangle|^2
+                      =N^2\operatorname{tr}(H^2)\ge N^{1+2\delta}.
+\]
+To see this, in the entropy version above fix an integer
+$A_j=A>16C^2/\kappa$ and take the bands
+$N^{1/8}\le4^j\le N^{1/4}$. Any strong step would violate
+\eqref{energyall} at length $Ad$. Hence
+$|\mathcal J|/A<16384(1+\Delta)$ and \eqref{rank} proves the claim.
+
+In particular, choose any $M\ge 4N^{1-2\delta}$ starts in one
+such infinite signing and take the words of length $N$ there
+with equal weights. At least a fraction $\tfrac12N^{-1+2\delta}$
+of all ordered pairs have distinct indices and
+$|\langle w^i,w^j\rangle|>\tfrac12 N^{1/2+\delta}$.
+Indeed diagonal terms and smaller products each cost at most
+$N^{1+2\delta}/4$. The remaining terms cost at most $N^2$ each.
+These estimates force aggregate correlations. They do not show
+that an arbitrary signing has the Fourier mass needed for
+Theorem~\ref{chains}.
+
+\paragraph{Verification.}
+The accompanying \texttt{Flat.lean} checks finite inequalities
+for the occupation test and entropy loss, the clipping and
+start count, the last visits and the final pair count. The
+continued-fraction probabilities, Fourier estimates and full
+arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{count} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/erdos-177/Endpoint-Counting.pdf}{Sign sequences with square-root progression discrepancy, counts, local laws and a vector solution}.
+\bibitem{steps} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-discrepancy/v7/Chords.pdf}{A lower bound for arithmetic progression discrepancy at large steps}, seventh edition.
+\end{thebibliography}
+\end{document}

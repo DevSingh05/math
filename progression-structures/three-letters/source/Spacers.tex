@@ -1,0 +1,249 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Substitutions without primitivity}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Substitutions without primitivity]{Substitutions without primitivity}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\begin{document}
+\begin{abstract}
+We remove the primitivity assumption for fixed substitution
+rules on at most three letters. The rule may erase letters, and
+a rule reading a fixed window may output an empty string. The only growth required
+is that the coded iterates under consideration have unbounded
+length. Assuming finite discrepancy at every step, we show that
+the string of signs between two consecutive growing tiles is
+uniquely determined by their types. This lets us use a two-letter window on the growing component. The result also covers all nonprimitive substitutions on four letters. This yields
+unbounded normalized discrepancy on ordinary progressions.
+\end{abstract}
+\maketitle
+
+\section{A finite form of the result}
+
+Let $\tau$ assign a finite word to each letter of a finite alphabet.
+Extend it by concatenation, allowing empty images. Fix $k\ge1$. Let $\theta$
+assign a finite, possibly empty word of signs to each block of
+$k$ letters. Code a word by reading its consecutive $k$-blocks
+from left to right, including overlaps, and concatenating their
+outputs. A word shorter than $k$ gives the empty string.
+Write $W_{n,i}=\theta(\tau^n i)$ for the resulting sign word.
+For a finite word $W$, let $D_W(d)$ be the largest absolute
+sum over its internal arithmetic progressions of step $d$, or
+zero if the word is empty.
+
+Choose a positive power of the substitution for which each
+strongly connected component containing a directed cycle in the
+letter graph has positive transitions between every ordered pair
+of its letters. Such a power exists as explained below. For each
+such component restrict the images of this power to its letters
+by deleting the others. This gives a primitive substitution on
+the component. Further powering preserves these components and
+just takes powers of the restricted substitutions, since no path
+can leave a component and return. Their legal languages are
+unchanged by further powering when they grow.
+
+\begin{theorem}\label{main}
+Suppose each of these primitive substitutions either has at
+most three letters or has endpoint cycle rank at most three
+in the sense of \cite{cycles}.
+For fixed rules $\tau,\theta$, a constant $C>0$
+and a lower cutoff $d_0\ge1$, there is a length $L$ such that every $W_{n,i}$
+of length at least $L$ contains an ordinary progression of
+step $d\ge d_0$ with absolute sum greater than $C\sqrt d$.
+\end{theorem}
+
+The hypothesis holds for every substitution on at most three
+letters. It also holds for every nonprimitive substitution on
+four letters: a component of size four would mean the chosen
+power was already strictly positive. In particular, let $\tau(i)=i w$ and suppose the
+nested prefixes $\theta(\tau^n i)$ tend to an infinite signing $x$.
+Then
+\[
+             \limsup_{d\to\infty}D_x(d)/\sqrt d=\infty .
+\]
+The same holds if an infinite signing contains coded iterates
+of unbounded length. The coding may therefore consult any fixed number of neighbouring
+letters and use outputs of different lengths. It leaves the unrestricted two-colour question open.
+
+\section{Choosing a growing component}
+
+Suppose to the contrary that there are such words of unbounded
+length obeying the proposed bound for all $d\ge d_0$. They obey
+$D_W(d)\le C'\sqrt d$ for all $d$, by splitting progressions into
+$\lceil d_0\rceil$ equal-step subsequences and increasing the
+constant. Every factor of any of these words obeys that bound.
+
+In a concatenation of raw words, the coded word consists of
+the individual coded interiors together with extra signs from
+windows crossing boundaries. For fixed $k$ record a raw word
+by its first and last $k-1$ letters (or the whole shorter word)
+and its length truncated at $k$. This record determines the
+record of any concatenation from its individual records.
+It also determines the extra output at each join when two
+words are concatenated, by listing the windows meeting both
+sides. For several words use consecutive binary joins. Thus the
+extra strings, including their positions between consecutive
+interiors, are determined by finitely many states even when
+some raw words are empty.
+
+The simultaneous records of $\tau^n i$ evolve deterministically
+on a finite set and eventually repeat periodically. Take a power
+$\rho=\tau^p$ with $p$ a multiple of this period. Increase $p$
+if necessary so that each strongly connected component containing
+a cycle in the letter graph of $\rho$ has positive transitions
+between every ordered pair of its letters, including loops.
+Here an arrow goes from a letter to each letter in its image.
+The power exists by the cyclic class decomposition of the
+irreducible diagonal blocks of the incidence matrix. Pass to an
+unbounded subsequence of examples with a common initial letter
+and exponent remainder modulo $p$, starting beyond the transient.
+Reindex by these levels, allowing all levels of this remainder
+whether or not they are examples.
+
+Now each $W_{n+1,i}$ is the ordered concatenation of the
+$W_{n,j}$ for letters $j$ in $\rho(i)$, with fixed extra sign
+strings at the joins. Indeed expand each raw letter by the same
+lower iterate, whose boundary records are fixed. Composing this
+recursion through further powers still gives fixed intervening
+strings.
+
+At letters in cyclic components the coded lengths are
+nondecreasing by the loops. At all other letters they are
+eventually nondecreasing by induction through the finite acyclic
+part. Call a letter growing if its coded lengths tend to infinity,
+bounded otherwise. Bounded letters produce only bounded letters.
+Their simultaneous coded words evolve on a finite set, so are
+eventually periodic. Pass again to a power, keeping one remainder
+with unbounded examples, so that bounded letters now have fixed
+coded words. Keep writing $\rho$ for the new power. Positivity
+within cyclic components persists. The distinguished initial
+letter still grows. Each fixed-level tile of a reachable growing
+cyclic component occurs in some example: follow a path to that
+component, prolong it by loops, then use the recursion for the
+remaining levels.
+
+Choose a reachable terminal component $S$ among the growing
+letters. It is cyclic since a growing letter must produce a
+growing letter. Its images contain only letters of $S$ and
+bounded letters. At any level the latter contribute fixed
+strings, possibly empty. Each image contains every letter of
+$S$. If $S$ has just one letter, occurring only once in its own
+image, the recursion is $W_{n+1}=P W_n Q$ with fixed $P,Q$.
+One of these is nonempty by growth. Its unbounded powers
+contradict the bound at its length. In all other cases each
+image has at least two occurrences from $S$. Take enough initial levels that all growing tiles are nonempty.
+On deleting all letters outside $S$ from its images we obtain
+the primitive substitution $\sigma$ of the hypothesis, possibly
+powered further. Its endpoint cycle rank is at most three, since
+on at most three letters the rank cannot exceed the number of
+letters.
+
+\section{A string between two growing tiles is forced}
+
+In the stationary recursion on $S$ replace the bounded
+letters by their fixed sign words and retain the fixed strings
+at joins. We have an expansion into growing letters and strings
+of signs. On further expansion leave each sign string unchanged.
+Call $ij$ an allowed pair if an expansion of some letter of $S$
+contains $i\,G\,j$ with no other growing letter between them.
+Here $G$ is the intervening string of signs, possibly empty.
+At every level $n$ the concatenation $W_{n,i}\,G\,W_{n,j}$
+then occurs in a higher tile. We claim that $G$ is determined
+by the ordered pair $ij$.
+
+Fix $d\ge1$. In a tile read each residue modulo $d$ separately.
+Record the minimum and maximum of the prefix sums on that
+residue including the empty prefix and the full sum. Empty
+residues have both extrema zero. The sum of the $d$ ranges is
+an integer bounded by $d C'\sqrt d$. Among all tiles for letters
+in $S$ choose a largest such sum. All sufficiently high tiles
+attain it, since each contains the maximizing tile and the
+ranges are nested after permutation of the residues and translation
+of each walk. Every placement of one such high tile in another
+therefore gives exact equality of the translated extrema on
+every residue. This is the maximal-range observation of
+\cite{sample}.
+
+Fix a sufficiently high $n$. Write $b_i(r)$ for the minimum at
+residue $r$ of $W_{n,i}$, using zero-based positions. Put
+$A=|W_{n,i}|+|G|$, and write $s_G(r)$ for the sum on residue $r$
+of $W_{n,i}G$. Applying the equality of the minima to both tiles
+in a containing word gives
+\[
+             b_i(r)=s_G(r)+b_j((r-A)\bmod d),\qquad 0\le r<d .
+\]
+If two possible strings have different lengths, take $d$ to be
+the absolute difference, then choose $n$ for that $d$.
+The last residue in the formula is unchanged, while $s_G(r)$
+changes parity, since one extra term is read on every residue.
+This is impossible. For equal lengths take $d$ strictly greater
+than the length. The formula now forces equal sums on every
+residue, hence equal strings since each residue sees at most one
+intervening sign. Denote the unique string by $G_{ij}$.
+
+\section{Reading two consecutive growing letters}
+
+Fix one sufficiently late level $h$ and code a legal pair $ij$
+of $\sigma$ by $W_{h,i}G_{ij}$. For every $n$, read the consecutive
+pairs in $\sigma^n(i)$, starting at each position except the last.
+Their concatenated output is a factor of $W_{h+n,i}$. Indeed the
+growing letters occur in precisely this order in the expansion,
+and between each two successive level-$h$ words the intervening
+string is the unique one just proved. We omit the outer strings
+and the last growing word. These outputs have unbounded lengths
+as $n$ grows. Every word $\sigma^n(i)$ is legal, so the local
+assertion of \cite[Theorem 1]{cycles} for a window of two letters
+gives a contradiction. This proves Theorem~\ref{main}.
+
+For comparison one can also use an ordinary substitution on the
+allowed pairs when $|S|\le2$. Write the expansion of $i$ as
+$P_i\,i_1\,G_{i_1i_2}\,i_2\cdots i_t\,Q_i$ with fixed outer
+strings. Expand $ij$ to the successive pairs of $\sigma(i)$
+and one last pair from $i_t$ to the first letter $F(j)$ of
+$\sigma(j)$. This substitution is primitive since all allowed
+pairs appear internally in all sufficiently high images.
+Its endpoint graph has at least $|S|$ vertices by the overlap
+of consecutive pairs. Thus the rank is at most
+$|S|^2-|S|+1\le3$. Remove the prefix $P_i$ of $W_{h,i}$ and
+append $G_{ij}P_j$. These new coded words obey the pair substitution
+exactly at each level, since inside the expansion the removed
+prefixes reappear at the preceding words and
+$G_{i_t F(j)}=Q_i G_{ij}P_j$. Each is a factor of a higher
+word. This gives the same contradiction using only letter
+codings in this case.
+
+\paragraph{Verification.}
+The Lean checks cover the parity and single-residue arguments,
+the prefix changes for the new tiles and the finite rank bound.
+The selection of components and the application of the cycle
+theorem remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{sample} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/Torsion.pdf}{A polynomial test on every sampled word}.
+\bibitem{cycles} Dev Pratap Singh, \href{Cycles.pdf}{Three cycles suffice on any alphabet}.
+\end{thebibliography}
+\end{document}

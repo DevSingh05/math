@@ -1,0 +1,687 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Products of unitary matrices along a rotation}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Matrix products over a rotation]{Products of unitary matrices along a rotation}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{abstract}
+Read an absolutely continuous periodic table of unitary matrices at
+the successive points of an irrational rotation, multiplying the
+matrices in order. For every badly approximable rotation number,
+and for almost every rotation number, the signs of any continuous real observation with positive lower
+average absolute value have unbounded discrepancy ratios on ordinary
+arithmetic progressions. We prove a uniform orthogonality theorem
+that includes polynomial phases. The matrices may fail to commute.
+The proof separates the zero and nonzero eigenspaces of a limiting
+logarithmic derivative. Their spectral probabilities have dyadic
+entropy dimension zero and one, respectively. Neither dimension
+is possible under a square-root bound in mean square.
+\end{abstract}
+\maketitle
+
+\section{The rotation and the sign test}
+
+Put $\T=\R/\Z$, $e(t)=\exp(2\pi i t)$, and write $\dist{t}$ for
+distance to the nearest integer. All entropies and logarithms are
+to base two. We use irrational $\alpha$ with the following property
+of the denominators of its continued-fraction convergents:
+\begin{equation}\label{rot}
+ \lim_{B\to\infty}\limsup_{m\to\infty}
+ \frac1m\#\{1\le j\le m:[2^j,2^{j+B}]\text{ contains no denominator}\}=0 .
+\end{equation}
+This holds for every badly approximable number by the bounded
+ratio of consecutive denominators. We show below that it holds
+almost everywhere. Corollary~\ref{weak} gives a weaker
+arithmetic condition for the sign test.
+
+Let $G\subseteq U(r)$ be any closed group of unitary matrices,
+let $A:\T\to G$ have absolutely continuous entries and define
+\[
+             T(x,g)=(x+\alpha,A(x)g).
+\]
+A length-$N$ word $a$ with $|a_i|\le1$ belongs to $\mathcal W_N(C)$ if
+\[
+             \left|\sum_{j<l} a_{s+jd}\right|\le C\sqrt d
+\]
+for every internal arithmetic progression of step $d\ge1$. Indices
+start at zero.
+
+\begin{theorem}\label{test}
+Under \eqref{rot}, for every continuous complex $b$ on $\T\times G$,
+$C\ge1$ and integer $k\ge0$,
+\[
+ \lim_{N\to\infty}
+ \sup_{\substack{\omega\in\T\times G,\ a\in\mathcal W_N(C)\\
+                  P\in\R[t],\ \deg P\le k}}
+  \left|\frac1N\sum_{j<N}a_j b(T^j\omega)e(P(j))\right|=0.
+\]
+For any invariant probability and fixed bounded measurable $b$,
+the conclusion holds at almost every $\omega$, dropping the
+supremum over $\omega$. It also holds uniformly for a bounded
+Borel $b$ whose discontinuity set has measure zero for every invariant
+probability.
+\end{theorem}
+
+For example one may code by a sign on intervals of the circle
+depending on finitely many matrix entries, provided the resulting
+boundary has the indicated null-set property. A continuous coding
+with sign values on a closed invariant subset can be extended
+continuously to the full space with real values. For each such
+coded signing $x$ the theorem gives
+\[
+          \limsup_{d\to\infty} D_x(d)/\sqrt d=\infty,\qquad
+          D_x(d)=\sup_{s,l}\left|\sum_{j<l}x_{s+jd}\right|.
+\]
+Indeed use the signs themselves as the competing word. A bound
+at all sufficiently large steps gives one at all smaller steps by
+splitting each progression into a fixed number of progressions at
+a larger step. More generally the same conclusion holds for the
+sign of a continuous real observation with positive lower average
+absolute value along the orbit, assigning either sign at zeros.
+
+The result also applies to quotients $G/H$ by lifting an observation.
+The smooth skew rotations of \cite{skew} allow arbitrary irrational
+angles and a separate odometer. Here we impose \eqref{rot} and allow
+noncommuting matrices with only absolute continuity. We draw on
+the notion of degree for matrix cocycles studied by Krzysztof
+Fr\k{a}czek \cite{fraczek}. The method below uses entropy at short
+frequency scales. The question for unrestricted signings is open.
+
+\paragraph{Typical angles.}
+If $a_i$ are the digits of a Lebesgue random angle, conditionally
+on all earlier digits $\Pr(a_i\ge t)\le2/t$ for integers $t\ge1$.
+Indeed a continued-fraction prefix with last denominators $q',q$
+has a remaining coordinate in $[0,1]$ with density proportional
+to $(q+q'u)^{-2}$, and $a_i\ge t$ corresponds to $u\le1/t$.
+Thus for $R_i=\log(1+a_i)$,
+\[
+ \E[2^{R_i\ind_{R_i>B}/2}\mid a_1,\ldots,a_{i-1}]
+                 \le 1+O(2^{-B/2})
+\]
+by summing dyadic tails. Since $q_{i+2}\ge2q_i$ and
+$q_i/q_{i-1}\le 1+a_i$, the number in \eqref{rot} is bounded
+by $2\sum_{i\le2m+4} R_i\ind_{R_i>B}$ for integer $B\ge2$.
+For any $\epsilon>0$ choose $B$ sufficiently large, iterate the
+moment bound, and use Markov's inequality. The probability this
+last bound exceeds $\epsilon m$ decreases exponentially in $m$.
+Borel--Cantelli followed by countably many $\epsilon$ proves
+\eqref{rot} almost surely.
+
+\section{Two forbidden entropy rates}
+
+For a unitary $U$ and unit vector $v$ write $\mu_v$ for its
+spectral probability, so $\int e(ht)\,d\mu_v=\langle U^hv,v\rangle$
+with the inner product linear in the first variable. Write $H_m$
+for the Shannon entropy of the $2^m$ half-open dyadic cells.
+
+\begin{lemma}\label{ban}
+If $\|\sum_{j<l}U^{jd}f\|_2^2\le C^2d$ for every $d,l\ge1$, then
+$\mu_{f/\|f\|}$ for $f\ne0$ is mutually singular to every probability
+with $H_m/m$ tending to either zero or one. This holds also with
+$U^L$ in place of $U$ for each fixed positive integer $L$.
+\end{lemma}
+\begin{proof}
+Normalize $f$ and absorb $L$ in the constant. Averaging over lengths
+and using Fatou's lemma on the squared geometric sums gives
+$\int\dist{dt}^{-2}\,d\mu_f(t)\ll_C d$.
+This persists for any probability $\nu\le B\mu_f$. For an interval
+of length $1/N$, Dirichlet approximation at its centre gives some
+$d\le\sqrt N$ with $\dist{dt}\le2/\sqrt N$ throughout. Thus its
+mass is $O_{B,C}(N^{-1/2})$, giving $H_m(\nu)\ge m/2-O_{B,C}(1)$.
+
+To see that the other endpoint is also excluded, let $U_0=2^{s/2}$
+and set
+\[
+ B_s=\{t:\exists\,1\le d<\rho U_0,\ \dist{dt}<\rho/U_0\}.
+\]
+Then $\nu(B_s)\ll_{B,C}\rho^4$ by summing the moment estimates.
+By the elementary lattice lemma of \cite[Section 3]{returns},
+for $0<\rho<1/16$ there is an integer $h\ge1$ such that every
+dyadic cell at depth $s$ either lies in $B_s$ or has at least
+a proportion $c\rho^2$ of its depth-$(s+h)$ descendants contained
+in $B_{s+h}$, with $c>0$ absolute. Give every child at depth $s+h$
+an equal share of its depth-$s$ parent's mass. This distribution
+gives the cells inside $B_{s+h}$ mass at least
+$c\rho^2(1-\nu(B_s))$, whereas the true distribution gives them
+at most $\nu(B_{s+h})$. For fixed sufficiently small $\rho$ these
+differ by a fixed positive amount. Pinsker's inequality implies
+\[
+                   h+H_s(\nu)-H_{s+h}(\nu)\ge\delta>0 ,
+\]
+since the left side is relative entropy against the equal shares.
+Iteration gives $\limsup H_s(\nu)/s<1$.
+
+Any probability dominated by a fixed multiple of a probability
+of entropy rate zero or one has the same respective rate. Indeed
+the entropy of a mixture differs from the mixture of entropies by
+at most the entropy of its mixing label. A nonzero common part
+normalized would violate the two bounds just obtained.
+\end{proof}
+
+\section{An infinitesimal change of origin}
+
+Consider the unitary on square-integrable complex rows of length $r$
+over the circle with Haar probability,
+\[
+        Vb(x)=b(x+\theta)A(x),\qquad \theta=L\alpha,
+\]
+where $L\ge1$ is fixed and $A$ may now be any absolutely continuous
+map into $U(r)$. Write
+$A_n(x)=A(x+(n-1)\theta)\cdots A(x)$, $A_0=I$, and
+\[
+ H(x)=\frac{A(x)^*A'(x)}{2\pi i},\qquad
+ G_n(x)=\frac{A_n(x)^*A_n'(x)}{2\pi i n}.
+\]
+These are integrable Hermitian matrices. By the product rule,
+$G_n=n^{-1}\sum_{j<n}\mathcal R^j H$ with
+$\mathcal R B(x)=A(x)^*B(x+\theta)A(x)$. The latter action is
+unitary on the space with the integrated squared Hilbert--Schmidt
+norm, and isometric on $L^1$. The mean ergodic theorem followed by
+approximation thus gives $G_n\to G_*$ in $L^1$, with
+$\mathcal R G_*=G_*$. By ergodicity the eigenvalues of $G_*$ and
+their multiplicities are constant almost everywhere.
+
+For each eigenvalue $s$ let $P(x)$ be the associated orthogonal
+projection. Rows satisfying $bP=b$ form a reducing subspace for
+$V$ since $P(x+j\theta)A_j(x)=A_j(x)P(x)$.
+We will prove the following dichotomy.
+\begin{theorem}\label{entropy}
+For every unit row vector $b$ in this subspace,
+\[
+              \lim_{m\to\infty} H_m(\mu_b)/m
+                  =\begin{cases}0&s=0,\\ 1&s\ne0.\end{cases}
+\]
+Here $s=0$ uses \eqref{rot}. The assertion for $s\ne0$ holds for
+every irrational angle.
+\end{theorem}
+
+For every fixed $R<\infty$,
+\begin{equation}\label{linear}
+  \sup_{|u|\le R}\int
+   \|A_n(x+u/n)-A_n(x)\exp(2\pi i uG_*(x))\|\,dx\to0 .
+\end{equation}
+In fact, differentiate $A_n(x+u/n)\exp(-2\pi i uG_*(x))$ in $u$.
+The integrated norm of the derivative is bounded by
+$2\pi\int\|G_n(x+u/n)-G_*(x)\|\,dx=o(1)$ uniformly for these $u$,
+using translation continuity. Integrate in $u$. The matrices
+being compared are unitary, so the estimate holds in $L^2$ as well.
+Consequently
+\begin{equation}\label{phase}
+  \sup_{|u|\le R}
+       \| (V^n b)(\cdot+u/n)-e(su)V^n b\|_2\to0 .
+\end{equation}
+First use bounded $b$ and translation continuity of $b$ itself,
+then approximate a general $b$ by bounded scalar truncations.
+
+\section{Nonzero eigenvalues}
+
+For integer $N\ge1$ the density
+\[
+    D_N(t)=\int\left\|N^{-1/2}\sum_{j<N}e(-jt)V^j b(x)\right\|^2 dx
+\]
+gives the convolution $\nu_N$ of $\mu_b$ with the Fej\'er probability
+kernel of order $N$. Translate $x$ by $u/N$, using \eqref{phase} with
+$ju/N$ at time $j$. By Parseval in $t$, the mean square error in
+replacing the translated sum by the original sum at $t-su/N$ tends
+to zero, since the individual squared errors have vanishing Ces\`aro
+mean. Cauchy--Schwarz, using unit norm in $L^2(dx\,dt)$, gives
+\[
+                 \|D_N(\cdot-v/N)-D_N\|_1\to0
+                 \qquad(v\in\R)
+\]
+by taking $u=v/s$.
+
+Let $N=2^{m+h}$ with $h$ fixed. At level $m+h$ the masses of
+$\nu_N$ differ in total variation by $o(1)$ from an equal division
+of each level-$m$ cell among its $2^h$ descendants. Indeed compare
+each pair of children in the same parent and average. Each displacement
+is $v/N$ with $|v|<2^h$ an integer, so after summing over the parents
+the preceding estimate applies. The entropy increment is therefore
+$h-o(1)$, by continuity of entropy on the fixed finite child alphabet
+and averaging the conditional errors.
+
+At either depth $j=m,m+h$, adding the Fej\'er noise changes entropy
+by $O(1)$ with an absolute constant. The cell index changes modulo
+$2^j$ by an integer with bounded entropy. To see this, for noise
+$t\in[-1/2,1/2)$ round $2^jt$ down, allowing a further carry bit.
+Each rounded value $k$ with $|k|\ge2$ has probability
+$O(1/k^2)$ from the kernel bound $O(N/(1+N^2t^2))$.
+Use the entropy chain rule in each direction. Thus
+$H_{m+h}(\mu_b)-H_m(\mu_b)\ge h-O(1)-o(1)$.
+Telescope over consecutive blocks of length $h$, then let $h$
+increase, proving the nonzero case of Theorem~\ref{entropy}.
+
+\section{Zero eigenvalue}
+
+Take $s=0$ and put $P=P_0$. We show that for any $\epsilon>0$
+there exists $B\ge1$ such that, apart from a set of upper density
+at most $\epsilon$ of integers $j$, there is an integer
+$q\in[2^j,2^{j+B}]$ and there are at most $r$ arcs of radius
+$\epsilon$ whose union $J$ has
+\begin{equation}\label{arcs}
+               \mu_b\{t:qt\bmod1\in J\}\ge1-\epsilon .
+\end{equation}
+We can in fact fix $B$ from an
+exceptional-density budget before choosing the arc radius.
+More precisely, for any $\tau>0$ choose $B$ large enough in
+\eqref{rot} for exceptional density $\tau/2$. For any given
+$\epsilon>0$ we will establish \eqref{arcs} outside upper density
+$\tau$ with this same $B$.
+
+Take $q$ a convergent denominator of $\alpha$ in this interval.
+In particular $\dist{q\theta}\le L/q$. For $1\le k\le r$ set
+\[
+                       F_{q,k}(x)=\tr(A_{kq}(x)P(x)).
+\]
+For every fixed $R$, \eqref{linear} and translation continuity of
+$P$ give
+\begin{equation}\label{smallmove}
+      \sup_{|u|\le R}\|F_{q,k}(\cdot+u/q)-F_{q,k}\|_1=o(1).
+\end{equation}
+Indeed the exponential in \eqref{linear} fixes this projection.
+A second estimate uses an orbit translation. For $h\ge0$ we have
+\[
+ A_{kq}(x+h\theta)
+       = A_h(x+kq\theta) A_{kq}(x) A_h(x)^* .
+\]
+Use $P(x+h\theta)=A_h(x)P(x)A_h(x)^*$ and cyclic invariance
+of trace. Replacing the first factor on the right by $A_h(x)$
+and using absolute continuity gives
+\begin{equation}\label{orbit}
+  \|F_{q,k}(\cdot+h\theta)-F_{q,k}\|_1
+          \ll_r \dist{kq\theta}\,h\|A'\|_1\ll_{A,L,r} h/q.
+\end{equation}
+This follows by telescoping a product of $h$ unitary matrices.
+
+Fix a small $\delta>0$. Outside upper density $\tau/2$ of additional
+indices $j$, we can choose a second convergent denominator $q'$
+of $\alpha$ in $[c2^j,\delta 2^j]$ for some fixed $c>0$.
+Apply \eqref{rot} again to a fixed backward shift of $j$ with a
+sufficiently wide interval. The first $q'$ points $h\theta$,
+$0\le h<q'$, can be coupled to uniform circle measure within
+distance $2L/q'$. Indeed compare $h\alpha$ with the grid of its
+convergent of denominator $q'$ and then multiply by $L$.
+By \eqref{smallmove}, the average of the translates of $F_{q,k}$
+at these points differs by $o(1)$ in $L^1$ from its constant mean,
+since $q/q'\le2^B/c$. By \eqref{orbit} each translate differs
+from the original by $O_{A,L,r}(\delta)$ in $L^1$. We conclude that
+\begin{equation}\label{trace}
+  \left\|F_{q,k}-\int F_{q,k}\right\|_1
+                     \ll_{A,L,r}\delta+o(1)
+                              \qquad(1\le k\le r).
+\end{equation}
+The coefficient of $\delta$ is independent of $B,c$.
+
+\paragraph{Making a polynomial with constant coefficients.}
+Write $M_q(x)=A_q(x)P(x)$. For $1\le k\le r$,
+\[
+           M_q^k=A_{kq}P+o_{L^1}(1).
+\]
+In the product for $A_{kq}P$ one can insert the projections at
+the intermediate points by equivariance, giving factors
+$A_q(x+iq\theta)P(x+iq\theta)$. Replace each by $M_q(x)$ using
+\eqref{linear}, $s=0$ and $\dist{iq\theta}\le rL/q$.
+All matrices have operator norm at most one. Consequently the
+traces of the first $r$ powers of $M_q$ differ from constants
+in $L^1$ by $O(\delta)+o(1)$, with all functions bounded.
+The coefficients of its monic characteristic polynomial are
+polynomials in these traces by Newton's identities. Thus there
+is a monic $p_q$ of degree $r$ with constant coefficients bounded
+in terms of $r$ such that
+$\int\|p_q(M_q(x))\|\,dx\ll_{A,L,r}\delta+o(1)$, by Cayley--Hamilton.
+
+Now $(V^{kq}b)(x)=b(x)M_q(x)^k+o_{L^2}(1)$ for $0\le k\le r$.
+To see this, translate $b$ back by $kq\theta$, retaining the
+projection $P(x+kq\theta)$ beside $A_{kq}(x)$ until using
+equivariance. All the matrix errors above are bounded and tend
+to zero in $L^1$, so multiplication by the fixed $L^2$ row
+preserves convergence in $L^2$, by truncation. Similarly the
+$L^2$ norm of $b(x)p_q(M_q(x))$ can be made arbitrarily small,
+by first truncating $b$, then choosing $\delta$ small, then
+taking $q$ large. Hence
+\[
+              \int |p_q(e(qt))|^2\,d\mu_b(t)=\|p_q(V^q)b\|_2^2
+\]
+can be made as small as desired. Off arcs of radius $\epsilon$
+about the arguments in turns of its $r$ roots, $|p_q(e(u))|$
+is at least $(2\epsilon)^r$ for $0<\epsilon<1/4$. This follows
+by the distance from a point of the unit circle to a ray, allowing
+any argument for a zero root. Markov gives \eqref{arcs}.
+
+\paragraph{Entropy count.}
+For each fixed integer $h\ge1$ take $\epsilon=2^{-h-2}$. Inside
+any level-$j$ dyadic cell the set in \eqref{arcs} meets at most
+$C_r2^B$ depth-$(j+h)$ children. Indeed the image under multiplication
+by $q$ traverses at most $2^B+2$ unit intervals and each pulled
+back arc has length at most $2\epsilon/2^j$. Thus, writing
+$H_j=H_j(\mu_b)$, at each good $j$ the chain rule gives
+\[
+                  H_{j+h}-H_j\le 1+\log C_r+B+\epsilon h .
+\]
+The extra bit records membership of the set. At the exceptional
+indices use the bound $h$. Sum over all $1\le j\le m$ and
+divide by $hm$. The left side differs from $H_m/m$ by $o(1)$,
+since $h$ is fixed. The upper limit is therefore at most
+$\tau+\epsilon+(1+\log C_r+B)/h$. First let $h$ increase with
+$B$ fixed, then let $\tau$ decrease. This proves the zero case
+and completes Theorem~\ref{entropy}.
+
+\section{Returning to ordinary progressions}
+
+We spell out how the spectral statement applies in an arbitrary
+joining, including a polynomial phase. Write $U$ for composition
+with the shift on an ergodic stationary system containing the
+circle coordinate $x\mapsto x+\alpha$ and a bounded column $v$
+satisfying $Uv=A(x)v$. The circle marginal is Haar. Suppose
+$f$ satisfies the hypothesis of Lemma~\ref{ban}. We claim that
+\begin{equation}\label{join}
+                        \langle f,Zv_i\rangle=0
+\end{equation}
+for any coordinate and any unit-modulus observable $Z$ whose
+values along each orbit form a polynomial phase of degree at most
+$k$.
+
+If $w$ is any bounded column with
+$U^L w=B(x)w$ for a positive integer $L$ and an absolutely continuous
+unitary matrix $B$, then each component of $w$ is orthogonal to
+$f$. Indeed $b\mapsto b(x)w$ is bounded from the row space in
+Theorem~\ref{entropy} and intertwines its unitary with $U^L$.
+Thus the spectral measure of an image is bounded by a constant
+times the corresponding row spectral measure. Apply the theorem
+and Lemma~\ref{ban} on each of the finitely many eigenspaces.
+This argument requires no ergodicity of $U^L$.
+
+For the phase reduction use finite differences as in
+\cite[Section 4]{skew}. Write
+$U^nZ=e(\sum_{j=0}^k \binom nj z_j)$, with measurable coefficients
+in $\T$ and $Uz_j=z_j+z_{j+1}$, $z_{k+1}=0$.
+By ergodicity the top coefficient is constant. If it is rational,
+the next coefficient ranges over one finite rational translate
+of a fixed value, since multiplication by the order above makes
+it invariant. Continue descending. If all positive-index
+coefficients are rational-valued, a fixed power makes $Z$
+invariant. Otherwise for an integer $Q\ge1$ one has
+\[
+     U^{Qn}Z=e\left(\sum_{j=0}^s\binom nj\zeta_j\right)
+\]
+with $\zeta_s=\beta$ a constant irrational and $s\ge1$.
+Indeed take $Q$ divisible by $k!$ times a common denominator
+for the rational coefficients above $s$ and their rational
+variations at $s$. The leading coefficient becomes $Q^s z_s$
+modulo one. For $s=1$ apply the column argument to $Zv$.
+
+For $s=2$ and $\beta\in\Q Q\alpha+\Q$ choose integers $b\ge1,p$
+with $b\beta=pQ\alpha$ modulo one. Then $b\zeta_1-px$ is
+$U^Q$-invariant, hence finite-valued by ergodicity of $U$.
+On each of its levels $U^{Qb}Z/Z$ is a constant times $e(px)$.
+Apply the column argument to $Zv$ restricted by that level,
+with $L=Qb$.
+
+Otherwise $\E[\overline Z U^{Qh}Z\mid x]=0$ for each integer
+$h>0$. Indeed test by any circle character and average along
+$U^Q$. The exponent is a polynomial of degree $s-1\ge2$
+with irrational leading coefficient, or is linear with
+nonintegral coefficient $h\beta+jQ\alpha$ for some $j\in\Z$.
+Weyl's theorem or a geometric sum gives zero. On square-integrable
+rows over the joining use the unitary
+$Rb=(U^Q b)A_Q(x)$. Then $b\mapsto bv$ intertwines $R$ with
+$U^Q$. A row with the single entry $Z$ has vanishing correlations
+at all positive lags under $R$, by the conditional mean just proved.
+It has Lebesgue spectral measure, singular to the spectral measure
+of $f$ under $U^Q$ by Lemma~\ref{ban}. This proves \eqref{join}.
+
+For a monomial in matrix entries of $g$ and their conjugates,
+times $e(jx)$, use the corresponding tensor product column and
+its constant phase multiplier. Its driving matrix has absolutely
+continuous entries. Such functions span a uniformly dense family
+by Stone--Weierstrass. Thus \eqref{join} applies to any continuous
+$b$ on the model.
+
+If the asserted uniform limit fails for continuous $b$, take
+empirical measures of the joint orbit of the model point, the
+two-sided shift on the competing words padded by zeros, and the
+two-sided shift on the chosen phase sequences. Conjugate the
+competing word or phase as required and absorb a constant phase
+so that the tested average is positive real. Pass to a weak limit.
+The model is continuous, and phases of bounded degree form a
+closed shift system by the vanishing of the next multiplicative
+difference. Every fixed progression bound holds almost surely in
+the limit since only boundary starts can lose it. Thus it holds on
+almost every ergodic component, so \eqref{join} gives a contradiction.
+The same reasoning applies with a bounded Borel observation continuous
+almost everywhere for each invariant model law, by weak convergence
+on functions continuous almost everywhere for the limit.
+
+For a fixed bounded measurable observation and a fixed invariant
+probability, approximate in $L^1$ by continuous functions with
+summable errors. Birkhoff's theorem and summability make the limiting
+mean absolute errors along almost every orbit tend to zero. Since
+all competing entries and phases have modulus at most one, this
+gives the remaining assertion of Theorem~\ref{test}.
+
+\section{Allowing some very large partial quotients}
+
+There is a weaker hypothesis for Theorem~\ref{test}, useful even
+for some Liouville numbers. For a positive integer $B$ put
+\[
+ E_B=\{j\ge1:[2^j,2^{j+B}]\text{ contains no denominator}\},
+ \qquad
+ a_*=\lim_{B\to\infty}\liminf_{n\to\infty}
+                       \frac{\#(E_B\cap[1,n])}{n}.
+\]
+\begin{corollary}\label{weak}
+If $a_*<1/2$, Theorem~\ref{test} holds. In particular one may
+alternate arbitrarily large continued-fraction digits with
+sufficiently long runs of ones, choosing the large digits
+successively to make the angle Liouville.
+\end{corollary}
+\begin{proof}
+We claim that $\liminf_m H_m(\mu_b)/m\le a_*$ for every unit
+row $b$ in the zero subspace, including for the angle $L\alpha$.
+Fix $\kappa>0$ and choose a fixed $B$ and unbounded cutoffs $n$
+for which the displayed fraction is at most $a_*+\kappa$.
+For fixed $\epsilon$ use the arc argument of Section 5 on
+$j\notin E_B$, taking $q\in[2^j,2^{j+B}]$.
+The only extra condition needed is a denominator $q'$ between
+$c2^j$ and $\delta 2^j$ for a sufficiently small fixed $\delta$.
+Take $c=2^{-M}$ and $\delta=2^{-m_0}$, where $M>m_0+2$.
+
+We bound the number of extra failures, those outside $E_B$ with
+no such $q'$. In the list of base-two logarithms of denominators,
+each failure with $j>M+1$ gives a gap containing $[j-M,j-m_0]$.
+The right endpoint of that gap belongs to $(j-m_0,j+B]$.
+Thus each gap accounts for at most $m_0+B+1$ such indices,
+and disjointness of the gaps gives at most
+\[
+            M+1+\frac{(m_0+B+1)(n+B)}{M-m_0}
+\]
+failures through $n$. Choose $M$ sufficiently large for this
+proportion to be at most $\kappa$ for large $n$. With
+$\epsilon=2^{-h-2}$ the entropy sum now gives upper limit
+at most $a_*+2\kappa+\epsilon+(1+\log C_r+B)/h$ along these
+cutoffs. Let $h$ increase, then let $\kappa$ decrease, proving
+the claim.
+
+This bound applies also to every probability absolutely continuous
+with respect to $\mu_b$. Indeed such a probability is represented
+by a unit row in the same reducing subspace, by applying the
+spectral theorem to the square root of its density.
+Any nonzero common part with a capped spectral measure would
+give such a probability with lower entropy dimension at least
+$1/2$ by Lemma~\ref{ban} and its proof. This restores the needed
+singularity for the zero subspace. The nonzero subspaces required
+no denominator condition. The joining proof therefore remains valid.
+
+For the example, a run of ones gives successive denominator ratios
+at most two. Make the change in log denominator over that run more
+than $j$ times the log denominator at its start, at stage $j$.
+At the end of these runs the missing proportions tend to zero
+already for $B=2$. A digit greater than the preceding denominator
+raised to the $j$th power between runs gives the Liouville property.
+\end{proof}
+
+
+\section{An additional observer with rational eigenvalues}
+
+We give an extension which requires two earlier inputs, the rational
+transversal theorem of \cite{rational} and the conditional theorem of
+\cite{distal}. Neither is needed for Theorem~\ref{test}.
+
+\begin{theorem}\label{both}
+Let $(Y,S)$ be an ergodic distal system in the measurable tower
+sense of \cite{distal}, with only roots of unity as eigenvalues.
+Take \emph{any} invariant joining of this system with the model
+of Theorem~\ref{test}. For each fixed bounded measurable $b$ of
+both records, the conclusion of Theorem~\ref{test} holds almost
+surely, with the polynomial phases allowed.
+\end{theorem}
+For instance, allow arbitrary matrix products over a clock with
+all finite cyclic quotients, provided the resulting observer is
+ergodic and has only rational eigenvalues. The additional observer
+could itself contain many noncommuting compact extensions.
+
+\begin{proof}
+Use the proof of \eqref{join} in an ergodic joining, now testing
+against $w(y)Zv_i$ for arbitrary bounded $w$ on $Y$.
+The coordinates $x,y$ are independent. Indeed the conditional
+expectation of $e(jx)$ given $y$ would be an eigenfunction with an
+irrational eigenvalue if $j\ne0$ and this expectation were nonzero.
+
+In the nonresonant phase case we need
+$\E[\overline Z U^{Qh}Z\mid x,y]=0$ for $h>0$. Test against
+$e(jx)a(y)$ with bounded $a$. When $s=2$ use the same linear
+coefficient as before, which is irrational, and the absence of
+irrational eigenvalues in any power of $S$. For $s>2$ the phase
+$\overline Z U^{Qh}Z\,e(jx)$ has degree $s-1$ with irrational
+constant leading coefficient along $U^Q$. Every such observable
+is orthogonal to functions of $y$. Indeed for degree one this is
+the eigenvalue assertion. For higher degrees, the correlation at
+each nonzero time of the observable multiplied by $a(y)$ vanishes
+by the lower-degree assertion for the phase difference, since the
+other factor is again a function of $y$. An observable with this
+correlation sequence has zero integral by the mean ergodic theorem.
+Thus the single-entry row in the final part of the proof of
+\eqref{join}, now with entry $w(y)Z$, still has Lebesgue spectral
+measure up to a scalar.
+
+In all other cases we are reduced as before to a bounded column
+$v$ satisfying $U^L v=A(x)v$ for a fixed positive integer $L$
+and an absolutely continuous unitary matrix $A$. Let $V$ be the
+row operator of Theorem~\ref{entropy} at angle $L\alpha$. We
+claim
+\[
+                       \langle f,w(y)b(x)v\rangle=0
+\]
+for each row $b$ in the space of $V$. For rows from a nonzero
+eigenspace of $G_*$, the map sending $w\otimes b$ to
+$w(y)b(x)v$ is a bounded intertwiner from the tensor product of
+the shift by $L$ on $Y$ and $V$ to $U^L$. Boundedness uses the
+independence of $x,y$ and boundedness of $v$. The spectral
+probability of a normalized elementary tensor is a convolution
+of probabilities, one having entropy dimension one. This
+convolution still has entropy dimension one. Translation costs
+at most one bit of dyadic entropy and mixing translates preserves
+the lower bound by concavity. Lemma~\ref{ban} applies.
+
+For a unit row in the zero eigenspace, the length-$N$ observation
+vector $(U^{Lj}(b(x)v))_{0\le j<N}$ can be approximated in mean
+square per reading to arbitrary fixed accuracy in deterministic
+subspaces of dimensions $o(\sqrt N)$. To see this, take a dyadic
+mesh of size between $\epsilon/(2N)$ and $\epsilon/N$.
+The spectral probability of $b$ has entropy $o(\log N)$ there, so
+cells of mass at least $N^{-1/4}$ carry mass $1-o(1)$ by Markov.
+The spectrum of $b(x)v$ is dominated by a constant times that
+measure. Use the span of the vectors $(e(jt))_{j<N}$ with one
+$t$ per selected cell. By the spectral theorem, mean squared
+projection error is the integral of the squared distance to that
+span. It costs $O(\epsilon^2 N)$ in the selected cells, and at
+most $N$ times the remaining mass elsewhere.
+Multiplying coordinates by $U^{Lj}w(y)$ gives the required
+approximation to $(U^{Lj}(w(y)b(x)v))_{j<N}$ in subspaces now
+depending only on $y$.
+
+For clarity, let $\mu$ be the spectral measure of $f$ under $U$.
+By \cite[Theorem 2]{rational} and the inverse moment estimate of
+Lemma~\ref{ban}, split its support up to a null set into countably
+many disjoint Borel transversals for rational translations. Let
+$f_i$ be the corresponding spectral projections. By
+\cite[Theorem 1]{distal}, for every complex vector of coefficients,
+\[
+ \E\left[\left|\sum_{j<N}a_j U^{Lj} f_i\right|^2\mid y\right]
+   \le\int\left|\sum_{j<N}a_j e(Ljt)\right|^2\,d\mu(t)
+   \ll_{C,L}\sqrt N\sum_{j<N}|a_j|^2 .
+\]
+Indeed the image of $\mu$ under multiplication by $L$ has mass
+$O_{C,L}(N^{-1/2})$ on any arc of length $1/N$, by the earlier
+interval estimate. The sum of suprema of the squared polynomial
+on these $N$ arcs is $O(N\sum|a_j|^2)$ by integrating its derivative,
+Cauchy--Schwarz and Parseval. Use countably many rational vectors
+and then continuity. Thus projection of $(U^{Lj}f_i)_{j<N}$ onto
+any $y$-measurable subspace of rank $o(\sqrt N)$ has expected
+squared norm $o(N)$ by taking a trace. Pair with the preceding
+approximation, divide by $N$, let $N$ grow and then let the
+accuracy tend to zero. By stationarity this gives the desired
+orthogonality for each $f_i$, hence for $f$.
+
+To pass to individual samples one may first take just one product
+of an observation $w$ on $Y$ and a continuous function of the
+matrix model. Use any compact metric shift model for $Y$, for
+example recording countably many binary generators, with $w$
+approximated in $L^1$ by continuous functions. For almost every
+initial point the $Y$ marginal of every empirical limit is the
+prescribed ergodic law. Thus each component has that law, so
+the preceding joining proof applies exactly as for
+Theorem~\ref{test}. Finite sums followed by $L^1$ approximation
+in the chosen joint law and the same Birkhoff argument give the
+stated assertion.
+\end{proof}
+
+\paragraph{Verification.}
+The accompanying \texttt{Matrices.lean} verifies selected finite
+calculations with the derivative product rule, orbit translations,
+trace comparison, characteristic polynomial, root concentration and
+finite sums of entropy increments. The analytic arguments, entropy comparison
+and full theorems remain written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{fraczek} Krzysztof Fr\k{a}czek,
+\href{https://arxiv.org/abs/math/0002120}{On cocycles with values in the group $\mathrm{SU}(2)$}.
+\bibitem{skew} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/joint/Skew.pdf}{Sign codings over a clock and a circle}.
+\bibitem{returns} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/checkpoints/Returns.pdf}{How often can a long sign block have a near copy?}
+\bibitem{rational} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}{All prime dilations of a square-root word}.
+\bibitem{distal} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/cubes/Distal.pdf}{What a tower of compact groups can learn from the signs}.
+\end{thebibliography}
+\end{document}

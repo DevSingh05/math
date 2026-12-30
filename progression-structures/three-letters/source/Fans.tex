@@ -1,0 +1,269 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={One origin for many rising progressions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[One origin for many rising progressions]{One origin for many rising progressions}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\begin{document}
+\begin{abstract}
+Assume that every arithmetic progression in a long sign word has absolute sum at most a fixed constant times the square root of its step. With one length and a common terminal start, the signs of the scores can be prescribed independently at order $\log X$ steps of size $X$. Each row reaches that start through an increasing chain of order $\sqrt X$ scores. Even if an observer labels the origins in advance, all the prescriptions can be made inside a single label. We allow nearly linearly many labels, with a corresponding reduction in the number of steps. The proof discards a small part of each Fourier expansion to obtain bounded overlap on the remaining frequencies. The number of chains grows, but the gain on a single chain is still of square-root order.
+\end{abstract}
+\maketitle
+
+\section{Common length, common terminal start}
+
+For a sign word $x_0,\ldots,x_{N-1}$ write
+$S(a,d,l)=\sum_{i<l}x_{a+id}$, starting at $i=0$.
+Suppose that for $C\ge1$ and a large integer $X$,
+\begin{equation}\label{cap}
+   |S(a,d,l)|\le C\sqrt d
+   \quad\text{if } 1\le d\le X,\quad l\ge1,\quad
+        0\le a\le a+(l-1)d<N.
+\end{equation}
+Put $B_*=1.2580504$ and fix any $0<B<B_*$.
+The positive constants $c,A,L$ below depend only on $C,B$ and may be decreased or increased as needed. Logarithms are natural.
+
+\begin{theorem}\label{main}
+For sufficiently large $X$ and $N\ge LX^2$ there are at least $cX$ possible lengths $l$ with the following property. Fix one. Label each possible origin $a\in[0,N)$ with one of $m\le cX$ labels, in any manner, and fix arbitrary integer offsets $|b_d|\le X^2$ for the steps. Then there are a direction $\sigma=\pm1$, a single label and a set $J$ of at least
+\[
+                             c\log(2X/m)
+\]
+steps $cX\le d\le X$ with $d\le l\le Kd$, for the absolute $K$ of \cite{chords}.
+For \emph{every} prescription $\varepsilon_d=\pm1$, $d\in J$, there are at least $cN/X$ origins $a$ with that label satisfying the following assertions simultaneously. Write
+\[
+             Y_d(j)=\varepsilon_d\sigma S(a+b_d+jd,d,l).
+\]
+At the terminal start in each row we have
+\[
+        Y_d(0)>
+        \begin{cases}
+           B_*\sqrt d,&\varepsilon_d=+1,\\
+           2\zeta\sqrt d,&\varepsilon_d=-1
+        \end{cases}
+\]
+for a fixed $\zeta>0$ depending only on $C,B$.
+In each row put $B_d=B$ for the first choice and $B_d=\zeta$ for the second.
+There is a chain of at least $c\sqrt d$ indices $i$ in $[-AX,0)$ with
+\begin{align*}
+ Y_d(i)&>B_d\sqrt d,\\
+ Y_d(j)-Y_d(i)&\ge\max\{2,c(j-i)/\sqrt d\}&& (i<j\le H),\\
+ \varepsilon_d\sigma S(a+b_d+ud,d,l+v-u)-Y_d(i)&>c\sqrt d&& (0\le u,v\le H).
+\end{align*}
+Here $H\ge cX/(\log X)^2$ is common to the rows and the prescriptions. All progressions displayed are internal, including the independent endpoint changes, which preserve $d\le l+v-u\le Kd$.
+\end{theorem}
+
+With $b_d=0$ and every $\varepsilon_d=+1$, the same origin and length work at every selected step at the higher threshold. The earlier starts on the chains may differ across steps. A prescription can reverse any subset of the rows at the expense of the smaller threshold there. On any one chain each new selected score is larger, and the score stays strictly above the preceding selected one at intermediate starts.
+
+As an example, fix $0<\gamma<1$ and disclose $\lfloor(1-\gamma)\log_2 X\rfloor$ signs at offsets from the origin, or any other information taking at most that many bits. The theorem still permits order $\log X$ freely chosen directions without changing the disclosed data. Labels can be computed from the entire signing. They must be given before the set of steps is selected.
+
+\begin{corollary}\label{random}
+A randomized finite-valued message $Z$ about the uniform origin $a$ may replace the labels. If its mutual information with $a$ is at most $c\log X$ in nats, we can take $|J|\ge c\log X$. The same message value is possible for every prescription, each still with at least $cN/X$ distinct origins.
+\end{corollary}
+
+We combine the chain argument of \cite[Section 15]{chords} with the edge count of \cite[Section 2]{intact}. A difficulty is to keep the frequency estimates strong enough when the number of labels is close to $X$. The next bound controls an arbitrary space of tests on the origin. It is uniform even when each step uses its own shift and length.
+
+\begin{corollary}\label{delays}
+In either statement we can also specify a common list of at most $A$ delays $X\le r\le AX$, before choosing the directions. For each prescription, each of its supplied origins and every selected step, some delay on that list satisfies
+\[
+           Y_d(-r)\le B_d\sqrt d,\qquad
+           Y_d(0)-Y_d(-r)\ge c\sqrt d .
+\]
+All selected starts of the chain can come after that delayed start. In particular, for any single prescription one common delay gives this gain on at least $c|J|$ rows at once.
+\end{corollary}
+
+\section{A bound for shared linear observations}
+
+In the next lemma use cyclic indices temporarily and the uniform probability on origins. Put
+\[
+              V_{d,b,l}(a)=d^{-1/2}S(a+b,d,l).
+\]
+Fix $0<\alpha,\eta<1$ and $K\ge1$, with $N\ge (K+1)X^2$.
+All implicit constants may depend on $C,K,\alpha,\eta$.
+
+\begin{lemma}\label{packets}
+After removing at most $\eta X$ steps from $[\alpha X,X]$, each remaining step has approximations $W_{d,b,l}$ with
+\[
+ \|V_{d,b,l}-W_{d,b,l}\|_2\le\eta\qquad(b\in\Z,\quad 1\le l\le KX)
+\]
+and for every complex test $h$ on the origins,
+\begin{equation}\label{bessel}
+              \sum_d\sup_{b,l} |\langle W_{d,b,l},h\rangle|^2
+                           \ll\|h\|_2^2.
+\end{equation}
+Consequently, for every subspace $E$ of dimension $r$ and its orthogonal projection $\Pi_E$,
+\[
+              \sum_d\sup_{b,l}
+                   \big(\|\Pi_E V_{d,b,l}\|_2-\eta\big)_+^2\ll r .
+\]
+Both sums are over the remaining steps.
+\end{lemma}
+
+\begin{proof}
+Write $e(t)=\exp(2\pi it)$, $K_l(t)=\sum_{i<l}e(it)$ and $\dist{t}$ for distance to the nearest integer. Use the probability $\mu$ with masses
+$|\widehat x(t)|^2$ at $t\in N^{-1}\Z/\Z$, with $\widehat x(t)=N^{-1}\sum_{a<N}x_a e(-at)$. Let $P(t)$ be the largest number of $d\in[1,X]$ with $dt$ in an arc of length $1/(4X)$. We have
+\begin{equation}\label{packing}
+                   \mu\{P\ge k\}\ll_C k^{-4}\qquad (2\le k\le X).
+\end{equation}
+Here is the packing argument from \cite[Section 4]{intact}. Lift the relevant points to $(d/X,X(dt-n_d))$ in a rectangle of width one and height $1/4$, with integral $n_d$. Any two differences have determinant integral and of modulus at most $1/2$. Hence the points are on a line. Some successive pair in order of $d$ has sum of absolute coordinate differences at most $3/k$ since the total is at most $5/4$. Thus $1\le q\le\min(X,3X/k)$ and $\dist{qt}\le3/(Xk)$ for some $q$. For $p=\lfloor Xk/36\rfloor$ the geometric sum $|K_p(qt)|$ is at least $p/2$ there. But $\int|K_p(qt)|^2d\mu\le4C^2q$ by Parseval and \eqref{cap}, since $pq\le N$ permits at most one cyclic seam. Summing over $q$ gives \eqref{packing}.
+
+Take a large integer $R$ fixed before $X$ and project the Fourier expansion at step $d$ onto
+\[
+                         E_d=\{P\le R,\ \dist{dt}\le R/X\}.
+\]
+Denote the result by $W_{d,b,l}$. Partitioning by the size of $X\dist{dt}$ in successive unit intervals and using
+$|K_l(u)|\le\min(l,1/(2\dist u))$ gives
+\[
+  \sum_d\sup_{l\le KX}|K_l(dt)|^2\ll_K X^2P(t),\qquad
+  \sum_{d:\dist{dt}>R/X}\sup_{l\le KX}|K_l(dt)|^2
+                         \ll X^2P(t)/R .
+\]
+Indeed each unit interval costs at most $O(P(t))$ steps, and the squared tail is summable. Since the offset contributes only a phase, Parseval gives
+\[
+ \sum_{\alpha X\le d\le X}\sup_{b,l}\|V_{d,b,l}-W_{d,b,l}\|_2^2
+ \ll_{K,\alpha} X\int P(t)(\ind_{P>R}+1/R)\,d\mu(t)\ll_{K,\alpha,C} X/R.
+\]
+Choose $R$ sufficiently large and discard the steps with error above $\eta$.
+
+Every frequency lies in at most $O(R^2)$ of the $E_d$ by definition of $P$. Each retained vector has norm at most $2C$, by the cap and the one seam bound. Cauchy--Schwarz against the restriction of $\widehat h$ to $E_d$ now proves \eqref{bessel}. Sum over an orthonormal basis to get the last assertion.
+\end{proof}
+
+\section{A set of steps with reliable terminal starts}
+
+The density conclusion of \cite[Theorem 9]{chords} gives constants $a_0,\rho>0$ such that at least $a_0 X$ steps in $[a_0 X,X]$ have at least $a_0 X$ lengths $d\le l\le Kd$ with
+\[
+                         \sigma S(a,d,l)>B_*\sqrt d
+\]
+on a fraction at least $\rho$ of the origins for one choice of $\sigma$ per step and length. Here we have kept the more frequent direction. Increase $L$ below without changing $a_0,\rho$. Discard steps above $(1-a_0/4)X$.
+Put $M=2C$, $\zeta=\rho/64$ and
+\[
+        \delta=\min\{(B_*-B)/6,\zeta/6\},\qquad
+        0<\eta<\min\{a_0/16,\rho/(128M)\}.
+\]
+Take $H$ to be the largest power of two at most $\xi X/(1+\log X)^2$ for a sufficiently small fixed $\xi>0$.
+
+We need many of the steps to satisfy
+\begin{equation}\label{max}
+   \PP_a\{\max_{0\le i\le H}|S(a,d,i)|>\delta\sqrt d/2\}
+                             \le\eta
+\end{equation}
+in the cyclic convention. As in \cite[Section 15]{chords}, we can arrange this outside at most $\eta X$ of the remaining steps. Indeed take $Q=\lfloor X/2\rfloor$ and $d=Q+u-v$ for independent uniform integers $u,v\in[0,Q)$. Each retained candidate step has probability at least $c_1/X$. For $1\le h\le X$,
+\[
+ |\E_{a,u,v} x_a x_{a+hd}|=
+ Q^{-2}\left|\E_a
+    \left(\sum_{v<Q}x_{a+hv}\right)
+    \left(\sum_{u<Q}x_{a+hQ+hu}\right)\right|
+            \le 4C^2 h/Q^2.
+\]
+Thus $\E_{a,d}|S(a,d,t)|^2\ll_C t$ for $t\le X$ by expanding the square. Every prefix of $[0,H)$ splits into at most $1+\log_2 H$ aligned dyadic intervals. By Cauchy--Schwarz its squared sum is bounded by $1+\log_2 H$ times the sum of squared scores on all aligned dyadic intervals in $[0,H)$. Each size costs $O_C(H)$ in expectation, by conditional translation invariance in $a$. The total maximal estimate is therefore $O_C(H(1+\log H)^2)$. Markov's inequality gives the assertion by decreasing $\xi$.
+
+Discard also the exceptions of Lemma~\ref{packets} with $\alpha=a_0$, and lengths within $H$ of either cutoff for each step. There remain $\gg X^2$ pairs. Thus $\gg X$ lengths have $\gg X$ steps each. Fix such a length, keep one common direction $\sigma$ by pigeonholing, and call the resulting set of steps $G$. Neither $G$ nor $\sigma$ depends on the message or the offsets.
+
+Choose any offsets as in Theorem~\ref{main}. Put $T=\lceil A_0 X\rceil$ with $A_0>2CK/\min(B,\zeta)$. Call an origin reliable at $d$ if $a+b_d\ge Td$, $a+b_d+(l+H)d<N$ and both prefix maxima in \eqref{max}, based at $a+b_d$ and $a+b_d+ld$, respect the stated bound. The boundary losses are at most $\eta$ by increasing $L$, since $|b_d|\le X^2$. By \eqref{max} the total probability of unreliability is at most $3\eta$.
+
+Let $V_d=\sigma V_{d,b_d,l}$. Label the value at an origin by $+$ when reliable with $V_d>B_*$, by $-$ when reliable with $V_d<-2\zeta$, and by $*$ in every other case. Cyclic translation preserves the marginal law before imposing reliability. In particular the fraction of $+$ labels at each $d$ is at least $\rho-3\eta$.
+
+\section{Holding a message fixed}
+
+We give the selection argument for both claims together. Write $p_z=\PP(Z=z)$, ignoring values of probability zero, and
+\[
+           w_z(a)=N\PP(a\mid Z=z).
+\]
+Fix a small $\kappa>0$ with $\kappa\le\eta$, and choose a threshold $U\ge1$ such that
+$\PP(w_Z(a)>U)\le\kappa$. In the deterministic case take $U=m/\kappa$, since the discarded labels have probability less than $\kappa/m$. For the randomized case take $U=X^{1/4}$. Indeed
+\[
+       I(a;Z)=\sum_z p_z\E_a w_z(a)\log w_z(a)
+                   \ge \PP(w_Z(a)>U)\log U-1/e
+\]
+by $v\log v\ge-1/e$, so $I(a;Z)\le(\kappa/8)\log X$ suffices for large $X$. In both cases $\E_a$ here and below is uniform on the original $N$ sites.
+
+Draw $k$ independent steps from $G$, with replacement, where $k=\lfloor(\log(X/U))/(2\log 4)\rfloor$. We require $X/U$ at least a sufficiently large constant, possible by restricting the constant in $m\le cX$. Write $d_i$ for draw $i$.
+Given the other draws, partition the origins into at most $3^{k-1}$ cells $A$ according to their labels at those steps. For each $z,A$ define the nonnegative function
+\[
+               h_{z,A}(a)=\ind_A(a) w_z(a)\ind_{w_z(a)\le U}.
+\]
+Then $\sum_A\|h_{z,A}\|_2^2\le U$, and
+$\sum_{z,A}p_z h_{z,A}(a)\le1$ pointwise. Therefore
+\begin{equation}\label{cost}
+  \E_{d_i}\sum_{z,A}p_z|\E_a V_{d_i}h_{z,A}|
+      \le \eta+C_2\sqrt{3^{k-1}U/|G|}\le 2\eta .
+\end{equation}
+For the difference from $\sigma W_{d_i,b_{d_i},l}$, sum the errors first and use the pointwise inequality and the $L^2$ approximation, with no factor depending on $U$. For the approximant use Cauchy--Schwarz over the cells, Lemma~\ref{packets} and the bound on their squared norms. Since $|G|\gg X$, the last inequality follows by increasing the required lower bound on $X/U$.
+
+At fixed $i,z,A$ let $u,v$ be the masses of $+$ and $-$ at $d_i$ under the measure $h_{z,A}(a)/N$, let $e_0$ be the mass of unreliable sites and let $p$ be its total mass. Since $|V_{d_i}|\le M$ and $B_*>1$,
+\[
+         M\min(u,v)\ge
+              u-|\E_a V_{d_i}h_{z,A}|-M e_0-2\zeta p.
+\]
+Indeed the right side is at most $M v$ by integrating $V_{d_i}$, and at most $u$ trivially. Summing over $z,A$ with weights $p_z$ and averaging the draws, the right side is at least
+$\rho-3\eta-\kappa-2\eta-3M\eta-2\zeta\ge\rho/2$.
+
+For each message $z$ give a string in $\{+,-,*\}^k$ the mass of its origins under the trimmed law given $z$. Join two strings if they differ solely in one switch between $+$ and $-$. Give an edge the lesser mass at its endpoints. Summing the preceding estimate over $i$ counts these edges once for each $z$. For some fixed tuple of draws, the mean over messages of total edge mass is at least $\omega k$, where $\omega=\rho/(2M)$. Hence one fixed message has at least this much edge mass.
+
+Keep the strings at this message with mass at least $t$. The integral over $t>0$ of the number of induced edges equals the total edge mass. The integral of the vertex count is at most one. The part with $t<\omega 4^{-k}/4$ contributes at most $k3^k\omega 4^{-k}/4$ edges after integration. At some larger threshold the resulting nonempty family has at least $\omega k/2$ edges per vertex. Because edges preserve the set of star positions, we may fix that set without decreasing the ratio and erase the stars.
+
+For a binary family the number of edges per vertex is at most the maximum number of coordinates on which every pattern is attained \cite[Section 2]{intact}. This follows by induction using the union and intersection of the two sections in a coordinate. The intersection permits one fewer freely prescribed bit since the split bit can be appended, paying for the edges across the split. Hence at least $\omega k/2$ coordinates can be freely prescribed. They represent distinct steps since equal draws cannot have opposite labels. For each prescription a string of mass at least $\omega4^{-k}/4$ exists at our fixed message. Each origin contributes at most $U/N$ there, so we have at least
+\[
+                    \frac{\omega N}{4U4^k}
+                    \ge \frac{\omega N}{4X}
+\]
+distinct origins per prescription. This proves the required counts since $k\gg\log(2X/m)$ in the deterministic case and $k\gg\log X$ in the randomized case.
+
+\section{Returning along each row}
+
+Fix one such origin, prescription and step. In the notation of Theorem~\ref{main}, the two prefix bounds in the definition of reliability give
+\[
+ \varepsilon_d\sigma S(a+b_d+ud,d,l+v-u)>(B_d+5\delta)\sqrt d
+                                         \qquad(0\le u,v\le H).
+\]
+There is some $-T\le j<0$ with $Y_d(j)\le B_d\sqrt d$, since the absolute sum over these $T$ starts is at most $lC\sqrt d$ by summing the $l$ columns of step $d$ separately.
+
+We include the short last-crossing argument of \cite[Theorem 10]{chords}. Take a fixed $A$ with $T+H\le Ad$ and put
+$z_j=Y_d(j)-\delta(j+T)/(4A\sqrt d)$.
+For any $t\in[B_d\sqrt d,(B_d+\delta/2)\sqrt d]$ let $i_t$ be the last index in $[-T,H]$ with $z_{i_t}\le t$. Take $i$ minimizing $z$ strictly after $i_t$ through $H$. Then $t< z_i\le t+2$ by the single-step change, so $i<0$ and $B_d\sqrt d<Y_d(i)\le(B_d+\delta)\sqrt d$ for large $d$. The minimum property gives
+$Y_d(j)-Y_d(i)\ge\delta(j-i)/(4A\sqrt d)$ for $i<j\le H$. A strictly positive difference is at least two by parity. Thresholds spaced by three give distinct starts in their order, since the preceding minimum is below the next threshold. This proves the assertions.
+
+\begin{proof}[The common list of delays]
+Take $A_0$ large enough that $T-X\ge 4CKX/\min(B,\zeta)$. At any reliable origin, the mean of the signed scores in either direction at delays $X,\ldots,T$ is at most $\min(B,\zeta)\sqrt d/4$, by the same column sum estimate. Every score is at least $-C\sqrt d$. Thus at least a fixed fraction $\lambda>0$ of these delays has score at most $\min(B,\zeta)\sqrt d$ in the chosen direction. Sample a list of $r_0$ delays independently and uniformly. The probability of missing a suitable delay in either of the two directions is at most $2(1-\lambda)^{r_0}$. Take $r_0$ so large that this is less than $\eta^2/2$. Averaging over $d\in G$ and origins, some fixed list misses on at most that fraction of otherwise reliable pairs. Discard at most $\eta |G|/2$ steps to ensure failure fraction at most $\eta$ per remaining step.
+
+In the selection proof now label any such failure by a star as well. The change from $3\eta$ to $4\eta$ in the unreliability bound preserves the displayed edge lower bound, since $\eta<\rho/(128M)$ and $2\zeta=\rho/32$. All the other estimates hold upon decreasing the permitted constant in $m\le cX$ if necessary. For the selected delay $r$ the tilted score at $-r$ is below or equal to the first threshold, so the preceding last-crossing construction places all chain starts later. Pigeonholing the delays at each prescribed origin gives the final assertion.
+\end{proof}
+
+Even a large family of these chains does not allow their scores to be added along a single unchanged progression. The gain in each row uses the difference between its initial and terminal levels. Whether every signing has unbounded normalized discrepancy remains open.
+
+\paragraph{Verification.}
+The accompanying file \texttt{Fans.lean} checks selected finite inequalities for the frequency cut, the information and cell estimates, and the conversion of conditional mass to a count of origins. The spectral argument and the full proof are written mathematics.
+
+\begin{thebibliography}{9}
+\bibitem{chords} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-discrepancy/v7/Chords.pdf}{A lower bound for arithmetic progression discrepancy at large steps}, seventh edition.
+\bibitem{intact} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/checkpoints/Intact.pdf}{Prescribing the signs of many unaltered sums}.
+\end{thebibliography}
+\end{document}

@@ -318,9 +318,9 @@ class Edition:
                                   r'\subsection{Consequences of Theorem 1}')
                 tex = re.sub(r'\\\[(.*?)\\\]', self.rank_display, tex, flags=re.S)
                 tex = re.sub(r'\((R\d+)\)', r'\\hyperlink{eq-\1}{(\1)}', tex)
-                if self.source.parent.name in {'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39'}:
+                if self.source.parent.name in {'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40'}:
                     tex = re.sub(r'\(45\.([123])\)', r'\\hyperlink{eq-45-\1}{(45.\1)}', tex)
-                if self.source.parent.name in {'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39'}:
+                if self.source.parent.name in {'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40'}:
                     tex = re.sub(r'\(47\.([1-6])\)', r'\\hyperlink{eq-47-\1}{(47.\1)}', tex)
         elif self.slug == NIEUWLAND:
             tex = tex.replace(r'\maketitle', '').replace(r'\smallskip', '')
@@ -397,7 +397,7 @@ class Edition:
         tex = re.sub(r'\\(ref|eqref)\{([^}]+)\}',self.reference,tex)
         tex = re.sub(r'\\cite(?:\[([^\]]*)\])?\{([^}]+)\}',self.cite,tex)
         tex = re.sub(r'\{\\rm\s+([^{}]+)\}',r'{\\mathrm{\1}}',tex)
-        if self.slug == INTERPOLATION and self.source.parent.name in ('v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19', 'v20', 'v21', 'v22', 'v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39'):
+        if self.slug == INTERPOLATION and self.source.parent.name in ('v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19', 'v20', 'v21', 'v22', 'v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40'):
             # The extra TeX column spacing has no MathML equivalent here.
             tex = tex.replace(r'{c|rr@{\qquad}c|rr}', '{c|rrc|rr}')
         result = pandoc(macros+'\n\n'+tex)
@@ -451,12 +451,12 @@ class Edition:
             numbers = doc.xpath('.//div[@class="numbers"]/a/@id')
             ordinary = [f'eq-{i}' for i in range(1, equations+1)]
             ranks = [f'eq-R{i}' for i in range(1, tagged+1)]
-            if self.slug == INTERPOLATION and self.source.parent.name in ('v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19', 'v20', 'v21', 'v22', 'v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39'):
+            if self.slug == INTERPOLATION and self.source.parent.name in ('v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19', 'v20', 'v21', 'v22', 'v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40'):
                 # Section 7 resumes the ordinary numbering after (R1) to (R8).
-                path_tags = [f'eq-45-{i}' for i in range(1, 4)] if self.source.parent.name in {'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39'} else []
-                if self.source.parent.name in {'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39'}:
+                path_tags = [f'eq-45-{i}' for i in range(1, 4)] if self.source.parent.name in {'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40'} else []
+                if self.source.parent.name in {'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40'}:
                     path_tags.extend(f'eq-47-{i}' for i in range(1, 7))
-                extra = 2 if self.source.parent.name in {'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39'} else 0
+                extra = 2 if self.source.parent.name in {'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40'} else 0
                 if int(self.source.parent.name[1:]) >= 35:
                     extra += 5  # The rank profile and the two-dimensional normal comparison.
                 assert (equations, tagged) == (10 + extra, 8 + len(path_tags))

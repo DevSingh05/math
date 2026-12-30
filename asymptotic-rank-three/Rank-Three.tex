@@ -1,0 +1,1003 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Rt}{\widetilde{R}}
+\newcommand{\bR}{\underline{R}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\fS}{\mathfrak S}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Mult}{\mathrm{Mult}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sa}{\mathsf a}\newcommand{\sbb}{\mathsf b}\newcommand{\scc}{\mathsf c}\newcommand{\se}{\mathsf e}
+\newcommand{\sU}{\mathsf U}\newcommand{\sV}{\mathsf V}\newcommand{\sW}{\mathsf W'}
+\emergencystretch=2em
+
+\title[A chain inequality and the $3\times3\times3$ tensors of asymptotic rank three]{A chain inequality in the asymptotic spectrum of tensors,\\ upper triangular $2\times2$ matrices,\\ and the $3\times3\times3$ tensors of asymptotic rank three}
+\author{Dev Pratap Singh}
+\date{31 December 2026}
+
+\subjclass[2020]{15A69, 68Q17, 14N07}
+\keywords{asymptotic spectrum of tensors, asymptotic rank, matrix multiplication exponent, upper triangular matrices, border rank}
+
+\begin{document}
+\begin{abstract}
+We prove an inequality, valid at every point of Strassen's asymptotic spectrum over every field, for
+sums of four tensor blocks whose pattern of shared legs is a path with three different shared legs,
+or a star (more generally, for block patterns satisfying two combinatorial hypotheses); it extends
+the superadditivity of spectral points on partial direct sums and its proof uses only that lemma. Consequences: the
+structure tensor $U_2$ of the algebra of upper triangular $2\times2$ matrices satisfies
+$\Rt(U_2)\ge(2+2^{3/\omega})^{\omega/3}$, which is $3.0998\ldots$ when $\omega\ge 9/4$; the tensor
+$e_{000}+e_{111}+e_{222}+e_{012}$ has asymptotic rank at least $3.1497$ when $\omega\ge9/4$; and,
+when $\omega\ge 9/4$, a complex $3\times3\times3$ tensor has asymptotic rank at most three if and only
+if its border rank is at most three, every other such tensor having asymptotic rank at least
+$3.0998$. We take the announced value $\omega=9/4$ as an input and state for each result the
+inequality on $\omega$ that it uses.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+\subsection{Setting}
+Let $F$ be a field. All tensors are three-way tensors $T\in V_1\otimes V_2\otimes V_3$ over $F$ with
+finite-dimensional $V_i$ (the \emph{legs}). Tensor rank is $R$, border rank is $\bR$, and
+$\Rt(T)=\lim_n R(T^{\otimes n})^{1/n}$ is the asymptotic rank. The exponent of matrix multiplication
+over $F$ is $\omega=\omega_F$, so that $\Rt(\langle n,n,n\rangle)=n^{\omega}$. Strassen's asymptotic
+rank conjecture \cite{Str94} (in its extended form, see \cite[Problem~15.5]{BCS}) asserts
+$\Rt(T)=n$ for every concise $T\in (F^n)^{\otimes3}$; it implies $\omega=2$. The preprints \cite{O1} and \cite{ABZ} prove $\omega_F\le 9/4$ (the latter over every field), and
+\cite{O2} announces the matching lower bound $\omega_F\ge9/4$ over every field. We do not re-examine
+those proofs. Each statement below says which inequality on $\omega$ it uses; statements that mention
+no hypothesis on $\omega$ are unconditional.
+
+\emph{What the results rest on.} Every result uses \cite[Lemma~4.6]{ABZ}, from a preprint that has not
+yet been refereed. Every numerical bound above $3$, and Theorem~\ref{thm:333}, use the lower bound
+$\omega\ge9/4$ (or $\omega>2.1507$), which is claimed only in \cite{O2}. Theorem~\ref{thm:333} also
+uses our own preprint \cite{S2} (its Lemma~5.1 and Proposition~7.1) and the orbit classification of
+\cite{N,DGM}.
+
+\subsection{Results}
+Let $U_2$ be the structure tensor of the algebra of upper triangular $2\times 2$ matrices. In the
+basis $e_{11},e_{12},e_{22}$ on the two inputs and the dual basis on the output, writing
+$(x_1,x_2,x_3)$, $(y_1,y_2,y_3)$, $(z_1,z_2,z_3)$ for these bases,
+\begin{equation}\label{eq:U2}
+ U_2=x_1y_1z_1+x_1y_2z_2+x_2y_3z_2+x_3y_3z_3 .
+\end{equation}
+It is a concise $3\times3\times3$ tensor with four terms; over $\C$ it has border rank four and is
+the nilpotent form $002+020+101+210$ of Nurmiev's classification up to permutations of legs and
+labels. Its $n$th tensor power is the multiplication tensor of the incidence algebra of the Boolean
+lattice of subsets of an $n$-set. That the asymptotic rank conjecture already fails in the format
+$3\times3\times3$ once $\omega\ge 9/4$ is known \cite{T,Wang} (Section~\ref{sec:related}); the
+results below concern which tensors of this format violate it, and by how much.
+
+\begin{theorem}\label{thm:U2}
+Over every field $F$, with $\omega=\omega_F$,
+\[
+ \bigl(2+2^{3/\omega}\bigr)^{\omega/3}\ \le\ \Rt(U_2)\ \le\ 2+2^{(\omega-1)/2}.
+\]
+In particular, if $\omega\ge 9/4$ then $\Rt(U_2)\ge(2+2^{4/3})^{3/4}=3.09986\ldots>3$, and if
+$\omega\le 9/4$ then $\Rt(U_2)\le 2+2^{5/8}=3.5422\ldots$ The lower bound exceeds $3$ exactly when
+$\omega>\omega_0$, where $\omega_0=2.15060\ldots$ is the root of
+$(2+2^{3/\omega})^{\omega/3}=3$. Moreover every $\phi$ in the asymptotic spectrum satisfies
+$\log_2\phi(U_2)\ge \tfrac12\bigl(1+\log_2\phi(\langle 2,2,2\rangle)\bigr)$.
+\end{theorem}
+
+The last assertion says that the rate of conversion of $U_2$ into square matrix multiplication (in
+the sense of \cite{S2}) is at least $\tfrac12+\tfrac1{2\omega}$, which is at least $13/18$ if $\omega\le 9/4$;
+the earlier bound was $2/3$, and the upper bound $3/4$ over $\C$ is in \cite{S2}.
+
+\begin{theorem}\label{thm:star}
+Let $M=e_{000}+e_{111}+e_{222}+e_{012}$ over a field $F$. If $\omega_F\ge 9/4$ then
+$\Rt(M)>3.1497$. Unconditionally $\Rt(M)\le 2+2^{\omega_F/3}$. If $\omega_F\le 9/4$ then every
+spectral point satisfies $\log_2\phi(M)\ge 0.7356\,\log_2\phi(\langle2,2,2\rangle)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:333}
+Let $\omega=\omega_{\C}$ and assume $\omega>\omega_0=2.15060\ldots$, the constant of
+Theorem~\ref{thm:U2}. Let $T\in\C^3\otimes\C^3\otimes\C^3$.
+\begin{enumerate}
+\item If $\bR(T)\le 3$ then $\Rt(T)\le 3$.
+\item If $\bR(T)\ge 4$ then $\Rt(T)\ge\min\bigl\{(2+2^{3/\omega})^{\omega/3},\ \mu(\omega),\
+3\cdot2^{(\omega-2)/3}\bigr\}>3$, where $\mu(\omega)>3$ is the bound for the tensor $M$ of
+Theorem~\ref{thm:star} given by \eqref{eq:rankbound}.
+\end{enumerate}
+Consequently a concise $3\times 3\times 3$ tensor satisfies $\Rt(T)=3$ if and only if $\bR(T)=3$, and
+the set $\{T:\Rt(T)\le 3\}$ is the third secant variety of the Segre variety.
+\end{theorem}
+\begin{corollary}\label{cor:gap}
+If $\omega_{\C}\ge 9/4$, every $T\in\C^3\otimes\C^3\otimes\C^3$ with $\bR(T)\ge4$ has
+$\Rt(T)\ge(2+2^{4/3})^{3/4}>3.0998$; no tensor of this format has asymptotic rank in the interval
+$(3,\,3.0998)$.
+\end{corollary}
+
+Part (1) is trivial; part (2) is the content. Up to permutations of the legs, the concise orbits of
+border rank three are those of $\langle 3\rangle$, $\langle1\rangle\oplus W$, the multiplication of
+$\C[x]/(x^3)$ and the multiplication of $\C[x,y]/(x,y)^2$ \cite{BL}.
+
+All three theorems follow from one inequality. A \emph{letter structure} is a finite set $\Lambda$
+with three partitions $\pi_1,\pi_2,\pi_3$; a tensor has this structure if it is a sum of blocks
+$\cT_\ell$, $\ell\in\Lambda$, where leg $i$ is a direct sum of \emph{sectors} indexed by the blocks of
+$\pi_i$ and $\cT_\ell$ lies in the sectors containing $\ell$ (Definition~\ref{def:structure}). For a
+spectral point $\phi$ let $p_i=\log_2\phi(\langle\text{rank-two pairing on the two legs other than
+}i\rangle)$ and put $\theta_i=1-p_i$, $\theta_0=p_1+p_2+p_3-2$.
+
+\begin{theorem}[Chain and star inequality]\label{thm:main-intro}
+Let $\fS$ be the chain $\Lambda=\{0,1,2,3\}$, $\pi_1=\{01|2|3\}$, $\pi_2=\{0|1|23\}$,
+$\pi_3=\{0|12|3\}$, or the star $\Lambda=\{\sa,\sbb,\scc,\se\}$, $\pi_1=\{\sa\se|\sbb|\scc\}$,
+$\pi_2=\{\sbb\se|\sa|\scc\}$, $\pi_3=\{\scc\se|\sa|\sbb\}$, or the restriction of one of them to a
+subset of letters. For every field $F$,
+every spectral point $\phi$, every tensor $\cT=\sum_\ell\cT_\ell$ with structure $\fS$ and every
+probability vector $c$ on $\Lambda$ supported on the nonzero blocks,
+\begin{equation}\label{eq:main}
+ \log_2\phi(\cT)\ \ge\ \sum_{\ell}c_\ell\log_2\phi(\cT_\ell)
+ +\theta_1H_1(c)+\theta_2H_2(c)+\theta_3H_3(c)+\theta_0H(c),
+\end{equation}
+where $H$ is Shannon entropy in bits, $H_i(c)$ is the entropy of the image of $c$ under
+$\Lambda\to\pi_i$, and terms with $c_\ell=0$ are omitted from the sum.
+\end{theorem}
+
+Theorem~\ref{thm:main} below is the general statement, for every letter structure satisfying two
+combinatorial hypotheses. For letters sharing one sector at a single leg \eqref{eq:main} is the weighted form of
+superadditivity on partial direct sums \cite[Lemma~4.6]{ABZ}. When $p_1+p_2+p_3=2$ the right side has
+the shape of a support functional, $\sum_i\theta_iH_i$. The new term is $\theta_0H(c)$: the entire
+letter entropy is paid at the rate $p_1+p_2+p_3-2$, which is $\omega-2$ at a point maximising
+$\phi(\langle 2,2,2\rangle)$.
+
+\subsection{Method}
+The proof of \eqref{eq:main} is a comparison argument of the kind used in \cite[Section ``Arithmetic-progression
+restrictions and differential comparison'']{O0} for a different class of tensors. One
+considers the worst defect $b$ of the claimed inequality over the whole class of tensors with the
+given structure; splits off one tensor factor of a type class of $\cT^{\otimes n}$, which is again a
+tensor of the class; and compares the entropy lost by revealing the letters one at a time with the
+entropy gained when the vector of letter counts is separated. Both are multiples of
+$\tfrac12\log_2 n$, and the hypotheses say that the coefficients agree. In \cite{O0} the count vector
+is separated by Coppersmith--Winograd hashing. Here every count is visible to two legs, and the
+separation needs only \cite[Lemma~4.6]{ABZ}.
+
+\subsection{Related work and what is new}\label{sec:related}
+\emph{Upper triangular matrices.} The manuscript \cite{INC} proves, assuming the rectangular
+matrix-multiplication exponents, $3\le\Rt_F(U_2)<3.4982$ and lists as its first open question
+``Determine whether the unrestricted asymptotic rank of $M_1$ exceeds three'' (there $M_1=U_2$). A
+working draft \cite{AC} dated 28 December 2026, marked by its author as open for review, states
+that the incidence algebra of a finite poset has asymptotic rank equal to its dimension only for
+antichains, and for the two-element chain gives $\Rt(U_2)\ge 3\cdot2^{(2-x)^2/12}=3.0679\ldots$
+with $x=\tfrac32\log_23-1$; it assumes the full rectangular exponent formula and uses a refinement of
+the shared-leg separation of \cite{Lu}. So the strict inequality $\Rt(U_2)>3$ was claimed before this
+paper. Theorem~\ref{thm:U2} differs in the constant ($3.0998$), in the hypothesis (only
+$\omega\ge 9/4$, with a closed form in $\omega$), in the pointwise statement at every spectral
+point, and in the method. We have not checked the argument of \cite{AC}. The two decompositions of $U_2$ that give
+$\phi(U_2)\le\min\{2^{p_1}+2^{p_2},\,2+2^{p_3}\}$, used in our proof of the upper bound of
+Theorem~\ref{thm:U2}, are those of \cite{INC} (its threshold compiler with $k=1$); our bound
+$2+2^{5/8}=3.5422\ldots$ uses only $\omega\le9/4$ and is weaker than the $3.4982$ of \cite{INC}, which
+uses the rectangular exponents. Together with \cite{INC}, $3.0998<\Rt(U_2)<3.4982$ under the
+hypotheses of \cite{INC}. In particular, when $\omega\ge9/4$ the tensor rank of multiplication in the
+incidence algebra of the Boolean lattice $B_n$, an algebra of dimension $N=3^n$, is at least
+$(2+2^{4/3})^{3n/4}>3.09986^{\,n}>N^{1.0298}$.
+
+\emph{Small tensors.} That the small Coppersmith--Winograd tensor $cw_2$, a $3\times3\times3$
+tensor, has $\Rt(cw_2)^3\ge\tfrac{27}{4}2^{\omega}$, hence $\Rt(cw_2)>3.178$ when $\omega\ge 9/4$, is
+the classical laser bound \cite{CW}; it is recorded after the announcement of $\omega=9/4$ in
+\cite[Remark~7.2; Remark~7.3 in the later versions]{T} and in \cite{Weisz}. Wang \cite{Wang} proves
+the bound $3\cdot2^{1/12}=3.178\ldots$ for the whole family obtained by gluing three arbitrary
+invertible pairings along the support of $W$ (the class of our Lemma~\ref{lem:six}), in particular
+for the alternating tensor of the $3\times3$ determinant (our stratum S4), and states that this
+refutes the asymptotic rank conjecture in the format $3\times3\times3$. So the failure of the
+conjecture in this format is not new here. Our earlier paper \cite{S2} bounds
+the matrix-multiplication rate on each of 31 strata covering the concise $3\times3\times3$ tensors
+and determines their border ranks; it has no classification by asymptotic rank. The universal bound
+$\Rt(T)\le 3^{2/\sqrt3}<3.556$ for all $3\times3\times3$ tensors is in \cite{ACMV}.
+
+\emph{Gaps.} By \cite{CHNVZ} the sublevel sets $\{\Rt\le t\}$ are Zariski closed and the set of
+asymptotic ranks of tensors of a fixed format is well ordered; so once one tensor exceeds $3$ there
+is a least value above $3$, with no information on its size. Theorem~\ref{thm:333} identifies the
+sublevel set at $3$ and gives an explicit lower bound for the gap. Explicit gaps were known for the
+asymptotic subrank \cite{GZ}.
+
+\emph{Superadditivity.} The case of any number of blocks sharing one leg is
+\cite[Corollary~3.2]{O1}, \cite[Lemma~4.6]{ABZ} and \cite{Li} for spectral points, and
+\cite[Lemmas~4.10 and~4.12]{DLSW} for the symmetrised value. Applied to \eqref{eq:U2}, which is a partial direct sum of two
+rank-two pairings, it gives $\phi(U_2)\ge(2^{p_1/p_3}+2^{p_2/p_3})^{p_3}$. On the set of price vectors permitted by the
+rectangular matrix-multiplication exponents this quantity does not exceed $3$ in a numerical scan (it
+equals $3$ at a flattening rank), so we do not see how to obtain $\Rt(U_2)>3$ from the one-shared-leg lemma
+alone.
+
+\emph{New here:} Theorem~\ref{thm:main} and its instances for the chain and the star; the lower
+bounds of Theorems~\ref{thm:U2} and \ref{thm:star}; the classification of Theorem~\ref{thm:333} and
+the gap of Corollary~\ref{cor:gap},
+including an explicit degeneration of every generic semisimple $3\times3\times3$ tensor to $U_2$
+(Lemma~\ref{lem:S1}).
+
+\section{Preliminaries}\label{sec:prelim}
+\subsection{The asymptotic spectrum}
+We use the conventions of \cite{ABZ}. A \emph{spectral point} over $F$ is a map $\phi$ from tensors
+over $F$ to $\mathbb R_{\ge0}$ that is additive under direct sum, multiplicative under tensor
+product, monotone under restriction, and satisfies $\phi(\langle 1\rangle)=1$; $\Delta_F$ is the set
+of spectral points \cite[Definition~4.1]{ABZ}. Here $\langle n\rangle$ is the unit tensor and
+$\langle n_1,n_2,n_3\rangle=\sum E_{ij}\otimes E_{jk}\otimes E_{ki}$. We write $T\unrhd S$ when $S$ is
+a degeneration of $T$. We use the following facts.
+\begin{enumerate}
+\item[(S1)] $\phi$ is monotone under degeneration; $\phi(\langle n\rangle)=n$; $\phi(T)\ge1$ for
+$T\ne0$; and $\phi\circ\pi\in\Delta_F$ for every permutation $\pi$ of the legs
+\cite[Lemma~4.3(i),(ii),(iii),(v)]{ABZ}.
+\item[(S2)] $\phi(T)\le\Rt(T)$ for every tensor $T$. (For all $n$,
+$\phi(T)^n=\phi(T^{\otimes n})\le\phi(\langle R(T^{\otimes n})\rangle)=R(T^{\otimes n})$.)
+\item[(S3)] $\max_{\phi\in\Delta_F}\log_2\phi(\langle 2,2,2\rangle)=\omega_F$
+\cite[Theorem~4.2]{ABZ}, a theorem of Strassen \cite{Str88}.
+\item[(S4)] $\phi(S+T)\le\phi(S)+\phi(T)$ for tensors in the same space, since $S+T$ is a restriction
+of $S\oplus T$.
+\end{enumerate}
+For $i\in\{1,2,3\}$ and $n\ge1$ let $B_i(n)$ be the tensor with a fixed vector on leg $i$ and a
+nondegenerate pairing of rank $n$ on the other two legs; thus $B_1(n)\cong\langle1,1,n\rangle$. For
+$\phi\in\Delta_F$ put
+\[
+ p_i=p_i(\phi)=\log_2\phi(B_i(2)),\qquad s=p_1+p_2+p_3,\qquad \theta_i=1-p_i,\qquad\theta_0=s-2 .
+\]
+Then $0\le p_i\le 1$, $\phi(B_i(n))=n^{p_i}$ and $\phi(\langle n,n,n\rangle)=n^{s}$
+\cite[Lemma~4.3(iv)]{ABZ}; so $s\le\omega_F$ and $\theta_0+\theta_1+\theta_2+\theta_3=1$. We write
+$P(T)=\log_2\phi(T)$ for $T\neq 0$ when $\phi$ is fixed. All logarithms are to base two, $H$ is
+Shannon entropy in bits and $h(t)=H(t,1-t)$.
+
+\subsection{Superadditivity on partial direct sums}
+A \emph{partial direct sum} with shared first leg is a sum $T_1+\dots+T_m$ of tensors
+$T_\ell\in U\otimes V_\ell\otimes W_\ell$ formed in $U\otimes(\bigoplus_\ell V_\ell)\otimes(\bigoplus_\ell
+W_\ell)$; it is denoted $T_1\oplus_1\dots\oplus_1T_m$ in \cite{ABZ}.
+
+\begin{lemma}[{\cite[Lemma~4.6]{ABZ}}, quoted]\label{lem:ABZ}
+Let $\phi\in\Delta_F$, and suppose that $p:=\log\phi(\langle1,1,2\rangle)$ is positive. Let $m\ge1$ be
+an integer. For $\ell\in[m]$, let $T_\ell\in U\otimes V_\ell\otimes W_\ell$ be tensors over $F$. Then
+\[
+ \phi(T_1\oplus_1\cdots\oplus_1T_m)^{1/p}\ \ge\ \phi(T_1)^{1/p}+\cdots+\phi(T_m)^{1/p}.
+\]
+\end{lemma}
+In our notation $\langle1,1,2\rangle=B_1(2)$ and $p=p_1$: the exponent is the price of the pairing on
+the two legs \emph{in which the summands are independent}.
+
+\begin{lemma}[Weighted partial sums]\label{lem:P}
+Let $\phi\in\Delta_F$, let $Y=\sum_{v\in\mathcal V}Y_v$ be a finite sum of nonzero tensors in
+$V_1\otimes V_2\otimes V_3$, and let $q$ be a probability vector on $\mathcal V$.
+\begin{enumerate}
+\item[(a)] Let $\{i,j,k\}=\{1,2,3\}$. Suppose there are subspaces $V_j^{(v)}\subseteq V_j$ and
+$V_k^{(v)}\subseteq V_k$, each family independent (its sum is direct), with
+$Y_v\in V_i\otimes V_j^{(v)}\otimes V_k^{(v)}$ (legs in their natural order). Then
+$P(Y)\ge\sum_vq_vP(Y_v)+p_i\,H(q)$.
+\item[(b)] If the $Y_v$ lie in independent subspaces at all three legs, then
+$P(Y)\ge\sum_vq_vP(Y_v)+H(q)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $\pi$ be a permutation of the legs carrying leg $i$ to the first position. By (S1),
+$\phi'\colon T\mapsto\phi(\pi^{-1}\cdot T)$ is a spectral point; it satisfies $\phi'(\pi\cdot T)=\phi(T)$,
+and $\log\phi'(\langle1,1,2\rangle)=\log\phi(B_i(2))=p_i$ because $\pi^{-1}$ carries the first leg,
+which holds the fixed vector of $\langle1,1,2\rangle$, to leg $i$ and the pairing to legs $j,k$. The tensor $\pi\cdot Y$ is the partial
+direct sum, with shared first leg $U=V_i$, of the tensors $\pi\cdot Y_v\in
+U\otimes V_j^{(v)}\otimes V_k^{(v)}$ (replace $V_j,V_k$ by the direct sums of the given subspaces; this
+changes neither $Y$ nor the $Y_v$). If $p_i>0$, Lemma~\ref{lem:ABZ} gives
+$\phi(Y)^{1/p_i}\ge\sum_v\phi(Y_v)^{1/p_i}$. Writing the right side as
+$\sum_{v:q_v>0}q_v\cdot\phi(Y_v)^{1/p_i}/q_v$ plus nonnegative terms and using concavity of the
+logarithm,
+\[
+ \tfrac1{p_i}P(Y)\ \ge\ \sum_{v}q_v\bigl(\tfrac1{p_i}P(Y_v)-\log q_v\bigr)
+ =\tfrac1{p_i}\sum_vq_vP(Y_v)+H(q).
+\]
+If $p_i=0$, the projection of $V_j$ onto $V_j^{(v)}$ along the other summands (and along a complement
+of their sum) sends $Y$ to $Y_v$, so $P(Y)\ge P(Y_v)$ for every $v$, hence
+$P(Y)\ge\sum_vq_vP(Y_v)$, which is the claim.
+
+(b) Now $Y\cong\bigoplus_vY_v$, so $\phi(Y)=\sum_v\phi(Y_v)$ and the same use of concavity gives the
+claim.
+\end{proof}
+
+\subsection{Two lemmas on multinomial counts}
+For a probability vector $c$ on a finite set $\Lambda$ let $X_k\sim\Mult(k,c)$ denote the vector of
+letter counts of $k$ independent letters of law $c$. For a partition $\rho$ of $\Lambda$ write
+$\rho(x)$ for the vector of block sums of $x\in\mathbb R^\Lambda$, and $H_\rho(c)=H(\rho(c))$. For a
+continuous function $f$ on the simplex of probability vectors define
+\[
+ D_nf(c)=n f(c)-\sum_{k=1}^n\E\,f(X_k/k).
+\]
+\begin{lemma}\label{lem:D}
+For every partition $\rho$ of $\Lambda$, every $c$ and every $n\ge1$,
+$D_nH_\rho(c)=H(\rho(X_n))$, the entropy of the random vector $\rho(X_n)$.
+\end{lemma}
+\begin{proof}
+It suffices to treat the discrete partition, because $\rho(X_k)\sim\Mult(k,\rho(c))$. Let
+$w=(w_1,\dots,w_n)$ be i.i.d.\ letters of law $c$ and let $X^{(k)}$ be the count vector of
+$(w_{n-k+1},\dots,w_n)$, so $X^{(k)}\sim\Mult(k,c)$ and $X^{(n)}=X_n$. Since $X^{(n)}$ is a function
+of $w$, $nH(c)=H(w)=H(X^{(n)})+H(w\mid X^{(n)})$. By the chain rule
+$H(w\mid X^{(n)})=\sum_{t=1}^{n}H(w_t\mid X^{(n)},w_1,\dots,w_{t-1})$. Given $X^{(n)}$ and
+$w_1,\dots,w_{t-1}$, the count vector $X^{(n-t+1)}$ of the remaining letters is determined, and by
+exchangeability the conditional law of $w_t$ given $(X^{(n)},w_1,\dots,w_{t-1})$ is
+$X^{(n-t+1)}/(n-t+1)$: all arrangements of the remaining letters with the given counts are equally
+likely. Hence $H(w_t\mid X^{(n)},w_{<t})=\E\,H\bigl(X^{(k)}/k\bigr)$ with $k=n-t+1$, and summing over
+$t$ gives $nH(c)-H(X_n)=\sum_{k=1}^n\E H(X_k/k)$.
+\end{proof}
+
+\begin{lemma}\label{lem:E}
+Let $q$ be a probability vector with $m'\ge1$ entries, all positive, and $Z\sim\Mult(n,q)$. Put
+$L_n=\tfrac12\log_2n$. Then for all $n\ge 1$,
+\[
+ (m'-1)L_n-C_1(q)\ \le\ H(Z)\ \le\ (m'-1)L_n+C_2 ,
+\]
+where $C_2=\tfrac{m'-1}2\log_2\frac{2\pi e}{3}$ and
+\[
+ C_1(q)=\sum_{j<m'}\Bigl(\tfrac12\log_2\tfrac{2}{q_{m'}}+\delta_j+\tfrac{2}{e\ln2\,\cdot\,q_{m'}}\Bigr),\quad
+ \delta_j=\log_2\frac{0.63}{\sqrt{\beta_j(1-\beta_j)}}>0,\quad \beta_j=\frac{q_j}{q_j+\dots+q_{m'}} .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Upper bound.} $Z$ is determined by $Z_1,\dots,Z_{m'-1}$, so $H(Z)\le\sum_{j<m'}H(Z_j)$. If $Y$
+is an integer-valued random variable with finite variance and $U$ is uniform on $[0,1)$ and
+independent of $Y$, then $Y+U$ has density $t\mapsto\Pr[Y=\lfloor t\rfloor]$, differential entropy
+$H(Y)$ and variance $\operatorname{Var}Y+\tfrac1{12}$; since the Gaussian maximises differential
+entropy at given variance \cite[Theorem~8.6.5]{CT},
+$H(Y)\le\tfrac12\log_2\bigl(2\pi e(\operatorname{Var}Y+\tfrac1{12})\bigr)$. Here
+$\operatorname{Var}Z_j=nq_j(1-q_j)\le n/4$ and $n/4+1/12\le n/3$.
+
+\emph{Lower bound.} First, for $S\sim\mathrm{Bin}(N,\beta)$ with $N\ge1$ and $0<\beta<1$,
+\begin{equation}\label{eq:binmax}
+ \max_k\Pr[S=k]\le\frac{\sqrt{\pi}}{2\sqrt2}\cdot\frac{1}{\sqrt{N\beta(1-\beta)}}
+ <\frac{0.63}{\sqrt{N\beta(1-\beta)}} .
+\end{equation}
+Indeed, with $\psi$ the characteristic function of $S$,
+$\Pr[S=k]=\frac1{2\pi}\int_{-\pi}^{\pi}\psi(t)e^{-ikt}\,dt\le\frac1{2\pi}\int_{-\pi}^{\pi}|\psi(t)|\,dt$,
+$|\psi(t)|^2=\bigl(1-2\beta(1-\beta)(1-\cos t)\bigr)^N\le\exp\bigl(-2N\beta(1-\beta)(1-\cos t)\bigr)$,
+and $1-\cos t\ge 2t^2/\pi^2$ on $[-\pi,\pi]$, so
+$\int|\psi|\le\int_{\mathbb R}\exp(-2N\beta(1-\beta)t^2/\pi^2)\,dt=\pi^{3/2}/\sqrt{2N\beta(1-\beta)}$.
+Since $H(S)\ge-\log_2\max_k\Pr[S=k]$ and $H(S)\ge0$, for every $N\ge0$
+\begin{equation}\label{eq:binent}
+ H(S)\ \ge\ \bigl(\tfrac12\log_2N-\log_2\tfrac{0.63}{\sqrt{\beta(1-\beta)}}\bigr)_+\quad(N\ge1),\qquad H(S)\ge0\quad(N=0).
+\end{equation}
+By the chain rule $H(Z)=\sum_{j<m'}H(Z_j\mid Z_1,\dots,Z_{j-1})$, and given $Z_1,\dots,Z_{j-1}$ the
+variable $Z_j$ is binomial with parameters $N_j=n-Z_1-\dots-Z_{j-1}$ and $\beta_j$. Let
+$\mathcal E_j=\{N_j\ge nq_{m'}/2\}$. Since $N_j\ge Z_{m'}$ and $Z_{m'}\sim\mathrm{Bin}(n,q_{m'})$,
+Chebyshev's inequality gives $\Pr[\mathcal E_j^{\,c}]\le\Pr[Z_{m'}<nq_{m'}/2]\le 4/(nq_{m'})=:\eta$.
+On $\mathcal E_j$ (where $N_j\ge1$ unless $n=0$) the bound \eqref{eq:binent} is at least
+$(L_n-a_j)_+$ with $a_j=\tfrac12\log_2\tfrac{2}{q_{m'}}+\delta_j\ge0$. Hence
+\[
+ H(Z_j\mid Z_{<j})\ \ge\ (1-\eta)_+\,(L_n-a_j)_+\ \ge\ L_n-a_j-\eta L_n ,
+\]
+where the last inequality is checked in the four cases given by the signs of $1-\eta$ and $L_n-a_j$,
+using $0\le L_n-a_j\le L_n$ in the case where both are nonnegative. Finally
+$\eta L_n=\frac{2\log_2n}{nq_{m'}}\le\frac{2}{e\ln2\cdot q_{m'}}$ because $\ln n/n\le1/e$. Summing over
+$j<m'$ gives the lower bound.
+\end{proof}
+The only consequence used below is: \emph{for fixed $q$ with all entries positive,
+$H(Z)=(m'-1)L_n+O(1)$ as $n\to\infty$}, with an $O(1)$ depending on $q$. The explicit constants are
+not needed.
+
+\section{The inequality}\label{sec:ineq}
+\begin{definition}\label{def:structure}
+A \emph{letter structure} $\fS=(\Lambda;\pi_1,\pi_2,\pi_3)$ is a finite set $\Lambda$ with three
+partitions; $\pi_i(\ell)$ is the block of $\pi_i$ containing $\ell$, and $m=|\Lambda|$, $m_i=|\pi_i|$.
+An \emph{$\fS$-tensor} over $F$ consists of spaces $V_i=\bigoplus_{B\in\pi_i}V_{i,B}$ $(i=1,2,3)$ and
+tensors $\cT_\ell\in V_{1,\pi_1(\ell)}\otimes V_{2,\pi_2(\ell)}\otimes V_{3,\pi_3(\ell)}$, $\ell\in\Lambda$
+(possibly zero); we write $\cT=\sum_\ell\cT_\ell$ and call the $\cT_\ell$ its blocks. For
+$I\subseteq\Lambda$ the \emph{face} $\fS|_I$ is $I$ with the restricted partitions, and
+$\cT_I=\sum_{\ell\in I}\cT_\ell$ is an $\fS|_I$-tensor. A set $S\subseteq\Lambda$ is \emph{visible at
+$i$} if it is a union of blocks of $\pi_i$.
+\end{definition}
+We consider two hypotheses on $\fS$.
+\begin{enumerate}
+\item[(H1)] For every nonempty $I\subseteq\Lambda$ there are integers $w_i(B)$ ($i=1,2,3$,
+$B\in\pi_i$) with $\sum_iw_i(\pi_i(\ell))=0$ for $\ell\in I$ and $\ge1$ for $\ell\notin I$.
+\item[(H2)] For every $I\subseteq\Lambda$ with $|I|\ge2$ there are sets $S_1,\dots,S_{|I|-1}\subseteq I$
+such that, for the face $\fS|_I$: (a) each $S_t$ is visible at two or at three legs; (b) for each $t$
+the partition $\rho_t$ of $I$ generated by $S_1,\dots,S_t$ has exactly $t+1$ blocks; (c) for each leg
+$i$, exactly $m_i(I)-1$ of the sets are visible at $i$, where $m_i(I)$ is the number of blocks of
+$\pi_i|_I$.
+\end{enumerate}
+Both hypotheses pass to faces: for (H2) this is built in, and weights for $I\subseteq J$ in $\fS$
+restrict to weights in $\fS|_J$.
+
+\begin{lemma}\label{lem:basic}
+Assume (H1) and (H2). Let $\cT$ be an $\fS$-tensor.
+\begin{enumerate}
+\item[(i)] For every nonempty $I$, $\cT\unrhd\cT_I$; hence $\phi(\cT)\ge\phi(\cT_I)$ for every
+$\phi\in\Delta_F$.
+\item[(ii)] Two distinct letters lie in different sectors at two legs at least.
+\item[(iii)] In (H2), $(1,\mathbf 1_{S_1},\dots,\mathbf 1_{S_t})$ is a basis of the space of
+$\rho_t$-measurable functions on $I$. Hence for a count vector $x\in\mathbb N^I$ the numbers
+$\nu_s(x)=\sum_{\ell\in S_s}x_\ell$ $(s\le t)$ together with $|x|$ determine $\rho_t(x)$ and conversely,
+by an invertible affine map; and $\rho_{|I|-1}$ is the discrete partition.
+\item[(iv)] In (H2), the number $r_i$ of sets $S_t$ not visible at leg $i$ equals $|I|-m_i(I)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Let $g_t$ act on $V_{i,B}$ by the scalar $t^{w_i(B)}$, with the weights of (H1) for $I$. Then
+$g_t\cT=\cT_I+\sum_{\ell\notin I}t^{\,w(\ell)}\cT_\ell$ with all $w(\ell)\ge1$, a degeneration; apply
+(S1). (ii) Apply (H2) to $I=\{\ell,\ell'\}$: the only candidates for $S_1$ are $\{\ell\}$ and
+$\{\ell'\}$, and visibility at leg $i$ means that $\ell,\ell'$ are in different blocks of $\pi_i$.
+(iii) Each $S_s$ is a union of blocks of $\rho_t$ for $s\le t$, so the $t+1$ functions lie in the
+$(t+1)$-dimensional space of $\rho_t$-measurable functions. By (b), $S_t$ is not a union of blocks of
+$\rho_{t-1}$, so $\mathbf 1_{S_t}$ is not $\rho_{t-1}$-measurable; by induction the functions are
+linearly independent. The count of a block of $\rho_t$ is the pairing of its indicator with $x$.
+(iv) Each set is visible at two or three legs, so it is counted in $r_i$ for at most one $i$, and by
+(c) $r_i=(|I|-1)-(m_i(I)-1)$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $\fS$ be a letter structure satisfying (H1) and (H2). Let $F$ be a field, $\phi\in\Delta_F$,
+$\cT$ an $\fS$-tensor over $F$ and $c$ a probability vector on $\Lambda$ with $c_\ell=0$ whenever
+$\cT_\ell=0$. Then, with the convention that terms with $c_\ell=0$ are omitted from the sum (so that
+$P(\cT_\ell)$ is only used for $\cT_\ell\neq0$),
+\[
+ P(\cT)\ \ge\ \sum_{\ell}c_\ell P(\cT_\ell)+G(c),\qquad
+ G(c)=\theta_1H_{\pi_1}(c)+\theta_2H_{\pi_2}(c)+\theta_3H_{\pi_3}(c)+\theta_0H(c).
+\]
+\end{theorem}
+\begin{proof}
+We argue by induction on $m=|\Lambda|$. For $m=1$ the claim is $P(\cT)\ge P(\cT)$. Let $m\ge2$ and
+assume the theorem for all faces $\fS|_I$, $I\ne\Lambda$, with their potentials $G_I$; note that
+$G_I(c)=G(c)$ when $c$ is supported in $I$, because the lumped entropies agree. Fix $\phi$, fix
+$\epsilon>0$ and put
+\[
+ G_\epsilon=G-\epsilon H,\qquad \Phi(\cT,c)=P(\cT)-\sum_\ell c_\ell P(\cT_\ell)-G_\epsilon(c),\qquad
+ b=\inf\Phi(\cT,c),
+\]
+the infimum over all $\fS$-tensors $\cT\neq 0$ over $F$ (all dimensions, all blocks) and all $c$
+supported on the nonzero blocks of $\cT$. By Lemma~\ref{lem:basic}(i) with $I=\{\ell\}$,
+$P(\cT)\ge P(\cT_\ell)$ for each nonzero block, so $\Phi\ge-\max G_\epsilon>-\infty$ and $b$ is finite.
+We show $b\ge0$; letting $\epsilon\to0$ then proves the theorem. Suppose $b<0$.
+
+\smallskip\noindent\emph{Step 1: laws without full support.} Let $c$ be supported on the nonzero
+blocks of $\cT$ and put $I=\supp c$. If $I\ne\Lambda$ then by Lemma~\ref{lem:basic}(i) and the
+induction hypothesis $P(\cT)\ge P(\cT_I)\ge\sum_\ell c_\ell P(\cT_\ell)+G(c)$, so
+$\Phi(\cT,c)\ge\epsilon H(c)\ge0$.
+
+\smallskip\noindent\emph{Step 2: a minimising sequence has an interior limit.} Choose
+$(\cT^{(j)},c^{(j)})$ with $\Phi\to b$; by Step~1 and $b<0$ we may assume every $c^{(j)}$ has full
+support, so all blocks of $\cT^{(j)}$ are nonzero. Passing to a subsequence, $c^{(j)}\to c^*$. Suppose
+$I=\supp c^*\ne\Lambda$. Write $c=c^{(j)}$, $\cT=\cT^{(j)}$, $c(I)=\sum_{\ell\in I}c_\ell$, and let
+$c|I$ be the conditional law on $I$. The induction hypothesis for $\cT_I$ and
+Lemma~\ref{lem:basic}(i) give
+\[
+ P(\cT)\ge\sum_{\ell\in I}\frac{c_\ell}{c(I)}P(\cT_\ell)+G_I(c|I),\qquad
+ P(\cT)\ge P(\cT_\ell)\quad(\ell\notin I).
+\]
+Multiply the first inequality by $c(I)$, the others by $c_\ell$, and add:
+$P(\cT)\ge\sum_\ell c_\ell P(\cT_\ell)+c(I)G_I(c|I)$. Therefore
+\begin{align*}
+ \Phi(\cT^{(j)},c^{(j)})\ &\ge\ c^{(j)}(I)\,G_I\bigl(c^{(j)}|I\bigr)-G\bigl(c^{(j)}\bigr)+\epsilon H\bigl(c^{(j)}\bigr)\\
+ &\xrightarrow[j\to\infty]{}\ G_I(c^*)-G(c^*)+\epsilon H(c^*)=\epsilon H(c^*)\ \ge0,
+\end{align*}
+by continuity of $G$, $G_I$ and $H$ on the closed simplices and $c^{(j)}(I)\to1$,
+$c^{(j)}|I\to c^*$. This contradicts $\Phi(\cT^{(j)},c^{(j)})\to b<0$. Hence $c^*$ has full support.
+
+\smallskip\noindent\emph{Step 3: type classes are $\fS$-tensors.} Let $\cT$ be an $\fS$-tensor with all
+blocks nonzero. For $x\in\mathbb N^\Lambda$ with $|x|=k$ let
+\[
+ T_x=\sum_{(\ell_1,\dots,\ell_k)\text{ with letter counts }x}\cT_{\ell_1}\otimes\dots\otimes\cT_{\ell_k}
+ \ \in\ V_1^{\otimes k}\otimes V_2^{\otimes k}\otimes V_3^{\otimes k},\qquad T_0=\langle1\rangle,
+\]
+so that $\cT^{\otimes n}=\sum_{|x|=n}T_x$. For a vector $\kappa\in\mathbb N^{\pi_i}$ with $|\kappa|=k$
+let $K_i(\kappa)\subseteq V_i^{\otimes k}$ be the sum of the spaces
+$V_{i,B_1}\otimes\dots\otimes V_{i,B_k}$ over the words $(B_1,\dots,B_k)$ of blocks of $\pi_i$ with
+counts $\kappa$. The spaces $V_{i,B_1}\otimes\dots\otimes V_{i,B_k}$, over all words, form a direct sum
+decomposition of $V_i^{\otimes k}$; hence the $K_i(\kappa)$, over all $\kappa$, are independent. The
+term $\cT_{\ell_1}\otimes\dots\otimes\cT_{\ell_k}$ lies at leg $i$ in the space of the word
+$(\pi_i(\ell_1),\dots,\pi_i(\ell_k))$; so $T_x$ lies at leg $i$ in $K_i(\pi_i(x))$. By
+Lemma~\ref{lem:basic}(ii) distinct words of letters have distinct triples of sector words, so the
+terms of $T_x$ lie in independent subspaces of the triple tensor product and $T_x\ne0$.
+
+Now split off the first tensor factor. For $|x|=k\ge1$,
+$T_x=\sum_{\ell:x_\ell\ge1}\cT_\ell\otimes T_{x-e_\ell}$. At leg $i$ decompose
+\[
+ K_i(\pi_i(x))=\bigoplus_{B\in\pi_i}V_{i,B}\otimes K_i\bigl(\pi_i(x)-e_B\bigr)
+\]
+(summands with a negative entry are zero). Since $\pi_i(x-e_\ell)=\pi_i(x)-e_{\pi_i(\ell)}$, the tensor
+$\cT_\ell\otimes T_{x-e_\ell}$ lies at leg $i$ in the summand indexed by $B=\pi_i(\ell)$. Thus
+\emph{$T_x$, with these sectors and with blocks $\cT_\ell\otimes T_{x-e_\ell}$ (zero when $x_\ell=0$),
+is an $\fS$-tensor}, and the law $x/k$ is supported on its nonzero blocks. By the definition of $b$,
+$\Phi(T_x,x/k)\ge b$, that is, by multiplicativity of $\phi$,
+\[
+ P(T_x)\ \ge\ \sum_{\ell}\frac{x_\ell}{k}\bigl(P(\cT_\ell)+P(T_{x-e_\ell})\bigr)+G_\epsilon(x/k)+b .
+\]
+With $V(x)=P(T_x)-\sum_\ell x_\ell P(\cT_\ell)$ this reads
+\begin{equation}\label{eq:rec}
+ V(x)\ \ge\ G_\epsilon(x/k)+b+\sum_\ell\frac{x_\ell}{k}\,V(x-e_\ell),\qquad V(0)=0 .
+\end{equation}
+Let $c$ be any probability vector with full support, $w$ a word of $n$ i.i.d.\ letters of law $c$ and
+$X^{(k)}$ the count vector of its last $k$ letters, as in the proof of Lemma~\ref{lem:D}. Given
+$X^{(k)}=x$, the vector $X^{(k-1)}$ equals $x-e_\ell$ with probability $x_\ell/k$. Taking expectations
+in \eqref{eq:rec} gives $\E V(X^{(k)})\ge\E G_\epsilon(X^{(k)}/k)+b+\E V(X^{(k-1)})$, and by induction
+\begin{equation}\label{eq:tel}
+ \E\,V(X_n)\ \ge\ nb+\sum_{k=1}^n\E\,G_\epsilon(X_k/k)=nb+nG_\epsilon(c)-D_nG_\epsilon(c).
+\end{equation}
+
+\smallskip\noindent\emph{Step 4: separating the count vector.} Let $S_1,\dots,S_{m-1}$ be the sets of
+(H2) for $I=\Lambda$, $\rho_t$ the partitions they generate, $\nu_t(x)=\sum_{\ell\in S_t}x_\ell$, and
+let $d_t=1$ if $S_t$ is visible at all three legs and $d_t=p_i$ if $i$ is the unique leg at which
+$S_t$ is not visible. For a sequence $v=(v_1,\dots,v_t)$, $0\le t\le m-1$, put
+$Y_v=\sum\{T_x:|x|=n,\ \nu_s(x)=v_s\ (s\le t)\}$; thus $Y_\emptyset=\cT^{\otimes n}$, and for $t=m-1$
+each $Y_v$ is a single $T_x$ or zero, by Lemma~\ref{lem:basic}(iii). A nonempty sum of tensors $T_x$
+with distinct $x$ is nonzero: by Lemma~\ref{lem:basic}(iii) and (H2)(a) the triple
+$(\pi_1(x),\pi_2(x),\pi_3(x))$ determines $x$, so the $T_x$ lie in the independent subspaces
+$K_1(\pi_1(x))\otimes K_2(\pi_2(x))\otimes K_3(\pi_3(x))$, and each $T_x\neq0$. Fix $v$ of length $t-1$ with
+$Y_v\ne0$; then $Y_v=\sum_{u}Y_{(v,u)}$. If $S_t$ is visible at leg $j$, then $\nu_t(x)$ is a function
+of $\pi_j(x)$, so $Y_{(v,u)}$ lies at leg $j$ in $\bigoplus\{K_j(\kappa):\nu_t(\kappa)=u\}$, and these
+spaces are independent for different $u$. Hence the nonzero tensors among the $Y_{(v,u)}$ satisfy the
+hypothesis of Lemma~\ref{lem:P}(b) if $S_t$ is visible at all legs, and of Lemma~\ref{lem:P}(a) with
+shared leg $i$ if $S_t$ is visible exactly at the two legs $j,k\ne i$; in both cases, for every
+probability vector $q$ on the values $u$ with $Y_{(v,u)}\neq0$,
+\[
+ P(Y_v)\ \ge\ \sum_uq_uP(Y_{(v,u)})+d_t\,H(q).
+\]
+Apply this with $q$ the conditional law of $\nu_t(X_n)$ given $\nu_s(X_n)=v_s$ $(s<t)$, where
+$X_n\sim\Mult(n,c)$ (all $T_x$ are nonzero, so every value of positive probability is admissible),
+for $t=1,\dots,m-1$ in turn. The result is
+\begin{equation}\label{eq:hash}
+\begin{aligned}
+ nP(\cT)=P(\cT^{\otimes n})\ &\ge\ \E\,P(T_{X_n})+\mathrm{gain}_n(c),\\
+ \mathrm{gain}_n(c)&=\sum_{t=1}^{m-1}d_t\,H\bigl(\nu_t(X_n)\mid\nu_1(X_n),\dots,\nu_{t-1}(X_n)\bigr).
+\end{aligned}
+\end{equation}
+By Lemma~\ref{lem:basic}(iii), $H(\nu_1(X_n),\dots,\nu_t(X_n))=H(\rho_t(X_n))$, so
+$\mathrm{gain}_n(c)=\sum_td_t\,[H(\rho_t(X_n))-H(\rho_{t-1}(X_n))]$ with $\rho_0$ the trivial partition.
+
+\smallskip\noindent\emph{Step 5: comparison.} Since
+$\E P(T_{X_n})=\E V(X_n)+n\sum_\ell c_\ell P(\cT_\ell)$, combining \eqref{eq:hash} and \eqref{eq:tel}
+gives, for every $\fS$-tensor $\cT$ with all blocks nonzero, every $c$ of full support and every
+$n\ge1$,
+\begin{equation}\label{eq:key}
+ n\bigl(\Phi(\cT,c)-b\bigr)\ \ge\ \mathrm{gain}_n(c)-D_nG_\epsilon(c)=:\Gamma_n(c).
+\end{equation}
+For fixed $n$, $\Gamma_n$ is a continuous function of $c$ on the closed simplex: the probabilities of
+$\Mult(k,c)$ are polynomials in $c$, the entropies $H(\rho_t(X_n))$ are finite sums of terms
+$-\Pr\log_2\Pr$, which are continuous, and $D_nG_\epsilon(c)=nG_\epsilon(c)-\sum_{k\le n}\sum_{x}\Pr[X_k=x]
+G_\epsilon(x/k)$ is a finite sum of continuous functions. Apply \eqref{eq:key} to the minimising
+sequence of Step~2 and let $j\to\infty$ with $n$ fixed: the left side tends to $0$ and the right side
+to $\Gamma_n(c^*)$. Hence
+\begin{equation}\label{eq:contr}
+ \Gamma_n(c^*)\le0\qquad\text{for every }n\ge1 .
+\end{equation}
+Now let $n\to\infty$ at the fixed law $c^*$, which has full support. By Lemma~\ref{lem:E},
+$H(\rho(X_n))=(|\rho|-1)L_n+O(1)$ for every partition $\rho$. Hence
+$\mathrm{gain}_n(c^*)=\bigl(\sum_td_t\bigr)L_n+O(1)$, and by Lemma~\ref{lem:basic}(iv)
+\[
+ \sum_td_t=(m-1)-\sum_{i=1}^3(1-p_i)\,r_i=(m-1)-\sum_{i=1}^3\theta_i(m-m_i).
+\]
+By Lemma~\ref{lem:D},
+$D_nG_\epsilon(c^*)=\sum_i\theta_iH(\pi_i(X_n))+(\theta_0-\epsilon)H(X_n)
+=\bigl[\sum_i\theta_i(m_i-1)+(\theta_0-\epsilon)(m-1)\bigr]L_n+O(1)$, and since
+$\theta_0=1-\theta_1-\theta_2-\theta_3$ the bracket equals $(m-1)-\sum_i\theta_i(m-m_i)-\epsilon(m-1)$.
+Therefore
+\[
+ \Gamma_n(c^*)=\epsilon\,(m-1)\,L_n+O(1)\ \longrightarrow\ +\infty ,
+\]
+contradicting \eqref{eq:contr}. Hence $b\ge0$.
+\end{proof}
+
+\begin{remark}\label{rem:scope}
+(1) Nothing is assumed about $\omega$, the field, or the sign of $\theta_0$.
+(2) For two letters in the same sector at leg $i$ and different sectors elsewhere, the theorem is
+Lemma~\ref{lem:P}(a). (3) Hypothesis (H2) cannot be dropped, at least if $\omega\ge9/4$. For
+$W=e_{100}+e_{010}+e_{001}$ with its three terms as letters, (H1) holds but no nonempty proper subset
+is visible at two legs, and the conclusion would give
+$\log_2\Rt(W)\ge(1-\tfrac\omega3)\sum_ih(c_i)+(\omega-2)H(c)$, which at $\omega=9/4$ and the uniform
+law is $1.085>1$; this is false since $\Rt(W)=2$. We do not know whether (H1) is needed. (4) Step~4 is where the structure enters: each count $\nu_t$ is seen by
+two legs, and its entropy is paid at the price of the pairing between them.
+\end{remark}
+
+\section{The chain and the star}\label{sec:cs}
+\begin{proposition}\label{prop:H}
+The chain and the star of Theorem~\ref{thm:main-intro} satisfy (H1) and (H2). Consequently
+Theorem~\ref{thm:main-intro} holds.
+\end{proposition}
+\begin{proof}
+By the symmetries (reversal $0\leftrightarrow3$, $1\leftrightarrow2$ with legs $1\leftrightarrow2$
+for the chain; simultaneous permutations of $\sa,\sbb,\scc$ and of the legs for the star) it suffices to
+treat the subsets in Table~\ref{tab:H}. The table lists $m_i(I)$ and sets $S_t$ with the legs at which
+they are visible; (a), (b), (c) of (H2) are read off. For (H1): in the chain every letter has a
+sector containing no other letter at some leg ($0$: legs $2,3$; $1$: leg $2$; $2$: leg $1$; $3$: legs
+$1,3$), and in the star so do $\sa,\sbb,\scc$; giving weight $1$ to one such sector of each letter
+outside $I$ and $0$ elsewhere works unless $\fS$ is the star and $\se\notin I$. In that case give
+weight $1$ to the sector $\{\sa,\se\}$ at leg $1$ and weight $-1$ to the sector $\{\sa\}$ at leg $2$,
+keeping weight $1$ on a private sector of each of $\sbb,\scc$ not in $I$: then $\sa$ has weight $0$,
+$\se$ has weight $1$, and $\sbb,\scc$ have weight $0$ or $1$ as required; if $\sa\notin I$ use the
+same construction with $\sbb$ or $\scc$ in the role of $\sa$ (at least one of $\sa,\sbb,\scc$ lies in
+$I$). The script \texttt{verify\_structures.py}
+checks (H1) and (H2) for all $15+15$ nonempty subsets by exhaustive search.
+\end{proof}
+\begin{table}[h]\centering\small
+\begin{tabular}{lll}\toprule
+$I$ (chain) & $(m_1,m_2,m_3)$ & sets and legs seeing them\\\midrule
+$\{0,1,2,3\}$ & $(3,3,3)$ & $\{0\}$: 2,3;\quad $\{3\}$: 1,3;\quad $\{0,1\}$: 1,2\\
+$\{0,1,2\}$ & $(2,3,2)$ & $\{0\}$: 2,3;\quad $\{2\}$: 1,2\\
+$\{0,1,3\}$ & $(2,3,3)$ & $\{0\}$: 2,3;\quad $\{3\}$: 1,2,3\\
+$\{0,1\}$ & $(1,2,2)$ & $\{0\}$: 2,3\\
+$\{1,2\}$ & $(2,2,1)$ & $\{1\}$: 1,2\\
+$\{0,2\},\{0,3\},\{1,3\}$ & $(2,2,2)$ & one letter: 1,2,3\\\midrule
+$I$ (star) & & \\\midrule
+$\{\sa,\sbb,\scc,\se\}$ & $(3,3,3)$ & $\{\sa\}$: 2,3;\quad $\{\sbb\}$: 1,3;\quad $\{\scc\}$: 1,2\\
+$\{\sa,\sbb,\scc\}$ & $(3,3,3)$ & $\{\sa\}$: 1,2,3;\quad $\{\sbb\}$: 1,2,3\\
+$\{\sa,\sbb,\se\}$ & $(2,2,3)$ & $\{\sa\}$: 2,3;\quad $\{\sbb\}$: 1,3\\
+$\{\sa,\se\}$ & $(1,2,2)$ & $\{\sa\}$: 2,3\\
+$\{\sa,\sbb\}$ & $(2,2,2)$ & $\{\sa\}$: 1,2,3\\\bottomrule
+\end{tabular}
+\caption{Visible sets for hypothesis (H2), up to symmetry.}\label{tab:H}
+\end{table}
+
+\begin{corollary}\label{cor:rank}
+Let $T$ be a chain or a star tensor all of whose four blocks are nonzero of rank one, over a field
+$F$, and $\omega=\omega_F$. Then for every probability vector $c$ on the letters
+\begin{equation}\label{eq:rankbound}
+ \log_2\Rt(T)\ \ge\ \bigl(1-\tfrac{\omega}{3}\bigr)\bigl(H_{\pi_1}(c)+H_{\pi_2}(c)+H_{\pi_3}(c)\bigr)+(\omega-2)H(c),
+\end{equation}
+and the right side is nondecreasing in $\omega$. For every $\phi\in\Delta_F$,
+$\log_2\phi(T)\ge\max_c\bigl[\sum_i\theta_iH_{\pi_i}(c)+\theta_0H(c)\bigr]$.
+\end{corollary}
+\begin{proof}
+The last assertion is Theorem~\ref{thm:main-intro} with $P(\cT_\ell)=0$. By (S3) there is $\phi$ with
+$s(\phi)=\omega$. Let $\sigma$ be the cyclic permutation of the legs; by (S1) the maps
+$\phi_j=\phi\circ\sigma^{j}$, $j=0,1,2$, are spectral points, and their price vectors
+$(p_1,p_2,p_3)$ are the three cyclic rotations of that of $\phi$. The bound of
+Theorem~\ref{thm:main-intro} is affine in $(p_1,p_2,p_3)$, so by (S2)
+\[
+ \log_2\Rt(T)\ge\tfrac13\sum_{j}\log_2\phi_j(T)\ge
+ \bigl(1-\tfrac{\omega}3\bigr)\sum_iH_{\pi_i}(c)+(\omega-2)H(c).
+\]
+The derivative of the right side in $\omega$ is $H(c)-\tfrac13\sum_iH_{\pi_i}(c)\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:U2}]
+Number the four terms of \eqref{eq:U2} $0,1,2,3$ in the order written. The terms $0,1$ share $x_1$ on
+leg one, the terms $1,2$ share $z_2$ on leg three, the terms $2,3$ share $y_3$ on leg two, and there
+are no other coincidences of basis vectors; so $U_2$ is a chain tensor whose sectors are the lines
+spanned by the nine basis vectors, with rank-one blocks. (That \eqref{eq:U2} is the multiplication tensor:
+$e_{11}e_{11}=e_{11}$, $e_{11}e_{12}=e_{12}$, $e_{12}e_{22}=e_{12}$, $e_{22}e_{22}=e_{22}$ are the
+nonzero products of basis elements.)
+
+\emph{Lower bound.} Take $c=(\tfrac t2,\tfrac{1-t}2,\tfrac{1-t}2,\tfrac t2)$. Then
+$H_{\pi_1}=H_{\pi_2}=H(\tfrac12,\tfrac{1-t}2,\tfrac t2)=1+\tfrac12h(t)$,
+$H_{\pi_3}=H(\tfrac t2,1-t,\tfrac t2)=h(t)+t$ and $H(c)=1+h(t)$, so the right side of
+\eqref{eq:rankbound} is
+\[
+ \tfrac\omega3+\tfrac\omega3\,h(t)+\bigl(1-\tfrac\omega3\bigr)t .
+\]
+Since $\max_t[h(t)+\gamma t]=\log_2(1+2^{\gamma})$, attained at $t=2^\gamma/(1+2^\gamma)$, the choice
+$\gamma=3/\omega-1$ gives $\tfrac\omega3\log_2(2+2^{3/\omega})$. The function
+$\omega\mapsto(2+2^{3/\omega})^{\omega/3}$ is strictly increasing (it is a maximum over $t$ of functions with derivative
+$\tfrac13(1+h(t)-t)$ in $\omega$, positive for $t<1$, and the maximiser is less than $1$), equals $3.0998\ldots$
+at $9/4$, and crosses $3$ between $2.15$ and $2.16$ (certified in ball arithmetic,
+\texttt{certify.py}).
+
+\emph{Upper bound.} We use the two decompositions of \cite{INC}:
+$U_2=x_1(y_1z_1+y_2z_2)+y_3(x_2z_2+x_3z_3)$ is a sum of a copy of $B_1(2)$ and a copy of $B_2(2)$,
+and $U_2=x_1y_1z_1+(x_1y_2+x_2y_3)z_2+x_3y_3z_3$ is a sum of two rank-one tensors and a copy of
+$B_3(2)$. By (S4), $\phi(U_2)\le\min\{2^{p_1}+2^{p_2},\,2+2^{p_3}\}$ for every $\phi$. Let
+$\tau=p_1+p_2$. Since $p_1,p_2\le1$ and $t\mapsto2^t$ is convex, $2^{p_1}+2^{p_2}\le 2+2^{\tau-1}$
+if $\tau\ge1$, and $\le 3$ otherwise; and $p_3\le\omega-\tau$. If $\tau\le(\omega+1)/2$ the
+first bound is at most $2+2^{(\omega-1)/2}$ (note $2+2^{(\omega-1)/2}\ge3$); otherwise the second is.
+Now use $\Rt=\max_\phi\phi$ \cite{Str88}.
+
+\emph{Pointwise bound.} For the uniform law $H_{\pi_i}=\tfrac32$ and $H=2$, so
+$P(U_2)\ge\tfrac32(3-s)+2(s-2)=\tfrac12(s+1)$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:star}]
+With letters $\sa=e_{000}$, $\sbb=e_{111}$, $\scc=e_{222}$, $\se=e_{012}$, the term $\se$ shares its
+first index with $\sa$, its second with $\sbb$ and its third with $\scc$, and there are no other
+coincidences; so $M$ is
+a star tensor with rank-one blocks. Take the law $(u,u,u,1-3u)$ with $u=28855/100000$:
+$H_{\pi_i}=H(1-2u,u,u)$ for all $i$. For $\omega=9/4$ the right side of \eqref{eq:rankbound} is
+$\tfrac14(3H_{\pi_1}+H)=1.65522\ldots$ and $2^{1.65522}>3.1497$ (ball arithmetic, \texttt{certify.py});
+it is nondecreasing in $\omega$. Moreover the bound exceeds $3$ for every $\omega>2$: with the law
+$(u,u,u,1-3u)$ the right side of \eqref{eq:rankbound} equals $\log_23$ at $u=\tfrac13$, and its
+derivative in $u$ is $(3-\omega)\cdot2\log_2\tfrac{1-2u}{u}+(\omega-2)\cdot3\log_2\tfrac{1-3u}{u}$, which
+tends to $-\infty$ as $u\uparrow\tfrac13$; so the value at some $u<\tfrac13$ exceeds $\log_23$. We write
+$\mu(\omega)>3$ for the supremum over $u$ of the resulting bound. For the pointwise bound,
+$P(M)\ge(3-s)H_{\pi_1}+(s-2)H$ and $P(M)/s=(H-H_{\pi_1})+(3H_{\pi_1}-2H)/s$ is decreasing in $s$ because
+$3H_{\pi_1}>2H$ at this law; at $s=9/4$ it exceeds $0.7356$. For the upper bound group $e_{012}$ with
+$e_{000}$ (a copy of $B_1(2)$), with $e_{111}$ ($B_2(2)$) or with $e_{222}$ ($B_3(2)$): by (S4)
+$\phi(M)\le2+2^{\min_ip_i}\le2+2^{s/3}$.
+\end{proof}
+
+\section{Tensors of format $3\times3\times3$}\label{sec:333}
+\subsection{The classification used}
+We work over $\C$. We use the classification of the orbits of
+$\mathrm{SL}_3\times\mathrm{SL}_3\times\mathrm{SL}_3$ on $\C^3\otimes\C^3\otimes\C^3$ due to Nurmiev
+\cite{N} in the corrected form of Di~Trani, de~Graaf and Marrani \cite[Theorem~1.1, Tables~1 and
+3--5]{DGM}, as organised in \cite[Section~7]{S2}: every concise tensor is, up to the action of
+$\mathrm{GL}_3^{\times3}$ and permutations of the legs, a member of one of 31 strata
+\cite[Proposition~7.1]{S2}. Write $ijk$ for $e_i\otimes e_j\otimes e_k$ and
+\[
+ \sU=000+111+222,\qquad \sV=012+120+201,\qquad \sW=021+210+102 .
+\]
+The strata are: the semisimple families $\mathrm{S1}=a\sU+b\sV+d\sW$ ($abd\ne0$,
+$(a^3+b^3+d^3)^3\ne(3abd)^3$), $\mathrm{S2}=a\sU+b\sV$ ($ab(a^3+b^3)\ne0$), $\mathrm{S3}=a\sU$,
+$\mathrm{S4}=a(\sV-\sW)$; the nilpotent forms N01--N08, N10, N11, N14; and the mixed families, a
+semisimple part of type S2, S3 or S4 plus the words listed in Table~\ref{tab:faces}. The border rank
+is $3$ on S3, N08, N10, N14 and at least $4$ on every other stratum
+\cite[Proposition~7.1]{S2}; the lower bounds there come from Strassen's equation and
+$7\times7$ minors, and the identification of the border-rank-three orbits from \cite{BL}. (In
+\cite{S2} some strata are split according to whether two parameters have equal cubes; the split is
+irrelevant here.)
+
+\subsection{Faces}
+Let $T=\sum_{w}t_w\,w$ in the basis of words, with support $\{w:t_w\ne0\}$, and let
+$\lambda=(\lambda_1,\lambda_2,\lambda_3)$ be three integer weight functions on $\{0,1,2\}$. If the minimum of
+$\lambda(ijk)=\lambda_1(i)+\lambda_2(j)+\lambda_3(k)$ over the support is attained exactly on a subset
+$\mathcal F$, then $T\unrhd T_{\mathcal F}=\sum_{w\in\mathcal F}t_ww$ (act by $t^{\lambda_i}$ on the basis
+of leg $i$ and rescale). We call $\mathcal F$ a \emph{face}.
+
+\begin{lemma}\label{lem:norm}
+Let $\mathcal F$ be a set of four words forming a chain or a star, that is, the four words can be
+labelled so that the coincidences of indices among them are exactly those of the chain or star
+structure. Then for all nonzero coefficients, $\sum_{w\in\mathcal F}t_ww$ is isomorphic to a chain or
+star tensor with rank-one blocks, hence (after a permutation of the legs) to $U_2$, respectively to
+$M$.
+\end{lemma}
+\begin{proof}
+In a chain or star with rank-one blocks the four terms use $3+3+3=9$ basis vectors and the $4\times9$
+incidence matrix between terms and basis vectors has rank four: in the chain each term contains a
+basis vector occurring in no other term; in the star the three terms other than the centre do, and
+the row of the centre is independent of them because the centre does not contain those three
+vectors. Hence rescaling the nine basis vectors realises any prescribed nonzero
+coefficients. A chain of words is, by definition, the structure of \eqref{eq:U2} after a permutation
+of the legs; the bounds of Theorem~\ref{thm:U2} are invariant under permutations of the legs because
+$\Rt$ is.
+\end{proof}
+
+\begin{lemma}[Six words; \cite{CW}, \cite{Wang}]\label{lem:six}
+Let $T=x_0\otimes Q_1+y_0\otimes Q_2+z_0\otimes Q_3$, where the three legs are
+$\langle x_0\rangle\oplus X'$, $\langle y_0\rangle\oplus Y'$, $\langle z_0\rangle\oplus Z'$ with
+$\dim X'=\dim Y'=\dim Z'=2$ and $Q_1\in Y'\otimes Z'$, $Q_2\in X'\otimes Z'$, $Q_3\in X'\otimes Y'$ are
+nondegenerate. Then $\Rt(T)^3\ge\tfrac{27}{4}\,2^{\omega}$; in particular $\Rt(T)>3.178$ if
+$\omega\ge9/4$.
+\end{lemma}
+\begin{proof}
+This is the first Coppersmith--Winograd construction \cite[Section~6]{CW} for the tensor $cw_2$; it
+uses only the block support, which is that of $W$, and the fact that each block is a nondegenerate
+pairing of rank two. For arbitrary invertible pairings the statement is due to Wang \cite{Wang}. We
+include the short derivation in the form we need: by \cite[Lemma~5.1]{S2}, applied with the uniform law on the
+three blocks (whose marginals determine it, so that the entropy term is $h(\tfrac13)$), for every
+$\phi\in\Delta_{\C}$,
+$\tfrac13\sum_{j=0}^2\log_2\phi(\sigma^jT)\ge h(\tfrac13)+\tfrac s3\log_22$, where each block has been
+identified with a wire $B_i(2)$ by a change of basis on one of its two legs. Choosing $\phi$ with
+$s=\omega$ and using (S2) for the three rotations, $\log_2\Rt(T)\ge h(\tfrac13)+\tfrac\omega3$, and
+$2^{3h(1/3)}=27/4$.
+\end{proof}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{llll}\toprule
+Stratum & support (besides the semisimple part) & face & weights $\lambda_1\,|\,\lambda_2\,|\,\lambda_3$\\\midrule
+N01 & $012\ 021\ 102\ 111\ 120\ 200$ & chain $012\ 021\ 102\ 200$ & $010\,|\,010\,|\,110$\\
+N02 & $012\ 021\ 102\ 110\ 111\ 200$ & chain $012\ 021\ 102\ 200$ & $010\,|\,010\,|\,110$\\
+N03 & $002\ 011\ 020\ 101\ 112\ 200$ & chain $011\ 020\ 112\ 200$ & $000\,|\,101\,|\,011$\\
+N04 & $002\ 011\ 101\ 110\ 220$ & chain $002\ 011\ 110\ 220$ & $000\,|\,100\,|\,110$\\
+N05 & $002\ 020\ 021\ 110\ 201$ & chain $002\ 020\ 110\ 201$ & $000\,|\,011\,|\,011$\\
+N06 & $002\ 011\ 101\ 120\ 210$ & chain $002\ 011\ 120\ 210$ & $000\,|\,100\,|\,110$\\
+N07 & $002\ 011\ 020\ 101\ 210$ & chain $002\ 020\ 101\ 210$ & $000\,|\,011\,|\,011$\\
+N11 & $002\ 020\ 101\ 210$ & chain (all) & $000\,|\,000\,|\,000$\\
+M31 & $\sU$;\ $012\ 021\ 102\ 120$ & star $000\ 111\ 222\ 012$ & $220\,|\,102\,|\,011$\\
+M32 & $\sU$;\ $012\ 021\ 102$ & star $000\ 111\ 222\ 012$ & $100\,|\,201\,|\,032$\\
+M34 & $\sU$;\ $012\ 021$ & star $000\ 111\ 222\ 012$ & $100\,|\,001\,|\,010$\\
+M35 & $\sU$;\ $012\ 120$ & star $000\ 111\ 222\ 012$ & $000\,|\,011\,|\,100$\\
+M37 & $\sU$;\ $012$ & star (all) & $000\,|\,000\,|\,000$\\
+S2 & $\sU,\sV$ & six words $\sU\cup\sV$ (all) & $000\,|\,000\,|\,000$\\
+M21 & $\sU,\sV$;\ $021\ 102$ & six words $\sU\cup\sV$ & $110\,|\,101\,|\,011$\\
+M22 & $\sU,\sV$;\ $021$ & six words $\sU\cup\sV$ & $100\,|\,001\,|\,010$\\
+S4 & $\sV,\sW$ & six words $\sV\cup\sW$ (all) & $000\,|\,000\,|\,000$\\
+M41 & $\sV,\sW$;\ $002\ 020\ 111\ 200$ & six words $\sV\cup\sW$ & $320\,|\,320\,|\,320$\\
+M42 & $\sV,\sW$;\ $002\ 011\ 020\ 101\ 110\ 200$ & six words $\sV\cup\sW$ & $210\,|\,210\,|\,210$\\
+M43 & $\sV,\sW$;\ $000\ 111$ & six words $\sV\cup\sW$ & $110\,|\,110\,|\,110$\\
+M44 & $\sV,\sW$;\ $001\ 010\ 100$ & six words $\sV\cup\sW$ & $100\,|\,100\,|\,100$\\
+M45 & $\sV,\sW$;\ $000$ & six words $\sV\cup\sW$ & $100\,|\,100\,|\,100$\\\bottomrule
+\end{tabular}
+\caption{For each stratum of border rank at least four other than S1: a face and weights realising
+it. A weight string $\lambda_i(0)\lambda_i(1)\lambda_i(2)$ lists the weights of the labels of leg $i$. The
+face is the set of words of the support of minimal total weight (checked exactly by
+\texttt{certify.py}).}\label{tab:faces}
+\end{table}
+
+\begin{lemma}\label{lem:faces}
+Every tensor in one of the strata of Table~\ref{tab:faces} degenerates to $U_2$ (rows N), to $M$
+(rows M31--M37), or to a tensor as in Lemma~\ref{lem:six} (the remaining rows), after a permutation
+of the legs.
+\end{lemma}
+\begin{proof}
+The support of every member of a stratum is the listed one (the parameters are nonzero and there is
+no cancellation). For each row the weights of the table attain their minimum on the support exactly
+on the listed face; this is a finite verification, done in \texttt{certify.py} and easily repeated by
+hand. For the chain and star faces apply Lemma~\ref{lem:norm}. The faces $\sU\cup\sV$ and $\sV\cup\sW$:
+in $\sV\cup\sW$, the set of all words with three distinct letters, the words with first letter $0$
+are $012,021$, i.e.\ $e_0\otimes(t\,e_1\otimes e_2+t'e_2\otimes e_1)$ with $tt'\ne0$, a nondegenerate
+pairing on the spans of $e_1,e_2$; likewise for the words with second letter $0$ and with third
+letter $0$, and these three groups exhaust the six words; this is the shape of
+Lemma~\ref{lem:six}. For $\sU\cup\sV$, relabel leg two by $j\mapsto j+1$ and leg three by $k\mapsto k+2$
+modulo $3$: this sends $iii\mapsto(i,i+1,i+2)\in\sV$ and $(i,i+1,i+2)\mapsto(i,i+2,i+1)\in\sW$.
+Hence $\sU\cup\sV$ is carried to $\sV\cup\sW$.
+\end{proof}
+
+\subsection{The generic stratum}
+\begin{lemma}\label{lem:S1}
+Let $a,b,d\in\C$ with $abd\ne0$ and not $a^3=b^3=d^3$. Then $T=a\sU+b\sV+d\sW$ degenerates to $U_2$ (up to
+a permutation of the legs). In particular this holds on the whole stratum $\mathrm{S1}$.
+\end{lemma}
+\begin{proof}
+Let $f(x,y,z)=\sum t_{ijk}x_iy_jz_k$ be the trilinear form of $T$: $t_{iii}=a$, $t_{ijk}=b$ for
+$ijk\in\sV$, $t_{ijk}=d$ for $ijk\in\sW$. Put $\varsigma=a^3+b^3+d^3$ and
+\[
+ A=2a^3-b^3-d^3,\qquad B=a^3-2b^3+d^3,\qquad C=a^3+b^3-2d^3,\qquad A=B+C .
+\]
+Define vectors (coordinates in the standard bases)
+\begin{align*}
+ u_0&=(0,1,-1), & u_1&=(3abd,-\varsigma,0), & u_2&=(0,1,0),\\
+ v_0&=(a,b,d), & v_1&=(-adB,\,-bdA,\,0), & &\\
+ w_0&=(a,d,b), & w_1&=(-abC,\,-bdA,\,0). & &
+\end{align*}
+\emph{Claims.} (i) $f(u_0,y,z)=y^{\mathsf T}N z$ with
+$N=\begin{pmatrix}0&-b&d\\-d&a&0\\b&0&-a\end{pmatrix}$, and $v_0^{\mathsf T}N=0$, $Nw_0=0$. (Direct:
+$v_0^{\mathsf T}N=(-bd+db,\,-ab+ba,\,ad-da)$, $Nw_0=(-bd+db,\,-da+ad,\,ba-ab)$.) So
+$f(u_0,v_0,\cdot)=0=f(u_0,\cdot,w_0)$.
+(ii) $f(x,v_0,w_0)=\varsigma x_0+3abd(x_1+x_2)$; it vanishes at $u_0$ and $u_1$ and equals $3abd\ne0$ at
+$u_2$.
+(iii) $f(u_1,v_0,z)=bdA\,z_0-abC\,z_1-adB\,z_2=:g(z)$ and
+$f(u_1,y,w_0)=bdA\,y_0-adB\,y_1-abC\,y_2=:g'(y)$; one checks $g(w_0)=abd(A-C-B)=0$,
+$g(w_1)=0$, $g'(v_0)=0$, $g'(v_1)=0$.
+(iv) $f(u_0,v_1,w_1)=v_1^{\mathsf T}Nw_1=ab^2d^2A\,(A-B-C)=0$. (Only the upper left $2\times2$ block of
+$N$ enters: $v_1^{\mathsf T}Nw_1=(-adB)(-b)(-bdA)+(-bdA)\bigl((-d)(-abC)+a(-bdA)\bigr)
+=-ab^2d^2AB-ab^2d^2AC+ab^2d^2A^2$.)
+The identities (ii), (iii) are expansions of $f$; all four are verified exactly at eleven rational
+parameter triples in \texttt{s1\_degeneration.py}.
+
+\emph{Bases.} If $A=B=0$ or $A=C=0$ then $a^3=b^3=d^3$; so under our hypothesis $v_1\ne0$,
+$w_1\ne0$, $g\not\equiv0$, $g'\not\equiv0$. Since the third coordinates of $v_1,w_1$ vanish and those
+of $v_0,w_0$ do not, $v_0,v_1$ are independent and so are $w_0,w_1$; by (iii) they span $\ker g'$
+and $\ker g$ respectively. Choose $v_2\notin\ker g'$ and $w_2\notin\ker g$. Then $(u_i)$, $(v_j)$,
+$(w_k)$ are bases ($\det(u_0,u_1,u_2)=\pm3abd$), and $T$ is isomorphic to the tensor $T'$ with
+coefficients $T'_{ijk}=f(u_i,v_j,w_k)$.
+
+\emph{Vanishing.} By (i), $T'_{00k}=T'_{0j0}=0$; by (iv), $T'_{011}=0$; by (ii), $T'_{100}=0$; by (iii),
+$T'_{101}=g(w_1)=0$ and $T'_{110}=g'(v_1)=0$. So $T'$ vanishes on the nine words
+\begin{equation}\label{eq:nine}
+ 000,\ 001,\ 002,\ 010,\ 020,\ 011,\ 100,\ 101,\ 110 .
+\end{equation}
+\emph{Nonvanishing.} $T'_{200}=3abd\ne0$ by (ii); $T'_{102}=g(w_2)\ne0$. The matrix $N$ has rank two
+(its minor on rows $2,3$ and columns $1,2$ is $-ab$), with left kernel $\langle v_0\rangle$ and right
+kernel $\langle w_0\rangle$. The linear form $z\mapsto f(u_0,v_1,z)=v_1^{\mathsf T}Nz$ is nonzero because
+$v_1\notin\langle v_0\rangle$, and it vanishes at $w_0$ and $w_1$; so it does not vanish at $w_2$:
+$T'_{012}\ne0$. Symmetrically $y\mapsto f(u_0,y,w_1)$ is nonzero and vanishes at $v_0,v_1$, so
+$T'_{021}\ne0$.
+
+\emph{Degeneration.} Take the weights $\lambda_1=(-3,1,6)$, $\lambda_2=(-3,1,3)$, $\lambda_3=(-2,1,3)$
+on the new bases. The words of total weight less than $1$ are exactly the nine words
+\eqref{eq:nine}; the words of weight exactly $1$ are $012,021,102,200$; all others have weight at
+least $2$ (a check of $27$ sums, also in \texttt{s1\_degeneration.py}). Hence
+$T'\unrhd T'_{012}\,012+T'_{021}\,021+T'_{102}\,102+T'_{200}\,200$ with four nonzero coefficients. The
+coincidences of indices among these four words are: on leg one, $012$ and $021$ (index $0$); on leg
+two, $102$ and $200$ (index $0$); on leg three, $012$ and $102$ (index $2$); and no others.
+So the four words form the chain $021-012-102-200$, and Lemma~\ref{lem:norm} applies.
+\end{proof}
+
+\begin{remark}
+The point $[u_0]$ is an inflection point of the cubic $\det(\sum_ix_iN_i)=0$ attached to $T$, and
+$\langle u_0,u_1\rangle$ is its tangent line; the nine vanishing conditions say that $T'$ lies in the
+nonnegative part of the grading whose degree-zero part is spanned by the six words of the largest
+nilpotent orbit N01. An argument without computation is also available: the orbit of $T$ under
+$\mathrm{GL}_3^{\times3}$ is affine of dimension $25$, so its boundary has pure dimension $24$ and
+consists of nilpotent tensors, and N01 is the only nilpotent orbit of dimension $24$ (the other
+concise nilpotent orbits have dimension at most $23$, and the non-concise tensors form a set of
+dimension at most $20$). We prefer the explicit degeneration.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:333}}
+(1) If $\bR(T)\le3$ then $R(T^{\otimes n})\le\bR(T)^{n}\,2^{o(n)}$, so $\Rt(T)\le3$ (border rank bounds
+asymptotic rank, a theorem of Bini; see \cite[Chapter~15]{BCS}).
+
+(2) Let $\bR(T)\ge4$. Then $T$ is concise, because a tensor of format $2\times3\times3$ has border
+rank at most three (the generic rank of this format is three). By the classification, after an
+isomorphism and a permutation of the legs $T$ lies in one of the strata other than S3, N08, N10, N14.
+The asymptotic rank is invariant under isomorphism and permutations of the legs and monotone under
+degeneration. By Lemmas~\ref{lem:faces} and \ref{lem:S1}, $T$ degenerates to $U_2$, to $M$, or to a
+tensor as in Lemma~\ref{lem:six}. By Theorem~\ref{thm:U2}, the proof of Theorem~\ref{thm:star} and
+Lemma~\ref{lem:six}, the asymptotic rank is then at least $(2+2^{3/\omega})^{\omega/3}$, $\mu(\omega)$ or
+$(\tfrac{27}4 2^{\omega})^{1/3}=3\cdot2^{(\omega-2)/3}$ respectively. The first exceeds $3$ because
+$\omega>\omega_0$, the other two because $\omega>2$.
+
+The consequences: for concise $T$, $\Rt(T)\ge3$ by the flattening bound, and $\bR(T)\ge 3$; so
+$\Rt(T)=3$ iff $\bR(T)=3$. The set $\{\bR\le3\}$ is by definition the third secant variety.
+\qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:gap}]
+The three bounds are nondecreasing in $\omega$ (Corollary~\ref{cor:rank}), and at $\omega=9/4$ they
+are $3.0998\ldots$, at least $3.1497$ and $3.178\ldots$
+\end{proof}
+
+\begin{remark}
+(1) The proof of part (2) does not use the border-rank lower bounds of \cite{S2} for the strata of
+border rank at least four; it uses only that the strata cover the concise tensors and that the four
+remaining strata have border rank three. (2) By monotonicity of spectral points under
+degeneration, the pointwise bounds of Theorems~\ref{thm:U2} and~\ref{thm:star} hold on the
+corresponding strata: if $\omega\le9/4$, every tensor of the strata N01--N07, N11 and S1 has
+matrix-multiplication rate at least $13/18$, and every tensor of M31--M37 has rate at least $0.7356$.
+This improves the lower bounds of the catalogue in \cite{S2} for these strata (which ranged from
+$0.633$ to $0.705$).
+\end{remark}
+
+\section{Verification}
+The directory \texttt{cert/} contains the scripts and their saved outputs.
+\begin{itemize}
+\item \texttt{verify\_structures.py} (pure Python): exhaustive check of (H1) and (H2) for all faces of
+the chain and the star; output \texttt{verify\_structures.out}, witnesses in
+\texttt{structures\_cert.json}.
+\item \texttt{certify.py} (python-flint, 200-bit ball arithmetic and exact integer linear algebra):
+the constants $3.09986\ldots$, the bracket for $\omega_0$, the star bound $3.1497$ and the ratio
+$0.7356$, the bound $3.178$; for every row of Table~\ref{tab:faces} the face and the weights; the
+incidence ranks; the orbit dimensions quoted in the remark after Lemma~\ref{lem:S1}; and the
+identification of the support of N11 with that of \eqref{eq:U2}.
+\item \texttt{s1\_degeneration.py} (pure Python, exact rationals): the identities and the weight
+bookkeeping of Lemma~\ref{lem:S1} at eleven parameter triples.
+\item \texttt{sanity\_*.py} (floating point, not part of any proof): consistency tests of
+Theorem~\ref{thm:main-intro} against independent upper bounds, namely the bounds of the proof of
+Theorem~\ref{thm:U2}, the bounds $E_{k,h,l}$ of \cite{INC} for $k\le10$, the price of full matrix
+multiplication for block upper triangular products, and the exact asymptotic ranks of unbalanced
+formats from \cite[Theorem~A]{T} (itself conditional on the preprints it names and computer-assisted).
+No violation was found.
+\end{itemize}
+The proofs of Theorems~\ref{thm:main}, \ref{thm:U2} and of Lemma~\ref{lem:S1} do not depend on the
+scripts, except for the decimal evaluation of the closed forms.
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{99}
+\bibitem{AC} \emph{Asymptotic rank of incidence algebra multiplication}, working draft v0.1,
+28 December 2026, \url{https://github.com/ACopt/incidence-algebra-asymptotic-rank}.
+\bibitem{ACMV} J.~Alman, A.~Conner, M.~Micha{\l}ek, V.~Vassilevska Williams, \emph{The sharp universal
+exponent for asymptotic tensor rank}, Hexagon 2612.05793, 2026.
+\bibitem{ABZ} A.~Amanov, M.~van den Berg, J.~Zuiddam, \emph{Multiplying matrices via polynomials:
+exposition and barriers}, arXiv:2610.30054, 2026.
+\bibitem{BL} J.~Buczy\'nski, J.~M.~Landsberg, \emph{On the third secant variety}, J.~Algebraic
+Combin.\ 40 (2014), 475--502.
+\bibitem{BCS} P.~B\"urgisser, M.~Clausen, M.~A.~Shokrollahi, \emph{Algebraic Complexity Theory},
+Springer, 1997.
+\bibitem{CHNVZ} M.~Christandl, K.~Hoeberechts, H.~Nieuwboer, P.~Vrana, J.~Zuiddam, \emph{Asymptotic
+tensor rank is characterized by polynomials}, arXiv:2411.15789.
+\bibitem{CW} D.~Coppersmith, S.~Winograd, \emph{Matrix multiplication via arithmetic progressions},
+J.~Symbolic Comput.\ 9 (1990), 251--280.
+\bibitem{CT} T.~M.~Cover, J.~A.~Thomas, \emph{Elements of Information Theory}, 2nd ed., Wiley, 2006.
+\bibitem{DGM} S.~Di~Trani, W.~A.~de~Graaf, A.~Marrani, \emph{Classification of real and complex
+three-qutrit states}, J.~Math.\ Phys.\ 64 (2023), 091701; arXiv:2305.01270.
+\bibitem{DLSW} M.~L.~Do\u{g}an, V.~Lysikov, K.~Sakabe, M.~Walter, \emph{Tensor value and the $9/4$
+bound for matrix multiplication}, arXiv:2611.09716, 2026.
+\bibitem{GZ} F.~Gesmundo, J.~Zuiddam, \emph{The next gap in the subrank of 3-tensors}, arXiv:2307.06115.
+\bibitem{INC} \emph{Incidence multiplication on product posets: Boolean incidence products in
+$O_F(3.4982^n)$ operations}, manuscript, December 2026, in the research library
+\url{https://github.com/VladimirReshetnikov/frontier}, directory
+\texttt{complexity-theory/algebra-and-transforms/algebra-multiplication/incidence\_complexity}.
+\bibitem{Li} B.~Li, \emph{Semidirect sums of tensors and the matrix multiplication exponent},
+arXiv:2611.04175, 2026.
+\bibitem{Lu} H.~L\"u, \emph{Polynomial separation of a shared tensor leg and matrix multiplication in
+arbitrary characteristic}, arXiv:2610.18914, 2026.
+\bibitem{N} A.~G.~Nurmiev, \emph{Orbits and invariants of cubic matrices of order three}, Sb.\ Math.\
+191 (2000), 717--724.
+\bibitem{O0} OpenAI, \emph{Complex Matrix Multiplication Below 2.258 and Rectangular Bounds}, preprint,
+24 September 2026, \url{https://github.com/openai/math}.
+\bibitem{O1} OpenAI, \emph{An Upper Bound of $9/4$ for the Matrix Multiplication Exponent}, preprint,
+2 October 2026, \url{https://github.com/openai/math}.
+\bibitem{O2} OpenAI, \emph{The matrix multiplication exponent is nine fourths}, preprint, 24 November
+2026, \url{https://github.com/openai/math}.
+\bibitem{S2} D.~P.~Singh, \emph{The matrix-multiplication spectrum of small tensors after
+$\omega=9/4$}, Hexagon 2612.06510, 2026.
+\bibitem{Str88} V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.~Reine Angew.\ Math.\ 384
+(1988), 102--152.
+\bibitem{Str94} V.~Strassen, \emph{Algebra and complexity}, First European Congress of Mathematics,
+Vol.~II, Birkh\"auser, 1994, 429--446.
+\bibitem{T} T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs}, Hexagon 2612.00226, 2026.
+\bibitem{Wang} X.~Wang, \emph{Asymmetric laser lower bounds for small Coppersmith--Winograd tensors,
+Dicke states, and the Aharonov singlet}, manuscript, 14 December 2026,
+\url{https://github.com/vexpaer/justsomepaper}.
+\bibitem{Weisz} B.~Weisz, \emph{Lower bounds on the asymptotic rank of the tripartitioning tensors},
+Zenodo 24647528, 2026.
+\end{thebibliography}
+\end{document}

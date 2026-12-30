@@ -1,0 +1,809 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,top=1.1in,bottom=1.07in,left=1.08in,right=1.08in,headheight=15pt,headsep=20pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155B62}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Moving many entire rows from one origin}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\HH}{\mathrm{PSL}_2(\R)}
+\newcommand{\GL}{\mathrm{PGL}_2^+(\Q)}
+\newcommand{\Ga}{\mathrm{PSL}_2(\Z)}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title[Moving many rows]{Moving many entire rows from one origin}
+\author{Dev Pratap Singh}
+\date{30 December 2026. Research draft for review}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Eps}{\varepsilon}
+\begin{abstract}
+What does an observer have to learn to predict many progressions
+after seeing all the periodic information in a sign process?
+Under a mean-square progression bound and rational eigenvalues,
+we show that $D$ rows with steps $D,\ldots,2D-1$ can require
+almost $D\log_2 D$ bits at once. We obtain almost as many
+jointly fair bits by sampling short products of signs. The rows move together from
+one random origin. The observer knows their common delay, even
+when it is very large, and the entire maximal distal factor. Any $m$ primes in the band,
+where $m$ tends to infinity arbitrarily slowly, already cost
+nearly $m\log_2 m$ bits.
+A partial estimate for arbitrary eigenvalues gives an alternative
+involving recurrent irrational translates of the spectrum.
+The size of a useful delay is uncontrolled.
+\end{abstract}
+\maketitle
+
+\section{The joint experiment}
+
+Let $T$ be invertible and ergodic on a standard probability space
+$(X,\mu)$, and let $f:X\to\{-1,1\}$ be measurable. Consider
+\begin{equation}\label{cap}
+           \int\left|\sum_{j<l}f(T^{jd}x)\right|^2d\mu(x)
+                        \le C^2d\qquad(d,l\ge1),
+\end{equation}
+where sums start at zero. A uniform pointwise square-root bound
+implies this condition. Write $Y$ for the maximal distal factor,
+with transformation $S$ and state $y=y(x)$. It includes all
+eigenfunctions and in particular the entire periodic factor.
+The observer is given $y$ for free.
+
+Choose $D\ge2$. Using a \emph{single} random $x$ of law $\mu$,
+form the array
+\begin{equation}\label{array}
+          W_{d,j}=f(T^{a_d+(n+j)d}x),
+            \qquad D\le d<2D,\quad 0\le j<D.
+\end{equation}
+Each row is an intact progression. The delay $n$ is a known
+integer. The offsets $a_d$ are deterministic and may all be zero
+in our first result. The reason for $n$ is to separate the laws
+of these rows even after the observer is told that delay.
+
+All logarithms are to base two. For a bounded array of numbers
+$u_{D,n}\ge0$, write $u_{D,n}\to_*0$ if
+\[
+ \lim_{D\to\infty}\ \limsup_{N\to\infty}\
+       \sup_{b\in\Z}\frac1N\sum_{b\le n<b+N}u_{D,n}=0 .
+\]
+In particular, the proportion of delays with error above any
+fixed tolerance vanishes in this order of limits. The same
+convention with $n$ running through a prescribed arithmetic
+progression of nonzero step works throughout, even with that
+progression chosen separately for each $D$. The sign record is
+sampled at deterministic positions once $n$ is fixed. We average
+the resulting prediction errors, allowing a different predictor
+for every delay.
+
+\begin{theorem}\label{strong}
+Assume \eqref{cap} and that all eigenvalues of $T$ are roots of
+unity. Fix $0<\delta\le1/2$ and $\Eps>0$. At each $y$ and each
+$n$, supply any measurable list of at most
+\[
+                         D^{(2\delta-\Eps)D}
+\]
+sign arrays. Let $p_{D,n}$ be the probability that some listed
+array agrees with $W$ on at least a fraction $1/2+\delta$ of
+the $D^2$ positions. Then $p_{D,n}\to_*0$.
+The offsets in \eqref{array} may be arbitrary for each $D$,
+fixed before varying $n$. In particular the chance of exact
+recovery from fewer than $(1-\Eps)D\log D$ additional bits
+tends to zero in this sense.
+
+More generally let $Z$ be any extra finite message, allowed to
+depend on $W,Y$ and external randomness. Suppose a predictor
+using $Y,Z$ achieves the indicated agreement with probability
+$p_{D,n}$. At each fixed delay evaluate mutual information in bits.
+Then
+\[
+       \left(2\delta p_{D,n}
+                 -\frac{I(W;Z\mid Y)}{D\log D}\right)_+\to_*0 .
+\]
+\end{theorem}
+
+In \cite{hidden} a different experiment gives a cost of nearly
+$2\log D$ bits for successful prediction of the full record.
+There the joining of the speeds can be arbitrary. Here we use
+the common origin and take the delay limit first. This gives a
+much higher cost under additional structure. We do not obtain
+a lower bound of this size for arbitrary joinings.
+
+\paragraph{Allowing irrational eigenvalues.}
+Let $\Gamma\subset\T$ be the additive group of eigenfrequencies
+of $T$, which is countable by separability. Let $\sigma$ be
+the spectral probability of $f$, with Fourier coefficients
+$\langle f\circ T^h,f\rangle$. A $\Gamma$-transversal is a
+Borel set containing at most one point of each translation
+orbit under $\Gamma$. Write
+\[
+  \alpha=\sup\{\sigma(F): F\text{ a finite union of }
+                   \Gamma\text{-transversals}\}.
+\]
+By \cite[Theorem 2]{rational}, $\alpha=1$ in the case of
+Theorem~\ref{strong}. In fact we need only $\alpha=1$ there.
+
+\begin{theorem}\label{alternative}
+Assume \eqref{cap}, with no eigenvalue restriction. Use
+$a_d=\lfloor\sqrt d\rfloor$.
+\begin{enumerate}
+\item For every $\Eps>0$, a list of at most
+$D^{(\alpha-\Eps)D}$ arrays per $y,n$ has exact recovery
+probability tending to zero in the sense $\to_*$. Moreover
+\[
+ \left(\alpha-\frac{H(W\mid Y)}{D\log D}\right)_+\to_*0 ,
+\]
+where entropy is evaluated separately at each fixed $D,n$.
+\item If $f$ is not measurable on $Y$, then for any fixed
+$A>0$ the same vanishing probability holds for lists of size
+$2^{AD}$, even when $\alpha=0$.
+\end{enumerate}
+\end{theorem}
+
+For example, if lists of size $2^{o(D\log D)}$ give exact hits
+with probability bounded below at a positive proportion of
+delays along unbounded $D$, then every positive-mass Borel set
+of the spectrum must have infinitely many returns within the set
+by irrational eigenfrequencies from almost every point of that
+set. Indeed the theorem forces $\alpha=0$. Intersect with the
+countable rational-translation transversals covering almost all
+of the measure by \cite{rational}. In any intersection where
+a positive part has finite $\Gamma$-orbit intersections with the
+set, ordering these finitely many points in $[0,1)$ and separating
+by rank gives a positive $\Gamma$-transversal. The ranks are
+Borel by countability. Inside a rational transversal all distinct
+returns use irrational shifts. If even $2^{O(D)}$ guesses work,
+the sign must also be measurable on the distal factor.
+For a source generated by its signs this last conclusion makes
+the source itself distal.
+
+\paragraph{Returns with mass.}
+There is also a quantitative obstruction to these irrational
+returns being too weak. If $\alpha=0$, then for every nonzero
+measure $0\le\lambda\le\sigma$,
+\[
+   \sum_{\gamma\in\Gamma\setminus(\Q/\Z)}
+        \int \sqrt{\frac{d\lambda}{d\nu}
+               \frac{d(\tau_\gamma\lambda)}{d\nu}}\,d\nu=\infty ,
+\]
+where $\tau_\gamma$ translates by $\gamma$ and $\nu$ is any
+finite measure dominating all these translates and $\lambda$.
+The integrals do not depend on the dominating measure by the
+density chain rule. Restrict $\lambda$ to one rational
+transversal of positive mass. This decreases each term and
+now all overlaps at nonzero rational shifts vanish.
+
+Suppose the sum for this restriction were finite. Include the
+identity shift and use a positively weighted summable mixture
+$\nu$ of all its translates. Write $p=d\lambda/d\nu$ and
+$w_\gamma=d(\tau_\gamma\nu)/d\nu$. On an invariant conull
+set all $w_\gamma$ are finite and strictly positive, with
+$w_{\eta+\gamma}(z)=w_\eta(z)w_\gamma(z-\eta)$.
+On $\{p>0\}$ the square roots of
+$w_\gamma(z)p(z-\gamma)/p(z)$ have summable integrals under
+$\lambda$, so their squares have finite sum almost everywhere.
+Consequently $A(z)=\sum_\gamma w_\gamma(z)p(z-\gamma)$
+is finite and positive almost everywhere there.
+Since $A(z)=w_\eta(z)A(z-\eta)$, this holds on its saturation
+and hence $\nu$-almost everywhere. Now
+$\sum_\eta(p/A)(z-\eta)=1$. A positive level set of $p/A$
+of positive $\lambda$-measure therefore meets each orbit in
+boundedly many points on the conull set. Taking ranks as before
+gives a positive transversal, a contradiction.
+
+\section{Why the row laws separate}
+
+We use the Furstenberg--Zimmer structure theorem \cite{fz},
+including the compact homogeneous representation of compact
+extensions in the ergodic case \cite{jt}. The maximal distal factor $Y$
+is obtained by a tower of compact homogeneous extensions and
+inverse limits, of countable height by separability. The extension
+of $Y$ by $X$ is relatively weakly mixing, meaning
+$X\times_Y X$ is ergodic with the relatively independent law.
+The latter law chooses $y$ and then two independent states of
+conditional law $\mu_y$. The case $X=Y$ is included.
+
+For fixed $D$, let $P_{y,n}$ be the conditional law of the array
+given $y$. Let $Q_{y,n}$ be the product of its row marginals.
+We claim the following convergence over intervals of lengths
+tending to infinity, uniform in their location:
+\begin{equation}\label{sep}
+         \E_n\int\mathrm{TV}(P_{y,n},Q_{y,n})\,d\mu_Y(y)
+                          \longrightarrow0 .
+\end{equation}
+Here $\mu_Y$ denotes the law of $y$. This is the relative
+multiple mixing argument. We include it because knowing the
+actual delay and the entire observer is important.
+
+For distinct integer slopes $a_i$ and fixed bounded functions
+$F_i$ we use
+\begin{equation}\label{rel}
+ \E_n\left\|\E\left[\prod_{i=1}^t U^{a_i n} F_i\mid Y\right]
+     -\prod_{i=1}^t U^{a_i n}\E[F_i\mid Y]\right\|_2^2\longrightarrow0,
+\end{equation}
+where $U$ means composition by $T$. For two functions translate
+one slope to zero and centre the other by its conditional mean.
+At step one the squared norm is an inner product in
+$X\times_Y X$ between the tensor of the first function with
+its conjugate and a translate of the corresponding tensor of
+the centred function, with conjugations adjusted. Its average
+vanishes by the mean ergodic theorem since the latter tensor
+has integral zero. Shifted intervals have the same norm estimate
+on the averaged translate. For a nonzero step the quantities
+are nonnegative, and averaging over a progression costs at
+most its fixed step in the estimate over an enclosing interval.
+
+The relative square itself is relatively weakly mixing over $Y$.
+Indeed the two-function assertion there follows first on simple
+tensors from the two-function assertion just proved, by taking
+products of conditional expectations. Use bounded approximation
+by finite combinations of rectangles for general bounded functions,
+approximating one at a time. This assertion implies ergodicity
+of the next relative square: average correlations of two simple
+tensors on it, replace the conditional products by products of
+conditional expectations in $L^2$, and use ergodicity of $Y$.
+Density proves the assertion.
+
+Suppose \eqref{rel} holds through $t$ functions for all such
+extensions. For $t$ nonzero distinct slopes and one conditionally
+centred function, the averages of the products themselves tend
+to zero in $L^2$. Indeed the inner product at fixed lag $h$ of
+the vector at $n+h$ and the one at $n$ integrates a product
+with functions $(U^{a_i h}F_i)\overline{F_i}$. Apply
+\eqref{rel} and bound the result by a constant times the
+$L^2$ norm of the conditional mean of this function at the
+centred index. The average of these bounds over $h$ tends to
+zero by the two-function assertion. The Hilbert space van der
+Corput inequality gives the conclusion, uniformly over intervals.
+Now telescope \eqref{rel} for $t+1$ functions, so that one
+function is centred. Expand the squared conditional norm as
+an integral over the relative square. Shift one other factor to
+slope zero. The remaining $t$ tensor factors have distinct
+nonzero slopes and one is conditionally centred. The norm
+conclusion on the relative square proves the induction step.
+The one-function statement is immediate.
+
+Apply \eqref{rel} to the finitely many possible row indicators
+to prove \eqref{sep}. Replacing $n$ by $u+vn$ for fixed
+$u,v\in\Z$, $v\ne0$, simply changes the indicators and slopes.
+In all the estimates below we may therefore work with the
+conditional product law and then restore the actual law with
+an error tending to zero at fixed $D$.
+
+\section{Averaging errors across steps}
+
+We will need a way to keep the rows from sharing the same exceptional
+observer states. For $\phi\in L^1(X)$, $a_d=\lfloor\sqrt d\rfloor$
+and $m=D$, one has
+\begin{equation}\label{spread}
+ \frac1D\sum_{D\le d<2D}\frac1m\sum_{j<m}
+      U^{a_d+(n+j)d}\phi\ \longrightarrow\int\phi\,d\mu
+                 \quad\text{in }L^1
+\end{equation}
+as $D\to\infty$, uniformly in $n$. For fixed $m\ge1$ the same
+holds with the $L^1$ error tending to zero in the sense $\to_*$.
+
+To see this, approximate by bounded functions and subtract the mean.
+Apply the spectral theorem, writing $e(t)=\exp(2\pi i t)$. For an
+irrational frequency $t$ and $m=D$, the modulus of the multiplier
+is at most
+\[
+ \frac1D\sum_{D\le d<2D}
+                   \min\{1,1/(2D\|dt\|_{\T})\}=o(1),
+\]
+where $\|\cdot\|_{\T}$ denotes distance to an integer. This follows
+by uniform distribution, first removing an arbitrarily small fixed
+arc about zero. For fixed $m$ and irrational $t$, instead average
+the squared modulus in $n$ at fixed $D$. Distinct $d$ give
+distinct frequencies even on any prescribed progression of delays,
+so the result is at most $1/D$ in the limit, uniformly over
+intervals. At any nonzero rational frequency $t$ of order $r$,
+group $d$ by residue modulo $r$. Within a group the only multiplier
+depending on $d$ is $e(t\lfloor\sqrt d\rfloor)$. Its sum is
+$O_r(\sqrt D)$. Indeed each full interval $[k^2,(k+1)^2)$
+has $(2k+1)/r+O(1)$ integers in the group. Sum against the
+periodic mean-zero phases $e(tk)$ by partial summation and
+allow two incomplete intervals. The spectral measure of a
+centred function has no atom at zero by ergodicity. Dominated
+convergence proves both assertions. We can take $\phi$ on $Y$
+itself. This observation is why we can let the observer know
+the exceptional sets in advance.
+
+\section{A small part of the spectrum suffices}
+
+Let $F$ be a disjoint union of $b$ many $\Gamma$-transversals,
+with mass $\alpha'>0$, and put $g=\ind_F(U)f$ in spectral
+projection notation. We shall use
+\begin{equation}\label{smooth}
+    \E[V'_d(V'_d)^*\mid Y]\preceq b A_d,\qquad
+       A_d=\frac{1}{D}\left(\widehat\sigma((j-k)d)\right)_{j,k<D},
+\end{equation}
+where $V_d=W_d/\sqrt D$ and $V'_d$ is defined with $g$ instead
+of $f$. The measure $\sigma$ has no atoms and satisfies
+\[
+             \sum_{|k|\le 2D^2}|\widehat\sigma(k)|^2\ll C^2D .
+\]
+Indeed averaging \eqref{cap} in $l$ and applying Fatou gives
+$\int\|dt\|_{\T}^{-2}\,d\sigma(t)\le2\pi^2 C^2d$.
+Dirichlet approximation at the centre of an arc of length $s$
+gives mass $O(C^2\sqrt s)$ for the arc. Integrating the
+order-$4D^2$ Fej\'er kernel on differences gives the displayed
+estimate, by its inverse-square decay in units of the central width.
+The bound \eqref{smooth} follows by applying the conditional
+inner-product identity of \cite[Theorem 1]{distal} to the spectral
+projection on each transversal. Its translates have constant
+conditional inner products given $Y$, since the eigenvalues of $Y$
+belong to $e(\Gamma)$. Add the component matrices, which together
+are bounded by $A_d$, and use Cauchy--Schwarz for their sum of
+vectors. Here $\preceq$ denotes positive semidefinite order.
+The argument allows irrational eigenvalues when the transversals
+are taken for the actual group.
+
+By expanding the traces and counting factorizations of frequencies
+as in \cite{rows,hidden},
+\[
+             \sum_{D\le d<2D}\tr(A_d^2)\le D^{o(1)} .
+\]
+Indeed the off-diagonal terms for a given $d$ cost at most
+$2D^{-1}\sum_{h<D,\ h>0}|\widehat\sigma(hd)|^2$, and each
+positive frequency has $D^{o(1)}$ representations by the divisor
+bound. Hence, for any $y$-dependent orthogonal projections $P_d$
+of rank at most $L=\lfloor D^{1-\beta}\rfloor$ with fixed
+$0<\beta<1$, uniformly almost surely
+\begin{equation}\label{little}
+  \frac1D\sum_d\E[\|P_dV'_d\|^2\mid Y]
+   \le \frac bD\sum_d\sqrt{L\,\tr(A_d^2)}
+                        \le D^{-\beta/2+o(1)} .
+\end{equation}
+We use the Hilbert--Schmidt inner product of $P_d$ and $A_d$,
+then Cauchy--Schwarz in $d$. Constant factors may depend on $F$.
+
+In the conditional marginal of row $d$, call a word heavy if
+its probability exceeds $1/L$. Project onto the span of the heavy
+normalized words. Its rank is at most $L$ and at a heavy word
+$\|P_dV_d\|=1$. Thus for $h_d(y)$ the probability of the heavy
+words at $y$ we have
+\[
+ \left(\frac1D\sum_d h_d(y)\right)^{1/2}
+ \le \left(\frac1D\sum_d\E[\|V_d-V'_d\|^2\mid Y=y]\right)^{1/2}
+      +D^{-\beta/4+o(1)}.
+\]
+This is just the triangle inequality on the disjoint union of
+conditional probability spaces. By \eqref{spread} applied to
+$\phi=\E[|f-g|^2\mid Y]$ the first squared quantity tends to
+$1-\alpha'$ in $L^1$, uniformly in $n$.
+
+Under $Q_{y,n}$ the number of nonheavy rows has conditional variance
+at most $D$, by independence. Consequently for every fixed
+$\tau>0$, except on a set of probability $o(1)$ in the product
+experiment, there are at least $(\alpha'-\tau)D$ nonheavy rows.
+This follows from the preceding bound, Markov and Chebyshev.
+For such an array the conditional atom is at most
+$L^{-(\alpha'-\tau)D}$. Choose $\alpha'$ close enough to
+$\alpha$, then $\beta,\tau$ small enough that
+$(1-\beta)(\alpha'-\tau)>\alpha-\Eps$.
+Even after multiplying the atom bound by the list size in
+Theorem~\ref{alternative}, the result tends to zero. Now use
+\eqref{sep} to transfer the probability estimate. The case
+$\alpha=0$ is vacuous here. To see the Shannon bound when
+$\alpha>0$, give the observer all arrays of conditional probability
+at least $D^{-(\alpha-\Eps)D}$ under the actual law. The total
+mass on this list tends to zero after the indicated averaging.
+The remaining arrays each cost at least
+$(\alpha-\Eps)D\log D$ in information. Let $\Eps$ decrease to zero.
+
+\section{Even when the spectrum has no such part}
+
+Assume $f$ is not measurable on $Y$. Put $g=f-\E[f\mid Y]$,
+$u=\int|g|^2\,d\mu>0$. We prove the second assertion of
+Theorem~\ref{alternative}. In this section we need only the
+relative mixing, and not \eqref{cap} itself.
+
+Fix a large integer $L$ independent of $D$ and then $m$ much
+larger still. For $D\ge m$ keep just the first $m$ positions
+of each row, and let $G_d$ be the vector of the $g$ readings
+at these positions divided by $\sqrt m$. Write
+$B_d=\E[G_dG_d^*\mid Y]$. Uniformly in $n$,
+\begin{equation}\label{small}
+            \frac1D\sum_d\E\tr(B_d^2)\le 16/m+o(1)
+                                             \qquad(D\to\infty).
+\end{equation}
+The diagonal uses $|g|\le2$. Each off-diagonal entry in squared
+$L^2$ norm costs
+\[
+ m^{-2}\|\E[g\,U^{kd}g\mid Y]\|_2^2
+\]
+for some fixed $0<k<m$, since translating does not change the
+norm. The average over $d$ vanishes by the two-function case
+of \eqref{rel} and conditional centring. Moreover
+\[
+                   \frac1D\sum_d \tr B_d\to u
+\]
+with $L^1$ error tending to zero in the sense $\to_*$, by
+\eqref{spread} at this fixed $m$.
+
+Again call a full row heavy when its conditional probability
+exceeds $1/L$. At a given observer state each such row
+determines a centred vector $G_d$. Project onto the span of
+these at most $L$ vectors. By Cauchy--Schwarz the projected
+conditional energy is at most $\sqrt{L\tr(B_d^2)}$. Thus,
+writing $h_d$ for the heavy probability as before,
+\[
+                 \tr B_d\le \sqrt{L\tr(B_d^2)}+4(1-h_d).
+\]
+For any $t>0$ choose $m$ sufficiently large in terms of $u,L,t$.
+By \eqref{small} and Markov, the mean of the square-root terms
+over $d$ exceeds $u/4$ only on a set of observer states of
+measure at most $t$ for sufficiently large $D$, uniformly in
+the delay. By the trace estimate above, the average trace is
+at least $3u/4$ except at a cost tending to zero in the indicated
+averaging. Consequently at least $u/8$ of the rows in expected
+proportion are nonheavy outside these exceptions.
+Use conditional independence and Chebyshev in the product
+experiment. With at most a further vanishing loss, at least
+$uD/16$ rows are nonheavy and their joint atom is bounded by
+$L^{-uD/16}$. Take $L$ with $(u/16)\log L>A$ at the start of
+this argument. A list of size $2^{AD}$ has vanishing hit probability
+after \eqref{sep} and then $t\downarrow0$.
+
+\section{Predicting a fraction of the signs}
+
+We prove Theorem~\ref{strong} under $\alpha=1$, now allowing
+arbitrary offsets. We use a one-row estimate of \cite[Lemma on
+a common exceptional event]{hidden}. Here is the proof for our
+observer. For each $\theta,t>0$ there are events $G_d$ measurable
+in the row word and $y$, of probability at least $1-t$ in the
+individual marginals, such that for every normalized sign guess
+$v$ and almost every $y$,
+\begin{equation}\label{hit}
+ \Pr\big(G_d,\ |\langle V_d,v\rangle|\ge\theta \mid Y=y\big)
+                                \le C_{\theta,t}\tr(A_d^2).
+\end{equation}
+The constant may depend on the source. Crucially the event is
+the same for every guess.
+
+To see this, take $F$ above missing mass at most $t\theta^2/32$.
+Let $P$ project onto the eigenspaces of $A_d$ with eigenvalues
+at most $\lambda=32 b\tr(A_d^2)/(t\theta^2)$. By \eqref{smooth},
+\[
+ \E\|(1-P)V'_d\|^2\le b\tr(A_d^2)/\lambda,\qquad
+       \E[(P V'_d)(P V'_d)^*\mid Y]\preceq b\lambda I .
+\]
+The event $G_0$ where $\|V_d-PV'_d\|\le\theta/2$ has probability
+at least $1-t/2$ by the squared triangle inequality and Markov.
+On this event the hit implies a projection of modulus at least
+$\theta/2$ for $P V'_d$. Apply the conditional matrix estimate.
+Taking $G_d=\{\Pr(G_0\mid W_d,Y)\ge1/2\}$ costs probability at
+most $t$ and at most doubles the probability bound, proving
+\eqref{hit}.
+
+Fix $0<\gamma<\min(\delta,\Eps/5)$. Discard the $o(D)$ steps
+with $\tr(A_d^2)>D^{-1+\gamma}$, by the summed purity bound.
+Use $\theta=\gamma$ in \eqref{hit}. Except with probability at
+most $t/\gamma$, fewer than $\gamma D$ rows fail their good
+events, by Markov. Any array with the stated agreement has
+sum of the $D$ normalized row inner products at least $2\delta D$.
+Thus, on the remaining event, for large $D$ there must be at
+least $(2\delta-3\gamma)D$ retained rows on which \eqref{hit}
+applies and the inner product is at least $\gamma$.
+For each fixed guess, conditional independence under $Q_{y,n}$
+and a union bound over subsets give an upper bound
+\[
+        2^D(C_{\gamma,t}D^{-1+\gamma})^{(2\delta-3\gamma)D}
+\]
+on this probability for large $D$. Even after multiplication
+by the list size this tends to zero, since
+$(2\delta-3\gamma)(1-\gamma)>2\delta-\Eps$.
+Use \eqref{sep} just once for the whole list and then let
+$t\downarrow0$.
+
+For the mutual information claim let $G$ be the event used in
+the product proof that fewer than $\gamma D$ rows fail. Trim
+it further to
+\[
+        G'=G\cap\{P_{y,n}(W)\le2Q_{y,n}(W)\}.
+\]
+The omitted atoms in this second operation have total actual
+mass at most twice the conditional total variation, since each
+contributes at least half its mass to the positive difference.
+Consequently $G'$ fails in the actual experiment with probability
+at most $t/\gamma+3e_{D,n}$ where
+$e_{D,n}=\int\mathrm{TV}(P_{y,n},Q_{y,n})\,d\mu_Y(y)$.
+For any guess, its success event intersected with $G'$ has
+conditional probability at most twice the product bound.
+Use the comparison law preserving $(Y,W)$ and $(Y,Z)$ while
+making $W,Z$ independent given $Y$. Under this law the
+same bound applies to the predictor. Relative entropy of the
+actual law against this comparison law is $I(W;Z\mid Y)$.
+Testing the event of success on $G'$ and using the binary entropy
+bound of one gives
+\[
+ \frac{I(W;Z\mid Y)}{D\log D}
+ \ge (p_{D,n}-t/\gamma-3e_{D,n})_+
+             \big((2\delta-3\gamma)(1-\gamma)-o(1)\big)
+             -\frac{1}{D\log D}.
+\]
+Private randomness can be included in the predictor by sampling
+its guess from the same conditional rule under both laws.
+Use \eqref{sep} and then let $t,\gamma$ decrease in that order.
+
+\section{Sparse lists of nonmultiple steps}
+
+The strong theorem has a useful form even when the tested speeds
+are sparse. Keep $\alpha=1$. Take any $m=m(D)\to\infty$ distinct
+primes from $[D,2D)$. No growth rate for $m$ is required.
+Keep only those rows in \eqref{array}, still of length $D$.
+Then a list of $m^{(2\delta-\Eps)m}$ arrays given the observer
+has vanishing success probability at advantage $\delta$ in
+the same order of limits. The information inequality holds with
+$m\log m$ in the denominator. These conclusions also hold for
+arbitrary subsets of $[D,2D)$ of size $m\ge D^\nu$ for any
+fixed $\nu>0$, without the primality assumption.
+
+Indeed for prime steps the positive frequencies $hd$ with
+$h<D$ never repeat. If $hd=h'd'$ with distinct primes, then
+$d$ divides $h'$, impossible. Thus $\sum_d\tr(A_d^2)\ll_C 1$
+over these rows. For the polynomial-sized subsets the earlier
+bound $D^{o(1)}=m^{o(1)}$ suffices. In either case discard
+$o(m)$ rows of purity greater than $m^{-1+\gamma}$ and repeat
+the proof of Theorem~\ref{strong} with $m$ rows, using the same
+one-row bound \eqref{hit}. The common delayed product argument
+is unchanged since the list is fixed for each $D$ before varying
+$n$. One can choose a different list at every $D$. For example,
+one can test any unbounded number of primes tending to infinity
+in such bands without paying for all the omitted speeds.
+
+\section{What may be revealed in advance?}
+
+At each fixed $D$ allow an extra finite record $Z_0=Z_0(x)$
+of any size, specified before varying $n$. This could include
+every sign in an arbitrarily long window about time zero.
+All the list bounds above still hold given $Y,n,Z_0$. Indeed
+include the indicator of the initial record with slope zero
+in \eqref{rel}. Then \eqref{sep} holds for the augmented array
+with the conditional product including the law of $Z_0$.
+Conditioning on this extra record in the product experiment
+does not change any row law. The same argument allows one to
+augment each row by any finite-valued record of $T^{nd}x$,
+again specified before varying $n$.
+
+There are two further conclusions when $\alpha=1$. First,
+read one actual sign from each row, allowing each address
+to depend on $Y,n,Z_0$ and the entire records at the previously
+read speeds. The observer can even choose the order of the
+remaining speeds after each reading. The resulting $D$ signs
+have joint law within vanishing total variation of independent
+fair signs, conditionally on $Y,n,Z_0$, in expectation in
+the sense $\to_*$. Indeed $\E[f\mid Y]=0$ since
+\cite[Theorem 1]{distal} makes the spectral measure of every
+function on $Y$ singular to $\sigma$. Every single reading
+is therefore conditionally fair. Under the product law the next
+sign is fair given the whole past by independence, so the result
+there is exact. Pass back using \eqref{sep} for the augmented
+records. In using conditional total variation, if both the
+conditioning law and the output law change, one pays at most
+twice their joint total variation by the triangle inequality.
+
+Second, allow a randomized message $Z$ with at most $M$
+values, depending even on $W,Y,n,Z_0$. After the message
+sample $kL$ addresses uniformly and independently from the
+$D^2$ sites, with replacement. In each consecutive group of
+$L$ samples output the product of their signs. Let $J$ be the
+sampled addresses and $B$ the vector of outputs.
+For each $0<\xi<1$ there is $A_\xi<\infty$ such that for
+\[
+          k+\log M\le (1-\xi)D\log D,\qquad
+                           L=\lceil A_\xi\log D\rceil,
+\]
+we have
+\[
+ \E\,\mathrm{TV}\left(\mathcal L(B\mid Y,Z_0,Z,J),
+                         \mathrm{Uniform}(\{-1,1\}^k)\right)\to_*0 .
+\]
+The conditioning and expectation here are at each fixed $D,n$.
+
+\begin{proof}
+Work first in the augmented product experiment, using the same
+conditional message probabilities given the array and the free
+information as in the actual experiment. Any additional variables
+used by the message can be integrated out first. Fix
+$\kappa=1-\xi/4$ and $0<\gamma<\xi/20$.
+Use the good event $G$ that fewer than $\gamma D$ individual
+events $G_d$ fail, with parameters $\gamma,t$ as above.
+For any fixed array $w'$ and
+$\tau(w,w')=D^{-2}\langle w,w'\rangle$, the subset satisfying
+$G$ and $|\tau(W,w')|\ge\kappa$ has conditional probability at
+most
+\[
+                  \lambda_D=D^{-(1-\xi/2)D}
+\]
+for large $D$, uniformly given $Y,Z_0$. Indeed use the preceding
+product bound with $2\delta=\kappa$ for both signs of $w'$.
+The strict margin absorbs the constants.
+
+Fix the free information. If $z$ has conditional probability
+$p_z>0$, let $u_z$ be the conditional law of $W$ given $z$,
+restricted to $G$ without renormalizing, with mass $m_z$.
+Let $u_{z,J}$ denote its image in the $k$ output signs.
+For fixed $w,w'$ the probability over $J$ of identical outputs
+is $2^{-k}(1+\tau(w,w')^L)^k$ by the product rule.
+On $|\tau|\le\kappa$ this is at most
+$2^{-k}(1+\kappa^L)^k$. For each fixed $w'$ the remaining
+$u_z$ mass is at most $\lambda_D/p_z$. Summing pairs gives
+\[
+ \E_J \sum_z p_z
+   \left(2^k\sum_b u_{z,J}(b)^2-m_z^2\right)
+         \le (1+\kappa^L)^k-1 + 2^k M\lambda_D=o(1)
+\]
+upon choosing $A_\xi$ with $A_\xi\log(1/\kappa)>2$.
+Cauchy--Schwarz gives vanishing mean total variation for the
+images compared to uniform masses $2^{-k}m_z$, as in
+\cite{hidden}. Restoring the deleted probability costs at most
+$t/\gamma$ on average. Restore the actual law by \eqref{sep}
+and contraction of total variation through the message and
+sampling rules. Let $t\downarrow0$.
+\end{proof}
+
+\section{Removing the offsets from the qualitative tests}
+
+Suppose \eqref{cap} holds, allowing arbitrary eigenvalues.
+Here the $a_d$ can be any integers specified before varying
+$n$, including $a_d=0$ throughout.
+
+\begin{corollary}\label{arbitrary}
+If $\alpha>0$, exact recovery from a list of $2^{o(D\log D)}$
+arrays given $Y,n$ has success probability tending to zero in the
+sense $\to_*$. The entropy conclusion of
+Theorem~\ref{alternative}~(1) holds with its full coefficient
+$\alpha$. If $f$ is not measurable on $Y$, even lists of size
+$2^{AD}$ have vanishing success in that sense for every fixed
+$A>0$. Thus both qualitative obstructions following
+Theorem~\ref{alternative} apply with zero offsets.
+\end{corollary}
+
+\begin{proof}
+The entropy estimate needs no averaging of the exceptional
+observer states. In the notation of Section~4, the expectation
+of the mean squared approximation error over the rows is
+$1-\alpha'$ for every $n$, by invariance. Integrating the
+heavy-word estimate there, the expected number of nonheavy
+rows is at least $(\alpha'-o(1))D$, uniformly in $n$.
+Each such row contributes at least $\log L$ to the negative
+logarithm of the product probability. Transfer the entropy
+bound by \eqref{sep}. Indeed for two conditional laws at
+variation distance $e$ on $2^{D^2}$ arrays the entropy difference
+is at most $1+eD^2$, by coupling their common mass and recording
+the disagreement bit. Use the delay limit at fixed $D$ and
+then let $\alpha'$ increase to $\alpha$ and $\beta$ decrease
+to zero.
+
+For the list assertions we can afford to retain a small fixed
+fraction of the steps. Here is the replacement for \eqref{spread}.
+Fix $\phi\in L^1(Y)$ and a tolerance $\zeta>0$. There is a fixed
+integer $r$ such that, writing
+\[
+ \mathcal D_D=\{D\le d<2D:\gcd(d,r)=1\},\qquad
+ c_r=\varphi(r)/r,\qquad |\mathcal D_D|=c_rD+O_r(1),
+\]
+the average in \eqref{spread} over just $\mathcal D_D$, normalized
+by its size, has $L^1$ error at most $\zeta$ for all sufficiently
+large $D$ and every $n$ when $m=D$. For any sufficiently large
+fixed $m$ the corresponding assertion holds with upper limit
+$\zeta$ after delay averaging as in $\to_*$.
+
+Indeed first approximate the centred function in $L^1$ by
+a bounded centred function. Of its rational spectral part
+keep only finitely many nonconstant eigenfrequencies, making
+the omitted $L^2$ norm arbitrarily small. These two errors do
+not increase under any normalized average. Take $r$ divisible
+by the orders retained. For every retained $d$, the average
+over $j$ at each retained frequency is $O_r(1/m)$, regardless
+of $a_d$ and $n$. For the irrational spectral part the
+$m=D$ bound in Section~3 costs at most a factor $2/c_r$
+and still tends to zero. At fixed $m$ the limiting mean square
+of the multiplier over delays is at most $1/|\mathcal D_D|$,
+as in that section. This proves both assertions, with $r$ chosen
+before the lower bound on $m$.
+
+Fix $t>0$. For $\alpha>0$ choose any $\alpha'>0$ as in
+Section~4 and use the preceding assertion for
+$\phi=\E[|f-g|^2\mid Y]$ with $\zeta<t\alpha'/8$.
+Take $L=\lfloor\sqrt D\rfloor$. The projection estimate
+\eqref{little} still tends to zero after restriction, at cost
+at most $2/c_r$. By Markov, outside observer states of
+probability at most $t$, the average squared error on the
+retained rows is at most $1-3\alpha'/4$ for large $D$.
+The heavy-word estimate then leaves expected nonheavy fraction
+at least $\alpha'/2$ there. Under the conditional product law
+there are at least $\alpha'|\mathcal D_D|/4$ nonheavy rows
+except at further cost $o(1)$ by Chebyshev. On this event a
+conditional array atom is bounded by
+$L^{-\alpha'|\mathcal D_D|/4}$. This defeats the stated list
+size at every fixed $t$.
+
+In the other case use $g,u,B_d$ from Section~5 and take
+$\phi=\E[|g|^2\mid Y]$ with $\zeta<tu/8$.
+Choose $r$ first, then an integer $L$ with
+$(uc_r/32)\log L>A$, then a sufficiently large fixed $m$.
+The retained mean trace is at least $3u/4$ except at cost
+at most $t$ in the limiting delay average. By \eqref{small}
+the expectation of the retained average of
+$\sqrt{L\tr(B_d^2)}$ is bounded by
+$\sqrt{(2L/c_r)(16/m+o(1))}$. Thus that average exceeds
+$u/4$ at cost at most $t$ by the choice of $m$.
+As in Section~5, the conditional product law gives at least
+$u|\mathcal D_D|/16$ nonheavy rows except on these exceptional
+sets and a further event of vanishing probability. Their
+joint atom is bounded by $L^{-u|\mathcal D_D|/16}$.
+In both arguments use \eqref{sep} once for the list event,
+then let $t$ decrease to zero.
+\end{proof}
+
+\paragraph{Any growing selection of primes.}
+For $s=s(D)\to\infty$ chosen primes in $[D,2D)$, the exact
+list bound of Theorem~\ref{alternative}~(1) holds for these
+rows with list size $s^{(\alpha-\Eps)s}$ and arbitrary offsets.
+Indeed the $m=D$ version of \eqref{spread} holds over this
+selection. At a fixed rational frequency of order greater
+than one all the large primes are coprime to the order.
+For a fixed irrational frequency $t\in(0,1)$ and fixed $K>0$,
+at most $O(1+K)$ of these primes have
+$\|dt\|_{\T}\le K/D$. Their nearest fractions of denominator
+$d$ are reduced for large $D$, lie within $K/D^2$ of $t$,
+and are separated by at least $1/(4D^2)$. The other multipliers
+are bounded by $1/(2K)$. Let $D$ and then $K$ tend to infinity
+and apply dominated convergence. Now use the prime purity sum
+from Section~7 with $L=\lfloor s^{1-\beta}\rfloor$ and the
+nonheavy-row count in Section~4, replacing the number of rows
+there by $s$.
+
+\paragraph{Scope and consequence for one signing.}
+If $x$ is a signing whose late translates have an ergodic
+invariant limit satisfying the eigenvalue hypothesis and
+violating Theorem~\ref{strong}, then
+$\limsup_{d\to\infty} D_x(d)/\sqrt d=\infty$.
+Here $D_x(d)$ is the supremum of absolute progression sums
+at step $d$. Indeed a finite bound for all sufficiently large
+steps implies one at every smaller step by splitting any
+progression into finitely many rows of a larger multiple.
+It passes to every limit, implying \eqref{cap}. The same
+contrapositive applies to Theorem~\ref{alternative} with
+its stated hypotheses. The tests concern whole rows and
+any resulting discrepancy witness uses one progression.
+Their entropy cost is compatible with zero word entropy, because
+the spread of the array can grow without any bound at fixed $D$.
+We have no contradiction for unrestricted signings.
+The finite projection, variance, frequency, and list calculations are
+partially formalized in \texttt{MovingRows.lean}. The ergodic,
+spectral and limiting arguments are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{hidden} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rows/Hidden.pdf}{How much information does a progression hide?}
+\bibitem{rows} Dev Pratap Singh, \href{https://devsingh05.github.io/math/progression-structures/cascade/Rows.pdf}{Discrepancy from low-dimensional rows}.
+\bibitem{rational} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/rigidity/Rational.pdf}{All prime dilations of a square-root word}.
+\bibitem{distal} Dev Pratap Singh,
+\href{https://devsingh05.github.io/math/progression-structures/cubes/Distal.pdf}{What a tower of compact groups can learn from the signs}.
+\bibitem{jt} Asgar Jamneshan and Terence Tao,
+\href{https://arxiv.org/abs/2010.00574}{An uncountable Mackey--Zimmer theorem}, Theorem 1.6.
+\bibitem{fz} Asgar Jamneshan,
+\href{https://arxiv.org/abs/2103.17167}{An uncountable Furstenberg--Zimmer structure theory}, Theorem 1.1 and the classical ergodic case.
+\end{thebibliography}
+\end{document}

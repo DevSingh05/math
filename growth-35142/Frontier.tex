@@ -1,0 +1,169 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,longtable,array,microtype,xcolor,needspace}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=27mm,bottom=24.8mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={A lower bound of 11.75 for the growth rate of 35142-avoiding permutations}]{hyperref}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.7pt plus .5pt minus .6pt}
+\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[The growth rate for 35142]{A lower bound of 11.75 for the growth rate of 35142-avoiding permutations}
+\author{Dev Pratap Singh}
+\date{30 December 2026}
+\subjclass[2020]{Primary 05A05. Secondary 05A16}
+\keywords{Permutation patterns, insertion encoding, Stanley--Wilf limit, transfer matrix}
+\begin{document}
+\begin{abstract}
+We prove that the Stanley--Wilf limit for the classical pattern $35142$ is at least $47/4$. This improves Frazier's unconditional bound of $11.505368929169$ for the complementary pattern $31524$. We retain an active prefix of open slots and defer the other slots for independent completion. For this pattern an increasing pair can still matter when its right endpoint leaves the prefix. We preserve that endpoint at the new boundary. A weighted graph on $1166906$ states gives an integer certificate.
+\end{abstract}
+\maketitle
+
+\section{The second simple orbit}
+A permutation avoids $\beta$ if no subsequence has relative order $\beta$. Let $a_n(\beta)$ count the avoiders of length $n$ and let $L(\beta)$ denote the limit of their $n$th roots. We use the usual existence and finiteness theorem as in Frazier \cite[(1.1)]{F}.
+
+\begin{theorem}\label{main}
+For classical permutation avoidance,
+\[
+ L(35142)=L(31524)\ge 47/4.
+\]
+\end{theorem}
+
+Complementing every value $v$ to $n+1-v$ gives the equality. Frazier \cite[Theorem 1.1, (1.5)]{F} gave the unconditional lower bound $11505368929169/10^{12}$ for this class. The gain is $244631070831/10^{12}$. No hypothesis on ratios or moments is needed.
+
+The simple patterns of length five have two symmetry orbits \cite[Proposition 2.2]{F}. In the companion paper \cite{S} we treated the orbit of $25314$ by weighting completions of an unbounded number of deferred slots. Here we use that method for the other orbit. The last entry of $35142$ has rank two. It can participate in a forbidden occurrence even when it is far to the right of every slot we plan to use. The state must remember such entries after the active prefix is shortened.
+
+We use the insertion encoding of Albert, Linton and Ru\v{s}kuc \cite{ALR}. Their Definition 15 already allows bounded access depth without bounding the number of slots. The updates and closures below adapt Frazier \cite[Definitions 3.6 and 4.1]{F}. We prove the one-sided implications needed for the new truncation rule directly.
+
+\section{Pairs and triples across a cut}
+Starting from one open slot, insert successive integers in increasing order. Inserting in slot $s$ leaves a slot on the left if $\ell=1$ and on the right if $r=1$, with $\ell,r\in\{0,1\}$. Slots must ultimately be nonempty. Each final permutation determines the moves since revealing the placed entries recovers the slots as maximal runs of unrevealed positions.
+
+During the initial part of the construction, called the core, use only an active prefix $S_0,\ldots,S_{m-1}$ of the slots from left to right. All slots after these are deferred. Give a placed entry block index $d$ if exactly $d$ active slots precede it. Thus block $m$ includes all placed entries in the suffix, even those separated by deferred slots. Interior blocks $1,\ldots,m-1$ are nonempty.
+
+Use $q_0=0$, thresholds $q_d\in\{0\}\cup\{d+1,\ldots,m\}$ for $1\le d<m$, and rows $R_b\subseteq\{0,\ldots,b-1\}$ for $0\le b<m$. Start with $m=1$ and zero or empty data. For any placed values $x_1<x_2<x_3$ write $d_i$ for their block indices. Require the following, with the first condition applying to every pair even when no third entry is present.
+\begin{equation}\label{pair}
+ 1\le d_1<d_2\le m\quad\Longrightarrow\quad q_{d_1}\ge d_2 .
+\end{equation}
+\begin{equation}\label{triple}
+ d_3\le a<d_1\le b<d_2\le m\quad\Longrightarrow\quad a\in R_b .
+\end{equation}
+
+\begin{lemma}\label{guard}
+If $R_s$ is empty, an insertion into active slot $S_s$ cannot play the fourth smallest value of a forbidden occurrence in any completion by larger entries.
+\end{lemma}
+\begin{proof}
+The required position order would be $x_3,x_5,x_1,x_4,x_2$ with $x_1<x_2<x_3<x_4<x_5$. When $x_4$ is placed, the position of $x_5$ is still in a slot. It must be an earlier active slot $S_a$, separated from $S_s$ by $x_1$. The already placed triple forces $a\in R_s$ by \eqref{triple}.
+\end{proof}
+
+\section{A finite graph of active prefixes}
+A core move $(s,\ell,r)$ requires $0\le s<m$, $R_s=\varnothing$ and $m'=m+\ell+r-1\ge1$. Put $h=\ell+r-1$ and $z=s+\ell$. The inserted entry has index $z$. Old block $d$ acquires index $\delta(d)=d+h[d>s]$, with brackets denoting indicators. For each new slot $j$ its old parent index $\sigma(j)$ is $j$ for $j<s$, is $s$ for $s\le j<s+\ell+r$, and is $j-h$ otherwise. Counting child slots gives
+\begin{equation}\label{geo}
+ \delta(d)\le j\quad\Longleftrightarrow\quad d\le\sigma(j).
+\end{equation}
+
+Start the new data at zero or empty. For $0\le a<b<m'$ include $a$ in $R'_b$ if $\sigma(a)\in R_{\sigma(b)}$. For each $1\le d<m$ put $i=\delta(d)$ and $j=\delta(q_d)$. Perform the following operations.
+\begin{itemize}
+\item If $0<i<j$, raise $q'_i$ to at least $j$.
+\item If $d>s$ and $z<i<j$, include all integers in $[z,i)$ in each $R'_b$ with $i\le b<j$.
+\item If $d<z$, raise $q'_d$ to at least $z$.
+\end{itemize}
+Every raise takes the maximum of the old and specified values.
+
+\begin{lemma}\label{move}
+The update preserves \eqref{pair} and \eqref{triple} at width $m'$.
+\end{lemma}
+\begin{proof}
+An old pair still relevant has its first entry in an old interior block $d$, since $\delta(0)=0$ and $\delta(m)=m'$. The first rule works by monotonicity of $\delta$. For a new increasing pair subject to \eqref{pair}, the inserted entry is second. The first entry has new index $d$ with $1\le d<z$. Since $d\le s$ and $d<z$, its old index is also $d$ (any old index above $s$ maps to at least $z$). The third rule applies.
+
+For an old triple across two new slots, \eqref{geo} implies that the parent slots satisfy the old inequalities. In particular the parents are distinct since one placed entry separates them. The parent rule carries the required bit. For a new triple the inserted maximum is $x_3$. If the first of the two slots has index $a$, then $z\le a$. The entry $x_1$ lies in an old block $d>s$ with $\delta(d)=i$ interior. Hence
+\[
+ z\le a<i\le b<\delta(d_2)\le\delta(q_d)=j
+\]
+where $d_2$ is the old index of $x_2$. The second rule inserts the required bit.
+\end{proof}
+
+Next strengthen the data as follows. For $d=m'-1,\ldots,1$ visit indices $e$ from $d+1$ upwards while $e\le q'_d$ and $e<m'$, raising $q'_d$ to at least $q'_e$ as we go. In increasing order of $b$ from $1$ to $m'-1$ put
+\[
+ D_b=\max(\{0\}\cup\{d:1\le d\le b,\ q'_d>b\}).
+\]
+For $a=1,\ldots,b-1$, if $a\in R'_b$, add all of $R'_a$ to $R'_b$. Otherwise if $a<D_b$ and $R'_a\cap R'_b\ne\varnothing$, add $a$ to $R'_b$. Repeat the scan of this row until unchanged. Both procedures terminate since the data can only increase within finite ranges. These are forms of Frazier's closure rules. For a lower bound we need only that both implications remain valid, which follows since no bit is removed and no threshold decreases.
+
+For $1\le i<m'$ assign cost
+\[
+ c_i=1+[q'_i\ne0\ \text{and}\ q'_i\ne q'_{i-1}]
+        +[R'_i\ne\varnothing\ \text{and}\ R'_i\ne R'_{i-1}].
+\]
+Choose the largest $k$ from $1$ through $m'$ with $\sum_{i=1}^{k-1}c_i\le16$. Reject if $e=m'-k>3$. Otherwise defer the last $e$ slots, keep rows with index less than $k$, and set $q_d=\min(q'_d,k)$ for $0\le d<k$.
+
+\begin{lemma}\label{cut}
+These data meet the two implications at width $k\le17$.
+\end{lemma}
+\begin{proof}
+Every placed index $i$ becomes $\min(i,k)$. A pair beginning in a surviving interior block still has the required bound because its second index undergoes the very same truncation as the threshold. In particular a pair reaching the suffix is recorded up to $k$. For each surviving slot, whether a placed entry precedes it is unchanged. Thus all required bits for triples remain present. Each cost is at least one, giving the width bound.
+\end{proof}
+
+For instance, repeated insertions with both children in slot zero give decreasing singleton blocks, no increasing pairs and empty rows. The cost of each interior block is one. After sixteen such insertions every further one defers a slot. The number of active slots stays at seventeen while the total grows without bound.
+
+\section{Completing paths}
+Make each reachable state a vertex and each retained move an edge, keeping parallel edges. Write $o$ for the initial state. Give an edge deferring $e$ slots weight $y^e$ with $y=1/10$. Let $A_{uv}$ sum the weights of edges from $u$ to $v$. Put $x=4/47$.
+
+\begin{lemma}\label{paths}
+For every $n\ge0$, with $\mathbf1$ the column of ones,
+\[
+ \sum_{j\ge n} a_j(35142)x^j\ge x^{17+n}(A^n\mathbf1)_o .
+\]
+\end{lemma}
+\begin{proof}
+After $n$ moves from $o$, fill the remaining active slots with successive singletons from left to right. Slot zero always has an empty row. Use the updates without cutting until the final singleton ends the active phase. Next fill deferred slots in their final left-to-right order. For each, independently choose a length from one through four and use any permutation of the next interval of unused values of that length.
+
+Lemma~\ref{guard} excludes $x_4$ from the core and the singleton phase. If $x_4$ belongs to a deferred filling, then $x_5$ must be in the same filling because every position to its left outside the filling has a smaller value. The intervening $x_1$ lies there too. The values $x_2,x_3$ are between $x_1$ and $x_4$, so the interval of values forces them into this filling as well. Five entries cannot fit.
+
+For fixed $n$, revealing the first $n$ values recovers the moves and their deterministic cuts. Each deferred filling is then recovered as an entire unrevealed run. Hence distinct paths and choices give distinct avoiders. No disjointness between different $n$ is needed. The singletons have weight $x^m\ge x^{17}$ and each deferred slot contributes
+\[
+ x+2x^2+6x^3+24x^4=\frac{510172}{4879681}>\frac1{10}.
+\]
+Summing over paths gives the claim.
+\end{proof}
+
+\section{Integer verification}
+Define $B=1000A$ and use componentwise flooring in the recurrence
+\[
+ v_0=10^{12}\mathbf1,\qquad v_{i+1}=\left\lfloor Bv_i/11750\right\rfloor .
+\]
+\begin{proposition}\label{certificate}
+The graph has $1166906$ vertices and $33296196$ edges. We have $v_{290}\ge v_{289}$ and $v_{289}(o)=1038433883367$.
+\end{proposition}
+\begin{proof}
+The accompanying program \texttt{Check35142.cpp} enumerates the graph from $o$, trying all four choices of $(\ell,r)$ at each allowed slot. It compares the active width and all live thresholds and rows, using hashing only for lookup. Each row is a bit set with bit $a$ for index $a$. A temporary width of eighteen needs at most seventeen bits in a row. The four edge counts, in order of increasing $e$, are
+\[
+ 18321011,\quad6201914,\quad4992556,\quad3780715 .
+\]
+The edge code is four times the zero-based destination index plus $e$. A check after every row bounds the state count by $1200000$. At most $68$ edges are added per row, so even a final row of new states keeps codes and offsets within signed $32$-bit range.
+
+The integer edge weights are $1000,100,10,1$. Every numerator is below $68\cdot1000\cdot2^{64}<2^{81}$. The program uses unsigned $128$-bit arithmetic and checks each quotient before storing it in $64$ bits. After $289$ steps the minimum is $160292$ and the maximum is $6058094364694109895$. The next step raises the initial coordinate from the stated value to $1038591318609$. The program finds no decrease in any coordinate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $v=v_{289}$, Proposition~\ref{certificate} gives $Av\ge(47/4)v$. With $M=\max_i v(i)$, entrywise nonnegativity gives $x^n A^n\mathbf1\ge v/M$ by induction. Lemma~\ref{paths} bounds every tail below by $x^{17}v(o)/M>0$. The series therefore diverges at $4/47$, proving the lower bound by the root test.
+\end{proof}
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{9}
+\bibitem{ALR} M.~H.~Albert, S.~Linton and N.~Ru\v{s}kuc, \emph{The insertion encoding of permutations}, \href{https://doi.org/10.37236/1944}{Electron. J. Combin. 12 (2005)}, R47.
+\bibitem{F} Z.~Frazier, \emph{Unconditional lower bounds above 11 for the simple length-5 permutation classes}, \href{https://hexagonmath.org/pdf/2612.02247v1}{Hexagon 2612.02247v1}, 2026.
+\bibitem{S} D.~P.~Singh, \emph{A lower bound of 11.25 for the growth rate of 25314-avoiding permutations}, \href{https://github.com/DevSingh05/math/blob/e86729b62c093a10d2f270eefe5175c65e2a58ec/growth-25314/Growth.pdf}{first edition}, 2026.
+\end{thebibliography}
+\end{document}

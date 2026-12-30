@@ -87,3 +87,4 @@
 | 81 | [Four-torsion and Selmer dimensions](https://devsingh05.github.io/math/results/selmer-four/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
 | 82 | [Sharp root counts in circular regions and two moments of an odd sample](https://devsingh05.github.io/math/results/circular-slices/) | Geometry / Analysis / Algebra | Proof | Lean 4 · selected steps | Related prior work |
 | 83 | [Binary ranks and Selmer groups](https://devsingh05.github.io/math/results/selmer-ranks/) | Number theory / Algebra | Proof | Argument and checks | Related prior work |
+| 84 | [Many peaks in permutation intervals](https://devsingh05.github.io/math/results/permutation-ranks/) | Combinatorics / Probability | Proof | Lean 4 · selected steps | Related prior work |

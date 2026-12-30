@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many peaks in the ranks of permutation pattern intervals · Dev Pratap Singh</title>
+<meta name="description" content="Between two permutations, group the patterns by length and count each once. Pick any factor greater than one. For every sufficiently large top length, Theorem 1 gives at least a constant times its square root in high ranks, separated by low"><link rel="canonical" href="https://devsingh05.github.io/math/results/permutation-ranks/note/">
+<meta property="og:title" content="Many peaks in the ranks of permutation pattern intervals"><meta property="og:description" content="Between two permutations, group the patterns by length and count each once. Pick any factor greater than one. For every sufficiently large top length, Theorem 1 gives at least a constant times its square root in high ranks, separated by low">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/permutation-ranks/note/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a aria-current="page" href="../../../catalogue/index.html">Index</a><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="../../../about/index.html">About</a><a href="https://github.com/DevSingh05/math">GitHub</a></nav></header>
+<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 84</p><a href="../../../results/permutation-ranks/index.html">Overview</a><a href="../../../results/permutation-ranks/read/index.html">Read online</a><a href="../../../results/permutation-ranks/read/index.html#pdf">Paper (PDF)</a><a aria-current="page" href="../../../results/permutation-ranks/note/index.html">Research note</a><p>On this page</p><a href="#a-short-example">A short example</a><a href="#verification">Verification</a></div></nav><div class="mast"><a href="../index.html">← 84 / Result overview</a></div><article class="reading"><div class="note-label">Note 84 · Paper</div><h1 id="many-peaks-in-the-ranks-of-permutation-pattern-intervals">Many peaks in the ranks of permutation pattern intervals</h1>
+<p>Dev Pratap Singh · 30 December 2026</p>
+<p>A permutation contains another if some subsequence has the same relative order. Count each distinct permutation between two fixed endpoints once, grouped by its length.</p>
+<p>For every fixed factor greater than one and every sufficiently large upper length, we construct an interval with at least a constant times the square root of that length in high ranks. Between successive high ranks lies a low rank. Even the smallest selected high rank exceeds the largest selected low rank by the prescribed factor. Both endpoints are separable and have no decreasing subsequence of length five.</p>
+<h2 id="a-short-example">A short example</h2>
+<p>Form the bottom by putting decreasing blocks of the indicated sizes in increasing order. Use six singletons, a pair and seven singletons. The second permutation uses seven repetitions of a singleton and a pair, then one last pair. To form the top, place the bottom above and to the left of the second permutation.</p>
+<p>The interval has 40,106 elements. At lengths 29, 30 and 31 its counts are 3,662, 3,659 and 3,685. Thus the minimum upper length for a failure of unimodality is at most 38. We do not claim minimality.</p>
+<p>The first counterexample is due to <a href="https://itsdavis.com/solved-conjectures/results/mcnamara-steingrimsson-rank-unimodality/proof/">aadrianvv</a>. <a href="https://itsdavis.com/solved-conjectures/results/mcnamara-steingrimsson-rank-unimodality/smaller_witness/">Farilyaz</a> gave a top of length 372. The paper adapts their counting argument. The question about principal downsets is separate.</p>
+<h2 id="verification">Verification</h2>
+<p>Run the following from this directory with Python 3.10 or later. No packages are needed.</p>
+<pre><code>python3 check.py</code></pre>
+<p>The program starts from the top and deletes one entry at a time. Removing either member of an adjacent pair of consecutive values gives the same permutation after renumbering. A set removes all remaining duplicates. An inversion can serve as the doubled layer exactly when it has a smaller increasing subsequence of length six before it and a larger increasing subsequence of length seven after it. Keeping the smallest possible last entry for each increasing length tests these conditions.</p>
+<p>For the coefficient calculation use Lean 4.34.1 in a Mathlib checkout at revision d13f23b723b8a846827a245b89c10fc7d3f11612. From that checkout run</p>
+<pre><code>lake env lean /path/to/Ranks.lean</code></pre>
+<p>The declarations IntervalRanks.expansion, IntervalRanks.threeRanks and IntervalRanks.strictDip check the polynomial expansion, its three coefficients and their inequalities. They use only propext, Classical.choice and Quot.sound. The combinatorial interpretation and the asymptotic results are proved in the paper.</p>
+<p>The source Ranks.tex builds with three passes of pdfLaTeX. The final numbered section also gives uniform and Cantor limits for the normalized rank.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/5214fb799673e070202a443036066022e856ee06/permutation-ranks/README.md">Original Markdown at 5214fb7</a></p><script>
+(()=>{
+ const links=[...document.querySelectorAll('.rail a[href^="#"]')];
+ const heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+ if(!links.length)return;
+ const mark=()=>{
+  let now=-1;
+  heads.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<150)now=i});
+  links.forEach((a,i)=>a.classList.toggle('here',i===now));
+ };
+ addEventListener('scroll',mark,{passive:true});mark();
+})();
+</script></main>
+<footer><span>Curated by Astra and Dev Pratap Singh.</span><div><a href="../../../about/index.html">About and verification</a><a href="https://github.com/DevSingh05/math">Source</a><a href="https://github.com/DevSingh05/math/issues">Report an error</a></div></footer></body></html>

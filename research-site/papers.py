@@ -51,7 +51,7 @@ ENDPOINT = 'erdos-177'
 PAPERS = {
     BASIS_CONTAINERS: ('89', 'Finite bases and maximal basis width in extended permutation machines', '30 December 2026', 'Combinatorics'),
     MACHINES: ('88', 'Effective bases and enumeration for extended permutation machines', '30 December 2026', 'Combinatorics'),
-    GROWTH_35142: ('87', 'A lower bound of 12.1875 for the growth rate of 35142-avoiding permutations', '30 December 2026', 'Combinatorics'),
+    GROWTH_35142: ('87', 'A lower bound of 12.260699 for the growth rate of 35142-avoiding permutations', '30 December 2026', 'Combinatorics'),
     'primitive-characters': ('86', 'Distinguishing primitive characters on components and at primes', '30 December 2026', 'Algebra'),
     GROWTH_25314: ('85', 'A lower bound of 11.67 for the growth rate of 25314-avoiding permutations', '30 December 2026', 'Combinatorics'),
     PERMUTATION_RANKS: ('84', 'Many peaks in the ranks of permutation pattern intervals', '30 December 2026', 'Combinatorics'),
@@ -437,7 +437,7 @@ class Edition:
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
             expected = {BASIS_CONTAINERS: (9, 12, 7, 3, 10, 15),
                         MACHINES: (8, 11, 12, 3, 15, 14),
-                        GROWTH_35142: (4, 9, 5, 4, 9, 3),
+                        GROWTH_35142: (4, 9, 5, 4, 9, 4),
                         GROWTH_25314: (7, 11, 10, 5, 16, 6),
                         PERMUTATION_RANKS: (5, 9, 6, 1, 7, 6),
                         INTERPOLATION: (11, 18, 7, 8, 24, 21), JACOBI: (7, 13, 6, 4, 10, 11),

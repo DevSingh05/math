@@ -1,5 +1,9 @@
 <section class="pairing-links" id="further">
 <h2>Where the argument now reaches</h2>
+<p><strong>Can the spectrum locate the large score?</strong> Two colourings can have identical correlations at every lag, yet at the same steps one has a long monochromatic row and the other stays below the square-root scale. Zero word entropy, a singular continuous spectrum and nearly maximal row entropy can coexist. The unrestricted problem remains open.</p>
+<div class="row"><a href="note/zero-entropy/words/visits/wider/rows/index.html">What can the spectrum tell us about one row?</a><span>Seven papers</span></div>
+<div class="row"><a href="#same-spectrum">Compare scores of 128 and 36 at the same step</a><span>Interactive</span></div>
+<div class="row"><a href="note/zero-entropy/words/visits/wider/rows/verification/index.html">Checks for the seven papers</a><span>122 Lean checks</span></div>
 <p><strong>How high can each row climb?</strong> Choose a finite target for every step. One colouring can reach them all, yet every step still has a finite maximum. Any finite set of steps can use the same length. A separate argument rules out a square-root bound for recursive words with any number of integer growth rates when no two share a positive power. The question for arbitrary colourings remains open.</p>
 <div class="row"><a href="note/zero-entropy/words/visits/wider/index.html">Prescribing the scores at every step</a><span>Four papers</span></div>
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/common-length/">Explore 32 steps with the same 4,096 readings per window</a><span>Interactive</span></div>
@@ -65,6 +69,104 @@
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Runs.pdf">Choosing a finite list of scales before seeing the signs</a><span>PDF · 3 pp.</span></div>
 <div class="row"><a href="https://devsingh05.github.io/math/progression-structures/further/Eight.pdf">Rules of size at most eight with one shorter image</a><span>PDF · 6 pp.</span></div>
 </section>
+<section id="same-spectrum" aria-labelledby="tw-title">
+<style>
+#same-spectrum{background:#f6f3eb;border:1px solid #d9d2c5;color:#192f37;font:16px/1.45 var(--sans,system-ui);border-radius:14px;padding:clamp(14px,3vw,28px);margin:28px 0}
+#same-spectrum h2{margin:0;font-size:clamp(25px,4vw,35px);line-height:1.13}
+#same-spectrum p{font:inherit;margin:12px 0}
+#same-spectrum .tw-line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+#same-spectrum button,#same-spectrum select{min-height:44px;min-width:48px;background:#fff;border-radius:8px;border:1px solid #6b898e;color:#164354;padding:7px 11px;font:600 15px/1.2 var(--sans,system-ui);cursor:pointer}
+#same-spectrum button[aria-pressed=true]{background:#174e61;color:white}
+#same-spectrum label{font-size:15px;font-weight:600}
+#same-spectrum :focus-visible{outline:3px solid #b84e21;outline-offset:2px}
+#same-spectrum input{width:100%;height:30px;accent-color:#174e61;cursor:pointer}
+#same-spectrum .tw-box{background:white;border:1px solid #e4ddd1;border-radius:10px;padding:14px;margin:12px 0}
+#same-spectrum .tw-results{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:8px}
+#same-spectrum .tw-results div{padding:8px 2px;border-top:3px solid currentColor;font-weight:650;font-size:15px}
+#same-spectrum .tw-results output{display:block;font-size:32px;line-height:1.2}
+#same-spectrum .tw-x{color:#0e625d}
+#same-spectrum .tw-y{color:#9b421b}
+#same-spectrum .tw-small{font-size:14px}
+@media(max-width:520px){#same-spectrum .tw-line:has(#tw-first){display:grid;grid-template-columns:1fr 1fr;gap:7px}#same-spectrum #tw-first,#same-spectrum #tw-second{padding:7px 3px;font-size:13px}}
+#same-spectrum summary{cursor:pointer;font-weight:600}
+#same-spectrum svg{width:100%;height:clamp(180px,28vw,248px);display:block}
+#same-spectrum svg path{fill:none;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#same-spectrum .tw-stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+<h2 id="tw-title">Same correlations, different scores</h2>
+<p>Take two words of <strong id="tw-size"></strong> signs. At every lag, the number of agreeing pairs is identical. How different can the scores get on a single progression?</p>
+<div class="tw-line" role="group" aria-label="Choose a step and pair of words"><b>Step</b>
+<button type="button" data-d="16">16</button><button type="button" data-d="32">32</button><button type="button" data-d="64">64</button><button type="button" data-d="128">128</button>
+</div>
+<div class="tw-box">
+<div class="tw-results" aria-live="polite">
+<div class="tw-x">Reversed<output id="tw-topx"></output></div>
+<div class="tw-y">Original<output id="tw-topy"></output></div>
+</div>
+<p class="tw-small">Largest absolute score over all starts and lengths at this step. Choosing a step loads a different pair of words.</p>
+<svg viewBox="0 0 640 212" preserveAspectRatio="none" role="img" aria-label="Cumulative scores for the two rows on the same residue">
+<path id="tw-zero" stroke="#c1cacc" stroke-dasharray="4 4"/>
+<path id="tw-x" stroke="#0e625d"/>
+<path id="tw-y" stroke="#b45022"/>
+</svg>
+<label for="tw-r">First site of row <output id="tw-current"></output></label>
+<input type="range" min="0" step="1" id="tw-r">
+<div class="tw-stats"><span class="tw-x">Reversed row <output id="tw-localx"></output></span><span class="tw-y">Original row <output id="tw-localy"></output></span></div>
+<div class="tw-line"><button id="tw-first" type="button">Best reversed row</button><button id="tw-second" type="button">Best original row</button></div>
+<p class="tw-small">Each line starts at zero. Read the signs from left to right, adding or subtracting one. The distance between the highest and lowest points gives the best absolute score on that row.</p>
+</div>
+<details><summary>Compare a lag and see the construction</summary>
+<p>Choose the distance between two signs. For every possible pair, add one if the signs agree and subtract one if they differ.</p>
+<label for="tw-lag">Lag <output id="tw-gap"></output></label>
+<input type="range" min="0" id="tw-lag" step="1">
+<div class="tw-stats"><span class="tw-x">Reversed <output id="tw-cx"></output></span><span class="tw-y">Original <output id="tw-cy"></output></span></div>
+<p>Start with a short sign word and add one extra sign at its end. Make one copy of the longer word for each sign in the short word. A minus flips all the signs of its copy. For the second construction read the short word backwards when choosing the flips. At the right step, signs meet matching copies of themselves, and each pair multiplies to plus one.</p>
+<p><a href="https://devsingh05.github.io/math/progression-structures/rows/Twins.pdf">Read the infinite construction</a> · <a href="https://devsingh05.github.io/math/progression-structures/rows/checks/Twins.py">Check every lag</a></p>
+</details>
+<script>
+(function(){
+ const root=document.currentScript.closest('section'),el=id=>root.querySelector('#tw-'+id);
+ const seeds={"16": "+--+--+++----+---", "32": "+++--++-------+--+-+---++----+++-", "64": "+---+++-----++++--+-+-++-+++-+-++--+++++++--++---++++-++---++++--", "128": "+++----++------+++--+++---+++++++-+--+++--+--+-+-+--++++++--++++-+-+--+-+++---++-+++++--+-+-++--+-+++-++---+--+++++----+-++-+--+-"};
+ let X,Y,d;
+ const row=(w,a)=>{const z=[0];for(let i=a;i<w.length;i+=d)z.push(z[z.length-1]+w[i]);return z};
+ const span=z=>Math.max(...z)-Math.min(...z);
+ const all=w=>Array.from({length:d},(_,i)=>span(row(w,i)));
+ const trace=j=>{
+   el('r').value=j;el('current').value=j;
+   let x=row(X,j),y=row(Y,j),lo=Math.min(...x,...y),hi=Math.max(...x,...y);
+   const py=v=>202-(v-lo)*192/(hi-lo),path=z=>z.map((v,i)=>(i?'L':'M')+(8+i*624/(z.length-1))+' '+py(v)).join(' ');
+   el('x').setAttribute('d',path(x));el('y').setAttribute('d',path(y));
+   el('zero').setAttribute('d','M8 '+py(0)+'H632');
+   el('localx').value=span(x);el('localy').value=span(y);
+ };
+ const compare=()=>{
+   const h=+el('lag').value;
+   el('gap').value=h;
+   const corr=w=>{let s=0;for(let i=h;i<w.length;i++)s+=w[i]*w[i-h];return s};
+   el('cx').value=corr(X);el('cy').value=corr(Y);
+ };
+ function load(n){
+  d=n;const w=Array.from(seeds[d],s=>s==='+'?1:-1);
+  const u=w.slice(0,-1),make=b=>b.flatMap(sign=>w.map(x=>x*sign));
+  X=make(u.slice().reverse());Y=make(u);
+  el('size').textContent=X.length.toLocaleString('en-US');
+  el('r').max=d-1;
+  root.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.d===d)));
+  const x=all(X),y=all(Y),mx=Math.max(...x),my=Math.max(...y);
+  el('topx').value=mx;el('topy').value=my;
+  el('first').onclick=()=>trace(d-1);
+  el('second').onclick=()=>trace(y.indexOf(my));
+  el('lag').max=X.length-1;el('lag').value=d;
+  compare();trace(d-1);
+ }
+ root.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>load(+b.dataset.d));
+ el('lag').oninput=compare;
+ el('r').oninput=()=>trace(+el('r').value);
+ load(128);
+})();
+</script>
+</section>
+
 <section id="choose-a-score" aria-labelledby="cs-heading">
 <style>
 #choose-a-score{margin:28px 0 38px;padding:clamp(15px,3vw,29px);background:#eef4f0;color:#153c36;border:1px solid #c7dbd2;border-radius:15px;font:16px/1.48 var(--sans,system-ui)}

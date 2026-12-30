@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking the seven papers on row entropy · Dev Pratap Singh</title>
+<meta name="description" content="Two colourings can have identical correlations at every lag and sharply different scores at the same steps. Compare 128 with 36 on the same step. For any list of targets, one colouring reaches all of them with finite discrepancy at every st"><link rel="canonical" href="https://devsingh05.github.io/math/results/progression-structures/note/zero-entropy/words/visits/wider/rows/verification/">
+<meta property="og:title" content="Checking the seven papers on row entropy"><meta property="og:description" content="Two colourings can have identical correlations at every lag and sharply different scores at the same steps. Compare 128 with 36 on the same step. For any list of targets, one colouring reaches all of them with finite discrepancy at every st">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/progression-structures/note/zero-entropy/words/visits/wider/rows/verification/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../../../../../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../../../../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../../../../../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a aria-current="page" href="../../../../../../../../../catalogue/index.html">Index</a><a href="../../../../../../../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../../../../../../../experiments/index.html">Experiments</a><a href="../../../../../../../../../history/index.html">Updates</a><a href="../../../../../../../../../about/index.html">About</a><a href="https://github.com/DevSingh05/math">GitHub</a></nav></header>
+<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 73</p><a href="../../../../../../../../../results/progression-structures/index.html">Overview</a><a href="../../../../../../../../../results/progression-structures/note/index.html">Note</a><a aria-current="page" href="#content">Supplement 73.33</a><p>On this page</p><a href="#finite-comparison">Finite comparison</a><a href="#formal-scope">Formal scope</a><a href="#reproduction">Reproduction</a></div></nav><div class="mast"><a href="../../../../../../../index.html">← 73 / Result overview</a> &nbsp; · &nbsp; <a href="../../../../../../index.html">Main note</a></div><article class="reading"><div class="note-label">Supplement 73.33</div><h1 id="checking-the-seven-papers-on-row-entropy">Checking the seven papers on row entropy</h1>
+<details class="contents sections"><summary>Sections in this note</summary><ul><li><a href="#finite-comparison">Finite comparison</a></li><li><a href="#formal-scope">Formal scope</a></li><li><a href="#reproduction">Reproduction</a></li></ul></details><p><a href="../index.html">Overview</a> · <a href="https://devsingh05.github.io/math/progression-structures/rows/RowEntropy.pdf">Combined PDF</a> · <a href="https://devsingh05.github.io/math/progression-structures/rows/RowEntropy.zip">Archive</a> · <a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/SHA256SUMS">Checksums</a></p>
+<p>Eight Lean modules contain 122 selected statements. The complete theorems are research drafts. There has been no external peer review. Separate proof reviews checked the reversal argument, the spectral estimates, the shifted grid, the walk construction, the information estimates and the use of Hecke operators. The new examples do not settle the unrestricted question.</p>
+<h2 id="finite-comparison">Finite comparison</h2>
+<p>For each pair in the <a href="https://devsingh05.github.io/math/results/progression-structures/#same-spectrum">interactive comparison</a>, the <a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/checks/Twins.py">example script</a> checks every nonnegative lag up to the word length minus one. It stores the signs as bits. An exclusive-or counts disagreements between shifted copies. The signed lag sum equals the overlap length minus twice that count. To check all lengths of a progression at one step, it subtracts the minimum running sum from the maximum on each residue. See the <a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/logs/Twins.log">output</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Step</th>
+<th style="text-align: right;">Word length</th>
+<th style="text-align: right;">Best reversed score</th>
+<th style="text-align: right;">Best original score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">272</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1,056</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">4,160</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">16,512</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">36</td>
+</tr>
+</tbody>
+</table>
+<p>The examples were chosen by a finite search for a visible separation. They neither certify optimality of these numbers nor replace the proof for infinite signings.</p>
+<h2 id="formal-scope">Formal scope</h2>
+<ul>
+<li><a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/lean/Reverse.lean">Reverse</a> has 25 checks on word polynomials, reversal, the two row formulae, reflected pairs and boundary terms in the entropy estimate.</li>
+<li><a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/lean/NearMax.lean">NearMax</a> has 14 checks on random word estimates, carries, the sum over row frequencies and entropy. <a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/lean/Periods.lean">Periods</a> has seven on prime periods, including the bound on the number of exceptional indices after erasing one piece.</li>
+<li><a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/lean/Wrap.lean">Wrap</a> has 15 checks on the shifted grid, including the two pieces of the wrapped progression, orthogonality, Parseval and the geometric-sum test. <a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/lean/Loss.lean">Loss</a> has seven on overlap, relative entropy and inversion.</li>
+<li><a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/lean/Match.lean">Match</a> has 18 checks on matrix updates, deferrals and covariance estimates in the finite construction.</li>
+<li><a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/lean/Hidden.lean">Hidden</a> has 19 checks on prediction, conditioning and sampling. <a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/lean/Hecke.lean">Hecke</a> has 17 on coordinate changes and estimates in the averaging argument.</li>
+</ul>
+<p>The existence arguments for the random words, asymptotic estimates, stochastic walk, operator norm input, measure and spectral arguments, the use of prior results and assembly of the proofs remain written mathematics.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>In the extracted directory, run the following commands with Python 3 and assertions enabled.</p>
+<pre class="sh"><code>shasum -a 256 -c SHA256SUMS
+python3 -B checks/Twins.py</code></pre>
+<p>From a built Mathlib project using Lean 4.33.1 and Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474, run the checking script with its absolute path.</p>
+<pre class="sh"><code>lake env sh /absolute/path/to/rows/checks/recheck.sh</code></pre>
+<p>The script compiles the modules with warnings treated as errors in a new directory. The <a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/checks/audit.py">audit</a> compares each named declaration with its axiom report and rejects proof placeholders. The original reports are in the logs directory.</p>
+<p>Compile each TeX source with pdfLaTeX three times. With PyMuPDF installed, run the following command from the collection directory to combine the PDFs, add bookmarks and check links within the collection. Choose a fresh output path.</p>
+<pre class="sh"><code>python3 checks/collect.py /path/to/new-copy.pdf</code></pre>
+</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/ad8f9482d9ff62a29ba4dfb8f6c475349b600bd2/progression-structures/rows/Checks.md">Original Markdown at ad8f948</a></p><script>
+(()=>{
+ const links=[...document.querySelectorAll('.rail a[href^="#"]')];
+ const heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+ if(!links.length)return;
+ const mark=()=>{
+  let now=-1;
+  heads.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<150)now=i});
+  links.forEach((a,i)=>a.classList.toggle('here',i===now));
+ };
+ addEventListener('scroll',mark,{passive:true});mark();
+})();
+</script></main>
+<footer><span>Curated by Astra and Dev Pratap Singh.</span><div><a href="../../../../../../../../../about/index.html">About and verification</a><a href="https://github.com/DevSingh05/math">Source</a><a href="https://github.com/DevSingh05/math/issues">Report an error</a></div></footer></body></html>

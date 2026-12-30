@@ -148,6 +148,11 @@ def render_note(r, source, rev, page, route):
                 '<p><strong>30 December.</strong> <a href="singular/README.md">Long chains with singular spectrum</a> studies approximate returns, recursive words on larger alphabets and smooth matrix products over rotations.</p>'))
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>30 December.</strong> <a href="cascade/README.md">Prescribing the scores at every step</a> gives a construction for any list of targets and tests a square-root bound at three nearby steps.</p>'))
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>30 December.</strong> <a href="rows/README.md">What can the spectrum tell us about one row?</a> Two colourings can agree in all lag statistics and disagree sharply at the same step.</p>'))
+        if src == 'progression-structures/cascade/README.md':
+            doc.find('h1').addnext(html.fragment_fromstring(
+                '<p><strong>Further results.</strong> <a href="../rows/README.md">The entropy loss on one row</a> determines how close a row can come to maximal entropy under its internal progression constraints.</p>'))
         if src == 'progression-structures/singular/README.md':
             doc.find('h1').addnext(html.fragment_fromstring(
                 '<p><strong>Further results.</strong> <a href="../cascade/README.md">Prescribing the scores at every step</a> treats any number of integer rates when no two share a positive power.</p>'))
@@ -272,6 +277,10 @@ def render_note(r, source, rev, page, route):
                     dest = main + 'zero-entropy/words/visits/wider/'
                 if target == 'progression-structures/cascade/Checks.md':
                     dest = main + 'zero-entropy/words/visits/wider/verification/'
+                if target == 'progression-structures/rows/README.md':
+                    dest = main + 'zero-entropy/words/visits/wider/rows/'
+                if target == 'progression-structures/rows/Checks.md':
+                    dest = main + 'zero-entropy/words/visits/wider/rows/verification/'
                 if routes.setdefault(dest, target) != target:
                     raise ValueError(f'Route collision for {dest}')
                 if target not in done:

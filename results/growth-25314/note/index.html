@@ -1,39 +1,36 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A lower bound of 11.25 for the growth rate of 25314-avoiding permutations · Dev Pratap Singh</title>
-<meta name="description" content="Build a permutation by inserting entries from smallest to largest. Track a changing prefix of the open gaps. A gap set aside on the right can be filled at the end by any ordering of up to four new entries. Weighting those choices gives an u"><link rel="canonical" href="https://devsingh05.github.io/math/results/growth-25314/note/">
-<meta property="og:title" content="A lower bound of 11.25 for the growth rate of 25314-avoiding permutations"><meta property="og:description" content="Build a permutation by inserting entries from smallest to largest. Track a changing prefix of the open gaps. A gap set aside on the right can be filled at the end by any ordering of up to four new entries. Weighting those choices gives an u">
+<title>A lower bound of 11.66 for the growth rate of 25314-avoiding permutations · Dev Pratap Singh</title>
+<meta name="description" content="A gap set aside for later can share a block of values with other gaps. The proof identifies which cuts through that block keep the completed permutation free of 25314. Reversal gives the same result for 41352."><link rel="canonical" href="https://devsingh05.github.io/math/results/growth-25314/note/">
+<meta property="og:title" content="A lower bound of 11.66 for the growth rate of 25314-avoiding permutations"><meta property="og:description" content="A gap set aside for later can share a block of values with other gaps. The proof identifies which cuts through that block keep the completed permutation free of 25314. Reversal gives the same result for 41352.">
 <meta property="og:url" content="https://devsingh05.github.io/math/results/growth-25314/note/"><meta property="og:type" content="article">
 <link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
 <body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a aria-current="page" href="../../../catalogue/index.html">Index</a><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="../../../about/index.html">About</a><a href="https://github.com/DevSingh05/math">GitHub</a></nav></header>
-<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 85</p><a href="../../../results/growth-25314/index.html">Overview</a><a href="../../../results/growth-25314/read/index.html">Read online</a><a href="../../../results/growth-25314/read/index.html#pdf">Paper (PDF)</a><a aria-current="page" href="../../../results/growth-25314/note/index.html">Research note</a><p>On this page</p><a href="#reproducing-the-certificate">Reproducing the certificate</a><a href="#building-the-paper">Building the paper</a><a href="#formal-scope">Formal scope</a></div></nav><div class="mast"><a href="../index.html">← 85 / Result overview</a></div><article class="reading"><div class="note-label">Note 85 · Paper</div><h1 id="a-lower-bound-of-1125-for-the-growth-rate-of-25314-avoiding-permutations">A lower bound of 11.25 for the growth rate of 25314-avoiding permutations</h1>
-<details class="contents sections"><summary>Sections in this note</summary><ul><li><a href="#reproducing-the-certificate">Reproducing the certificate</a></li><li><a href="#building-the-paper">Building the paper</a></li><li><a href="#formal-scope">Formal scope</a></li></ul></details><p>Dev Pratap Singh · 30 December 2026</p>
-<p>Count permutations of length n that contain no subsequence with relative order 25314. The limit of the nth roots of these counts is at least 45/4. Reversal gives the same result for 41352. The improvement over <a href="https://hexagonmath.org/pdf/2612.02247v1#page=5">Zachary Frazier, Theorem 1.1, equation (1.5)</a> is exactly 0.243697478992. Both results are unconditional.</p>
-<p>The construction reveals entries in order of value. It keeps track of at most nineteen open slots at the left and sets aside some slots on the right. There is no fixed bound on the number set aside. Each can eventually hold an arbitrary permutation of one to four entries. The paper proves that these completions preserve avoidance and that the total weight of paths supplies a lower bound for a tail of the counting series.</p>
-<h2 id="reproducing-the-certificate">Reproducing the certificate</h2>
-<p>Use a C++17 compiler with unsigned 128-bit integer support, such as Clang or GCC on a 64-bit target. Run these commands from the directory containing the source.</p>
-<pre><code>c++ -O3 -std=c++17 Check25314.cpp -o check25314
-./check25314</code></pre>
-<p>The program takes no arguments or input files. On an arm64 machine using Apple Clang 21 the run took about 12 seconds and used about 307 MiB of resident memory. The expected output is</p>
-<pre><code>States 652668 edges 20342293
-By exponent 15679911 3090905 1271494 299983
-v443 min 66880 max 37151398558534844
-Root 280145600665 -&gt; 280622311477 violations 0
+<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 85</p><a href="../../../results/growth-25314/index.html">Overview</a><a href="../../../results/growth-25314/read/index.html">Read online</a><a href="../../../results/growth-25314/read/index.html#pdf">Paper (PDF)</a><a aria-current="page" href="../../../results/growth-25314/note/index.html">Research note</a><p>On this page</p><a href="#reproducing-the-finite-certificate">Reproducing the finite certificate</a><a href="#formal-scope">Formal scope</a></div></nav><div class="mast"><a href="../index.html">← 85 / Result overview</a></div><article class="reading"><div class="note-label">Note 85 · Paper</div><h1 id="a-lower-bound-of-1166-for-the-growth-rate-of-25314-avoiding-permutations">A lower bound of 11.66 for the growth rate of 25314-avoiding permutations</h1>
+<p>Dev Pratap Singh · Second edition · 30 December 2026</p>
+<p>The Stanley–Wilf limit for the classical pattern 25314 is at least 583/50. Reversing positions gives the same result for 41352. The increase over the <a href="https://github.com/DevSingh05/math/blob/e86729b62c093a10d2f270eefe5175c65e2a58ec/growth-25314/Growth.pdf">first edition</a> is 41/100.</p>
+<p>This edition fills groups of deferred slots together. Each group receives a permutation cut into nonempty pieces. The cuts must avoid separating the first two entries of a 312 occurrence from its last entry. The paper gives the additional condition on the original separators that makes these choices safe.</p>
+<h2 id="reproducing-the-finite-certificate">Reproducing the finite certificate</h2>
+<p>Use a C++17 compiler on a 64-bit machine supporting unsigned 128-bit integers. Run from the directory containing the source.</p>
+<pre><code>c++ -std=c++17 -O3 CheckGroups.cpp -o check
+./check</code></pre>
+<p>Allow about 2 GB of available memory. The program enumerates the fillings through length eleven, constructs the graph and carries out 315 integer updates. Expected output</p>
+<pre><code>q[1] = 106784
+q[2] = 28263
+q[3] = 10140
+q[4] = 4107
+q[5] = 1694
+q[6] = 657
+q[7] = 222
+States 3190578 edges 157522358
+Step 315 root 8722158186813 to 8732780157512 violations 0
 PASS</code></pre>
-<p>Each edge represents one move. The four counts group the edges by the number of newly deferred slots, from zero to three. The program reconstructs the graph and iterates the integer recurrence in Section 5. It checks that no coordinate decreases on the 444th update and that the initial state's coordinate before this update is positive. This establishes the finite vector inequality used in the proof. The combinatorial justification of the state transitions and the counting argument are in the paper.</p>
-<h2 id="building-the-paper">Building the paper</h2>
-<p>The source uses the AMS article class and Latin Modern fonts. To build in a fresh directory, run</p>
-<pre><code>mkdir build
-cd build
-pdflatex -no-shell-escape -halt-on-error ../Growth.tex
-pdflatex -no-shell-escape -halt-on-error ../Growth.tex
-pdflatex -no-shell-escape -halt-on-error ../Growth.tex</code></pre>
 <h2 id="formal-scope">Formal scope</h2>
-<p>Prefix.lean uses Lean 4.34.1 and Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612. From a checkout of that revision with its dependencies available, run</p>
-<pre><code>lake env lean /path/to/Prefix.lean</code></pre>
-<p>PrefixGrowth.lower and PrefixGrowth.uniformBound prove the implication from a rational matrix inequality to a positive uniform lower bound for the rescaled path sums. They assume nonnegative entries, a bounded vector with positive root coordinate and the componentwise inequality. PrefixGrowth.completion and PrefixGrowth.comparison verify the two numerical comparisons. Only propext, Classical.choice and Quot.sound appear in the axiom reports.</p>
-<p>The formal proof does not construct the graph, check the integer iteration, verify the injection or deduce the Stanley–Wilf limit. Those steps use the separate certificate and the argument in the paper.</p>
-</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/e86729b62c093a10d2f270eefe5175c65e2a58ec/growth-25314/README.md">Original Markdown at e86729b</a></p><script>
+<p>Groups.lean uses Lean 4.34.1 with Mathlib at d13f23b723b8a846827a245b89c10fc7d3f11612. From a checkout with dependencies installed, run</p>
+<pre><code>lake env lean /path/to/Groups.lean</code></pre>
+<p>GroupGrowth.completion checks the seven floors from the given count table. GroupGrowth.comparison checks the improvements. GroupGrowth.lower and GroupGrowth.uniformBound derive the rational path estimate from the vector inequality and the stated positivity and boundedness hypotheses. The only axioms reported are propext, Classical.choice and Quot.sound. Graph construction, filling counts and the actual vector iteration are checked by the C++ program. The injection and limit argument are in the paper.</p>
+<p>Build Growth.tex with three passes of pdfLaTeX in a fresh directory.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/de9a9acf46d77f3f4b99e22de7fee1d7d76808d4/growth-25314/v2/README.md">Original Markdown at de9a9ac</a></p><script>
 (()=>{
  const links=[...document.querySelectorAll('.rail a[href^="#"]')];
  const heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));

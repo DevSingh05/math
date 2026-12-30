@@ -5,33 +5,33 @@
   "area": "Combinatorics",
   "topic": "Combinatorics",
   "also": [],
-  "title": "A lower bound of 11.25 for the growth rate of 25314-avoiding permutations",
+  "title": "A lower bound of 11.66 for the growth rate of 25314-avoiding permutations",
   "short_title": "Growth of permutations avoiding 25314",
   "scope": "answer",
   "verdict": "Preprint",
   "lean": "part",
   "method": "assisted",
   "result": "bounds",
-  "lean_scope": "Lean checks the rational matrix implication from a subeigenvector to a uniform lower bound on weighted path counts, and two numerical inequalities. It leaves the insertion argument, graph construction, certificate computation and analytic conclusion to the paper and code.",
-  "lean_link": "https://github.com/DevSingh05/math/blob/e86729b62c093a10d2f270eefe5175c65e2a58ec/growth-25314/Prefix.lean",
-  "source_commit": "e86729b62c093a10d2f270eefe5175c65e2a58ec",
+  "lean_scope": "Lean checks the weight calculation from the supplied counts, the numerical comparisons and the abstract path estimate. The C++ program checks the finite enumeration and integer iteration. The combinatorial and analytic arguments are on paper.",
+  "lean_link": "https://github.com/DevSingh05/math/blob/de9a9acf46d77f3f4b99e22de7fee1d7d76808d4/growth-25314/v2/Groups.lean",
+  "source_commit": "de9a9acf46d77f3f4b99e22de7fee1d7d76808d4",
   "source_html": "Combinatorics · Dev Pratap Singh, 30 Dec 2026 · Preprint",
   "links": [
     {
       "label": "Source and checks",
-      "url": "https://github.com/DevSingh05/math/tree/e86729b62c093a10d2f270eefe5175c65e2a58ec/growth-25314"
+      "url": "https://github.com/DevSingh05/math/tree/de9a9acf46d77f3f4b99e22de7fee1d7d76808d4/growth-25314/v2"
     },
     {
       "label": "LaTeX",
-      "url": "https://github.com/DevSingh05/math/blob/e86729b62c093a10d2f270eefe5175c65e2a58ec/growth-25314/Growth.tex"
+      "url": "https://github.com/DevSingh05/math/blob/de9a9acf46d77f3f4b99e22de7fee1d7d76808d4/growth-25314/v2/Growth.tex"
     },
     {
       "label": "C++ certificate",
-      "url": "https://github.com/DevSingh05/math/blob/e86729b62c093a10d2f270eefe5175c65e2a58ec/growth-25314/Check25314.cpp"
+      "url": "https://github.com/DevSingh05/math/blob/de9a9acf46d77f3f4b99e22de7fee1d7d76808d4/growth-25314/v2/CheckGroups.cpp"
     },
     {
       "label": "Lean implication",
-      "url": "https://github.com/DevSingh05/math/blob/e86729b62c093a10d2f270eefe5175c65e2a58ec/growth-25314/Prefix.lean"
+      "url": "https://github.com/DevSingh05/math/blob/de9a9acf46d77f3f4b99e22de7fee1d7d76808d4/growth-25314/v2/Groups.lean"
     },
     {
       "label": "Counts in the OEIS",
@@ -46,15 +46,15 @@
   ],
   "render_note": true,
   "extent": "Unconditional lower bound on the Stanley–Wilf limit of the classical pattern 25314 and its reverse 41352",
-  "teaser": "Deferring some gaps until the last step gives a larger family of permutations that provably avoid 25314.",
+  "teaser": "Filling several gaps together raises the unconditional lower bound from 11.25 to 11.66.",
   "label": "Growth rate of permutations avoiding 25314",
-  "value_html": "11.006302521008 → 11.25",
-  "note_html": "Both numbers are lower bounds. The exact growth rate is unknown.",
-  "summary_html": "Build a permutation by inserting entries from smallest to largest. Track a changing prefix of the open gaps. A gap set aside on the right can be filled at the end by any ordering of up to four new entries. Weighting those choices gives an unconditional improvement over <a href=\"https://hexagonmath.org/pdf/2612.02247v1#page=5\">Zachary Frazier’s Theorem 1.1</a>. Reversing a permutation gives the same result for 41352.",
-  "overlap": "The construction uses the insertion encoding of Albert, Linton and Ruškuc and the state updates and dominance rules of Zachary Frazier. The improvement uses permanent deferral and weighted completions.",
+  "value_html": "11.25 → 11.66",
+  "note_html": "The second edition raises the unconditional lower bound. The exact growth rate remains open.",
+  "summary_html": "A gap set aside for later can share a block of values with other gaps. The proof identifies which cuts through that block keep the completed permutation free of 25314. Reversal gives the same result for 41352.",
+  "overlap": "The proof uses the insertion encoding of Albert, Linton and Ruškuc and the update and dominance rules of Zachary Frazier. The second edition fills groups of deferred slots together.",
   "evidence": [
-    "The checker constructs 652,668 states and 20,342,293 directed edges, counting parallel moves separately. The integer comparison passes at iteration 444.",
-    "A separate implementation reproduced the graph and numerical certificate. AI reviews examined the proof and the comparison with earlier work."
+    "The certificate uses 3,190,578 states and 157,522,358 edges. No coordinate decreases on the 315th update.",
+    "A separate implementation reproduced the graph, the counts of fillings and the comparison. AI reviews examined the proof and earlier work."
   ],
   "related": [
     "growth-35142",
@@ -67,5 +67,6 @@
     "direction": "lower",
     "formula": "L(25314)=L(41352)\\ge b",
     "explanation": "The limit is the asymptotic nth root of the number of length-n permutations avoiding the pattern. The bound uses no assumption on moments or log-convexity."
-  }
+  },
+  "source_subdir": "v2"
 }

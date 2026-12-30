@@ -5,33 +5,37 @@
   "area": "Combinatorics",
   "topic": "Combinatorics",
   "also": [],
-  "title": "A lower bound of 11.75 for the growth rate of 35142-avoiding permutations",
+  "title": "A lower bound of 12.1875 for the growth rate of 35142-avoiding permutations",
   "short_title": "Growth of permutations avoiding 35142",
   "scope": "answer",
   "verdict": "Preprint",
   "lean": "part",
   "method": "assisted",
   "result": "bounds",
-  "lean_scope": "Lean checks the rational matrix implication from a subeigenvector to a uniform lower bound on weighted path counts, and two numerical inequalities. It leaves the insertion argument, graph construction, certificate computation and analytic conclusion to the paper and code.",
-  "lean_link": "https://github.com/DevSingh05/math/blob/10cf825aa8ca26273d529eb472fb5683c71527a2/growth-35142/Mask.lean",
-  "source_commit": "10cf825aa8ca26273d529eb472fb5683c71527a2",
+  "lean_scope": "Lean proves the abstract rational path estimate and the numerical comparisons. The finite table is checked in C++. The insertion and limit arguments are on paper.",
+  "lean_link": "https://github.com/DevSingh05/math/blob/8ff3a6705fdd92da03397a43873890068ec32e3b/growth-35142/v2/Cover.lean",
+  "source_commit": "8ff3a6705fdd92da03397a43873890068ec32e3b",
   "source_html": "Combinatorics · Dev Pratap Singh, 30 Dec 2026 · Preprint",
   "links": [
     {
       "label": "Source and checks",
-      "url": "https://github.com/DevSingh05/math/tree/10cf825aa8ca26273d529eb472fb5683c71527a2/growth-35142"
+      "url": "https://github.com/DevSingh05/math/tree/8ff3a6705fdd92da03397a43873890068ec32e3b/growth-35142/v2"
     },
     {
       "label": "LaTeX",
-      "url": "https://github.com/DevSingh05/math/blob/10cf825aa8ca26273d529eb472fb5683c71527a2/growth-35142/Frontier.tex"
+      "url": "https://github.com/DevSingh05/math/blob/8ff3a6705fdd92da03397a43873890068ec32e3b/growth-35142/v2/Frontier.tex"
     },
     {
       "label": "C++ certificate",
-      "url": "https://github.com/DevSingh05/math/blob/10cf825aa8ca26273d529eb472fb5683c71527a2/growth-35142/Check35142.cpp"
+      "url": "https://github.com/DevSingh05/math/blob/8ff3a6705fdd92da03397a43873890068ec32e3b/growth-35142/v2/Verify.cpp"
+    },
+    {
+      "label": "Potential table (30 MB)",
+      "url": "https://raw.githubusercontent.com/DevSingh05/math/8ff3a6705fdd92da03397a43873890068ec32e3b/growth-35142/v2/Potentials.txt"
     },
     {
       "label": "Lean implication",
-      "url": "https://github.com/DevSingh05/math/blob/10cf825aa8ca26273d529eb472fb5683c71527a2/growth-35142/Mask.lean"
+      "url": "https://github.com/DevSingh05/math/blob/8ff3a6705fdd92da03397a43873890068ec32e3b/growth-35142/v2/Cover.lean"
     },
     {
       "label": "Counts in the OEIS",
@@ -46,17 +50,18 @@
   ],
   "render_note": true,
   "extent": "Unconditional lower bound on the Stanley–Wilf limit of the classical pattern 35142 and its complement 31524",
-  "teaser": "Deferring some gaps until the last step gives a larger family of permutations that provably avoid 35142.",
+  "teaser": "Choosing a listed state with stronger constraints raises the lower bound from 11.75 to 12.1875.",
   "label": "Growth rate of permutations avoiding 35142",
-  "value_html": "11.505368929169 → 11.75",
-  "note_html": "Both numbers are lower bounds. The exact growth rate is unknown.",
-  "summary_html": "Build a permutation by inserting entries from smallest to largest. Track a changing prefix of the open gaps. A gap set aside on the right can be filled at the end by any ordering of up to four new entries. Weighting those choices gives an unconditional improvement over <a href=\"https://hexagonmath.org/pdf/2612.02247v1#page=5\">Zachary Frazier’s Theorem 1.1</a>. Complementing a permutation gives the same result for 31524.",
-  "overlap": "The construction uses the insertion encoding of Albert, Linton and Ruškuc and the state updates and dominance rules of Zachary Frazier. The companion paper on 25314 supplies the weighted completion method. The second orbit requires keeping increasing pairs at the new boundary.",
+  "value_html": "11.75 → 12.1875",
+  "note_html": "The second edition raises the unconditional lower bound. The exact growth rate remains open.",
+  "summary_html": "Build a permutation from its smallest entries first. The table lists a small selection of possible states. When a move leads outside that list, a listed state with stronger constraints can safely stand in for it. Each move contributes at most one successor. The verified graph uses at most 26 slots. Complementing the values gives the same bound for 31524.",
+  "overlap": "The encoding is due to Albert, Linton and Ruškuc. Zachary Frazier supplied the state update, dominance order and positive vector method. The second edition selects successors by comparing integer potentials.",
   "evidence": [
-    "The checker constructs 1,166,906 states and 33,296,196 directed edges, counting parallel moves separately. The integer comparison passes at iteration 290.",
-    "A separate implementation reproduced the graph and numerical certificate. AI reviews examined the proof and the comparison with earlier work."
+    "The table contains 301,459 states. The checker tests 18,594,367 moves and retains 12,618,808. The smallest scaled slack is 256,039.",
+    "A separate implementation reproduced the certificate. Separate AI reviews checked the proof and prior results."
   ],
   "related": [
+    "extended-machines",
     "growth-25314",
     "mo-486548"
   ],
@@ -66,5 +71,6 @@
     "direction": "lower",
     "formula": "L(35142)=L(31524)\\ge b",
     "explanation": "The limit is the asymptotic nth root of the number of length-n permutations avoiding the pattern. The bound uses no assumption on moments or log-convexity."
-  }
+  },
+  "source_subdir": "v2"
 }

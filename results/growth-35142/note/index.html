@@ -1,32 +1,32 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A lower bound of 11.75 for the growth rate of 35142-avoiding permutations · Dev Pratap Singh</title>
-<meta name="description" content="Build a permutation by inserting entries from smallest to largest. Track a changing prefix of the open gaps. A gap set aside on the right can be filled at the end by any ordering of up to four new entries. Weighting those choices gives an u"><link rel="canonical" href="https://devsingh05.github.io/math/results/growth-35142/note/">
-<meta property="og:title" content="A lower bound of 11.75 for the growth rate of 35142-avoiding permutations"><meta property="og:description" content="Build a permutation by inserting entries from smallest to largest. Track a changing prefix of the open gaps. A gap set aside on the right can be filled at the end by any ordering of up to four new entries. Weighting those choices gives an u">
+<title>A lower bound of 12.1875 for the growth rate of 35142-avoiding permutations · Dev Pratap Singh</title>
+<meta name="description" content="Build a permutation from its smallest entries first. The table lists a small selection of possible states. When a move leads outside that list, a listed state with stronger constraints can safely stand in for it. Each move contributes at mo"><link rel="canonical" href="https://devsingh05.github.io/math/results/growth-35142/note/">
+<meta property="og:title" content="A lower bound of 12.1875 for the growth rate of 35142-avoiding permutations"><meta property="og:description" content="Build a permutation from its smallest entries first. The table lists a small selection of possible states. When a move leads outside that list, a listed state with stronger constraints can safely stand in for it. Each move contributes at mo">
 <meta property="og:url" content="https://devsingh05.github.io/math/results/growth-35142/note/"><meta property="og:type" content="article">
 <link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
 <body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a aria-current="page" href="../../../catalogue/index.html">Index</a><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="../../../about/index.html">About</a><a href="https://github.com/DevSingh05/math">GitHub</a></nav></header>
-<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 87</p><a href="../../../results/growth-35142/index.html">Overview</a><a href="../../../results/growth-35142/read/index.html">Read online</a><a href="../../../results/growth-35142/read/index.html#pdf">Paper (PDF)</a><a aria-current="page" href="../../../results/growth-35142/note/index.html">Research note</a><p>On this page</p><a href="#reproduction">Reproduction</a><a href="#formal-scope">Formal scope</a></div></nav><div class="mast"><a href="../index.html">← 87 / Result overview</a></div><article class="reading"><div class="note-label">Note 87 · Paper</div><h1 id="a-lower-bound-of-1175-for-the-growth-rate-of-35142-avoiding-permutations">A lower bound of 11.75 for the growth rate of 35142-avoiding permutations</h1>
-<p>Dev Pratap Singh · 30 December 2026</p>
-<p>The number of length-n permutations avoiding 35142 has nth root tending to a limit of at least 47/4. Complementation preserves the counts and gives the same bound for 31524. The improvement over <a href="https://hexagonmath.org/pdf/2612.02247v1#page=5">Zachary Frazier, Theorem 1.1</a> is exactly 0.244631070831.</p>
-<p>This is a companion to the <a href="https://devsingh05.github.io/math/results/growth-25314/">paper on 25314</a>. The graph tracks increasing pairs and sets of slots that can complete a forbidden occurrence. When a pair reaches beyond the active slots, its right endpoint is kept at the boundary. The article proves the invariant and the weighted completion argument.</p>
-<h2 id="reproduction">Reproduction</h2>
-<p>Build and run in this directory with a C++17 compiler supporting unsigned 128-bit arithmetic, for example GCC or Clang on a 64-bit machine.</p>
-<pre><code>c++ -O3 -std=c++17 Check35142.cpp -o check35142
-./check35142</code></pre>
+<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 87</p><a href="../../../results/growth-35142/index.html">Overview</a><a href="../../../results/growth-35142/read/index.html">Read online</a><a href="../../../results/growth-35142/read/index.html#pdf">Paper (PDF)</a><a aria-current="page" href="../../../results/growth-35142/note/index.html">Research note</a><p>On this page</p><a href="#how-a-row-is-used">How a row is used</a><a href="#checking-the-certificate">Checking the certificate</a><a href="#formal-scope">Formal scope</a></div></nav><div class="mast"><a href="../index.html">← 87 / Result overview</a></div><article class="reading"><div class="note-label">Note 87 · Paper</div><h1 id="a-lower-bound-of-121875-for-the-growth-rate-of-35142-avoiding-permutations">A lower bound of 12.1875 for the growth rate of 35142-avoiding permutations</h1>
+<details class="contents sections"><summary>Sections in this note</summary><ul><li><a href="#how-a-row-is-used">How a row is used</a></li><li><a href="#checking-the-certificate">Checking the certificate</a></li><li><a href="#formal-scope">Formal scope</a></li></ul></details><p>Dev Pratap Singh · Second edition · 30 December 2026</p>
+<p>The nth root of the number of length-n permutations avoiding 35142 tends to a limit of at least 195/16. Complementation gives the same result for 31524. This raises the <a href="https://github.com/DevSingh05/math/blob/10cf825aa8ca26273d529eb472fb5683c71527a2/growth-35142/Frontier.pdf">first edition's bound</a> by 7/16.</p>
+<h2 id="how-a-row-is-used">How a row is used</h2>
+<p>The table keeps some of the possible states of the insertion encoding. Each row has an integer potential. If the ordinary successor of a move is absent, we may use a row of the same width that imposes stronger constraints. Even if several rows qualify, the move has only one successor. The proof in Frontier.tex explains why the resulting paths inject into avoiders.</p>
+<h2 id="checking-the-certificate">Checking the certificate</h2>
+<p>Download both Verify.cpp and Potentials.txt. In their directory run the following with a C++17 compiler supporting unsigned 128-bit arithmetic, such as GCC or Clang on a 64-bit machine.</p>
+<pre><code>c++ -std=c++17 -O3 Verify.cpp -o verify
+./verify &lt; Potentials.txt</code></pre>
 <p>Expected output</p>
-<pre><code>States 1166906 edges 33296196
-By exponent 18321011 6201914 4992556 3780715
-v289 min 160292 max 6058094364694109895
-Root 1038433883367 -&gt; 1038591318609 violations 0
+<pre><code>States 301459 width 26 root 100000000000000
+Moves 18594367 retained 12618808
+Minimum scaled slack 256039
 PASS</code></pre>
-<p>The checker constructs all reachable states and counts parallel edges with multiplicity. The four exponents count moves deferring zero through three slots. The certificate is the comparison of two integer vectors on the last iteration. At the prescribed scale, every coordinate of the new vector must be at least the corresponding old one.</p>
+<p>The SHA-256 digest of Potentials.txt is 08dbf712c6a5e02f3a73d44f76871ad272df03bf57278dc7a88cab1170e6c09b. The first line gives the row count. Each following line gives the potential, width and pairs of threshold and mask for the positive interior indices, all in decimal. The checker reconstructs the transitions using integers. It tests every row, including any unreachable ones.</p>
 <h2 id="formal-scope">Formal scope</h2>
-<p>Mask.lean uses Lean 4.34.1 and Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612. In a checkout of that revision with the dependencies available, run</p>
-<pre><code>lake env lean /path/to/Mask.lean</code></pre>
-<p>MaskGrowth.completion and MaskGrowth.comparison check the arithmetic. MaskGrowth.lower and MaskGrowth.uniformBound derive the rational weighted path estimate from a nonnegative matrix and a bounded vector satisfying the stated inequalities with positive initial coordinate. Only propext, Classical.choice and Quot.sound appear in the axiom reports. Graph construction, integer iteration, the combinatorial injection and the analytic conclusion remain outside Lean.</p>
-<p>Compile Frontier.tex with three passes of pdfLaTeX in a fresh directory. The bibliography is included in the source.</p>
-</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/10cf825aa8ca26273d529eb472fb5683c71527a2/growth-35142/README.md">Original Markdown at 10cf825</a></p><script>
+<p>Use Lean 4.34.1 and Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612. From a checkout of that revision with dependencies present, run</p>
+<pre><code>lake env lean /path/to/Cover.lean</code></pre>
+<p>CoverGrowth.lower and CoverGrowth.uniformBound prove the abstract path estimate from the matrix inequality. CoverGrowth.comparison checks the two improvements. Only propext, Classical.choice and Quot.sound occur in the axiom reports. The finite table check is in C++. The correspondence with permutations and the limit argument are in the paper.</p>
+<p>Frontier.tex builds in three passes of pdfLaTeX in a fresh directory.</p>
+</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/8ff3a6705fdd92da03397a43873890068ec32e3b/growth-35142/v2/README.md">Original Markdown at 8ff3a67</a></p><script>
 (()=>{
  const links=[...document.querySelectorAll('.rail a[href^="#"]')];
  const heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));

@@ -95,3 +95,4 @@
 | 89 | [Finite bases and maximal width](https://devsingh05.github.io/math/results/container-bases/) | Combinatorics | Proof | Lean 4 · selected steps | Related prior work |
 | 90 | [Which 3×3×3 tensors have asymptotic rank three?](https://devsingh05.github.io/math/results/asymptotic-rank-three/) | Tensor geometry / Algebra | Proof | Argument and checks | Related prior work |
 | 91 | [At which lengths does the palindrome bound hold?](https://devsingh05.github.io/math/results/palindromic-subsequences/) | Combinatorics | Proof | Exact computation | Related prior work |
+| 92 | [A set in dimension 14 that needs exactly 16 parts](https://devsingh05.github.io/math/results/borsuk-projectors/) | Geometry / Combinatorics | Proof | Exact certificates | Related prior work |

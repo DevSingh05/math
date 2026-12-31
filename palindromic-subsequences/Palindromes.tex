@@ -1,13 +1,14 @@
 \documentclass[11pt]{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1.15in]{geometry}
-\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{conj}[theorem]{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -113,11 +114,11 @@ The inequality $\LPS(w)\ge\frac34(|w|-2)$ holds for all triple-free binary words
 Theorem~\ref{thm:list} uses Theorem~\ref{thm:table} for $n\le 83$, a list of explicit words for $84\le n\le 1296$, and
 Theorem~\ref{thm:W} for $n\ge1297$. In particular the inequality fails for every $n\ge84$.
 
-\begin{conjecture}\label{conj:per}
+\begin{conj}\label{conj:per}
 $m(n+30)=m(n)+22$ for all $n\ge2$. Given the values $m(2),\dots,m(31)$ of Table~\ref{tab:m}, this is equivalent to
 a formula for $m(n)$, and it implies $m(n)\ge(11n-21)/15$ for all $n$, with equality if and only if
 $n\equiv 6\pmod{30}$, and $\lim m(n)/n=11/15$.
-\end{conjecture}
+\end{conj}
 
 Besides Theorem~\ref{thm:table}(b), we have explicit words showing $m(n)\le m(n_0)+22k$ for all
 $n=n_0+30k\le1325$, $36\le n_0\le65$, which is the value predicted by Conjecture~\ref{conj:per}; in particular
@@ -310,10 +311,10 @@ both ends. Suppose a prefix $p=w[0\,..\,a)$ and a suffix $w[n-b\,..\,n)$ are fix
 \begin{lemma}\label{lem:bound}
 For all $0\le i\le a$ and $0\le j\le b$, every triple-free word $w$ of length $n$ with this prefix and suffix
 satisfies
-\begin{multline*}
- \LPS(w)\ \ge\ 2\,\LCS\bigl(w[0\,..\,i),\,w[n-j\,..\,n)^R\bigr)\\
- +\max\bigl\{m(n-i-j),\ \LPS(w[i\,..\,a)),\ \LPS(w[n-b\,..\,n-j))\bigr\}.
-\end{multline*}
+\begin{align*}
+ \LPS(w)\ \ge{}&\ 2\,\LCS\bigl(w[0\,..\,i),\,w[n-j\,..\,n)^R\bigr)\\
+ &+\max\bigl\{m(n-i-j),\ \LPS(w[i\,..\,a)),\ \LPS(w[n-b\,..\,n-j))\bigr\}.
+\end{align*}
 \end{lemma}
 
 \begin{proof}
@@ -393,7 +394,7 @@ shows no drift of the kind seen above.
 
 \section{Programs and data}\label{sec:files}
 
-\begin{sloppypar}\raggedright
+
 The folder \texttt{cert/} contains the following; \texttt{cert/README.txt} gives the commands, and \texttt{cert/out/}
 the outputs of the runs reported here.
 \begin{itemize}
@@ -409,7 +410,7 @@ the palindrome of the lower bound in Theorem~\ref{thm:W} for $m\le60$ and the ar
 \item \texttt{review2/}: a third search program with its logs for all $n\le114$, plain enumeration for $n\le43$, and
 a checker of the certificates for $m\le60$.
 \end{itemize}
-\end{sloppypar}
+
 
 \appendix
 \section{The certificate tables}\label{app:tables}
@@ -418,17 +419,19 @@ Rows are indexed by the offset $o$ of $i$ in its zone modulo the period, columns
 zone words are $A=(\w{110})^*$, $M=(\w{100110})^*$, $B=(\w{100})^*$, $A'=(\w{001})^*$, $M'=(\w{011001})^*$,
 $B'=(\w{011})^*$.
 
-\begin{samepage}
+
 \subsection*{Staircase 4}
 $\lambda=(\tfrac{1}{3},\tfrac{2}{3},\tfrac{1}{3})$, $\mu=(\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3})$, $P(0,0)=22m+1$.
 
-\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{center}\small
 \begin{tabular}{c|ccc}
 $c_{AA'}$ & 0 & 1 & 2\\\hline
 0 & $-3$ & $-\tfrac{8}{3}$ & $-\tfrac{7}{3}$\\
 1 & $-\tfrac{8}{3}$ & $-\tfrac{7}{3}$ & $-2$\\
 2 & $-\tfrac{7}{3}$ & $-2$ & $-\tfrac{8}{3}$\\
-\end{tabular}\hspace{1em}
+\end{tabular}
+
+
 \begin{tabular}{c|ccc}
 $c_{MA'}$ & 0 & 1 & 2\\\hline
 0 & $-3$ & $-\tfrac{8}{3}$ & $-\tfrac{7}{3}$\\
@@ -437,7 +440,9 @@ $c_{MA'}$ & 0 & 1 & 2\\\hline
 3 & $-3$ & $-\tfrac{8}{3}$ & $-\tfrac{7}{3}$\\
 4 & $-\tfrac{7}{3}$ & $-2$ & $-\tfrac{5}{3}$\\
 5 & $-\tfrac{8}{3}$ & $-\tfrac{7}{3}$ & $-2$\\
-\end{tabular}\hspace{1em}
+\end{tabular}
+
+
 \begin{tabular}{c|cccccc}
 $c_{MM'}$ & 0 & 1 & 2 & 3 & 4 & 5\\\hline
 0 & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$ & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$\\
@@ -446,7 +451,9 @@ $c_{MM'}$ & 0 & 1 & 2 & 3 & 4 & 5\\\hline
 3 & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$ & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$\\
 4 & $-\tfrac{7}{3}$ & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$ & $-1$ & $-\tfrac{2}{3}$\\
 5 & $-\tfrac{5}{3}$ & $-\tfrac{7}{3}$ & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$ & $-1$\\
-\end{tabular}\hspace{1em}
+\end{tabular}
+
+
 \begin{tabular}{c|ccc}
 $c_{MB'}$ & 0 & 1 & 2\\\hline
 0 & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$\\
@@ -455,26 +462,32 @@ $c_{MB'}$ & 0 & 1 & 2\\\hline
 3 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{4}{3}$\\
 4 & $-\tfrac{4}{3}$ & $-1$ & $-\tfrac{2}{3}$\\
 5 & $-\tfrac{2}{3}$ & $-\tfrac{4}{3}$ & $-1$\\
-\end{tabular}\hspace{1em}
+\end{tabular}
+
+
 \begin{tabular}{c|ccc}
 $c_{BB'}$ & 0 & 1 & 2\\\hline
 0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
 1 & $-\tfrac{2}{3}$ & $-\tfrac{4}{3}$ & $-1$\\
 2 & $-\tfrac{1}{3}$ & $-1$ & $-\tfrac{2}{3}$\\
-\end{tabular}\hspace{1em}
-\end{center}\end{samepage}
+\end{tabular}
 
-\begin{samepage}
+
+\end{center}
+
+
 \subsection*{Staircase 5}
 $\lambda=(\tfrac{1}{3},\tfrac{1}{2},\tfrac{1}{3})$, $\mu=(\tfrac{1}{3},\tfrac{1}{2},\tfrac{1}{3})$, $P(0,0)=22m+3$.
 
-\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{center}\small
 \begin{tabular}{c|ccc}
 $c_{AA'}$ & 0 & 1 & 2\\\hline
 0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
 1 & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$ & $0$\\
 2 & $-\tfrac{1}{3}$ & $0$ & $-\tfrac{2}{3}$\\
-\end{tabular}\hspace{1em}
+\end{tabular}
+
+
 \begin{tabular}{c|ccc}
 $c_{MA'}$ & 0 & 1 & 2\\\hline
 0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
@@ -483,7 +496,9 @@ $c_{MA'}$ & 0 & 1 & 2\\\hline
 3 & $-\tfrac{3}{2}$ & $-\tfrac{7}{6}$ & $-\tfrac{5}{6}$\\
 4 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
 5 & $-\tfrac{1}{2}$ & $-\tfrac{1}{6}$ & $-\tfrac{5}{6}$\\
-\end{tabular}\hspace{1em}
+\end{tabular}
+
+
 \begin{tabular}{c|cccccc}
 $c_{MM'}$ & 0 & 1 & 2 & 3 & 4 & 5\\\hline
 0 & $-2$ & $-\tfrac{3}{2}$ & $-1$ & $-\tfrac{3}{2}$ & $-2$ & $-\tfrac{3}{2}$\\
@@ -492,32 +507,40 @@ $c_{MM'}$ & 0 & 1 & 2 & 3 & 4 & 5\\\hline
 3 & $-\tfrac{3}{2}$ & $-1$ & $-\tfrac{3}{2}$ & $-2$ & $-\tfrac{3}{2}$ & $-1$\\
 4 & $-1$ & $-\tfrac{1}{2}$ & $-1$ & $-\tfrac{3}{2}$ & $-1$ & $-\tfrac{1}{2}$\\
 5 & $-\tfrac{1}{2}$ & $-1$ & $-\tfrac{1}{2}$ & $-1$ & $-\tfrac{1}{2}$ & $-1$\\
-\end{tabular}\hspace{1em}
+\end{tabular}
+
+
 \begin{tabular}{c|cccccc}
 $c_{BM'}$ & 0 & 1 & 2 & 3 & 4 & 5\\\hline
 0 & $-1$ & $-\tfrac{1}{2}$ & $0$ & $-\tfrac{1}{2}$ & $-1$ & $-\tfrac{1}{2}$\\
 1 & $-\tfrac{2}{3}$ & $-\tfrac{7}{6}$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{6}$ & $-\tfrac{2}{3}$ & $-\tfrac{7}{6}$\\
 2 & $-\tfrac{1}{3}$ & $-\tfrac{5}{6}$ & $-\tfrac{1}{3}$ & $-\tfrac{5}{6}$ & $-\tfrac{1}{3}$ & $-\tfrac{5}{6}$\\
-\end{tabular}\hspace{1em}
+\end{tabular}
+
+
 \begin{tabular}{c|ccc}
 $c_{BB'}$ & 0 & 1 & 2\\\hline
 0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
 1 & $-\tfrac{2}{3}$ & $-\tfrac{4}{3}$ & $-1$\\
 2 & $-\tfrac{1}{3}$ & $-1$ & $-\tfrac{2}{3}$\\
-\end{tabular}\hspace{1em}
-\end{center}\end{samepage}
+\end{tabular}
 
-\begin{samepage}
+
+\end{center}
+
+
 \subsection*{Staircase 6}
 $\lambda=(\tfrac{1}{3},\tfrac{1}{2},\tfrac{2}{3})$, $\mu=(\tfrac{1}{3},\tfrac{1}{6},\tfrac{1}{6})$, $P(0,0)=22m+\tfrac{7}{2}$.
 
-\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{center}\small
 \begin{tabular}{c|ccc}
 $c_{AA'}$ & 0 & 1 & 2\\\hline
 0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
 1 & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$ & $0$\\
 2 & $-\tfrac{1}{3}$ & $0$ & $-\tfrac{2}{3}$\\
-\end{tabular}\hspace{1em}
+\end{tabular}
+
+
 \begin{tabular}{c|ccc}
 $c_{MA'}$ & 0 & 1 & 2\\\hline
 0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
@@ -526,26 +549,34 @@ $c_{MA'}$ & 0 & 1 & 2\\\hline
 3 & $-\tfrac{3}{2}$ & $-\tfrac{7}{6}$ & $-\tfrac{5}{6}$\\
 4 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
 5 & $-\tfrac{1}{2}$ & $-\tfrac{1}{6}$ & $-\tfrac{5}{6}$\\
-\end{tabular}\hspace{1em}
+\end{tabular}
+
+
 \begin{tabular}{c|ccc}
 $c_{BA'}$ & 0 & 1 & 2\\\hline
 0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
 1 & $-\tfrac{1}{3}$ & $0$ & $-\tfrac{2}{3}$\\
 2 & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$ & $0$\\
-\end{tabular}\hspace{1em}
+\end{tabular}
+
+
 \begin{tabular}{c|cccccc}
 $c_{BM'}$ & 0 & 1 & 2 & 3 & 4 & 5\\\hline
 0 & $0$ & $\tfrac{1}{6}$ & $\tfrac{1}{3}$ & $-\tfrac{1}{2}$ & $-\tfrac{1}{3}$ & $-\tfrac{1}{6}$\\
 1 & $-\tfrac{1}{3}$ & $-\tfrac{1}{6}$ & $0$ & $\tfrac{1}{6}$ & $\tfrac{1}{3}$ & $-\tfrac{1}{2}$\\
 2 & $\tfrac{1}{3}$ & $-\tfrac{1}{2}$ & $-\tfrac{1}{3}$ & $-\tfrac{1}{6}$ & $0$ & $\tfrac{1}{6}$\\
-\end{tabular}\hspace{1em}
+\end{tabular}
+
+
 \begin{tabular}{c|ccc}
 $c_{BB'}$ & 0 & 1 & 2\\\hline
 0 & $-\tfrac{1}{2}$ & $-\tfrac{1}{3}$ & $-\tfrac{1}{6}$\\
 1 & $-\tfrac{1}{3}$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{2}$\\
 2 & $-\tfrac{1}{6}$ & $-\tfrac{1}{2}$ & $-\tfrac{1}{3}$\\
-\end{tabular}\hspace{1em}
-\end{center}\end{samepage}
+\end{tabular}
+
+
+\end{center}
 
 
 \section{The exact values up to length 114}

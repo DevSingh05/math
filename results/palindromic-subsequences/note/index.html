@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palindromic subsequences of binary words with no three equal consecutive letters: exact minima up to length 114 and the lengths at which the three-quarters bound holds · Dev Pratap Singh</title>
+<meta name="description" content="Take a word of zeros and ones with no letter three times in a row, and delete letters until it reads the same in both directions. Müllner and Ryzhikov conjectured that one can always keep at least three quarters of n − 2 letters from a word"><link rel="canonical" href="https://devsingh05.github.io/math/results/palindromic-subsequences/note/">
+<meta property="og:title" content="Palindromic subsequences of binary words with no three equal consecutive letters: exact minima up to length 114 and the lengths at which the three-quarters bound holds"><meta property="og:description" content="Take a word of zeros and ones with no letter three times in a row, and delete letters until it reads the same in both directions. Müllner and Ryzhikov conjectured that one can always keep at least three quarters of n − 2 letters from a word">
+<meta property="og:url" content="https://devsingh05.github.io/math/results/palindromic-subsequences/note/"><meta property="og:type" content="article">
+<link rel="icon" href="../../../research-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../site.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a href="../../../index.html"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><g fill="#e51d60"><circle cx="17" cy="6" r="5.6"/><circle cx="6" cy="26" r="5.6"/><circle cx="29" cy="26" r="5.6"/></g><path d="M17 9 Q17 24 7 26 Q18 23 28 26 Q19 24 17 9" fill="#e51d60"/></svg>Dev Pratap Singh</a><nav aria-label="Primary"><a aria-current="page" href="../../../catalogue/index.html">Index</a><a href="../../../tensor-geometry/index.html">Tensor geometry</a><a href="../../../experiments/index.html">Experiments</a><a href="../../../history/index.html">Updates</a><a href="../../../about/index.html">About</a><a href="https://github.com/DevSingh05/math">GitHub</a></nav></header>
+<main id="content" class="paper"><nav class="rail" aria-label="Page index"><div><p>Entry 91</p><a href="../../../results/palindromic-subsequences/index.html">Overview</a><a href="../../../results/palindromic-subsequences/read/index.html">Read online</a><a href="../../../results/palindromic-subsequences/read/index.html#pdf">Paper (PDF)</a><a aria-current="page" href="../../../results/palindromic-subsequences/note/index.html">Research note</a><p>On this page</p><a href="#earlier-work">Earlier work</a><a href="#new-results">New results</a><a href="#verification">Verification</a></div></nav><div class="mast"><a href="../index.html">← 91 / Result overview</a></div><article class="reading"><div class="note-label">Note 91 · Paper</div><h1 id="palindromic-subsequences-of-binary-words-with-no-three-equal-consecutive-letters-exact-minima-up-to-length-114-and-the-lengths-at-which-the-three-quarters-bound-holds">Palindromic subsequences of binary words with no three equal consecutive letters: exact minima up to length 114 and the lengths at which the three-quarters bound holds</h1>
+<details class="contents sections"><summary>Sections in this note</summary><ul><li><a href="#earlier-work">Earlier work</a></li><li><a href="#new-results">New results</a></li><li><a href="#verification">Verification</a></li></ul></details><p>Dev Pratap Singh · 31 December 2026 · <a href="https://github.com/DevSingh05/math/blob/d9f7431aa662aa870a9a45d80a7d5f6ee1b5d250/palindromic-subsequences/Palindromes.pdf">Paper</a> · <a href="https://github.com/DevSingh05/math/blob/d9f7431aa662aa870a9a45d80a7d5f6ee1b5d250/palindromic-subsequences/Palindromes.tex">LaTeX</a></p>
+<p>Take a word of zeros and ones in which no letter occurs three times in a row. Delete letters so that what remains reads the same in both directions. Write m(n) for the length one can always keep from a word of length n.</p>
+<p>Müllner and Ryzhikov (<a href="https://arxiv.org/abs/1901.07502">arXiv:1901.07502</a>, Conjecture 15) conjectured m(n) ≥ (3/4)(n − 2).</p>
+<h2 id="earlier-work">Earlier work</h2>
+<ul>
+<li><a href="https://hexagonmath.org/abs/2612.04607v2">Tyler B. Hughes</a> disproved the conjecture with a word of length 36 and observed by computer that the words W_m = (110)^(4m+1) (100110)^m (100)^(4m+1) keep only 22m + 3 letters for m ≤ 20.</li>
+<li><a href="https://github.com/bezthom/palindrome-36">Thomas Bezabeh</a> showed that 36 is the least length of a counterexample, that exactly two words of that length fail, and that the formula 22m + 3 holds for every m. So no bound of the form cn − O(1) can hold with c above 11/15.</li>
+</ul>
+<p>None of these results is claimed here.</p>
+<h2 id="new-results">New results</h2>
+<ol type="1">
+<li><strong>Exact values.</strong> m(n) for every n ≤ 114, by exhaustive search. The values for n ≤ 36 were known.</li>
+<li><strong>Where the conjectured bound holds.</strong> The inequality m(n) ≥ (3/4)(n − 2) holds exactly when n ≤ 35 or n is one of 37, 38, 39, 41, 42, 43, 45, 46, 47, 50, 51, 53, 54, 55, 58, 59, 62, 63, 67, 71, 75, 83. It fails for every n ≥ 84. The proof uses the exact values for n ≤ 83 and explicit words for every larger length.</li>
+<li><strong>A conjecture.</strong> For 2 ≤ n ≤ 84 the values satisfy m(n + 30) = m(n) + 22. We conjecture this for every n ≥ 2. It would give m(n) ≥ (11n − 21)/15 and make the constant 11/15 sharp.</li>
+</ol>
+<p>The paper also contains a second proof of the formula for W_m, written as a dual certificate for a longest-common-subsequence problem. It is not needed for the new results.</p>
+<h2 id="verification">Verification</h2>
+<p><code>cert/</code> holds the programs, data and saved outputs; <code>cert/README.txt</code> lists the commands.</p>
+<ul>
+<li>Two implementations of the exhaustive search agree for n ≤ 83. Lengths 84 to 114 were run with one of them.</li>
+<li>A separate AI review wrote a third search from scratch and reproduced every value up to n = 114. It also rechecked the certificates for W_m up to m = 60, plain enumeration up to n = 43, and all 1290 explicit words.</li>
+<li>No part is formalized in Lean. No specialist has reviewed the paper.</li>
+</ul>
+</article><p class="fine"><a href="https://github.com/DevSingh05/math/blob/d9f7431aa662aa870a9a45d80a7d5f6ee1b5d250/palindromic-subsequences/README.md">Original Markdown at d9f7431</a></p><script>
+(()=>{
+ const links=[...document.querySelectorAll('.rail a[href^="#"]')];
+ const heads=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+ if(!links.length)return;
+ const mark=()=>{
+  let now=-1;
+  heads.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<150)now=i});
+  links.forEach((a,i)=>a.classList.toggle('here',i===now));
+ };
+ addEventListener('scroll',mark,{passive:true});mark();
+})();
+</script></main>
+<footer><span>Curated by Astra and Dev Pratap Singh.</span><div><a href="../../../about/index.html">About and verification</a><a href="https://github.com/DevSingh05/math">Source</a><a href="https://github.com/DevSingh05/math/issues">Report an error</a></div></footer></body></html>

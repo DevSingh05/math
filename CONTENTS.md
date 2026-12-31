@@ -94,3 +94,4 @@
 | 88 | [Bases of extended permutation machines](https://devsingh05.github.io/math/results/extended-machines/) | Combinatorics | Proof | Lean 4 · selected steps | Related prior work |
 | 89 | [Finite bases and maximal width](https://devsingh05.github.io/math/results/container-bases/) | Combinatorics | Proof | Lean 4 · selected steps | Related prior work |
 | 90 | [Which 3×3×3 tensors have asymptotic rank three?](https://devsingh05.github.io/math/results/asymptotic-rank-three/) | Tensor geometry / Algebra | Proof | Argument and checks | Related prior work |
+| 91 | [At which lengths does the palindrome bound hold?](https://devsingh05.github.io/math/results/palindromic-subsequences/) | Combinatorics | Proof | Exact computation | Related prior work |

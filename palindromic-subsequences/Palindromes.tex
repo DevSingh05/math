@@ -1,0 +1,597 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\LPS}{\operatorname{LPS}}
+\newcommand{\LCS}{\operatorname{LCS}}
+\newcommand{\w}[1]{\mathtt{#1}}
+
+\title[Palindromic subsequences of binary words with no three equal consecutive letters]{Palindromic subsequences
+of binary words with no three equal consecutive letters: exact minima up to length 114 and the lengths at which
+the three-quarters bound holds}
+\author{Dev Pratap Singh}
+\date{31 December 2026}
+\subjclass[2020]{68R15, 05A05}
+\keywords{palindromic subsequence, binary words, longest common subsequence, exhaustive search}
+
+\begin{document}
+
+\begin{abstract}
+M\"ullner and Ryzhikov conjectured that every binary word of length $n$ with no three consecutive equal letters has a
+palindromic subsequence of length at least $\frac34(n-2)$. Hughes recently disproved this with a word of length $36$
+and observed numerically that the words $W_m=(\w{110})^{4m+1}(\w{100110})^m(\w{100})^{4m+1}$ have longest palindromic
+subsequence $22m+3$ for $m\le 20$. Bezabeh then showed that $36$ is the least length of a counterexample, that Hughes's word is the only one of
+that length up to reversal, and that the formula holds for every $m$, so that the best constant in a bound of
+the form $cn-O(1)$ is at most $11/15$ (the known lower bound is $2/3$). We give a second proof of the formula,
+again by a potential argument but organised differently, as a dual certificate for a longest-common-subsequence
+problem. Our new results are the following. By exhaustive search we determine the least possible length $m(n)$ of
+a longest palindromic subsequence for all $n\le 114$ (the values for $n\le36$ were known), and we show that the
+conjectured inequality holds for all words of length $n$ exactly when $n\le 35$ or $n$ is one of $22$ further
+lengths, the largest being $83$; in particular it fails for every $n\ge84$. For $2\le n\le 84$ the values satisfy
+$m(n+30)=m(n)+22$, and we conjecture this for all $n\ge 2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A binary word is \emph{triple-free} if it contains neither $\w{000}$ nor $\w{111}$ as a factor. For a word $w$ let
+$\LPS(w)$ be the largest length of a palindrome that is a (scattered) subsequence of $w$, and put
+\[
+ m(n)=\min\{\LPS(w): w \text{ triple-free},\ |w|=n\}.
+\]
+M\"ullner and Ryzhikov \cite[Proposition 14]{MR} proved $m(n)\ge\frac23(n-2)$ and conjectured
+\cite[Conjecture 15]{MR} that
+\begin{equation}\label{eq:conj}
+ m(n)\ \ge\ \tfrac34(n-2),
+\end{equation}
+which they had checked for $n\le 30$.
+
+Hughes \cite{H} disproved \eqref{eq:conj}: the word
+\[
+ w_{36}=(\w{110})^5\,\w{100}\,\w{110}\,(\w{100})^5
+\]
+is triple-free and $\LPS(w_{36})=25<25.5$; the proof is formalised in Lean. That paper also considers
+\[
+ W_m=(\w{110})^{4m+1}(\w{100110})^m(\w{100})^{4m+1},\qquad |W_m|=30m+6,\qquad W_1=w_{36},
+\]
+and reports that $\LPS(W_m)=22m+3$ for $1\le m\le 20$ by direct computation, stating that this is a computational
+observation only, that no formula for $\LPS(W_m)$ and no asymptotic ratio is claimed, and that $w_{36}$ is not claimed
+to be a shortest counterexample. So the disproof of the conjecture is due to Hughes.
+
+Bezabeh \cite{B} then proved that \eqref{eq:conj} holds for all $n\le35$ and that $w_{36}$ and its reversal are the
+only triple-free words of length $36$ violating it (a Lean formalisation with a compiled exhaustive scan, and two
+further searches; the values $m(n)$, $n\le36$, are tabulated there), and gave a Lean proof that $\LPS(W_m)=22m+3$
+for every $m\ge1$, noting that consequently no bound $cn-K$ holds with $c>11/15$. Thus Theorem~\ref{thm:W},
+Corollary~\ref{cor:const} and Theorem~\ref{thm:table}(a) below are due to Bezabeh. His proof of the formula reads a
+palindrome from both ends and bounds two successive alignments by potentials with rates and four tables indexed
+modulo the block lengths. The proof given here is of the same kind but organised differently: it bounds the longest
+common subsequence of $W_m$ and its reversal on the whole grid, split into six staircases, with fifteen tables, and
+its finite part is checked by a program instead of Lean. It is not needed for the new results, for which
+\cite{B} can be cited; we include it as an independent check.
+
+New here are the values $m(n)$ for $37\le n\le114$, Theorem~\ref{thm:list} and Conjecture~\ref{conj:per}.
+
+\begin{theorem}[Bezabeh \cite{B}]\label{thm:W}
+For every $m\ge1$, $\LPS(W_m)=22m+3$. Equivalently $\LPS(W_m)=(11|W_m|-21)/15$.
+\end{theorem}
+
+\begin{corollary}[Bezabeh \cite{B}]\label{cor:const}
+$m(n)\le \frac{11}{15}n+20$ for all $n\ge 6$. Hence the supremum $c^*$ of the constants $c$ such that
+$m(n)\ge cn-O(1)$ satisfies $\frac23\le c^*\le\frac{11}{15}$.
+\end{corollary}
+
+\begin{theorem}[computer search]\label{thm:table}
+The values of $m(n)$ for $1\le n\le 114$ are those of Table~\ref{tab:m}. In particular:
+\begin{enumerate}
+\item[(a)] \eqref{eq:conj} holds for all $n\le 35$, and $w_{36}$ and its reversal are the only triple-free words of
+length $36$ with $\LPS<\frac34\cdot 34$ (this part is due to Bezabeh \cite{B});
+\item[(b)] $m(n+30)=m(n)+22$ for $2\le n\le 84$, and $15\,m(n)\ge 11n-21$ for $n\le 114$, with equality exactly
+for $n=6,36,66,96$.
+\end{enumerate}
+For $n\le 83$ the search was run with two programs of ours implementing the same pruning rule; for $84\le n\le114$
+with one. All values were reproduced by a third, separately written implementation of the same rule, and for
+$n\le36$ they agree with the table of \cite{B}.
+\end{theorem}
+
+\begin{theorem}[using the computer search of Theorem~\ref{thm:table} for $n\le83$]\label{thm:list}
+The inequality $\LPS(w)\ge\frac34(|w|-2)$ holds for all triple-free binary words $w$ of length $n$ if and only if
+\[
+ n\le 35\quad\text{or}\quad n\in\{37,38,39,41,42,43,45,46,47,50,51,53,54,55,58,59,62,63,67,71,75,83\}.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:list} uses Theorem~\ref{thm:table} for $n\le 83$, a list of explicit words for $84\le n\le 1296$, and
+Theorem~\ref{thm:W} for $n\ge1297$. In particular the inequality fails for every $n\ge84$.
+
+\begin{conjecture}\label{conj:per}
+$m(n+30)=m(n)+22$ for all $n\ge2$. Given the values $m(2),\dots,m(31)$ of Table~\ref{tab:m}, this is equivalent to
+a formula for $m(n)$, and it implies $m(n)\ge(11n-21)/15$ for all $n$, with equality if and only if
+$n\equiv 6\pmod{30}$, and $\lim m(n)/n=11/15$.
+\end{conjecture}
+
+Besides Theorem~\ref{thm:table}(b), we have explicit words showing $m(n)\le m(n_0)+22k$ for all
+$n=n_0+30k\le1325$, $36\le n_0\le65$, which is the value predicted by Conjecture~\ref{conj:per}; in particular
+$m(n)\le m(n-30)+22$ for $66\le n\le144$ (Section~\ref{sec:list}).
+
+Our proof of Theorem~\ref{thm:W} is by an explicit dual certificate for a longest-common-subsequence problem; its
+last step is a finite verification of linear inequalities over $\mathbb Q$, done by a program. All programs, data
+and their outputs are in the folder \texttt{cert/} accompanying this note (Section~\ref{sec:files}).
+
+\section{A second proof of the formula for the family}\label{sec:W}
+
+Fix $m\ge1$, put $a=4m+1$ and
+\[
+ x=W_m=A\,M\,B,\qquad A=(\w{110})^a,\quad M=(\w{100110})^m,\quad B=(\w{100})^a,\qquad n=|x|=30m+6 .
+\]
+We index letters from $0$. The reversal of $x$ equals its complement: $x[n-1-k]=1-x[k]$. Put
+\[
+ y=x^R=A'M'B',\qquad A'=(\w{001})^a,\quad M'=(\w{011001})^m,\quad B'=(\w{011})^a .
+\]
+The \emph{zones} $A,M,B$ of $x$ and $A',M',B'$ of $y$ have lengths $12m+3$, $6m$, $12m+3$, and are periodic with
+periods $3,6,3$; each zone length is a multiple of the period.
+
+\subsection{Lower bound}
+Let $u=\w{010}\,(\w{110})^{2m+1}(\w{10110})^{m-1}$, so $|u|=11m+1$. We claim that $u\,\w1\,u^R$ is a subsequence of
+$x$. First, $u$ is a subsequence of $A$: $\w{010}$ is read in the first two blocks $\w{110}$, each $\w{110}$ in
+one block, each $\w{10110}$ in two blocks, $2+(2m+1)+2(m-1)=4m+1$ blocks in all. The middle letter $\w1$ is the first
+letter of $M$. Finally $u^R$ is a subsequence of $x[3a+1\,..\,n)$ if and only if the complement
+$\bar u=\w{101}(\w{001})^{2m+1}(\w{01001})^{m-1}$ is a subsequence of $x[0\,..\,n-3a-1)$, which is $AM$ without its
+last letter. Read $\w{101}$ in blocks $1,2$ of $A$ (letters $1,3$ of block $1$ and letter $1$ of block $2$); read
+the $j$-th factor $\w{001}$, $1\le j\le 2m$, as the zeros of blocks $2j$ and $2j+1$ of $A$ and the first letter of the
+next block (for $j=2m$ this is the first letter of $M$); read the last $\w{001}$ as letters $2,3,4$ of the first
+block of $M$; and read the $k$-th factor $\w{01001}$ as letter $6$ of block $k$ of $M$ followed by letters $1,2,3,4$
+of block $k+1$. Hence $\LPS(W_m)\ge 2(11m+1)+1=22m+3$.
+
+\subsection{Reduction to staircases}
+Every palindromic subsequence of $x$ is a common subsequence of $x$ and $x^R$, so
+\[
+ \LPS(x)\le\LCS(x,y).
+\]
+It remains to show $\LCS(x,y)\le 22m+3$. A \emph{cell} is a pair $(i,j)$ with $0\le i,j<n$; it is \emph{matching}
+if $x[i]=y[j]$. A common subsequence of length $L$ is a chain $c_1<c_2<\dots<c_L$ of matching cells, where $<$ means
+strictly smaller in both coordinates. The \emph{rectangle} of a cell $(i,j)$ is the pair (zone of $i$, zone of
+$j$); order the zones $A<M<B$ and $A'<M'<B'$. Along a chain the rectangles are weakly increasing in both
+coordinates, so they form a chain in the product order on the nine rectangles and are contained in a maximal chain
+from $(A,A')$ to $(B,B')$. There are six maximal chains; we call them \emph{staircases}. For a staircase $\sigma$
+let $V_\sigma$ be the largest length of a chain of matching cells whose rectangles all belong to $\sigma$. Then
+\[
+ \LCS(x,y)=\max_\sigma V_\sigma .
+\]
+Since $y$ is the complement of $x$ and the zones of $x$ and $y$ have the same lengths, the map $(i,j)\mapsto(j,i)$
+sends matching cells to matching cells ($x[j]=1-y[j]$ and $y[i]=1-x[i]$) and chains to chains, and it maps the
+rectangle $(Z_1,Z_2')$ to $(Z_2,Z_1')$. So $V_\sigma=V_{\sigma^T}$ for the transposed staircase, and it suffices to
+bound $V_\sigma$ for
+\begin{align*}
+ \sigma_4&:\ (A,A'),\,(M,A'),\,(M,M'),\,(M,B'),\,(B,B'),\\
+ \sigma_5&:\ (A,A'),\,(M,A'),\,(M,M'),\,(B,M'),\,(B,B'),\\
+ \sigma_6&:\ (A,A'),\,(M,A'),\,(B,A'),\,(B,M'),\,(B,B').
+\end{align*}
+
+\subsection{A certificate lemma}
+Fix a staircase $\sigma$. A \emph{$\sigma$-point} is a cell whose rectangle belongs to $\sigma$.
+
+\begin{lemma}\label{lem:cert}
+Let $P$ be a real function on the $\sigma$-points such that
+\begin{enumerate}
+\item[(C1)] $P(p)\ge P(p')$ whenever $p,p'$ are $\sigma$-points and $p'=p+(1,0)$ or $p'=p+(0,1)$;
+\item[(C2)] $P(c)\ge 1+P(q)$ for every matching $\sigma$-point $c$ and every minimal element $q$ of the set of
+$\sigma$-points $\ge c+(1,1)$;
+\item[(C3)] $P\ge 0$, and $P(c)\ge1$ for every matching $\sigma$-point $c$ such that no $\sigma$-point is
+$\ge c+(1,1)$.
+\end{enumerate}
+Then $V_\sigma\le P(0,0)$.
+\end{lemma}
+
+\begin{proof}
+Let $R_1,\dots,R_5$ be the rectangles of $\sigma$ in order; $R_{k+1}$ is the right or the upper neighbour of $R_k$.
+If $p\le p'$ are $\sigma$-points in $R_k$ and $R_l$, then $k\le l$, and if $k<l$ one can walk from $p$ by unit steps
+inside $R_k$ to the first row or column of $R_{k+1}$ without leaving the set of points $\le p'$. By induction any two
+comparable $\sigma$-points are joined by a monotone unit-step path of $\sigma$-points, so by (C1), $P(p)\ge P(p')$
+whenever $p\le p'$ are $\sigma$-points.
+
+Let $c_1<\dots<c_L$ be a chain of matching $\sigma$-points. We show $P(c_1)\ge L$ by induction on $L$. For $L=1$
+this follows from (C2) and $P\ge0$, or from (C3). For $L>1$, the set of $\sigma$-points $q$ with
+$c_1+(1,1)\le q\le c_2$ contains $c_2$; a minimal element $q$ of it is minimal among all $\sigma$-points
+$\ge c_1+(1,1)$, so $P(c_1)\ge 1+P(q)\ge1+P(c_2)\ge L$. Finally $(0,0)$ is a $\sigma$-point and $P(0,0)\ge P(c_1)$.
+\end{proof}
+
+\subsection{The certificates}
+For $\sigma\in\{\sigma_4,\sigma_5,\sigma_6\}$ choose \emph{rates} $\lambda=(\lambda_A,\lambda_M,\lambda_B)$ for the
+zones of $x$ and $\mu=(\mu_{A'},\mu_{M'},\mu_{B'})$ for the zones of $y$:
+\begin{align*}
+ \sigma_4&:\quad \lambda=(\tfrac13,\tfrac23,\tfrac13),\qquad \mu=(\tfrac13,\tfrac13,\tfrac13),\\
+ \sigma_5&:\quad \lambda=(\tfrac13,\tfrac12,\tfrac13),\qquad \mu=(\tfrac13,\tfrac12,\tfrac13),\\
+ \sigma_6&:\quad \lambda=(\tfrac13,\tfrac12,\tfrac23),\qquad \mu=(\tfrac13,\tfrac16,\tfrac16).
+\end{align*}
+In each case $12\lambda_A+6\lambda_M+12\lambda_B+12\mu_{A'}+6\mu_{M'}+12\mu_{B'}=22$. Let $F(i)$ be the sum of
+the rates of the zones of the letters $x[i],x[i+1],\dots,x[n-1]$, and $G(j)$ the same for $y$. For a $\sigma$-point
+$(i,j)$ in the rectangle $R$ let $o$ and $o'$ be the positions of $i$ and $j$ in their zones, reduced modulo the
+zone periods. Define
+\begin{equation}\label{eq:P}
+ P(i,j)=F(i)+G(j)+c_R(o,o'),
+\end{equation}
+where the $c_R$ are the fifteen rational tables of Appendix~\ref{app:tables} (five per staircase). From
+$F(0)+G(0)=22m+3(\lambda_A+\lambda_B+\mu_{A'}+\mu_{B'})$ and the entries $c_{AA'}(0,0)$ we get
+\begin{equation}\label{eq:values}
+ P(0,0)=22m+1\ \ (\sigma_4),\qquad 22m+3\ \ (\sigma_5),\qquad 22m+\tfrac72\ \ (\sigma_6).
+\end{equation}
+
+\begin{proposition}\label{prop:all}
+For every $m\ge1$ and each of $\sigma_4,\sigma_5,\sigma_6$, the function \eqref{eq:P} satisfies (C1)--(C3).
+\end{proposition}
+
+\begin{proof}
+For a $\sigma$-point $(i,j)$ in the rectangle $R=(Z,Z')$ let $d_x\ge1$ be the number of letters from $i$ to the end
+of its zone, and $d_y$ likewise. As zone lengths are multiples of the periods, $o\equiv -d_x$ and $o'\equiv -d_y$
+modulo the periods. The \emph{type} of an instance of (C1), (C2) or (C3) at the point $(i,j)$ consists of the
+condition (for (C1), together with the direction of the step), the rectangle $R$, the offsets $(o,o')$ and the two truth values of $d_x=1$ and $d_y=1$. The
+\emph{slack} of an instance is its left side minus its right side.
+
+(a) For (C1), and for (C2) when $q=(i,j)+(1,1)$, the two points are one step apart, and the slack is one rate (or
+$\lambda_Z+\mu_{Z'}-1$ for the diagonal step) plus a difference of two table entries; the rectangle and offsets of
+the second point are determined by the type. So the slack depends only on the type.
+
+(b) Consider (C2) when $(i,j)+(1,1)$ is a cell but not a $\sigma$-point. Then it lies in a rectangle $(Z_1,Z_1')$
+outside $\sigma$, obtained from $R$ by raising the zone of $x$ (if $d_x=1$), of $y$ (if $d_y=1$), or both. If
+$d_x\ge2$, then $d_y=1$, and no rectangle $(Z,Z'')$ of $\sigma$ with $Z''>Z'$ exists, because $\sigma$ would then
+contain $(Z,Z_1')$. The same holds with the roles exchanged. Therefore, if $(Z_2,Z_2')$ is a rectangle of $\sigma$ with
+$(Z_2,Z_2')\ge(Z_1,Z_1')$, then $Z_2>Z$ and $Z_2'>Z'$ in all cases (if $d_x=1$ then $Z_2\ge Z_1>Z$, and if
+$d_x\ge2$ by what was just said; likewise for $Z_2'$), and the first cell
+of $(Z_2,Z_2')$ (its lower-left corner, with offsets $(0,0)$) is $\ge(i,j)+(1,1)$. These rectangles form a
+nonempty chain, since $(B,B')$ is one of them, so there is a unique minimal $\sigma$-point $q\ge(i,j)+(1,1)$: the
+first cell of the least of them. This rectangle is determined by the type. The slack is
+\[
+ P(i,j)-P(q)-1=\bigl(F(i)-F(q_1)\bigr)+\bigl(G(j)-G(q_2)\bigr)+c_R(o,o')-c_{R_q}(0,0)-1,
+\]
+and $F(i)-F(q_1)$ is $\lambda_Z d_x$ plus the rates times the lengths $6m$ or $12m+3$ of the zones lying strictly
+between $Z$ and the zone of $q_1$; similarly for $G$.
+
+(c) In (C3), $P(i,j)=\lambda_Zd_x+\mu_{Z'}d_y+{}$(rates times the lengths of all later zones)${}+c_R(o,o')$.
+
+All rates are nonnegative. Hence in (b) and (c) the slack does not decrease if $m$ is increased, or if $d_x$ is
+increased by the period $p$ of $Z$ (or $d_y$ by the period of $Z'$), the type being kept. Now let $m\ge3$ and take
+any instance. Let $d_x^*$ be $d_x$ if $d_x\le 2p$, and otherwise the element of $(p,2p]$ congruent to $d_x$ modulo
+$p$; define $d_y^*$ in the same way. For $m=2$ the zones have lengths $27,12,27\ge 2p$, so there is a point in the
+same rectangle with distances $(d_x^*,d_y^*)$; it has the same offsets, and $d_x^*=1$ if and only if $d_x=1$. The
+corresponding instance for $m=2$ has the same type and, by (a)--(c), a slack that is not larger. So it suffices to
+verify (C1)--(C3) for $m=1$ and $m=2$.
+
+This is a finite computation with rational numbers with denominators dividing $6$. It is carried out by the program
+\texttt{verify\_cert.py} (which in fact checks all instances for $m=1,\dots,12$; it was also run for
+$m=13,17,25,40,64$, output in \texttt{cert/out/stress\_cert\_13\_64.out}, and a separately written checker
+confirmed all instances for $m\le60$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:W}]
+By Lemma~\ref{lem:cert}, Proposition~\ref{prop:all} and \eqref{eq:values}, $V_{\sigma_4}\le 22m+1$,
+$V_{\sigma_5}\le 22m+3$ and $V_{\sigma_6}\le 22m+\frac72$. As $V_\sigma$ is an integer and the other three
+staircases are transposes of these, $\LPS(W_m)\le\LCS(x,y)\le 22m+3$. The lower bound was shown above. (The palindrome used there is, up to complement and reversal, the one of \cite{B}.)
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:const}]
+Let $n\ge6$ and $m=\lceil (n-6)/30\rceil$; for $m=0$ note that $W_0=\w{110100}$ has $\LPS=3$. The prefix of $W_m$
+of length $n$ is triple-free, and deleting letters does not increase $\LPS$, so
+$m(n)\le 22m+3\le 22\cdot\frac{n+23}{30}+3<\frac{11}{15}n+20$. The lower bound $\frac23$ is \cite[Proposition 14]{MR}.
+\end{proof}
+
+\begin{remark}
+(1) The checks made go beyond what the proof needs: the program also verifies, for $m\le30$, the usual dynamic
+programming inequalities for the extension of $P$ to the whole grid, and compares with $V_\sigma$ and $\LCS(x,y)$
+computed directly; for these $m$ one finds $V_{\sigma_5}=V_{\sigma_6}=22m+3$, so two of the three certificates are
+sharp, while $V_{\sigma_4}=21m+2$. A second program (\texttt{domination\_check.py}) confirms for $m=3,\dots,7$ that every
+instance has the type of an instance with $m\le2$ and at least its slack; the value $m=2$ is needed, since some
+types do not occur for $m=1$. A separately written verifier and a plain computation of $\LPS(W_m)$ for $m\le45$
+are in \texttt{cert/review/}.
+
+(2) The rates were found as optimal dual solutions of a linear programme attached to each staircase, and the
+tables as longest-path potentials of the resulting system of difference constraints. This plays no role in the
+proof.
+
+(3) Counting ones and zeros rectangle by rectangle only gives $V_{\sigma_6}\le 22.5\,m+O(1)$, that is, the ratio
+$3/4$. The gain comes from the order of the letters inside the zone $M$.
+\end{remark}
+
+\section{Exact values by exhaustive search}\label{sec:search}
+
+The statement $m(n)=\mu$ is established by an explicit triple-free word of length $n$ with $\LPS=\mu$ and an
+exhaustive search showing that no triple-free word of length $n$ has $\LPS\le\mu-1$. The search builds a word from
+both ends. Suppose a prefix $p=w[0\,..\,a)$ and a suffix $w[n-b\,..\,n)$ are fixed and the middle is unknown.
+
+\begin{lemma}\label{lem:bound}
+For all $0\le i\le a$ and $0\le j\le b$, every triple-free word $w$ of length $n$ with this prefix and suffix
+satisfies
+\begin{multline*}
+ \LPS(w)\ \ge\ 2\,\LCS\bigl(w[0\,..\,i),\,w[n-j\,..\,n)^R\bigr)\\
+ +\max\bigl\{m(n-i-j),\ \LPS(w[i\,..\,a)),\ \LPS(w[n-b\,..\,n-j))\bigr\}.
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+If $v$ is a common subsequence of $w[0..i)$ and the reversal of $w[n-j..n)$, and $s$ is a palindromic subsequence
+of the factor $w[i..n-j)$, then $v\,s\,v^R$ is a palindromic subsequence of $w$. The factor $w[i..n-j)$ is
+triple-free of length $n-i-j$, and contains the factors $w[i..a)$ and $w[n-b..n-j)$.
+\end{proof}
+
+A branch is abandoned when the bound of Lemma~\ref{lem:bound} exceeds the target $\mu-1$ for some
+$(i,j)\ne(0,0)$; the
+values $m(k)$, $k<n$, are those already established. The $\LPS$ of every complete word that survives is recomputed
+by the standard interval recurrence. By complement symmetry the first letter is fixed.
+
+The following runs were made; programs and outputs are in \texttt{cert/}.
+\begin{itemize}
+\item Two separately written C programs implementing the same rule (\texttt{bb.c}, which evaluates the bound from
+the inside out, and \texttt{bbw.c}, from the outside in; they cut the same branches and visit the same number of
+nodes) each rebuilt the table $m(1),\dots,m(83)$ from scratch, with the same result. They are two implementations,
+not two methods.
+\item A third program (\texttt{minlps.c}), which runs through all triple-free words and prunes only when the
+$\LPS$ of the current prefix exceeds the target, gives the same values and the same numbers of minimisers for all
+$3\le n\le48$; plain enumeration (\texttt{brute\_small.py}) agrees for $n\le24$.
+\item For $84\le n\le114$ the upper bound is given by the explicit words of Section~\ref{sec:list}, and the
+exhaustive search (one run of ours for each $n$) shows that no word has $\LPS\le m(n-30)+21$. The largest run,
+$n=113$, visited $4.1\cdot10^{10}$ nodes.
+\item A third implementation of the same rule, written separately (suffix grown first, last letter fixed; folder
+\texttt{cert/review2/}), rebuilt the whole table $m(1),\dots,m(114)$, with identical values, and plain enumeration
+without any pruning there agrees for $n\le 43$.
+\item For $n\le36$ the values agree with the table of \cite{B}, which was obtained by different programs.
+\item For $n\le 35$ no triple-free word violates \eqref{eq:conj}, and for $n=36$ all three programs find exactly
+one word with first letter $\w1$ and $\LPS\le25$, namely $w_{36}$. Its complement is its reversal. This confirms (a),
+which is due to Bezabeh \cite{B}.
+\end{itemize}
+Part (b) is read off the table. For the lengths $n\le70$ at which \eqref{eq:conj} fails, the numbers of triple-free
+words violating it, counted up to complement, are as follows; the unique one of length $66$ is $W_2$.
+\begin{center}\small
+\begin{tabular}{r|cccccccccccccccc}
+$n$ & 36&40&44&48&49&52&56&57&60&61&64&65&66&68&69&70\\\hline
+words & 1&1&4&3&4&16&12&40&50&28&43&276&1&211&266&3
+\end{tabular}
+\end{center}
+
+\section{The list of lengths}\label{sec:list}
+
+\emph{Lengths $n\le 83$.} By Table~\ref{tab:m}, $4m(n)\ge 3(n-2)$ holds for $n\le83$ exactly when $n\le35$ or $n$
+is in the list.
+
+\emph{Lengths $84\le n\le1296$.} For every $36\le n\le1325$ the file \texttt{words\_36\_1325.txt} contains a
+triple-free word $U_n$ of length $n$ with
+\[
+ \LPS(U_n)=m(n_0)+22k,\qquad n=n_0+30k,\quad 36\le n_0\le 65 .
+\]
+The word $U_{n_0+30k}$ is obtained from a minimiser of length $n_0$ by inserting $(\w{110})^{4k}$ and
+$(\w{100})^{4k}$ (up to rotation) into its two long periodic runs and $T^k$ at one further position, for a word $T$
+of length $6$ depending on $n_0$ (file \texttt{recipes\_all.json}). The values $\LPS(U_n)$ were computed by two
+separately written routines. By Table~\ref{tab:m}, $4m(n_0)-3(n_0-2)$ is at most $3$ for $36\le n_0\le53$ and at
+most $1$ for $54\le n_0\le 65$, and each step $n\to n+30$ lowers $4\LPS(U_n)-3(n-2)$ by $90-88=2$. Hence
+$4\LPS(U_n)<3(n-2)$ for every $84\le n\le 1325$ (the program \texttt{verify\_all.py} checks each length).
+
+\emph{Lengths $n\ge1297$.} Write $n=30m+6-j$ with $0\le j\le 29$, so that $m\ge44$. The prefix of $W_m$ of length
+$n$ is triple-free and has $\LPS\le22m+3$ by Theorem~\ref{thm:W}. The inequality $4(22m+3)<3(n-2)$ is equivalent to
+$3j<2m$, which holds because $3j\le87<88\le2m$. This proves Theorem~\ref{thm:list}.
+
+The words $U_n$ also show $m(n)\le m(n_0)+22k$ for all $n=n_0+30k\le1325$, $36\le n_0\le65$, which is the value
+predicted by Conjecture~\ref{conj:per}; in particular $m(n)\le m(n-30)+22$ for $66\le n\le144$. Together with
+Theorem~\ref{thm:table}(b) this is the evidence for the conjecture.
+
+\begin{remark}
+M\"ullner and Ryzhikov also conjectured \cite[Conjecture 17]{MR} that a word of length $n$ over $k$ letters with no
+two consecutive equal letters has $\LPS\ge(n-1)/(k-1)$, and checked this for $n\le21$ ($k=4$) and $n\le18$ ($k=5$).
+Bezabeh \cite{B} checked this conjecture for $k=4$, $n\le40$ and for $k=5$, $n\le37$. The search described above
+(\texttt{cert/k17/bbk.c}, one program, compared with plain enumeration for $n\le13$ ($k=4$) and $n\le12$ ($k=5$))
+finds no counterexample for $k=4$, $n\le57$, and for $k=5$, $n\le34$; the range for $k=5$ is contained in that of
+\cite{B}. The minima are $2\lfloor (n+1)/6\rfloor+1$ and $2\lfloor(n+2)/8\rfloor+1$ in these ranges. So this conjecture
+shows no drift of the kind seen above.
+\end{remark}
+
+\section{Programs and data}\label{sec:files}
+
+\begin{sloppypar}\raggedright
+The folder \texttt{cert/} contains the following; \texttt{cert/README.txt} gives the commands, and \texttt{cert/out/}
+the outputs of the runs reported here.
+\begin{itemize}
+\item \texttt{cert\_W.json}, \texttt{verify\_cert.py}, \texttt{domination\_check.py}, \texttt{mkcert.py}: the
+certificates of Proposition~\ref{prop:all}, the two verifiers, and the generator.
+\item \texttt{bb.c}, \texttt{bbw.c}, \texttt{minlps.c}, \texttt{rerun\_exhaustive.py}, \texttt{drive2.py}: the
+searches of Section~\ref{sec:search}; \texttt{m\_exact\_1\_83.txt}, \texttt{m\_table.txt}, \texttt{witness\_1\_83.txt}:
+the values and witnesses.
+\item \texttt{words\_36\_1325.txt}, \texttt{recipes\_all.json}, \texttt{mkwords.py}, \texttt{verify\_all.py},
+\texttt{lpscheck.c}, \texttt{lpslib.py}: the words $U_n$ and their verification; \texttt{verify\_all.py} also checks
+the palindrome of the lower bound in Theorem~\ref{thm:W} for $m\le60$ and the arithmetic of Section~\ref{sec:list}.
+\item \texttt{review/}: a separately written verifier of the certificates and of $\LPS(W_m)=22m+3$ for $m\le45$.
+\item \texttt{review2/}: a third search program with its logs for all $n\le114$, plain enumeration for $n\le43$, and
+a checker of the certificates for $m\le60$.
+\end{itemize}
+\end{sloppypar}
+
+\appendix
+\section{The certificate tables}\label{app:tables}
+
+Rows are indexed by the offset $o$ of $i$ in its zone modulo the period, columns by the offset $o'$ of $j$. Staircase $k$ below is $\sigma_k$. The
+zone words are $A=(\w{110})^*$, $M=(\w{100110})^*$, $B=(\w{100})^*$, $A'=(\w{001})^*$, $M'=(\w{011001})^*$,
+$B'=(\w{011})^*$.
+
+\begin{samepage}
+\subsection*{Staircase 4}
+$\lambda=(\tfrac{1}{3},\tfrac{2}{3},\tfrac{1}{3})$, $\mu=(\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3})$, $P(0,0)=22m+1$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|ccc}
+$c_{AA'}$ & 0 & 1 & 2\\\hline
+0 & $-3$ & $-\tfrac{8}{3}$ & $-\tfrac{7}{3}$\\
+1 & $-\tfrac{8}{3}$ & $-\tfrac{7}{3}$ & $-2$\\
+2 & $-\tfrac{7}{3}$ & $-2$ & $-\tfrac{8}{3}$\\
+\end{tabular}\hspace{1em}
+\begin{tabular}{c|ccc}
+$c_{MA'}$ & 0 & 1 & 2\\\hline
+0 & $-3$ & $-\tfrac{8}{3}$ & $-\tfrac{7}{3}$\\
+1 & $-\tfrac{7}{3}$ & $-2$ & $-\tfrac{8}{3}$\\
+2 & $-\tfrac{8}{3}$ & $-\tfrac{7}{3}$ & $-2$\\
+3 & $-3$ & $-\tfrac{8}{3}$ & $-\tfrac{7}{3}$\\
+4 & $-\tfrac{7}{3}$ & $-2$ & $-\tfrac{5}{3}$\\
+5 & $-\tfrac{8}{3}$ & $-\tfrac{7}{3}$ & $-2$\\
+\end{tabular}\hspace{1em}
+\begin{tabular}{c|cccccc}
+$c_{MM'}$ & 0 & 1 & 2 & 3 & 4 & 5\\\hline
+0 & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$ & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$\\
+1 & $-\tfrac{7}{3}$ & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$ & $-1$ & $-\tfrac{5}{3}$\\
+2 & $-\tfrac{5}{3}$ & $-\tfrac{7}{3}$ & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$ & $-1$\\
+3 & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$ & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$\\
+4 & $-\tfrac{7}{3}$ & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$ & $-1$ & $-\tfrac{2}{3}$\\
+5 & $-\tfrac{5}{3}$ & $-\tfrac{7}{3}$ & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$ & $-1$\\
+\end{tabular}\hspace{1em}
+\begin{tabular}{c|ccc}
+$c_{MB'}$ & 0 & 1 & 2\\\hline
+0 & $-2$ & $-\tfrac{5}{3}$ & $-\tfrac{4}{3}$\\
+1 & $-\tfrac{4}{3}$ & $-2$ & $-\tfrac{5}{3}$\\
+2 & $-\tfrac{2}{3}$ & $-\tfrac{4}{3}$ & $-1$\\
+3 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{4}{3}$\\
+4 & $-\tfrac{4}{3}$ & $-1$ & $-\tfrac{2}{3}$\\
+5 & $-\tfrac{2}{3}$ & $-\tfrac{4}{3}$ & $-1$\\
+\end{tabular}\hspace{1em}
+\begin{tabular}{c|ccc}
+$c_{BB'}$ & 0 & 1 & 2\\\hline
+0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
+1 & $-\tfrac{2}{3}$ & $-\tfrac{4}{3}$ & $-1$\\
+2 & $-\tfrac{1}{3}$ & $-1$ & $-\tfrac{2}{3}$\\
+\end{tabular}\hspace{1em}
+\end{center}\end{samepage}
+
+\begin{samepage}
+\subsection*{Staircase 5}
+$\lambda=(\tfrac{1}{3},\tfrac{1}{2},\tfrac{1}{3})$, $\mu=(\tfrac{1}{3},\tfrac{1}{2},\tfrac{1}{3})$, $P(0,0)=22m+3$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|ccc}
+$c_{AA'}$ & 0 & 1 & 2\\\hline
+0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
+1 & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$ & $0$\\
+2 & $-\tfrac{1}{3}$ & $0$ & $-\tfrac{2}{3}$\\
+\end{tabular}\hspace{1em}
+\begin{tabular}{c|ccc}
+$c_{MA'}$ & 0 & 1 & 2\\\hline
+0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
+1 & $-\tfrac{1}{2}$ & $-\tfrac{7}{6}$ & $-\tfrac{5}{6}$\\
+2 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{4}{3}$\\
+3 & $-\tfrac{3}{2}$ & $-\tfrac{7}{6}$ & $-\tfrac{5}{6}$\\
+4 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
+5 & $-\tfrac{1}{2}$ & $-\tfrac{1}{6}$ & $-\tfrac{5}{6}$\\
+\end{tabular}\hspace{1em}
+\begin{tabular}{c|cccccc}
+$c_{MM'}$ & 0 & 1 & 2 & 3 & 4 & 5\\\hline
+0 & $-2$ & $-\tfrac{3}{2}$ & $-1$ & $-\tfrac{3}{2}$ & $-2$ & $-\tfrac{3}{2}$\\
+1 & $-\tfrac{3}{2}$ & $-2$ & $-\tfrac{3}{2}$ & $-1$ & $-\tfrac{3}{2}$ & $-2$\\
+2 & $-1$ & $-\tfrac{3}{2}$ & $-2$ & $-\tfrac{3}{2}$ & $-1$ & $-\tfrac{3}{2}$\\
+3 & $-\tfrac{3}{2}$ & $-1$ & $-\tfrac{3}{2}$ & $-2$ & $-\tfrac{3}{2}$ & $-1$\\
+4 & $-1$ & $-\tfrac{1}{2}$ & $-1$ & $-\tfrac{3}{2}$ & $-1$ & $-\tfrac{1}{2}$\\
+5 & $-\tfrac{1}{2}$ & $-1$ & $-\tfrac{1}{2}$ & $-1$ & $-\tfrac{1}{2}$ & $-1$\\
+\end{tabular}\hspace{1em}
+\begin{tabular}{c|cccccc}
+$c_{BM'}$ & 0 & 1 & 2 & 3 & 4 & 5\\\hline
+0 & $-1$ & $-\tfrac{1}{2}$ & $0$ & $-\tfrac{1}{2}$ & $-1$ & $-\tfrac{1}{2}$\\
+1 & $-\tfrac{2}{3}$ & $-\tfrac{7}{6}$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{6}$ & $-\tfrac{2}{3}$ & $-\tfrac{7}{6}$\\
+2 & $-\tfrac{1}{3}$ & $-\tfrac{5}{6}$ & $-\tfrac{1}{3}$ & $-\tfrac{5}{6}$ & $-\tfrac{1}{3}$ & $-\tfrac{5}{6}$\\
+\end{tabular}\hspace{1em}
+\begin{tabular}{c|ccc}
+$c_{BB'}$ & 0 & 1 & 2\\\hline
+0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
+1 & $-\tfrac{2}{3}$ & $-\tfrac{4}{3}$ & $-1$\\
+2 & $-\tfrac{1}{3}$ & $-1$ & $-\tfrac{2}{3}$\\
+\end{tabular}\hspace{1em}
+\end{center}\end{samepage}
+
+\begin{samepage}
+\subsection*{Staircase 6}
+$\lambda=(\tfrac{1}{3},\tfrac{1}{2},\tfrac{2}{3})$, $\mu=(\tfrac{1}{3},\tfrac{1}{6},\tfrac{1}{6})$, $P(0,0)=22m+\tfrac{7}{2}$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|ccc}
+$c_{AA'}$ & 0 & 1 & 2\\\hline
+0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
+1 & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$ & $0$\\
+2 & $-\tfrac{1}{3}$ & $0$ & $-\tfrac{2}{3}$\\
+\end{tabular}\hspace{1em}
+\begin{tabular}{c|ccc}
+$c_{MA'}$ & 0 & 1 & 2\\\hline
+0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
+1 & $-\tfrac{1}{2}$ & $-\tfrac{7}{6}$ & $-\tfrac{5}{6}$\\
+2 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{4}{3}$\\
+3 & $-\tfrac{3}{2}$ & $-\tfrac{7}{6}$ & $-\tfrac{5}{6}$\\
+4 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
+5 & $-\tfrac{1}{2}$ & $-\tfrac{1}{6}$ & $-\tfrac{5}{6}$\\
+\end{tabular}\hspace{1em}
+\begin{tabular}{c|ccc}
+$c_{BA'}$ & 0 & 1 & 2\\\hline
+0 & $-1$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$\\
+1 & $-\tfrac{1}{3}$ & $0$ & $-\tfrac{2}{3}$\\
+2 & $-\tfrac{2}{3}$ & $-\tfrac{1}{3}$ & $0$\\
+\end{tabular}\hspace{1em}
+\begin{tabular}{c|cccccc}
+$c_{BM'}$ & 0 & 1 & 2 & 3 & 4 & 5\\\hline
+0 & $0$ & $\tfrac{1}{6}$ & $\tfrac{1}{3}$ & $-\tfrac{1}{2}$ & $-\tfrac{1}{3}$ & $-\tfrac{1}{6}$\\
+1 & $-\tfrac{1}{3}$ & $-\tfrac{1}{6}$ & $0$ & $\tfrac{1}{6}$ & $\tfrac{1}{3}$ & $-\tfrac{1}{2}$\\
+2 & $\tfrac{1}{3}$ & $-\tfrac{1}{2}$ & $-\tfrac{1}{3}$ & $-\tfrac{1}{6}$ & $0$ & $\tfrac{1}{6}$\\
+\end{tabular}\hspace{1em}
+\begin{tabular}{c|ccc}
+$c_{BB'}$ & 0 & 1 & 2\\\hline
+0 & $-\tfrac{1}{2}$ & $-\tfrac{1}{3}$ & $-\tfrac{1}{6}$\\
+1 & $-\tfrac{1}{3}$ & $-\tfrac{2}{3}$ & $-\tfrac{1}{2}$\\
+2 & $-\tfrac{1}{6}$ & $-\tfrac{1}{2}$ & $-\tfrac{1}{3}$\\
+\end{tabular}\hspace{1em}
+\end{center}\end{samepage}
+
+
+\section{The exact values up to length 114}
+
+\begin{table}[ht]
+\caption{$m(n)$ for $1\le n\le114$. A star marks the lengths at which $4m(n)<3(n-2)$.}\label{tab:m}
+\begin{center}\small\begin{tabular}{rr|rr|rr|rr|rr|rr}
+$n$ & $m(n)$ & $n$ & $m(n)$ & $n$ & $m(n)$ & $n$ & $m(n)$ & $n$ & $m(n)$ & $n$ & $m(n)$\\\hline
+1 & 1 & 20 & 14 & 39 & 28 & 58 & 42 & 77 & 56$^*$ & 96 & 69$^*$\\
+2 & 1 & 21 & 15 & 40 & 28$^*$ & 59 & 43 & 78 & 56$^*$ & 97 & 71$^*$\\
+3 & 2 & 22 & 15 & 41 & 30 & 60 & 43$^*$ & 79 & 57$^*$ & 98 & 71$^*$\\
+4 & 2 & 23 & 17 & 42 & 30 & 61 & 44$^*$ & 80 & 58$^*$ & 99 & 72$^*$\\
+5 & 3 & 24 & 17 & 43 & 31 & 62 & 45 & 81 & 59$^*$ & 100 & 72$^*$\\
+6 & 3 & 25 & 18 & 44 & 31$^*$ & 63 & 46 & 82 & 59$^*$ & 101 & 74$^*$\\
+7 & 5 & 26 & 18 & 45 & 33 & 64 & 46$^*$ & 83 & 61 & 102 & 74$^*$\\
+8 & 5 & 27 & 19 & 46 & 33 & 65 & 47$^*$ & 84 & 61$^*$ & 103 & 75$^*$\\
+9 & 6 & 28 & 20 & 47 & 34 & 66 & 47$^*$ & 85 & 62$^*$ & 104 & 75$^*$\\
+10 & 6 & 29 & 21 & 48 & 34$^*$ & 67 & 49 & 86 & 62$^*$ & 105 & 77$^*$\\
+11 & 8 & 30 & 21 & 49 & 35$^*$ & 68 & 49$^*$ & 87 & 63$^*$ & 106 & 77$^*$\\
+12 & 8 & 31 & 22 & 50 & 36 & 69 & 50$^*$ & 88 & 64$^*$ & 107 & 78$^*$\\
+13 & 9 & 32 & 23 & 51 & 37 & 70 & 50$^*$ & 89 & 65$^*$ & 108 & 78$^*$\\
+14 & 9 & 33 & 24 & 52 & 37$^*$ & 71 & 52 & 90 & 65$^*$ & 109 & 79$^*$\\
+15 & 11 & 34 & 24 & 53 & 39 & 72 & 52$^*$ & 91 & 66$^*$ & 110 & 80$^*$\\
+16 & 11 & 35 & 25 & 54 & 39 & 73 & 53$^*$ & 92 & 67$^*$ & 111 & 81$^*$\\
+17 & 12 & 36 & 25$^*$ & 55 & 40 & 74 & 53$^*$ & 93 & 68$^*$ & 112 & 81$^*$\\
+18 & 12 & 37 & 27 & 56 & 40$^*$ & 75 & 55 & 94 & 68$^*$ & 113 & 83$^*$\\
+19 & 13 & 38 & 27 & 57 & 41$^*$ & 76 & 55$^*$ & 95 & 69$^*$ & 114 & 83$^*$\\
+\end{tabular}\end{center}
+\end{table}
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{9}
+\bibitem{B} T.~Bezabeh, \emph{The two shortest counterexamples to a palindrome bound}, with the notes
+\emph{How many digits can you keep? An exact answer for Hughes's family} (folder \texttt{family/}) and
+\emph{How much of a word can you keep to make a palindrome?} (folder \texttt{adjacent/}), GitHub repository,
+18--20 December 2026, \url{https://github.com/bezthom/palindrome-36}.
+\bibitem{H} T.~B.~Hughes, \emph{Disproof of the palindromic-subsequence bound $(3/4)(n-2)$ for binary words without
+three consecutive equal letters (arXiv:1901.07502v1 Conjecture 15)}, Hexagon preprint 2612.04607v2, December 2026,
+\url{https://hexagonmath.org/abs/2612.04607v2}; version 6 on Zenodo (30 December 2026) under the title
+\emph{Disproof of the $(3/4)(n-2)$ palindromic-subsequence bound for binary words without 000 or 111},
+\url{https://doi.org/10.5281/zenodo.25801360}.
+\bibitem{MR} C.~M\"ullner and A.~Ryzhikov, \emph{Palindromic subsequences in finite words}, in: Language and
+Automata Theory and Applications (LATA 2019), Lecture Notes in Comput. Sci. 11417, Springer, Cham, 2019,
+pp.~460--468; arXiv:1901.07502.
+\end{thebibliography}
+
+\end{document}

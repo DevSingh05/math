@@ -1,0 +1,769 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\src}{\cite{OAI}}
+% best certified number of parts for the projector set of R^6
+\newcommand{\Ksix}{31}
+
+\title[Borsuk numbers of real projector sets]{The Borsuk number of the projector set of $\R^5$, and bounds for the projector sets of $\R^k$}
+\author{Dev Pratap Singh}
+\date{31 December 2026}
+
+\subjclass[2020]{Primary 52C17; Secondary 51M16, 52B11, 57Q15}
+\keywords{Borsuk's partition problem, Borsuk number, rank-one projectors, real projective space, minimal triangulations, computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+Let $X_k$ be the set of rank-one orthogonal projectors of $\R^k$, a copy of real projective space
+$\RP^{k-1}$ in a Euclidean space of dimension $d_k=k(k+1)/2-1$. A recent theorem shows that $X_4$
+cannot be covered by $d_4+1=10$ sets of smaller diameter, so that Borsuk's partition conjecture fails
+in dimension nine. Given the results of that paper, we show that for every $k\ge4$ the set $X_k$ needs
+at least $d_k+2$ parts (new for $5\le k\le8$; for $k\ge10$ measure bounds give more). We then construct an explicit cover of $X_5$ by $16$ sets of smaller diameter.
+Hence, given those results, the Borsuk number of $X_5\subset\R^{14}$ is exactly $16=d_5+2$. For $k=6$ we prove
+$22\le b(X_6)\le\Ksix$ (the lower bound again given those results). The covers are nearest-line partitions of projective space whose cells contain no
+two orthogonal lines; this property is reduced to a finite check on extreme rays and verified in exact
+integer arithmetic. Such a partition with $K$ lines always yields a triangulation of $\RP^{k-1}$ with at
+most $K$ vertices, and the values $3,6,11,16$ of $b(X_k)$ for $k=2,3,4,5$ coincide with the minimum
+numbers of vertices of triangulations of $\RP^{k-1}$ for these four values; the two quantities differ
+for large $k$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and results}
+
+For a bounded set $Y$ of positive diameter in a Euclidean space, let $b(Y)$ be the least number of
+subsets of strictly smaller diameter that cover $Y$. Borsuk \cite{Borsuk} asked whether $b(Y)\le d+1$
+for every such $Y\subset\R^d$. Kahn and Kalai \cite{KK} disproved this in high dimensions, and a
+series of later works lowered the dimension of finite counterexamples to $64$ \cite{Bondarenko,JB}, to $63$ (see \src) and to $44$ \cite{K2}.
+In September 2026 a compact counterexample in dimension nine was announced \src: the set of rank-one
+orthogonal projectors of $\R^4$.
+
+Throughout, $k\ge2$, and
+\[
+ X_k=\{uu^{\mathsf T}: u\in\R^k,\ \|u\|=1\},\qquad N_k=\frac{k(k+1)}2,\qquad d_k=N_k-1 .
+\]
+The set $X_k$ lies in the affine space of symmetric $k\times k$ matrices of trace one, which with the
+Frobenius norm is a Euclidean space of dimension $d_k$. The map $[u]\mapsto uu^{\mathsf T}$ identifies
+$\RP^{k-1}$ with $X_k$, and
+\begin{equation}\label{eq:dist}
+ \|uu^{\mathsf T}-vv^{\mathsf T}\|_F^2=2-2\ip uv^2 \qquad(\|u\|=\|v\|=1).
+\end{equation}
+So $X_k$ has diameter $\sqrt2$, attained exactly by pairs of orthogonal lines, and Borsuk's bound for
+$X_k$ would read $b(X_k)\le N_k$.
+
+The main theorem of \src{} states that $X_4$ cannot be covered by ten sets of diameter less than
+$\sqrt2$; thus $b(X_4)\ge11$. The paper \src{} remarks that this does not determine the exact value
+of $b(X_4)$, and it reaches dimensions $d>9$ by adjoining points to $X_4$, which gives no information
+about $X_k$ for $k\ge5$. The value $b(X_4)=11$ was established afterwards by others (see
+Section~\ref{sec:related}). Here we treat $k\ge5$.
+
+\begin{theorem}[Lower bound]\label{thm:A}
+Assume the results of \src{} listed in Section~\ref{sec:source}. Then for every $k\ge4$ the set $X_k$
+cannot be covered by $N_k$ subsets of diameter less than $\sqrt2$. That is,
+\[
+ b(X_k)\ \ge\ \frac{k(k+1)}2+1\ =\ d_k+2\qquad(k\ge4).
+\]
+\end{theorem}
+
+In particular each $X_k$ with $k\ge4$ is itself a compact counterexample to Borsuk's assertion, in
+dimension $d_k=9,14,20,27,35,\dots$ For large $k$ this was known from the Frankl--Wilson theorem
+\cite[Section~2.3]{KalaiSurvey}; see Section~\ref{sec:related} for the range in which Theorem~\ref{thm:A}
+is the best known bound.
+
+\begin{theorem}[A cover by sixteen sets]\label{thm:B}
+The set $X_5\subset\R^{14}$ is the union of $16$ compact sets, each of squared diameter at most
+$6032/3025<2$. The sets are the cells of the nearest-line partition of $\RP^4$ described in
+Section~\ref{sec:sixteen}; it is invariant under a group isomorphic to the symmetric group $S_6$.
+\end{theorem}
+
+\begin{corollary}\label{cor:sixteen}
+Given the results of \src{} listed in Section~\ref{sec:source}, $b(X_5)=16=d_5+2$.
+\end{corollary}
+
+Theorem~\ref{thm:B} does not depend on \src. Its proof is computer-assisted in one step only: the
+list of extreme rays of two explicit polyhedral cones in $\R^5$ is produced by an exhaustive exact
+enumeration (Section~\ref{sec:verification}).
+
+\begin{theorem}[Six-dimensional space]\label{thm:C}
+The set $X_6\subset\R^{20}$ is the union of $\Ksix$ compact sets of diameter less than $\sqrt2$.
+Given the results of \src{} listed in Section~\ref{sec:source},
+\[
+ 22\ \le\ b(X_6)\ \le\ \Ksix .
+\]
+\end{theorem}
+
+The covers in Theorems~\ref{thm:B} and~\ref{thm:C} are of the following kind. Given vectors
+$a_1,\dots,a_K$ spanning $\R^k$, assign each line $[u]$ to an index $i$ maximising $|\ip u{a_i}|$.
+We call the partition \emph{acute} if no cell contains two orthogonal lines. With the cones $C_i$ of
+\eqref{eq:cell} below, which are convex and pointed, a cell contains no two orthogonal lines if and only
+if $\ip uv>0$ for all nonzero $u,v\in C_i$.
+
+\begin{proposition}[Acute partitions give triangulations]\label{prop:triang}
+If $a_1,\dots,a_K$ span $\R^k$ and their nearest-line partition is acute, then there is a centrally
+symmetric simplicial $k$-polytope with at most $2K$ vertices whose boundary complex, divided by the
+antipodal map, is a triangulation of $\RP^{k-1}$. In particular $K$ is at least the minimum number
+$\nu(\RP^{k-1})$ of vertices of a triangulation of $\RP^{k-1}$.
+\end{proposition}
+
+For unweighted lines with covering radius below $\pi/4$ this argument appears in \cite{EPD} (file
+\texttt{seats/seatW\_world.md}), where it is combined with Walkup's theorem for ten lines in $\R^4$ and
+with the bound of Arnoux and Marin for $N_k$ lines in $\R^k$, $k\ge4$. Proposition~\ref{prop:triang}
+extends it from caps to weighted nearest-line cells with no orthogonal pair; Theorem~\ref{thm:A} removes
+the restriction to caps.
+
+It is known that $\nu(\RP^{1})=3$, $\nu(\RP^{2})=6$, $\nu(\RP^3)=11$ \cite{Walkup},
+$\nu(\RP^4)=16$ \cite{AM,Lutz} and $\nu(\RP^5)=24$ (\cite{Lutz,GSY} for the constructions,
+\cite{Chang} for the lower bound). Hence:
+
+\begin{corollary}\label{cor:table}
+Given the results of \src, $b(X_k)=\nu(\RP^{k-1})$ for $k=2,3,4,5$, the common values being
+$3,6,11,16$. By Proposition~\ref{prop:triang} and \cite{Chang}, an acute nearest-line partition of
+$\RP^5$ needs at least $24$ lines; without \cite{Chang} the bound is $22$ \cite{AM}.
+\end{corollary}
+
+For $k=2,3,4$ this combines earlier results (Section~\ref{sec:related}) with the known values of
+$\nu$; the case $k=5$ is Corollary~\ref{cor:sixteen}. The second statement shows that the method of
+Theorem~\ref{thm:C} cannot reach the lower bound $22$; whether $b(X_6)=24$ is open
+(Section~\ref{sec:questions}).
+
+\subsection*{Organisation} Section~\ref{sec:source} recalls the results of \src{} that are used.
+Section~\ref{sec:lower} proves Theorem~\ref{thm:A}. Section~\ref{sec:acute} contains the lemma on
+acute cells, Section~\ref{sec:sixteen} the cover of $X_5$, Section~\ref{sec:six} the covers of $X_6$,
+and Section~\ref{sec:triang} the link with triangulations. Section~\ref{sec:verification} describes
+the exact computations and how to repeat them. Related work is discussed in
+Section~\ref{sec:related}.
+
+\section{Results taken from the source}\label{sec:source}
+
+We use the following definitions and statements of \src, with its numbering. Let $V$ be a Euclidean
+space of dimension $k$ and $\PP(V)$ its space of lines.
+
+\begin{itemize}
+\item \emph{Definition 2.3 and the text following it.} A smooth map $f=(f_1,\dots,f_m)\colon\PP(V)\to\R^m$ is \emph{admissible}
+if every $f_i$ is nonnegative, $\sum_if_i=1$, and $S(x)\cap S(y)=\varnothing$ whenever $x\perp y$,
+where $S(x)=\{i:f_i(x)>0\}$. The restriction of an admissible map to $\PP(W)$, for a nonzero subspace
+$W\subseteq V$, is admissible, and coordinates vanishing identically may be omitted. The
+\emph{support complex} of $f$ consists of the sets $I\subseteq S(x)$, $x\in\PP(V)$; its maximal faces
+are called facets.
+\item \emph{Lemma 2.4.} If $X_k$ is covered by at most $m$ subsets of diameter less than $\sqrt2$,
+then there is an admissible map $\PP(\R^k)\to\R^m$.
+\item \emph{Proposition 4.1.} If $k\ge2$, every admissible map on $\PP(\R^k)$ with $m$ labels has
+$m\ge N_k$.
+\item \emph{Theorem 4.3.} If $k\ge3$ and $m=N_k$, every facet of the support complex of an admissible
+map on $\PP(\R^k)$ has exactly $k$ elements.
+\item \emph{Theorem 6.5.} There is no admissible map $\RP^3\to\Delta^9$, that is, none on $\PP(\R^4)$
+with ten labels.
+\end{itemize}
+
+We have not re-proved these statements. The main theorem of \src{} (its Theorem 1.1, which rests on
+Theorem 6.5) has a formal proof in the development accompanying \src; that development is specific to
+$\R^4$. Proposition 4.1 and Theorem 4.3 are used below in dimensions $k\ge5$, where we rely on the
+written proofs.
+
+\section{The lower bound}\label{sec:lower}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let $\mathrm P(k)$ be the statement: there is no admissible map on $\PP(\R^k)$ with at most $N_k$
+labels. An admissible map with fewer than $m$ labels becomes one with exactly $m$ labels after adding
+zero coordinates, so $\mathrm P(4)$ is Theorem 6.5 of \src.
+
+Assume $\mathrm P(k)$ for some $k\ge4$ and let $f$ be an admissible map on $\PP(\R^{k+1})$ with
+$m\le N_{k+1}$ labels. By Proposition 4.1 of \src, $m=N_{k+1}$. The support complex is finite and
+nonempty, so it has a facet $I$, and by Theorem 4.3 of \src{} (applied in dimension $k+1\ge3$) we have
+$|I|=k+1$. Choose a line $x_0$ with $S(x_0)=I$. Every line $y\perp x_0$ satisfies
+$S(y)\cap I=\varnothing$. Hence on $\PP(x_0^\perp)$ the coordinates $f_i$ with $i\in I$ vanish
+identically, and the remaining $N_{k+1}-(k+1)=N_k$ coordinates are smooth, nonnegative and sum to
+one. Orthogonality of lines in $x_0^\perp$ is the same in $x_0^\perp$ and in $\R^{k+1}$, so the
+restriction of $f$ to $\PP(x_0^\perp)\cong\PP(\R^k)$ is an admissible map with $N_k$ labels. This
+contradicts $\mathrm P(k)$. Therefore $\mathrm P(k+1)$ holds, and by induction $\mathrm P(k)$ holds
+for all $k\ge4$.
+
+If $X_k$ were covered by $N_k$ sets of diameter less than $\sqrt2$, Lemma 2.4 of \src{} would give an
+admissible map on $\PP(\R^k)$ with $N_k$ labels, contrary to $\mathrm P(k)$.
+\end{proof}
+
+\begin{remark}
+Restriction to the orthogonal complement of a line is the device used in \src{} itself, in the proof
+of its Theorem 4.3 and in its Lemma 6.1. The induction above only records what it gives for
+$k\ge5$.
+\end{remark}
+
+\section{Acute cells}\label{sec:acute}
+
+Let $E$ be a Euclidean space of dimension $n$ and let $a_1,\dots,a_K\in E$ span $E$. Put
+\begin{equation}\label{eq:cell}
+ C_i=\{u\in E:\ \ip u{a_i}\ge|\ip u{a_j}|\ \text{for all } j\},\qquad
+ \Lambda_i=\{[u]: u\in C_i,\ u\neq0\}\subseteq\PP(E).
+\end{equation}
+
+\begin{lemma}[Acute cells]\label{lem:acute}
+\begin{enumerate}
+\item[(a)] $\PP(E)=\Lambda_1\cup\dots\cup\Lambda_K$.
+\item[(b)] Each $C_i$ is a pointed polyhedral cone, hence the conic hull of its finitely many extreme
+rays. Each extreme ray is the solution line of $n-1$ linearly independent equations among
+$\ip u{a_i-a_j}=0$, $\ip u{a_i+a_j}=0$ $(j\neq i)$.
+\item[(c)] Suppose $C_i\neq\{0\}$ and $\ip r{r'}>0$ for all unit vectors $r,r'$ spanning extreme rays of $C_i$, and let
+$c_i$ be the least such value. Then $\ip uv\ge c_i\|u\|\|v\|$ for all $u,v\in C_i$. Consequently
+$\Lambda_i$ is compact, contains no two orthogonal lines, and the set of projectors
+$\{P_x:x\in\Lambda_i\}$ has squared Frobenius diameter exactly $2-2c_i^2<2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $u\neq0$ choose $i$ maximising $|\ip u{a_i}|$; then $u$ or $-u$ lies in $C_i$.
+
+(b) $C_i$ is defined by the $2(K-1)$ linear inequalities $\ip u{a_i\mp a_j}\ge0$. If $u$ and $-u$
+both lie in $C_i$ then $\ip u{a_i}=0$, hence $\ip u{a_j}=0$ for all $j$, hence $u=0$ because the
+$a_j$ span. A pointed polyhedral cone is generated by its extreme rays, and an extreme ray is a
+one-dimensional face, on which the tight inequalities have rank $n-1$.
+
+(c) Let $r_1,\dots,r_M$ be unit vectors on the extreme rays and $u=\sum_p\alpha_pr_p$ with
+$\alpha_p\ge0$, $u\ne0$, and let $v\in C_i$, $v\neq0$. Writing $v$ in the same way gives
+$\ip{r_p}v>0$ for every $p$. Then $\ip uv\ge(\sum_p\alpha_p)\min_p\ip{r_p}v$ and
+$\|u\|\le\sum_p\alpha_p$, so $\ip uv/\|u\|\ge\min_p\ip{r_p}v$. Applying the same argument to $v$ with
+$r_p$ fixed gives $\ip{r_p}v\ge c_i\|v\|$ for every $p$, hence $\ip uv\ge c_i\|u\|\|v\|$. The remaining assertions follow from \eqref{eq:dist};
+the value $c_i$ is attained by a pair of extreme rays.
+\end{proof}
+
+The argument of (c) is the one used for six lines in $\R^3$ in \cite[proof of Theorem~31]{K1}.
+
+By \eqref{eq:dist} and Lemma~\ref{lem:acute}, if every cell satisfies the hypothesis of (c), then
+$X_n$ (for $E=\R^n$) is covered by $K$ compact sets of diameter less than $\sqrt2$, so
+$b(X_n)\le K$. Verifying the hypothesis is a finite computation with rational numbers when the $a_i$
+are rational.
+
+We shall also use the following observation.
+
+\begin{lemma}[Restriction]\label{lem:restrict}
+Let the nearest-line partition of $a_1,\dots,a_K\in E$ be acute, let $x_0\neq0$, and let
+$I=\{i: x_0\in C_i\cup(-C_i)\}$. Let $\pi$ be the orthogonal projection onto $H=x_0^\perp$. Then the
+vectors $\pi a_j$, $j\notin I$, span $H$, and their nearest-line partition in $H$ is acute, with cells
+$C_j\cap H$.
+\end{lemma}
+
+\begin{proof}
+For $u\in H$ we have $\ip u{a_j}=\ip u{\pi a_j}$. If $i\in I$ and $u\in C_i\cap H$, then $u$ and
+$\pm x_0$ are orthogonal vectors of $C_i$, so $u=0$ by acuteness. Let $u\in H$ be nonzero and let $j$
+maximise $|\ip u{a_j}|$ over all indices; then $\pm u\in C_j$, so $j\notin I$. This shows that the
+cell of $\pi a_j$ ($j\notin I$) with respect to the vectors $\pi a_l$, $l\notin I$, equals
+$C_j\cap H$, and that the $\pi a_l$, $l\notin I$, span $H$ (no nonzero $u\in H$ is orthogonal to all
+of them). A subset of an acute cell is acute.
+\end{proof}
+
+\section{Sixteen sets for the projector set of five-dimensional space}\label{sec:sixteen}
+
+Let $E=\{u\in\R^6:u_1+\dots+u_6=0\}$ with the inner product of $\R^6$; it is isometric to $\R^5$.
+For $T\subseteq\{1,\dots,6\}$ write $\one_T$ for its indicator vector, $\one=\one_{\{1,\dots,6\}}$,
+and $u(T)=\sum_{i\in T}u_i$. Consider the sixteen vectors of $E$
+\begin{align*}
+ a_i&=3\,(6e_i-\one)=(-3,\dots,-3,15,-3,\dots,-3) &&(1\le i\le6),\\
+ a_S&=7\,(\one_S-\one_{S^c}) &&(|S|=3,\ 1\in S),
+\end{align*}
+six ``simplex'' vectors and ten ``balanced'' vectors, one for each splitting $\{S,S^c\}$ of
+$\{1,\dots,6\}$ into two triples (note $a_{S^c}=-a_S$). With unit weights these are the $32$ points
+whose convex hull was computed by Datta, as reported in \cite[p.~5]{Balagopalan}, to be a simplicial
+polytope with boundary the double cover of Lutz's $16$-vertex triangulation of $\RP^4$. For $u\in E$,
+\[
+ \ip u{a_i}=18\,u_i,\qquad \ip u{a_S}=14\,u(S).
+\]
+The symmetric group $S_6$ permutes coordinates and preserves the configuration up to signs. The cells
+\eqref{eq:cell} are
+\begin{align*}
+ C_i&=\{u\in E:\ u_i\ge|u_j|\ (\text{all }j),\ \ 9u_i\ge7|u(T)|\ (\text{all triples }T)\},\\
+ C_S&=\{u\in E:\ u(S)\ge|u(T)|\ (\text{all triples }T),\ \ 7u(S)\ge9|u_j|\ (\text{all }j)\}.
+\end{align*}
+
+\begin{proposition}\label{prop:rays}
+\begin{enumerate}
+\item[(a)] The cone $C_1$ has exactly $45$ extreme rays, spanned by the vectors
+$(7\mid w)$ where $w\in\R^5$ runs over the distinct arrangements of
+\[
+ (-7,-3,1,1,1)\ \ [20],\qquad (-7,-1,-1,-1,3)\ \ [20],\qquad (-3,-3,-3,-3,5)\ \ [5].
+\]
+\item[(b)] For $S=\{1,2,3\}$ the cone $C_S$ has exactly $48$ extreme rays, spanned by the vectors
+$(p\mid q)$, $p\in\R^S$, $q\in\R^{S^c}$, where $p$ and $q$ run independently over the distinct
+arrangements of
+\begin{align*}
+ &(-3,5,7\mid-3,-3,-3)\ \ [6], & &(-1,3,7\mid-7,-1,-1)\ \ [18],\\
+ &(1,1,7\mid-7,-3,1)\ \ [18], & &(3,3,3\mid-7,-5,3)\ \ [6].
+\end{align*}
+\item[(c)] All these vectors have squared length $110$. The least inner product of two of the $45$
+vectors in (a) is $10$, and of two of the $48$ vectors in (b) is $6$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+That each listed vector lies in the cone, and that $n-1=4$ independent inequalities are tight at it,
+is checked by substitution. For example $u=(7,-7,-3,1,1,1)$ has $9u_1=63=9|u_2|$ and
+$7|u(T)|=63$ for $T=\{1,4,5\},\{1,4,6\},\{1,5,6\}$ (and their complements, which give the same
+inequalities), all other quantities being smaller. That there are
+no further extreme rays is the result of the exhaustive enumeration described in
+Section~\ref{sec:verification}.
+
+(c) The squared lengths are $49+49+9+3=110$, $49+49+3+9=110$, $49+36+25=110$ in (a) and
+$83+27$, $59+51$, $51+59$, $27+83$ in (b). For the inner products in (a) one has
+$\ip uv=49+\ip w{w'}$, and by the rearrangement inequality the least value of $\ip w{w'}$ over
+arrangements is obtained by pairing the increasing order of $w$ with the decreasing order of $w'$.
+This gives the six minima
+\[
+ 49-19,\quad 49-39,\quad 49-3,\quad 49-27,\quad 49-35,\quad 49-35
+\]
+for the pairs of types $(1,1),(2,2),(3,3),(1,2),(1,3),(2,3)$, that is $30,10,46,22,14,14$, the
+least being $10$. In (b) the two blocks can be arranged independently, so the same argument applies
+to each block and the least inner products for the pairs of types are
+\[
+\begin{array}{c|cccc}
+   & 1 & 2 & 3 & 4\\\hline
+ 1 & 10 & 14 & 18 & 54\\
+ 2 &    & 10 & 6  & 18\\
+ 3 &    &    & 10 & 14\\
+ 4 &    &    &    & 10
+\end{array}
+\]
+The least value $6$ is attained, for example, by $(-1,3,7\mid-7,-1,-1)$ and $(7,1,1\mid1,-3,-7)$.
+The script also computes all pairwise inner products directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+By symmetry every cell is the image of $C_1$ or of $C_{\{1,2,3\}}$ under a coordinate permutation,
+possibly composed with $u\mapsto-u$. By Proposition~\ref{prop:rays} all pairs of extreme rays of a
+cell have positive inner product, with cosines at least $10/110=1/11$ for the six cells $C_i$ and at
+least $6/110=3/55$ for the ten cells $C_S$. Lemma~\ref{lem:acute} gives sixteen compact sets covering
+$\PP(E)\cong\RP^4$, none containing two orthogonal lines, and the corresponding sets of projectors
+have squared diameter at most $2-2(3/55)^2=6032/3025$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sixteen}]
+Theorem~\ref{thm:A} with $k=5$ gives $b(X_5)\ge16$ and Theorem~\ref{thm:B} gives $b(X_5)\le16$.
+\end{proof}
+
+\begin{remark}[Eleven sets in dimension four]\label{rem:eleven}
+The vector $x_0=(7,-3,-3,-3,-3,5)$ spans an extreme ray of $C_1$; exactly five of the sixteen
+quantities $|\ip{x_0}{a}|$ attain the maximum $126$, namely for $a_1$ and for the four balanced
+vectors with $\{1,6\}\subset S$. By Lemma~\ref{lem:restrict} the remaining eleven vectors, projected to
+$x_0^\perp\cap E\cong\R^4$, define an acute nearest-line partition of $\RP^3$. This reproves the bound
+$b(X_4)\le11$ of Section~\ref{sec:related}. An exact computation gives least cosine $328/4301$ for this
+partition.
+\end{remark}
+
+\section{The projector set of six-dimensional space}\label{sec:six}
+
+\subsection{A symmetric cover by 32 sets}
+In $\R^6$ with its standard inner product consider the $32$ vectors
+\begin{align*}
+ &2\cdot\one_S-4\cdot\one_{S^c}, &&|S|=3 &&(20\text{ vectors}),\\
+ &8e_i-2\cdot\one, \text{ the permutations of }(6,-2,-2,-2,-2,-2) && &&(6\text{ vectors}),\\
+ &6e_i+\one, \text{ the permutations of }(7,1,1,1,1,1) && &&(6\text{ vectors}).
+\end{align*}
+The configuration is invariant under permutations of the coordinates.
+
+\begin{proposition}\label{prop:thirtytwo}
+The nearest-line partition of these $32$ vectors is acute. The three types of cells have $108$, $146$
+and $96$ extreme rays respectively, and the least cosines between extreme rays of a cell are
+$1/122$, $1/\sqrt{2716}$ and $1/\sqrt{7503}$. Hence $X_6$ is covered by $32$ compact sets of squared
+diameter at most $2-2/122^2=14883/7442$.
+\end{proposition}
+
+\begin{proof}
+Exact enumeration of the extreme rays of all $32$ cells and of their pairwise inner products
+(Section~\ref{sec:verification}), followed by Lemma~\ref{lem:acute}.
+\end{proof}
+
+A second symmetric example, with a larger least cosine but more lines, lives in the hyperplane
+$\{u\in\R^7:\sum u_i=0\}$: the seven vectors $4(7e_i-\one)$ and the $35$ vectors
+$3(4\cdot\one_S-3\cdot\one_{S^c})$, $|S|=3$. Its nearest-line partition is acute with least cosine
+$1/20$ (cells with $186$ and $102$ extreme rays), giving a cover of $X_6$ by $42$ sets of squared
+diameter at most $399/200$. It is the direct analogue of the configuration of
+Section~\ref{sec:sixteen}.
+
+\subsection{A cover by 31 sets}
+Deleting one of the twenty vectors of the first type from the configuration of
+Proposition~\ref{prop:thirtytwo} and re-optimising the remaining 31 vectors numerically, then
+rounding to integers, gives the vectors of Table~\ref{tab:best} in the Appendix.
+
+\begin{proposition}\label{prop:best}
+The nearest-line partition of the $31$ integer vectors of Table~\ref{tab:best} is acute; the least
+cosine between two extreme rays of a cell is greater than $0.0065$ (the $31$ cells have $7134$ extreme rays
+in all). Hence $X_6$ is covered by $31$ compact sets of diameter less than $\sqrt2$.
+\end{proposition}
+
+\begin{proof}
+Exact enumeration as before (Section~\ref{sec:verification}), followed by Lemma~\ref{lem:acute}.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+The lower bound is Theorem~\ref{thm:A} with $k=6$. The upper bound is
+Proposition~\ref{prop:best}.
+\end{proof}
+
+\begin{remark}[Numerical experience]\label{rem:numerics}
+These statements are observations, not theorems. Maximising the least same-cell cosine over
+configurations of $K$ weighted lines in $\R^6$ by a gradient method from random starting points, we
+found acute partitions for $K=33,34,36$ (those with $K=33$ and $K=34$ we also certified exactly; files \texttt{R6\_K33.json} and
+\texttt{R6\_K34.json}) and none for
+$K\le32$ (best values about $-0.003$ for $K=32$, $-0.007$ for $K=31$, $-0.025$ for $K=28$, $-0.04$ for
+$K=24$). The symmetric configuration of Proposition~\ref{prop:thirtytwo} was found by a separate
+search over $S_6$-invariant families, and the configuration of Table~\ref{tab:best} by deleting one
+vector from it and re-optimising. Repeating this step from the $31$-line configuration (six choices
+of the deleted vector), and deleting two vectors from the $32$-line configuration (four choices),
+gave no acute partition with $30$ lines; the best least cosine reached was negative and tended to
+$0$ under further optimisation (about $-10^{-5}$). The $24$ lines through the vertices of the centrally symmetric
+polytope of \cite{GSY} do not give an acute partition (least same-cell cosine $-0.047$ at the
+parameters of \cite{GSY}, and about $-0.030$ after local optimisation of all coordinates). In $\R^4$
+and $\R^5$ the same random search finds acute partitions with $11$ and $16$ lines and none with fewer.
+\end{remark}
+
+\section{Acute partitions and triangulations}\label{sec:triang}
+
+\begin{proof}[Proof of Proposition~\ref{prop:triang}]
+Let $P=\operatorname{conv}\{\pm a_1,\dots,\pm a_K\}$. Since the $a_i$ span, $0$ is an interior point
+of $P$, and $h(u)=\max_i|\ip u{a_i}|$ is the support function of $P$. Thus
+$C_i=\{u:\ip u{a_i}=h(u)\}$ is the normal cone of $P$ at $a_i$; it has nonempty interior exactly
+when $a_i$ is a vertex of $P$.
+
+\emph{Step 1: acuteness is stable.} Let $c>0$ be the least cosine between two vectors of a common
+cell. If $a^{(m)}\to a$ and $u_m$ is a unit vector in the cell $C_i(a^{(m)})$, then every limit
+point of $(u_m)$ lies in $C_i(a)$, because the defining inequalities are closed. By compactness,
+for every $\varepsilon>0$ the unit vectors of $C_i(a')$ lie within $\varepsilon$ of unit vectors of
+$C_i(a)$ once $a'$ is close enough to $a$ (and $C_i(a')=\{0\}$ if $C_i(a)=\{0\}$). So the partition of
+$a'$ is acute for all $a'$ near $a$. We may therefore assume that the coordinates of
+$a_1,\dots,a_K$ are algebraically independent, and then $P$ is simplicial.
+
+\emph{Step 2: antipodal vertices have disjoint stars.} Let $v,w$ be vertices of $P$. They lie in a
+common facet if and only if their normal cones share a nonzero vector. If both $w$ and $-w$ shared a
+facet with $v$, there would be nonzero $u\in C(v)\cap C(w)$ and $u'\in C(v)\cap C(-w)=C(v)\cap(-C(w))$.
+Acuteness of $C(v)$ gives $\ip u{u'}>0$ and acuteness of $C(w)$ gives $\ip u{-u'}>0$, a contradiction.
+For $w=v$ the same conclusion holds because $C(v)\cap(-C(v))=\{0\}$. Hence the closed stars of $v$ and
+$-v$ in the boundary complex of $P$ have no common vertex.
+
+\emph{Step 3.} The boundary complex of $P$ is a simplicial $(k-1)$-sphere with the free involution
+$x\mapsto-x$. When the closed stars of antipodal vertices are disjoint, the quotient is a simplicial
+complex, and it triangulates $\RP^{k-1}$ (see \cite[Section~2]{GSY}; the bundle \cite{EPD} refers to
+\cite[Proposition~8.1]{Walkup} for the same fact). The reason is short. No face contains two antipodal
+vertices, so the quotient map is injective on each face. If two faces $F$ and $G$ with $G\neq\pm F$ had
+the same image, there would be $f,f'\in F$ with $f'\in G$ and $-f\in G$; then $f'$ would be adjacent to
+both $f$ and $-f$, which Step~2 excludes. So the faces of the quotient are exactly the antipodal pairs of
+faces of the boundary complex, and the quotient of the sphere by the free involution is $\RP^{k-1}$. The
+quotient has at most $K$ vertices.
+\end{proof}
+
+\begin{remark}[Observed nerves]
+The polytope $P$ of the configuration of Section~\ref{sec:sixteen} is simplicial. Its quotient has
+face numbers $(16,120,330,375,150)$, Euler characteristic $1$, and its $150$ facets fall into two
+classes of sizes $30$ and $120$ according to whether they contain one or two simplex vertices. These
+are the face-number and orbit data of the $16$-vertex triangulation of $\RP^4$ of Lutz
+\cite{Lutz,Balagopalan}, whose automorphism group is $S_6$ with vertex orbits of sizes $6$ and $10$.
+An exact search confirms that the quotient is isomorphic to Lutz's complex (facet list \texttt{RP4} of
+his manifold page), with exactly $720$ isomorphisms. The eleven-line partition of
+Remark~\ref{rem:eleven} has nerve with face numbers $(11,51,80,40)$; it is isomorphic to Walkup's minimal
+triangulation of $\RP^3$ \cite{Walkup} (facet list \texttt{RP3} of the same page, $48$ isomorphisms). All
+these numbers are produced by the exact scripts.
+\end{remark}
+
+\section{Verification}\label{sec:verification}
+
+All computer steps use integers and rational numbers only. The scripts are plain Python~3 with no
+dependencies and are in the folder \texttt{cert/} accompanying this paper.
+
+\subsection*{Exhaustive enumeration}
+This is the script \texttt{certify.py}.
+For a cell $C_i$ in a space of dimension $n$ with $K$ lines there are $2(K-1)$ inequalities. For each
+of the $\binom{2K-2}{n-1}$ choices of $n-1$ inequalities the script forms the integer vector
+orthogonal to the chosen normals (a generalised cross product, zero exactly when the normals are
+dependent), and keeps it, or its negative, when it satisfies all $2(K-1)$ inequalities. By
+Lemma~\ref{lem:acute}(b) this produces every extreme ray. The script also checks that the normals
+span, and then tests $\ip r{r'}>0$ for all pairs of rays, recording the least value of
+$\ip r{r'}^2/(\|r\|^2\|r'\|^2)$ as a fraction. For the hyperplane $E$ of
+Section~\ref{sec:sixteen} it uses the basis $e_j-e_6$ $(1\le j\le5)$ with its Gram matrix.
+The command
+\begin{center}\texttt{python3 certify.py R5 3 7}\end{center}
+examines $16\times\binom{30}{4}=438\,480$ quadruples in a few seconds and ends with a line beginning
+{\small\begin{center}\texttt{PASS: K=16 cells in dimension n=5; 750 extreme rays in all; min cos\^{}2 \dots{} = 9/3025}\end{center}}
+The command \texttt{python3 extras.py orbits} prints the lists of Proposition~\ref{prop:rays}, and
+\texttt{python3 extras.py nerve} the face numbers and the data of Remark~\ref{rem:eleven}.
+
+\subsection*{Graph search}
+This is the script \texttt{certify\_bfs.py}. In dimension six the exhaustive enumeration is slow in our
+pure-Python implementation, and we use a second exact method. The polytope
+$Q_i=C_i\cap\{\ip u{a_i}=1\}$ is bounded. Starting from an exact vertex (found by moving from $a_i$
+along faces; the script checks that $a_i\in C_i$), the script visits neighbours: at a vertex $r$ with tight set $T(r)$, each choice of
+$n-2$ tight inequalities whose normals together with $a_i$ are independent determines a line through
+$r$; if the line leaves $r$ inside $Q_i$, its other end is a vertex. Every edge of $Q_i$ at $r$ arises
+in this way, also at degenerate vertices, and the graph of a polytope is connected, so the search
+terminates with the complete vertex list. The pairwise test is then the same. Both methods were run
+on the configuration of Section~\ref{sec:sixteen} and returned the same $750$ rays. The commands
+\begin{center}
+\texttt{python3 certify\_bfs.py R6S6 2 4 6 2 7 1}\\ \texttt{python3 certify\_bfs.py R6S7 4 3}
+\end{center}
+certify the two configurations of Section~\ref{sec:six} (output files \texttt{out\_R6\_32.txt} and
+\texttt{out\_R6\_42.txt}). The configuration of Table~\ref{tab:best} is stored in
+\texttt{R6\_K31.json} and certified by
+\begin{center}\texttt{python3 certify\_bfs.py file R6\_K31.json}\end{center}
+(output file \texttt{out\_R6\_31.txt}). Each of these runs takes less than a minute.
+
+\subsection*{Isomorphism with known triangulations}
+Two further scripts recompute the nerves with a separate exact enumeration and compare them, by
+exhaustive backtracking, with the facet lists of the $16$-vertex triangulation of $\RP^4$ and the
+$11$-vertex triangulation of $\RP^3$ taken from Lutz's manifold page. The commands are
+\begin{center}
+\texttt{python3 ref\_lutz\_iso.py lutz\_RP4.txt}\\
+\texttt{python3 ref\_walkup\_iso.py lutz\_RP3.txt}
+\end{center}
+and they report $720$ and $48$ isomorphisms respectively (output files \texttt{out\_iso\_lutz.txt}
+and \texttt{out\_iso\_walkup.txt}).
+
+\subsection*{Independent checks}
+As a safeguard against programming errors we also computed the vertices of all cells in floating
+point with a standard convex-hull library (same numbers of vertices and the same least cosines to six
+digits), solved $400$ random linear programs on each cell of the $16$-cover (every optimum is one of
+the listed rays), and sampled $600\,000$ random lines (least same-cell cosine observed $0.0695$, above
+the exact minimum $3/55=0.0545$). These checks are not part of the proofs.
+
+\section{Related work}\label{sec:related}
+
+\emph{The source.} The statement $b(X_4)\ge11$, the reduction of covers to admissible maps, and the
+structure theorem at $N_k$ labels are due to \src. The projector model of the Kahn--Kalai
+construction is classical. Kalai \cite[Sections~2.3--2.4]{KalaiSurvey} describes the set $X_k$ (his
+$C_3$), notes that by the Frankl--Wilson theorem the number of sets of smaller diameter needed grows
+exponentially in $k$, and remarks that his Conjecture 2.8 would make $C_3$ a counterexample ``for $d>70$
+or so''.
+
+\emph{The value $b(X_4)=11$.} Numerical covers of $X_4$ by eleven sets were reported on 9 and 10
+October 2026 (eleven caps in \cite{NMR}, nearest-line partitions in \cite{ACPRK}). The first exact proof
+is the certificate of 20 October 2026 in \cite{EPD}, which verifies by rational vertex enumeration that
+eleven explicit lines have covering radius below $45^\circ$. The record \cite{CI} (December 2026) gives
+explicit cells and a formal proof. We do not claim this result; Remark~\ref{rem:eleven} is a by-product.
+
+\emph{The values $b(X_2)=3$ and $b(X_3)=6$.} $X_2$ is a circle. For $X_3$ the six lines through the
+vertices of a regular icosahedron give an acute partition. This cover is Proposition 7 of Arman,
+Bondarenko, Prymak and Radchenko \cite{ABPR} (5 November 2026), whose Section 5 also identifies the nerve
+of a six-set cover with the six-vertex triangulation of $\RP^2$; see also Torjusen \cite{Torjusen} and
+Kolpakov \cite[version 3, Theorem~31]{K1}. The lower bound is Proposition 4.1 of \src.
+The complex projective plane, embedded by projectors in dimension eight, has Borsuk number nine
+\cite{Kang,Li,K1}, so it is not a counterexample.
+
+\emph{Larger $k$ and finite sets.} Kolpakov \cite{K2} constructs finite subsets of $X_9\subset\R^{44}$
+requiring at least $46=d_9+2$ parts, using counting and measure arguments on orthogonality graphs;
+for finite sets this is far stronger than what compactness arguments give, since every finite subset
+of $X_4$ can be covered by eight sets of smaller diameter \cite{Voronov}. (The reason holds for all $k$:
+generic coordinate hyperplanes cut the sphere into $2^k$ open orthants without orthogonal pairs, so every
+finite subset of $X_k$ is covered by $2^{k-1}$ sets; for $k=5$ this is $16$.) The double-cap theorem
+claimed in \cite{IGPBF}, with \cite[Corollary~2]{Glazyrin}, gives
+$b(X_k)>1/I_{1/2}\bigl(\tfrac{k-1}2,\tfrac12\bigr)$, where $I$ is the regularised incomplete beta
+function; that is at least $9,14,21,31,46,67$ parts for $k=5,\dots,10$. Since the double cap contains no
+orthogonal pair, no measure argument can do better. Theorem~\ref{thm:A} is therefore the stronger bound
+exactly for $k\le8$; the two agree at $k=9$, where Kolpakov \cite{K2} obtains $46$ already for finite
+sets, and the measure bound is stronger for $k\ge10$. Kolpakov \cite{K1} also determines Borsuk numbers of projections and affine images of $X_4$
+and of the complex projector set.
+
+\emph{Triangulations.} Arnoux and Marin \cite{AM} proved $\nu(\RP^n)\ge\binom{n+2}2+1$ for $n\ge3$,
+which is the bound $N_k+1$ with $n=k-1$; Theorem~\ref{thm:A} is its analogue for covers. For large $n$
+the truth is very different: Adiprasito, Avvakumov and Karasev \cite{AAK} construct triangulations of
+$\RP^n$ with $e^{(1/2+o(1))\sqrt n\log n}$ vertices, and a lower bound of the form $\exp(\Omega(\sqrt n))$
+is given in \cite{FHMNV}. As explained after Proposition~\ref{prop:triang}, the passage from covers by
+caps to triangulations, and the resulting bound for $N_k$ lines, appear in \cite{EPD}. Walkup
+\cite{Walkup} constructed an $11$-vertex triangulation of $\RP^3$ and Lutz \cite{Lutz} a $16$-vertex
+triangulation of $\RP^4$ (see also \cite{Balagopalan}) and a $24$-vertex triangulation of $\RP^5$.
+Guyer, Steinerberger and Yang \cite{GSY} realised a $24$-vertex triangulation of $\RP^5$ as the
+quotient of the boundary of a centrally symmetric polytope, searching for polytopes whose
+\emph{edges} join vertices with positive inner product; the acuteness condition used here is the
+dual one, on normal cones. Chang \cite{Chang}, in a computer-assisted preprint, proved that every finite
+simplicial triangulation of $\RP^5$ has at least $24$ vertices.
+
+\section{Questions}\label{sec:questions}
+
+\begin{enumerate}
+\item
+Is $b(X_6)$ equal to $22$, to $24$, or to another value in $[22,\Ksix]$? By
+Proposition~\ref{prop:triang} and \cite{Chang}, a cover by fewer than $24$ sets cannot be an acute
+nearest-line partition (without \cite{Chang}, fewer than $22$).
+
+
+\item
+Is $b(X_k)\ge\nu(\RP^{k-1})$ for all $k$, and for which $k$ does equality hold? Equality fails for all
+large $k$, since $b(X_k)$ grows exponentially while $\nu(\RP^{k-1})$ is subexponential
+\cite{AAK,FHMNV}. The inequality would
+follow if the support complex of an admissible map always contained, in a suitable sense, a
+triangulation of $\RP^{k-1}$; Theorem 4.3 of \src{} gives a pure $\mathbb F_2$-cycle with complete
+$1$-skeleton only when the number of labels is exactly $N_k$.
+
+
+\item
+Does every admissible map on $\PP(\R^{k})$ have a point with at least $k$ positive coordinates?
+Together with the restriction argument of Section~\ref{sec:lower} this would give
+$m(k+1)\ge m(k)+k+1$ for the least number $m(k)$ of labels, and hence transfer any improvement of
+the bound for one $k$ to all larger $k$.
+
+
+\item
+Is there an acute nearest-line partition of $\RP^5$ with $24$ lines, and for which $k$ is there one
+with $\nu(\RP^{k-1})$ lines? For large $k$ there is none.
+
+
+\item
+Can the completeness of the ray lists in Proposition~\ref{prop:rays} be proved by hand, making
+Theorem~\ref{thm:B} independent of computation?
+\end{enumerate}
+
+
+\appendix
+\section{The 31 vectors of the cover in six-dimensional space}\label{app:table}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{rrrrrr}
+\toprule
+$314$ & $334$ & $-571$ & $314$ & $-589$ & $-561$\\
+$322$ & $326$ & $-557$ & $-548$ & $263$ & $-636$\\
+$320$ & $384$ & $-546$ & $-586$ & $-544$ & $338$\\
+$347$ & $-549$ & $339$ & $321$ & $-552$ & $-596$\\
+$323$ & $-566$ & $355$ & $-569$ & $317$ & $-567$\\
+$316$ & $-584$ & $330$ & $-597$ & $-574$ & $261$\\
+$319$ & $-543$ & $-603$ & $318$ & $316$ & $-581$\\
+$324$ & $-570$ & $-573$ & $311$ & $-559$ & $361$\\
+$296$ & $-562$ & $-592$ & $-598$ & $317$ & $293$\\
+$-557$ & $358$ & $327$ & $304$ & $-560$ & $-588$\\
+$-537$ & $336$ & $322$ & $-633$ & $312$ & $-539$\\
+$-556$ & $344$ & $293$ & $-593$ & $-598$ & $273$\\
+$-580$ & $260$ & $-585$ & $303$ & $309$ & $-603$\\
+$-603$ & $259$ & $-572$ & $302$ & $-588$ & $322$\\
+$-560$ & $330$ & $-588$ & $-542$ & $375$ & $306$\\
+$-571$ & $-548$ & $325$ & $336$ & $362$ & $-566$\\
+$-570$ & $-583$ & $297$ & $327$ & $-596$ & $277$\\
+$-610$ & $-574$ & $274$ & $-574$ & $289$ & $325$\\
+$-466$ & $-487$ & $-495$ & $455$ & $455$ & $461$\\
+$919$ & $-288$ & $-264$ & $-291$ & $-264$ & $-278$\\
+$-263$ & $929$ & $-285$ & $-244$ & $-278$ & $-282$\\
+$-270$ & $-281$ & $932$ & $-276$ & $-276$ & $-254$\\
+$-304$ & $-273$ & $-285$ & $907$ & $-290$ & $-292$\\
+$-277$ & $-279$ & $-298$ & $-288$ & $909$ & $-281$\\
+$-273$ & $-297$ & $-242$ & $-281$ & $-304$ & $917$\\
+$983$ & $300$ & $277$ & $263$ & $177$ & $213$\\
+$323$ & $976$ & $328$ & $140$ & $235$ & $231$\\
+$320$ & $331$ & $969$ & $244$ & $229$ & $174$\\
+$202$ & $147$ & $185$ & $999$ & $316$ & $307$\\
+$125$ & $176$ & $225$ & $311$ & $1000$ & $308$\\
+$192$ & $225$ & $119$ & $329$ & $349$ & $983$\\
+\bottomrule
+\end{tabular}
+\caption{Integer vectors $a_1,\dots,a_{31}\in\R^6$ (one per row) whose nearest-line partition of $\RP^5$ is acute.}
+\label{tab:best}
+\end{table}
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations, help develop the proofs and draft the paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{AAK} K.~Adiprasito, S.~Avvakumov and R.~Karasev, \emph{A subexponential size triangulation of
+$\RP^n$}, arXiv:2009.02703, 2020.
+
+\bibitem{ABPR} A.~Arman, A.~Bondarenko, A.~Prymak and D.~Radchenko, \emph{A diameter-one set in $\R^5$
+that cannot be covered by six diameter-one balls}, arXiv:2611.08198, 5 November 2026.
+
+\bibitem{ACPRK} \emph{Borsuk numbers of projective-space projector sets (towards dimension 8)},
+online note \texttt{results/03-borsuk.md} in the repository \texttt{acprk/openai-math-followups},
+GitHub, 10 October 2026.
+
+\bibitem{AM} P.~Arnoux and A.~Marin, \emph{The K\"uhnel triangulation of the complex projective plane
+from the view point of complex crystallography. Part II}, Mem. Fac. Sci. Kyushu Univ. Ser.~A \textbf{45}
+(1991), no.~2, 167--244.
+
+\bibitem{Balagopalan} S.~Balagopalan, \emph{On a vertex-minimal triangulation of $\RP^4$},
+Electron. J. Combin. \textbf{24} (2017), no.~1, Paper 1.52.
+
+\bibitem{Bondarenko} A.~Bondarenko, \emph{On Borsuk's conjecture for two-distance sets}, Discrete
+Comput. Geom. \textbf{51} (2014), 509--515.
+
+\bibitem{Borsuk} K.~Borsuk, \emph{Drei S\"atze \"uber die $n$-dimensionale euklidische Sph\"are},
+Fund. Math. \textbf{20} (1933), 177--190.
+
+\bibitem{Chang} Xinrui Chang, \emph{The minimum number of vertices of a triangulation of $\RP^5$},
+arXiv:2610.25171, 18 October 2026.
+
+\bibitem{CI} \emph{The projector set of four-dimensional space is covered by eleven sets of smaller
+diameter}, record \texttt{problems/borsuk-projectors-eleven} in the repository
+\texttt{continuable-intelligence/continuable-intelligence-mathematical-results}, GitHub, December 2026.
+
+\bibitem{EPD} Entry 505 of \texttt{erdosproblemaday.com}, 20 October 2026, with the verification bundle
+\texttt{505/borsuk-nine-refereed} in the repository \texttt{pw/erdosproblemaday-verification}, GitHub.
+
+\bibitem{FHMNV} F.~Frick, K.~Hosseini, E.~Myzelev, A.~Narnapatti and A.~Vasileuski, \emph{A topological
+Figiel--Lindenstrauss--Milman theorem and its applications}, arXiv:2609.10402, 2026.
+
+\bibitem{FW} P.~Frankl and R.~M.~Wilson, \emph{Intersection theorems with geometric consequences},
+Combinatorica \textbf{1} (1981), 357--368.
+
+\bibitem{Glazyrin} A.~Glazyrin, \emph{Lower bounds for Borsuk numbers from complex and quaternionic
+projective caps}, arXiv:2612.36563, 22 December 2026.
+
+\bibitem{GSY} D.~Guyer, S.~Steinerberger and Y.~Yang, \emph{An Efficient Triangulation of $\RP^5$},
+arXiv:2603.07808, version 2, September 2026.
+
+\bibitem{IGPBF} A.~Ibiapina, C.~Gomes, A.~Pio, S.~Belo and E.~Ferreira, \emph{An orthogonality inequality
+in $\RP^{n-1}$ and the double-cap conjecture}, arXiv:2610.27523, 20 October 2026.
+
+\bibitem{JB} T.~Jenrich and A.~E.~Brouwer, \emph{A 64-dimensional counterexample to Borsuk's
+conjecture}, Electron. J. Combin. \textbf{21} (2014), no.~4, Paper 4.29.
+
+\bibitem{KK} J.~Kahn and G.~Kalai, \emph{A counterexample to Borsuk's conjecture}, Bull. Amer. Math.
+Soc. \textbf{29} (1993), 60--62.
+
+\bibitem{KalaiSurvey} G.~Kalai, \emph{Some old and new problems in combinatorial geometry I: around
+Borsuk's problem}, in: Surveys in Combinatorics 2015, Cambridge Univ. Press, 2015, 147--174;
+arXiv:1505.04952.
+
+\bibitem{Kang} M.~Kang, \emph{The Borsuk number of the complex projective plane is nine},
+Zenodo record 23432031, 2026.
+
+\bibitem{K1} A.~Kolpakov, \emph{Borsuk partitions, diameter chords and images of projective spaces},
+Hexagon 2612.08201, version 3, 26 December 2026.
+
+\bibitem{K2} A.~Kolpakov, \emph{A finite counterexample to Borsuk's conjecture in dimension 44},
+Hexagon 2612.08623, version 3, 30 December 2026.
+
+\bibitem{Li} A.~C.~Li, \emph{The Borsuk number of the complex projective plane projector set},
+Zenodo record 24791487, 2026.
+
+\bibitem{Lutz} F.~H.~Lutz, \emph{Triangulated manifolds with few vertices and vertex-transitive group
+actions}, Dissertation, Technische Universit\"at Berlin, Shaker Verlag, 1999.
+
+\bibitem{NMR} File \texttt{possible\_further\_findings.md}, item 10, in the repository
+\texttt{supsup/new\_math\_review}, GitHub, 9 October 2026.
+
+\bibitem{OAI} OpenAI, \emph{A nine-dimensional counterexample to Borsuk's covering assertion},
+preprint, 23 September 2026,
+\url{https://github.com/openai/math/tree/main/preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026}.
+
+\bibitem{Torjusen} M.~E.~Torjusen, \emph{Spherical parity, traceless projector sections, and noncentral
+Borsuk bounds across dimensions 5, 8, and 9}, version 3, Zenodo record 25592427, 22 December 2026.
+
+\bibitem{Voronov} V.~Voronov, \emph{A counterexample to Gale's conjecture in $\R^3$},
+arXiv:2610.28828, 2026.
+
+\bibitem{Walkup} D.~W.~Walkup, \emph{The lower bound conjecture for $3$- and $4$-manifolds},
+Acta Math. \textbf{125} (1970), 75--107.
+
+\end{thebibliography}
+
+\end{document}

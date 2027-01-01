@@ -4125,7 +4125,7 @@
       "Analysis"
     ],
     "origin": "Paper",
-    "teaser": "One placement survives changes to all 15 coordinates. In the same views, every fit at that scale needs a pole weight spread above 0.95.",
+    "teaser": "At scale 1.014, four shapes in one grid cell force a change of views. Moving the projections works along three paths connecting them.",
     "related": [
       "tetrahedron-nieuwland"
     ],
@@ -4134,6 +4134,23 @@
     "supplements": 1,
     "credit": "",
     "evidence": [
+      "v26 studies how the projections must change with the shape. It retains the uniform excess of 1e-24. The unrestricted comparison with Hervay’s candidate remains open.",
+      "Fix a unit base with the third equatorial vertex at (1/2, 433/500). A vertical pole chord of length 433/500 can cross anywhere inside this triangle. Dividing the chord into two positive heights gives the third coordinate of a triangular prism.",
+      "The certificate for scale 1.008 subdivides the prism into 9,028 tetrahedra. Within each tetrahedron it fixes the two orientations and interpolates a translation from the four corners. Mixed area inequalities control the interior. The proof ZIP contains all 259 files of subdivision data.",
+      "For the whole family with a fixed equator of altitude 0.866 and a vertical chord of that length, the best uniform scale with one pair of frames is exactly one. The adaptive lower bound is 1.008. The strict comparison with the candidate also holds for the equilateral slice and a neighborhood allowing changes to all eight coordinates.",
+      "A ball of radius 433/2500 fits inside every reference hull in the prism. A lower bound of 1.008 there implies a strict improvement over the proposed minimum for every perturbation moving each labeled vertex by Euclidean distance at most 0.00006668.",
+      "Consider four shapes in the same representative cell. The centered crossing is halfway up the equator, with equal pole heights. Each other crossing lies 1/256 of the way from a different equatorial vertex toward that center, with 1/256 of the pole chord below the plane.",
+      "Even allowing separate translations, the largest scale one pair of views can guarantee on these four shapes is at most 256/255. For the centered shape alone, a fit at scale at least 1.0072 requires the moving pole images to be more than 0.103 apart before scaling.",
+      "For any choice of successful views on all four shapes at a common scale of at least 1.0072, at least one entry in the projection frames must change by more than 1/5000 between the centered shape and an outer shape. The comparison uses the same coordinates for all four shapes.",
+      "Each of the three arms joins the centered shape to one of the other shapes. Piecewise polynomial quaternions specify both views and give scale 1.014 for every real parameter along each arm.",
+      "A separate comparison covers all positive heights independently. Take a longest equatorial edge of length one. Allow the opposite vertex to vary by 0.0000000015 per coordinate from (1/2, √3/2) and each pole foot by 0.00001 per coordinate from (0.5, 0.288675135). The proposed minimum holds here, with equality only up to similarity.",
+      "When the higher pole reaches 0.645275, the opposite vertex can move by 0.00001 per coordinate from (0.5, 0.8660254). At height 0.645366 or above the lower bound is 1.00722384. From 0.6478 through 0.95 the six coordinate tolerances can all be 0.000113. The proof uses 58 pairs of affine quaternions and extends to arbitrarily unequal heights.",
+      "For a higher pole at most 0.645275 and a lower pole at most 0.645141, the narrow equatorial tolerance of 0.0000000015 allows lateral errors up to 0.1 per coordinate. A dilation about a point in the equator bounds the cost of the motion independently of either height.",
+      "For the grid calculation, the host direction may change between height bands. Within a band the same direction must cover every folded crossing interval and both signs. The horizontal and vertical translations vary independently.",
+      "The first external pass divides each folded coordinate into 12 intervals and clears 17,960,082 of the 129,571,464 incoming cells. The second divides each coordinate into 15 intervals and clears 2,887,644 of the 111,611,382 that remained.",
+      "Across the two passes, 1,053,407 cells require a change of direction when restricted to the saved placements. Other placements on the same cells may still allow a single direction.",
+      "Lean checks both possibilities on one cell. Two particular target triangles force conflicting directions. With a different set of targets the direction (24/25, 7/25) works throughout the cell.",
+      "Together the two passes clear 20,847,726 cells and leave 108,723,738 pending. This is 0.039553465467% of the raw chart, which includes inadmissible parameters. The count measures the grid left by these tests. No extra cells are deducted for the prism or the independent height theorem.",
       "v25 adds a local result on the stability of pole weight restrictions. It retains the uniform excess of 1e-24 and the version 24 count of 129,571,464 pending cells.",
       "At sample 3938, each of the 15 coordinates of the five labeled points may vary independently by 3/100000 in either direction. Every resulting hull is full-dimensional with five extreme vertices. One common translation works throughout the closed box at scale 1.00722384, giving this lower bound on the Nieuwland number.",
       "For each moving point, add the two coefficients on the projected host poles in its convex representation. At this scale the largest and smallest of these five totals must differ by more than 19/20, or 0.95. Three supporting lines rule out all translations with a smaller or equal spread in the same fixed views.",
@@ -4295,8 +4312,8 @@
       "The capped tetrahedron keeps the regular value for 1/3 < b ≤ 251/750. Every square-base pyramid, including arbitrary apex offsets, has passage number at least 1.00723."
     ],
     "case": null,
-    "lean_link": "https://github.com/DevSingh05/math/blob/74c9836d730b13df07d0bbd637e7ef09f03b5c93/five-vertex-nieuwland/v25/Lean/Broad13Boost.lean",
-    "lean_scope": "Lean checks the general certificate for perturbations and the explicit box at sample 3938. External integer calculations check the full set of 4,096 sampled neighborhoods. The 1391 modules retain the uniform bound, attainment, local rigidity, the sharp retained scale, the two-placement criterion, and the single_iff and uniform_iff reductions.",
+    "lean_link": "https://github.com/DevSingh05/math/blob/24bd849cbe7b614fa6c32e19b9341727476db6f5/five-vertex-nieuwland/v26/Lean/Broad13Boost.lean",
+    "lean_scope": "Lean checks the obstruction for fixed views, the three moving arms, independent pole heights and the rule for height bands. Lean also checks every one of the 9,028 tetrahedra in the prism certificate and the extension to a neighborhood. Grid totals come from external integer checks. The 1708 modules retain the uniform bound, attainment, local rigidity, the two-placement criterion and the single_iff and uniform_iff reductions.",
     "overlap": "Bence Hervay proposed the triangular bipyramid and proved its fixed-solid value. Tom Murphy VII and the Noperts contributors supplied the qualitative passage theorem.",
     "series": null,
     "tracked_bound": {
@@ -4305,7 +4322,7 @@
       "symbol": "c",
       "direction": "lower",
       "formula": "\\nu(K)>1+c,\\quad c=10^{-24}",
-      "explanation": "The uniform excess of 10^(-24) comes from version 13. The neighborhood result concerns one fixed pair of projections. Whether Hervay’s bipyramid attains the five-vertex minimum remains open."
+      "explanation": "The uniform excess of 10^(-24) comes from version 13. The larger scales here concern particular families of solids. Whether Hervay’s bipyramid attains the five-vertex minimum remains open."
     },
     "bound_versions": [
       {
@@ -4683,6 +4700,21 @@
           "Verification": "https://github.com/DevSingh05/math/blob/74c9836d730b13df07d0bbd637e7ef09f03b5c93/five-vertex-nieuwland/v25/Verification.txt"
         },
         "source": "https://github.com/DevSingh05/math/blob/74c9836d730b13df07d0bbd637e7ef09f03b5c93/five-vertex-nieuwland/v25/README.md"
+      },
+      {
+        "edition": "v26",
+        "date": "2027-01-01",
+        "pin": "24bd849cbe7b614fa6c32e19b9341727476db6f5",
+        "value": "1e-24",
+        "previous": "1e-24",
+        "change": "Bound unchanged",
+        "pdf": "https://github.com/DevSingh05/math/blob/24bd849cbe7b614fa6c32e19b9341727476db6f5/five-vertex-nieuwland/v26/Global-five.pdf",
+        "detail": "Bound unchanged. A triangular prism certificate tests scale 1.008 over all crossing positions and height splits. A fixed pair of views gives at most 256/255 on four shapes. External checks clear 20,847,726 more cells, leaving 108,723,738.",
+        "links": {
+          "Lean proof": "https://github.com/DevSingh05/math/blob/24bd849cbe7b614fa6c32e19b9341727476db6f5/five-vertex-nieuwland/v26/Lean/Broad13Boost.lean",
+          "Verification": "https://github.com/DevSingh05/math/blob/24bd849cbe7b614fa6c32e19b9341727476db6f5/five-vertex-nieuwland/v26/Verification.txt"
+        },
+        "source": "https://github.com/DevSingh05/math/blob/24bd849cbe7b614fa6c32e19b9341727476db6f5/five-vertex-nieuwland/v26/README.md"
       }
     ]
   },

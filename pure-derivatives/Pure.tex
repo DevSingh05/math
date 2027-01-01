@@ -1,0 +1,365 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=24mm,bottom=23mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={When can a derivative measure be a point mass?}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ML}{\operatorname{MLR}}
+\newcommand{\CC}{\mathcal C}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Point masses and derivative measures]{When can a derivative measure be a point mass?}
+\author{Dev Pratap Singh}
+\date{1 January 2027}
+\subjclass[2020]{Primary 03D32. Secondary 03D28, 28A12}
+\keywords{Algorithmic randomness, computable approximation, atoms, Solovay tests, Turing jump}
+\begin{document}
+\begin{abstract}
+An atom of a derivative measure can lie beyond the Turing jump of the base oracle. Can it receive all the mass? We prove that $c\delta_x$ is realizable for some $c>0$ exactly when $x$ is random relative to the base oracle and computable in its jump. For each $0<\eta<1$ we construct a purely atomic derivative probability with no atom computable in the jump and one atom of mass greater than $1-\eta$. Its support can be perfect and consist entirely of random points. A bound on the overlap of moving intervals also rules out recovering a fixed point beyond the jump almost surely by a finite list of oracle algorithms. Finally, allowing a different open set for each prefix gives three exact classes according to the available lower bounds on the derivative masses.
+\end{abstract}
+\maketitle
+
+\section{One atom or many?}\label{intro}
+
+A computable enumeration reveals an open set one piece at a time. Its total measure may itself be a random real. Look at the distribution of the part that has yet to appear, normalized to have mass one. Can this distribution converge to a point that even the halting problem cannot compute?
+
+The previous paper \cite[Theorem 1]{Criterion} gives many such points with positive limiting mass. In fact each of these points can receive a share as close to one as desired. The endpoint turns out to distinguish two kinds of information. A single point with the whole mass must be computable in the jump. A countable set with the whole mass can avoid every point computable in the jump.
+
+\subsection{The measures}
+Fix an arbitrary oracle $B$ and write $B'$ for the halting problem relative to $B$, and $B''$ for its jump. Use fair-coin probability $\lambda$ on $\CC=\{0,1\}^{\mathbb N}$. Write $[w]$ for the cylinder of extensions of a finite word $w$, and $x\upharpoonright n$ for the first $n$ bits of $x$. An open set is $B$-effectively open if it is a union of cylinders enumerable in $B$. A point is $B$-random if it is Martin-L\"of random relative to $B$, meaning that it avoids the intersection of every uniformly $B$-effectively open test of measures at most $2^{-i}$ at levels $i\ge1$. A $B$-random point lies in only finitely many members of a uniformly $B$-effectively open sequence of summable measures. Indeed the number of memberships has finite integral, so its superlevel sets at a fixed large constant times $2^i$ form a test. We use binary expansion to pass between fair coins and Lebesgue measure. Dyadic endpoints are irrelevant for length and never random.
+
+Fix a $B$-random $\beta\in(0,1)$ that is $B$-left-c.e., meaning that it has a $B$-computable nondecreasing rational approximation. For every $B$-left-c.e.\ real $v$, using such approximations, put
+\begin{equation}\label{ratio}
+ D_\beta v=\lim_j\frac{v-v_j}{\beta-\beta_j}.
+\end{equation}
+By the relativized ratio theorem of Barmpalias and Lewis-Pye \cite{BLP} and Miller \cite[Theorem 2.3]{Miller}, this limit exists, is finite and independent of the approximations, and is positive precisely for $B$-random $v$. It is additive, respects nonnegative rational scaling and vanishes on computable constants. We compare derivatives by exhibiting a left-c.e.\ remainder. We also use the halting probability characterization \cite{CHKW,KS}, which gives $B\oplus\beta\equiv_T B'$.
+
+For a $B$-effectively open $O$ write
+\begin{equation}\label{derivative}
+ \sigma_O[w]=D_\beta\lambda(O\cap[w]),\qquad
+ m_O=D_\beta\lambda(O).
+\end{equation}
+Additivity gives consistent cylinder values, hence a unique finite Borel measure of total mass $m_O$. When $m_O>0$, put $\alpha=\lambda(O)$. Then $\alpha$ is $B$-random, and for any uniformly $B$-computable increasing clopen exhaustion $U_j$ of $O$,
+\begin{equation}\label{normalized}
+ \frac{\sigma_O[w]}{m_O}=\lim_j
+ \frac{\lambda((O\setminus U_j)\cap[w])}{\alpha-\lambda(U_j)} .
+\end{equation}
+This follows by dividing two limits in \eqref{ratio}. The normalized law is independent of $\beta$.
+
+\subsection{Statements}
+Throughout, a point mass is a positive multiple of a Dirac measure. A purely atomic measure gives full mass to its set of atoms. By \emph{beyond the jump} we mean $x\not\le_T B'$. We make no assertion that $x$ computes $B'$.
+
+\begin{theorem}[A single point]\label{single}
+For $x\in\CC$ the following are equivalent.
+\begin{enumerate}
+\item There is a $B$-effectively open $O$ with $m_O>0$ and $\sigma_O=m_O\delta_x$.
+\item The point $x$ is $B$-random and $x\le_T B'$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Countably many points]\label{many}
+For every nonempty cylinder $W$ and every $0<\eta<1$ there is a $B$-effectively open $O$ of measure $\beta$ such that $\sigma_O$ is a purely atomic probability with the following properties.
+\begin{enumerate}
+\item Its support is a perfect subset of $W$ consisting entirely of $B$-random points.
+\item No atom is computable in $B'$. All atoms $x$ have the same Turing degree after joining with $B'$.
+\item There are countably infinitely many atoms, one of mass greater than $1-\eta$.
+\end{enumerate}
+\end{theorem}
+
+Thus a single law can give, for instance, more than $0.99999$ to a point beyond the jump and put all remaining mass on other points beyond the jump. The proof also explains how a countable set of positive atoms can be dense in a perfect support.
+
+The earlier atom criterion \cite[Theorem 1]{Criterion} characterizes positive mass by $B$-randomness and K-triviality relative to $B'$. The latter means that with the jump available, the prefix-free complexity of each prefix is at most the complexity of its length plus a fixed constant. The criterion permits points outside the jump in every cylinder. Given any atom of positive mass $a$, restriction to $O\cap[x\upharpoonright j]$ gives shares $a/\sigma_O[x\upharpoonright j]$ tending to one, by continuity from above. This argument changes the open set. It cannot settle Theorem~\ref{single} or control the remaining mass in Theorem~\ref{many}.
+
+The mechanism behind Theorem~\ref{single} is a bound on the extra length used when we enlarge intervals bearing a given label. At high precision an almost certain prediction forces a hit in the enlarged intervals. The excess length bounds the chance of observing too many different answers. Theorem~\ref{many} instead uses trials with a small expected number of incorrect bits. A finite number of errors leaves the Turing degree unchanged, even if no algorithm can locate the errors uniformly.
+
+\section{A bound for finite lists}\label{lists}
+
+Let $r_s$ be nondecreasing $B$-computable rationals tending to a $B$-random $\alpha\in(0,1)$, with $r_0=0$. Write $d_s=r_{s+1}-r_s$. Think of $[r_s,r_{s+1})$ as time spent on the answer at stage $s$. At each precision $n$, allow a finite list $L_{n,s}$ of words of length $n$. The lists are uniformly $B$-computable, including when each list is complete, and their sizes are bounded by a fixed $k$.
+
+\begin{theorem}[A single large tail]\label{trace}
+Let $(\epsilon_n)$ be a $B$-computable summable sequence of rationals in $(0,1/2]$. Suppose that for every sufficiently large $n$ there exists at least one $j$ such that
+\begin{equation}\label{tail}
+ \sum_{s\ge j,\ x\upharpoonright n\in L_{n,s}} d_s
+   >(1-\epsilon_n)(\alpha-r_j).
+\end{equation}
+Then $x\le_T B'$. The witnessing $j$ need not be found effectively.
+\end{theorem}
+
+\begin{proof}
+Fix $n$, put $\epsilon=\epsilon_n$ and $q=1-\epsilon$. For each length-$n$ word $w$ put
+\[
+ V_w=\bigcup_{s:w\in L_{n,s}}[r_s,r_{s+1}).
+\]
+At most $k$ of these sets cover any real. Thus $\sum_w |V_w|\le k\alpha$, where bars denote length.
+
+For each $w$ separately keep an endpoint $R$ starting at zero. At an active stage $w\in L_{n,s}$ put $u=\max(R,r_s)$, enumerate the open interval $(u,u+d_s/q)$ and replace $R$ by $u+d_s/q$. At other stages leave $R$ unchanged. Write $E_w$ for the resulting open union. The procedure, related to Miller's moving intervals \cite[Lemma 1.1]{Miller}, keeps overshoots past the current stage. Intervals may extend beyond one.
+
+Two observations suffice. First, if \eqref{tail} holds for $w=x\upharpoonright n$, the endpoint eventually passes $\alpha$. From the first active increment at or after $j$ it starts at least at $r_j$, then adds at least the displayed share divided by $q$ over the tail. The first crossing in the entire scan puts $\alpha$ inside an enumerated interval, since $\alpha$ is irrational. Second, every irrational $z$ in an active stage interval belongs to $E_w$. Indeed the endpoint after that stage is greater than $z$, and at the first crossing all stage starts so far are at most $z$. Consequently
+\begin{equation}\label{excess}
+ |E_w\setminus V_w|\le (q^{-1}-1)|V_w|\le 2\epsilon |V_w|.
+\end{equation}
+
+Let $G_n$ be the set of points in more than $k$ distinct $E_w$. This set is uniformly $B$-effectively open. Each such point lies in some $E_w\setminus V_w$. Hence
+\begin{equation}\label{cost}
+ |G_n|\le \sum_w |E_w\setminus V_w|\le2k\epsilon_n\alpha .
+\end{equation}
+There is no factor for the number of possible words. Thus $\alpha$ avoids $G_n$ for all sufficiently large $n$.
+
+The lists $R_n=\{w:\alpha\in E_w\}$ are uniformly enumerable in $B\oplus\alpha$. Their sizes are eventually at most $k$ and they eventually contain $x\upharpoonright n$. For $k=1$ read the first answer and correct finitely many exceptions. For general $k$ we recall the bounded-list argument used in \cite[Lemma 5]{Criterion}, following Simpson and Stephan \cite[Section 3]{SS}.
+
+Let $d$ be the largest size occurring infinitely often. Fix $t$ so that for $n\ge t$ the lists contain the correct prefix and have size at most $d$. Dovetail the enumerations above $t$ to find an increasing sequence of lengths at which $d$ distinct entries have appeared. Each list so obtained is complete. At most $d$ paths meet all these lists, since $d+1$ distinct paths separate at some finite length. Fix a prefix isolating $x$ among the paths. For each bit, finitely many complete lists together with this prefix force its value by compactness. Search for such a certificate, checking all strings through the largest length involved, including the queried bit. Every list used is passed by $x$, so no wrong certificate occurs. The constants and isolating prefix need only exist. This computes $x$ in $B\oplus\alpha\equiv_T B'$.
+\end{proof}
+
+The same conclusion holds if the tolerances are positive uniformly $B$-computable rationals with lower limit zero. Pass to a computable increasing subsequence of lengths $n_i\ge i$ with $\epsilon_{n_i}\le 2^{-i-2}$, and truncate the corresponding lists to length $i$.
+
+\begin{proof}[Proof of Theorem~\ref{single}]
+Suppose $\sigma_O=m_O\delta_x$ with $m_O>0$. Enumerate $O$ as a disjoint union of cylinders by subtracting previously enumerated pieces and decomposing the clopen differences. There are infinitely many pieces since $\alpha=\lambda(O)$ is random. Let $r_s$ be the total length before piece $s$. Label this piece at precision $n$ by the first $n$ bits of its defining word padded with zeros. Only finitely many pieces have defining words shorter than $n$. By \eqref{normalized} the fraction in \eqref{tail} tends to one for each fixed $n$. Apply Theorem~\ref{trace} with $k=1$ and $\epsilon_n=2^{-n-2}$.
+
+To see randomness, suppose $x$ belongs to every level $G_i$ of a $B$-test. In each $G_i$ choose a cylinder about $x$. The derivative of $\lambda(O\cap G_i)$ is at least $m_O$, by removing that clopen cylinder and using a left-c.e.\ remainder. But
+\[
+ \sum_i D_\beta\lambda(O\cap G_i)
+ \le D_\beta\left(\sum_i\lambda(O\cap G_i)\right)<\infty .
+\]
+The inequality follows for all finite partial sums from the left-c.e.\ tail. This is impossible.
+
+For clarity we give the construction of the reverse implication from \cite[Proposition 4]{Atoms}. Approximate $x\le_T B'$ by uniformly $B$-computable length-$s$ guesses that stabilize at each coordinate, simulating the jump by finite stages. Use dyadic approximants $\beta_s$ beginning at zero and put $d_s=\beta_{s+1}-\beta_s$. For each $k\ge1$ take $c=2^{-k-1}$. Begin with $U_0$ empty. At stage $s$ choose the longest prefix of the guess whose cylinder $I$ satisfies
+\begin{equation}\label{rule}
+ \lambda(I)\ge2cd_s,\qquad \lambda(I\cap U_s)\le\lambda(I)/2.
+\end{equation}
+Add a clopen piece of mass $cd_s$ in $I\setminus U_s$ to get $U_{s+1}$, by dyadic subdivision. We have $\lambda(U_s)=c\beta_s$, so the empty prefix always qualifies. Zero requests add nothing.
+
+Let $G_k$ consist of points with some prefix cylinder more than half occupied at some stage. Maximal witnessing cylinders are disjoint, giving $\lambda(G_k)\le2c\beta\le2^{-k}$. This is a uniformly $B$-effectively open test. Choose $k$ with $x\notin G_k$. Every fixed prefix of $x$ eventually qualifies at all stages, since $d_s\to0$ and the guesses stabilize there. Thus every sufficiently late allocation lies inside its cylinder. For $O=\bigcup_s U_s$ we get $\sigma_O=c\delta_x$.
+\end{proof}
+
+\section{Uniform computation from a sample}\label{machines}
+
+Let $Y_s$ be uniformly $B$-computable binary streams. With the same $r_s,\alpha,d_s$ as in Section~\ref{lists}, define a probability on clopen sets by
+\begin{equation}\label{law}
+ P(C)=D_\alpha\left(\sum_{s:Y_s\in C}d_s\right)
+ =\lim_j\frac{\sum_{s\ge j,\ Y_s\in C}d_s}{\alpha-r_j}.
+\end{equation}
+Consistency and compactness give a Borel probability. Every nonzero $\sigma_O$ after normalization has this form. Use the preceding disjoint enumeration and pad each word with zeros. On any fixed clopen set only finitely many short words can cause a discrepancy.
+
+\begin{theorem}[Finite lists of algorithms]\label{finite}
+For a law \eqref{law}, suppose a finite family of oracle algorithms $\Gamma_i$ satisfies
+\begin{equation}\label{cover}
+ P\{Y:\exists i\quad\Gamma_i^{B'\oplus Y}=x\}=1,
+\end{equation}
+where equality requires total output. Then $x\le_T B'$. The converse holds with one algorithm. Even a uniformly $B'$-computable family of lists of at most $k$ algorithms, one list at each precision $n$, suffices for the implication if the probability that some listed algorithm outputs all of $x$ eventually exceeds $1-\epsilon_n$, with tolerances as in Theorem~\ref{trace}.
+\end{theorem}
+
+\begin{proof}
+For a fixed list use it at every precision. At stage $s$ approximate $B'$ by its finite enumeration and use the list for $n$ computed with this approximation within $s$ steps. For each program run the first $n$ bit computations for $s$ steps each with the tentative jump and $Y_s$. Treat nonbit outputs as missing, pad missing bits by zeros and use an empty list for a malformed list, a list longer than $k$ or a timeout in obtaining the list. For each $n$ the true finite list eventually stabilizes.
+
+For a qualifying $n$, agreement through $n$ bits for some program in the true list is open in $Y$ and has probability greater than $1-\epsilon_n$. A finite union $C$ of witnessing cylinders still has probability greater than that threshold. Their finitely many computations have bounded time and use finitely many bits of the true jump. Hence for all sufficiently large $s$, membership $Y_s\in C$ puts the correct prefix on the stage list. Now \eqref{law} gives \eqref{tail}. Apply Theorem~\ref{trace}. In fact the argument only needs success through $n$ bits at precision $n$. For the converse ignore $Y$.
+\end{proof}
+
+For ordinary independent fair bits, the classical result of de Leeuw, Moore, Shannon and Shapiro \cite{DLMSS} already forces computability from positive probability of producing a fixed sequence. The law in \eqref{law} need not be computable in the jump. Indeed the nonatomic table law of \cite[Theorem 2]{Criterion} has the following behavior.
+
+\begin{corollary}[Probability one without a finite list]\label{nonuniform}
+For that table law and any $x$ K-trivial relative to $B'$ with $x\not\le_T B'$, almost every $Y$ satisfies $x\le_T B'\oplus Y$. No finite list works almost surely. The supremum of the success probabilities of individual algorithms is one and is unattained.
+\end{corollary}
+
+\begin{proof}
+The first assertion is the cited theorem and the second follows from Theorem~\ref{finite}. Given $\delta>0$, finitely many success sets cover probability above $1-\delta$. They are Borel since total agreement is a countable intersection of open conditions. Disjointify and take compact subsets with total probability above $1-\delta$. Finitely many disjoint compact sets in binary space have pairwise disjoint clopen neighborhoods. A single algorithm can use this finite partition to select the right program on each compact subset. The partition may depend nonuniformly on $\delta$.
+
+This also verifies noncomputability of the table law in $B'$. Take such an $x$, available by \cite[Theorem 1]{Criterion}, and one algorithm with success probability above one half. If the law were computable in $B'$, the probabilities of the two bit-output events for each input could be approximated from below in $B'$, since the events are effectively open in that oracle. Wait for one probability to exceed one half. It gives the correct bit, a contradiction.
+\end{proof}
+
+\section{A law carried by finite changes of one set}\label{trials}
+
+We turn to Theorem~\ref{many}. First we construct a law of the form \eqref{law} without imposing randomness on its atoms. Binary streams are identified with subsets of the natural numbers.
+
+\begin{lemma}[Small expected discrepancy]\label{discrepancy}
+For any $B$-random $B$-left-c.e.\ $\alpha\in(0,1)$ and $0<\eta<1$, there are $A\not\le_T B'$ and a law $P$ of the form \eqref{law} with dyadic stages and
+\begin{equation}\label{mean}
+ \int |Y\mathbin{\triangle}A|\,dP(Y)<\eta .
+\end{equation}
+Here the integrand counts differing bits, possibly infinitely many. In particular $P\{A\}>1-\eta$ and $P$ gives full mass to the countable set of finite changes of $A$.
+\end{lemma}
+
+\begin{proof}
+Write $Z=B\oplus\alpha\equiv_T B'$. Choose positive integers $d_e=e+h$ with $\sum_{e\ge0}\theta_e<\eta$ for $\theta_e=2^{-d_e}$. The construction makes a set enumerable in $Z$ that meets every infinite set enumerable in $Z$ while keeping an infinite complement. The extra requirement is control of errors when the oracle is approached from below.
+
+\emph{Trials.} For a variable binary oracle $z$ run process $e$ on the enumeration $W_e^{B\oplus z}$, using a deterministic enumeration in time order. Begin with bound $2e$. Wait for an output $a$ strictly above the bound. Let $l$ be the maximum of the current bound, $a$, the elapsed steps, one and the lengths of prefixes of $z$ queried so far, including earlier trials. Read the next $d_e$ bits after the first $l$ bits of $z$. If all are zero, accept $a$ and stop this process. Otherwise set the bound to $l+d_e$ and continue the enumeration.
+
+For a fixed process and trial number, the length-$l$ cylinders $J$ certifying entry into that trial are disjoint after identifying duplicates. The entire history up to that decision, including the value of $l$, is fixed on $J$. The accepting part $L_J$ is the leftmost $\theta_e$ fraction of $J$ in binary order. The event of making and rejecting at least $k$ trials is uniformly $B$-effectively open of measure at most $(1-\theta_e)^k$. Indeed the disjoint certificates of the next trial lie in the preceding rejection event. A computable subsequence gives a test for each $e$. At $z=\alpha$ every process therefore accepts or stalls after finitely many rejections.
+
+Let $A$ be the set of outputs accepted at $\alpha$. If $W_e^Z$ is infinite, the next candidate will always be available after a rejection, so $A$ meets $W_e^Z$. Below $2m$ there can be at most $m$ accepted numbers since each process accepts at most once and begins with bound $2e$. Thus the complement of $A$ is infinite. If $A$ were computable in $Z$, this complement would be an infinite $Z$-enumerable set disjoint from $A$.
+
+\emph{Controlling late errors.} Let $A_s(z)$ collect acceptances within the first $s$ steps of the processes $e\le s$. The map is constant on a finite dyadic partition computable in $B$, by exploring the finitely many answer histories. For a stalled process $e$ with $t_e$ rejections at $\alpha$, let $F_e$ be the union of the accepting parts $L_J$ of all certificates for trial $t_e+1$ over variable oracles. These $J$ miss $\alpha$. Using half-open intervals, we have for $0\le u<\alpha$
+\begin{equation}\label{suffix}
+ |F_e\cap[u,\alpha)|\le\theta_e(\alpha-u).
+\end{equation}
+Every contributing $J$ lies below $\alpha$. Its intersection with $[u,\alpha)$ is a terminal segment. Removing an initial segment cannot increase the fraction occupied by the leftmost part. Sum over the disjoint $J$.
+
+Let $H_M(Y)$ count errors against $A$ at indices below $M$. For each fixed $M$, all sufficiently large $s$ and all $z$ sufficiently near $\alpha$ from the left,
+\begin{equation}\label{error}
+ H_M(A_s(z))\le
+ \sum_{\substack{e<M\\e\text{ stalled at }\alpha}}\mathbf{1}_{F_e}(z).
+\end{equation}
+Only processes $e<M$ matter. For these finitely many processes the acceptances and rejections made at $\alpha$ persist on a common neighborhood and are seen by a fixed time. At a stalled process the first additional trial near $\alpha$ must have $l>M$. Indeed all its possible certificates with $l\le M$ form a finite family missing the nondyadic point $\alpha$ even in their closures. If the extra trial rejects, all subsequent candidates exceed $M$. Only acceptance at that trial can contribute an erroneous bit below $M$, and it contributes at most one. This proves \eqref{error}.
+
+\emph{The law.} Choose dyadic approximants $\alpha_s$ starting at zero. Label $[\alpha_s,\alpha_{s+1})$ by the piecewise constant stream $A_s(z)$. Refine each such interval into its finitely many dyadic pieces of constancy and concatenate the nonempty pieces in order. This gives stages $r_j$ and single labels $Y_j$ as in \eqref{law}. There are infinitely many pieces since $\alpha$ is irrational. For every fixed $M$, integrate \eqref{error} on $[r_j,\alpha)$ and apply \eqref{suffix}. The resulting average is at most $\sum_e\theta_e$ for all sufficiently large $j$. Since $H_M$ is a finite sum of clopen indicators, \eqref{law} gives
+\[
+ \int H_M\,dP\le\sum_e\theta_e.
+\]
+Only the fixed first $M$ bits of $A$ enter this calculation. Monotone convergence gives \eqref{mean}. A discrepancy of at least one is necessary to differ from $A$, and infinite discrepancy has probability zero.
+\end{proof}
+
+\section{Preserving the entire distribution}\label{embedding}
+
+The labels in Lemma~\ref{discrepancy} need not be random. We place them in a closed class of randoms by splitting a tree while allocating mass. The timing of the two operations matters.
+
+\begin{lemma}[Simultaneous realization]\label{realize}
+Let $P$ have a representation \eqref{law} with dyadic $r_j$. For a nonempty cylinder $V$ put $c=\lambda(V)/8$. There are a $B$-effectively open $U\subset V$ and a continuous injection $F:\CC\to V$ computable in $B'$ with inverse computable in $B'$ on its image, such that
+\begin{equation}\label{push}
+ \lambda(U)=c\alpha,\qquad
+ \sigma_U=c(D_\beta\alpha)F_*P .
+\end{equation}
+Every point of the image is $B$-random.
+\end{lemma}
+
+\begin{proof}
+Choose a $B$-effectively closed class $Q\subset V$ of $B$-randoms with $\lambda(Q)\ge\lambda(V)/2$, by removing a sufficiently small level of a universal test. Use a decreasing uniformly $B$-computable clopen approximation $Q_j\subset V$ with intersection $Q$. Begin with $U_0=\varnothing$. At the start of stage $j$ we have a clopen $U_j\subset V$ of measure $cr_j$. Set
+\[
+ G_j=\bigcup\{I:I\text{ a cylinder},\ \lambda(U_j\cap I)>\lambda(I)/2\},
+ \qquad S_j=Q_j\setminus G_j .
+\]
+Only depths up to one resolving $U_j$ need be tested. Thus $G_j$ is clopen and computable from the stage data. Maximal witnessing cylinders give $\lambda(G_j)\le 2c$, so $S_j$ has measure at least $\lambda(V)/4$.
+
+Construct a finite splitting tree $F_j$ through depth $j$, starting at the word of $V$. For each assigned word, take the first pair of incompatible proper extensions both meeting $S_j$, in a fixed computable enumeration of pairs. The search terminates since $S_j$ is clopen and the parent meets it. Use the first $j$ bits of $F_j(Y_j\upharpoonright j)$ as the predicted word. Insert initial zero increments so every positive request has $j$ at least the length of the root. Skip zero requests. Choose its longest prefix extending the root that satisfies \eqref{rule}, with $d_j=r_{j+1}-r_j$. The root qualifies by the choice of $c$. Add a clopen piece of mass $cd_j$ from the unused part of the selected cylinder. This defines $U_{j+1}$, maintaining the required total. The tree uses only allocations made before the current stage.
+
+The $S_j$ decrease to a $B$-effectively closed class $S$ of positive measure consisting of random points. There are no isolated members. An isolating prefix would allow the unique remaining path to be computed with $B$ by eliminating empty subtrees. Every cylinder meeting $S$ therefore admits a split into two incompatible extensions meeting $S$. Emptiness of a cylinder's intersection with $S$ is enumerable using $B$ by compactness. Thus the same first-pair construction for $S$ gives a $B'$-computable tree. Each fixed finite level of the stage trees stabilizes to it by induction. At a fixed parent the true pair always qualifies, and each earlier failing pair is eventually eliminated.
+
+Let $F$ map a path to the union of its assigned words in this limiting tree. Its image lies in $S$ by closedness. The first $n$ choices determine at least $n$ output bits, and the incompatible splits give the inverse on the image. Set $U=\bigcup_j U_j$.
+
+Fix any length-$n$ word $w$. Then $C_w=F^{-1}([w])$ is clopen. When $C_w$ is nonempty, $[w]$ meets $S$, so it is never more than half occupied. If $[w]$ contains $V$, all allocations already lie there. Otherwise $[w]\subset V$ and it eventually meets the size requirement in \eqref{rule}. Once the first $n$ tree levels stabilize, every sufficiently late label in $C_w$ directs its entire allocation into $[w]$. Thus for all large $l$,
+\[
+ \lambda((U\setminus U_l)\cap[w])\ge
+ c\sum_{j\ge l,\ Y_j\in C_w} d_j .
+\]
+This holds trivially for empty $C_w$. Divide by $\alpha-r_l$ and use \eqref{law} with this fixed clopen set. A change of benchmark in \eqref{ratio} gives $\sigma_U[w]\ge c(D_\beta\alpha)P(C_w)$. Both sides sum to $cD_\beta\alpha$ at each depth. Hence there is equality on every cylinder.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{many}]
+Choose a subcylinder $V\subset W$ so small that $\lambda(V)<1-\beta$. Set $c=\lambda(V)/8$. Choose a dyadic $a$ with $0\le a<\beta$ and $\beta-a<c$. Use
+\[
+ \alpha=(\beta-a)/c .
+\]
+This is a $B$-left-c.e.\ real in $(0,1)$ and $D_\beta\alpha=1/c$, so it is $B$-random. All choices of finite parameters may be nonuniform. Apply Lemmas~\ref{discrepancy} and~\ref{realize}. Add to $U$ a clopen set of measure $a$ outside $V$, possible since $a<1-\lambda(V)$. The resulting $O$ has measure $\beta$ and the added clopen contributes zero derivative on every cylinder. Thus $\sigma_O=F_*P$.
+
+Every atom is the image of a finite change of $A$. Its join with $B'$ has degree that of $B'\oplus A$, strictly above $B'$. The atom $F(A)$ has mass greater than $1-\eta$. The support lies in the compact image of $F$, hence in $W$ and in the randoms. If a support point were isolated, some cylinder about it would carry positive mass concentrated there. Intersecting $O$ with that cylinder restricts its derivative to that cylinder, contradicting Theorem~\ref{single}. The support is therefore perfect. A nonempty finite set of atoms carrying all the mass would have isolated support points. This proves the countable infinity assertion.
+\end{proof}
+
+The two theorems give another instance of Corollary~\ref{nonuniform}'s distinction. For the law in Theorem~\ref{many}, almost every sample computes any prescribed atom with the help of $B'$, since the joins have the same degree. No finite list of algorithms does so almost surely.
+
+\section{Changing the open set with the precision}\label{families}
+
+What if the choice of open set is allowed to depend effectively on the requested number of bits? We call a family $(O_n)$ a witness for $x$ if it is uniformly $B$-effectively open and
+\begin{equation}\label{witness}
+ \sigma_{O_n}=m_n\delta_{y_n},\qquad
+ m_n>0,\qquad y_n\upharpoonright n=x\upharpoonright n
+ \quad\text{for every }n.
+\end{equation}
+There is no requirement that the $y_n$ agree after the indicated prefix.
+
+\begin{theorem}[Three mass conditions]\label{hierarchy}
+For every binary stream $x$ the following characterizations hold.
+\begin{enumerate}
+\item A witness exists exactly when $x\le_T B''$.
+\item A witness with $m_n\ge b_n$ for some $B$-computable sequence of positive rational numbers $b_n$ exists exactly when $x\le_T B'$.
+\item A witness with $\inf_n m_n>0$ exists exactly when $x$ is $B$-random and $x\le_T B'$.
+\end{enumerate}
+\end{theorem}
+
+Each individual $y_n$ is computable in $B'$ by Theorem~\ref{single}. Part 1 concerns the information obtainable from the family as a whole.
+
+\begin{proof}
+\emph{Part 1, necessity.} The real $\lambda(O_n\cap[w])$ is uniformly computable in $B'$ by its bounded increasing approximation. Thus the ratios in \eqref{ratio} are uniformly computable in $B'$, with positive denominators. Their limits are uniformly computable in $B''$. For each tolerance one can ask whether two terms after a proposed cutoff differ by strictly more than the tolerance, a question enumerable in $B'$. Search for a cutoff with a negative answer. Given $n$, use $B''$ to find the unique word of length $n$ with derivative mass strictly greater than half the total. This recovers $x\upharpoonright n$.
+
+\emph{Part 1, sufficiency.} The oracle answering whether $W_e^B$ is infinite, together with $B$, has degree $B''$. Indeed infinitude is a universal-existential condition over $B$, and each such condition is coded by enumerating one new number for each certified initial segment of witnesses. The complement of a $B'$-halting question has this form, by considering finite transcripts with positive halting answers witnessed in finite time and negative answers requiring no later witness.
+
+Fix a procedure computing $x\upharpoonright n$ with this infinitude oracle and $B$. For fixed $n$ index all finite binary answer strings by $l\ge0$ without repetitions. Simulate the procedure with the given answers in order, using the actual $B$ for base queries. Retain the record if the procedure halts with a word $u_l$ of length $n$, consuming exactly those answers. These records are uniformly enumerable in $B$. There is one true record. Every other retained record contains an incorrect answer.
+
+For a retained record use finite increasing stage enumerations $W_{e,s}^B$, and set
+\[
+ h_s=\min\big(\{s\}\cup\{|W_{e,s}^B|:e\text{ claimed infinite}\}\big),
+ \qquad
+ k_s=\sum_{e\text{ claimed finite}} |W_{e,s}^B|.
+\]
+With $\beta_s$ increasing dyadics starting at zero, form $V_l$ by taking the leftmost fraction $2^{-k_s}$ of each interval
+\[
+ [\beta_{h_s},\beta_{h_{s+1}}).
+\]
+Dyadic intervals here stand for binary clopens at a common resolving depth. Dovetail all stages, including those before discovery of a record. Set $V_l$ empty for a record never retained.
+
+If an infinitude claim is false, $h_s$ stabilizes and $V_l$ is clopen. Otherwise $h_s\to\infty$ and the remaining mass from stage $s$ is at most
+\[
+ 2^{-k_s}(\beta-\beta_{h_s}).
+\]
+If a finiteness claim is false, $k_s\to\infty$, giving derivative zero by using the benchmark approximation $\beta_{h_s}$. For the true record $k_s$ stabilizes at an integer $K$, and the bound becomes equality at all late stages. Every sufficiently late piece is in any prescribed neighborhood of $\beta$. Thus $\sigma_{V_l}=2^{-K}\delta_\beta$ for the true record, with $\beta$ viewed as its binary stream.
+
+Prefix each $V_l$ by $u_l$ followed by $l$ ones and a zero, taking the union over retained records to form $O_n$. These prefixes are pairwise incompatible for fixed $n$. Each component gives its prefixed derivative scaled by $2^{-n-l-1}$. We must also exclude mass escaping along the record index. Write $v_l=\lambda(V_l)$ and put
+\[
+ Z=\sum_{l\ge0}2^{-\lfloor l/2\rfloor}v_l,\qquad
+ R_m=\sum_{l\ge m}2^{-n-l-1}v_l.
+\]
+Both are finite $B$-left-c.e.\ reals. The difference $2^{-\lfloor m/2\rfloor}Z-R_m$ has uniformly nonnegative computable coefficients on the $v_l$, so it too is $B$-left-c.e. Hence
+\begin{equation}\label{escape}
+ D_\beta R_m\le 2^{-\lfloor m/2\rfloor}D_\beta Z\longrightarrow0.
+\end{equation}
+The same bound applies after restricting the remaining components to any cylinder, since the complementary restriction is effectively open. Finite additivity now leaves only the true record, proving \eqref{witness}.
+
+\emph{Part 2, necessity.} Suppose $m_n\ge b_n>0$ as stated and put $\alpha_n=\lambda(O_n)$. Each $\alpha_n$ is $B$-random. Set
+\[
+ \epsilon_n=2^{-n-3}\min(1,b_n).
+\]
+Use the disjoint enumeration for $O_n$ and singleton lists of length-$n$ prefixes as in the proof of Theorem~\ref{single}. The correct label hits $\alpha_n$ by \eqref{normalized}. Let $G_n$ be the open set of multiple hits from \eqref{cost}. Then $|G_n|\le2\epsilon_n$.
+
+The random point now varies with $n$. To control the conflicts put
+\[
+ v_n=|G_n\cap[0,\alpha_n)|,\qquad
+ S=\sum_n v_n/b_n.
+\]
+This is a finite $B$-left-c.e.\ sum since both events in the intersection are effectively open relative to $[0,1]$, uniformly, and $\sum_n\epsilon_n/b_n<\infty$. If $\alpha_n\in G_n$, choose a rational $a$ with $0<a<\alpha_n$ and $[a,\alpha_n]\subset G_n$. Then $v_n=|G_n\cap[0,a)|+\alpha_n-a$, so $D_\beta v_n\ge m_n$. This individual choice need not be effective. Consequently for every $N$,
+\begin{equation}\label{weighted}
+ \sum_{\substack{n<N\\\alpha_n\in G_n}}1
+ \le\sum_{n<N} D_\beta v_n/b_n\le D_\beta S .
+\end{equation}
+Thus only finitely many conflicts occur. In $B'$ compute the reals $\alpha_n$ uniformly and wait for the first hit in each row. This is correct except for finitely many rows, which can be hard-coded.
+
+\emph{Part 2, sufficiency.} If $x\le_T B'$, take uniformly $B$-computable words $u_{n,s}$ of length $n$ stabilizing to $x\upharpoonright n$. Prefix each clopen interval $[\beta_s,\beta_{s+1})$ by $u_{n,s}$ and take their union for fixed $n$. Distinct stages give disjoint pieces, and the prefix is eventually correct. The resulting derivative is $2^{-n}$ times the point mass at $x\upharpoonright n$ followed by the stream $\beta$.
+
+\emph{Part 3.} A positive constant lower bound implies Part 2. If $x$ failed a $B$-test, enumerate each level as a disjoint union of cylinders, uniformly in the level. For each occurrence of a defining word $w$ take the mass $\lambda(O_{|w|}\cap[w])$. The sum over all occurrences and levels is $B$-left-c.e.\ and bounded by the sum of the level measures. But each level has a word containing $x$ in its cylinder, for which the derivative of this term is $m_{|w|}$. Finitely many levels therefore give arbitrarily large lower bounds on the derivative of the sum, a contradiction. Conversely, for a $B$-random $x\le_T B'$ repeat the same open set from Theorem~\ref{single} at every precision.
+\end{proof}
+
+\section{What the result measures}\label{scope}
+
+The question arose from the limiting distribution of Newtonian launches conditioned on arbitrarily late finite explosions \cite{Late}. The delay hypothesis there uses the program comparison and the long-lifetime construction of \cite[Proposition 14.1 and Section 15.3]{IV}. Under that hypothesis the projected law on the normalization interval has precisely the common null sets of the projected derivative measures, with $B$ the ordinary halting problem. Thus the countable carrier constructed in Theorem~\ref{many} also has positive mass for that scalar law. Common null sets do not specify its share of that law. The theorems here about the individual derivative measures are independent of the dynamical hypothesis.
+
+\subsection{Verification}
+The Lean files prove the moving interval bounds, the finite-list recovery implication through finite bit certificates, and its pure and finite-algorithm cases under the specified ratio and test avoidance assumptions. They also check the terminal-segment estimate, concentration from finite discrepancy bounds and preservation of the atomic law given the coding, avoidance and cylinder limits. The oracle implementations, randomness arguments, construction of the trials and limiting splitting tree, the hierarchy of varying open sets and the application to gravity use written proofs. The exact finite tests in the source archive exercise the interval estimates and their boundary cases.
+
+\begin{thebibliography}{99}
+\bibitem{BLP} G.~Barmpalias and A.~Lewis-Pye, \href{https://doi.org/10.1016/j.jcss.2017.06.002}{Differences of halting probabilities}, J. Comput. System Sci. \textbf{89} (2017), 349--360.
+\bibitem{CHKW} C.~S. Calude, P.~H. Hertling, B.~Khoussainov and Y.~Wang, \href{https://doi.org/10.1016/S0304-3975(99)00159-0}{Recursively enumerable reals and Chaitin $\Omega$ numbers}, Theoret. Comput. Sci. \textbf{255} (2001), 125--149.
+\bibitem{DLMSS} K.~de Leeuw, E.~F. Moore, C.~E. Shannon and N.~Shapiro, \href{https://doi.org/10.1515/9781400882618-010}{Computability by probabilistic machines}, in \emph{Automata Studies}, Princeton University Press (1956), 183--212.
+\bibitem{KS} A.~Ku\v{c}era and T.~A. Slaman, \href{https://doi.org/10.1137/S0097539799357441}{Randomness and recursive enumerability}, SIAM J. Comput. \textbf{31} (2001), 199--211.
+\bibitem{Miller} J.~S. Miller, \href{https://doi.org/10.1007/978-3-319-50062-1_39}{On work of Barmpalias and Lewis-Pye: a derivation on the d.c.e. reals}, in \emph{Computability and Complexity}, Lecture Notes in Computer Science \textbf{10010} (2017), 644--659.
+\bibitem{IV} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/paper.pdf}{Universal computation and algorithmic randomness in Newtonian gravity}, Paper IV, 29 December 2026, released 31 December 2026.
+\bibitem{SS} S.~G. Simpson and F.~Stephan, \href{https://doi.org/10.1016/j.apal.2015.03.001}{Cone avoidance and randomness preservation}, Ann. Pure Appl. Logic \textbf{166} (2015), 713--728.
+\bibitem{Late} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/7df760d82caa803cf6cbaf393366b594483caec6/late-newtonian-explosions/Late.pdf}{The limiting law of Newtonian launches that explode arbitrarily late}, preprint, 1 January 2027.
+\bibitem{Atoms} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/66261496bf0662a85457a41e0acc6f735eae0f6d/late-law-spectrum/Atoms.pdf}{Atoms and local dimensions in the limiting law of late Newtonian explosions}, preprint, 1 January 2027.
+\bibitem{Criterion} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/2687fc5f3fc9b9270486bd6af2817def30470546/atom-characterization/Criterion.pdf}{K-triviality and the atoms of derivative measures}, preprint, 1 January 2027.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,416 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=24mm,bottom=23mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={How fast can vacuum futures separate at a smooth Cauchy horizon?}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ML}{\operatorname{MLR}}
+\newcommand{\CC}{\mathcal C}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Vacuum separation at a smooth horizon]{How fast can vacuum futures separate at a smooth Cauchy horizon?}
+\author{Dev Pratap Singh}
+\date{1 January 2027}
+\subjclass[2020]{Primary 83C75, 35L05. Secondary 35Q76, 62M40, 54E52}
+\keywords{Vacuum Einstein equations, Cauchy horizons, tidal measurements, local wave kernels, exact recovery}
+\begin{document}
+\begin{abstract}
+How much can a freely falling observer's tidal reading change a short proper time after crossing a smooth horizon? In the one-sided vacuum construction of Paper~I, the largest change allowed by a small data ball of order $a$ has size comparable to $r t^{a-3}(\sin^2\theta+t)$. Here $r$ is the radius and $\theta$ measures the axis against the optical generator. We prove matching bounds on the whole electric matrix. For two fixed smooth futures the difference can stay below arbitrarily small prescribed ceilings on entire shrinking windows. In the original space of affine families we give a sharp category criterion for large differences on dyadic samples and a corresponding Gaussian recovery threshold. The analysis is conditional on the smooth passage and local Cauchy construction of Paper~I.
+\end{abstract}
+\maketitle
+
+\section{Three ways to ask for a rate}\label{intro}
+Suppose two vacuum futures agree on the entire past of a freely falling observer. Just beyond a smooth Cauchy horizon the observer measures a component of the tidal field. How large a difference can the Einstein equations transmit by proper time $t$?
+
+There is an apparent paradox. For any two fixed smooth continuations and the same parallel axis, the difference is smaller than every power of $t$. Yet a finite regularity budget allows a sharp power law. Fix the event time first and range over the ball of inputs. At order $40$ a transverse reading can change by order $rt^{37}$. The largest change on the optical axis is of order $rt^{38}$. The constants depend on the choice of slice and norm. The distinction between the two directions comes from the vacuum equations.
+
+Paper~I \cite[Section 7]{Vacuum} constructs many smooth futures and proves qualitative rank at each small positive time. Its high-frequency argument fixes the support before taking the frequency limit. As the observer approaches the horizon the available part of the earlier slice shrinks. We estimate the resulting loss directly from the local wave kernel. The past light cone cuts out a cap of area comparable to $t$. A weighted use of the harmonic gauge controls the component along the generator. Conversely, one can place order $1/t$ disjoint packets of constraint data under the cap. Their contributions add at the event.
+
+A third question concerns a fixed family chosen from the original coefficient space. Our earlier work \cite{Tides,Horizon} studied information from jets and experiments embedded in selected families. Here we use the entire label cube. For a prescribed sensitivity we ask whether a residual set of families separates every pair, including pairs viewed along different axes. Genericity throughout means Baire category in a specified topology. It assigns no probability to vacuum continuations.
+
+\subsection{Local setting}
+Suppose the connected maximal globally hyperbolic development of smooth vacuum data in four spacetime dimensions has a strongly causal smooth vacuum extension across a nonempty relatively open smooth piece of the future Cauchy horizon. Locally the development occupies the past side and the overlap lies to the future of the initial surface. Assume the full one-way passage of \cite[Hypothesis 7.1]{Vacuum} and use its Section~7.2 experiment. Work in a short attached chart with the earlier spacelike slice, harmonic chart, strip and allowed compact support fixed. The slice depth $y^1$ is zero at the foot of the horizon. A raw control is a smooth variation of the densitized inverse spatial metric and trace-reversed second fundamental form in the variables of that paper, supported on $y^1\ge0$ inside the allowed set. Write $p_a(w)=\|w\|_{H^a\times H^{a-1}}$ for the slice norm. Impose the strict admissibility bound at level $40$. Use the directed constraint correction before evolving. A support assertion about an input concerns the raw variation. The correction can reach the outer edge of the strip.
+
+Fix a compact box $K$ of regular crossing states $x$ in one patch, with bounded unit future velocities and a smooth choice of initial rest frames on a larger box. The generator feet are interior to the allowed support relative to the closed half-space. Choose the earlier slice close enough for the short chart arguments below, then hold it fixed, a positive time away from the crossings. Such boxes can be taken in a countable cover. The six coordinates of $x$ consist of three crossing coordinates and three velocity coordinates.
+
+Let $Q_b(t,x)$ denote the electric Weyl matrix of the continuation with admissible base control $b$, in the parallel frame, at proper time $t$ from crossing. Put $V=\operatorname{Sym}_0(3)$ with Frobenius norm. For a unit rest axis $u$ the scalar reading is
+\[
+ F_{b,u}(t,x)=u^{\mathsf T}Q_b(t,x)u
+             =\langle Q_b(t,x),U(u)\rangle,\qquad U(u)=uu^{\mathsf T}-I/3.
+\]
+Axes differing by sign give the same reading. All controls have the same crossing data and full jet there. We compare observers with the same launch. Times and parallel frames on the two trajectories are matched by these data.
+
+Propagate the slice depth as the optical function nondecreasing along future causal curves. Write $d_b(t,x)$ for its value at the event. In the base rest frame at that event put $e_3$ along its future generator's spatial direction. Complete to an orthonormal basis and apply this same rotation to both readings. Define
+\begin{equation}\label{scaling}
+ S_t E=(-E_{22},E_{12},E_{33}/t,E_{13}/\sqrt t,E_{23}/\sqrt t),
+ \qquad \Delta Q(w)=Q_{b+w}(t,x)-Q_b(t,x).
+\end{equation}
+Keep this base rotation fixed when taking the derivative. Use the maximum norm on these five coordinates. Write $B(s)$ for its closed ball of radius $s$ centered at zero.
+
+\begin{theorem}\label{shape}
+Fix an integer $a\ge40$. Uniformly on $K$ and on compact sets of base controls in the smooth topology there are $c,C,r_0,t_0>0$ such that for $0<r\le r_0$, $0<t\le t_0$,
+\begin{equation}\label{sandwich}
+ B(c r t^{a-3})\ \subset\
+ \{S_t\Delta Q(w):p_a(w)\le r\}\ \subset\ B(C r t^{a-3}).
+\end{equation}
+The left inclusion already holds for inputs supported at depths between $4d_b(t,x)/5$ and $6d_b(t,x)/5$. For the unscaled derivative $L=D_b Q_b(t,x)$ the optimal linear right inverse cost at level $a$ is comparable to $t^{2-a}$. One choice of inverse obeys the upper bound for every such $a$.
+\end{theorem}
+
+\begin{corollary}\label{scalar}
+For the angle $\theta$ between $u$ and $e_3$,
+\begin{equation}\label{axis}
+ \sup_{p_a(w)\le r}|F_{b+w,u}(t,x)-F_{b,u}(t,x)|
+       \asymp r t^{a-3}(\sin^2\theta+t).
+\end{equation}
+\end{corollary}
+\begin{proof}
+For $u=(l,m,n)$ the dual coefficients in \eqref{scaling} are
+\[
+ (l^2-m^2,2lm,t(n^2-l^2),2\sqrt t\,ln,2\sqrt t\,mn).
+\]
+The first two have Euclidean norm $z=l^2+m^2$. The third is at least $t-2z$ for $t\le1$. Each of the last two has absolute value at most $t+z$. Thus the sum of absolute values lies between $(z+t)/4$ and $5(z+t)$. Apply \eqref{sandwich}.
+\end{proof}
+
+For instance at $a=40$, angles of order $\sqrt t$ already give the axial order $rt^{38}$. An axis fixed along the generator direction at crossing stays within $O(t)$ of the optical direction in the parallel frame, by smoothness. The optimizing input may depend on $t,x,u$. Theorem~\ref{shape} describes the response of a specified data ball. Section~\ref{families} considers fixed continuations.
+
+\section{The cap and its wave kernel}\label{cap}
+We record explicitly the analytic inputs from \cite[Section 7.2]{Vacuum}. The directed right inverse of the principal constraints gains two and one derivatives in the two blocks. The derivative of the implicit correction is bounded at pair level four by the $H^2$ norm of the linearized constraint error, by its contraction estimate there. Higher pair bounds follow successively because the remaining operator uses one fewer derivative in each block. Harmonic initialization sends pair level $j$ to displacement and velocity of levels $j,j-1$. We use the common low-order lifespan, symmetric hyperbolic estimates and smooth persistence in that section. In particular all fixed higher background bounds needed below are uniform on compact smooth sets. Always linearize at the \emph{corrected} base datum.
+
+If two controls agree through depth $d$, the corresponding metrics agree in the working domain below optical level $d$ of the first solution. Indeed, the corrected data agree through that depth. Use the first principal operator for the difference equation and uniqueness in its cones. The same geodesic and parallel frame therefore persist as long as the optical value stays strictly below $d$. On the common interval $d_b(t,x)\le C t$ for all admissible controls by the low-order bounds. On compact smooth sets,
+\begin{equation}\label{depth}
+ d_b(t,x)=\gamma_b(x)t+O(t^2),\qquad 0<c\le\gamma_b(x)\le C,
+\end{equation}
+by timelike transversality. These statements hold on slightly larger compact boxes as needed.
+
+\subsection{Geometry of the feet}
+For event $X$ let $Y(n)$ be the earlier slice foot of the null ray of spatial propagation direction $n$ at $X$. Its maximal depth is $d=d_b(t,x)$, attained at $e_3$, by optical monotonicity and the generator. With $\Delta$ the harmonic time from the slice, the foot map in slice-adapted directions $v$ has the form
+\[
+ y_X-\Delta B_X v+O_{C^2}(\Delta^2).
+\]
+Here $y_X$ is the spatial coordinate of $X$. The expansion follows by integrating the geodesic equation in coordinate time and differentiating in direction. Unit lapse and zero shift on the slice give an invertible spatial matrix $B_X$ with uniform bounds on it and its inverse. The shift contribution is $O(\Delta^2)$. The leading height on the sphere, after division by $\Delta$ and removal of the constant, has a nondegenerate maximum and a uniform gap outside a small neighborhood. These properties persist for the short chart. Bounded changes of timelike frame give smooth changes of direction with bounded inverses. Since $\Delta$ now has a positive lower bound,
+\begin{equation}\label{capwidth}
+ d-Y^1(n)\asymp |n-e_3|^2
+\end{equation}
+near the maximum, with a uniform gap elsewhere. The spatial projection of the cap to the lateral coordinates is locally bi-Lipschitz in angular coordinates. Indeed the foot surface is regular by the same expansion and its tangent plane at the maximum is horizontal. Shrink the chart and then the proper time range as needed. The cone cuts the nonnegative side in a graph over area $O(t)$ and encloses on that side volume $O(t^2)$. Every direction in a disk of radius $\kappa\sqrt t$ about $e_3$ has foot depth within $d/10$ of $d$ for a sufficiently small fixed $\kappa$.
+
+\subsection{Linear Cauchy estimate}
+The linearized reduced metric equation is a normally hyperbolic system up to sign. We use the same observation for the linearized harmonic gauge wave. In a convex normal neighborhood the forward fundamental solution from $Y$ to $X$, away from the vertex, has the local form
+\begin{equation}\label{kernel}
+ U_0(X,Y)\delta(\sigma)+V_0(X,Y)\mathbf{1}_{Y\in J^-(X)}+R(X,Y)
+\end{equation}
+on the earlier side. Here $\sigma$ is half the signed squared distance, negative at timelike separation, the coefficients are smooth, $U_0$ on the diagonal is a nonzero constant times the identity, and $R$ is causal of any required fixed finite regularity. This is the four-dimensional local expansion of \cite[Corollary 2.4.12 and Proposition 2.5.1]{BGP}, with a finite truncation chosen for the desired regularity. All diamonds used are inside a larger short chart.
+
+For uniformity one can see the finite-order bounds directly. Write the operator as $P=\Box_g+A^\mu\partial_\mu+B$ in a local trivialization. For a scalar distribution of $\sigma$ the coefficients of its first and second derivatives in $P(fG(\sigma))$ are $Df$ and $2\sigma f$, where
+\[
+ D=2\nabla^\mu\sigma\,\partial_\mu+\Box_g\sigma+A^\mu\partial_\mu\sigma.
+\]
+Take $V_0=\sum_{j=0}^N \sigma^j V_j^*$ in \eqref{kernel}. The equations are
+\[
+ (D-4)U_0=0,\quad (D-2)V_0^*=PU_0,\quad
+ j(D+2j-2)V_j^*=-PV_{j-1}^*\quad(j\ge1).
+\]
+In exponential coordinates $D=2z\cdot\partial_z+4+O(|z|)$ with a matrix remainder. Radial integration, with the fixed diagonal normalization for $U_0$, bounds every fixed finite list of derivatives uniformly in smooth compact families. Indeed after removing the homogeneous transport matrix, the inhomogeneous integrations have weights $s^{\lambda-1}$ on $[0,1]$ with $\lambda>0$. The residual $\sigma^N(PV_N^*)\mathbf{1}_{Y\in J^-(X)}$ has as many continuous derivatives as needed by taking $N$ large. The zero-past energy estimate, also after differentiation in the source parameter, bounds the remainder uniformly. This construction only requires a fixed larger chart around the relevant diamonds.
+
+For displacement $p$ and velocity $v$ the slice formula follows by applying $P$ to the solution extended by zero across the slice. The source contains the time delta against $v$ and a differentiated delta against $p$, with additional order-zero displacement terms. The leading velocity multiplier is invertible by the initial lapse and shift. Thus after $j$ output derivatives there are at most $j$ cone delta derivatives on velocity and $j+1$ on displacement. In terms of highest order every output derivative inserts a slot $\xi=d_X\sigma$. On the cap $|\partial_{y^1}\sigma|$ is bounded below because the slice normal to the foot surface there is close to the depth direction and $\Delta$ is bounded below.
+
+\begin{lemma}\label{trace}
+For wave data supported in nonnegative depth with pair norm $M$ at order $a\ge40$, the solution $\Gamma$ at the event satisfies
+\begin{equation}\label{wave}
+ |\partial^j\Gamma(X)|\le C_a M t^{a-1-j},\qquad 0\le j\le2.
+\end{equation}
+Losing one cone delta derivative in the preceding count gains a factor $t$.
+\end{lemma}
+\begin{proof}
+For a slice field $f$ in $H^b$ supported on the positive side, every derivative of order $l<b$ restricted to the cap has $L^2$ norm at most $C_b t^{b-l-1/2}\|f\|_{H^b}$. Integrate $b-l$ times from depth zero along each vertical line and use Cauchy--Schwarz there, then integrate over lateral coordinates. The $L^1$ bound gains another factor $t^{1/2}$ by the area bound. A cone delta derivative costs at most one depth derivative by integration by parts. For displacement use $b=a,l\le j+1$, for velocity $b=a-1,l\le j$. Interior terms have another integration through depth $O(t)$ and are smaller. This proves both assertions.
+\end{proof}
+
+\section{The vacuum upper bound}\label{upper}
+Apply Lemma~\ref{trace} to the linearized metric. The directed correction and harmonic initialization give $M\le C_a p_a(w)$ with unchanged zero side. The geodesic and frame variations from common initial data are $O(Mt^{a-1})$ by integrating the first derivative bound along the segment, with $M$ enlarged to this upper bound if needed. Thus the principal curvature expression alone needs refinement. All other terms are $O(Mt^{a-2})$ or smaller. We use Riemann curvature since the actual variation is vacuum.
+
+\subsection{A weighted Ricci estimate}
+Fix the event. Let $b_1(y)$ be any smooth slice weight with uniformly bounded derivatives through the needed orders. Freeze it even under output differentiation. Solve a fresh linearized reduced equation with data $(b_1p,b_1v)$ in place of the actual harmonic wave data. For the linearized harmonic gauge field $K_1=\delta X_{\rm harm}$, the Bianchi identity gives a homogeneous vector wave at the harmonic vacuum background, also for this auxiliary solution. The original gauge field and its velocity vanish initially by harmonic initialization and the linearized constraints.
+
+Consequently the weighted gauge data are commutators. Its displacement uses derivatives of $b_1$ times $p$. For its velocity eliminate second time derivatives by the reduced equation. The initial expression before weighting is of order at most two on $p$ and one on $v$. Subtracting $b_1$ times the original expression leaves at most one derivative of $p$ and undifferentiated $v$. Thus the gauge data have pair norm at level $a$ at most $C_a M$ and still vanish on the negative side. Lemma~\ref{trace} for $j=0,1$ and the reduced equation give
+\begin{equation}\label{weighted}
+ |\delta\operatorname{Ric}(\Gamma_{b_1})(X)|\le C_a M t^{a-2}.
+\end{equation}
+In particular the integral of the principal Ricci symbol against any such weight has this bound. Multiplying the slice data inserts the weight before depth integration, and every lower term already gains one power. The estimate concerns the integral. A pointwise assertion about the amplitude of arbitrary Cauchy data would not suffice as a proof.
+
+\subsection{Two slots of the electric matrix}
+In the rest frame write the cone covector as $\xi=\omega(-1,n)$ with $|n|=1$. For a symmetric amplitude $P$ use the symbol
+\[
+ R_{abcd}=(\xi_c\xi_bP_{ad}+\xi_d\xi_aP_{bc}
+               -\xi_c\xi_aP_{bd}-\xi_d\xi_bP_{ac})/2.
+\]
+Denote its electric part by $E$, Ricci contraction by $R_{bd}$ and trace by $R$. Direct contraction gives
+\begin{equation}\label{symbol}
+ E_{nn}=-R/2,\qquad E_{ni}=R_{0i}-n_i(R_{0n}+R/2).
+\end{equation}
+For example, with $q=P((1,n),\cdot)$ one gets $E_{ni}=-\omega^2(q_i+n_iq_0)/2$ and $R=\omega^2(q_0+q_n)$. Extend $n$ smoothly off the cone using the spatial direction of $d_X\sigma$ with the same choice of sign. Localize the weights by a smooth cutoff equal to one near the cap, where the spatial projection is uniformly nonzero. The extension has uniform bounds. Identities on the cone suffice, since a smooth discrepancy vanishing there is divisible by $\sigma$, losing one delta derivative.
+
+Put $p'=e_3-n$. On the cap $|p'|\le C\sqrt t$. In the expansion
+\[
+ E_{33}=E_{nn}+2E_{np'}+E_{p'p'}
+\]
+the first two terms have weighted Ricci bounds by \eqref{symbol} and \eqref{weighted}. The last gains $t$ from the two small factors. If a depth derivative hits a factor instead of the data, the lost data derivative alone gains $t$. Expanding one slot gives a gain $\sqrt t$ for $E_{13},E_{23}$. We have proved
+\begin{equation}\label{linearupper}
+ \|S_t L w\|_\infty\le C_a t^{a-3}p_a(w).
+\end{equation}
+In particular a target of fixed size with nonzero $33$ entry costs at least a constant times $t^{2-a}$.
+
+\section{Attaining all five components}\label{lower}
+\subsection{A packet in raw variables}
+Take a foot $y_0$ in the smaller cap from Section~\ref{cap}. Put $\varepsilon=\lambda t$ for a small fixed $\lambda>0$, $z=(y-y_0)/\varepsilon$, and let $m$ be the Euclidean unit normalization of the slice covector $d_y\sigma(X,y_0)$. We construct a raw direction supported in the ball of radius $\varepsilon$. Use the variables $(H,K^{ij})$ of \cite[Section 7.2.1]{Vacuum}. Their principal constraint operators are double divergence and divergence. The remaining terms depend smoothly on $H,\partial H,K^{ij}$. Choose a symmetric contravariant matrix $T$ annihilating $m$, trace free for the corrected spatial metric at $y_0$ and of bounded norm. For a smooth radial bump $\rho$ supported in the open unit ball and equal to $\exp(-|z|^2)$ near zero, put
+\[
+ \Pi(\zeta)=|\zeta|^2 I-\zeta\zeta^{\mathsf T},\qquad
+ K_0=(\Pi(\partial_z)T\Pi(\partial_z))\rho .
+\]
+It is divergence free and its fourth-order polynomial at $m$ is $T$. Use the input
+\begin{equation}\label{packet}
+ \dot H=\varepsilon^2 P_2(z)+\varepsilon^3P_3(z),\qquad
+ \dot K=K_0(z)+\varepsilon K_1(z)+\varepsilon^2 K_2(z).
+\end{equation}
+
+Cancel the order-zero residual of the linearized constraints by the double divergence of $P_2$ and divergence of $K_1$ in $z$, then the order-one residual by $P_3,K_2$. For clarity, the first sources are constant linear combinations of fourth derivatives of $\rho$. The next involve $K_1,\partial_zP_2,z_iK_0$, so are sums of at least three derivatives of compact functions, by commuting the coordinate through the derivatives. Compact inverses suffice. For the double divergence of a symmetric tensor, lift $\partial_j\partial_k\psi$ to $(e_j\odot e_k)\psi$, with $\odot$ the averaged symmetric product. For divergence, lift $e_i\partial_j\partial_k\psi$ to
+\[
+ (e_i\odot e_j)\partial_k\psi+(e_i\odot e_k)\partial_j\psi
+ -(e_j\odot e_k)\partial_i\psi .
+\]
+Differentiation gives the claimed sources, including repeated indices. The remaining constraint error is $O(\varepsilon^2)$ in every fixed rescaled derivative by Taylor expansion. Its physical $H^2$ norm is $O(\varepsilon^{3/2})$. By the level-four repair bound, harmonic initialization and linear wave energy estimate, the repair changes the response by $O(\varepsilon^{3/2})$. Indeed metric derivatives through order two retain $H^2$ on each slice using the wave equation for time derivatives, sufficient for point evaluation in three dimensions. The raw input $Z$ obeys
+\begin{equation}\label{rawcost}
+ p_a(Z)\le C_a\varepsilon^{5/2-a}
+\end{equation}
+by the three-dimensional volume factor and the order $a-1$ on the velocity block.
+
+\subsection{The leading electric signal}
+Before repair the harmonic displacement is $O(\varepsilon^2)$ in rescaled norms. The velocity is $\mathcal B K_0+O(\varepsilon)$, with $\mathcal B$ the frozen algebraic velocity map at the foot. In fact variation of the trace reversal on a trace-free $T$ gives spatial velocity $2hTh$ for spatial metric $h$. Its time components vanish by the harmonic initial formulas. The metric input contributes at most one spatial derivative there.
+
+In the second output derivative formula the displacement contributes $O(\varepsilon)$, since the third delta derivative costs $\varepsilon^{-4}$ and the volume gives $\varepsilon^3$. The leading velocity term is
+\begin{equation}\label{leading}
+ c(X,y_0)\,\xi\otimes\xi\otimes U_0(X,y_0)\mathcal B T
+       +O(\varepsilon),\qquad \xi=d_X\sigma(X,y_0),
+\end{equation}
+where the scalar is bounded away from zero in absolute value. To verify this, the second delta derivative costs $\varepsilon^{-3}$. Replacing $\sigma(X,y_0+\varepsilon z)/\varepsilon$ by $|d_y\sigma|\,m\cdot z$ costs $O(\varepsilon)$ by a smooth change of the normal coordinate on the support, also through the derivatives needed by the distribution. Freeze all smooth factors at the same cost. Four integrations by parts give the polynomial at $m$ times the sixth derivative at zero of the plane integral
+\[
+ 2\pi\int_{|s|}^{\infty} r\rho(r)\,dr .
+\]
+This derivative is $-120\pi$. The other scalar factors include $|d_y\sigma|^{-3}$ and a nonvanishing slice density. Terms with fewer delta derivatives gain $\varepsilon$. The approximation through one metric derivative is $O(\varepsilon)$ also along the preceding observer segment. When the cone meets the ball this follows from the same bounded rescaled integrals on translated planes, and the interior term is smaller. Thus the observer and frame variations are harmless here.
+
+The leading metric amplitude in \eqref{leading} has zero Ricci symbol. For this assertion keep the event and foot fixed and let the packet radius tend to zero. The exact solution including the vanishing repair error satisfies the linearized vacuum equation, and its lower derivatives tend to zero. As in \cite[Lemma 7.4]{Vacuum}, modulo gauge the amplitude has a unique representative with zero time components. Its spatial part is transverse and trace free, and its electric symbol is a nonzero multiple of that matrix. Both physical polarizations survive. Indeed in slice-adapted frames the normalized kernel transport is identity plus $O(\Delta)$ by the leading radial equation, and the normalized covector and the screen projections change by $O(\Delta)$. At zero distance after factoring out the covector magnitude the limiting map from $2hTh$ is invertible on the two-dimensional transverse plane of polarizations. Shortness preserves this, and changing timelike frame induces an isomorphism by the unique representative just described. The factored magnitudes are bounded above and below for the fixed slice. Hence each bounded $A\in V$ with $An=0$ is produced with error $O(\varepsilon)$ by \eqref{packet}, uniformly on the smaller cap.
+
+\subsection{Five directions and packing}
+Use $h_0=\kappa\sqrt t/3$, $d_0=\sqrt{1-h_0^2}$, $n_\pm=\pm h_0e_1+d_0e_3$, $p_\pm=d_0e_1\mp h_0e_3$. Write $v^2=vv^{\mathsf T}$ here and $S_{ij}=e_i e_j^{\mathsf T}+e_j e_i^{\mathsf T}$. Take the targets
+\[
+ A_0=e_1^2-e_2^2,\quad S_{12},\quad
+ A_\pm=p_\pm^2-e_2^2,\quad C_+=p_+e_2^{\mathsf T}+e_2p_+^{\mathsf T}.
+\]
+The first two annihilate $e_3$, the others their respective $n_\pm$. The identities
+\begin{align*}
+ (A_++A_-)/2-A_0&=h_0^2(e_3^2-e_1^2),\\
+ A_+-A_-&=-2d_0h_0 S_{13},\qquad C_+-d_0 S_{12}=-h_0 S_{23}
+\end{align*}
+show that after $S_t$ the five columns form a matrix with uniformly bounded norm and inverse.
+
+For each target use an angular disk of radius $\eta\sqrt t$ about its direction, with $\eta$ small and fixed. Rotate the target smoothly to neighboring directions, with bounded derivatives. The scaled change is $O(\eta)$. In the axial slot use $A_{33}=(e_3-n)^{\mathsf T}A(e_3-n)$ for the rotated target, so its first angular derivatives are $O(\sqrt t)$ there. For each disk separately choose at least $c/t$ feet with disjoint balls of radius $\lambda t$. This follows by planar packing in the bi-Lipschitz chart of Section~\ref{cap}. The balls lie in the asserted depth band for small enough $\lambda$ and inside the allowed support by the relative interior margin.
+
+Average the corresponding inputs for each column. Its scaled error is $O(\eta+\lambda)$ since $\varepsilon/t=\lambda$. The squared integer derivative Sobolev norms of disjoint raw inputs add, so with $N$ balls \eqref{rawcost} gives
+\[
+ C_a N^{-1/2}(\lambda t)^{5/2-a}\le C'_a t^{3-a}
+\]
+for the averaged norm. No disjointness of the repairs is needed. Choose $\eta$, then $\lambda$, small enough to preserve invertibility. Composing the averaged columns with the inverse of their scaled image matrix gives one map $J_t$ with
+\begin{equation}\label{inverse}
+ S_t L J_t=I,\qquad p_a(J_t z)\le C_a t^{3-a}\|z\|_\infty.
+\end{equation}
+Thus $J_t S_t$ is an unscaled right inverse of cost at most $C_a t^{2-a}$, matching \eqref{linearupper}.
+
+\section{Exact nonlinear response}\label{nonlinear}
+Here a loss of a few derivatives is affordable. We give details because a quadratic estimate in the level-$40$ norm alone would be insufficient at $a=40$.
+
+\begin{lemma}\label{remainder}
+On small level-$40$ balls the map of raw input to the electric matrix has bounded differential into $C^1$ of time and launch, measured in the level-$40$ norm. For smooth increments $w,z$ in such a ball the remainder $R(w)=\Delta Q(w)-Lw$ satisfies
+\begin{equation}\label{loss}
+ |R(w)-R(z)|\le C\big(p_{12}(w)+p_{12}(z)\big)p_{12}(w-z).
+\end{equation}
+The latter estimate is uniform in the event.
+\end{lemma}
+\begin{proof}
+We detail the lower orders used in the difference estimates of \cite[Section 7.2.1]{Vacuum}. In the directed correction equation the inverse of the derivative in the correction variable is uniformly bounded at level four. Apply the one-order gain on the nonlinear part successively through level $12$ for that inverse. More explicitly, at level $j>4$ the implicit linear equation bounds the unknown by a constant times the forcing at level $j$ plus its own norm at level $j-1$. Coefficients are uniformly controlled at level $40$. The first derivative in a direction $v$ therefore costs $C p_{12}(v)$ at level $12$. The second derivative has the same inverse applied to the directed right inverse of the second differential of the lower-order terms on the two corrected variations. Sobolev multiplication bounds the source in $H^{10}$ by the product of their level-$12$ norms. Harmonic initialization is smooth to the first-order wave state at level $11$, with the same derivative bounds.
+
+For clarity write the first-order system, after inversion of the positive time matrix, as $\partial_s Y=A^i(Y)\partial_iY+B(Y)$, summing over $i$. The background states have common $H^{39}$ bounds. First variations are bounded in $C_sH^{10}$ by their level-$12$ inputs. The second variation has the same linearized principal operator and sources of the forms
+\[
+ DA^i(Y)[Y_1]\partial_i Y_2,\qquad
+ D^2 A^i(Y)[Y_1,Y_2]\partial_i Y,\qquad D^2 B(Y)[Y_1,Y_2]
+\]
+and the reversed term. They are bounded in $H^9$ by the product of the input norms. Linear energy with the second initial variation gives this same estimate in $C_sH^9$. These differentiations can be taken on each smooth two-parameter plane by applying the first-variation difference estimate to the state and then differencing the linearized equations. Divide by the parameter increment and use the energy estimate on the difference from the displayed forced equation. Coefficient differences converge in every needed fixed order along the smooth plane. Only the indicated low bounds enter the resulting estimates.
+
+Recovering time derivatives from the equations spends one spatial derivative each. This leaves spacetime $C^6$ bounds by Sobolev embedding. The geodesic and parallel transport equations use one metric derivative, and curvature uses two. The ordinary variational equations and evaluation at moving points therefore preserve the first and second derivative bounds, with room for a launch or time derivative in the first variation. Integrating the second variation from zero to points on the segment between $w,z$, then the first along that segment, gives \eqref{loss}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{shape}]
+Cut each raw increment off by a fixed smooth depth cutoff rescaled to be one through $C_0t$ and zero past $2C_0t$, with $C_0$ above the common optical bound. Call the result $w'$. For $12\le j\le a$,
+\[
+ p_j(w')\le C_a t^{a-j}p_a(w).
+\]
+Indeed in the strip, integrating derivatives from the zero side gains one factor $t$ per missing order in $L^2$. The product rule pays $t^{-1}$ per derivative on the cutoff. Apply the same argument to the second block with both orders lowered by one. Choose $r_0$ small enough that truncation preserves admissibility and the local estimates. Depth agreement gives the identical observation for $w'$ and $w$, and also for their linear terms by scaling before differentiation. For $p_a(w),p_a(z)\le r$ we conclude
+\begin{equation}\label{smallerror}
+ \|S_t(R(w)-R(z))\|_\infty\le C_a r t^{2a-25}p_a(w-z).
+\end{equation}
+The exponent includes the cost $t^{-1}$ in $S_t$. Since $2a-25>a-3$, taking $z=0$ proves the outer inclusion with \eqref{linearupper}.
+
+Put $q=t^{a-3}$, enlarge the constant in \eqref{inverse} to $C$, and set $R_0=rq/C$. On the closed ball of radius $R_0$, the map $y\mapsto S_t\Delta Q(J_ty)$ is $y+E(y)$ with $E(0)=0$ and Lipschitz constant of $E$ at most $C' r t^{a-22}$ by \eqref{smallerror}. Take this at most $1/2$. For $\|v\|_\infty\le R_0/2$ the contraction $y\mapsto v-E(y)$ preserves the ball. Its fixed point supplies the exact target, with the support of \eqref{inverse}. This concludes the proof.
+\end{proof}
+
+\section{Fixed families and arbitrarily quiet windows}\label{families}
+Use the coefficient space of \cite[Section 7.3]{Vacuum}. In each patch put
+\begin{equation}\label{affine}
+ w(c)=A+\sum_{j\ge1}c_j B_j,\qquad c\in\CC=[0,1]^{\mathbb N}.
+\end{equation}
+Require absolute summability in every smooth norm, with the sum at level $40$ including the constant term strictly below the patch bound. Give the coefficients the summed seminorms and take the countable product of the patch spaces. This space $\mathcal Y$ is completely metrizable. For a family $Y$ write $F_{c,u}$ for its scalar readings, suppressing $Y$ and the patch. On a box $K$ put
+\[
+ W_Y(h)=\sup_{x\in K,\,c,d\in\CC,\,|u|=1,\,0\le s\le h}
+        |F_{c,u}(s,x)-F_{d,u}(s,x)|.
+\]
+For fixed $Y$ this is $o(h^m)$ for every $m$ by compactness, smooth dependence at each finite order and equality of all jets at crossing. Distinct axes need not agree even at crossing.
+
+\begin{theorem}\label{quiet}
+Let $t_k=2^{-k}$ and prescribe any sequence $g_k>0$.
+\begin{enumerate}
+\item On a residual set of families $\liminf_k W_Y(t_k)/g_k=0$ on each box in the countable cover.
+\item There are families satisfying the simultaneous distinctions of \cite[Section 7.3]{Vacuum} for which $W_Y(t_k)\le g_k$ for every sufficiently large $k$ on each box. The starting index may depend on the box. One can impose the same assertion on derivatives through any prescribed finite order $m_k$ at stage $k$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For each patch, tuples with finitely many nonzero coefficients, all supported above a common positive depth, are dense. Truncate the absolutely summable tail, then cut off near zero depth. Each smooth coefficient vanishes to infinite order there, so the cutoff error tends to zero in each fixed finite norm by Taylor's formula and the product rule. For such a tuple the whole family agrees with the reference on a short collar by depth agreement. For each fixed box and integers $n,N\ge1$, the union over $k\ge N$ in the available time range of $W_Y(t_k)<g_k/n$ is therefore dense. It is open by continuity over compact sets, including the whole label cube by uniform summability. This proves the first part.
+
+For the second, enumerate boxes within each patch by $i=1,2,\ldots$. Start testing box $i$ at $k_i$ so late that the reference optical depth throughout its first window is below $2^{-i}$. Test the distance of each reading from the zero-control reference, for all times in the window and derivatives through $m_k$, against $g_k/2$. Let $D$ consist of tuples with the preceding truncation and positive cutoff property on each patch, satisfying every test strictly. It contains zero. Its closure relative to $\mathcal Y$ is completely metrizable and satisfies all weak tests.
+
+At a point of $D$ consider finitely many directions in finitely many coefficients supported above a positive depth. A small ball in their span stays in $D$. Indeed on each affected patch the old coefficients and all directions share a positive lower cutoff. All but finitely many tests are then identities by the optical bound for large $i$ and by shrinking the time window for the remaining finitely many boxes. The other strict tests persist by continuity.
+
+For precision, the comparison tests (7.4) of \cite{Vacuum} remain open dense in this closure. Start at a point of $D$ in a given relative open set. Truncate the participating labels at a common index $l$ including the tested coordinate $j$ and all active coefficients on those patches. At a comparison with $c_j\ne d_j$ vary the constant and $j$th coefficients on the first patch by $(-d_j Z,Z)/(c_j-d_j)$. The second control stays fixed and the first varies by $Z$. Lemma~7.4 there gives rank directions for the required time jet with strictly positive support cutoff. A finite subcover on the truncated compact comparison domain supplies a finite span. The preceding ball property permits the same submersion and projection argument, with $20+2l$ equations on $19+2l$ comparison parameters. Thus the complement of the bad projection meets the relative open set. Openness on the full cube follows as in that paper.
+
+If a nonzero curvature contraction is needed for the later conformal comparison, use the nonempty witness-open set of \cite[Section 7.3]{Vacuum}. It meets our closure. At zero vary only the constant coefficient in the rank-ten directions of Lemma~7.5 there, taking positive support cutoffs by the same ray choice or smooth cutoff approximation. Full rank persists under approximation. The image contains an open set of electric and magnetic data, hence a nonzero contraction, simultaneously for all labels. Apply Baire in this nonempty relative open set. The triangle inequality gives the claimed ceilings.
+\end{proof}
+
+Thus even maximizing over an entire early interval need not give any universal positive lower envelope. For a proposed positive function bounded away from zero on each compact positive interval use half its infimum on each dyadic shell as $g_k$. This conclusion uses no quantitative inverse estimate.
+
+\section{A sharp test for large differences}\label{bursts}
+For a positive sequence $g$ consider the condition
+\begin{equation}\label{criterion}
+ \text{for every integer }d\ge1\text{ and }N\text{ there is } k\ge N
+                  \text{ with }g_k<2^{-kd}.
+\end{equation}
+It permits very irregular sequences. For $j\ge1$, $0<\delta\le1$, compare every $x\in K$ and every pair $(c,u),(d,v)$ satisfying
+\begin{equation}\label{compare}
+ |c_j-d_j|\ge\delta\quad\text{or}\quad \|U(u)-U(v)\|\ge\delta .
+\end{equation}
+Axes stay fixed along each trajectory. Label differences alone can qualify the pair regardless of the axes.
+
+\begin{theorem}\label{blocks}
+If \eqref{criterion} holds, on a residual subset of $\mathcal Y$ the following statement holds for every box in the fixed countable cover, $j,\delta$ as above, integer $A_*>1$ and factor $B>0$. There are arbitrarily large $k$ such that for every comparison \eqref{compare},
+\begin{equation}\label{many}
+ |F_{c,u}(t_n,x)-F_{d,v}(t_n,x)|>B g_k
+ \quad\text{at all but at most 63 indices } n\in[k,A_* k].
+\end{equation}
+The exceptions may depend on the comparison. If \eqref{criterion} fails, for every family and every fixed matched-axis pair the maximum over that block divided by $g_k$ tends to zero.
+\end{theorem}
+
+The number $63$ is a sufficient constant. The same residual set works for any prescribed countable list of sequences by intersection. One may impose the source's residual comparisons at the same time and restrict to its witness-open set. We make no genericity claim on a quotient by changes of parametrization.
+
+\subsection{Eliminating the continuum of labels}
+Fix a box, coordinate, tolerance and block factor. Write $r=2^{-k}$. We prove a local assertion. In any nonempty open set of coefficient families, there is a finite exponent $b$ such that for every sufficiently large $k$ some family in that open set satisfies \eqref{many} with threshold $r^b$. The family at this stage may depend on $k$. The passage to a single family comes afterwards.
+
+Choose a center in the open set with a positive support cutoff on this patch as in Theorem~\ref{quiet}. There is an integer $a\ge40$ for which sufficiently small changes in the summed $p_a$ norm on that patch remain in the open set. At the selected times the old controls can be omitted even in the presence of the new ones. Use the solution for the new controls alone as the first solution in the depth agreement argument. Its optical depth is at most $Cr$ uniformly, eventually below the old cutoff.
+
+Use the original parallel frame throughout the box. Identify $V$ with $\R^5$ by a fixed orthonormal basis and linearize at zero control, writing $L_{n,x}$ at $t_n$. Define integers
+\begin{equation}\label{parameters}
+ P=A_*(a-2),\qquad N=7P+7,\qquad H=4(N+1),\qquad D=2H,\qquad M=2^{kH}.
+\end{equation}
+Perturb $A,B_j$ by $r^D Z_0,r^D Z_1$, respectively. The $Z_i$ will have norms at most $C r^{-N}$ at level $a$. Uniformly for all grid choices below, the difference of readings divided by $r^D$ is
+\begin{equation}\label{model}
+ R_n(x)\cdot z+O(r^{D-2N}),\qquad
+ \begin{aligned}
+ z&=(U(u)-U(v),\,c_j U(u)-d_j U(v)),\\
+ R_n(x)&=(r^{-D}Q_0(t_n,x)+L_{n,x}Z_0,\,L_{n,x}Z_1).
+ \end{aligned}
+\end{equation}
+This is Lemma~\ref{remainder}. The full reference term matters for different axes. Since $\|U(u)\|=\sqrt{2/3}$, the reverse triangle inequality gives $s=|z|\ge\sqrt{2/3}\,\delta$ in \eqref{compare}. Thus it suffices to test launch and a unit vector in $\R^{10}$. The nonlinear error remains uniform over unused labels.
+
+\subsection{Depth gives a triangular array}
+Take every increasing list of 64 indices from $[k,A_*k]$. For each list, each of its rows $n$ and each of the two fields, include a separate collection of raw input columns. Choose a launch net in $K$ of mesh $r^{P+1}$ and size at most $C r^{-6(P+1)}$. At each net launch $y$ take the five columns of the unscaled right inverse from Theorem~\ref{shape} at $t_n,y$, in the fixed coordinates. Their level-$a$ norms are at most $C r^{-P}$ since $t_n\ge r^{A_*}$. Each column has a separate digit $l\in\{0,\ldots,M-1\}$ and coefficient $-1+2l/M$. Sum all columns with these coefficients to define $Z_0,Z_1$. There are $O(k^{64})$ lists. The triangle inequality gives the promised bound since $k^{64}=O(r^{-1})$. Thus $r^D Z_i$ tend to zero at the required level.
+
+For a fixed test consisting of one list, launch $x$ and unit vector $\nu\in\R^{10}$, choose in each row a pivot digit from that list. Use a closest launch net point and the component with largest absolute coordinate in $\nu$. Each intended unit response differs from its value at the net point by $O(r)$ by the $C^1$ estimate of Lemma~\ref{remainder}. Therefore the coefficient of the variable $2l/M$ in $R_n(x)\cdot\nu$ has absolute value at least $c_0=1/(2\sqrt{10})$ for all large $k$.
+
+A pivot in this row cannot affect any later row of this test. In fact its column starts at depth at least $4d_0(t_n,y)/5$, where the subscript now denotes zero control. By \eqref{depth}, uniformly for these nearby launches, $d_0(t_n,y)/d_0(t_n,x)\to1$, while
+$d_0(t_n/2,x)/d_0(t_n,x)\to1/2$. The optical value is strictly increasing in proper time. Depth agreement followed by differentiation proves the assertion. This reasoning requires no cancellation of the columns belonging to other lists.
+
+\subsection{Counting all tests at once}
+Use a second net on $K\times S^9$ of mesh $r^{D+H+1}$ in the ambient sixteen coordinates. Including the list index gives at most
+\[
+ C k^{64}r^{-16(D+H+1)} < M^{64}
+\]
+tests for large $k$, since $64H>16(D+H+1)+1$. For one test freeze every digit except its 64 pivots. At most one completion has $|R_n(x)\cdot\nu|\le c_0/(2M)$ in all rows. Start from the last row. Changing its pivot by one changes its value by at least $2c_0/M$, more than the interval length. Proceed backwards. Hence at most the fraction $M^{-64}$ of all assignments fails this test. Adding the counts gives one assignment avoiding failure everywhere on the net.
+
+Uniformly in the assignments, $(x,\nu)\mapsto R_n(x)\cdot\nu$ has Lipschitz constant at most $C r^{-D}$ by Lemma~\ref{remainder}, on a slightly larger coordinate box. Approximation on the net costs $O(r^{H+1})$. The error in \eqref{model} divided by $s$ is $O_\delta(r^{D-2N})$, with $D-2N>H$. Their sum is at most $c_0/(4M)$ for large $k$. Apply the test to $\nu=z/s$. For each list at least one actual difference has absolute value greater than
+\[
+ r^D s\, c_0/(4M)> r^{D+H+1}.
+\]
+If there were 64 exceptions, their indices would give a failed list. This proves the local assertion with $b=D+H+1$.
+
+\begin{proof}[Proof of Theorem~\ref{blocks}]
+For fixed $k$ the strict block condition is open. For each of finitely many lists take the minimum over the compact set of comparisons of the maximum of the 64 absolute differences. For each lower cutoff on $k$ the union of these open block conditions over later $k$ is dense by the local assertion and \eqref{criterion} applied at exponent $b+1$, absorbing $B$. Intersect over cutoffs, boxes, coordinates, integer factors and positive rational tolerances. Monotonicity gives the remaining factors and tolerances. The failure of \eqref{criterion} gives $g_k\ge t_k^d$ eventually for some $d$. Now use flatness of $W_Y$.
+\end{proof}
+
+\begin{corollary}\label{density}
+Fix a positive nonincreasing $g$ satisfying \eqref{criterion}. Generically for every covered launch and distinct labels with the same fixed axis, the set of indices where the difference exceeds $g_n$ in absolute value has lower natural density zero and upper natural density one.
+\end{corollary}
+\begin{proof}
+For integer $A_*>1$, use Theorem~\ref{blocks} with $B=1$ on a coordinate where the labels differ. Through $A_* k$ the proportion of successes is at least $1-1/A_*-o(1)$ along these blocks. Apply Theorem~\ref{quiet} with sequence $g_{A_*k}$ to get arbitrarily late blocks without any success, hence a subsequence with proportion at most $1/A_*+o(1)$. Intersect over integer $A_*$.
+\end{proof}
+
+\section{An information threshold on the full cube}\label{noise}
+Observe the record at $t_n$ with known launch $x$, unknown label $c$ and unknown fixed projective axis $U(u)$. Take independent centered Gaussian errors $Z_n$ of positive, nonincreasing standard deviations $\sigma_n$. Only sufficiently late indices are needed on each box. One may pad earlier coordinates with fixed dummy signals.
+
+\begin{theorem}\label{recovery}
+If $\sigma$ satisfies \eqref{criterion}, for a residual set of families there is a Borel decoder of the label and projective axis from the launch and noisy record. One probability-one set of noise sequences works for all launches in the cover and all label-axis pairs. If \eqref{criterion} fails, for every family, launch and fixed axis the laws for any two labels are equivalent. In that case no nonconstant question about the label can be answered exactly almost surely for every label.
+\end{theorem}
+\begin{proof}
+On a compact box recover one coordinate of the label or of the projector at a time. At resolution $1/(j+1)$ use Theorem~\ref{blocks} with this tolerance, $A_*=2$ and $B=2(j+1)$. Take $k\ge63$ in the available range. On the first 64 indices of the block every pair with this coordinate gap has some reading difference exceeding $2(j+1)\sigma_n$, by monotonicity. For a projector coordinate use any label test index in \eqref{compare}.
+
+At this finite stage allow errors bounded by $(j+1)\sigma_n$ in each of those readings. The possible answers at a given tagged observation have diameter at most $1/(j+1)$ since the launch is known. A Borel estimate exists. For example take the minimum possible coordinate, with a default off the feasible set. Sublevel tests on the feasible set are compact projections because the launch box, parameter space and finite error rectangle are compact, and the measurements continuous. The probability of exceeding a bound at this stage is at most $64/(j+1)^2$ by the second moment bound. Borel--Cantelli gives convergence simultaneously for every input with that error sequence. Take Borel limits with defaults and intersect over the countably many coordinates and boxes. The coordinate representation of the parameter is a homeomorphism onto a compact image. Use the first box containing the tagged launch, also for the frame convention in reporting the axis. This proves the assertion. Only second moment bounds were needed in this direction.
+
+In the other direction $\sigma_n\ge t_n^d$ eventually for some $d$. Flatness bounds the matched-axis difference by $t_n^{d+1}$ eventually. Its squared ratio to $\sigma_n$ is summable. The Gaussian product measures are equivalent by the shift criterion \cite{Kakutani,Tides}. Distinct exact answers would require disjoint sets of full probability for equivalent laws.
+\end{proof}
+
+In terms of precision $w_n=\sigma_n^{-2}$ the condition is $\limsup_{n\to\infty}(\log_2 w_n)/n=\infty$. For example $\sigma_n=2^{-n^p}$ passes exactly for $p>1$. One residual set suffices for this whole example, by taking the large-difference tests for rational exponents above one and using monotonicity in $p$. This concerns a completed infinite record. It gives no causal decision time.
+
+\begin{proposition}\label{reverse}
+For every fixed family there exists a positive nonincreasing $\sigma$ smaller eventually than every power of $t_n$ for which all matched-axis label laws are equivalent at each launch.
+\end{proposition}
+\begin{proof}
+Enumerate the boxes and their window maxima $W_i$. Choose strictly increasing indices $N_j$ so that for $n\ge N_j$ and $i\le j$ the windows exist and $W_i(t_n)\le t_n^{j+1}$. Put $\sigma_n=t_n^j$ on $N_j\le n<N_{j+1}$, taking one before the first block. Each fixed box then has normalized differences bounded eventually by $t_n$. Apply the same equivalence argument.
+\end{proof}
+
+Thus the quantifiers on sensitivity and genericity cannot be reversed. The recovery theorem identifies a label in a known marked family. It does not assign a canonical probability law to geometries or assert a rate separating every pair of maximal extensions.
+
+\section{Scope and checks}\label{scope}
+The inputs from \cite{Vacuum} are local. We assume the smooth one-sided passage, admissible chart construction, constraint repair, wave estimates and, for the quiet examples with simultaneous distinctions, the rank and comparison arguments of Section~7. We use the local fundamental solution of \cite{BGP}. The geometry of the shrinking cap, the weighted estimate, the localized packets, the analytic remainder estimate and the realization of the finite grids in the coefficient space are written arguments.
+
+Lean checks the curvature and constraint symbol identities, polarization inverse and scaling, averaging and scalar estimates, and the nonlinear inclusion given the stated bounds. It also checks finite triangular avoidance, transfer from finite designs to the residual conclusion, the count of exceptional indices, the closure argument under perturbation hypotheses, and the Gaussian decoding and equivalence reductions. These checks do not formalize Lorentzian evolution or prove the analytic hypotheses. The finite arithmetic script is a regression test. Neither verification establishes priority or supplies a physical model of detector noise.
+
+\begin{thebibliography}{99}
+\bibitem{BGP} C.~B\"ar, N.~Ginoux and F.~Pf\"affle, \href{https://arxiv.org/pdf/0806.1036#page=63}{Wave Equations on Lorentzian Manifolds and Quantization}, ESI Lectures in Mathematics and Physics, European Mathematical Society, 2007.
+\bibitem{Kakutani} S.~Kakutani, \href{https://doi.org/10.2307/1969123}{On equivalence of infinite product measures}, Ann. of Math. \textbf{49} (1948), 214--224.
+\bibitem{Vacuum} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf}{Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum}, 30 December 2026, released 31 December 2026.
+\bibitem{Tides} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/1e63ab5d20e6a04aab13cd7979044e40fe2cf97c/tidal-information/Tides.pdf}{Which vacuum futures can tidal readings distinguish?}, preprint, 1 January 2027.
+\bibitem{Horizon} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/5c03147785ba91843717d1b17c0bfd724030e84c/crossing-information/Horizon.pdf}{Tidal records at a Cauchy horizon and two notions of Gaussian recovery}, preprint, 1 January 2027.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,318 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=25mm,bottom=24mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Joint local dimensions in the phase space of late Newtonian explosions}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ML}{\operatorname{MLR}}
+\newcommand{\CC}{\mathcal C}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[The late phase-space spectrum]{Joint local dimensions in the phase space of late Newtonian explosions}
+\author{Dev Pratap Singh}
+\date{1 January 2027}
+\subjclass[2020]{Primary 28A80, 70F10. Secondary 03D32, 37N05}
+\keywords{Newtonian gravity, local dimensions, Hausdorff dimension, packing dimension, Martin-L\"of randomness}
+\begin{document}
+\begin{abstract}
+Condition a Gaussian Newtonian launch on a finite explosion after a time cutoff and let the cutoff tend to infinity. Under a programmable-delay hypothesis, a normalized first integral of the limiting launch law exhibits every lower and upper local dimension pair $0\le a\le b\le1$. We lift each prescribed pair to the full phase space of dimension $D$. In every open subinterval of the normalized range, the joint level set has Hausdorff dimension $D-1+a$ and packing dimension $D-1+b$. These are also the two local exponents of both the limiting law and its singular continuous part on the set. The equalities persist for forward complete launches passing randomness tests for both the Gaussian and limiting laws. A test on transverse sections handles individual parameter choices of probability zero.
+\end{abstract}
+\maketitle
+
+\section{The question in launch coordinates}\label{intro}
+
+Six bodies moving in space have 36 initial position and velocity coordinates. In any open interval of the normalized range, take all conserved values where the projected law has lower local dimension zero and upper local dimension one. Among launches over these values require both phase laws to have lower local dimension 35 and upper local dimension 36. Under the delay hypothesis this joint set has Hausdorff dimension 35 and packing dimension 36. The conserved value varies here. A single regular fiber would have packing dimension at most 35. We may also require forward complete motion.
+
+Let $n\ge6$ and $d=2$ or $3$. Fix computable positive masses $m_i$ with sum one, let $D=2nd$ and $h=D-1$, and take standard Gaussian probability $\gamma$ in the laboratory coordinates $z=(q,v)\in\R^D$. Use gravitational constant one, with ordinary equations
+\[
+ q_i''=\sum_{j\ne i}m_j(q_j-q_i)/|q_j-q_i|^3 .
+\]
+Let $T$ be the forward lifetime, stopping at the first singularity, and put $T=0$ at initial collisions. Under $\gamma$ the finite ends are almost surely diameter explosions by collision nullity and von Zeipel's theorem \cite{FK,McG}. Write
+\begin{equation}\label{nu}
+ p_j=\gamma\{j<T<\infty\},\qquad
+ \nu_j=p_j^{-1}\mathbf{1}_{\{j<T<\infty\}}\gamma,\qquad
+ \nu=\lim_{j\to\infty}\nu_j
+\end{equation}
+with weak convergence. The input in Section~\ref{input} ensures existence and $p_j>0$. Denote by $\nu_s$ the singular continuous part relative to $D$-dimensional volume.
+
+With $Q_0,V_0$ the center of mass and its velocity, put
+\[
+ H_c=\tfrac12\sum_i m_i|v_i-V_0|^2-\sum_{i<j}\frac{m_i m_j}{|q_i-q_j|},
+ \qquad J_c=\sum_i m_i(q_i-Q_0)\wedge(v_i-V_0).
+\]
+Use the Euclidean exterior norm. With the fixed rational constants of the delay hypothesis let
+\[
+ X=(H_c|J_c|^2-z_0)/z_1,\qquad z_1>0,\qquad
+ \rho=(X_*\nu)|_{(0,1)} .
+\]
+Set $X=0$ on initial collisions. A regular point here means an initially collision-free point with $dX\ne0$.
+
+For a finite Borel measure $\mu$ and a point of its support, $L_\mu$ denotes the pair of lower and upper limits of $\log\mu(B_r)/\log r$ as $r\downarrow0$ with the ball centered there. All logarithms are binary. We use literal limits at the point. Replacing Euclidean distance by the maximum norm leaves both exponents unchanged.
+
+\begin{theorem}[The joint phase spectrum]\label{main}
+Assume the programmable-delay hypothesis in Section~\ref{input}. For every nonempty open interval $J\subset(0,1)$ and all real $0\le a\le b\le1$, take the set $E$ of regular points $z$ with $X(z)\in J$ satisfying
+\begin{equation}\label{pairs}
+ L_\rho(X(z))=(a,b),\qquad
+ L_\nu(z)=L_{\nu_s}(z)=(h+a,h+b).
+\end{equation}
+Each exponent is required at a point of the corresponding support. Then
+\[
+ \dim_H E=h+a,\qquad \dim_P E=h+b .
+\]
+Both equalities persist on requiring in addition that $T=\infty$, that $z$ is random for $\gamma$ relative to $B$, and that $z$ is random for $\nu$ relative to $B''$. Here $B$ is the ordinary halting problem and a prime denotes the Turing jump.
+\end{theorem}
+
+The earlier scalar paper \cite[Theorem 3]{Atoms} gives the one-dimensional level sets. Its Corollary 9 lifts a distribution of dimension pairs. This does not settle the present question. A chosen pair can have zero probability in that distribution. We show that at suitably random scalar values even such a choice admits a set of transverse coordinates of positive volume.
+
+Barral \cite[Theorem 1.3]{Barral} proved sharp joint spectrum formulas for constructed measures. The issue here is the prescribed launch law and its projection under the same first integral. We cover the entire band above $h$ in \eqref{pairs}, including its boundary. We make no exclusion claim for other local exponents below $h$.
+
+\section{The inputs and the oracle level}\label{input}
+
+An oracle supplies answers to membership queries. A point is random for a computable probability relative to an oracle if it avoids the intersection of every uniformly effectively open sequence with masses bounded by $2^{-k}$ at level $k$, using that oracle. We use Martin-L\"of randomness throughout, with fair-coin measure $\lambda$ for binary streams unless otherwise indicated. Write $\pi$ for the binary map to $[0,1]$. We discard both expansions of dyadics where necessary.
+
+\subsection{The hypothesis}
+Use the hypothesis of \cite[Section 3]{Late}, drawn from \cite[Proposition 14.1 and Section 15.3]{IV}. For every increasing uniformly effectively closed sequence $K_i$ of binary sets, specified without an oracle, put $e(\omega)=\min\{i:\omega\in K_i\}$ with the empty minimum infinite. The same normalization $X$ must work for all sequences. For each sequence there are a compact set $L$ of initially collision-free launches and positive constants $b_0,c_0$ such that for every Borel set of nondyadic inputs with finite $e$, the probability of launches in $L$ with input in that set and
+\[
+ b_0 e(\omega)\le T<\infty
+\]
+is at least $c_0$ times the fair input mass. The input is the binary expansion of $X$. We do not independently verify the orbit construction behind this hypothesis.
+
+Here are the consequences from \cite[Proposition 2, Section 2.1 and Lemma 3]{Late} used below. The number $\beta=\gamma(T<\infty)$ is left-c.e.\ and random relative to $B$. Thus $B\oplus\beta$ computes $B'$ and conversely \cite{KS}. The law \eqref{nu} exists and gives full mass to forward complete motions. For every Gaussian test $(G_i)$ relative to $B$ one has
+\begin{equation}\label{testsum}
+ \int\sum_i\mathbf{1}_{G_i}\,d\nu<\infty
+\end{equation}
+by the integral bound in the proof of that proposition. Also $w^{-1}\nu$, for $w$ the positive Gaussian density, is invariant under time translation on regular flow domains.
+
+In particular $\nu$ has no atoms. Initial collisions have zero mass. A short collision-free orbit through any other launch would carry infinitely many distinct equal atoms of the locally finite unweighted law if the launch were an atom. The vector field cannot vanish, since even at zero velocities the strictly positive potential magnitude has nonzero radial derivative by homogeneity.
+
+\subsection{Computing the limiting law}
+
+\begin{proposition}\label{jumps}
+Both $\nu$ and $\rho$ are computable in $B''$. Neither is computable in $B'$. In fact the masses for $\rho$ of closed dyadic intervals strictly inside $(0,1)$ are not uniformly upper semicomputable in $B'$.
+\end{proposition}
+
+\begin{proof}
+The sets $D_j=\{T\le j\}$ are uniformly effectively closed without an oracle by the local ordinary flow argument \cite[Lemma 2.6]{IV}. For a rational closed box $H$ the Gaussian masses of $H\cap D_j$ are therefore computable in $B$. Their increasing limit is computable in $B'$. Subtracting the stage mass and dividing by $p_j$ gives $\nu_j(H)$ in $B'$. The boundary is $\nu$-null by \eqref{testsum}, since rational faces are effectively Gaussian null. Hence these numbers converge to $\nu(H)$. In $B''$ one may search for a stage beyond which no pair of terms differs by more than the requested tolerance, using that a strict violation is semidecidable in $B'$. Finite unions of closed rational boxes inside an open set give lower approximations to its mass, and the total mass is known.
+
+The map $X$ is computable on a full-measure open domain. Its rational levels there are effectively Gaussian null on compact rational boxes. Indeed $X$ is nonconstant analytic on the connected collision-free region, as is seen by varying the velocity scale with nonzero centered angular momentum. Compact effectively closed null sets are covered by tests using open covers of arbitrarily small mass. Thus the pushforward, including its restriction to $(0,1)$, is computable in $B''$. The same boundary argument applies to chart boxes cut out by rational intervals in $X$ and in the other coordinates.
+
+For sharpness, take a positive effectively closed class of $B$-random streams relative to $B$ by removing a level of a universal test. Its mass in each prefix cylinder is computable in $B'$. Start in an interior dyadic interval meeting that class in positive mass. At step $i$ search for a proper descendant still of positive class mass whose closed interval has $\rho$-mass less than $2^{-i}$. The number of positive descendants at depth $l$ tends to infinity, whereas at most $2^{i+1}\rho((0,1))$ closed intervals there can violate the bound. The proposed upper semicomputability would make the search effective in $B'$. The resulting $B'$-computable real is $B$-random and is not an atom, contrary to \cite[Theorem 2]{Atoms}. Finally a $B'$ name for $\nu$ would compute the pushforward in $B'$ and give the forbidden upper approximations.
+\end{proof}
+
+Here a left-c.e.\ real is a limit of increasing computable rational stages, relative to the indicated oracle. The proposition separates these two levels of the jump hierarchy. It does not assert that the measure computes $B''$. Every $\nu$-random launch relative to $B''$ is forward complete, since the effectively closed sets $D_j$ are $\nu$-null. It is also Gaussian-random relative to $B$. Indeed the open superlevel sets of the sum in \eqref{testsum} at heights $2^k$ form a $\nu$-test after a fixed index shift, by Markov's inequality.
+
+\section{A scalar witness for each pair}\label{tapes}
+
+We record the strengthening of the construction in \cite[Sections 4 and 5]{Atoms} that is needed for transverse sections. Fix $(a,b)$ in the triangle $0\le a\le b\le1$ and choose a word $w_0$ whose closed binary interval lies in $J$. The same program and auxiliary measure below can be used for every pair at this choice of $w_0$.
+
+\subsection{One more level of randomness}
+Choose a control tape $C$ fair-coin random relative to $B''$ from which a fixed decoder using $B''$ recovers a binary name of $(a,b)$. It matters that $C$ is random at this level. For clarity we recall a version of Ku\v{c}era coding \cite{Nies}. Let $R$ be an effectively closed class relative to $B''$ of measure at least $1/2$ all of whose members are fair-coin random relative to $B''$. Only the selected member needs to decode the given pair. At a prefix with class mass at least $2^{-k}$ take $l=k+2$. At least two length-$l$ descendants have class mass at least $2^{-2l}$, since otherwise the mass is at most
+\[
+ 2^{-l}+2^l2^{-2l}<2^{-k}.
+\]
+Choose the first or last such descendant to encode one bit, then replace $k$ by $2l$. Start with the empty prefix and $k=1$. The nested choices determine a path in $R$. For decoding, decreasing clopen approximations give a decreasing list of candidates at each finite level. The eventual first candidate can never have been the last, because the eventual last is always present. The symmetric statement holds at the other end. Thus a decoder seeing the chosen descendant waits for it to appear at one end of the list and reads the bit correctly. Interleave two binary expansions, using all ones for one.
+
+The decoder outputs rational pairs within $2^{-i}$ of the pair at precision $i$ in maximum norm. Sorting the coordinates preserves this bound. A procedure with $B'$ and $C$ alone can give a convergent sequence without a rate. At stage $j$ simulate with the finite-stage approximation to $B''$ for $j$ steps. Use the last available member of the longest initial list in which all distances between entries $i,l$ are at most $2^{-i}+2^{-l}$, with default $(0,0)$. Each fixed correct computation eventually stabilizes and each fixed initial list is eventually included. Once the $i$th correct value is included, the selected pair is within $3\cdot2^{-i}$ of the target.
+
+\subsection{Free and frozen positions}
+We use a predictable rule, meaning that each digit's role is determined by earlier digits. After the prescribed word, read successively from a control tape $C$, a frozen tape $F$ and a free tape $U$ as follows. Label the first two positions free. On each block $(N_j,N_{j+1}]$ with $N_j=2^{j^2}$ and $j\ge1$ use the first three positions for one digit each of $C,F,U$ in that order. Run the sequential approximation procedure from its start, simulating $B'$ via $B\oplus F$. Charge every reduction step to a budget of $j$ steps, stopping before an unavailable digit would be required. Take the last completed pair, with the same default. Let $r_j$ be its first coordinate on even blocks and its second coordinate on odd blocks. At the $i$th remaining position use $U$ if
+\[
+ \lfloor ir_j\rfloor-\lfloor(i-1)r_j\rfloor=1,
+\]
+and $F$ otherwise. The rule is total on arbitrary input and never branches on a free digit. With $F=\beta$ and the chosen $C$, each fixed finite computation eventually fits in the budget. The two subsequences of rates therefore tend to $a$ and $b$.
+
+With three independent fair tapes the output after the fixed word is fair, since the preimage of any prefix is a product of three prefix cylinders with lengths adding to that prefix length. Take the $B$-effectively open event $O$ that a fair binary sequence starts with $w_0$ and the recovered frozen real is below $\beta$. The guaranteed slots make recovery total. Let $\zeta$ be the probability on the scalar interval obtained with the prefix fixed, $F=\beta$ and the other tapes fair. As in \cite[Section 4]{Atoms}, $\zeta$ is the normalized projection of the derivative measure $\sigma_O$ from \cite[Lemma 3]{Late}. Indeed, a prefix extending $w_0$ with $u$ nonfrozen positions after $w_0$ and frozen subword $\eta$ gives the fair mass
+\begin{equation}\label{derivative}
+ 2^{-|w_0|-u}|I_\eta\cap[0,\beta)|
+\end{equation}
+for its intersection with $O$. Here $I_\eta$ is the corresponding dyadic interval. The error-ratio derivative with respect to $\beta$ replaces the length by one for prefixes of $\beta$ and zero otherwise. We use the derivative theorem \cite{BLP,Miller} in the form of \cite[Section 2]{Late}. In particular $\rho\ge c\zeta$ for some $c>0$.
+
+Let $N$ be the compact image of sequences with prefix $w_0$ and recovered frozen tape $\beta$. Its Lebesgue measure is zero by the fair-tape calculation, and it contains no dyadics since $\beta$ is not eventually constant. It is effectively compact in $B'$ by imposing successively more frozen digits. Each finite restriction is decided at a bounded depth from the forced slots. The law $\zeta$ is computable in $B'$ from its cylinder masses.
+
+Now fix the chosen $C$ as well. Let $\xi$ be the scalar probability with only $U$ fair. It has no atoms. For $n\ge |w_0|$, let $f_n,t_n$ count respectively free and control positions among the first $n-|w_0|$ positions after the word. These counts are deterministic on this fiber. Write $I_n(x)$ for the depth-$n$ half-open dyadic interval containing $x$. Then
+\begin{equation}\label{counts}
+ \xi(I_n(x))=2^{-f_n},\qquad
+ \zeta(I_n(x))=2^{-f_n-t_n}
+\end{equation}
+at every compatible point. The number $t_n$ is $O(\log(n+2))$. At distance $l\ge3$ into block $j$ the number of new free digits is $1+\lfloor(l-3)r_j\rfloor$, differing from $lr_j$ by at most three. Hence
+\begin{equation}\label{frequencies}
+ \liminf_n f_n/n=a,\qquad \limsup_n f_n/n=b .
+\end{equation}
+At each endpoint the preceding blocks have negligible relative length. At intermediate positions the frequency is a convex combination of the preceding endpoint frequency and the current target up to an error tending to zero.
+
+\begin{lemma}\label{tworandom}
+For $\xi$-almost every $x$, one has $L_\rho(x)=(a,b)$, and $x$ is both Lebesgue-random relative to $B$ and $\zeta$-random relative to $B''$.
+\end{lemma}
+
+\begin{proof}
+Almost every $U$ is random relative to $B''\oplus C$. By van Lambalgen's theorem \cite{VL}, $(C,U)$ is jointly random relative to $B''$. With the frozen tape fixed, routing is computable in $B'$ and has output law $\zeta$. Pulling back tests gives the second randomness statement. Separately $\beta$ is $B$-random and $B\oplus\beta$ computes no more than $B'$. The three tapes are therefore jointly random relative to $B$. Fair routing and prepending the fixed word preserve this randomness, the latter by shifting test indices.
+
+For the exponents, the union of cells whose three-cell enlargement has $\rho$-mass above $n^2$ times their $\xi$-mass has $\xi$-mass at most $3\rho((0,1))/n^2$. By Borel--Cantelli, \eqref{counts} and $\rho\ge c\zeta$,
+\[
+ c2^{-f_n-t_n}\le\rho(B_{2^{-n}}(x))\le n^2 2^{-f_n}
+\]
+eventually almost surely under $\xi$. Use \eqref{frequencies} and squeeze between consecutive dyadic radii.
+\end{proof}
+
+\section{A test on the transverse sections}\label{sec}
+
+\subsection{A compact lifted measure}
+We recall the measure retained before projection in \cite[Corollary 9]{Atoms}. It is important to use the actual oracle-free closed exhaustion $K_i$ of $O$ supplied by \cite[Lemma 3]{Late}. There one lists proposed halting records for the cylinder enumeration of $O$, requiring finite witnesses for positive answers to queries to $B$. False negative answers have finite counterexamples, so the valid contributions are uniformly effectively closed without an oracle. Set $E_j=O\setminus K_{j^2}$, omitting dyadic expansions. Then
+\[
+ p_j^{-1}\pi_*(\lambda|_{E_j})\longrightarrow 2^{-|w_0|}\zeta
+\]
+weakly by the error-ratio comparison on cylinders. On $E_j$ the index exceeds $j^2$, so the delay exceeds $j$ for large $j$. Restrict $\nu_j$ to $L\cap X^{-1}(\pi(E_j))$. Along a subsequence these restrictions converge weakly to a measure $\theta$ with
+\begin{equation}\label{lift}
+ \theta\le\nu,\qquad \theta(L^c)=0,\qquad X_*\theta\ge c_1\zeta
+\end{equation}
+for a fixed $c_1>0$, by the uniform delay bound and continuity of $X$ on $L$.
+
+Take closed rational rectangular boxes $Q\subset\operatorname{int} Q^+$ off collisions on which one partial derivative of $X$ is bounded away from zero on $Q^+$. Write $\psi=(X,y)$, retaining all $h$ other coordinates in $y$. This is bi-Lipschitz on $Q^+$. Indeed if $s$ denotes the omitted coordinate, the mean value theorem in $s$ gives
+\[
+ m|s-s'|\le |X(s,y)-X(s',y')|+M|y-y'|
+\]
+for some $m>0$ and finite $M$, since the intermediate point is in the rectangle. In these coordinates
+\begin{equation}\label{product}
+ \theta_Q=\psi_*(\theta|_Q)\le C_Q\,\zeta\otimes dy .
+\end{equation}
+For the finite-stage restrictions, drop the lifetime condition and keep $X\in\pi(E_j)$. The original density in the chart is bounded and the scalar factor is Lebesgue measure on $\pi(E_j)$ divided by $p_j$. Test with continuous functions supported compactly in the interior chart of $Q^+$, integrate in $y$ first and pass to the limit. This gives \eqref{product} after restricting to $Q$. The critical locus is $\nu$-null by \eqref{testsum} and analyticity. A countable chart cover gives $X_*\theta\ll\zeta$.
+
+We do not try to compute $\theta$ or the singular part of $\nu$. We test the measure
+\begin{equation}\label{tested}
+ m_Q=\psi_*(\nu|_{Q\cap X^{-1}N}).
+\end{equation}
+Then $\theta_Q\le m_Q$ since $\zeta(N)=1$. The phase restriction in \eqref{tested} is dominated by $\nu_s$. It is carried by a volume-null set by the chart and has no atoms. Its mass on the preimage of a closed rational product cube is upper semicomputable in $B''$. Impose the first $k$ frozen digits as a finite union of closed scalar intervals. These give decreasing compact approximations to $N$. The corresponding masses are computable in $B''$ by Proposition~\ref{jumps}, so their infimum has the required one-sided approximation.
+
+\subsection{Localizing the scalar variable}
+At a Lebesgue-random $x$ relative to $B$, every initially collision-free preimage of $x$ is regular for $X$. Indeed the critical subset of each closed rational box off collisions is effectively compact, since the derivatives are computable there. Its image is effectively compact and Lebesgue null by Sard's theorem. A countable collection of such boxes suffices.
+
+For each such $x$ in the support of $\zeta$, the fiber in $L$ is nonempty by \eqref{lift} and compactness. Cover it by the interiors of finitely many boxes $Q_1,\ldots,Q_M$ as above, allowing a separate omitted coordinate in each. By compactness of the remainder of $L$, some dyadic interval $I$ containing $x$ satisfies
+\[
+ L\cap X^{-1}(I)\subset\bigcup_{l=1}^M Q_l.
+\]
+We may require the same for its closure. Take a bounded half-open transverse cube $Y=[-2^k,2^k)^h$ with $k\ge0$ large enough for all retained coordinates in the boxes. Fix positive rationals $c\le c_1$ and $C\ge\max_l C_{Q_l}$. The finite data need only exist. All such choices belong to a countable list.
+
+\begin{lemma}[Positive sections]\label{section}
+Suppose that $x\in I$ also passes the $\zeta$-randomness tests relative to $B''$. Then for some $l,m$ there is a positive-volume set of $y\in Y$ with $(x,y)\in\psi_l(Q_l)$ and, for every $n\ge1$,
+\begin{equation}\label{good}
+ m_{Q_l}\big(\overline{I_n(x)\times Y_n(y)}\big)
+ \ge 2^{-m}\zeta(I_n(x))2^{-hn}.
+\end{equation}
+Here $Y_n(y)$ is the half-open aligned dyadic cube of side $2^{-n}$ containing $y$.
+\end{lemma}
+
+\begin{proof}
+In chart $l$ mark every product cell $A=I_n'\times Y_n'$ in $[0,1)\times Y$ at depth $n\ge1$ for which
+\[
+ m_{Q_l}(\overline A)<2^{-m}\zeta(I_n')|Y_n'|.
+\]
+Use the binary cylinders in the first coordinate, with endpoints ignored. The strict comparison is semidecidable in $B''$ by \eqref{tested}. Let $D_{l,m}$ be the union of the marked half-open cells. The maximal marked cells are disjoint because the grids are aligned through all depths. Using $\theta_{Q_l}\le m_{Q_l}$ and summing over these cells gives
+\[
+ \theta_{Q_l}(D_{l,m})\le2^{-m}|Y|.
+\]
+Closure is used for the comparison, not for disjointness.
+
+Write $g_{l,m}(t)$ for the volume in $Y$ outside the section of $D_{l,m}$ at $t$. Fix $0<\delta<c/(2C)$ rational. The set
+\[
+ A_m=\{t\in I:\sum_{l=1}^M g_{l,m}(t)<\delta\}
+\]
+is effectively open in the scalar digits relative to $B''$. Indeed finite unions of marked sections give lower approximations to the removed volume. Using the finite cover, \eqref{lift} and \eqref{product} yields
+\begin{equation}\label{test}
+ c\zeta(A_m)\le\theta(X^{-1}A_m)
+ \le M2^{-m}|Y|+C\int_{A_m}\sum_l g_{l,m}(t)\,d\zeta(t).
+\end{equation}
+All scalar endpoint ambiguities are null for $X_*\theta$. Thus $\zeta(A_m)\le 2M|Y|2^{-m}/c$, a test after an index shift. Its enumeration uses the finite parameters but no name for $L$ or $\theta$. Randomness gives a level $m$ with $x\notin A_m$, and therefore a chart with a positive-volume unmarked section. Each of its points satisfies \eqref{good}. As $\zeta(I_n(x))>0$, every such point lies in the compact chart image. Otherwise sufficiently small closed cells would have zero $m_{Q_l}$-mass.
+\end{proof}
+
+\section{Returning to the launch}\label{return}
+
+\begin{lemma}[Randomness of the lift]\label{random}
+For each scalar $x$ as in Lemma~\ref{section}, almost every $y$ in the positive section there lifts to a forward complete launch random for $\nu$ relative to $B''$ and for $\gamma$ relative to $B$.
+\end{lemma}
+
+\begin{proof}
+For almost every $y\in Y$, $(x,y)$ is random relative to $B''$ for $\zeta$ times normalized volume. Indeed the scalar tape with fixed frozen digits is obtained from its control and free tapes by a $B'$-computable bijection onto its coded support with inverse computable in $B'$ there. The recovered tapes can be read on all binary inputs using the guaranteed slots. A test of the recovered tapes pulls back to a test in the scalar digits. Thus the recovered tapes are jointly random. Adjoin a transverse tape random relative to their join and $B''$ and use van Lambalgen's theorem. A dyadic affine rescaling produces uniform transverse coordinates. We use prefix codes for the half-open cells, omitting pairs with dyadic coordinates, a null set.
+
+Fix the chart $Q=Q_l$ and level $m$ in \eqref{good}. For any $\nu$-test $(U_i)$ relative to $B''$ enumerate the product cells $A=I_n'\times Y_n'$ satisfying both
+\begin{equation}\label{pull}
+ Q\cap\psi^{-1}(\overline A)\subset U_i,\qquad
+ \nu(Q\cap\psi^{-1}(\overline A))>2^{-m-1}\zeta(I_n')|Y_n'|.
+\end{equation}
+The first condition is semidecidable by effective compactness, the second by Proposition~\ref{jumps}. The second uses the full measure. Every pair satisfying \eqref{good} whose lift lies in $U_i$ is covered. Indeed the compact preimages shrink to the lift by the inverse Lipschitz bound, and \eqref{good} gives strict slack in \eqref{pull}. Maximal cells have disjoint half-open preimages. The closed preimages have the same $\nu$-masses by the rational face and level nullities. The normalized product probability of the enumerated union is therefore at most $2^{m+1}\nu(U_i)/|Y|$. The union is effectively open in binary codes. After a fixed shift this gives a test for the pair. Consequently its lift passes the original test. The last paragraph of Section~\ref{input} gives the other two assertions.
+\end{proof}
+
+\subsection{A single witness of positive mass}
+Apply Lemmas~\ref{tworandom}--\ref{random} with the selected $C$. There is one choice of the finite data, one chart and one $m$ for which a positive measure set of pairs satisfies all these conditions under
+\[
+ \kappa=\xi\otimes (dy|_Y).
+\]
+Indeed for $\xi$-almost every scalar, at least one section has positive volume. The choices are countable, and the sets of pairs are Borel by the countably many inequalities and tests, so the assertion follows by Fubini. We restrict $x$ to the full $\xi$-measure carrier with the chosen control and frozen tapes so that \eqref{counts} holds at every retained scalar. Write $Q,Q^+,\psi$ for this chart. Let $z=\psi^{-1}(x,y)$ on the good set.
+
+A fixed large $R$ makes the phase ball of radius $R2^{-n}$ about $z$ contain the preimage in $Q$ of the closed product cell at $(x,y)$. Hence by \eqref{good} and \eqref{counts},
+\begin{equation}\label{lower}
+ \nu_s(B_{R2^{-n}}(z))\ge 2^{-m-f_n-t_n-hn}
+\end{equation}
+for all sufficiently large $n$.
+
+For the other inequality use the full measure $m^+=\psi_*(\nu|_{Q^+})$. At depth $n$, enlarge each half-open cube $A$ by all its immediate neighbors to obtain $A^*$. Each mass is counted at most $3^D$ times. The union of cells with $m^+(A^*)>n^2\kappa(A)$ has $\kappa$-mass at most $3^D/n^2$. By Borel--Cantelli the reverse weak inequality holds eventually at almost every sampled pair. Choose $r_0>0$ small and fixed. Compact containment in the larger box and the forward Lipschitz bound ensure that the phase ball of radius $r_0 2^{-n}$ lies there and maps into the enlarged cell for all large $n$. Therefore
+\begin{equation}\label{upper}
+ \nu(B_{r_0 2^{-n}}(z))\le n^2 2^{-f_n-hn}
+\end{equation}
+eventually for $\kappa$-almost every good pair. Intersect the set of pairs with this full-measure event. In what follows good pairs refer to the resulting positive-measure set.
+
+Together with $\nu_s\le\nu$, equations \eqref{lower} and \eqref{upper} yield both phase pairs in \eqref{pairs}. In detail let $H(t)$ be the negative logarithm of either ball mass at radius $2^{-t}$. Take $s\ge0$ with $2^s\ge R$ and $2^{-s}\le r_0$. Then
+\[
+ H(n-s)\le hn+f_n+t_n+m,\qquad H(n+s)\ge hn+f_n-2\log n .
+\]
+Monotonicity brackets every $H(t)$ using $n=\lfloor t-s\rfloor$ for its lower bound and $n=\lceil t+s\rceil$ for its upper bound. Divide by $t$ and use \eqref{frequencies}. Taking $t=n-s$ along the lower-frequency subsequence and $t=n+s$ along the upper one gives the reverse bounds.
+
+\subsection{The dimensions of the whole set}
+In the product coordinates every cell of depth $n$ has $\kappa$-mass at most $2^{-f_n-hn}$ once $n\ge|w_0|$. A set of diameter less than $2^{-n}$ meets at most $3^D$ such cells. For any $s<h+a$ with $s>0$, the resulting bound is at most $2^{-(n+1)s}$ for all large $n$. The mass distribution principle gives Hausdorff dimension at least $h+a$ for any positive-$\kappa$-measure subset of good pairs. For packing dimension use the countable-cover characterization by upper box dimensions \cite{Tricot}. One member of any countable cover has positive $\kappa$ outer measure, and thus requires at least a constant times $2^{f_n+hn}$ cubes at depth $n$. Its upper box dimension is at least $h+b$. The bi-Lipschitz chart preserves both lower bounds.
+
+For the upper bounds use just the full measure $\nu$. A point of lower local dimension $h+a$ has mass at least $2^{-n(h+a+\epsilon)}$ in its ball of radius $2^{-n}$ at infinitely many depths. At each depth at most $3^D2^{n(h+a+\epsilon)}$ cells can have this much mass in their enlarged cells. Summing the covering costs at any larger exponent gives the Hausdorff bound by letting $\epsilon$ tend to zero. With exponent $h+b+\epsilon$ the mass inequality holds at all sufficiently late depths. Group points by the starting depth, and by bounded boxes if necessary, to obtain the packing upper bound. This proves Theorem~\ref{main}.
+
+\section{The description lengths at a witness}\label{complexity}
+
+For $z\in\R^D$ let $K_l^A(z)$ be prefix-free complexity relative to $A$ of the signed integer indices of its half-open dyadic cube of depth $l$, with $l$ included. A fixed encoding is understood.
+
+\begin{corollary}\label{complex}
+Both dimensions in Theorem~\ref{main} are unchanged if one further requires the pair of lower and upper limits of $K_l^A(z)/l$ to be $(h+a,h+b)$ for each of $A=B'$ and $A=B''$, and $(D,D)$ for $A=B$.
+\end{corollary}
+
+\begin{proof}
+On the positive product witness, $B'$ computes the frozen tape. A description of the precision, the initial control digits, the free digits used and the transverse cube index suffices to specify the product cell. The control count is determined by the precision and is $O(\log(l+2))$. After reading these digits the decoder knows the roles and hence the free count. The transverse coordinates lie in a fixed bounded box. The cost for both higher oracles is at most $f_l+hl+O(\log(l+2))$. For the lower bound, the product cell mass is at most $2^{-f_l-hl}$. Kraft's inequality on shortest programs for these cells shows that points with some saving greater than $k$ from $f_l+hl$ have $\kappa$-mass at most $2^{-k}$ when only $l\ge|w_0|$ is tested. This applies separately to each fixed oracle, so the reverse inequality up to a point-dependent constant holds almost everywhere.
+
+The chart changes description length by at most a constant at the same depth. In the forward direction use the computable map and a uniform Lipschitz bound on $Q^+$ to list a bounded number of possible product cells. For the inverse direction enumerate rational points in $Q^+$ until the image of one lies at distance less than $2^{-l}$ from the given product cell. Such a point exists by continuity and the presence of the lift in $Q$. The inverse Lipschitz bound now gives a list of bounded size containing the actual phase cell. Fixed chart data and a fixed number of extra bits choose from either list.
+
+For the base oracle, Gaussian randomness gives the lower estimate $Dl-O_z(1)$ by the corresponding Kraft test using interiors of cubes and the bounded Gaussian density. A random point avoids all dyadic faces. The direct description costs $Dl+O_z(\log(l+2))$. Restricting the witness by these full-measure conditions preserves both lower bounds.
+\end{proof}
+
+\section{Verification and scope}\label{scope}
+The accompanying Lean files prove the geometric dimension implication from a positive chart witness, with the real logarithmic radius ranging continuously to infinity. The digit lemma applies with formal block $k$ corresponding to $j=k+2$ and boundary $|w_0|+N_{k+2}$, leaving the initial digits in the cumulative count. The files include the shifted scale estimates, the Hausdorff bounds, the countable-cover formula for the packing bounds, the section inequalities, the transfer of test budgets and the binary decoding construction. A separate line-supported example in dimension two realizes the formal assumptions with both dimensions equal to one. The equivalence of the packing convention with packing dimension is used on paper. The formal development does not verify the gravitational input. Effective presentations, the application of randomness theory, the construction of the chart witness from the dynamical input and the complexity corollary are written proofs.
+
+The result addresses the joint level sets specified in \eqref{pairs}. It does not establish the sharp lower endpoint of the full phase law without prescribing a scalar level. It also leaves open whether one can replace the programmable-delay hypothesis by scalar randomness of the finite-lifetime mass alone.
+
+\begin{thebibliography}{99}
+\bibitem{BLP} G.~Barmpalias and A.~Lewis-Pye, \href{https://doi.org/10.1016/j.jcss.2017.06.002}{Differences of halting probabilities}, J. Comput. System Sci. \textbf{89} (2017), 349--360.
+\bibitem{Barral} J.~Barral, \href{https://doi.org/10.24033/asens.2274}{Inverse problems in multifractal analysis of measures}, Ann. Sci. \'Ec. Norm. Sup\'er. \textbf{48} (2015), 1457--1510.
+\bibitem{FK} S.~Fleischer and A.~Knauf, \href{https://arxiv.org/abs/1802.08564}{Improbability of collisions in $n$-body systems}, arXiv:1802.08564 (2018).
+\bibitem{KS} A.~Ku\v{c}era and T.~A. Slaman, \href{https://doi.org/10.1137/S0097539799357441}{Randomness and recursive enumerability}, SIAM J. Comput. \textbf{31} (2001), 199--211.
+\bibitem{McG} R.~McGehee, Von Zeipel's theorem on singularities in celestial mechanics, Expo. Math. \textbf{4} (1986), 335--345.
+\bibitem{Miller} J.~S. Miller, \href{https://doi.org/10.1007/978-3-319-50062-1_39}{On work of Barmpalias and Lewis-Pye: a derivation on the d.c.e. reals}, in \emph{Computability and Complexity}, Lecture Notes in Computer Science \textbf{10010} (2017), 644--659.
+\bibitem{Nies} A.~Nies, \href{https://www.cs.auckland.ac.nz/~nies/papers_till_09/NiesICALP09.pdf}{Superhighness and strong jump traceability}, ICALP (2009), Lemma 2 and Definition 2.
+\bibitem{IV} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/paper.pdf}{Universal computation and algorithmic randomness in Newtonian gravity}, Paper IV, 29 December 2026, released 31 December 2026.
+\bibitem{Late} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/7df760d82caa803cf6cbaf393366b594483caec6/late-newtonian-explosions/Late.pdf}{The limiting law of Newtonian launches that explode arbitrarily late}, preprint, 1 January 2027.
+\bibitem{Atoms} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/66261496bf0662a85457a41e0acc6f735eae0f6d/late-law-spectrum/Atoms.pdf}{Atoms and local dimensions in the limiting law of late Newtonian explosions}, preprint, 1 January 2027.
+\bibitem{Tricot} C.~Tricot, \href{https://doi.org/10.1017/S0305004100059119}{Two definitions of fractional dimension}, Math. Proc. Cambridge Philos. Soc. \textbf{91} (1982), 57--74.
+\bibitem{VL} M.~van Lambalgen, \href{https://doi.org/10.2307/2274480}{The axiomatization of randomness}, J. Symbolic Logic \textbf{55} (1990), 1143--1167.
+\end{thebibliography}
+\end{document}

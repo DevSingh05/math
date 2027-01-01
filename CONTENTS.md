@@ -98,3 +98,4 @@
 | 92 | [A set in dimension 14 that needs exactly 16 parts](https://devsingh05.github.io/math/results/borsuk-projectors/) | Geometry / Combinatorics | Proof | Exact certificates | Related prior work |
 | 93 | [How divisible can twisted central values be?](https://devsingh05.github.io/math/results/twisted-central-values/) | Number theory / Algebra | Conditional result | Argument and checks | Related prior work |
 | 94 | [When can a Newtonian system explode?](https://devsingh05.github.io/math/results/newtonian-lifetimes/) | Probability / Analysis | Conditional result | Lean 4 · selected steps | Related prior work |
+| 95 | [Which launches explode arbitrarily late?](https://devsingh05.github.io/math/results/late-newtonian-explosions/) | Probability / Analysis | Conditional result | Lean 4 · selected steps | Related prior work |

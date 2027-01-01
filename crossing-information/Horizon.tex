@@ -1,0 +1,353 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=24mm,bottom=23mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Tidal records at a Cauchy horizon and two notions of Gaussian recovery}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ML}{\operatorname{MLR}}
+\newcommand{\CC}{\mathcal C}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Tidal records at a Cauchy horizon]{Tidal records at a Cauchy horizon and two notions of Gaussian recovery}
+\author{Dev Pratap Singh}
+\date{1 January 2027}
+\subjclass[2020]{Primary 83C75, 62M40. Secondary 60G15, 94A17, 54H25}
+\keywords{Cauchy horizons, vacuum extensions, tidal observations, Gaussian shifts, exact recovery}
+\begin{document}
+\begin{abstract}
+At a smooth crossing of a Cauchy horizon, different vacuum continuations can agree to every order in an observer's tidal reading. Assuming the local controls of the smooth-futures construction, we prescribe a whole product of small readings at any sufficiently early sequence of positive times decreasing strictly to the crossing. Every prescribed record has continuum many conformally inequivalent maximal realizations. On subfamilies we obtain a sharp criterion for exact Gaussian recovery in terms of actual differences of readings. One fixed sequence of variances permits every finite information depth and full recovery on different subfamilies. Independently of the geometry, we answer a question of Lev, Peled and Peres. A compact signal space admits ordinary recovery at every positive gain and uniform recovery exactly above gain one.
+\end{abstract}
+\maketitle
+
+\section{How much information survives a flat crossing?}\label{intro}
+
+Imagine that every derivative of a freely falling observer's tidal reading is known at the instant of crossing a Cauchy horizon. In the family of \cite[Section 7]{Vacuum} all those derivatives are the same for different futures. Now prescribe any sequence of measurement times tending to that instant from the future. How different can the records be? How precise must a noisy instrument be to distinguish them?
+
+The distinction from an interior accumulation point is substantial. In \cite{Tides}, different branches have different finite jets at every strictly positive time in a common window. There the local moments of the sampling design determine exact recovery. With accumulation only at the crossing, even a noise-free record at every prescribed time can leave a continuum of inequivalent futures. We prove this by realizing an entire product of intervals of records with unused parameters in every fibre. Inside this family there are also subfamilies where the gap between the first two reference records calibrates all subsequent information thresholds.
+
+A second issue concerns the order of two quantifiers. Can one Borel decoder work with probability one for each fixed signal, yet no decoder work for every signal on a common event of probability one? Lev, Peled and Peres \cite[Section 9.2]{LPP} ask this question for Gaussian noise. Section~\ref{split} gives a compact example with a sharp transition. This part is independent of the vacuum assumptions.
+
+\subsection{Vacuum input and notation}
+Use Hypothesis 7.1 and the local construction in Sections 7.2--7.4 of \cite{Vacuum}. The common past is a connected maximal globally hyperbolic development of smooth vacuum data in four spacetime dimensions. Assume a strongly causal smooth vacuum extension with smooth passage through a nonempty relatively open null portion of the future Cauchy horizon. The development lies locally to the past there, the overlap is to the future of the initial surface, and future causal curves cannot reenter after leaving. We specify the control properties used in Section~\ref{geometry}.
+
+Fix one regular crossing launch in an attached open patch, and one known parallel unit rest axis $e$. Write $v$ for the unit velocity and $t=0$ for the crossing. The reading is
+\[
+ F(t)=W(v,e,v,e)(t)
+\]
+with $W$ the Weyl curvature. The sampling experiment uses the same launch and initial direction across labels. Choose the time window before the schedule, with the generator feet inside the allowed region and strict margins for the geodesic and its past cones as in the local rank lemma. We take the label cube $\CC=[0,1]^{\mathbb N}$ with the product topology and number its coordinates from zero. The family can depend on the chosen launch, axis and times. A sequence $t_n\downarrow0$ indexes an infinite record by proximity to the crossing. No causal observation or decision in this reverse time order is assumed.
+
+\begin{theorem}[Exact interpolation]\label{box}
+Under the vacuum input above there is a $\delta>0$ with the following property. Fix any strictly decreasing sequence $0<t_n<\delta$ tending to zero and any sequence $b_n>0$. Write $H_n$ for the reading at $t_n$ from zero local control on the chosen patch. There is a family of the kind constructed in \cite[Theorem 7.2]{Vacuum}, with readings $F_c$, positive numbers $s_n<b_n$ and a continuous injection $J:\CC\times\CC\to\CC$ such that
+\begin{equation}\label{identity}
+ F_{J(y,z)}(t_n)=H_n+s_n(2y_n-1)
+ \qquad(y,z\in\CC,\ n\ge0).
+\end{equation}
+Every record in $\prod_n[H_n-s_n,H_n+s_n]$ admits continuum many pairwise conformally inequivalent maximal realizations. The realizations can be selected to be inequivalent also across records.
+\end{theorem}
+
+The scales are chosen once for the entire product. The theorem prescribes upper bounds on them and gives no quantitative lower bounds. The continuous assertion concerns the marked family before selection of maximal extensions. The observer and readings persist in the enlargements. Strong causality and the local horizon description need not persist there. No regularity of the latter selection is claimed. The reference $H$ need not be the reading of the final label zero.
+
+For orientation, take $b_n=\exp(-1/t_n^2)$ or any still smaller positive numbers. Equation~\eqref{identity} permits the two opposite endpoints independently in every slot. Yet, on fixing those choices, a whole second cube of labels gives exactly the same samples. Away from the crossing the original finite-order distinctions still hold.
+
+\section{The control argument}\label{geometry}
+
+We detail where the local geometric input enters. We work in the completely metrizable space $\mathcal X$ of admissible coefficient tuples of \cite[Section 7.3]{Vacuum}. The control on each patch is of the form
+\begin{equation}\label{affine}
+ w_\theta(c)=A_\theta+\sum_{j\ge0} c_j B_{\theta j}.
+\end{equation}
+Here $\theta\in\mathcal X$ specifies the coefficients on all patches, and we suppress the patch index. The smooth seminorms are summed absolutely over coefficients on a patch, with the strict low-order admissibility bound of that construction. The topology across patches is the countable product. Use a compatible complete metric. A finite centre will mean a tuple with finitely many nonzero label coefficients on each patch.
+
+\subsection{The local inputs}
+Write $f_n(w)$ for the chosen reading at time $t_n$ and $U_w(Q_w(t))$ for the optical depth of the observer event in the controlled solution. We use the following features of \cite[Section 7.2, especially Lemma 7.4]{Vacuum}.
+
+\begin{enumerate}
+\item At a fixed positive time in the common window the reading, and any specified finite jet, depend locally jointly $C^1$ on the control in sufficiently high finite norms and on the observation parameters. The depth is continuous in these data and increases strictly from zero along the observer. The window precedes the choice of derivative order. The continuity of depth uses the regular null phase flow, its local spatial inverse and the observer flow in the proof of Lemma 7.4.
+\item A change of control supported above depth $D$ leaves the geometry below optical depth $D$ of the base unchanged in the working chart. Here one uses directed constraint repair, harmonic initialization and domain uniqueness for the reduced equations. The same conclusion holds for the geodesic and parallel frame as long as the base trajectory remains below that depth.
+\item At each such event the differential of the list of scalar derivatives through any finite order is onto. One may use directions supported above any strictly positive depth below that of the event.
+\end{enumerate}
+
+These are inputs from the local vacuum construction. In particular, equality of all derivatives at the crossing alone would not supply the second or third property.
+
+The other requirements on $\theta$ are the countably many open comparisons $G_j$ from equation (7.4) of \cite{Vacuum}. These auxiliary tests allow a second observer in either time direction with an independent axis and a positive time rescaling. Each fixes a compact comparison box, a positive coordinate gap between two labels, and a compact positive time interval. Membership requires the maximum discrepancy up to some finite order to have a strictly positive minimum on this compact parameter set. We also start inside the open curvature-witness condition there. If the past does not supply this witness, choose it on a different attached patch by the Weyl rank lemma, keeping zero control on the distinguished patch. The disjoint patch construction can be refined to include both boxes. In particular the initial centre can be finite.
+
+\subsection{A measurement at one more time}
+Let $d_n=U_0(Q_0(t_n))$. Thus $d_n>d_{n+1}>0$ and $d_n\to0$. At the start of stage $n$ take a finite centre whose distinguished coefficients, including the constant term, are supported strictly above $d_n$. There is a common buffer $D>d_n$ below all these supports. Choose $d_{n+1}<b<d_n$. Scalar rank gives a smooth direction $Z$ supported above $b$ with $Df_n(0)[Z]=1$.
+
+For sufficiently small real $r$, simultaneously for all labels,
+\begin{equation}\label{local}
+ f_n(w_\theta(c)+rZ)=f_n(rZ).
+\end{equation}
+Use $rZ$ as the base in the second local input. Its depth at the chosen event stays below $D$ by continuity. The whole preceding observer segment stays below $D$ by monotonicity. The old control changes no data there. Smallness for admissibility is uniform by the strict summed bound. This use of the perturbed base is important since a perturbation can move the event.
+
+For a positive number $a$ change the distinguished control by
+\[
+                   a(c_{2n}-1/2)Z .
+\]
+This is a change of two coefficients. The new centre has the support buffer for stage $n+1$. For a general tuple $\theta'$ define the row error, with $a$ held fixed, by
+\begin{equation}\label{row}
+ e_n(c)=\frac{f_n(w_{\theta'}(c))-H_n}{a}-(c_{2n}-1/2).
+\end{equation}
+At the new centre put $R(r)=f_n(rZ)$. We have $R(0)=H_n$ and $R'(0)=1$. For all sufficiently small $r,r'$,
+\[
+ |R(r)-R(r')-(r-r')|\le |r-r'|/8 .
+\]
+Equation~\eqref{local} therefore gives $|e_n(c)|\le 1/16$ and a Lipschitz constant at most $1/8$ in the supremum distance between labels. Choose $0<a_n<b_n$ so small that all these conclusions hold and the centre is in the required open neighborhood.
+
+The following looser bounds hold throughout an open neighborhood of this new centre, now for $a=a_n$.
+\begin{equation}\label{fit}
+ \sup_c |e_n(c)|\le1/4,\qquad
+ |e_n(c)-e_n(c')|\le \tfrac12\|c-c'\|_\infty .
+\end{equation}
+To verify the neighborhood claim, fix $n$ and vary the tuple. Evaluation of \eqref{affine} is jointly continuous in the tuple and the product topology of the label, by uniform tail bounds in each seminorm. For $v\in[-1,1]^{\mathbb N}$ the directional derivative of the reading has the form
+\[
+ Df_n(w_\theta(c))\left[\sum_j v_j B_{\theta j}\right].
+\]
+The same tail argument and the first local input give joint continuity in $\theta,c,v$. Locally one may use a finite cover of the compact control image to choose the needed finite norms. Compactness in $(c,v)$ makes the change of this expression uniformly small as the tuple varies. Apply the one-variable mean value theorem along the segment from $c$ to $c'$, normalizing its direction by $\|c-c'\|_\infty$ when nonzero. Thus the change of the reading has arbitrarily small Lipschitz constant as well as arbitrarily small supremum norm. Take both less than $a_n/8$. This proves \eqref{fit}. Compactness has been used in the product topology only.
+
+\subsection{Keeping the spacetime comparisons}
+It remains to obtain every $G_j$ without losing the support buffers needed for later pulses. At stage $n$ we handle the first $n+1$ requirements. For a comparison whose first patch is the distinguished one, let $m_j(\theta)$ be the minimum optical depth of its first observation event. Take the minimum over the compact comparison box, the labels and the compact positive time interval for this requirement. This is positive by optical monotonicity. The set $m_j(\theta)\ge 2d_{n+1}$ is closed since it is an intersection of closed inequalities. If the first patch is different, take the requirement to be ready everywhere.
+
+When ready, we can achieve the comparison by an arbitrarily small change remaining at a finite centre with the buffer above $d_{n+1}$. Here is the verification using \cite[Section 7.3]{Vacuum}. Take $k$ large enough to contain all active coordinates of the one or two patches in this comparison and its distinguished label coordinate $l$. At this centre the comparison involves only those first $k$ coordinates per label. At a particular pair of labels $c,c'$ in the prescribed gap, changing the first patch's coefficients by
+\[
+  (\dot A,\dot B_l)=\frac{1}{c_l-c'_l}(-c'_l Z,Z)
+\]
+changes the first control by $Z$ and fixes the second if it is on the same patch. On a different patch the second control is unchanged anyway. When the first patch is distinguished, use directions supported above the midpoint of $d_{n+1}$ and $m_j(\theta)$. This works whenever $m_j(\theta)>d_{n+1}$, in particular in the ready case. If only the second patch is distinguished, no change there is needed.
+
+Set $r=20+2k$. At each parameter the first $r$ entries of the jet of the comparison have surjective differential by the local input. By compactness and continuity a finite-dimensional span of directions gives this rank throughout the parameter set and for all sufficiently small perturbations in that span. As in the source, the two positions, velocities, axes, scale, time and label coordinates give $19+2k$ parameters. In local open enlargements of the parameter boxes the zero set of all $r$ entries has dimension $m-1$ if the perturbation space has dimension $m$. Its projection into that space has Lebesgue measure zero by countably many locally Lipschitz charts. Thus arbitrarily small perturbations remove all simultaneous zeros. All label tails on the relevant patches still vanish. This is the required comparison for the full cube.
+
+For each $j\le n$ retain the open condition
+\begin{equation}\label{ready}
+ G_j\ \cup\ \{\theta:m_j(\theta)<2d_{n+1}\},
+\end{equation}
+using just $G_j$ for requirements ready everywhere. If the current point is not ready, keep it. Otherwise perturb as above. In either case keep all earlier open restrictions, including the interior of \eqref{fit}. This finite procedure ends at a centre with the required buffer.
+
+Choose a closed ball of radius less than $2^{-n}$ about this last centre inside the preceding ball's interior and all current open restrictions. Start inside the open curvature-witness neighborhood. Completeness gives a common limit $\theta$. For fixed $j$ the depth $m_j(\theta)$ at this limit is positive, whereas $d_{n+1}\to0$. Thus \eqref{ready} forces $\theta\in G_j$. Each row bound holds at the limit because a whole closed ball was taken inside its allowed set. The argument gives no lower estimate on the size of the pulse as the observation approaches the horizon.
+
+\subsection{Exact interpolation by inversion}
+\begin{proof}[Completion of Theorem~\ref{box}]
+At the limiting family put $E(c)_{2n}=e_n(c)$ and $E(c)_{2n+1}=0$. This map has product-continuous coordinates, supremum norm at most $1/4$ and Lipschitz constant at most $1/2$ for the supremum distance. For any $p\in[1/4,3/4]^{\mathbb N}$ the map $c\mapsto p-E(c)$ is a contraction of the cube into itself in the complete supremum distance. It has a unique fixed point. The continuous map $c\mapsto c+E(c)$ in the product topology is injective by the same estimate. Its inverse on its image is continuous by compactness in the product topology.
+
+Use $p_{2n}=1/4+y_n/2$ and $p_{2n+1}=1/4+z_n/2$. The inverse at this $p$ defines $J(y,z)$. Substitution in \eqref{row} gives \eqref{identity} with $s_n=a_n/4$.
+
+All the comparisons of \cite[Section 7.3]{Vacuum} still hold, so its counting argument in Section 7.4 applies. Choose one maximal enlargement for each label. Each unmarked conformal class contains at most countably many of these labels. Well order the pairs $(y,z)$ in the initial ordinal of cardinality continuum. At each step choose a label $J(y,z')$ whose class has not been used. Fewer than continuum many labels are excluded since each previously used class is countable. This gives the simultaneous multiplicity claim without a continuum hypothesis or a measurable selection.
+\end{proof}
+
+\begin{corollary}[Transfer of experiments]\label{transfer}
+Let $g:X\to\R^{\mathbb N}$ be a continuous injection of a compact metric space. In the same family there are a continuous injection $L:X\to\CC$ and numbers $k_i>0$ such that
+\begin{equation}\label{transferlaw}
+ F_{L(x)}(t_i)=H_i+k_i g(x)_i\quad\text{for all }x,i .
+\end{equation}
+For every $A>0$ the experiment with additive errors $(k_i/A)Z_i$ is equivalent by an invertible coordinate transformation to observing $Ag(x)+Z$, for any error law.
+\end{corollary}
+
+\begin{proof}
+Take $M_i>0$ bounding $|g(x)_i|$ on $X$. Use $y_i=(1+g(x)_i/M_i)/2$ and fix the unused coordinates. Then $k_i=s_i/M_i$. On subtracting $H_i$ and multiplying by $A/k_i$ one obtains the second experiment path by path, with a continuous inverse. In particular, the same exceptional sets of errors can be used.
+\end{proof}
+
+\section{A threshold measured by the gaps themselves}\label{profile}
+
+For a branch family $c\mapsto f(c)=(f_n(c))$ observe
+\[
+                  Y_n=f_n(c)+Z_n,
+           \qquad Z_n\ \text{independent with law }N(0,v_n),\quad v_n>0 .
+\]
+A Borel question $g$ with values in a nonempty standard Borel space admits \emph{ordinary recovery} if one Borel rule $D$ satisfies
+\[
+           \forall c\qquad \Pr\{D(f(c)+Z)=g(c)\}=1 .
+\]
+It admits \emph{uniform recovery} if a single conull event of errors works for all $c$ simultaneously. We use this terminology as in \cite[Section 9.2]{LPP}. All answers use the entire infinite record, with no assertion of a finite stopping time.
+
+\begin{theorem}[Information depth]\label{depth}
+Use the family, observer, axis and times in Theorem~\ref{box}. Let $0<u_n\le1/2$ tend to zero. For any chosen $0<r_n\le s_n$ there is a continuously embedded cube of branches with
+\begin{equation}\label{triangular}
+ f_n(c)=H_n-r_n+r_n\sum_{j=0}^n c_j u_n^j .
+\end{equation}
+For this subfamily define, using the actual zero label and the label $e_0=(1,0,\ldots)$,
+\begin{equation}\label{observed}
+ \Delta_n=|f_n(e_0)-f_n(0)|,\qquad
+ S=\left\{h\ge0:\sum_n\frac{\Delta_n^2 u_n^{2h}}{v_n}=\infty\right\},
+\end{equation}
+where $h$ ranges over integers. Then the following are equivalent for every Borel question $g(c)$.
+\begin{enumerate}
+\item It admits ordinary recovery.
+\item It admits uniform recovery.
+\item Its answer depends only on the coordinates $c_h$ with $h\in S$.
+\end{enumerate}
+Two record laws are mutually absolutely continuous exactly when those coordinates agree. Otherwise the laws are mutually singular. The subfamily and gaps are chosen before the variances.
+\end{theorem}
+
+\begin{proof}
+Put $P_n(c)=\sum_{j=0}^n c_j u_n^j$. It lies in $[0,2]$. Use
+\[
+ y_n(c)=\tfrac12+\frac{r_n}{2s_n}(P_n(c)-1)
+\]
+in \eqref{identity} and fix $z$. The map to $y$ is continuous and injective by triangularity, since $u_n^n>0$. This gives \eqref{triangular} and $\Delta_n=r_n$. If $h$ is the first unequal coordinate of $c,d$, then for $n\ge h$,
+\begin{equation}\label{leading}
+ \left|\frac{f_n(c)-f_n(d)}{\Delta_n u_n^h}-(c_h-d_h)\right|
+ \le\frac{u_n}{1-u_n}\le2u_n .
+\end{equation}
+Thus exact readings distinguish this pair at every sufficiently late index. The weighted squared distance between their means is finite precisely when $h\notin S$. Equivalently, the coordinates in $S$ agree since $S$ is an initial segment. The same test for membership of $h$ in $S$ is divergence of the squared, variance-normalized differences for the labels $e_h$ and zero.
+
+For finite weighted distance, equivalence of Gaussian products follows from \cite{Kakutani}. We recall the finite-density proof in \cite[Lemma 5]{Tides}. For a finite block and two mean vectors $f,g$ the common-variance densities obey
+\[
+ p_f^2=\exp\left(\sum_{\mathrm{block}}(f_i-g_i)^2/v_i\right)p_g p_{2f-g}.
+\]
+If $E$ bounds these energies, then for every $M>0$ the probabilities of cylinder events satisfy $P_f(B)\le MP_g(B)+e^E/M$. Indeed the corresponding density bound follows by comparing a geometric mean to the sum. Approximation in symmetric difference for $P_f+P_g$ extends this to Borel events. Let $M\to\infty$ on null events and interchange the two laws. Ordinary recovery therefore forces agreement of answers in every such pair.
+
+For sufficiency put $X_n=(Y_n-H_n+r_n)/r_n$ and $w_n=r_n^2/v_n$. For $h\in S$ use estimates of the previous coordinates and choose finite blocks $J_{h,k}$ of indices $n\ge h$ with
+\[
+ u_n<1/k,\qquad B_{h,k}=\sum_{n\in J_{h,k}}w_n u_n^{2h}\ge k^2
+ \qquad(k\ge1).
+\]
+They exist by divergence and $u_n\to0$. Take $\widehat c_h$ to be the limit as $k\to\infty$ of
+\begin{equation}\label{regression}
+ B_{h,k}^{-1}\sum_{n\in J_{h,k}}w_n u_n^h
+       \left(X_n-\sum_{j<h}\widehat c_j u_n^j\right).
+\end{equation}
+Project a finite limit to $[0,1]$ and return zero off convergence. The squared noise contribution has expectation $1/B_{h,k}$. Summability gives convergence to zero on one event of probability one over all selected orders. This event is independent of the label. With the previous coefficients correct, the remaining deterministic error is at most $2/k$ by the geometric tail bound. Induction proves simultaneous recovery of the selected coordinates. Any Borel question constant on their fibres can be answered by setting every remaining coordinate to zero and applying the question. If two labels disagree at a selected coordinate, its almost sure value separates their laws. This proves all assertions.
+\end{proof}
+
+In particular, full recovery holds exactly when every order belongs to $S$. The coordinate $h$ is a label index. It is not a nonzero derivative order at the crossing.
+
+\begin{corollary}[A single instrument]\label{instrument}
+Use $u_n=1/(2(n+1))$. If $\Delta_n^2/v_n=(n+1)^q$ then
+\begin{equation}\label{threshold}
+                       h\in S\quad\Longleftrightarrow\quad 2h\le q+1 .
+\end{equation}
+There is one choice of $(v_n)$ for which, on different embedded subfamilies of the same vacuum family at the same times, the recoverable information is exactly the first $m$ coordinates for any $m\ge0$, or all coordinates.
+\end{corollary}
+
+\begin{proof}
+The series is a constant times $\sum_n(n+1)^{q-2h}$. Equality in \eqref{threshold} is the harmonic case. Fix $v_n=s_n^2/2^{n^2}$. At $r_n=s_n$ all orders are visible. For $m\ge0$ take instead
+\[
+ r_n=s_n\min\left(1,\sqrt{(n+1)^{2m-2}/2^{n^2}}\right).
+\]
+Eventually the effective precision is $(n+1)^{2m-2}$, giving exactly $h<m$. Finite changes in positive variances or gaps do not affect the divergence tests.
+\end{proof}
+
+For instance, $q=0$ reveals the first coordinate and $q=1$ the first two. In the single-instrument statement the candidate subfamily must be known. The entire ambient cube has the unused parameters of \eqref{identity}, even with no noise. No universal positive detectability bound can follow just from the times. Given any proposed positive variances, choose the ceilings so that $\sum_n b_n^2/v_n<\infty$. Then the noiseless samples on \eqref{triangular} identify the label, yet all noisy laws there are equivalent.
+
+\section{A test for a given family}\label{finite}
+
+The preceding construction chooses a family. For a family supplied in advance, the following criterion uses only finite-dimensional distributions of the noise and differences of the actual records. It concerns the stronger common-event requirement.
+
+Let $X$ be a compact metric parameter space, $C$ a nonempty compact metric answer space, and $m:X\to\R^{\mathbb N}$ and $b:X\to C$ continuous. The observation is $m(x)+Z$ for an arbitrary Borel probability law $\mu$ of $Z$. For example, $x$ may include an unknown parallel axis and $b$ may forget it. Write $m^{[n]}$ and $\mu_n$ for the first $n$ coordinates and their noise law. Define
+\begin{equation}\label{forbidden}
+ H_n(\delta)=\{m^{[n]}(x)-m^{[n]}(x'):d(b(x),b(x'))\ge\delta\}.
+\end{equation}
+
+\begin{theorem}[Difference test]\label{menu}
+There is one Borel decoder returning $b(x)$ for all $x$ on a common conull event of errors if and only if for all $\delta,\eta>0$ there are $n$ and a compact $A\subset\R^n$ with
+\begin{equation}\label{test}
+              \mu_n(A)>1-\eta,\qquad
+              (A-A)\cap H_n(\delta)=\varnothing .
+\end{equation}
+One may require $A$ to be a finite union of closed cubes of a common rational radius with rational centres.
+\end{theorem}
+
+\begin{proof}
+Suppose first that a common event exists. By inner regularity take a compact set $L$ of successful errors of mass greater than $1-\eta$. In the compact space of $(x,x',z,z')$ with answers at distance at least $\delta$ and $z,z'\in L$, the conditions of equal observations on the first $n$ coordinates are closed and decreasing. Their intersection is empty. Some finite prefix therefore rules out equality. Take $A$ to be the projection of $L$. The two compact sets of differences in \eqref{test} are separated by a positive margin when both are nonempty. Cover $A$ by finitely many small rational cubes of one radius, each meeting $A$, preserving disjointness by this margin. The empty cases are immediate.
+
+For the converse take $\delta_j\downarrow0$ and summable positive $\eta_j$. For each resulting finite test, cover $C$ by finitely many closed balls of radius $\delta_j$. For each ball take the image of the corresponding closed parameter set plus $A$ in the finite observation space. These images are compact. Choose the first image containing the observed prefix and return the centre of its corresponding ball in $C$. Use a fixed default if there is no such image. This is a Borel rule. When the error prefix belongs to $A$, the chosen explanation has answer within $\delta_j$ of the truth by \eqref{test}, so the reported centre is within $2\delta_j$ for every parameter. Almost surely all but finitely many tests contain the error prefix. The limit of the estimates, with a default off convergence, works simultaneously.
+\end{proof}
+
+This test is an exact criterion, with no claim of an efficient search over compact signal sets. It uses a single high-probability set of noise vectors before considering the pairs of possible explanations. A separate high-probability set for each pair would change the quantifiers.
+
+\section{Ordinary recovery without uniform recovery}\label{split}
+
+Lev, Peled and Peres \cite[Section 9.2]{LPP} separate ordinary and uniform \emph{detection} and ask whether the two versions of \emph{recovery} coincide. In their setting a signal is a real sequence on a countable index set, the noise consists of independent standard normal variables, and the decoder must return the signal. The following example gives a negative answer for recovery.
+
+\begin{theorem}[Gain threshold]\label{gain}
+There is a compact signal space $X$ in the product topology such that for every $A>0$ the scaled space $AX$ admits ordinary recovery, and
+\begin{equation}\label{gainone}
+            AX\text{ admits uniform recovery}\quad\Longleftrightarrow\quad A>1 .
+\end{equation}
+The gain is known. The space is the same for all gains.
+\end{theorem}
+
+\begin{proof}
+Let $\gamma$ denote standard Gaussian product measure on $\R^{\mathbb N}$. Set $N_k=2^k$ and
+\[
+       B_k(u)=\frac{1}{N_k}\sum_{i<N_k}u_i^2 .
+\]
+Almost surely $B_k(u)\to1$, by summability of the variances $2/N_k$. Choose a compact subset $K$ of this event with $\gamma(K)>0$, using inner regularity. This is compactness in the product topology. There is no common bound on all entries required.
+
+For $u\in K$ and $b\in\{-1,1\}$ use one primary stream and a collection of auxiliary rows,
+\begin{equation}\label{signal}
+              x(b,u)=\big((bu_i)_i,(u_i)_{i,j}\big),\qquad i,j\ge0.
+\end{equation}
+The auxiliary row $i$ repeats $u_i$ for every $j$. This continuous map of a compact space is injective since $B_k(u)\to1$ excludes the zero stream. Take its image for $X$. Returning $(b,u)$ or returning $Ax(b,u)$ are equivalent tasks. The inverse on the compact image is continuous, with a Borel default available elsewhere.
+
+\emph{One decoder.} Average each noisy auxiliary row along the dyadic prefixes and divide by $A$. The auxiliary noise averages converge to zero for every row on one common event of probability one. The estimates therefore give $u$ simultaneously for all signals. Let $Y$ denote the observed primary stream. Take the positive sign when
+\begin{equation}\label{score}
+             \limsup_{k\to\infty}\frac{1}{N_k}\sum_{i<N_k}u_i Y_i>0
+\end{equation}
+and the negative sign otherwise, using the recovered direction. Limits and the sign test may be given Borel defaults on exceptional inputs.
+
+For fixed $u$, the noise term in \eqref{score} has mean zero and variance $B_k(u)/N_k$, a summable sequence. The score converges to $Ab$ almost surely. This proves ordinary recovery at every positive gain.
+
+\emph{Above one.} Intersect the common convergence event for the auxiliary row averages with the event $B_k(Z)\to1$ for the primary noise $Z$. On this common event the absolute primary noise term is bounded for every $u\in K$ by
+\[
+                         \sqrt{B_k(u)B_k(Z)} .
+\]
+For $A>1$, the correct sign follows for every $u,b$ on this same event, without requiring convergence of the noise term.
+
+\emph{At or below one.} Take independent standard Gaussian streams $U,V$ and an independent standard auxiliary noise array $W$. Use two errors
+\begin{equation}\label{couple}
+ Z^+=(-AU+\sqrt{1-A^2}\,V,W),\qquad
+ Z^-=( AU+\sqrt{1-A^2}\,V,W).
+\end{equation}
+Both have the prescribed law, including at $A=1$. Any common conull event contains both almost surely. On the positive-probability event $U\in K$ the records
+\[
+                 Ax(+1,U)+Z^+=Ax(-1,U)+Z^-
+\]
+agree in every coordinate. The required signals differ. Choosing the direction after observing the coupling is legitimate here because the event under test requires correctness for every signal. It would not contradict the fixed-signal guarantee. This proves \eqref{gainone}.
+\end{proof}
+
+The coupling is related to the energy comparison in \cite[Theorem 9.3 and Lemma 9.4]{LPP}. The repeated rows supply an observable direction. They preserve the collision while making the whole unknown signal recoverable in the ordinary sense.
+
+\begin{corollary}[A jump from zero to one]\label{many}
+Take countably many independent copies of this experiment, with independent standard noise entries and a separate choice of sign and direction in each copy. The product signal space is compact. Ordinary recovery holds at every positive gain and uniform recovery holds above one. At $0<A\le1$, for every Borel decoder even the set of errors on which it returns all signs correctly for every parameter has outer probability zero.
+\end{corollary}
+
+\begin{proof}
+For the positive results apply the rule in each copy. Only countably many probability-one events need to be intersected. For the negative result let $\omega=((U_i,V_i,W_i))_i$ consist of independent blocks as in \eqref{couple}. The continuous map
+\[
+                  T(\omega)_i=(AU_i+\sqrt{1-A^2}\,V_i,W_i)
+\]
+has the required noise law. Let $\tau_i$ negate $U_i$ alone. It preserves the source law.
+
+Fix $v\in K$. At error $T(\omega)$, for each $i\ne j$ with $U_i,-U_j\in K$ test the sign decoder on the directions $U_i$ at $i$, $-U_j$ at $j$, and $v$ elsewhere. Require the signs to be negative at $i$ alone. Let $G$ be the event that every applicable test passes. This is measurable since the tests are countable. All preimages of simultaneous success lie in $G$.
+
+Put $B_i=G\cap\{U_i\in K\}$. The events $\tau_i^{-1}B_i$ are pairwise disjoint. Indeed, at a point in the $i$th and $j$th such events, the test $(i,j)$ at $\tau_i\omega$ and the test $(j,i)$ at $\tau_j\omega$ use the same directions $-U_i,-U_j$ in the two blocks. In each block the signal cancels the term containing $A$ in the primary noise. All auxiliary observations and all other blocks coincide, yet the tests require different signs.
+
+Consequently $\sum_i\Pr(B_i)\le1$, so only finitely many $B_i$ occur almost surely. Since $U_i\in K$ infinitely often almost surely by independence, $G$ is null. Compact subsets of $G^c$ have probabilities arbitrarily close to one. Their images under $T$ are compact sets disjoint from simultaneous success and have at least the source probabilities. This proves the outer-probability assertion.
+\end{proof}
+
+\subsection{Back to the crossing}
+Enumerate the countable coordinates of \eqref{signal} by the sample indices. Apply Corollary~\ref{transfer} to this compact signal space. On the resulting fixed marked subfamily use independent Gaussian errors of standard deviations $k_i/A$. Subtracting $H_i$ and multiplying by $A/k_i$ gives exactly the experiment of Theorem~\ref{gain}, including the same quantifiers on the error events. Hence its transition occurs on a single family of tidal records, with a single change of overall precision. The parameter to be recovered is the member of the known subfamily. No observation on this schedule recovers the spare parameter in \eqref{identity}.
+
+\section{Scope and verification}\label{scope}
+The vacuum results are conditional on the cited smooth-passage construction. In particular the one-sided support statement, the local dependence in sufficiently high norms, the rank of the response, the finite-dimensional comparison argument and the countability bound for equivalence classes have geometric content. We use them as described in Section~\ref{geometry}. No probability distribution on possible continuations is assumed.
+
+The Lean development proves the nested construction and exact inverse from specified local hypotheses, the simultaneous selection under countable equivalence classes, the information criteria and the compact recovery counterexample. It includes the finite difference tests, the Gaussian coupling at equality, the zero outer probability result and the transfer of the gain threshold to an exact product of readings. The correspondence between the hypotheses and the vacuum paper is a written argument. The full Einstein development has not been rebuilt here.
+
+The scale formula in Theorem~\ref{depth} is specific to the constructed subfamilies. For other vacuum families the difference test in Theorem~\ref{menu} still applies to uniform recovery under the stated compactness and continuity hypotheses. The question of quantitative lower bounds on differences for any given vacuum construction is separate. None of our arguments prescribes how large a physical response must be.
+
+
+\begin{thebibliography}{99}
+\bibitem{Kakutani} S.~Kakutani, \href{https://doi.org/10.2307/1969123}{On equivalence of infinite product measures}, Ann. of Math. \textbf{49} (1948), 214--224.
+\bibitem{LPP} N.~Lev, R.~Peled and Y.~Peres, \href{https://doi.org/10.1112/plms/pdu057}{Separating signal from noise}, Proc. Lond. Math. Soc. \textbf{110} (2015), 883--931. See \href{https://arxiv.org/pdf/1312.6843#page=41}{Section 9.2 of the preprint}.
+\bibitem{Vacuum} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf}{Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum}, 30 December 2026, released 31 December 2026.
+\bibitem{Tides} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/1e63ab5d20e6a04aab13cd7979044e40fe2cf97c/tidal-information/Tides.pdf}{Which vacuum futures can tidal readings distinguish?}, preprint, 1 January 2027.
+\end{thebibliography}
+\end{document}

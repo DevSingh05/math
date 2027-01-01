@@ -4111,7 +4111,7 @@
       "Analysis"
     ],
     "origin": "Paper",
-    "teaser": "Can five projected points fit a pentagonal opening if every pair fits? Two pentagons give different sharp scales for these tests.",
+    "teaser": "For fixed views with a crossing, how much scale can we keep if total pole weights differ by at most b? The sharp fraction is (1+b)/2.",
     "related": [
       "tetrahedron-nieuwland"
     ],
@@ -4120,6 +4120,21 @@
     "supplements": 1,
     "credit": "",
     "evidence": [
+      "v24 retains the uniform excess of 1e-24. The new sharp constant concerns fixed projections of a full-dimensional solid with five extreme vertices. The projected pole segment must meet the nondegenerate equatorial triangle.",
+      "In a convex combination representing a moving point, add the two coefficients on the host poles. The spread budget b limits the difference between the largest and smallest of these five totals. For 0 ≤ b ≤ 1, a fit at scale s > 1 always gives a fit at scale s(1+b)/2 in the same views, allowing a new translation.",
+      "No larger retained scale fraction works uniformly. A sequence of solids with equatorial altitude t approaching zero has unrestricted fixed-view optimum 2/(1+t). With spread at most b the scale is at most 1+b+2t.",
+      "For any requested scale r above one and any budget b below one, there is a five-vertex solid with views allowing scale r+(1−b)/5, yet the restricted range blocks r in those very views. This obstruction concerns fixed frames.",
+      "A finite test eliminates all ten pole weights, both translation coordinates and the lower endpoint of the weight interval. With the equatorial triangle normalized, each qualifying inequality gives an affine upper bound on the scale as a function of b. If bounded, the largest feasible scale is the minimum of these affine upper bounds.",
+      "For a given feasible scale the same list determines the minimum spread. Take zero and every applicable affine lower bound on the spread, then choose the largest. The finite test still leaves the choice of projection frames open.",
+      "Even with one common total pole weight, five distinct splits can be necessary at scale one or above. In a continuous family with 0 < t ≤ 1, the exact optimum for this inner opening and these views is (3500+100t)/(3360+207t). At t = 1 this gives the local lower bound 1200/1189.",
+      "Near the candidate, every fit at scale at least 1.007 requires four host points or more. The equatorial apex satisfies |a − 0.5| ≤ 0.0001 and 0.86597 ≤ h ≤ 0.86608. The two pole triples each have coordinate error at most 0.000113 from (0.5, 0.288675135, 0.64525335).",
+      "The proof forces barycentric matches with weights above 0.917. A rational example within this region admits scale 1.006566 in the projected equator. The obstruction concerns triangles formed from three projected host vertices. Both frames and the translation are free.",
+      "Every successful host in that region at scale at least 1.007 projects the poles more than 0.525 apart and the unit vertical to length greater than 0.4075. At the proposed scale each choice of three host vertices loses more than 0.000032 of support in some unit direction.",
+      "Two closed halves of the folded parameter square allow oblique triangles with no edge constrained to follow a host diagonal. Opposite translation slopes cancel the mixed terms. The cell with signed indices (65, 105, 26, −2, 40) has a Lean certificate giving a strict gain over 697/692 for every admissible crossing and height split.",
+      "If the projected equator in the central region has width at most 0.01 in some unit direction, the five pole masses must span more than 0.27955 at scale at least 1.007. For a projected segment they must span more than 0.283.",
+      "All 4,096 new probe points have strict rational placements at 1.00722384. In the selected fixed views 3,656 require a spread above 0.95 even when translation is optimized. No probe contributes a grid cell.",
+      "The first search clears 6,999,892 of 138,253,791 representatives and leaves 131,253,899. Finer rational targets clear another 1,682,435. Both searches retain the original five-dimensional parent cells.",
+      "The external counts give 8,682,327 additional successes and 129,571,464 pending cells, or 0.047137824004% of the raw chart after reflection. This percentage includes inadmissible parameters and does not measure proof completion.",
       "v23 retains the uniform excess of 1e-24. Pentagonal openings can be built inside a host projection by adding a segment to a smaller copy of the equatorial triangle. The polygon test gives a passage number of at least 697/692 for each certified family.",
       "A single pair of views and a pentagonal inner opening give the lower bound 22304/21971 throughout one parent with all crossing points and height splits allowed. This is a local result.",
       "In fixed views of the earlier pentagon example, the full host permits 2067/1915. The best common pole weight and translation permit only 75300/100273. Independent weights recover the full projected polygon.",
@@ -4260,8 +4275,8 @@
       "The capped tetrahedron keeps the regular value for 1/3 < b ≤ 251/750. Every square-base pyramid, including arbitrary apex offsets, has passage number at least 1.00723."
     ],
     "case": null,
-    "lean_link": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Broad13Boost.lean",
-    "lean_scope": "Lean checks the sharp scales for fixed pentagonal views, the polygon placement test, the altitude obstruction and central stability. The 1335 modules include the uniform bound, attainment, local rigidity, the pole tolerance, the two-placement criterion for adaptive openings, single_iff and uniform_iff. Independent integer checks verify the grid counts outside Lean.",
+    "lean_link": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Broad13Boost.lean",
+    "lean_scope": "Lean checks the sharp retained scale for fixed views, a finite placement criterion, the five-weight example, the central triangle obstruction and the geometric tests for oblique targets. The 1384 modules include the uniform 1e-24 excess, attainment and local rigidity. The grid counts come from separate integer checks. Earlier results include the two-placement criterion and the single_iff and uniform_iff reductions.",
     "overlap": "Bence Hervay proposed the triangular bipyramid and proved its fixed-solid value. Tom Murphy VII and the Noperts contributors supplied the qualitative passage theorem.",
     "series": null,
     "tracked_bound": {
@@ -4270,7 +4285,7 @@
       "symbol": "c",
       "direction": "lower",
       "formula": "\\nu(K)>1+c,\\quad c=10^{-24}",
-      "explanation": "The uniform excess of 10^(-24) comes from version 13. The exact pentagon optima concern specified views. Whether Hervay’s bipyramid attains the five-vertex minimum remains open."
+      "explanation": "The uniform excess of 10^(-24) comes from version 13. The sharp factor (1+b)/2 concerns the loss from restricting pole weights in fixed projections. Whether Hervay’s bipyramid attains the five-vertex minimum remains open."
     },
     "bound_versions": [
       {
@@ -4618,6 +4633,21 @@
           "Verification": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Verification.txt"
         },
         "source": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/README.md"
+      },
+      {
+        "edition": "v24",
+        "date": "2027-01-01",
+        "pin": "c207db84f2d144035b4a7e066591f671d10ac3a0",
+        "value": "1e-24",
+        "previous": "1e-24",
+        "change": "Bound unchanged",
+        "pdf": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Global-five.pdf",
+        "detail": "Bound unchanged. For fixed projections, the sharp retained scale fraction is (1+b)/2 when the total pole weights vary by at most b and the projected pole segment meets the equator. Two searches cover 8,682,327 more cells, leaving 129,571,464 pending.",
+        "links": {
+          "Lean proof": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Broad13Boost.lean",
+          "Verification": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Verification.txt"
+        },
+        "source": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/README.md"
       }
     ]
   },

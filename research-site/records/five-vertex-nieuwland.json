@@ -12,14 +12,29 @@
   "method": "formal",
   "result": "partial",
   "extent": "Every full-dimensional hull of five points admits a strict passage at 1 + 10^(-24). The sharp minimum remains open.",
-  "teaser": "Can five projected points fit a pentagonal opening if every pair fits? Two pentagons give different sharp scales for these tests.",
+  "teaser": "For fixed views with a crossing, how much scale can we keep if total pole weights differ by at most b? The sharp fraction is (1+b)/2.",
   "source_html": "Dev Pratap Singh · 01 Jan 2027 · <a href=\"https://bence.io/research/first-hypernopert-and-sub-projects/#the-lowest-nieuwland-numbers-with-4-5-and-6-vertices\">Hervay’s five-vertex conjecture</a> · Research note",
   "label": "Minimum Nieuwland number among five-vertex solids",
   "value_html": "1 + 10^(-24) &lt; m ≤ 2√3 − √6",
   "note_html": "A solid with five extreme vertices attains the minimum. Whether it is Hervay’s triangular bipyramid remains open.",
-  "summary_html": "A continuous family of pentagonal openings separates the pairwise test from actual placement. In the specified views every pair fits at 35/34, yet the five points together cannot reach scale one. Polygon tests and finer subdivisions cover 30,101,419 more representative cells.",
+  "summary_html": "Fix the two views and suppose the projected pole segment meets the equatorial triangle. If the five total pole weights differ by at most b, the sharp guaranteed fraction of the original scale is (1+b)/2. A finite test eliminates all ten pole weights and both translation coordinates. Near the proposed minimum, every fit at scale 1.007 needs at least four host points. Two searches cover 8,682,327 additional cells.",
   "overlap": "Bence Hervay proposed the triangular bipyramid and proved its fixed-solid value. Tom Murphy VII and the Noperts contributors supplied the qualitative passage theorem.",
   "evidence": [
+    "v24 retains the uniform excess of 1e-24. The new sharp constant concerns fixed projections of a full-dimensional solid with five extreme vertices. The projected pole segment must meet the nondegenerate equatorial triangle.",
+    "In a convex combination representing a moving point, add the two coefficients on the host poles. The spread budget b limits the difference between the largest and smallest of these five totals. For 0 ≤ b ≤ 1, a fit at scale s > 1 always gives a fit at scale s(1+b)/2 in the same views, allowing a new translation.",
+    "No larger retained scale fraction works uniformly. A sequence of solids with equatorial altitude t approaching zero has unrestricted fixed-view optimum 2/(1+t). With spread at most b the scale is at most 1+b+2t.",
+    "For any requested scale r above one and any budget b below one, there is a five-vertex solid with views allowing scale r+(1−b)/5, yet the restricted range blocks r in those very views. This obstruction concerns fixed frames.",
+    "A finite test eliminates all ten pole weights, both translation coordinates and the lower endpoint of the weight interval. With the equatorial triangle normalized, each qualifying inequality gives an affine upper bound on the scale as a function of b. If bounded, the largest feasible scale is the minimum of these affine upper bounds.",
+    "For a given feasible scale the same list determines the minimum spread. Take zero and every applicable affine lower bound on the spread, then choose the largest. The finite test still leaves the choice of projection frames open.",
+    "Even with one common total pole weight, five distinct splits can be necessary at scale one or above. In a continuous family with 0 < t ≤ 1, the exact optimum for this inner opening and these views is (3500+100t)/(3360+207t). At t = 1 this gives the local lower bound 1200/1189.",
+    "Near the candidate, every fit at scale at least 1.007 requires four host points or more. The equatorial apex satisfies |a − 0.5| ≤ 0.0001 and 0.86597 ≤ h ≤ 0.86608. The two pole triples each have coordinate error at most 0.000113 from (0.5, 0.288675135, 0.64525335).",
+    "The proof forces barycentric matches with weights above 0.917. A rational example within this region admits scale 1.006566 in the projected equator. The obstruction concerns triangles formed from three projected host vertices. Both frames and the translation are free.",
+    "Every successful host in that region at scale at least 1.007 projects the poles more than 0.525 apart and the unit vertical to length greater than 0.4075. At the proposed scale each choice of three host vertices loses more than 0.000032 of support in some unit direction.",
+    "Two closed halves of the folded parameter square allow oblique triangles with no edge constrained to follow a host diagonal. Opposite translation slopes cancel the mixed terms. The cell with signed indices (65, 105, 26, −2, 40) has a Lean certificate giving a strict gain over 697/692 for every admissible crossing and height split.",
+    "If the projected equator in the central region has width at most 0.01 in some unit direction, the five pole masses must span more than 0.27955 at scale at least 1.007. For a projected segment they must span more than 0.283.",
+    "All 4,096 new probe points have strict rational placements at 1.00722384. In the selected fixed views 3,656 require a spread above 0.95 even when translation is optimized. No probe contributes a grid cell.",
+    "The first search clears 6,999,892 of 138,253,791 representatives and leaves 131,253,899. Finer rational targets clear another 1,682,435. Both searches retain the original five-dimensional parent cells.",
+    "The external counts give 8,682,327 additional successes and 129,571,464 pending cells, or 0.047137824004% of the raw chart after reflection. This percentage includes inadmissible parameters and does not measure proof completion.",
     "v23 retains the uniform excess of 1e-24. Pentagonal openings can be built inside a host projection by adding a segment to a smaller copy of the equatorial triangle. The polygon test gives a passage number of at least 697/692 for each certified family.",
     "A single pair of views and a pentagonal inner opening give the lower bound 22304/21971 throughout one parent with all crossing points and height splits allowed. This is a local result.",
     "In fixed views of the earlier pentagon example, the full host permits 2067/1915. The best common pole weight and translation permit only 75300/100273. Independent weights recover the full projected polygon.",
@@ -159,516 +174,592 @@
     "All 840 points of a grid containing the reduced denominator-five test set admit strict passage at 1.2. Varying each of the eight coordinates by at most 1/900 still permits strict passage at 1.0073.",
     "The capped tetrahedron keeps the regular value for 1/3 < b ≤ 251/750. Every square-base pyramid, including arbitrary apex offsets, has passage number at least 1.00723."
   ],
-  "lean_scope": "Lean checks the sharp scales for fixed pentagonal views, the polygon placement test, the altitude obstruction and central stability. The 1335 modules include the uniform bound, attainment, local rigidity, the pole tolerance, the two-placement criterion for adaptive openings, single_iff and uniform_iff. Independent integer checks verify the grid counts outside Lean.",
-  "lean_link": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Broad13Boost.lean",
+  "lean_scope": "Lean checks the sharp retained scale for fixed views, a finite placement criterion, the five-weight example, the central triangle obstruction and the geometric tests for oblique targets. The 1384 modules include the uniform 1e-24 excess, attainment and local rigidity. The grid counts come from separate integer checks. Earlier results include the two-placement criterion and the single_iff and uniform_iff reductions.",
+  "lean_link": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Broad13Boost.lean",
   "links": [
     {
       "label": "Combined Lean results",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Passage23.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage24.lean"
+    },
+    {
+      "label": "Sharp retained scale for fixed projections",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Sharp24.lean"
+    },
+    {
+      "label": "The crossing construction",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Retain24.lean"
+    },
+    {
+      "label": "Why the factor cannot increase",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Swap24Bound.lean"
+    },
+    {
+      "label": "Finite test at every spread budget",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Finite24.lean"
+    },
+    {
+      "label": "Minimum spread at a given scale",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Range24.lean"
+    },
+    {
+      "label": "Eliminating translations and weights",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Envelope24.lean"
+    },
+    {
+      "label": "From fixed frames to the full polygon test",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Planes24.lean"
+    },
+    {
+      "label": "Seven inequalities per moving point",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Seven24.lean"
+    },
+    {
+      "label": "Five different pole splits can be necessary",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Weights24.lean"
+    },
+    {
+      "label": "Why four host points are necessary",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Center24.lean"
+    },
+    {
+      "label": "The equatorial triangle obstruction",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Center24Exclusion.lean"
+    },
+    {
+      "label": "A rational fit near the triangle limit",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Center24Witness.lean"
+    },
+    {
+      "label": "Tilt and separation in the host",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Center24Tilt.lean"
+    },
+    {
+      "label": "Support lost by retaining only three points",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Center24Gap.lean"
+    },
+    {
+      "label": "Splitting the folded square on its diagonal",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Dir24Kite.lean"
+    },
+    {
+      "label": "Oblique triangles on closed cells",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Bands24.lean"
+    },
+    {
+      "label": "An explicit whole-cell certificate",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Dir24Record.lean"
+    },
+    {
+      "label": "Independent pole weights across a closed box",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Mesh24.lean"
+    },
+    {
+      "label": "Version 23 pentagonal openings",
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage23.lean"
     },
     {
       "label": "Pentagonal openings and translation",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Opening23.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Opening23.lean"
     },
     {
       "label": "Whole-cell pentagon proof",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Example23.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Example23.lean"
     },
     {
       "label": "Local enlargement",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Example23Gain.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Example23Gain.lean"
     },
     {
       "label": "Exact full-polygon criterion",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Full23.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Full23.lean"
     },
     {
       "label": "Sharp common-weight loss",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Gap23.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Gap23.lean"
     },
     {
       "label": "Stability in eight coordinates",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Center23Metric.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Center23Metric.lean"
     },
     {
       "label": "Placement across a closed region",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Mesh23.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Mesh23.lean"
     },
     {
       "label": "Correcting the polygon corner test",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Box23.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Box23.lean"
     },
     {
       "label": "The two projection frames",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Frame23.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Frame23.lean"
     },
     {
       "label": "Sharp pairwise and simultaneous scales",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Pair23.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Pair23.lean"
     },
     {
       "label": "An altitude obstruction",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Altitude23.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Altitude23.lean"
     },
     {
       "label": "Central stability and triangle limits",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Center23.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Center23.lean"
     },
     {
       "label": "Version 22 adaptive openings",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Passage22.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage22.lean"
     },
     {
       "label": "Triangles in the normalized opening",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Diamond22.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Diamond22.lean"
     },
     {
       "label": "Area limit on all refinements",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Limit22.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Limit22.lean"
     },
     {
       "label": "Why pairs do not suffice",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Pair22.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Pair22.lean"
     },
     {
       "label": "The exact two-placement criterion",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Sharp22.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Sharp22.lean"
     },
     {
       "label": "Adaptive openings and strict improvement",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Panel22.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Panel22.lean"
     },
     {
       "label": "Changing views with the pole split",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Height22.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Height22.lean"
     },
     {
       "label": "A complete representative cell",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Example22.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Example22.lean"
     },
     {
       "label": "Ten triples and one translation",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Triple22.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Triple22.lean"
     },
     {
       "label": "A pentagon requiring all five host vertices",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/FiveNeeded22.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/FiveNeeded22.lean"
     },
     {
       "label": "Two opposite faces and a failing center",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Stress22.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Stress22.lean"
     },
     {
       "label": "Uniform pole tolerance and rigidity",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Center22.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Center22.lean"
     },
     {
       "label": "Version 21 separated views",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Passage21.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage21.lean"
     },
     {
       "label": "Six endpoint tests",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Six21.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Six21.lean"
     },
     {
       "label": "Necessary pole separation bound",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Barrier21.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Barrier21.lean"
     },
     {
       "label": "Support bounds for all crossings",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Support21.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Support21.lean"
     },
     {
       "label": "A fixed moving view",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Tilt21.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Tilt21.lean"
     },
     {
       "label": "Corrected corners for tilted views",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Correction21.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Correction21.lean"
     },
     {
       "label": "Translation into the equatorial triangle",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Panel21.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Panel21.lean"
     },
     {
       "label": "Bounds for both horizontal signs",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Fee21.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Fee21.lean"
     },
     {
       "label": "Separated views",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Select21.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Select21.lean"
     },
     {
       "label": "A closed range of pole heights",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Range21.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Range21.lean"
     },
     {
       "label": "Four children with different targets",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Mixed21.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Mixed21.lean"
     },
     {
       "label": "A closed neighborhood of record 2,947",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Tight21.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Tight21.lean"
     },
     {
       "label": "Version 20 lifting results",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Passage20.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage20.lean"
     },
     {
       "label": "Five-point lifting",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Lift20.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Lift20.lean"
     },
     {
       "label": "Five depths on one line",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Line20.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Line20.lean"
     },
     {
       "label": "Eliminating the viewing direction",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/AxisFree20.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/AxisFree20.lean"
     },
     {
       "label": "Lifts on triangles",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Sparse20.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Sparse20.lean"
     },
     {
       "label": "The affine alternative at contact",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Alternative20.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Alternative20.lean"
     },
     {
       "label": "Separation of projected points",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Apart20.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Apart20.lean"
     },
     {
       "label": "Contracted lifts",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Stress20.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Stress20.lean"
     },
     {
       "label": "Pole tolerance and necessary separation",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Axis20.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Axis20.lean"
     },
     {
       "label": "Uniform tests over closed cells",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Bulk20.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Bulk20.lean"
     },
     {
       "label": "Version 19 reduction",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Passage19.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage19.lean"
     },
     {
       "label": "Exact pole-line criterion",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Lift19Criterion.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Lift19Criterion.lean"
     },
     {
       "label": "Three vertex chords",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Lift19Chords.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Lift19Chords.lean"
     },
     {
       "label": "Moving the three targets",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Lift19Blend.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Lift19Blend.lean"
     },
     {
       "label": "Sorted intervals",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Lift19Box.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Lift19Box.lean"
     },
     {
       "label": "Seven continuous regions",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Sector19Family.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Sector19Family.lean"
     },
     {
       "label": "A strict 1.1 comparison",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Sector19.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Sector19.lean"
     },
     {
       "label": "Center and corner checks",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Stress19.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Stress19.lean"
     },
     {
       "label": "An interior failure and repair",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Stress19Inside.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Stress19Inside.lean"
     },
     {
       "label": "Version 18 reduction",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Passage18.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage18.lean"
     },
     {
       "label": "Closed subdivision",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Cover18.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Cover18.lean"
     },
     {
       "label": "Center and corner",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Gram18Challenge.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Gram18Challenge.lean"
     },
     {
       "label": "Triangle comparison",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Face18.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Face18.lean"
     },
     {
       "label": "Two-segment comparison",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Tilt18.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Tilt18.lean"
     },
     {
       "label": "Gram permutation test",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Gram18.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Gram18.lean"
     },
     {
       "label": "Order of the projected sides",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Gram18Order.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Gram18Order.lean"
     },
     {
       "label": "Forbidden cone and alternative fit",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Add18.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Add18.lean"
     },
     {
       "label": "Twelve views",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Focus18.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Focus18.lean"
     },
     {
       "label": "Adaptive weights",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Sharp18.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Sharp18.lean"
     },
     {
       "label": "Enlarged pole tolerance",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Passage17.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage17.lean"
     },
     {
       "label": "Coordinate estimates",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Tip17.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Tip17.lean"
     },
     {
       "label": "Enlarged interval",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Join17.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Join17.lean"
     },
     {
       "label": "Joining the height ranges",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Band17.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Band17.lean"
     },
     {
       "label": "Version 16 reduction",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Passage16.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage16.lean"
     },
     {
       "label": "Slope test on closed cells",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Tri16Cell.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Tri16Cell.lean"
     },
     {
       "label": "Two reflections",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Orbit16.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Orbit16.lean"
     },
     {
       "label": "A midpoint placement",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Tri16Example.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Tri16Example.lean"
     },
     {
       "label": "Triangle comparisons",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Tri16Cost.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Tri16Cost.lean"
     },
     {
       "label": "Five-coordinate subdivision",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Grid16.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Grid16.lean"
     },
     {
       "label": "Real endpoint test",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Grid16Cell.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Grid16Cell.lean"
     },
     {
       "label": "Crossing point and height split",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Grid16Cube.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Grid16Cube.lean"
     },
     {
       "label": "Transverse restriction",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Grid16Reach.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Grid16Reach.lean"
     },
     {
       "label": "Vertex exchanges",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Core16.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Core16.lean"
     },
     {
       "label": "Endpoint obstruction",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Core16Block.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Core16Block.lean"
     },
     {
       "label": "Six independent pole coordinates",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Trial16Pole.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Trial16Pole.lean"
     },
     {
       "label": "Equatorial altitude intervals",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Trial16Band.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Trial16Band.lean"
     },
     {
       "label": "Finalist neighborhoods",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Trial16Finals.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Trial16Finals.lean"
     },
     {
       "label": "Pole coordinate exclusions",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Trial16.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Trial16.lean"
     },
     {
       "label": "Illustrated summary (PDF)",
-      "url": "https://devsingh05.github.io/math/five-vertex-nieuwland/v23/Global-five.pdf"
+      "url": "https://devsingh05.github.io/math/five-vertex-nieuwland/v24/Global-five.pdf"
     },
     {
       "label": "Every five-vertex solid in equatorial coordinates",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Radon15Chart.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Radon15Chart.lean"
     },
     {
       "label": "Bounds on the remaining coordinates",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Radon15Bounds.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Radon15Bounds.lean"
     },
     {
       "label": "Proof bundle (ZIP)",
-      "url": "https://raw.githubusercontent.com/DevSingh05/math/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Proof.zip"
+      "url": "https://raw.githubusercontent.com/DevSingh05/math/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Proof.zip"
     },
     {
       "label": "Version 15 reduction",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Passage15.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage15.lean"
     },
     {
       "label": "Oblique pole line",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Chord15Estimate.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Chord15Estimate.lean"
     },
     {
       "label": "Limit under all planar rotations",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Chord15Sharp.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Chord15Sharp.lean"
     },
     {
       "label": "Area and altitude",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Chord15.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Chord15.lean"
     },
     {
       "label": "Intermediate heights",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Strip15Bands.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Strip15Bands.lean"
     },
     {
       "label": "Unrestricted edge coordinates",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Strip15Height.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Strip15Height.lean"
     },
     {
       "label": "Sharp parallelogram cost",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Strip15Sharp.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Strip15Sharp.lean"
     },
     {
       "label": "Two exact signs",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Strip15.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Strip15.lean"
     },
     {
       "label": "Independent heights and offsets",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Drift15.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Drift15.lean"
     },
     {
       "label": "Separated pole feet",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Hunt15Shear.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Hunt15Shear.lean"
     },
     {
       "label": "Both feet outside",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Hunt15.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Hunt15.lean"
     },
     {
       "label": "Limit of one rectangle",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Hunt15Sharp.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Hunt15Sharp.lean"
     },
     {
       "label": "Version 14 comparisons",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Passage14.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage14.lean"
     },
     {
       "label": "Independent vertex movements",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Tube14.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Tube14.lean"
     },
     {
       "label": "Height ranges",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Tube14Transfer.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Tube14Transfer.lean"
     },
     {
       "label": "Independent pole displacements",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Offset14.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Offset14.lean"
     },
     {
       "label": "Host selection obstruction",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Offset14Test.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Offset14Test.lean"
     },
     {
       "label": "Scalene equators",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Scalene14.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Scalene14.lean"
     },
     {
       "label": "Sharp cross width",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Scalene14Sharp.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Scalene14Sharp.lean"
     },
     {
       "label": "One tall pole",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Oblique14All.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Oblique14All.lean"
     },
     {
       "label": "Both poles tall",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Pair14.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Pair14.lean"
     },
     {
       "label": "Short and intermediate heights",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Oblique14Span.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Oblique14Span.lean"
     },
     {
       "label": "Exact tilted orientation test",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Oblique14Sharp.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Oblique14Sharp.lean"
     },
     {
       "label": "Fixed-plane counterexample",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Search14All.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Search14All.lean"
     },
     {
       "label": "Exact six maxima",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Search14Sharp.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Search14Sharp.lean"
     },
     {
       "label": "Version 13 results",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Passage13.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage13.lean"
     },
     {
       "label": "Uniform passage",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Broad13Boost.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Broad13Boost.lean"
     },
     {
       "label": "Independent pole heights",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Shape13All.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Shape13All.lean"
     },
     {
       "label": "Support correction",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Correction13.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Correction13.lean"
     },
     {
       "label": "Two projection disks",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/AllViews13.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/AllViews13.lean"
     },
     {
       "label": "Four independent contacts",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/FourContacts.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/FourContacts.lean"
     },
     {
       "label": "Any slab direction",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Broad13Slab.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Broad13Slab.lean"
     },
     {
       "label": "Changing the weights",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Broad13Flex.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Broad13Flex.lean"
     },
     {
       "label": "A larger affine step",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Broad13Gain.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Broad13Gain.lean"
     },
     {
       "label": "Both geometric cases",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Broad13Pivot.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Broad13Pivot.lean"
     },
     {
       "label": "Sixty sample regions",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Sweep13Samples.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Sweep13Samples.lean"
     },
     {
       "label": "Version 12 results",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Passage12.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Passage12.lean"
     },
     {
       "label": "Version 12 uniform passage",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Uniform12.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Uniform12.lean"
     },
     {
       "label": "The two geometric cases",
@@ -680,11 +771,11 @@
     },
     {
       "label": "Width estimate",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Shape12Slab.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Shape12Slab.lean"
     },
     {
       "label": "Displaced poles",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Ana12Near.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Ana12Near.lean"
     },
     {
       "label": "Exchanging two coordinates",
@@ -692,7 +783,7 @@
     },
     {
       "label": "54 real regions",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Bulk12.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Bulk12.lean"
     },
     {
       "label": "Eleventh-edition results",
@@ -700,7 +791,7 @@
     },
     {
       "label": "All 128 boxes",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/Twin11.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/Twin11.lean"
     },
     {
       "label": "Largest box",
@@ -752,7 +843,7 @@
     },
     {
       "label": "Interpolated sight lines",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/SheetSound.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/SheetSound.lean"
     },
     {
       "label": "Twelve tilt certificates",
@@ -776,7 +867,7 @@
     },
     {
       "label": "Moving-angle test",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/MovingSpin.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/MovingSpin.lean"
     },
     {
       "label": "Adaptive spin example",
@@ -892,7 +983,7 @@
     },
     {
       "label": "Certificate equivalences",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/RationalCover.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/RationalCover.lean"
     },
     {
       "label": "Previous uniform estimate",
@@ -900,15 +991,15 @@
     },
     {
       "label": "Attainment",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Lean/GlobalFive.lean"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Lean/GlobalFive.lean"
     },
     {
       "label": "Verification record",
-      "url": "https://github.com/DevSingh05/math/blob/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23/Verification.txt"
+      "url": "https://github.com/DevSingh05/math/blob/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24/Verification.txt"
     },
     {
       "label": "Source and checks",
-      "url": "https://github.com/DevSingh05/math/tree/2fb1294f184243566c0e5b0d4db9826d6862da66/five-vertex-nieuwland/v23"
+      "url": "https://github.com/DevSingh05/math/tree/c207db84f2d144035b4a7e066591f671d10ac3a0/five-vertex-nieuwland/v24"
     }
   ],
   "history": [],
@@ -926,7 +1017,7 @@
     "symbol": "c",
     "direction": "lower",
     "formula": "\\nu(K)>1+c,\\quad c=10^{-24}",
-    "explanation": "The uniform excess of 10^(-24) comes from version 13. The exact pentagon optima concern specified views. Whether Hervay’s bipyramid attains the five-vertex minimum remains open."
+    "explanation": "The uniform excess of 10^(-24) comes from version 13. The sharp factor (1+b)/2 concerns the loss from restricting pole weights in fixed projections. Whether Hervay’s bipyramid attains the five-vertex minimum remains open."
   },
   "edition_files": {
     "v1": [
@@ -1066,11 +1157,17 @@
         "label": "Proof bundle (ZIP)",
         "file": "Proof.zip"
       }
+    ],
+    "v24": [
+      {
+        "label": "Proof bundle (ZIP)",
+        "file": "Proof.zip"
+      }
     ]
   },
   "slug": "five-vertex-nieuwland",
   "number": 74,
   "order": 1015,
-  "source_commit": "2fb1294f184243566c0e5b0d4db9826d6862da66",
-  "source_subdir": "v23"
+  "source_commit": "c207db84f2d144035b4a7e066591f671d10ac3a0",
+  "source_subdir": "v24"
 }

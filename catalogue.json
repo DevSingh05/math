@@ -4125,7 +4125,7 @@
       "Analysis"
     ],
     "origin": "Paper",
-    "teaser": "At scale 1.014, four shapes in one grid cell force a change of views. Moving the projections works along three paths connecting them.",
+    "teaser": "Both pole heights can vary freely while all six horizontal coordinates move by up to 0.00001. A new test divides the crossing region into three tetrahedra.",
     "related": [
       "tetrahedron-nieuwland"
     ],
@@ -4134,6 +4134,17 @@
     "supplements": 1,
     "credit": "",
     "evidence": [
+      "v27 retains the uniform excess of 1e-24. The unrestricted comparison with Hervay’s candidate remains open.",
+      "Take a longest equatorial edge from (0, 0) to (1, 0). Allow the opposite vertex to vary from (0.5, 0.8660254) and each pole foot from (0.5, 0.288675135). A common tolerance of 0.00001 per coordinate now covers all six horizontal coordinates at all positive heights. In this region the proposed lower bound holds and equality requires similarity to the candidate.",
+      "The earlier all-heights result used an apex tolerance of 0.0000000015 around the exact equilateral position. The new tolerance is over 6,600 times as large. If either pole height is at most 0.645141 or at least 0.645366, the lower bound is 1.00722384.",
+      "Order the heights and let the shorter range from 0.6 to 0.645141 and the taller up to 0.645275. The new proof covers this region by 14 strips. In seven of them, three affine scores add to a positive multiple of the height difference. At least one score is nonnegative. Its projection policy pays for every edge inequality.",
+      "All 45 policies use a moving projection that depends on the shape. Exact stress checks on 22,983 evaluations with nonnegative scores found no failures. In 661 of 3,402 equal-height tests, only one of the three supplied pairs of projections can work even after optimizing translation.",
+      "For a fixed equator and pole displacement, the crossing point and height split range over a triangular prism. Divide it into three tetrahedra. On each one, hold the projected opening fixed and interpolate a translation from the four corners. Convexity then covers every intermediate point.",
+      "The fixed opening matters. In an explicit counterexample using the full projected host, one pair of views and one translation work at all four corners at scale 1.008. At the barycenter, even a fresh translation gives a maximum of exactly 99157000/99647157 in those views, below one.",
+      "The first external pass uses Pythagorean directions with denominators up to 175. An integer test bounds the effect of division on the three residuals. This pass clears 1,662,971 of the 108,723,738 incoming representatives, leaving 107,060,767.",
+      "The prism test gives 13,594 additional representatives at scale 697/692. The two passes have zero overlap. The integer replay makes 5,220,096 corner tests, with four corners on each of three tetrahedra and 32 corners for the other five parameters.",
+      "The recorded placements use one moving view on 465 cells, two on 7,763 and three on 5,366. The example at signed indices (29, 116, 5, 7, 5) uses three distinct rational quaternions. These counts describe the supplied placements.",
+      "Together the passes clear 1,676,565 representatives and leave 107,047,173 in 6,825,283 runs. The remainder occupies 0.038943534673% of the raw chart, which includes inadmissible parameters. A failed test gives no upper bound on the passage number.",
       "v26 studies how the projections must change with the shape. It retains the uniform excess of 1e-24. The unrestricted comparison with Hervay’s candidate remains open.",
       "Fix a unit base with the third equatorial vertex at (1/2, 433/500). A vertical pole chord of length 433/500 can cross anywhere inside this triangle. Dividing the chord into two positive heights gives the third coordinate of a triangular prism.",
       "The certificate for scale 1.008 subdivides the prism into 9,028 tetrahedra. Within each tetrahedron it fixes the two orientations and interpolates a translation from the four corners. Mixed area inequalities control the interior. The proof ZIP contains all 259 files of subdivision data.",
@@ -4312,8 +4323,8 @@
       "The capped tetrahedron keeps the regular value for 1/3 < b ≤ 251/750. Every square-base pyramid, including arbitrary apex offsets, has passage number at least 1.00723."
     ],
     "case": null,
-    "lean_link": "https://github.com/DevSingh05/math/blob/24bd849cbe7b614fa6c32e19b9341727476db6f5/five-vertex-nieuwland/v26/Lean/Broad13Boost.lean",
-    "lean_scope": "Lean checks the obstruction for fixed views, the three moving arms, independent pole heights and the rule for height bands. Lean also checks every one of the 9,028 tetrahedra in the prism certificate and the extension to a neighborhood. Grid totals come from external integer checks. The 1708 modules retain the uniform bound, attainment, local rigidity, the two-placement criterion and the single_iff and uniform_iff reductions.",
+    "lean_link": "https://github.com/DevSingh05/math/blob/38f62a168866e400c1a1479803a63bee2d5abdaa/five-vertex-nieuwland/v27/Lean/Broad13Boost.lean",
+    "lean_scope": "Lean checks the all-heights comparison and stability estimate, the rule for covering the prism, an explicit cell and the counterexample at the barycenter. Grid totals are external integer calculations. The 1744 modules retain the uniform bound, attainment, local rigidity, the two-placement criterion and the single_iff and uniform_iff reductions.",
     "overlap": "Bence Hervay proposed the triangular bipyramid and proved its fixed-solid value. Tom Murphy VII and the Noperts contributors supplied the qualitative passage theorem.",
     "series": null,
     "tracked_bound": {
@@ -4715,6 +4726,21 @@
           "Verification": "https://github.com/DevSingh05/math/blob/24bd849cbe7b614fa6c32e19b9341727476db6f5/five-vertex-nieuwland/v26/Verification.txt"
         },
         "source": "https://github.com/DevSingh05/math/blob/24bd849cbe7b614fa6c32e19b9341727476db6f5/five-vertex-nieuwland/v26/README.md"
+      },
+      {
+        "edition": "v27",
+        "date": "2027-01-01",
+        "pin": "38f62a168866e400c1a1479803a63bee2d5abdaa",
+        "value": "1e-24",
+        "previous": "1e-24",
+        "change": "Bound unchanged",
+        "pdf": "https://github.com/DevSingh05/math/blob/38f62a168866e400c1a1479803a63bee2d5abdaa/five-vertex-nieuwland/v27/Global-five.pdf",
+        "detail": "Bound unchanged. Three tetrahedra cover the crossing and height split in a new test. A common horizontal tolerance of 0.00001 holds at all positive pole heights. External checks clear 1,676,565 more cells, leaving 107,047,173.",
+        "links": {
+          "Lean proof": "https://github.com/DevSingh05/math/blob/38f62a168866e400c1a1479803a63bee2d5abdaa/five-vertex-nieuwland/v27/Lean/Broad13Boost.lean",
+          "Verification": "https://github.com/DevSingh05/math/blob/38f62a168866e400c1a1479803a63bee2d5abdaa/five-vertex-nieuwland/v27/Verification.txt"
+        },
+        "source": "https://github.com/DevSingh05/math/blob/38f62a168866e400c1a1479803a63bee2d5abdaa/five-vertex-nieuwland/v27/README.md"
       }
     ]
   },

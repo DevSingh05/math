@@ -4040,7 +4040,7 @@
       "Analysis"
     ],
     "origin": "Paper",
-    "teaser": "Can five points fit through their own convex hull at a given scale? The ten pairwise distances must agree on five depths.",
+    "teaser": "Can one moving view work for every way the poles cross the equator? Six boundary cases decide the test for a triangular opening.",
     "related": [
       "tetrahedron-nieuwland"
     ],
@@ -4049,6 +4049,15 @@
     "supplements": 1,
     "credit": "",
     "evidence": [
+      "v21 retains the uniform excess of 1e-24. For a fixed moving view into the equatorial triangle, the exact support test reduces to three choices of crossing vertex and two choices of which pole lies in the equator. These six endpoints include degenerate configurations.",
+      "Lean proves a limit of the six tests. If the altitude is h, the scale is s and the projected pole distance is D before enlargement, passing requires s(h + D) ≤ 1. This excludes all fixed moving views in the ordered central region.",
+      "For separated views, the signs of the horizontal and vertical rows can depend on the crossing point and height split. The projected poles stay at least their total height apart before scaling.",
+      "At scale 1.00722384, a correction for the two apex coordinates makes the 32 corner tests sufficient throughout a closed box. A rational example passes every uncorrected corner but fails strictly inside for that same view.",
+      "From 362,263,000 representatives, the pole-aligned search covers 21,850,985 parents directly and 17,370,947 by covering all four children. This clears 39,221,932 and leaves 323,041,068.",
+      "The horizontal search covers 4,214,520 of the original inputs, including 194,862 already covered. The 4,019,658 additional cells leave 319,021,410 for the tilted search.",
+      "The tilted search adds 315,336 whole parents and 1,125,139 parents covered by all 32 children. A separate check verified 1,162,233,088 corners for these 1,440,475 successes.",
+      "Across the three searches, 44,682,065 additional parents pass. The 317,580,935 pending cells occupy 0.115535271107% of the raw coordinate chart, which includes inadmissible parameters. This share does not measure proof completion.",
+      "Among the 3,840 additional challenge samples, record 2,947 has a verified neighborhood. The bound 1.00722384 holds for every full-dimensional configuration obtained by changing each of the 15 vertex coordinates by at most 0.000000063762.",
       "v20 keeps the uniform excess at 1e-24. Lifting all five points into the hull reduces the fit to a line distance test. The ten gaps in squared distances must come from one common set of five depths.",
       "Each lifted point can be chosen in the convex hull of at most three original vertices. Below the passage number, the lifted points can determine the viewing direction. At contact the alternative includes an affine self-map expanding a plane.",
       "Pairwise nonnegativity alone can give a false positive. Contracting a valid configuration of lifts towards a point of the hull preserves nonnegative gaps but destroys depth consistency at the same scale and direction.",
@@ -4154,8 +4163,8 @@
       "The capped tetrahedron keeps the regular value for 1/3 < b ≤ 251/750. Every square-base pyramid, including arbitrary apex offsets, has passage number at least 1.00723."
     ],
     "case": null,
-    "lean_link": "https://github.com/DevSingh05/math/blob/656472d2c4411cf711fefd3d63848a48ce75e442/five-vertex-nieuwland/v20/Lean/Broad13Boost.lean",
-    "lean_scope": "Lean checks the five-point lifting criterion, the alternative at contact, the contraction obstruction, the enlarged pole tolerance and the necessary separation of the pole images. Lean also checks the corrected corner argument and an explicit region. The 1221 modules include the uniform bound, attainment, local rigidity, single_iff and uniform_iff. The grid and sample counts are external. The unrestricted comparison remains open.",
+    "lean_link": "https://github.com/DevSingh05/math/blob/158a4031f7457d5de35f92217fee41f4a1a8f33c/five-vertex-nieuwland/v21/Lean/Broad13Boost.lean",
+    "lean_scope": "Lean checks the six endpoint equivalence, the adaptive signs for separated views, the corrected corner test and explicit closed regions. The 1244 modules include the uniform bound, attainment, local rigidity, the pole tolerance, single_iff and uniform_iff. Separate integer checks verify the grid counts outside Lean.",
     "overlap": "Bence Hervay proposed the triangular bipyramid and proved its fixed-solid value. Tom Murphy VII and the Noperts contributors supplied the qualitative passage theorem.",
     "series": null,
     "tracked_bound": {
@@ -4164,7 +4173,7 @@
       "symbol": "c",
       "direction": "lower",
       "formula": "\\nu(K)>1+c,\\quad c=10^{-24}",
-      "explanation": "The universal excess remains 10^(-24), proved in version 13. The larger tolerance and the pole-aligned counts concern particular families. The sharp comparison remains open."
+      "explanation": "Version 13 proved the universal excess of 10^(-24). The larger scale 1.00722384 applies to the certified regions. A proof for all five-vertex solids at the conjectured minimum remains open."
     },
     "bound_versions": [
       {
@@ -4467,6 +4476,21 @@
           "Verification": "https://github.com/DevSingh05/math/blob/656472d2c4411cf711fefd3d63848a48ce75e442/five-vertex-nieuwland/v20/Verification.txt"
         },
         "source": "https://github.com/DevSingh05/math/blob/656472d2c4411cf711fefd3d63848a48ce75e442/five-vertex-nieuwland/v20/README.md"
+      },
+      {
+        "edition": "v21",
+        "date": "2027-01-01",
+        "pin": "158a4031f7457d5de35f92217fee41f4a1a8f33c",
+        "value": "1e-24",
+        "previous": "1e-24",
+        "change": "Bound unchanged",
+        "pdf": "https://github.com/DevSingh05/math/blob/158a4031f7457d5de35f92217fee41f4a1a8f33c/five-vertex-nieuwland/v21/Global-five.pdf",
+        "detail": "Bound unchanged. Six endpoint tests characterize a fixed view into the equatorial triangle. Searches using different target triangles, separated views and tilted frames clear 44,682,065 more cells, leaving 317,580,935 pending. The unrestricted comparison remains open.",
+        "links": {
+          "Lean proof": "https://github.com/DevSingh05/math/blob/158a4031f7457d5de35f92217fee41f4a1a8f33c/five-vertex-nieuwland/v21/Lean/Broad13Boost.lean",
+          "Verification": "https://github.com/DevSingh05/math/blob/158a4031f7457d5de35f92217fee41f4a1a8f33c/five-vertex-nieuwland/v21/Verification.txt"
+        },
+        "source": "https://github.com/DevSingh05/math/blob/158a4031f7457d5de35f92217fee41f4a1a8f33c/five-vertex-nieuwland/v21/README.md"
       }
     ]
   },

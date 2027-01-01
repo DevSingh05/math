@@ -1,0 +1,970 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={An explicit isogeny criterion for elliptic curves over the rationals},pdfauthor={Dev Pratap Singh}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\spe}{\operatorname{sp}}
+\newcommand{\avg}{\operatorname*{avg}}
+\newcommand{\Deb}{\operatorname{Deb}}
+\newcommand{\Cns}{C_{\mathrm{ns}}}
+
+\title[An explicit isogeny criterion for elliptic curves]{An explicit isogeny criterion for elliptic curves over the rationals}
+\author{Dev Pratap Singh}
+\date{December 31, 2026}
+\subjclass[2020]{Primary 11G05; Secondary 11F66, 11M41, 11F80, 11Y35}
+\keywords{elliptic curves, isogeny theorem, Frobenius traces, Rankin--Selberg L-functions, explicit formula, open image theorem}
+
+\begin{document}
+
+\begin{abstract}
+Let $E$ and $E'$ be elliptic curves over $\Q$ with conductors $N$ and $N'$ which are not isogenous.
+We prove that there is a prime $p\nmid NN'$ with $a_p(E)\neq a_p(E')$ and
+$p<(3\log(NN')+4\log\log(NN'))^2$, and that $p<9(\log NN')^2$ whenever $NN'\le 10^{16}$;
+more precisely $p<(\log D)^2$ with $D=(NN')^3/\gcd(N,N')^2$ when $D\le 10^{48}$.
+Curves with complex multiplication and all reduction types are allowed.
+The proof applies Weil's explicit formula, with a pair of test functions built from one odd function,
+to the three Rankin--Selberg $L$-functions of the pair. It uses the Riemann hypothesis for these three
+$L$-functions, which is contained in Theorem~9.17 of a preprint of 25 December 2026; without that input our
+statements hold under the generalized Riemann hypothesis for these three $L$-functions. All numerical constants are certified in interval arithmetic.
+As a consequence we show, under the same hypothesis and independently of recent announcements on Serre's uniformity question, that for an elliptic curve
+without complex multiplication of conductor $N\le 10^{11}$ the mod $\ell$ Galois representation is surjective for every prime $\ell>\max(37,\,8\log N+16.64)$.
+We also compare all $2\,342\,009\,591\,670$ pairs of isogeny classes of conductor below $500000$: the
+largest value of the least prime of good reduction at which the traces differ is $109$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}
+For an elliptic curve $E$ over $\Q$ of conductor $N$ and a prime $p\nmid N$ let
+$a_p(E)=p+1-\#E(\F_p)$. By Faltings's isogeny theorem \cite[Korollar~2]{Fal}, two elliptic curves $E$, $E'$
+over $\Q$ with conductors $N$, $N'$ are isogenous over $\Q$ if and only if $a_p(E)=a_p(E')$ for all primes $p\nmid NN'$.
+We are interested in an explicit bound, in terms of $N$ and $N'$, for the least prime $p\nmid NN'$ with
+$a_p(E)\ne a_p(E')$ when $E$ and $E'$ are not isogenous. Throughout the paper we put
+\[
+ D=D(E,E')=\frac{(NN')^3}{\gcd(N,N')^2},\qquad\text{so that } \log D=3\log(NN')-2\log\gcd(N,N').
+\]
+
+All known bounds of polylogarithmic size rest on a Riemann hypothesis. Serre \cite[Th\'eor\`eme~21]{Se81} obtained
+$p\ll(\log \rad NN')^2(\log\log(2\rad NN'))^{12}$ for any two non-isogenous elliptic curves over $\Q$, under the Riemann hypothesis
+for Dedekind zeta functions. Under the same hypothesis Mayle and Wang \cite[Theorem~2]{MW} proved, for curves without complex multiplication, the explicit bound
+\begin{equation}\label{eq:MW}
+ p\le\bigl(482\log\rad(2NN')+2880\bigr)^2 .
+\end{equation}
+Chen and Swidinsky \cite[Theorems~1.3 and~1.5]{CS} improved this, under the Riemann hypothesis for Artin $L$-functions, to
+\begin{equation}\label{eq:CS}
+ p\le\bigl(124\log\rad(2NN')+561\bigr)^2
+\end{equation}
+when the mod $2$ representations of $E$ and $E'$ are not isomorphic, or are isomorphic and absolutely irreducible (complex multiplication being allowed \cite[Remark~1.4]{CS}),
+and to $p\le(223\log\rad(2NN')+1127)^2$ when $E$ and $E'$ are quadratic twists of each other without complex multiplication. These are the best explicit bounds we know of.
+
+Using symmetric power $L$-functions, Bucur and Kedlaya \cite[Theorem~4.3]{BK} and Chen, Park and Swaminathan \cite[Theorem~1.1]{CPS}
+bounded the least prime at which the traces have opposite signs; the latter obtain the explicit bound $p<((32+o(1))\log NN')^2$
+for semistable curves without complex multiplication. Bucur, Fit\'e and Kedlaya \cite{BFK2} (see also \cite{BFK1}) treat abelian varieties $A$, $A'$ over a number field with $\Hom(A,A')=0$:
+under the generalized Riemann hypothesis for the motivic $L$-functions attached to $A$ and $A'$ there is a prime of good reduction, of norm $O((\log2NN')^2)$, at which the traces are non-zero and of opposite sign, where the implied constant depends on the field and the dimensions.
+
+\subsection{The input}
+Let $\pi_E$ be the cuspidal automorphic representation of $\GL_2(\A_\Q)$ attached to $E$ by the modularity theorem,
+normalised to be unitary, so that $L(s,\pi_E)=L(E,s+\tfrac12)$. We use the following statement from the preprint \cite{AV},
+which we quote together with the definition it refers to.
+
+\begin{definition}[{\cite[Definition~9.16]{AV}}]\label{def:reg}
+Let $K$ be totally real or CM, $c$ its complex conjugation (trivial in the totally real case) and $K^+$ its maximal totally
+real subfield. Following \cite[Section~2.1]{BLGGT}, an automorphic representation $\pi$ of $\GL_n(\A_K)$ is \emph{regular algebraic}
+if its infinitesimal character at infinity is that of an irreducible algebraic representation of
+$\operatorname{Res}_{K/\Q}\GL_n$. It is \emph{polarizable} if
+$\pi^c\simeq\pi^\vee\otimes(\mu\circ N_{K/K^+}\circ\det)$
+for some Hecke character $\mu$ of $K^+$ with $\mu_v(-1)$ the same at all real places.
+\end{definition}
+
+\begin{theorem}[{\cite[Theorem~9.17]{AV}}]\label{thm:input}
+Let $K$ be totally real or CM. For every regular algebraic polarizable cuspidal representation $\pi$ of $\GL_n(\A_K)$,
+the associated Galois representations are absolutely irreducible at every finite coefficient place.
+
+Every zero of the completed standard $L$-function of $\pi$ in unitary normalization lies on $\Re s=1/2$. The same holds
+for the completed Rankin--Selberg $L$-function of any pair of such representations, of arbitrary ranks.
+\end{theorem}
+
+We take Theorem~\ref{thm:input} as given and do not discuss its proof. It enters only through the following hypothesis.
+
+\begin{definition}\label{def:H}
+For elliptic curves $E$, $E'$ over $\Q$ we say that \emph{hypothesis $\mathrm{H}(E,E')$ holds} if all zeros of the three completed
+Rankin--Selberg $L$-functions $\Lambda(s,\pi_E\times\pi_{E'})$, $\Lambda(s,\pi_E\times\pi_E)$ and $\Lambda(s,\pi_{E'}\times\pi_{E'})$
+have real part $1/2$.
+\end{definition}
+
+The representation $\pi_E$ is cuspidal, has trivial central character, and its archimedean component is the discrete series of
+weight $2$, whose infinitesimal character is that of the trivial representation of $\GL_2$. Hence $\pi_E$ is regular algebraic
+in the sense of Definition~\ref{def:reg} (with $K=\Q$), and it is polarizable with $\mu=1$ because $\pi_E^\vee\simeq\pi_E$.
+Therefore Theorem~\ref{thm:input} gives $\mathrm{H}(E,E')$ for every pair $E$, $E'$.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:A}
+Let $E$, $E'$ be elliptic curves over $\Q$ with conductors $N$, $N'$ which are not isogenous over $\Q$, and assume hypothesis $\mathrm{H}(E,E')$ (which holds by Theorem~\ref{thm:input}).
+Suppose that $D=(NN')^3/\gcd(N,N')^2\le 10^{48}$; this holds whenever $NN'\le 10^{16}$. Then there is a prime $p\nmid NN'$ with
+$a_p(E)\neq a_p(E')$ and
+\[
+ p<(\log D)^2=\bigl(3\log(NN')-2\log\gcd(N,N')\bigr)^2\le 9\,(\log NN')^2 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:B}
+Let $E$, $E'$ be elliptic curves over $\Q$ with conductors $N$, $N'$ which are not isogenous over $\Q$, and assume hypothesis $\mathrm{H}(E,E')$ (which holds by Theorem~\ref{thm:input}). Then there is a prime
+$p\nmid NN'$ with $a_p(E)\neq a_p(E')$ and
+\[
+ p<\bigl(\log D+4\log(\tfrac13\log D)\bigr)^2\le\bigl(3\log(NN')+4\log\log(NN')\bigr)^2 .
+\]
+\end{theorem}
+
+In other words, two elliptic curves over $\Q$ are isogenous if and only if their Frobenius traces agree at all primes of good
+reduction below $(3\log(NN')+4\log\log(NN'))^2$; for $NN'\le 10^{16}$ the primes below $9(\log NN')^2$ suffice, and for two curves
+of the same conductor $N\le 10^{12}$ the primes below $16(\log N)^2$ suffice. Both theorems follow from a more precise
+inequality, Theorem~\ref{thm:M}, which takes the actual set of primes of bad reduction into account; for a given pair it gives a slightly smaller
+bound (Table~\ref{tab:records}). In particular $p<(3\log(NN')-\log\gcd(N,N'))^2$ when $(NN')^3/\gcd(N,N')\le10^{48}$; the sharper quantity $D$ comes from
+a refinement, due to Bushnell and Henniart, of their bound for the conductor of a pair (see \eqref{eq:BH}).
+
+\begin{corollary}\label{cor:C}
+Let $E$ be an elliptic curve over $\Q$ without complex multiplication, of conductor $N$, and put $Z^*=4\log N+12\log 2$.
+Let $\ell>37$ be a prime such that the representation $\bar\rho_{E,\ell}$ of $\operatorname{Gal}(\overline{\Q}/\Q)$ on $E[\ell]$ is not surjective,
+let $E_\Delta$ be the quadratic twist of $E$ attached to $\ell$ in Section~\ref{sec:C}, and assume hypothesis $\mathrm{H}(E,E_\Delta)$ (which holds by Theorem~\ref{thm:input}). Then
+\[
+ \ell<2Z^*=8\log N+16.64 \quad\text{if } N\le 10^{11},\qquad
+ \ell<2\bigl(Z^*+4\log(Z^*/3)\bigr)\quad\text{in general.}
+\]
+\end{corollary}
+
+Thus, granting Theorem~\ref{thm:input}, $\bar\rho_{E,\ell}$ is surjective for every prime $\ell>\max(37,\,8\log N+16.64)$ when $N\le10^{11}$.
+The earlier explicit bounds are $\ell\le 964\log\rad(2N)+5760$, due to Mayle and Wang \cite[Theorem~1]{MW} under the Riemann hypothesis for Dedekind zeta functions,
+and $\ell\le446\log\rad(2N)+2254$, due to Chen and Swidinsky \cite[Theorem~1.7]{CS} under the Riemann hypothesis for Artin $L$-functions.
+
+Serre's uniformity question asks whether there is an absolute constant $C$ such that $\bar\rho_{E,\ell}$ is surjective for every elliptic curve $E$ over $\Q$ without complex multiplication and every prime $\ell>C$; in its strong form, $C=37$.
+Two recent public texts claim an affirmative answer. The preprint \cite{Hex} (version~3, 21 December 2026) states in its abstract the strong form, surjectivity for every prime $\ell>37$; its page notes that the arguments have not been formally verified.
+The development \cite{SUL} is a formalisation in Lean~4 of the existence of such a constant, with $C=2^{2^{145}}$.
+We have not examined these texts and do not rely on them. If the claim of \cite{Hex} is correct, it contains Corollary~\ref{cor:C} for every $N$; the statement of \cite{SUL} alone does not: its constant exceeds $8\log N+16.64$ unless $\log N>2^{2^{145}-4}$.
+In either case Corollary~\ref{cor:C} is an independent derivation, from hypothesis $\mathrm{H}(E,E_\Delta)$ alone, of surjectivity for $\ell>\max(37,\,8\log N+16.64)$.
+
+\begin{remark}\label{rem:conditional}
+Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:M} and Corollary~\ref{cor:C} are proved for every pair of curves satisfying the hypothesis $\mathrm{H}$ of Definition~\ref{def:H}.
+Thus, without Theorem~\ref{thm:input}, they hold as stated under the generalized Riemann hypothesis for the three $L$-functions
+$L(s,\pi_E\times\pi_{E'})$, $L(s,\pi_E\times\pi_E)$, $L(s,\pi_{E'}\times\pi_{E'})$ (for Corollary~\ref{cor:C}: with $E'=E_\Delta$). Nothing else from \cite{AV} is used.
+Since $L(s,\pi_E\times\pi_E)=\zeta(s)L(s,\Sym^2 E)$ up to the normalisation of the variable, for the two self-products the hypothesis is also contained in the Riemann
+hypothesis for $\zeta$ together with \cite[Theorem~1.3]{RH} for $m=2$.
+\end{remark}
+
+The last result is a computation on Cremona's tables \cite{Cre,ecdata}, which contain every elliptic curve over $\Q$ of conductor below $500000$.
+
+\begin{proposition}\label{prop:data}
+There are $2\,164\,260$ isogeny classes of elliptic curves over $\Q$ of conductor less than $500000$. For every pair of distinct classes,
+with conductors $N$, $N'$, there is a prime $p\le 109$, $p\nmid NN'$, at which the traces of Frobenius differ. The value $109$ is attained
+exactly once, by the classes \textup{193600cw} and \textup{484128bm} of the curves $y^2=x^3+3025x$ and $y^2=x^3-15129x$.
+\end{proposition}
+
+For the pair in Proposition~\ref{prop:data}, Theorem~\ref{thm:A} gives the bound $(\log D)^2=4741.6$; the distribution of the least
+distinguishing prime over all pairs is given in Table~\ref{tab:hist}.
+
+\subsection{Method}
+Let $x=e^{2\lambda}$ and suppose that $a_p(E)=a_p(E')$ for all $p<x$, $p\nmid NN'$. Then the local factors of
+$L(s,\pi_E\times\pi_{E'})$, $L(s,\pi_E\times\pi_E)$ and $L(s,\pi_{E'}\times\pi_{E'})$ coincide at these primes, but the first function is entire
+while the other two have a pole at $s=1$. We apply Weil's explicit formula to the first with a test function $g_a$ and to the other two with a
+test function $g_b$, where $g_a$ and $g_b$ are the autocorrelations of $f_e(v)=\sinh(|v|/2)$ and of the odd function $f_o(v)=\sinh(v/2)$ on $[-\lambda,\lambda]$.
+Three features make the argument efficient. First, $g_a+g_b\ge0$, so the primes with equal traces contribute with a favourable sign.
+Second, both Fourier transforms are non-negative, so under the Riemann hypothesis the sums over zeros can be dropped without loss.
+Third, because $f_o$ is odd, the pole contributes $M(g_b)=-2(\sinh\lambda-\lambda)^2$ with $g_b(0)=\sinh\lambda-\lambda$; this is the minimum of $M(g)/g(0)$ over all autocorrelations $g$ of
+real functions supported on $[-\lambda,\lambda]$, since $2\langle f,a\rangle\langle f,b\rangle\ge\langle a,b\rangle-\|a\|\,\|b\|$ for a unit vector $f$, applied to $a=e^{v/2}$, $b=e^{-v/2}$. The outcome is the inequality
+\[
+ \sqrt x-\frac1{\sqrt x}-\log x+\kappa-E(\lambda)\le\log D+\sum_{p\mid NN'}\tau_p(\lambda),\qquad \kappa=8(\gamma+\log 2\pi)-4=15.3207\ldots,
+\]
+with explicit elementary functions $E(\lambda)\to0$ and $\tau_p(\lambda)\to0$ (Theorem~\ref{thm:M}). The terms $\tau_p$ account for the primes of bad reduction, at which
+nothing is assumed; they are bounded by an analysis of the Weil--Deligne representations and of the conductors of their tensor products (Section~\ref{sec:local}).
+
+\subsection{Organisation and conventions}
+Section~\ref{sec:prelim} collects the facts on Rankin--Selberg $L$-functions and proves the explicit formula in the form we need.
+Section~\ref{sec:test} computes the test functions, Section~\ref{sec:local} treats the bad primes, and Section~\ref{sec:M} proves the master inequality.
+Theorems~\ref{thm:A} and~\ref{thm:B} are proved in Sections~\ref{sec:A} and~\ref{sec:B}, Corollary~\ref{cor:C} in Section~\ref{sec:C}.
+Section~\ref{sec:data} describes the computations, Section~\ref{sec:related} compares with earlier work, and Section~\ref{sec:open} lists open questions.
+
+Interval-arithmetic verifications are carried out with Arb \cite{Arb} through python-flint; the scripts and their logs are in the folder \texttt{cert} accompanying this paper.
+A reference of the form [C3] points to the block of the script \texttt{certify.py} which certifies the claim. Throughout, $\gamma$ is Euler's constant,
+$\psi=\Gamma'/\Gamma$, $\Gamma_\C(s)=2(2\pi)^{-s}\Gamma(s)$, and $\log$ is the natural logarithm.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Weil--Deligne representations of elliptic curves}\label{ss:WD}
+Let $p$ be a prime and $E$ an elliptic curve over $\Q$. Let $\rho_{E,p}$ denote the Frobenius-semisimple Weil--Deligne representation of the Weil group $W_{\Q_p}$
+attached to $H^1_{\mathrm{et}}(E_{\overline{\Q}},\Q_\ell)$, $\ell\ne p$, twisted by the unramified character sending a geometric Frobenius $\Phi$ to $p^{-1/2}$.
+It is two-dimensional, has trivial determinant, and its conductor exponent $a(\rho_{E,p})$ is $f_p=\operatorname{ord}_pN$. We write $I$ for the inertia subgroup, and $\spe(2)$ for the Weil--Deligne representation on $\C e_0\oplus\C e_1$ on which inertia acts trivially,
+$\Phi e_0=p^{-1/2}e_0$, $\Phi e_1=p^{1/2}e_1$, and the monodromy operator is $e_1\mapsto e_0\mapsto 0$.
+By \cite[\S\S 13--15]{Roh}, $\rho_{E,p}$ is of exactly one of the following two types.
+\begin{itemize}
+\item[(U)] The monodromy operator is $0$ and $\rho_{E,p}$ is a semisimple representation of $W_{\Q_p}$ on which $I$ acts through a finite group $\Phi_I\subset\SL_2(\C)$.
+This is the case of potentially good reduction; $\Phi_I=1$ if and only if $E$ has good reduction at $p$, and then the eigenvalues of $\Phi$ are $e^{\pm i\theta_p}$ with $a_p(E)=2\sqrt p\cos\theta_p$.
+\item[(S)] $\rho_{E,p}\simeq\spe(2)\otimes\eta$ with a character $\eta$ of $W_{\Q_p}$ of order at most $2$. This is the case of potentially multiplicative reduction; $\eta$ is unramified if and only if the reduction is multiplicative,
+and then $a(\rho_{E,p})=1$; otherwise $a(\rho_{E,p})=2a(\eta)\ge2$.
+\end{itemize}
+In case (U) the image of $W_{\Q_p}$ is relatively compact, so $\rho_{E,p}$ is unitary, and it is self-dual because it has trivial determinant; hence its character is real valued.
+For a Weil--Deligne representation $\sigma=(\sigma_0,N_\sigma)$ on a space $V$ we use the $L$-factor $\det(1-p^{-s}\Phi\mid(\ker N_\sigma)^I)^{-1}$ and the conductor exponent
+\begin{equation}\label{eq:condWD}
+ a(\sigma)=a(\sigma_0)+\dim V^I-\dim(\ker N_\sigma)^I,
+\end{equation}
+where $a(\sigma_0)$ is the Artin conductor of the representation $\sigma_0$ of $W_{\Q_p}$ \cite[\S 10]{Roh}. If $I$ acts on $V$ through a finite group with ramification groups $G_0\supseteq G_1\supseteq\cdots$ (lower numbering), then \cite[Chapter~VI, \S 2]{SeLF}
+\begin{equation}\label{eq:artin}
+ a(\sigma_0)=\sum_{i\ge0}\frac{|G_i|}{|G_0|}\dim\bigl(V/V^{G_i}\bigr).
+\end{equation}
+
+\subsection{Rankin--Selberg L-functions}\label{ss:RS}
+Let $\pi=\pi_E$ and $\pi'=\pi_{E'}$. By the modularity theorem \cite{Wi,TW,BCDT} these are cuspidal automorphic representations of $\GL_2(\A_\Q)$ with trivial central character, so they are unitary and self-dual, and their components at $p$ correspond to
+$\rho_{E,p}$, $\rho_{E',p}$ under the local Langlands correspondence \cite{Car}. If $E$ and $E'$ are not isogenous, then $\pi\not\simeq\pi'$, by Faltings's theorem \cite[Korollar~2]{Fal} and the strong multiplicity one theorem.
+
+Let $(\pi_1,\pi_2)$ be one of the pairs $(\pi,\pi')$, $(\pi,\pi)$, $(\pi',\pi')$ and write $\rho_{1,p}$, $\rho_{2,p}$ for the corresponding Weil--Deligne representations. The Rankin--Selberg $L$-function
+\cite{JPSS,JS1} has the following properties (see \cite[Lecture~8 and Theorems~9.1, 9.2]{Cog} and \cite{GS}).
+\begin{itemize}
+\item[(R1)] $L(s,\pi_1\times\pi_2)=\prod_pL_p(s,\pi_{1,p}\times\pi_{2,p})$ for $\Re s>1$, and the completed function
+\[
+ \Lambda(s,\pi_1\times\pi_2)=q(\pi_1\times\pi_2)^{s/2}\,\Gamma_\C(s)\Gamma_\C(s+1)\,L(s,\pi_1\times\pi_2)
+\]
+extends meromorphically to $\C$, is of order $1$, is bounded in vertical strips away from its poles, and satisfies $\Lambda(s,\pi_1\times\pi_2)=\pm\Lambda(1-s,\pi_1\times\pi_2)$.
+The archimedean factor is the one attached to the tensor square of the parameter of the weight $2$ discrete series, which is the sum of the parameter of the weight $3$ discrete series and of the two characters of $\R^\times$ of order at most $2$.
+\item[(R2)] $\Lambda(s,\pi_1\times\pi_2)$ is entire if $\pi_1\not\simeq\pi_2$, and has exactly two poles, at $s=0$ and $s=1$, both simple, if $\pi_1\simeq\pi_2$.
+\item[(R3)] The local factor $L_p(s,\pi_{1,p}\times\pi_{2,p})$ and the exponent of $p$ in the conductor $q(\pi_1\times\pi_2)$ are the $L$-factor and the conductor exponent of the Weil--Deligne representation
+$\rho_{1,p}\otimes\rho_{2,p}$, by the compatibility of the local Langlands correspondence with pairs \cite{HT,He}.
+\end{itemize}
+We write
+\[
+ -\frac{L'}{L}(s,\pi_1\times\pi_2)=\sum_{n\ge1}\Lambda_{12}(n)n^{-s},\qquad \Lambda_{12}(p^j)=c_{12}(p^j)\log p,
+\]
+where by (R3)
+\begin{equation}\label{eq:cdef}
+ c_{12}(p^j)=\tr\bigl(\Phi^j\mid(\ker N)^I\bigr)\quad\text{for the Weil--Deligne representation } \rho_{1,p}\otimes\rho_{2,p}.
+\end{equation}
+We use the indices $12$, $11$, $22$ for the pairs $(\pi,\pi')$, $(\pi,\pi)$, $(\pi',\pi')$. At a prime $p\nmid NN'$, with $t_j=2\cos(j\theta_p)$ for $E$ and $t_j'=2\cos(j\theta'_p)$ for $E'$,
+\begin{equation}\label{eq:good}
+ c_{12}(p^j)=t_jt_j',\qquad c_{11}(p^j)=t_j^2,\qquad c_{22}(p^j)=t_j'^2 .
+\end{equation}
+For the conductor of a tensor product we use two theorems of Bushnell and Henniart. Their general bound \cite[Theorem~1]{BH} reads
+$a(\rho\otimes\rho')\le 2a(\rho)+2a(\rho')-\min(a(\rho),a(\rho'))$ for two-dimensional $\rho$, $\rho'$. When $\det\rho\cdot\det\rho'$ is unramified they proved the sharper bound
+\cite[Appendix~B, Theorems~B.1 and~B.2]{BTZ}, which applies to $\rho$, $\rho'$ as in Section~\ref{ss:WD} because these have trivial determinant:
+\begin{equation}\label{eq:BH}
+ a(\rho\otimes\rho')\le 2a(\rho)+2a(\rho')-2\min\bigl(a(\rho),a(\rho')\bigr).
+\end{equation}
+If one uses only \cite[Theorem~1]{BH}, all arguments below go through with $\min(f,f')$ in place of $2\min(f,f')$ in \eqref{eq:betadef}, that is, with $(NN')^3/\gcd(N,N')$ in place of $D$.
+
+\subsection{The explicit formula}
+Let $g:\R\to\R$ be even and put $h(t)=\int_\R g(u)e^{itu}\,du$. We consider the class $\mathcal T_L$ of functions $g$ which are even, real valued, continuous, supported in $[-L,L]$, and satisfy $h(t)\ll(1+t^2)^{-1}$ for real $t$.
+For such $g$ the function $h$ is entire, and we put
+\begin{align*}
+ M(g)&=h(\tfrac i2)+h(-\tfrac i2)=\int_\R g(u)\bigl(e^{u/2}+e^{-u/2}\bigr)\,du,\\
+ J(g)&=\frac1\pi\int_\R\Re\Bigl(-2\log 2\pi+\psi(\tfrac12+it)+\psi(\tfrac32+it)\Bigr)h(t)\,dt .
+\end{align*}
+
+\begin{proposition}\label{prop:EF}
+Assume hypothesis $\mathrm{H}(E,E')$. Let $(\pi_1,\pi_2)$ be one of the three pairs, let $r\in\{0,1\}$ be the order of the pole of $L(s,\pi_1\times\pi_2)$ at $s=1$, and let $g\in\mathcal T_L$. Then
+\begin{equation}\label{eq:EF}
+ \sum_{n\ge1}\frac{\Lambda_{12}(n)}{\sqrt n}\,g(\log n)=\frac12\Bigl[\,r\,M(g)+g(0)\log q(\pi_1\times\pi_2)+J(g)-\sum_{\gamma}h(\gamma)\Bigr],
+\end{equation}
+where $\gamma$ runs over the real numbers such that $\tfrac12+i\gamma$ is a zero of $\Lambda(s,\pi_1\times\pi_2)$, with multiplicity; the sum converges absolutely.
+In particular, if $h(t)\ge0$ for all real $t$, then
+\begin{equation}\label{eq:EFineq}
+ \sum_{n\ge1}\frac{\Lambda_{12}(n)}{\sqrt n}\,g(\log n)\le\frac12\Bigl[\,r\,M(g)+g(0)\log q(\pi_1\times\pi_2)+J(g)\Bigr].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+This is Weil's explicit formula; compare \cite[Theorem~5.12]{IK} and \cite[\S I.2]{Mes}. We give the argument because we need the exact shape of each term and test functions which are not smooth.
+Write $\Lambda(s)=\Lambda(s,\pi_1\times\pi_2)$, $q=q(\pi_1\times\pi_2)$ and $\gamma_\infty(s)=\Gamma_\C(s)\Gamma_\C(s+1)$.
+
+Suppose first that $g$ is smooth, and put $H(s)=\int g(u)e^{(s-1/2)u}\,du=h((s-\tfrac12)/i)$. Then $H$ is entire, $H(1-s)=H(s)$, and $H$ decays faster than any power of $|\Im s|$ in vertical strips.
+By (R1) and \cite[Proposition~5.7]{IK} the number of zeros $\tfrac12+i\gamma$ with $T\le|\gamma|\le T+1$ is $O(\log(qT))$, and $\frac{L'}{L}(s)$ differs by $O(\log(q(|s|+2)))$ from the sum of $(s-\rho)^{-1}$ over the zeros $\rho$ with $|s-\rho|<1$ and the polar terms; hence there are $T_k\to\infty$ such that $\Lambda'/\Lambda(s)\ll\log^2(qT_k)$ on the segments $|\Im s|=T_k$, $-\frac12\le\Re s\le\frac32$.
+Integrating $\frac{\Lambda'}{\Lambda}(s)H(s)$ over the boundary of the rectangle $-\frac12\le\Re s\le\frac32$, $|\Im s|\le T_k$ and letting $k\to\infty$ we obtain
+\[
+ \frac1{2\pi i}\int_{(3/2)}\frac{\Lambda'}{\Lambda}(s)H(s)\,ds-\frac1{2\pi i}\int_{(-1/2)}\frac{\Lambda'}{\Lambda}(s)H(s)\,ds=\sum_\gamma h(\gamma)-r\bigl(H(0)+H(1)\bigr).
+\]
+The functional equation gives $\frac{\Lambda'}{\Lambda}(1-s)=-\frac{\Lambda'}{\Lambda}(s)$, so the substitution $s\mapsto1-s$ shows that the second integral is the negative of the first. Now
+$\frac{\Lambda'}{\Lambda}=\frac12\log q+\frac{\gamma_\infty'}{\gamma_\infty}+\frac{L'}{L}$, the Dirichlet series of $L'/L$ converges absolutely on $\Re s=\frac32$, and moving the line of integration to $\Re s=\frac12$ in each of the following integrals,
+\[
+ \frac1{2\pi i}\int_{(3/2)}H(s)\,ds=g(0),\qquad\frac1{2\pi i}\int_{(3/2)}n^{-s}H(s)\,ds=\frac{g(\log n)}{\sqrt n},
+\]
+\[
+ \frac1{2\pi i}\int_{(3/2)}\frac{\gamma_\infty'}{\gamma_\infty}(s)H(s)\,ds=\frac1{2\pi}\int_\R\frac{\gamma_\infty'}{\gamma_\infty}(\tfrac12+it)h(t)\,dt=\frac12J(g),
+\]
+because $\frac{\gamma'_\infty}{\gamma_\infty}(s)=-2\log 2\pi+\psi(s)+\psi(s+1)$ is holomorphic for $\Re s>0$ and $h$ is even. Since $H(0)+H(1)=M(g)$, this is \eqref{eq:EF}.
+
+For general $g\in\mathcal T_L$ let $\phi\ge0$ be a smooth even function supported in $[-1,1]$ with integral $1$, $\phi_\varepsilon(u)=\varepsilon^{-1}\phi(u/\varepsilon)$, and apply the formula to $g_\varepsilon=g*\phi_\varepsilon$, whose transform is $h\,\widehat{\phi_\varepsilon}$ with $|\widehat{\phi_\varepsilon}|\le1$ on $\R$ and $\widehat{\phi_\varepsilon}\to1$ locally uniformly on $\C$.
+As $\varepsilon\to0$, the left side of \eqref{eq:EF} converges because it is a finite sum and $g_\varepsilon\to g$ uniformly; $M(g_\varepsilon)\to M(g)$ and $g_\varepsilon(0)\to g(0)$; and $J(g_\varepsilon)\to J(g)$, $\sum_\gamma h(\gamma)\widehat{\phi_\varepsilon}(\gamma)\to\sum_\gamma h(\gamma)$ by dominated convergence,
+since $\int|h(t)|\log(2+|t|)\,dt<\infty$, $\Re\psi(a+it)\ll\log(2+|t|)$, and $\sum_\gamma|h(\gamma)|\ll\sum_{T\ge1}T^{-2}\log(qT)<\infty$. Here we used that all $\gamma$ are real, which is hypothesis $\mathrm{H}(E,E')$.
+The inequality \eqref{eq:EFineq} follows because every $h(\gamma)$ is then non-negative.
+\end{proof}
+
+\begin{lemma}\label{lem:gauss}
+For $g\in\mathcal T_L$,
+\begin{equation}\label{eq:Jtime}
+ J(g)=2g(0)\bigl(\psi(\tfrac12)+\psi(\tfrac32)-2\log2\pi\bigr)+2\int_0^\infty\bigl(g(0)-g(y)\bigr)e^{-y/2}\coth(y/2)\,dy .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $a>0$ and real $t$, Gauss's formula $\psi(z)=\int_0^\infty\bigl(\frac{e^{-y}}y-\frac{e^{-zy}}{1-e^{-y}}\bigr)dy$ gives
+\[
+ \psi(a+it)-\psi(a)=\int_0^\infty\frac{e^{-ay}(1-e^{-ity})}{1-e^{-y}}\,dy ,
+\]
+and $|1-e^{-ity}|\le\min(2,|t|y)$, so the integral is $O(\log(2+|t|))$ in absolute value. Multiply by $h(t)/2\pi$ and integrate over $t$; by Fubini's theorem and
+$\frac1{2\pi}\int h(t)(1-e^{-ity})\,dt=g(0)-g(y)$,
+\[
+ \frac1{2\pi}\int_\R h(t)\psi(a+it)\,dt=g(0)\psi(a)+\int_0^\infty\bigl(g(0)-g(y)\bigr)\frac{e^{-ay}}{1-e^{-y}}\,dy .
+\]
+The right side is real. Adding the cases $a=\frac12$ and $a=\frac32$ and using $(e^{-y/2}+e^{-3y/2})/(1-e^{-y})=e^{-y/2}\coth(y/2)$ gives \eqref{eq:Jtime}.
+\end{proof}
+
+\section{The test functions}\label{sec:test}
+
+Fix $\lambda>0$ and put $L=2\lambda$, $x=e^{L}$,
+\[
+ G=G(\lambda)=\sinh\lambda-\lambda .
+\]
+Let $f_o(v)=\sinh(v/2)$ and $f_e(v)=\sinh(|v|/2)$ for $|v|\le\lambda$, and $f_o(v)=f_e(v)=0$ for $|v|>\lambda$. Define
+\[
+ g_b(u)=\int_\R f_o(v)f_o(v+u)\,dv,\qquad g_a(u)=\int_\R f_e(v)f_e(v+u)\,dv,\qquad g_\pm=g_a\pm g_b ,
+\]
+and for $0\le u\le L$ let $m(u)=\min(u,L-u)$.
+
+\begin{lemma}\label{lem:test}
+\begin{itemize}
+\item[(i)] $g_a$ and $g_b$ belong to $\mathcal T_L$, and their Fourier transforms $h_a=|\widehat{f_e}|^2$ and $h_b=|\widehat{f_o}|^2$ are non-negative on $\R$.
+\item[(ii)] $g_a(0)=g_b(0)=G$.
+\item[(iii)] $M(g_b)=-2G^2$.
+\item[(iv)] For $0\le u\le L$,
+\begin{align*}
+ g_+(u)&=2\bigl[\sinh(\lambda-\tfrac u2)-\sinh\tfrac u2-(\lambda-u)\cosh\tfrac u2\bigr]\ \text{ if } u\le\lambda,\qquad g_+(u)=0\ \text{ if } u\ge\lambda,\\
+ g_-(u)&=m(u)\cosh\tfrac u2-2\sinh\tfrac{m(u)}2 .
+\end{align*}
+Moreover $g_+\ge0$ and $g_-\ge0$ on $\R$.
+\item[(v)] For $0\le u\le L$, $\;e^{-u/2}g_-(u)\le\tfrac12m(u)(1-e^{-u/2})^2\le\tfrac12m(u)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) Both functions are autocorrelations of bounded real functions supported in $[-\lambda,\lambda]$, hence even, continuous and supported in $[-L,L]$, with Fourier transforms $|\widehat{f_e}|^2$, $|\widehat{f_o}|^2$.
+Since $f_e$, $f_o$ have bounded variation, $\widehat{f_e}(t),\widehat{f_o}(t)\ll(1+|t|)^{-1}$.
+
+(ii) $\int_{-\lambda}^{\lambda}\sinh^2(v/2)\,dv=\int_{-\lambda}^\lambda\frac{\cosh v-1}2\,dv=\sinh\lambda-\lambda$.
+
+(iii) For complex $z$ we have $h_b(z)=\widehat{f_o}(z)\widehat{f_o}(-z)$ with $\widehat{f_o}(z)=\int f_o(v)e^{izv}\,dv$. As $f_o$ is odd, $\widehat{f_o}(\frac i2)=-\widehat{f_o}(-\frac i2)$, and
+\[
+ \widehat{f_o}(-\tfrac i2)=\int_{-\lambda}^\lambda\sinh\tfrac v2\,e^{v/2}\,dv=\int_{-\lambda}^\lambda\sinh\tfrac v2\cosh\tfrac v2\,dv+\int_{-\lambda}^\lambda\sinh^2\tfrac v2\,dv=G .
+\]
+Hence $h_b(\pm\frac i2)=-G^2$ and $M(g_b)=-2G^2$.
+
+(iv) For all $v,w$ we have $f_e(v)f_e(w)\pm f_o(v)f_o(w)=|f_o(v)f_o(w)|(1\pm\operatorname{sgn}(vw))\ge0$, which gives $g_\pm\ge0$. For $u\ge0$ the integrand of $g_+$ is supported on the $v$ with $v$ and $v+u$ of the same sign, that is, by symmetry,
+\[
+ g_+(u)=4\int_0^{\lambda-u}\sinh\tfrac v2\sinh\tfrac{v+u}2\,dv=2\int_0^{\lambda-u}\bigl(\cosh(v+\tfrac u2)-\cosh\tfrac u2\bigr)\,dv
+\]
+for $u\le\lambda$, and $g_+(u)=0$ for $u\ge\lambda$; this is the stated formula. The integrand of $g_-$ is supported on $v<0<v+u$; with $w=-v$,
+\[
+ g_-(u)=2\int\sinh\tfrac w2\sinh\tfrac{u-w}2\,dw=\int\bigl(\cosh\tfrac u2-\cosh(w-\tfrac u2)\bigr)\,dw ,
+\]
+over $0\le w\le u$ if $u\le\lambda$ and over $u-\lambda\le w\le\lambda$ if $\lambda\le u\le L$. In both cases the interval has length $m(u)$ and is symmetric about $u/2$, which gives the formula.
+
+(v) Since $\sinh(m/2)\ge m/2$, $e^{-u/2}g_-(u)\le\frac m2\bigl(1+e^{-u}-2e^{-u/2}\bigr)$.
+\end{proof}
+
+Define, for $\lambda>0$,
+\begin{align}
+ \kappa&=8(\gamma+\log2\pi)-4,\qquad \Deb(\lambda)=\int_0^\lambda\frac{y\,dy}{e^y-1},\notag\\
+ T(\lambda)&=\tfrac12\lambda^2+2\lambda+2-(1+\lambda)e^{-\lambda}-e^{-2\lambda}-4\Deb(\lambda),\notag\\
+ E(\lambda)&=4\bigl[-2\log(1-e^{-\lambda})-e^{-\lambda}\bigr]+\frac{2T(\lambda)}{G(\lambda)} .\label{eq:Edef}
+\end{align}
+We have $15.3207<\kappa<15.3208$ [C4f], and $\Deb(\lambda)=\frac{\pi^2}6+\lambda\log(1-e^{-\lambda})-\operatorname{Li}_2(e^{-\lambda})$.
+
+\begin{lemma}\label{lem:arch}
+$J(g_a)+J(g_b)=J(g_+)=-G(\lambda)\bigl(\kappa-E(\lambda)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+$J$ is linear, and $g_+(0)=2G$. By Lemma~\ref{lem:test}(iv) and the identities $\sinh(\lambda-\frac u2)=e^{-u/2}\sinh\lambda-e^{-\lambda}\sinh\frac u2$, $\cosh\frac u2=e^{-u/2}+\sinh\frac u2$,
+\[
+ \tfrac12g_+(y)=e^{-y/2}G-(1+\lambda+e^{-\lambda})\sinh\tfrac y2+y\cosh\tfrac y2\qquad(0\le y\le\lambda).
+\]
+Hence $r(y)=g_+(0)-g_+(y)$ equals $2G(1-e^{-y/2})+2\bigl[(1+\lambda+e^{-\lambda})\sinh\frac y2-y\cosh\frac y2\bigr]$ on $[0,\lambda]$ and $2G(1-e^{-y/2})+2Ge^{-y/2}$ on $[\lambda,\infty)$.
+With $w(y)=e^{-y/2}\coth(y/2)$ we compute three integrals. First, by $\int_0^\infty\frac{e^{-ay}-e^{-by}}{1-e^{-y}}dy=\psi(b)-\psi(a)$,
+\[
+ \int_0^\infty(1-e^{-y/2})w(y)\,dy=\bigl(\psi(1)-\psi(\tfrac12)\bigr)+\bigl(\psi(2)-\psi(\tfrac32)\bigr)=4\log2-1 .
+\]
+Second, with $t=e^{-y}$,
+\[
+ \int_\lambda^\infty e^{-y/2}w(y)\,dy=\int_0^{e^{-\lambda}}\frac{1+t}{1-t}\,dt=-2\log(1-e^{-\lambda})-e^{-\lambda}.
+\]
+Third, since $\sinh\frac y2\,w(y)=\frac12(1+e^{-y})$ and $\cosh\frac y2\,w(y)=\frac12\bigl(1-e^{-y}\bigr)+\frac{2}{e^y-1}$,
+\begin{align*}
+ 2\int_0^\lambda\bigl[(1+\lambda+e^{-\lambda})\sinh\tfrac y2&-y\cosh\tfrac y2\bigr]w(y)\,dy\\
+ &=(1+\lambda+e^{-\lambda})(1+\lambda-e^{-\lambda})-\tfrac12\lambda^2+1-(1+\lambda)e^{-\lambda}-4\Deb(\lambda)\\
+ &=T(\lambda).
+\end{align*}
+Therefore $\int_0^\infty r(y)w(y)\,dy=2G(4\log2-1)+2G\bigl[-2\log(1-e^{-\lambda})-e^{-\lambda}\bigr]+T(\lambda)$, and by Lemma~\ref{lem:gauss}, with $\psi(\frac12)=-\gamma-2\log2$ and $\psi(\frac32)=\psi(\frac12)+2$,
+\[
+ J(g_+)=4G\bigl(1-2\gamma-2\log2\pi\bigr)+4G\bigl[-2\log(1-e^{-\lambda})-e^{-\lambda}\bigr]+2T(\lambda)=-G\kappa+GE(\lambda).\qedhere
+\]
+\end{proof}
+
+As a check, [C1] compares the closed form of Lemma~\ref{lem:arch} with a rigorous numerical integration of \eqref{eq:Jtime} for $\lambda\in\{1.5,\,2.75,\,4,\,6\}$; the two agree within the error bounds, which are below $10^{-8}$.
+
+\section{Local analysis at the primes of bad reduction}\label{sec:local}
+
+Fix a prime $p\mid NN'$ and write $\rho=\rho_{E,p}$, $\rho'=\rho_{E',p}$, $f=\operatorname{ord}_pN$, $f'=\operatorname{ord}_pN'$,
+\[
+ a_{12}=a(\rho\otimes\rho'),\qquad a_{11}=a(\rho\otimes\rho),\qquad a_{22}=a(\rho'\otimes\rho'),
+\]
+and $c_{12}$, $c_{11}$, $c_{22}$ as in \eqref{eq:cdef}. We use repeatedly the following fact. Let $W$ be a unitary representation of $W_{\Q_p}$ on which $I$ acts through a finite quotient $H$, with character $\chi_W$. The operator
+$e=|H|^{-1}\sum_{h\in H}h$ is the projection onto $W^I$ and commutes with $\Phi$, so
+\begin{equation}\label{eq:avg}
+ \tr\bigl(\Phi^j\mid W^I\bigr)=\frac1{|H|}\sum_{h\in H}\chi_W(\Phi^jh)=:\avg_h\,\chi_W(\Phi^jh).
+\end{equation}
+
+\begin{lemma}\label{lem:self}
+For every $j\ge1$ we have $c_{11}(p^j)\ge0$, and $a_{11}\le2f-2s$ with $s=s(\rho)\ge0$, according to Table~\ref{tab:self}.
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+\toprule
+type of $\rho$ & $c_{11}(p^j)$ & $a_{11}$ & $s(\rho)$\\
+\midrule
+good reduction & $t_j^2\in[0,4]$ & $0$ & $0$\\
+(S), $\eta$ unramified & $1+p^{-j}$ & $2$ & $0$\\
+(S), $\eta$ ramified & $1+p^{-j}$ & $2$ & $f-1\ge1$\\
+(U), $\Phi_I=\{\pm1\}$ & in $[0,4]$ & $0$ & $f\ge2$\\
+(U), $\Phi_I$ cyclic of order at least $3$ & in $[0,2]$ & at most $f$ & at least $f/2\ge1$\\
+(U), $\Phi_I$ non-abelian & $1$ & at most $3f/2$ & at least $f/4\ge1/2$\\
+\bottomrule
+\end{tabular}
+\caption{Self-products: local coefficients, conductor exponents and slack $s(\rho)=f-a_{11}/2$.}\label{tab:self}
+\end{table}
+
+\begin{proof}
+Type (S). We have $\rho\otimes\rho=\spe(2)\otimes\spe(2)$ because $\eta^2=1$. The kernel of the monodromy operator $N\otimes1+1\otimes N$ is spanned by $e_0\otimes e_0$ and $e_0\otimes e_1-e_1\otimes e_0$, on which $\Phi$ acts by $p^{-1}$ and $1$; inertia acts trivially.
+Hence $c_{11}(p^j)=1+p^{-j}$ and, by \eqref{eq:condWD}, $a_{11}=0+4-2=2$. If $\eta$ is unramified, $f=1$; otherwise $f=2a(\eta)\ge2$.
+
+Type (U). Here $\rho\otimes\rho\simeq\rho\otimes\rho^\vee=\End(\rho)$ and the monodromy operator is $0$, so by \eqref{eq:avg} $c_{11}(p^j)=\avg_h\chi(\Phi^jh)^2$, where $\chi$ is the real valued character of $\rho$; thus $0\le c_{11}(p^j)\le\dim\End_I(\rho)$.
+If $\Phi_I=1$ then $c_{11}=t_j^2$ and $a_{11}=0$. Let $\Phi_I\ne1$. A non-trivial finite subgroup of $\SL_2(\C)$ has no non-zero fixed vector in $\C^2$ (an element fixing a vector is unipotent, hence trivial if of finite order).
+So by \eqref{eq:artin}, with $G_0=\Phi_I$,
+\[
+ f=a(\rho)=2\sum_{i\,:\,G_i\ne1}\frac{|G_i|}{|G_0|}\ \ge2 .
+\]
+Finite abelian subgroups of $\SL_2(\C)$ are cyclic. If $\Phi_I=\{\pm1\}$, then $I$ acts trivially on $\End(\rho)$, so $\dim\End_I(\rho)=4$ and $a_{11}=0$.
+If $\Phi_I$ is cyclic of order at least $3$, then $\rho|_I=\psi\oplus\psi^{-1}$ with $\psi\ne\psi^{-1}$, so $\dim\End_I(\rho)=2$; moreover $\rho\otimes\rho|_I=\psi^2\oplus\psi^{-2}\oplus1\oplus1$, so every $G_i$ fixes a subspace of codimension at most $2$, and \eqref{eq:artin} gives $a_{11}\le2\sum_{G_i\ne1}|G_i|/|G_0|=f$.
+If $\Phi_I$ is non-abelian, then $\rho|_I$ is irreducible, $\End_I(\rho)$ consists of the scalars, on which $\Phi$ acts trivially, so $c_{11}=1$; and every $G_i$ fixes the scalars in $\End(\rho)$, so its fixed space has codimension at most $3$, and $a_{11}\le3\sum_{G_i\ne1}|G_i|/|G_0|=\frac32f$.
+\end{proof}
+
+For $j\ge1$ put
+\[
+ A_j=c_{11}(p^j)+c_{22}(p^j)+2c_{12}(p^j),\qquad B_j=c_{11}(p^j)+c_{22}(p^j)-2c_{12}(p^j),
+\]
+\begin{equation}\label{eq:betadef}
+ n_p=3(f+f')-2\min(f,f'),\qquad \beta_j(p)=1+\bigl(2+p^{-j/2}\bigr)^2 .
+\end{equation}
+Note that $\sum_pn_p\log p=\log D$ and that $n_p=3\max(f,f')+\min(f,f')\ge3$ for every $p\mid NN'$.
+
+\begin{lemma}\label{lem:pairs}
+Let $p\mid NN'$. Then $A_j\ge0$ and $B_j\ge0$ for all $j\ge1$, and at least one of the following holds:
+\begin{itemize}
+\item[(1)] $a_{12}+\frac12(a_{11}+a_{22})\le n_p$ and $B_j\le\beta_j(p)$ for all $j\ge1$;
+\item[(2)] $a_{12}+\frac12(a_{11}+a_{22})\le n_p-1$ and $B_j\le6$ for all $j\ge1$;
+\item[(3)] $a_{12}+\frac12(a_{11}+a_{22})\le n_p-2$ and $B_j\le8$ for all $j\ge1$;
+\item[(4)] $a_{12}+\frac12(a_{11}+a_{22})\le n_p-8$ and $B_j\le16$ for all $j\ge1$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:BH} and Lemma~\ref{lem:self},
+\begin{equation}\label{eq:slack}
+ a_{12}+\tfrac12(a_{11}+a_{22})\le2f+2f'-2\min(f,f')+(f-s(\rho))+(f'-s(\rho'))=n_p-s(\rho)-s(\rho').
+\end{equation}
+
+\emph{Both $\rho$ and $\rho'$ of type \textup{(U)}.} Let $H$ be a finite quotient of $I$ through which $\rho\oplus\rho'$ factors, and $\chi$, $\chi'$ the real valued characters. By \eqref{eq:avg} applied to $\rho\otimes\rho'$, $\rho\otimes\rho$, $\rho'\otimes\rho'$,
+\[
+ A_j=\avg_h\bigl(\chi(\Phi^jh)+\chi'(\Phi^jh)\bigr)^2\ge0,\qquad B_j=\avg_h\bigl(\chi(\Phi^jh)-\chi'(\Phi^jh)\bigr)^2\ge0,
+\]
+and $|c_{12}|\le(c_{11}c_{22})^{1/2}$ by the Cauchy--Schwarz inequality. Put $d=\dim\End_I(\rho)$, $d'=\dim\End_I(\rho')$, so $d,d'\in\{4,2,1\}$, with $d=4$ exactly when $\rho$ has good reduction or $\Phi_I=\{\pm1\}$. Then
+$B_j\le(\sqrt d+\sqrt{d'})^2$, and $B_j=c_{11}+c_{22}\le d+d'$ whenever $\Hom_I(\rho',\rho)=0$, since then $(\rho\otimes\rho')^I=0$ and $c_{12}=0$.
+As $p\mid NN'$, at least one of $\rho$, $\rho'$ is ramified. The statement is symmetric in $\rho$ and $\rho'$, so it suffices to go through the following cases, using the slack of Table~\ref{tab:self} in \eqref{eq:slack}.
+\begin{itemize}
+\item $\rho$ good, $\Phi'_I=\{\pm1\}$: $\Hom_I(\rho',\rho)=0$, $B_j\le8$, slack at least $2$: case (3).
+\item $\rho$ good, $\Phi'_I$ cyclic of order at least $3$: $\Hom_I=0$, $B_j\le6$, slack at least $1$: case (2).
+\item $\rho$ good, $\Phi'_I$ non-abelian: $\Hom_I=0$, $B_j\le5\le\beta_j(p)$: case (1).
+\item $\Phi_I=\Phi'_I=\{\pm1\}$. Then $\rho|_I=\eta\oplus\eta$ and $\rho'|_I=\eta'\oplus\eta'$ with ramified characters $\eta,\eta'$ of $I$ of order $2$. If $\eta\ne\eta'$, then $\Hom_I=0$, $B_j\le8$ and the slack is at least $4$: case (3).
+If $\eta=\eta'$, then $\rho\otimes\rho'$, $\rho\otimes\rho$ and $\rho'\otimes\rho'$ are unramified, so $a_{12}=a_{11}=a_{22}=0$; moreover $f=f'\ge2$ (both equal twice the conductor exponent of $\eta$), so $n_p=4f\ge8$, and $B_j\le16$: case (4).
+\item $\Phi_I=\{\pm1\}$, $\Phi'_I$ cyclic of order at least $3$ or non-abelian: the restriction of $\rho'$ to $I$ does not contain $\eta$, so $\Hom_I=0$, $B_j\le6$, slack at least $2$: case (2).
+\item $\Phi_I$, $\Phi'_I$ cyclic of order at least $3$: $B_j\le(\sqrt2+\sqrt2)^2=8$, slack at least $2$: case (3).
+\item $\Phi_I$ cyclic of order at least $3$, $\Phi'_I$ non-abelian: $\Hom_I=0$, $B_j\le3$: case (1).
+\item $\Phi_I$, $\Phi'_I$ non-abelian: $B_j\le4$: case (1).
+\end{itemize}
+
+\emph{$\rho=\spe(2)\otimes\eta$ of type \textup{(S)}, $\rho'$ of type \textup{(U)}.} The kernel of the monodromy operator of $\rho\otimes\rho'$ is $\C e_0\otimes\rho'$, on which $W_{\Q_p}$ acts by $\eta|\cdot|^{1/2}\otimes\rho'$. By \eqref{eq:avg},
+$c_{12}(p^j)=p^{-j/2}\avg_h\,\eta(\Phi^jh)\chi'(\Phi^jh)$, where the average is over a finite quotient of $I$ through which $\eta\oplus\rho'$ factors. With $c_{11}=1+p^{-j}$, $c_{22}=\avg\chi'^2$ and $\eta^2=1$,
+\[
+ B_j=1+\avg_h\bigl(\chi'(\Phi^jh)-p^{-j/2}\eta(\Phi^jh)\bigr)^2,\qquad A_j=1+\avg_h\bigl(\chi'(\Phi^jh)+p^{-j/2}\eta(\Phi^jh)\bigr)^2 .
+\]
+Since $|\chi'|\le2$, we get $A_j\ge1$ and $1\le B_j\le\beta_j(p)$; with \eqref{eq:slack} this is case (1). The same holds with the roles of $\rho$ and $\rho'$ exchanged.
+
+\emph{Both of type \textup{(S)}}, $\rho=\spe(2)\otimes\eta$, $\rho'=\spe(2)\otimes\eta'$. As in the proof of Lemma~\ref{lem:self}, the kernel of monodromy on $\rho\otimes\rho'$ is two-dimensional, and $W_{\Q_p}$ acts on it by $\eta\eta'|\cdot|$ and $\eta\eta'$.
+So $c_{12}(p^j)=\epsilon^j(1+p^{-j})$ if $\eta\eta'$ is unramified, with $\epsilon=\eta\eta'(\Phi)=\pm1$, and $c_{12}=0$ otherwise, while $c_{11}=c_{22}=1+p^{-j}$.
+Hence $A_j,B_j\in[0,4(1+p^{-j})]$, and $4+4p^{-j}\le5+4p^{-j/2}+p^{-j}=\beta_j(p)$: case (1).
+\end{proof}
+
+\section{The master inequality}\label{sec:M}
+
+For a prime $p$ and $\lambda>0$ define, with $x=e^{2\lambda}$ and $g_-$ as in Section~\ref{sec:test},
+\begin{equation}\label{eq:taudef}
+ \tau_p(\lambda)=\frac{\log p}{2G(\lambda)}\sum_{j\ge1,\ p^j<x}\beta_j(p)\,p^{-j/2}g_-(j\log p),\qquad
+ \sigma_p(\lambda)=\frac{\log p}{G(\lambda)}\sum_{j\ge1,\ p^j<x}p^{-j/2}g_-(j\log p).
+\end{equation}
+Both vanish for $p\ge x$, and $\tau_p\ge\frac52\sigma_p\ge0$ because $\beta_j(p)\ge5$.
+
+\begin{lemma}\label{lem:tau}
+For every prime $p$ and every $\lambda>0$,
+\[
+ \tau_p(\lambda)\le\frac{5}{4G(\lambda)}\bigl(\lambda^2+\lambda\log p\bigr),\qquad\sigma_p(\lambda)\le\frac{1}{2G(\lambda)}\bigl(\lambda^2+\lambda\log p\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $q=p^{-j/2}\in(0,1)$ and $u=j\log p$. By Lemma~\ref{lem:test}(v), $p^{-j/2}g_-(u)\le\frac12m(u)(1-q)^2\le\frac12m(u)$, and
+\[
+ \beta_j(p)(1-q)^2=(5+4q+q^2)(1-q)^2=5-q\,(6+2q-2q^2-q^3)\le5 ,
+\]
+so $\beta_j(p)p^{-j/2}g_-(u)\le\frac52m(u)$. It remains to show $\sum_{j\ge1}(\log p)\,m(j\log p)\le\lambda^2+\lambda\log p$, where $m$ is extended by $0$ outside $[0,L]$.
+Write $h=\log p$. The function $m$ is concave on $[0,L]$, increasing on $[0,\lambda]$ and decreasing on $[\lambda,L]$, with $\int_0^Lm=\lambda^2$ and maximum $\lambda$. Let $j_0=\lfloor\lambda/h\rfloor$.
+For $1\le j<j_0$ we have $h\,m(jh)\le\int_{jh}^{(j+1)h}m$, and for $j>j_0+1$ we have $h\,m(jh)\le\int_{(j-1)h}^{jh}m$; these intervals are disjoint and disjoint from $[j_0h,(j_0+1)h]$.
+By concavity, $\int_{j_0h}^{(j_0+1)h}m\ge h\min\bigl(m(j_0h),m((j_0+1)h)\bigr)$, so the two remaining terms contribute at most $\int_{j_0h}^{(j_0+1)h}m+h\lambda$.
+\end{proof}
+
+\begin{lemma}\label{lem:sigma}
+For every prime $p$ and every $\lambda\ge1$, $\ \sigma_p(\lambda)\le\frac43\log p$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda\ge3$. By Lemma~\ref{lem:tau}, $\sigma_p(\lambda)/\log p\le F(\lambda)$ with $F(\lambda)=(\lambda^2/\log2+\lambda)/(2G(\lambda))$. We have $F(3)<1.139$ [C2b], and $F$ is decreasing on $[2,\infty)$:
+with $a=1/\log2$, the sign of $F'$ is that of $(2a\lambda+1)(\sinh\lambda-\lambda)-(a\lambda^2+\lambda)(\cosh\lambda-1)$, which is negative because $\cosh\lambda-1\ge\sinh\lambda-\lambda$ and $a\lambda^2+\lambda\ge2a\lambda+1$ for $\lambda\ge2$.
+
+Let $1\le\lambda\le3$. Only primes $p<e^{6}$ matter. For $\lambda$ in a cell $[\lambda_0,\lambda_1]$ we have
+\[
+ \sigma_p(\lambda)\le\frac{\log p}{G(\lambda_0)}\sum_{j\ge1,\ j\log p<2\lambda_1}p^{-j/2}g_-(j\log p;\lambda_1),
+\]
+where $g_-(u;\lambda_1)$ denotes the function $g_-$ formed with $\lambda_1$ in place of $\lambda$: indeed $G$ is increasing, and for fixed $u$ the quantity $m\cosh\frac u2-2\sinh\frac m2$ is non-decreasing in $m\in[0,u]$, while $m(u)=\min(u,2\lambda-u)$ is non-decreasing in $\lambda$.
+The right side is evaluated in ball arithmetic for the $2000$ cells $[k/1000,(k+1)/1000]$, $1000\le k<3000$, and all primes $p<e^{2\lambda_1}$; its quotient by $\log p$ is always below $0.62$ [C2a].
+\end{proof}
+
+\begin{theorem}\label{thm:M}
+Let $E$, $E'$ be elliptic curves over $\Q$ with conductors $N$, $N'$ which are not isogenous, and assume hypothesis $\mathrm{H}(E,E')$ (which holds by Theorem~\ref{thm:input}).
+Let $\lambda\ge1$ and $x=e^{2\lambda}$. If $a_p(E)=a_p(E')$ for every prime $p<x$ with $p\nmid NN'$, then
+\begin{equation}\label{eq:M}
+ 2\bigl(\sinh\lambda-\lambda\bigr)+\kappa-E(\lambda)\le\log D+\sum_{p\mid NN',\ p<x}\tau_p(\lambda),
+\end{equation}
+where $D=(NN')^3/\gcd(N,N')^2$, $\kappa=8(\gamma+\log 2\pi)-4$, and $E(\lambda)$, $\tau_p(\lambda)$ are defined in \eqref{eq:Edef}, \eqref{eq:taudef}.
+Note that $2(\sinh\lambda-\lambda)=\sqrt x-1/\sqrt x-\log x$.
+\end{theorem}
+
+\begin{proof}
+Since $E$ and $E'$ are not isogenous, $\pi\not\simeq\pi'$, so $L(s,\pi\times\pi')$ is entire while $L(s,\pi\times\pi)$ and $L(s,\pi'\times\pi')$ have simple poles at $s=1$ (property (R2)).
+Apply \eqref{eq:EFineq} to $(\pi,\pi')$ with $g=g_a$ and $r=0$, and to $(\pi,\pi)$ and $(\pi',\pi')$ with $g=g_b$ and $r=1$; this is allowed by Lemma~\ref{lem:test}(i).
+Adding twice the first inequality to the other two and using Lemma~\ref{lem:test}(ii),(iii) and Lemma~\ref{lem:arch}, we get
+\begin{equation}\label{eq:S}
+ S\le G\bigl(\log Q-\kappa+E(\lambda)-2G\bigr),\qquad Q=q(\pi\times\pi')\bigl(q(\pi\times\pi)q(\pi'\times\pi')\bigr)^{1/2},
+\end{equation}
+where
+\[
+ S=\sum_{p}\ \sum_{j\ge1,\ p^j<x}\frac{\log p}{p^{j/2}}\Bigl[2c_{12}(p^j)g_a(j\log p)+\bigl(c_{11}(p^j)+c_{22}(p^j)\bigr)g_b(j\log p)\Bigr].
+\]
+Since $g_a=\frac12(g_++g_-)$ and $g_b=\frac12(g_+-g_-)$, the bracket in the definition of $S$ equals
+\[
+ \tfrac12A_j\,g_+(j\log p)-\tfrac12B_j\,g_-(j\log p),
+\]
+with $A_j$, $B_j$ as in Section~\ref{sec:local} (defined in the same way for every prime). Let $p<x$, $p\nmid NN'$. By assumption $\theta_p=\theta'_p$, so by \eqref{eq:good} $B_j=0$ and $A_j=4t_j^2\ge0$; as $g_+\ge0$, these primes contribute a non-negative amount to $S$.
+Let $p\mid NN'$. By Lemma~\ref{lem:pairs}, $A_j\ge0$ and $B_j\ge0$, so the contribution of $p$ to $S$ is at least $-\frac12\log p\sum_jB_jp^{-j/2}g_-(j\log p)$. Therefore \eqref{eq:S} gives, after division by $G$,
+\[
+ 2G\le\sum_{p\mid NN'}\Bigl[\bigl(a_{12}+\tfrac12(a_{11}+a_{22})\bigr)\log p+\frac{\log p}{2G}\sum_{j\ge1,\ p^j<x}B_jp^{-j/2}g_-(j\log p)\Bigr]-\kappa+E(\lambda),
+\]
+where $a_{12},a_{11},a_{22},B_j$ refer to the prime $p$. It suffices to show that each bracket is at most $n_p\log p+\tau_p(\lambda)$. In case (1) of Lemma~\ref{lem:pairs} this is clear from the definition of $\tau_p$.
+In cases (2), (3), (4) the bracket is at most $(n_p-s)\log p+\frac B2\sigma_p(\lambda)$ with $(B,s)=(6,1)$, $(8,2)$, $(16,8)$ respectively, and
+\[
+ \frac B2\sigma_p-s\log p\le\frac52\sigma_p\le\tau_p,
+\]
+because $\frac{B-5}2\sigma_p\le s\log p$: the three requirements are $\sigma_p\le2\log p$, $\sigma_p\le\frac43\log p$ and $\sigma_p\le\frac{16}{11}\log p$, which hold by Lemma~\ref{lem:sigma}.
+\end{proof}
+
+\begin{remark}\label{rem:test}
+Inequality \eqref{eq:S} does not use the assumption on the traces: under $\mathrm{H}(E,E')$ it holds for every pair of non-isogenous curves and every $\lambda>0$, and the difference of the two sides is
+$\sum_\gamma h_a(\gamma)+\frac12\sum_\gamma h_b(\gamma)+\frac12\sum_\gamma h_b(\gamma)$ over the zeros of the three $L$-functions. This allows a numerical test of all normalisations.
+For seven pairs of semistable curves of conductor at most $37$ (classes 11a, 14a, 15a, 26a, 26b, 37a, 37b), where all local factors are given by Section~\ref{sec:local} with $\eta(\Phi)=a_p$ at the bad primes, and for nine values $\lambda\in\{1,1.5,\ldots,5\}$,
+the script \texttt{sanity\_ef.py} evaluates both sides of \eqref{eq:S} from point counts for $p<e^{2\lambda}\le22027$. In all $63$ cases the left side is smaller than the right side, the difference lying between $1.8\,G$ and $10.8\,G$,
+while both sides have size up to $9.9\cdot10^3$, about $2G^2$. This is numerical evidence, not part of the proofs.
+\end{remark}
+
+\section{Proof of the first theorem}\label{sec:A}
+
+We prove Theorem~\ref{thm:A}. Let $Z=\log D$ and $\lambda=\log Z$, so that $x=e^{2\lambda}=Z^2$ and $2(\sinh\lambda-\lambda)-Z=-e^{-\lambda}-2\lambda$. Since $N,N'\ge11$ we have $D\ge(NN')^3/\min(N,N')^2\ge11^4$, so $\lambda\ge\log(4\log11)>2.26$;
+and $D\le10^{48}$ gives $\lambda\le\log(48\log10)<4.706$. Suppose that $a_p(E)=a_p(E')$ for all $p<Z^2$, $p\nmid NN'$. By Theorem~\ref{thm:M},
+\begin{equation}\label{eq:Aineq}
+ \kappa-2\lambda-e^{-\lambda}-E(\lambda)\le\sum_{p\mid NN'}\tau_p(\lambda).
+\end{equation}
+Each $p\mid NN'$ has $n_p\ge3$, hence $\sum_{p\mid NN'}\log p\le Z/3=e^\lambda/3$. For any $\mu\ge0$ we therefore have
+\begin{equation}\label{eq:lagr}
+ \sum_{p\mid NN'}\tau_p(\lambda)=\mu\sum_{p\mid NN'}\log p+\sum_{p\mid NN'}\bigl(\tau_p(\lambda)-\mu\log p\bigr)\le\frac{\mu e^{\lambda}}3+\sum_{p<e^{2\lambda}}\max\bigl(0,\tau_p(\lambda)-\mu\log p\bigr).
+\end{equation}
+We show that for every $\lambda\in[2.260,4.706]$ there is $\mu\ge0$ for which the right side of \eqref{eq:lagr} is smaller than the left side of \eqref{eq:Aineq}; this contradiction proves the theorem.
+
+The verification [C3] proceeds as follows. The interval is divided into the $2446$ cells $[\lambda_0,\lambda_1]=[k/1000,(k+1)/1000]$, $2260\le k<4706$. On a cell, the left side of \eqref{eq:Aineq} is at least
+$\kappa-2\lambda_1-e^{-\lambda_0}-\sup E$, where $\sup E$ is an upper bound for $E$ on the cell obtained by evaluating \eqref{eq:Edef} on the ball $[\lambda_0,\lambda_1]$.
+As in the proof of Lemma~\ref{lem:sigma}, $\tau_p(\lambda)\le\overline\tau_p:=\frac{\log p}{2G(\lambda_0)}\sum_{j\log p<2\lambda_1}\beta_j(p)p^{-j/2}g_-(j\log p;\lambda_1)$ on the cell, for each of the primes $p<e^{2\lambda_1}$ (at most $1470$ primes).
+A value of $\mu$ is chosen by a floating-point computation (the slope at which the greedy solution of the fractional knapsack problem with weights $\log p$, values $\overline\tau_p$ and capacity $e^{\lambda_1}/3$ stops); any $\mu\ge0$ is admissible in \eqref{eq:lagr}.
+Then $\mu e^{\lambda_1}/3+\sum_p\max(0,\overline\tau_p-\mu\log p)$ is evaluated in ball arithmetic and compared with the lower bound for the left side. On every cell the difference is certified to be at least $0.118$; Table~\ref{tab:margin} lists some values. \qed
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$\lambda_0$ & $e^{2\lambda_0}$ & left side of \eqref{eq:Aineq} $\ge$ & right side of \eqref{eq:lagr} $\le$ & margin $\ge$\\
+\midrule
+2.260 & 91.8 & 7.3463 & 3.2937 & 4.0525\\
+2.480 & 142.6 & 7.3738 & 3.5154 & 3.8584\\
+2.980 & 387.6 & 7.2077 & 3.9691 & 3.2386\\
+3.480 & 1053.6 & 6.8088 & 4.3193 & 2.4895\\
+3.980 & 2864.1 & 6.2459 & 4.6437 & 1.6022\\
+4.230 & 4722.1 & 5.9177 & 4.8184 & 1.0993\\
+4.480 & 7785.4 & 5.5642 & 4.9818 & 0.5824\\
+4.700 & 12088.4 & 5.2352 & 5.1061 & 0.1290\\
+4.705 & 12209.9 & 5.2275 & 5.1091 & 0.1184\\
+\bottomrule
+\end{tabular}
+\caption{Certified bounds on some of the 2446 cells $[\lambda_0,\lambda_0+10^{-3}]$ in the proof of Theorem~\ref{thm:A} (script certify.py, block C3).}\label{tab:margin}
+\end{table}
+
+\section{Proof of the second theorem}\label{sec:B}
+
+We prove Theorem~\ref{thm:B}. If $D\le10^{48}$, Theorem~\ref{thm:A} gives $p<(\log D)^2$, which is stronger because $\frac13\log D\ge\frac43\log 11>1$.
+Let $D>10^{48}$ and put
+\[
+ Y=\tfrac13\log D\ge16\log10,\qquad\ell=\log Y\ge3.6066,\qquad e^{\lambda}=3Y+4\ell ,
+\]
+so that $\lambda>4.8$ [C4a]. Suppose that $a_p(E)=a_p(E')$ for all $p<e^{2\lambda}$, $p\nmid NN'$; we derive a contradiction with \eqref{eq:M}.
+
+\emph{Bounds for $\lambda$ and $G$.} Since $\log(1+t)\le t$ and $\ell/Y$ is decreasing for $Y\ge e$, we have $\lambda\le\ell+\log3+\frac{4\ell}{3Y}\le\ell+\log3+0.1306\le\ell+1.2293$ [C4b, C4c].
+Then $4\lambda+2e^{-\lambda}\le4\ell+5\le8\ell$, hence
+\[
+ 4G(\lambda)=2e^\lambda-2e^{-\lambda}-4\lambda=6Y+8\ell-2e^{-\lambda}-4\lambda\ge6Y .
+\]
+
+\emph{The number of bad primes.} As in Section~\ref{sec:A}, $\sum_{p\mid NN'}\log p\le Y$. Let $R=\rad(NN')$, so $\log R\le Y$ and $\omega(NN')=\omega(R)$. We claim
+\begin{equation}\label{eq:omega}
+ \omega(NN')\le\frac{Y}{\ell-1.1714}.
+\end{equation}
+The function $y\mapsto y/(\log y-1.1714)$ is increasing for $y\ge e^{2.1714}$, and at $y=16\log10$ its value exceeds $15$. If $\log R\ge8.78>e^{2.1714}$, then \eqref{eq:omega} follows from Robin's inequality
+$\omega(n)\le\log n/(\log\log n-1.1714)$ for $n\ge26$ \cite[Th\'eor\`eme~13]{Rob}. If $\log R<8.78$, then $R<6503<2\cdot3\cdot5\cdot7\cdot11\cdot13$, so $\omega(R)\le5$.
+
+\emph{The bad primes.} By Lemma~\ref{lem:tau}, \eqref{eq:omega} and $4G\ge6Y$,
+\begin{equation}\label{eq:Bbad}
+ \sum_{p\mid NN'}\tau_p(\lambda)\le\frac5{4G}\Bigl(\lambda^2\omega(NN')+\lambda\sum_{p\mid NN'}\log p\Bigr)\le\frac56\Bigl(\frac{(\ell+1.2293)^2}{\ell-1.1714}+\ell+1.2293\Bigr).
+\end{equation}
+
+\emph{The main term.} We have $E(\lambda)\le0.85$ for $\lambda\ge4.8$. Indeed, with $t=e^{-\lambda}$, $-2\log(1-t)-t\le\frac{2t}{1-t}-t$ and $\Deb(\lambda)\ge\frac{\pi^2}6-\frac{(\lambda+1)t}{1-t}$, so
+$E(\lambda)\le4\bigl(\frac{2t}{1-t}-t\bigr)+\bigl(\lambda^2+4\lambda+4-8\Deb(\lambda)\bigr)/G(\lambda)$, where the right side, with $\Deb$ replaced by its lower bound, is less than $0.64$ at $\lambda=4.8$ [C4d] and is decreasing for $\lambda\ge4.8$: the first term decreases with $t$, and in the second term the numerator $n(\lambda)$ satisfies $n'\le2\lambda+4\le\lambda^2+4\lambda+4-\frac{8\pi^2}6\le n$ while $G'=\cosh\lambda-1\ge G>0$, so $(n/G)'\le0$.
+Since $2(\sinh\lambda-\lambda)=3Y+4\ell-e^{-\lambda}-2\lambda$ and $e^{-\lambda}<0.01$,
+\begin{equation}\label{eq:Bmain}
+ 2(\sinh\lambda-\lambda)+\kappa-E(\lambda)-\log D\ge4\ell+\kappa-2(\ell+1.2293)-0.01-0.85=2\ell+\kappa-3.3186 .
+\end{equation}
+
+\emph{Conclusion.} At $\ell=3.6066$ the right side of \eqref{eq:Bmain} exceeds $19.21$ and the right side of \eqref{eq:Bbad} is less than $12.04$ [C4e]. With $a=1.2293$, $c=1.1714$ we have
+$\frac{(\ell+a)^2}{\ell-c}=\ell+2a+c+\frac{K}{\ell-c}$, $K=a^2+(2a+c)c>0$, so the derivative in $\ell$ of the difference of the right sides of \eqref{eq:Bmain} and \eqref{eq:Bbad} is
+$2-\frac56\bigl(2-\frac K{(\ell-c)^2}\bigr)>0$. Hence the right side of \eqref{eq:Bmain} exceeds that of \eqref{eq:Bbad} for all $\ell\ge3.6066$, which contradicts \eqref{eq:M}.
+Therefore some prime $p<e^{2\lambda}=(\log D+4\log(\frac13\log D))^2$, $p\nmid NN'$, has $a_p(E)\ne a_p(E')$. Finally $\log D\le3\log(NN')$ gives the second inequality of the theorem. \qed
+
+\begin{remark}
+The same computation works with $4$ replaced by any constant larger than $11/3$ when $D$ is large. The two sources of the $\log\log$ term are visible in the proof: $2\lambda\approx2\log\log D$ comes from
+$2G=\sqrt x-1/\sqrt x-\log x$, and up to $\frac53\log\log D$ comes from the primes of bad reduction when $NN'$ is a product of many small primes.
+\end{remark}
+
+\section{Surjectivity of the mod l representation}\label{sec:C}
+
+We prove Corollary~\ref{cor:C}. Let $E$ be without complex multiplication and let $\ell>37$ be a prime such that $\bar\rho_{E,\ell}$ is not surjective.
+By the results of Serre, Mazur, and Bilu--Parent--Rebolledo collected in \cite[Proposition~3 and Theorem~4]{MW}, the image of $\bar\rho_{E,\ell}$ is conjugate to a subgroup of the normaliser $\Cns^+(\ell)$ of a non-split Cartan subgroup $\Cns(\ell)$ of $\GL_2(\F_\ell)$, and is not contained in $\Cns(\ell)$.
+Let $\varepsilon$ be the quadratic character $\operatorname{Gal}(\overline\Q/\Q)\to\Cns^+(\ell)/\Cns(\ell)=\{\pm1\}$, let $\Delta\ne1$ be the squarefree integer with $\varepsilon=\chi_\Delta$, and let $E_\Delta$ be the quadratic twist. By \cite[Lemma~15]{MW},
+\begin{itemize}
+\item[(a)] $\varepsilon$ is unramified at every prime $p\nmid N$;
+\item[(b)] if $p\nmid N$ and $\varepsilon(p)=-1$, then $a_p(E)\equiv0\pmod\ell$;
+\end{itemize}
+and by \cite[Lemma~14]{MW}, $E$ and $E_\Delta$ are not isogenous over $\Q$. We add two observations. Recall that $\Cns(\ell)$ is cyclic of order $\ell^2-1$, that an element of $\Cns(\ell)$ with an eigenvalue in $\F_\ell$ is scalar, and that the elements of $\Cns^+(\ell)\smallsetminus\Cns(\ell)$ have trace $0$.
+
+\emph{\textup{(c)} $\varepsilon$ is ramified only at primes of additive reduction.} By (a) it suffices to consider a prime $p\mid N$ of multiplicative reduction. If $p\ne\ell$, the inertia group at $p$ acts on $E[\ell]$ through a group of order $1$ or $\ell$ (theory of the Tate curve \cite[\S 1.12]{Se72}), and $\#\Cns^+(\ell)=2(\ell^2-1)$ is prime to $\ell$; so inertia acts trivially and $\varepsilon$ is unramified at $p$.
+The case $p=\ell$ does not occur: for multiplicative reduction at $\ell$ the restriction of $\bar\rho_{E,\ell}$ to the inertia group at $\ell$ is an extension of the trivial character by the cyclotomic character \cite[\S 1.12, Proposition~13]{Se72}, so its image contains elements with eigenvalues $(a,1)$, $a$ of order $\ell-1>2$; such an element is neither scalar nor of trace $0$.
+
+\emph{\textup{(d)} If $\ell\nmid N$ then $a_\ell(E)=0$.} If $E$ had ordinary reduction at $\ell$, the restriction of $\bar\rho_{E,\ell}$ to inertia at $\ell$ would again be an extension of the trivial character by the cyclotomic character \cite[\S 1.11]{Se72}, which is impossible as in (c). So $E$ is supersingular at $\ell$, $\ell\mid a_\ell(E)$, and $|a_\ell(E)|\le2\sqrt\ell<\ell$.
+
+\emph{The conductor of the pair.} For a character $\chi$ of $W_{\Q_p}$ and $\rho=\rho_{E,p}$ we have
+\begin{equation}\label{eq:twist}
+ a(\rho\otimes\chi)\le\max\bigl(a(\rho),2a(\chi)\bigr).
+\end{equation}
+In case (S) this follows from $a(\spe(2)\otimes\eta\chi)\in\{1,2a(\eta\chi)\}$ and $a(\eta\chi)\le\max(a(\eta),a(\chi))$. In case (U) recall that the Artin conductor of a representation of $I$ with finite image is the sum, over its irreducible constituents $W\ne1$, of $(1+s(W))\dim W$,
+where $s(W)\ge0$ is the slope of $W$ \cite[Chapter~VI, \S 2]{SeLF}. If $\rho$ is ramified, the constituents of $\rho|_I$ (either $\rho|_I$ itself, or $\psi$ and $\psi^{-1}$) have the same slope $s$, so $a(\rho)=2(1+s)$; the constituents of $(\rho\otimes\chi)|_I$ have slope at most $\max(s,a(\chi)-1)$ if $\chi$ is ramified, which gives \eqref{eq:twist}, and
+$a(\rho\otimes\chi)=a(\rho)$ if $\chi$ is unramified. If $\rho$ is unramified, $a(\rho\otimes\chi)=2a(\chi)$.
+Let $f$, $f'$ be the exponents of $p$ in $N$ and in the conductor $N_\Delta$ of $E_\Delta$, so $f'\le\max(f,2a(\varepsilon_p))$, and $n_p=3(f+f')-2\min(f,f')$ as in \eqref{eq:betadef}.
+If $\varepsilon$ is unramified at $p$, then $f'=f$ and $n_p=4f$. If $\varepsilon$ is ramified at an odd prime $p$, then $a(\varepsilon_p)=1$ and $f\ge2$ by (c), so $f'\le f$ and $n_p=3f+f'\le4f$.
+If $\varepsilon$ is ramified at $2$, then $a(\varepsilon_2)\le3$ and $f\ge2$, so either $f'\le f$ and $n_2\le4f$, or $f<f'\le6$ and $n_2=f+3f'\le f+18\le4f+12$. Consequently
+\[
+ D(E,E_\Delta)\le2^{12}N^4,\qquad\log D(E,E_\Delta)\le Z^*=4\log N+12\log2 .
+\]
+
+\emph{Conclusion.} Apply Theorems~\ref{thm:A} and~\ref{thm:B} to the pair $(E,E_\Delta)$: there is a prime $p\nmid NN_\Delta$ with $a_p(E_\Delta)\ne a_p(E)$ and $p<Z^{*2}$ if $2^{12}N^4\le10^{48}$, which holds for $N\le10^{11}$,
+and $p<(Z^*+4\log(Z^*/3))^2$ in general (the function $z\mapsto z+4\log(z/3)$ is increasing, and when $D(E,E_\Delta)\le10^{48}<2^{12}N^4$ Theorem~\ref{thm:A} gives $p<Z^{*2}$).
+By (a), $\varepsilon$ is unramified at $p$, so $a_p(E_\Delta)=\varepsilon(p)a_p(E)$; hence $\varepsilon(p)=-1$ and $a_p(E)\ne0$. By (d), $p\ne\ell$. By (b), $\ell$ divides $a_p(E)$, so $\ell\le|a_p(E)|<2\sqrt p$. \qed
+
+For the example of \cite[\S 5.3]{MW}, the curve 76204800.ut1 with $N=2^8\cdot3^5\cdot5^2\cdot7^2$, Corollary~\ref{cor:C} gives $\ell<2Z^*=161.83$, that is $\ell\le157$, where \cite[Theorem~1]{MW} gives $\ell\le10914$ and \cite[Theorem~1.7]{CS} gives $\ell\le4638$.
+
+\section{Computations on the tables of elliptic curves}\label{sec:data}
+
+\subsection{Data and conventions}
+Cremona's tables \cite{Cre,ecdata} list all elliptic curves over $\Q$ of conductor $N<500000$, grouped into isogeny classes; the completeness of the tables rests on the modularity theorem and the computation of all rational newforms of these levels.
+The Frobenius traces $a_p$ depend only on the isogeny class. The files \texttt{aplist.*} of \cite{ecdata} (revision 6fedd3ab of 23 November 2026; checksums in the folder \texttt{cert}) contain one line per isogeny class, with the conductor, the class label and, for each of the $25$ primes $p<100$,
+either $a_p$ if $p\nmid N$, or a sign (an Atkin--Lehner eigenvalue) if $p\mid N$. We use only the entries with $p\nmid N$. There are $2\,164\,260$ classes, with $295\,391$ distinct conductors, and
+\[
+ \binom{2164260}{2}=2\,342\,009\,591\,670
+\]
+unordered pairs of distinct classes. A \emph{good prime} for a pair of classes with conductors $N$, $N'$ is a prime $p\nmid NN'$, that is, a prime of good reduction for all curves in both classes; a prime dividing $NN'$ is skipped for that pair, even if one of the two curves has good reduction there.
+Two classes of the same conductor form a pair like any other. For a pair, the \emph{least distinguishing prime} is the least good prime $p$ with $a_p\ne a'_p$; by Faltings's theorem it exists.
+
+\subsection{Method}
+The script \texttt{parse\_ap.py} reads the files and checks, for every entry, that an integer occurs exactly when $p\nmid N$ and that it satisfies the Hasse bound. The program \texttt{allpairs.c} stores, for each prime, one byte per class ($a_p+64$, or $255$ if $p\mid N$), and for each class $i$ scans all classes $j>i$ in blocks of $16$,
+keeping a byte mask of the $j$ which agree with $i$ at all good primes examined so far; the number of pairs eliminated at each prime is accumulated, and the pairs which survive all primes below $43$ are written out together with their least distinguishing prime.
+The sum of the counts equals the number of pairs. The program was compared with a direct implementation on the first $3000$ classes (\texttt{check\_allpairs.py}; identical counts). The full run took $7.3$ minutes on four cores.
+Two pairs agree at all good primes below $100$; for these, traces at larger primes were computed by counting points on the Weierstrass models (\texttt{firstdiff\_pair.py}).
+
+\subsection{Results}
+Table~\ref{tab:hist} gives the number of pairs for each value of the least distinguishing prime. Table~\ref{tab:records} lists all $22$ pairs for which it is at least $89$, with the bound of Theorem~\ref{thm:A} and the smallest $x=e^{2\lambda}$, $\lambda\in\frac1{1000}\Z$, $\lambda\ge1$, for which
+\eqref{eq:M} is certified to fail for the conductors of the pair (script \texttt{bounds.py}); by Theorem~\ref{thm:M} the traces differ at a good prime below that $x$. Both bounds are rounded up to the next integer in the table. Proposition~\ref{prop:data} follows.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrcrrcrr}
+\toprule
+$p$ & pairs & & $p$ & pairs & & $p$ & pairs\\
+\midrule
+2 & 72843061967 & & 29 & 1006761609 & & 67 & 535\\
+3 & 209921297069 & & 31 & 159275326 & & 71 & 127\\
+5 & 549621217502 & & 37 & 25712463 & & 73 & 115\\
+7 & 637973807247 & & 41 & 3864662 & & 79 & 15\\
+11 & 530349024256 & & 43 & 637790 & & 83 & 0\\
+13 & 229558091226 & & 47 & 117752 & & 89 & 16\\
+17 & 83560122343 & & 53 & 27068 & & 97 & 4\\
+19 & 21893291273 & & 59 & 5734 & & 101 & 1\\
+23 & 5093273735 & & 61 & 1834 & & 109 & 1\\
+\bottomrule
+\end{tabular}
+\caption{Number of pairs of isogeny classes of conductor below 500000 with least distinguishing prime p.}\label{tab:hist}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llcrrrr}
+\toprule
+class & class & $j$ & $p^*$ & $m$ & $(\log D)^2$ & $x_{\min}$\\
+\midrule
+193600cw & 484128bm & 1728 & 109 & 23 & 4742 & 4273\\
+264992by & 341056f & 1728 & 101 & 21 & 4727 & 4197\\
+10816bb & 326432e & 1728 & 97 & 22 & 3484 & 2976\\
+28224i & 381924e & 0 & 97 & 21 & 3861 & 3389\\
+84672cz & 286443d & 0 & 97 & 21 & 4244 & 3745\\
+197136bl & 298116ce & 0 & 97 & 19 & 4520 & 4065\\
+7200bg & 179776i & 1728 & 89 & 19 & 3138 & 2698\\
+14400dn & 89888a & 1728 & 89 & 19 & 3138 & 2698\\
+57600ch & 89888l & 1728 & 89 & 19 & 3621 & 3147\\
+57600l & 89888e & 1728 & 89 & 19 & 3621 & 3147\\
+57600cj & 179776j & 1728 & 89 & 19 & 3705 & 3230\\
+57600n & 179776h & 1728 & 89 & 19 & 3705 & 3230\\
+61504bn & 366368i & 1728 & 89 & 21 & 4172 & 3620\\
+231200bo & 242208i & 1728 & 89 & 18 & 4532 & 4073\\
+231200bp & 242208h & 1728 & 89 & 18 & 4532 & 4073\\
+462400eo & 484416gg & 1728 & 89 & 18 & 4913 & 4430\\
+462400ep & 484416gh & 1728 & 89 & 18 & 4913 & 4430\\
+182182bp & 381150dc & $j_1$ & 89 & 17 & 4202 & 3828\\
+234234fk & 296450hy & $j_1$ & 89 & 17 & 4202 & 3828\\
+242550nr & 286286cf & $j_1$ & 89 & 17 & 4202 & 3828\\
+281554bx & 372368q & $j_2$ & 89 & 18 & 4772 & 4299\\
+208131d & 226320bs & distinct & 89 & 14 & 5117 & 4886\\
+\bottomrule
+\end{tabular}
+\caption{All pairs of classes of conductor below 500000 with least distinguishing prime $p^*\ge89$. Here $m$ is the number of good primes below $p^*$, $j$ is the $j$-invariant of the first curve of each class when the two agree, and $x_{\min}$ is the bound obtained from Theorem~\ref{thm:M} for the two conductors; the last two columns are rounded up.}\label{tab:records}
+\end{table}
+
+In Table~\ref{tab:records}, $j_1=-5545233/3469312$ and $j_2=3048625/1088$; the $j$-invariants were computed from the Weierstrass equations in \cite{ecdata} (\texttt{cm\_check.py}).
+Thus $17$ of the $22$ pairs consist of two curves with complex multiplication by $\Z[i]$ or $\Z[\frac{1+\sqrt{-3}}2]$ and the same $j$-invariant, which are twists of one another by a character of order dividing $4$ or $6$; four pairs consist of quadratic twists of curves without complex multiplication;
+and one pair, (208131d, 226320bs), consists of curves with different $j$-invariants, for which nine of the $23$ primes below $89$ divide $NN'$.
+For a pair of twists by a character $\chi$, the least distinguishing prime is the least good prime $p$ with $\chi(p)\ne1$ and $a_p\ne0$, so the extremal examples are instances of the problem of the least prime at which a character of small order is non-trivial.
+The list of all $279$ pairs with least distinguishing prime at least $71$ is in the file \texttt{record\_pairs.txt}.
+
+For small conductors the bound from \eqref{eq:M}, rounded up, is as follows: for conductors $(11,14)$ it is $121$ (and $(\log D)^2<229$), for $(26,26)$ it is $72$ ($170$), for $(37,37)$ it is $69$ ($209$), for $(5077,5077)$ it is $739$ ($1165$), and for $(499993,499998)$ it is $5688$ ($6200$).
+On the whole range of the tables Theorem~\ref{thm:A} gives at most $(3\log(2.5\cdot10^{11}))^2<6200$, against the observed maximum $109$.
+
+\section{Comparison with earlier results and related work}\label{sec:related}
+
+\subsection{Earlier conditional bounds}
+We compare with the bounds quoted in the introduction, all of which are conditional on a Riemann hypothesis.
+\begin{itemize}
+\item Serre \cite[Th\'eor\`eme~21]{Se81}: for any two non-isogenous elliptic curves over $\Q$ and any finite set $S$ of primes containing the primes of bad reduction, with $N_S=\prod_{\ell\in S}\ell$, under the Riemann hypothesis for Dedekind zeta functions,
+the least $p\notin S$ with $a_p(E)\ne a_p(E')$ satisfies $p\le C(\log N_S)^2(\log\log2N_S)^{12}$ with an unspecified absolute constant $C$. For $S$ the set of primes dividing $NN'$ this is $p\le C(\log\rad NN')^2(\log\log(2\rad NN'))^{12}$.
+\item Mayle and Wang \cite[Theorems~1 and~2]{MW}: for curves without complex multiplication, under the Riemann hypothesis for Dedekind zeta functions, the bound \eqref{eq:MW} and $\ell\le964\log\rad(2N)+5760$ for the primes $\ell$ with non-surjective $\bar\rho_{E,\ell}$.
+\item Chen and Swidinsky \cite[Theorems~1.3, 1.5 and~1.7]{CS}: under the Riemann hypothesis for Artin $L$-functions, the bound \eqref{eq:CS} when the mod $2$ representations are not isomorphic or are isomorphic and absolutely irreducible (curves with complex multiplication allowed);
+$p\le(223\log\rad(2NN')+1127)^2$ for quadratic twists without complex multiplication; and $\ell\le446\log\rad(2N)+2254$ for the primes $\ell$ with non-surjective $\bar\rho_{E,\ell}$, $E$ without complex multiplication.
+\item Bucur and Kedlaya \cite[Theorem~4.3]{BK}: under analytic continuation and the Riemann hypothesis for the $L$-functions of the Sato--Tate group of $E\times E'$, a prime $p$ not dividing $N$ at which the traces are non-zero of opposite sign, of size $O((\log N)^2(\log\log2N)^2)$, where both conductors are at most $N$.
+\item Chen, Park and Swaminathan \cite[Theorem~1.1]{CPS}: for semistable curves without complex multiplication, under the Riemann hypothesis for $L(s,\Sym^iE\otimes\Sym^jE')$, $i,j\in\{0,1,2\}$, a prime with $a_p(E)a_p(E')<0$ and $p<((32+o(1))\log NN')^2$.
+\item Bucur, Fit\'e and Kedlaya \cite{BFK1,BFK2}: for abelian varieties $A$, $A'$ over a number field $k$ with $\Hom(A,A')=0$, under the generalized Riemann hypothesis for the motivic $L$-functions attached to $A$ and $A'$,
+a prime of good reduction of norm $O_{k,g,g'}((\log2NN')^2)$ at which the traces are non-zero and of opposite sign; here $N$, $N'$ are the absolute conductors and $g$, $g'$ the dimensions.
+\end{itemize}
+The preprint \cite{AV} cites \cite{ERH} for the Riemann hypothesis for Dedekind zeta functions; granting it, the bounds of Serre and of Mayle--Wang hold unconditionally as stated. We have not used \cite{ERH}.
+
+Theorems~\ref{thm:A} and~\ref{thm:B} replace $482\log\rad(2NN')+2880$ in \eqref{eq:MW} and $124\log\rad(2NN')+561$ in \eqref{eq:CS} by $3\log(NN')-2\log\gcd(N,N')$, respectively by $3\log(NN')+4\log\log(NN')$.
+They need no condition on the mod $2$ representations, and no condition on complex multiplication (in this they differ from \cite{MW}, not from \cite{Se81} or \cite[Theorem~1.3]{CS}); and they need the Riemann hypothesis only for three $L$-functions of degree $4$.
+The bounds are expressed in different quantities; since the exponent of a prime in a conductor is at most $8$, $5$, $2$ for $p=2$, $p=3$, $p\ge5$, we have $N\le2^6\cdot3^3\,\rad(N)^2$, so
+$3\log(NN')\le6\log(\rad(N)\rad(N'))+45\le12\log\rad(NN')+45$, which is smaller than $124\log\rad(2NN')+561$ in all cases.
+The statements on traces of opposite sign are conclusions of a different kind, stronger than $a_p(E)\ne a_p(E')$. For all pairs of non-isogenous elliptic curves they are known with a bound $O((\log2NN')^2)$ \cite{BFK2};
+the explicit constant $32$ of \cite{CPS} is restricted to semistable curves without complex multiplication.
+
+\subsection{Recent related work}
+We know of the following recent texts close to the present one, besides the two announcements on Serre's uniformity question \cite{Hex,SUL} discussed after Corollary~\ref{cor:C}.
+
+A manuscript of M.~K.~Pham \cite{Pham}, posted on 20 December 2026, concerns a single elliptic curve $E$ without complex multiplication. According to its summary it uses the Riemann hypothesis for the symmetric power $L$-functions $L(s,\Sym^mE)$ \cite{RH} and states:
+a bound $N(\Sym^mE)\le N^m$ for the conductors; an effective Sato--Tate theorem with error of order $x^{3/4}$ and explicit constants for all conductors; upper bounds of Lang--Trotter type; a bound $(144.99+o(1))\mu^{-4}\log^2(N/\mu)$ for the least prime with Sato--Tate angle in an interval of measure $\mu$;
+and, for the least primes $p_\pm$ with $\pm a_p(E)>0$, the bounds $\max(p_+,p_-)\le(16+o(1))(\log N)^2$ and $\max(p_+,p_-)\le28(\log N+14)^2$ for $N\ge11$. It does not treat pairs of curves.
+
+A note of M.~Kosters \cite{Kos}, dated 29 December 2026, states an isogeny criterion for abelian varieties $A_1$, $A_2$ of dimension $g$ over a number field $K$ of degree $d$: they are isogenous if and only if their Frobenius traces agree at the good primes of norm at most $(2C\log Q+16C^2+1)^2$,
+where $Q=N(\mathfrak N_1\mathfrak N_2)|d_K|+2$ and $C=O(g^2d)$ is an effective constant which is not given numerically. The statement is conditional on automorphy and on a Riemann hypothesis for Rankin--Selberg $L$-functions taken from another repository, not on \cite{AV}; there are no numerical data.
+
+For the method, the use of the Rankin--Selberg convolution to bound the number of Fourier coefficients which determine a newform, under the Riemann hypothesis, goes back to Goldfeld and Hoffstein \cite{GH}. The device of dropping the sum over zeros by positivity is classical \cite{Mes},
+and the analogous problem for Dirichlet characters, the least prime at which a quadratic character differs from $1$, was treated with explicit constants by Lamzouri, Li and Soundararajan \cite{LLS}.
+What appears to be new here is the pair $(g_a,g_b)$ built from one odd function, which makes the terms from primes with equal traces non-negative and at the same time maximises the pole term, the closed form of the archimedean term, and the uniform treatment of the bad primes.
+
+\section{Open questions}\label{sec:open}
+
+\begin{itemize}
+\item[(1)] \emph{The true order of magnitude.} On Cremona's tables the largest least distinguishing prime is $109$, for $\log(NN')\approx25$. Is the least distinguishing prime $O_\varepsilon((\log NN')^{1+\varepsilon})$?
+The extremal pairs are twists, so the question contains the corresponding question for characters of order $2$, $4$ and $6$.
+\item[(2)] \emph{The constant.} Is there, under the same hypothesis, a bound $(c\log D)^2$ with $c<1$ for large $D$? For the least quadratic non-residue such improvements come from the multiplicativity of the character on smooth numbers \cite{LLS};
+here the hypothesis gives the equality of all Dirichlet coefficients of the three $L$-functions at integers below $x$ coprime to $NN'$, which the proof uses only through prime powers.
+\item[(3)] \emph{The double logarithm.} Can $4\log(\frac13\log D)$ in Theorem~\ref{thm:B} be replaced by a constant? One needs a test function for which the loss $\log x$ in the pole term and the terms $\tau_p$ for many small bad primes are both bounded.
+\item[(4)] \emph{Twists.} Give an explicit bound for the least good prime with $a_p(E)^2\ne a_p(E')^2$ when $E'$ is not isogenous to a quadratic twist of $E$. The method applies to $\Sym^2$, with Rankin--Selberg $L$-functions of degree $9$ on $\GL_3\times\GL_3$, but requires the local analysis of Section~\ref{sec:local} for these.
+\item[(5)] \emph{Surjectivity.} In Corollary~\ref{cor:C} the constant $8$ comes from $\log D(E,E_\Delta)\le4\log N+12\log2$. A direct argument with $L(s,\Sym^2E\otimes\varepsilon)$ and exact conductors at $2$ and $3$ should lower it.
+Serre's uniformity question, in its strong form, asks for surjectivity for all $\ell>37$; affirmative answers have recently been announced \cite{Hex,SUL}. If the strong form is confirmed, Corollary~\ref{cor:C} is contained in it, and the question that remains on the analytic side is
+whether the explicit formula can give a bound for the non-surjective primes that does not grow with $N$.
+\item[(6)] \emph{Other weights and fields.} The proof uses only the properties (R1)--(R3), the shape of the archimedean factor and the local types. It should extend, with other constants, to pairs of holomorphic newforms of arbitrary weight, and to elliptic curves over totally real fields whenever modularity is known.
+\end{itemize}
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations and help draft the paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{AV} OpenAI, \emph{The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields}, preprint, December 25, 2026, \url{https://github.com/openai/math}, folder \texttt{preprints}.
+
+\bibitem{RH} OpenAI, \emph{The Riemann hypothesis for elliptic curves over $\mathbb Q$ and their symmetric powers}, preprint, December 19, 2026, \url{https://github.com/openai/math}, folder \texttt{preprints}.
+
+\bibitem{ERH} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, preprint, December 11, 2026, \url{https://github.com/openai/math}, folder \texttt{preprints}.
+
+\bibitem{BLGGT} T.~Barnet-Lamb, T.~Gee, D.~Geraghty and R.~Taylor, \emph{Potential automorphy and change of weight}, Ann. of Math. (2) \textbf{179} (2014), 501--609.
+
+\bibitem{BCDT} C.~Breuil, B.~Conrad, F.~Diamond and R.~Taylor, \emph{On the modularity of elliptic curves over $\mathbb Q$: wild $3$-adic exercises}, J. Amer. Math. Soc. \textbf{14} (2001), 843--939.
+
+\bibitem{BTZ} F.~Brumley, J.~Thorner and A.~Zaman, \emph{Zeros of Rankin--Selberg $L$-functions at the edge of the critical strip}, with an appendix by C.~J.~Bushnell and G.~Henniart, J. Eur. Math. Soc. \textbf{24} (2022); arXiv:1804.06402.
+
+\bibitem{BFK1} A.~Bucur, F.~Fit\'e and K.~S.~Kedlaya, \emph{Effective Sato--Tate conjecture for abelian varieties and applications}, J. Eur. Math. Soc. \textbf{26} (2024), 1713--1746; arXiv:2002.08807.
+
+\bibitem{BFK2} A.~Bucur, F.~Fit\'e and K.~S.~Kedlaya, \emph{Frobenius sign separation for abelian varieties}, Proc. Amer. Math. Soc., to appear; arXiv:2310.10568.
+
+\bibitem{BK} A.~Bucur and K.~S.~Kedlaya, \emph{An application of the effective Sato--Tate conjecture}, in: Frobenius distributions: Lang--Trotter and Sato--Tate conjectures, Contemp. Math. \textbf{663}, Amer. Math. Soc., 2016, 45--56; arXiv:1301.0139.
+
+\bibitem{BH} C.~J.~Bushnell and G.~Henniart, \emph{An upper bound on conductors for pairs}, J. Number Theory \textbf{65} (1997), 183--196.
+
+\bibitem{Car} H.~Carayol, \emph{Sur les repr\'esentations $\ell$-adiques associ\'ees aux formes modulaires de Hilbert}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{19} (1986), 409--468.
+
+\bibitem{CS} I.~Chen and J.~Swidinsky, \emph{Improved bounds for Serre's open image theorem}, preprint, 2024; arXiv:2501.00202.
+
+\bibitem{CPS} E.~Chen, P.~S.~Park and A.~A.~Swaminathan, \emph{Elliptic curve variants of the least quadratic nonresidue problem and Linnik's theorem}, Int. J. Number Theory \textbf{14} (2018), 255--288; arXiv:1507.07122.
+
+\bibitem{Cog} J.~W.~Cogdell, \emph{Lectures on $L$-functions, converse theorems, and functoriality for $\mathrm{GL}_n$}, in: Lectures on automorphic $L$-functions, Fields Inst. Monogr. \textbf{20}, Amer. Math. Soc., 2004, 1--96.
+
+\bibitem{Cre} J.~E.~Cremona, \emph{Algorithms for modular elliptic curves}, 2nd ed., Cambridge University Press, 1997.
+
+\bibitem{ecdata} J.~E.~Cremona, \emph{Elliptic curve data}, \url{https://github.com/JohnCremona/ecdata}, revision \texttt{6fedd3ab} of November 23, 2026.
+
+\bibitem{Fal} G.~Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}, Invent. Math. \textbf{73} (1983), 349--366.
+
+\bibitem{GS} S.~Gelbart and F.~Shahidi, \emph{Boundedness of automorphic $L$-functions in vertical strips}, J. Amer. Math. Soc. \textbf{14} (2001), 79--107.
+
+\bibitem{GH} D.~Goldfeld and J.~Hoffstein, \emph{On the number of Fourier coefficients that determine a modular form}, in: A tribute to Emil Grosswald: number theory and related analysis, Contemp. Math. \textbf{143}, Amer. Math. Soc., 1993, 385--393.
+
+\bibitem{HT} M.~Harris and R.~Taylor, \emph{The geometry and cohomology of some simple Shimura varieties}, Ann. of Math. Stud. \textbf{151}, Princeton University Press, 2001.
+
+\bibitem{He} G.~Henniart, \emph{Une preuve simple des conjectures de Langlands pour $\mathrm{GL}(n)$ sur un corps $p$-adique}, Invent. Math. \textbf{139} (2000), 439--455.
+
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic number theory}, Amer. Math. Soc. Colloq. Publ. \textbf{53}, Amer. Math. Soc., 2004.
+
+\bibitem{JPSS} H.~Jacquet, I.~I.~Piatetskii-Shapiro and J.~A.~Shalika, \emph{Rankin--Selberg convolutions}, Amer. J. Math. \textbf{105} (1983), 367--464.
+
+\bibitem{JS1} H.~Jacquet and J.~A.~Shalika, \emph{On Euler products and the classification of automorphic representations I, II}, Amer. J. Math. \textbf{103} (1981), 499--558 and 777--815.
+
+\bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+
+\bibitem{Kos} M.~Kosters, \emph{Deterministic $O((\log N)^2)$ isogeny testing and endomorphism-algebra dimension for arbitrary-dimension abelian varieties from \texttt{constantterm/gln}}, note dated December 29, 2026, \url{https://github.com/michielkosters/lean}, folder \texttt{gln\_consequences/polylog\_isogeny\_testing}.
+
+\bibitem{SUL} \emph{Serre's uniformity question over $\mathbb Q$ (Lean 4)}, formalisation, repository dated December 30, 2026, \url{https://github.com/Magicalliuning/serre-uniformity-lean}, built on \url{https://github.com/lsernau/abc-lean}.
+
+\bibitem{LLS} Y.~Lamzouri, X.~Li and K.~Soundararajan, \emph{Conditional bounds for the least quadratic non-residue and related problems}, Math. Comp. \textbf{84} (2015), 2391--2412.
+
+\bibitem{MW} J.~Mayle and T.~Wang, \emph{On the effective version of Serre's open image theorem}, Bull. Lond. Math. Soc. \textbf{56} (2024), 1399--1416; arXiv:2109.08656.
+
+\bibitem{Mes} J.-F.~Mestre, \emph{Formules explicites et minorations de conducteurs de vari\'et\'es alg\'ebriques}, Compositio Math. \textbf{58} (1986), 209--232.
+
+\bibitem{Pham} M.~K.~Pham, \emph{Explicit Sato--Tate discrepancy for all conductors, sub-$x^{3/4}$ Lang--Trotter bounds, quadratic-logarithmic Linnik bounds, and first sign changes for non-CM elliptic curves over $\mathbb Q$}, manuscript dated December 2026, \url{https://github.com/robertkohahimn/explicit-sato-tate-lang-trotter}.
+
+\bibitem{Rob} G.~Robin, \emph{Estimation de la fonction de Tchebychef $\theta$ sur le $k$-i\`eme nombre premier et grandes valeurs de la fonction $\omega(n)$ nombre de diviseurs premiers de $n$}, Acta Arith. \textbf{42} (1983), 367--389.
+
+\bibitem{Roh} D.~E.~Rohrlich, \emph{Elliptic curves and the Weil--Deligne group}, in: Elliptic curves and related topics, CRM Proc. Lecture Notes \textbf{4}, Amer. Math. Soc., 1994, 125--157.
+
+\bibitem{Se72} J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent. Math. \textbf{15} (1972), 259--331.
+
+\bibitem{SeLF} J.-P.~Serre, \emph{Local fields}, Grad. Texts in Math. \textbf{67}, Springer, 1979.
+
+\bibitem{Se81} J.-P.~Serre, \emph{Quelques applications du th\'eor\`eme de densit\'e de Chebotarev}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{54} (1981), 123--201.
+
+\bibitem{TW} R.~Taylor and A.~Wiles, \emph{Ring-theoretic properties of certain Hecke algebras}, Ann. of Math. (2) \textbf{141} (1995), 553--572.
+
+\bibitem{Hex} R.~Wang (contributor), \emph{A Frey--Mazur bound over $\mathbb Q$ via arithmetic tensor geometry}, Hexagon 2612.05154, version 3, December 21, 2026, \url{https://hexagonmath.org/abs/2612.05154}.
+
+\bibitem{Wi} A.~Wiles, \emph{Modular elliptic curves and Fermat's last theorem}, Ann. of Math. (2) \textbf{141} (1995), 443--551.
+
+\end{thebibliography}
+
+\end{document}

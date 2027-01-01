@@ -100,3 +100,4 @@
 | 94 | [When can a Newtonian system explode?](https://devsingh05.github.io/math/results/newtonian-lifetimes/) | Probability / Analysis | Conditional result | Lean 4 · selected steps | Related prior work |
 | 95 | [Which launches explode arbitrarily late?](https://devsingh05.github.io/math/results/late-newtonian-explosions/) | Probability / Analysis | Conditional result | Lean 4 · selected steps | Related prior work |
 | 96 | [How many primes tell two elliptic curves apart?](https://devsingh05.github.io/math/results/isogeny-criterion/) | Number theory / Analysis | Conditional result | Exact certificates | Related prior work |
+| 97 | [Which points acquire positive probability?](https://devsingh05.github.io/math/results/late-law-spectrum/) | Probability / Analysis | Conditional result | Lean 4 · selected steps | Related prior work |

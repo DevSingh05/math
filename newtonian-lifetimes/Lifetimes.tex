@@ -1,0 +1,417 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=25mm,bottom=24mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Small-time bounds and algorithmic randomness for Newtonian lifetimes}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Om}{\Omega}
+\newcommand{\ddo}{\partial_{\Omega}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Newtonian lifetimes]{Small-time bounds and algorithmic randomness for Newtonian lifetimes}
+\author{Dev Pratap Singh}
+\date{1 January 2027}
+\subjclass[2020]{Primary 70F10, 03D32. Secondary 37N05, 03D78}
+\keywords{Newtonian gravitation, noncollision singularities, algorithmic randomness, survival probability, Mellin transform}
+\begin{document}
+\begin{abstract}
+Can the probability of a Newtonian explosion between times $t$ and $2t$ be computable even if each survival probability is random?
+For computable positive masses and independent standard Gaussian positions and velocities in dimension $d=2$ or $3$, assume that the probability of survival to time one is Martin-L\"of random, as asserted for six or more bodies in a December 2026 preprint. Outside a locally finite set of positive scales the window probability is random at every computable $t$. The same conclusion holds for each nonzero signed observation of the survival curve defined below. Every computable inverse moment order strictly inside the range of finiteness gives a random right-c.e. value. Independently of the randomness hypothesis, the probability of termination by time $t$ is $O(t^{4d/3})$. The proof allows any number of arbitrarily close, disjoint binaries. The link between the two results is an analytic function whose bilateral Laplace transform gives Miller's derivatives of the inverse moments. Assuming a semiclassical propagation theorem, we also construct a computable joint choice of detectors and Planck constants with optimal normalized error.
+\end{abstract}
+\maketitle
+
+\section{Two clocks}\label{intro}
+
+Consider two observations of the same gravitational system. The first asks whether the bodies still move regularly at time $t$, the second at time $2t$. Subtracting the second probability from the first isolates the launches that terminate in between. Two noncomputable numbers can have a computable difference. How often can that happen here?
+
+Take $n\ge2$ bodies with positive masses $m_i$ summing to one in dimension $d=2$ or $3$, in units with gravitational constant one. Use the ordinary equations
+\[
+ q_i''=\sum_{j\ne i}m_j\frac{q_j-q_i}{|q_j-q_i|^3}.
+\]
+All $2nd$ real coordinates of the initial positions $q$ and velocities $v$ are independent standard normals. The forward lifetime $T$ ends at the first singularity, with $T=\infty$ for a global forward orbit. Collisions, including simultaneous ones, have probability zero by Fleischer and Knauf \cite[Theorem 2.5]{FK}. By von Zeipel's theorem \cite{McG}, almost every finite end therefore has diameter tending to infinity. Complete motions with superlinear growth do not contribute to any finite window. Write
+\[
+ S(t)=\Prob(T>t),\qquad F(x)=S(e^x),\qquad \Om=F(0).
+\]
+
+\begin{theorem}[Small times]\label{bounds}
+For $r=16t^{2/3}$, $t>0$, and $b_d$ the volume of the unit ball in $\R^d$,
+\begin{equation}\label{wedge}
+ \Prob(T\le t)\le n2^{d/2}e^{-1/(4r)}
+   +n\binom{n-1}{2}\frac{b_d^2 r^{2d}}{(2\pi)^d3^{d/2}} .
+\end{equation}
+In particular $\Prob(T\le t)=O_{n,d}(t^{4d/3})$ uniformly in the masses.
+\end{theorem}
+
+The exponent comes from requiring two short edges with a common endpoint. A single extremely close pair can generate arbitrarily large instantaneous speeds. The proof controls its net displacement instead.
+
+From now on take the masses computable, except in the estimates of Section~\ref{binaries}. Our randomness results use the additional hypothesis
+\begin{equation}\label{hyp}
+ \Om\text{ is Martin-L\"of random.}
+\end{equation}
+Here a random real escapes every uniformly effectively open test with Lebesgue measures at most $2^{-k}$ at level $k$. A real is left-c.e.\ or right-c.e.\ if it is the limit of a computable increasing or decreasing rational sequence, respectively. Put
+\[
+ s_*=\sup\{s>0:\E[T^{-s}]<\infty\},\qquad \infty^{-s}=0.
+\]
+Theorem~\ref{bounds} gives $s_*\ge4d/3$.
+
+\begin{theorem}[Windows and moments]\label{main}
+Assume \eqref{hyp}.
+For fixed computable $0<a<b$, there is a set $Z_{a,b}\subset(0,\infty)$ meeting every compact subinterval in a finite set such that at each computable $t>0$,
+\[
+ \Prob(at<T\le bt)\text{ is Martin-L\"of random}
+ \quad\Longleftrightarrow\quad t\notin Z_{a,b}.
+\]
+The finite part of the lifetime law has an analytic density on $(0,\infty)$, random at every computable time outside a possibly different locally finite set.
+For every computable $0<s<s_*$, the number $\E[T^{-s}]$ is right-c.e.\ and Martin-L\"of random.
+\end{theorem}
+
+For example, under \eqref{hyp} with six equal masses in three dimensions the range includes the inverse first, second and third moments. The exception sets are defined analytically. We give no algorithm to list them and draw no conclusion about a specified window such as $(1,2]$ without a test for cancellation.
+
+\subsection{Inputs and strategy}
+The preprint \cite[Corollary 1.2]{IV} asserts \eqref{hyp} for $n\ge6$ and much more, including survival at every computable positive time. Its construction uses the orbit prescriptions of \cite{I}. We keep \eqref{hyp} explicit. Neither Theorem~\ref{bounds} nor the equivalence in Corollary~\ref{dichotomy} requires the preprint. Paper IV already compares approximation errors at a fixed time and treats positive mixtures of observation schedules \cite[Theorem 7.6 and Corollaries 8.3 and 8.4]{IV}. The detector errors in \cite[Theorem 13.1]{V} likewise compare different tests at a common horizon.
+
+To handle subtraction we use the change of units and Gaussian domination of \cite[Corollary 8.4]{IV}, putting every observation at time one. This varies a Gaussian weight analytically over a fixed open set. Divide the unexplored mass by the unexplored mass at time one. The resulting functions converge to a positive analytic function $C$, by the error-ratio theory of Barmpalias and Lewis-Pye \cite{BLP} and Miller \cite{Miller}. A window loses randomness precisely when the two translates of $C$ agree. The small-time bound gives a finite, strictly positive exponential integral of $C$. This rules out a period and, more generally, any nonzero compactly supported linear relation among its translates and derivatives.
+
+Section~\ref{detectors} identifies the limiting distribution of the launches missed by large detectors. In Section~\ref{quantum} the same $C$ determines the least possible normalized error for a computable approximation to the window probability. The quantum realization uses the additional propagation result of \cite[Theorem 8.1]{V}.
+
+\section{Why isolated binaries do not suffice}\label{binaries}
+
+Related tracking arguments occur in \cite[Section 14.3]{I} and in the five-body preprint submitted by Toru Tanaka \cite[Lemma 3.1(ii)]{Tanaka}. The latter also groups tight pairs and splits a path at first and last visits, on an interval stopped for triple proximity or sufficiently negative pair energy. Here the only separation test is at the initial time. We need no lower bound on the energy of a close pair.
+
+\begin{lemma}[Displacement]\label{pairs}
+Suppose the initial positions are distinct, all speeds are at most $r^{-1/2}$, and the graph joining pairs of initial separation strictly below $r$ is a matching. Up to time $t=(r/16)^{3/2}$, while the solution exists, every body stays within $r/4$ of its starting position. If $T\le t$, every position has a finite limit and at least two limits coincide.
+\end{lemma}
+
+\begin{proof}
+Use $x_i(h)=q_i(r^{3/2}h)/r$. The equations are unchanged, the initial speeds are at most one, and the horizon is $H=1/64$. Group the bodies along the matching, leaving unmatched bodies single. Work up to a putative first displacement $1/4$. Distances between distinct groups stay at least $1/2$. The center of each group has acceleration at most $4$ in norm by cancellation of internal forces, so its displacement is at most $H+2H^2$.
+
+For a pair let $u=x_i-x_j$ and $M=m_i+m_j$. We have $|u|\le3/2$ and
+\[
+ u''=-Mu/|u|^3+f,\qquad |f|\le16|u|.
+\]
+Indeed for $K(y)=y/|y|^3$ and $|y|,|z|\ge R$ one has
+$|K(y)-K(z)|\le 2R^{-3}|y-z|$. To see this, set $p=|y|$, $q=|z|$ and $w=2(1-\cos\theta)$ for the angle between the vectors. Compare
+\[
+ (p^{-2}-q^{-2})^2+w p^{-2}q^{-2}
+ \quad\text{with}\quad (p-q)^2+wpq .
+\]
+The scalar mean value theorem bounds the first radial term by $4R^{-6}(p-q)^2$, and $p^{-2}q^{-2}\le R^{-6}pq$. This argument only uses the endpoints. Apply it to each outsider with $R=1/2$ and sum with its mass.
+
+The relative energy $E=|u'|^2/2-M/|u|$ starts at most $2$ and satisfies $E'=u'\cdot f$. While $E\le4$,
+\[
+ |u|^2|u'|^2\le8|u|^2+2|u|\le21,\qquad |E'|\le80.
+\]
+Consequently $E$ cannot reach $4$, since $2+80H=13/4$. Outside the ball $|u|<1/32$, the speed is at most $\sqrt{72}<9$. On $[0,h]$ take the first and last visits to the closed ball of radius $1/32$ if there are any. The displacement between these visits is at most $2/32$, and the two exterior portions have combined duration at most $H$. Thus $|u(h)-u(0)|\le2/32+9H$, also when there is no visit. Each member's displacement relative to the center is at most this much. Altogether
+\[
+ H+2H^2+2/32+9H=449/2048<1/4 .
+\]
+This strict improvement excludes a first displacement $1/4$ anywhere on the regular interval.
+
+At a finite end the centers have limits. For each pair, $|u|^2$ has bounded derivative and hence a limit. If that limit is positive, $u'$ is bounded near the end. If it is zero, $u$ tends to zero. Thus all positions converge. Distinct limits would give bounded accelerations and ordinary continuation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bounds}]
+By Lemma~\ref{pairs}, except for the null set of collision ends, either some speed is too large or some body has two neighbors within $r$. The collision theorem applies in canonical momenta, related to velocities by an invertible linear map. For the speed estimate use $\E\exp(|v_i|^2/4)=2^{d/2}$. For each center $i$ and unordered pair of neighbors $j,k$ the two initial differences have covariance
+\[
+ \begin{pmatrix}2&1\\1&2\end{pmatrix}\otimes I_d .
+\]
+Their density is bounded by $(2\pi)^{-d}3^{-d/2}$. Integrate over two balls and sum. For an explicit power bound use $e^{-y}\le (2d)!\,y^{-2d}$ for $y>0$.
+\end{proof}
+
+\subsection{A lower comparison}
+Under \eqref{hyp}, $1-\Om>0$. Put $m=nd$ and take a bounded measurable set of volume $V>0$ in $\{T\le1\}$ on which $|q|,|v|\le R$. It exists by exhaustion. The similarity
+\[
+ A_t(q,v)=(t^{2/3}q,t^{-1/3}v)
+\]
+multiplies time by $t$ and volume by $t^{m/3}$. Therefore
+\[
+ \Prob(T\le t)\ge (2\pi)^{-m}Vt^{m/3}
+ \exp\bigl(-R^2(t^{4/3}+t^{-2/3})/2\bigr).
+\]
+This supplies no numerical $V$ or $R$. Neither estimate determines the sharp small-time asymptotics.
+
+\section{One open set and an analytic function}\label{analytic}
+
+A real is d.c.e.\ if it is a difference of two left-c.e.\ reals. Equivalently it admits a computable rational approximation of finite total variation. If $\Om$ is left-c.e.\ and random and $\Om_N$ increases computably to $\Om$, then for each such approximation $u_N\to u$,
+\begin{equation}\label{miller}
+ \ddo u=\lim_{N\to\infty}\frac{u-u_N}{\Om-\Om_N}
+\end{equation}
+exists, is finite and is independent of the approximations. By Miller \cite[Theorem 2.3]{Miller}, a positive derivative means random left-c.e., a negative derivative means random right-c.e., and zero means nonrandom. All three are equivalences. The proof relativizes to any oracle relative to which $\Om$ remains random.
+
+Uniformly computable real stages suffice. Indeed $2^{-N}=o(\Om-\Om_N)$, since for each integer $k>0$ the intervals of radius $k2^{-N}$ about the stages form a test after taking effectively small tail unions. Approximate numerator stages by rationals within $2^{-N}$ and take running maxima of rational lower approximations within $2^{-N}$ for the denominator stages. This adds only summable errors to the variation and does not change the limit. In particular \eqref{miller} is linear over computable reals.
+
+Let $D=\{T>1\}$. This set is effectively open. On rational boxes separated from all diagonals, the vector field and its derivative have effective bounds. One can enumerate finite chains of local solution tubes from an initial box to a time past one, using strict margins for containment and Picard contraction. More explicitly, on each enlarged box of radius $R$ about a rational center, take a step $h$ with $hL<1$ and $hM<R/2$ for Lipschitz and speed bounds $L,M$. From the concentric half-box Picard iteration encloses the endpoint to arbitrary precision for each computable launch. Variation over a smaller starting box is bounded by its radius times $e^{hL}$. Strict containment in the next half-box is semidecidable. Compact regular arcs admit such chains by subdivision and shrinking the starting boxes. This is the ordinary flow argument of \cite[Lemma 2.6]{IV}.
+
+Choose a uniformly computable increasing sequence of finite unions $D_N$ of closed rational boxes in $D$ with interiors exhausting $D$. Thus $\Om$ is left-c.e. By the similarity in Section~\ref{binaries},
+\begin{equation}\label{weight}
+ F(x)=\int_D w_x,\qquad
+ w_z(q,v)=(2\pi)^{-m}
+ \exp\left(\frac{mz}{3}-\frac{e^{4z/3}|q|^2+e^{-2z/3}|v|^2}{2}\right)
+\end{equation}
+with Lebesgue integration throughout. Set
+\[
+ F_N(z)=\int_{D_N}w_z,\qquad
+ \Delta_N=\Om-F_N(0),\qquad C_N(z)=\frac{F(z)-F_N(z)}{\Delta_N}.
+\]
+Here $F(z)$ denotes the integral in \eqref{weight}. It is holomorphic on $|\operatorname{Im}z|<3\pi/8$, since on every compact subset both real parts in the quadratic form stay strictly positive. This analyticity requires no randomness assumption.
+
+\begin{proposition}[The normalized error]\label{profile}
+Assume \eqref{hyp}. On this strip $C_N$ converges locally uniformly, with all derivatives, to a holomorphic function $C$ independent of the computable exhaustion. We have $C(0)=1$ and $C(x)>0$ for all real $x$. At every computable $x$ and integer $j\ge0$,
+\begin{equation}\label{jets}
+ \ddo\bigl(F^{(j)}(x)\bigr)=C^{(j)}(x).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At each rational $x$, apply \eqref{miller} to the increasing computable sequence $F_N(x)$. On a compact subset of the strip the weights in absolute value are bounded by a constant times a centered Gaussian density $G$ with sufficiently large integer variance. The numbers
+\[
+ \frac{\int_{D\setminus D_N}G}{\Delta_N}
+\]
+are bounded, again by \eqref{miller}, even without a randomness assertion for $\int_D G$. Hence the holomorphic functions $C_N$ are locally bounded. Vitali's convergence theorem gives the asserted limit, unique by its values at rational arguments. Cauchy's formula gives the derivative convergence.
+
+The measures $w_0\mathbf{1}_{D\setminus D_N}/\Delta_N$ are probabilities. Taking the variance of $G$ larger than one, $w_0/G$ tends to zero at infinity, so the preceding bound puts at least half of each probability in a common ball. On that ball $w_x/w_0$ has a positive minimum for every fixed real $x$. This proves strict positivity. For \eqref{jets} differentiate the box integrals. The resulting computable stages have finite variation, because the added regions are disjoint and the absolute derivative of the weight has an integrable Gaussian majorant. Apply \eqref{miller}.
+\end{proof}
+
+\section{Inverse moments and signed observations}\label{moments}
+
+\begin{proposition}[An exact transform]\label{transform}
+Under \eqref{hyp}, for each computable $0<s<s_*$,
+\begin{equation}\label{mellin}
+ -\ddo\bigl(\E[T^{-s}]\bigr)
+       = s\int_{\R}e^{-sx}C(x)\,dx \ \in (0,\infty).
+\end{equation}
+The integral is finite throughout $0<s<s_*$.
+\end{proposition}
+
+\begin{proof}
+Fix rational $p$ with $s<p<s_*$. For some integer $B\ge1$,
+$1-F(x)\le Be^{px}$, by Markov's inequality and finiteness of the $p$-th inverse moment. For $p<4d/3$ an effective choice follows directly from \eqref{wedge}. The proof for a general interior exponent is nonuniform in this bound.
+
+Put $H(x)=1-F(x)$ and $H_N(x)=\min(1-F_N(x),2Be^{px})$. Integrating first for each orbit gives
+\[
+ P(s)=\E[T^{-s}]/s=\int_{\R}e^{-sx}H(x)\,dx,\qquad
+ P_N(s)=\int_{\R}e^{-sx}H_N(x)\,dx .
+\]
+Here $P_N(s)$ decreases to $P(s)$ and is uniformly computable in $N$. On compact intervals use the computable box integrals and ordinary effective quadrature. On the two tails use $2Be^{(p-s)x}$ at the left and $e^{-sx}$ at the right. The clipping is essential for this exhaustion. On a bounded box $F_N(x)$ tends to zero as $x\to-\infty$, so the unclipped integral diverges.
+
+Set $g_N=(H_N-H)/\Delta_N$. This function is nonnegative and agrees with $C_N$ eventually on each compact interval, by the strict gap between $Be^{px}$ and $2Be^{px}$ and local uniform convergence of $F_N$ to $F$. At any computable $0<u<p$,
+\[
+ \int_{\R}e^{-ux}g_N(x)\,dx
+ =\frac{P_N(u)-P(u)}{\Delta_N}
+\]
+is bounded in $N$ by \eqref{miller}. Choose rationals $0<u<s<v<p$. On $x>R$ compare the weight at $s$ with that at $u$ to gain $e^{-(s-u)R}$. On $x<-R$ compare with $v$ to gain $e^{-(v-s)R}$. This gives uniform control of both tails. Local convergence now gives the integral of $C$ as the limit, proving \eqref{mellin}. The same two bounds give finiteness for any real $s$ between $u$ and $v$. Strict positivity follows from Proposition~\ref{profile}.
+\end{proof}
+
+Consider a rule for observing a smooth function $f$ of log time,
+\begin{equation}\label{probe}
+ Lf(x)=\sum_{j=0}^k\int f^{(j)}(x+h)\,d\mu_j(h).
+\end{equation}
+Each $\mu_j$ is supplied as a difference of two computable finite positive measures on a common compact interval with rational endpoints. Thus continuous computable functions on that interval have computable integrals. Call the rule nonzero if $Lf(0)\ne0$ for some smooth $f$. This condition is on the rule itself, since different lists of measures can give the same rule.
+
+\begin{theorem}[Signed observations]\label{signed}
+Under \eqref{hyp} let $L$ be nonzero as in \eqref{probe}. The real zeros of $LC$ form a locally finite set. For every computable $x$, $LF(x)$ is d.c.e.\ and
+\[
+ \ddo(LF(x))=LC(x).
+\]
+In particular $LF(x)$ is random precisely off this zero set, and the sign determines the side of approximation.
+\end{theorem}
+
+\begin{proof}
+The signed box stages $LF_N(x)$ are computable and have bounded variation by the same disjoint-region argument as in Proposition~\ref{profile}, uniformly over the compact set of shifts. Convergence of all derivatives there gives the derivative formula. The function $LC$ is analytic.
+
+Suppose $LC$ vanishes identically. Take a smooth compactly supported cutoff $\chi$ equal to one near zero. Integrate against $e^{-sx}\chi(x/R)$ with $0<s<s_*$. For each $h$ move the $j$ derivatives to this test function by integration by parts, then put $y=x+h$. In the limit as $R\to\infty$ this gives
+\begin{equation}\label{symbol}
+ 0=\left(\int_{\R} e^{-sy}C(y)\,dy\right)
+       \sum_{j=0}^k s^j\int e^{sh}\,d\mu_j(h).
+\end{equation}
+Indeed each derivative hitting the cutoff costs a factor $R^{-1}$, and the integrands after the transfer are bounded by a constant times $e^{-sy}C(y)$ uniformly in the shifts and $R\ge1$. Proposition~\ref{transform} applies. No tail bound for derivatives of $C$ is needed.
+
+The first factor is strictly positive. The second factor is entire in $s$ and must vanish identically. Its derivatives at zero say $Lf(0)=0$ for every polynomial $f$. Approximate the $k$-th derivative of any smooth function uniformly on the common interval by polynomials and integrate back, matching the lower derivatives at one endpoint. This proves $Lf(0)=0$ for every smooth $f$, a contradiction. The real zeros of $LC$ are therefore isolated.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take shifts $\log a,\log b$ with coefficients $1,-1$. The factor in \eqref{symbol} is $a^s-b^s\ne0$. Exponentiate the zero set of $LC$ to obtain $Z_{a,b}$. For the density use $-F'(\log t)/t$, with the nonzero differentiation rule and a computable multiplier. Finally \eqref{mellin} and Miller's criterion give the assertion about inverse moments.
+\end{proof}
+
+\begin{corollary}[A typical scale]\label{typical}
+Under \eqref{hyp}, for Lebesgue-almost every $x$ all nonzero computable rules \eqref{probe} simultaneously give $LF(x)$ random relative to $x$.
+\end{corollary}
+
+\begin{proof}
+For almost every $x$, $\Om$ is random relative to $x$ by van Lambalgen's theorem \cite{VL}. Indeed almost every fractional part is random relative to $\Om$, so use the theorem in both orders. For any such oracle the same numerical approximations to $\Om$ and the same $C$ apply. The stages $LF_N(x)$ are computable relative to $x$, so the derivative proof relativizes. Exclude the countable union of the zero sets for the ordinary computable rules.
+\end{proof}
+
+\begin{corollary}[A converse without the six-body input]\label{dichotomy}
+For computable positive masses as above, fix any computable $0<s<s_*$. Then $\E[T^{-s}]$ is Martin-L\"of random if and only if $\Prob(T>1)$ is Martin-L\"of random. If the latter is nonrandom, every computable rule \eqref{probe} at every computable argument gives a nonrandom value.
+\end{corollary}
+
+\begin{proof}
+Only the nonrandom case remains. Use an arbitrary left-c.e.\ random benchmark $\beta$ in \eqref{miller}, with computable increasing stages $\beta_N$. Replace the denominator $\Delta_N$ in the normalized errors by $\beta-\beta_N$. The broad Gaussian bounds and Vitali argument are unchanged. At zero the new limit is zero by Miller's criterion. On a fixed ball $w_x/w_0$ is bounded for every real $x$, so the contribution of that ball tends to zero. Off a sufficiently large ball $w_x/G$ is arbitrarily small for a broader computable Gaussian $G$, whose normalized remainder is bounded. Thus the new analytic limit vanishes everywhere. The compact convergence and two-tail proof in Proposition~\ref{transform} still apply, now giving derivative zero with respect to $\beta$. The same holds for signed observations by the proof of Theorem~\ref{signed}.
+\end{proof}
+
+\subsection{An actual cancellation in a homogeneous example}
+The analytic argument cannot discard the exceptional set in general. Let $q$ be a planar standard Gaussian, with direction in turns from the positive first axis. Let $\alpha\in(0,1)$ be left-c.e.\ and random. Set $T=|q|^{3/2}$ except on the open arc of directions $(0,\alpha)$, where we multiply it by $2^{3/4}$. Set $T=0$ at the origin. The survival domain is effectively open and the same time similarity holds. Here the small-time exponent is $4/3$. With $u(t)=\exp(-t^{4/3}/4)$,
+\[
+ S(t)=u(t)^2+\alpha\bigl(u(t)-u(t)^2\bigr).
+\]
+At time one this is random by \eqref{miller} with benchmark $\alpha$. At the computable endpoints $a<b$ given by $u(a)=2/3$ and $u(b)=1/3$, both random coefficients are $2/9$. The probability in $(a,b]$ is exactly $1/3$. This example concerns a homogeneous lifetime function. It leaves the gravitational case open.
+
+\section{Which launches do large detectors miss?}\label{detectors}
+
+We next identify a probability measure on launch space. All the classical statements in this section use \eqref{hyp} and the ordinary Newtonian dynamics. Let $\gamma$ be the standard Gaussian law. A launch is $\gamma$-random if it escapes all Martin-L\"of tests using $\gamma$ in place of Lebesgue measure.
+
+\begin{proposition}[Limiting launches]\label{launch}
+Assume \eqref{hyp}. The probability measures
+\[
+ \nu_N=\Delta_N^{-1}\mathbf{1}_{D\setminus D_N}\,\gamma
+\]
+converge weakly to a probability $\nu$ independent of the computable exhaustion. It is supported on $\partial D$ and gives full measure to $\gamma$-random launches that explode by time one. For real $x$,
+\[
+ C(x)=\int (w_x/w_0)\,d\nu .
+\]
+\end{proposition}
+
+\begin{proof}
+Tightness was proved in Proposition~\ref{profile}. For every computable continuous compactly supported test function with a given support box, integrate it over $D_N$ against $\gamma$. Disjoint increments give finite variation. By \eqref{miller} its integrals against $\nu_N$ have a limit independent of the computable exhaustion. Such tests include a countable determining family, for instance rational piecewise linear tent functions and their finite grid interpolants. This proves weak convergence. The limit vanishes off $\overline D$ and on the interior of each $D_N$. For the integral formula use compact cutoffs and the broad Gaussian bound, now choosing $G$ so that $w_x/G\to0$ at infinity.
+
+For a $\gamma$-test $(U_j)_{j\ge1}$ the function $f=\sum_j\mathbf{1}_{U_j}$ is lower semicomputable with finite $\gamma$-integral. Write $f_N\uparrow f$ using finite sums of bounded computable continuous functions, using continuous ramps inside the enumerated balls. For each $j\le N$ take the maximum over ramps listed by stage $N$ for $U_j$, then sum over $j$. The computable increasing stages $\int_{D_N} f_N\,d\gamma$ approximate $\int_D f\,d\gamma$. Consequently
+\[
+ \int f\,d\nu_N\le
+ \frac{\int_D f\,d\gamma-\int_{D_N} f_N\,d\gamma}{\Delta_N}.
+\]
+The right side is bounded by \eqref{miller}. Lower semicontinuity gives $\int f\,d\nu\le\liminf_N\int f\,d\nu_N<\infty$. There are only countably many tests.
+
+Finally the set of launches outside $D$ whose regular orbits never exceed a given integer position bound before time one is effectively closed, including initially coincident positions by convention. Its complement is the union of $D$ and the effectively open tests for exceeding the bound at a rational time before one. It is null by collision nullity and von Zeipel's theorem. An effectively closed Gaussian null set is covered by a test, by enumerating its open complement to mass arbitrarily close to one and using finite closed boxes inside that complement. Taking all integer bounds proves the assertion.
+\end{proof}
+
+Use the full laboratory position box $[-R,R]^m$. A pass at time $u$ means $T>u$ and $q(u)$ belongs to the box. Fix computable $0<a<b$ and positive computable nondecreasing sequences $R_N,R_N^{\prime}$ tending to infinity. Let $A_N(t)$ be the probability of passing at $at$ with radius $R_N$, and $B_N(t)$ the probability of passing both the $R_N$ test at $at$ and the $R_N^{\prime}$ test at $bt$. Define
+\[
+ W(t)=S(at)-S(bt),\qquad P_N(t)=A_N(t)-B_N(t),\qquad
+ c(t)=C(\log(at))-C(\log(bt)).
+\]
+Thus $P_N$ measures an early pass and a late miss.
+
+\begin{theorem}[Two observation times]\label{two}
+Assume \eqref{hyp}. Locally uniformly for real $t>0$,
+\begin{equation}\label{diag}
+ \frac{S(at)-A_N(t)}{\Delta_N}\to C(\log(at)),\qquad
+ \frac{S(bt)-B_N(t)}{\Delta_N}\to C(\log(bt)).
+\end{equation}
+In particular $(W(t)-P_N(t))/\Delta_N\to c(t)$. For a single observation at time one, the conditional law of the initial state given survival and a miss converges weakly to $\nu$.
+\end{theorem}
+
+\begin{proof}
+We use the finite-window computability argument of \cite[Corollary 2.11]{IV}. Here is a direct justification for position boxes. Regular passes and strict exterior readings can be certified on open sets. One can also certify a miss whenever an earlier ordinary reading forces any surviving endpoint to be outside the box. Indeed $I=\sum_i m_i|q_i|^2$ satisfies $I''=4E+2U\ge4E$ with total energy $E$ and positive potential magnitude $U$. For $s<u$ use
+\[
+ I(u)\ge I(s)+(u-s)I'(s)+2E(u-s)^2.
+\]
+A strict lower bound above $mR^2$ suffices. At an explosion by $u$ there are rational times $s$ before the end with $I(s)$ arbitrarily large and $I'(s)>0$. Thus a miss can be certified there as well. Both decisions are uniform in the time and radius. The omitted collision ends and finite faces are null, the latter by the smooth flow on the regular domain. For any finite list, enumerate lower bounds for all outcome probabilities under a computable absolutely continuous law. Their sum is one, giving upper bounds too. In particular the probabilities are computable as functions of the positive times.
+
+For either a single test or both tests, first use times $a,b$ and radii multiplied by a fixed positive rational. Write $D^*$ for survival to the last required time and $E_N$ for the set of all required passes. Then $E_N\uparrow D^*$. For rational $x$, apply \eqref{miller} to $\int_{E_N}w_x$. The normalized error tends to $C(x+\log a)$ or $C(x+\log b)$, because the limiting integral is $F$ at that shifted argument. With a broad computable Gaussian in place of $w_x$ we again have bounded normalized errors. As in Proposition~\ref{profile}, the convergence extends locally uniformly to real $x$ by holomorphy. Now transform the launches by $A_t$ from Section~\ref{binaries}. The new weight is $w_{\log t}$ and the required radii at the fixed times are multiplied by $t^{-2/3}$. On any compact time interval positive rational multipliers sandwich this factor, proving \eqref{diag}.
+
+At time one, weight the single-pass integral also by a nonnegative computable compactly supported continuous test. The masses are computable by the same enumeration argument for finite measures of computable mass. The normalized missed integral therefore has the same limit by \eqref{miller} as for the box exhaustion of $D$. The normalized total missed mass tends to one. This proves the conditional convergence by Proposition~\ref{launch}.
+\end{proof}
+
+\section{An optimal joint choice of detectors and Planck constants}\label{quantum}
+
+We use the laboratory mass coordinates $y_i=\sqrt{m_i}q_i$, $p_i=\sqrt{m_i}v_i$ of \cite{V}. For $0<h\le1$ take the form Hamiltonian
+\[
+ H_h=-h^2\Delta/2-\sum_{i<j}m_i m_j |q_i(y)-q_j(y)|^{-1},
+ \qquad U_h(s)=\exp(-isH_h/h).
+\]
+Pass means the sharp position projection on the box in the physical $q$ coordinates. For a normalized pure state $\psi_h$, the probability of an early pass and a late miss is
+\[
+ Q_{N,h}(t)=
+ \|(1-\Pi_{R_N^{\prime}}) U_h((b-a)t)\Pi_{R_N} U_h(at)\psi_h\|_2^2 ,
+\]
+where $\Pi_R$ is the pass projection. For finite mixtures average the probabilities. A computable vector is given by a procedure approximating it in $L^2$ norm within $2^{-j}$ on input $j$ by finite rational complex Hermite sums.
+
+\begin{lemma}[Finite experiments]\label{fixed}
+At a given computable $0<h\le1$ these probabilities are computable uniformly from the times, radii, masses and a computable $L^2$ state, or a finite list of such states with computable weights.
+\end{lemma}
+
+\begin{proof}
+We give details because a limit theorem alone does not supply the finite experiment. For general methods of computing semigroups see \cite{Col}. Write $V$ for the positive potential magnitude and use the normal coordinate
+$z=(q_i-q_j)/\sqrt{m_i^{-1}+m_j^{-1}}$ for each pair. Its rows are orthonormal. For $1\le u<2$,
+\[
+ \int |z|^{-u}|f|^2\le
+ \left(\frac{2}{d-u}\right)^u\|\nabla f\|_2^u\|f\|_2^{2-u}.
+\]
+Indeed integrate by parts with $z|z|^{-u}$, use Cauchy--Schwarz and interpolate the weight $|z|^{2-2u}$ between $1$ and $|z|^{-u}$, as in \cite[Lemma 2.1]{V}. The boundary term for smooth compactly supported data tends to zero as the excluded radius tends to zero. Density gives the form estimate on $H^1$.
+
+Truncate each normal factor $|z|^{-1}$ at $L\ge1$ and call the resulting potential $V_L$. The sum of the coefficients of these factors is at most $1/2$. The estimates for $u=1,3/2$ give
+\[
+ \langle f,Vf\rangle\le\|\nabla f\|_2\|f\|_2,\qquad
+ \langle f,(V-V_L)f\rangle\le4L^{-1/2}\|f\|_{H^1}^2 .
+\]
+Both Hamiltonian forms shifted by $(1+h^{-2})\|f\|_2^2$ lie between $h^2/4$ and $2h^{-2}$ times $\|f\|_{H^1}^2$. Conservation of the shifted form bounds either evolved $H^1$ norm by $\sqrt8 h^{-2}\|f\|_{H^1}$. Differentiating the inner product of the two evolutions cancels the common kinetic form. By Cauchy--Schwarz for the positive difference form,
+\begin{equation}\label{cutoff}
+ \|(U_h(s)-U_{h,L}(s))f\|_2^2
+ \le64 |s|h^{-5}L^{-1/2}\|f\|_{H^1}^2 .
+\end{equation}
+Here $U_{h,L}$ uses $V_L$. To justify the identity first approximate the initial vector separately by spectral cutoffs of the two operators in their form norms. Integrate the inner product identity for operator-domain vectors and pass to the limit in the forms.
+
+For the bounded potential the iterated Duhamel series on a unit vector has term bounds $(L|s|/(2h))^j/j!$. Each term is computable in $L^2$ by compact integration. The free group is a Fourier multiplier by a computable quadratic phase, and $V_L$ is computable and bounded. More explicitly, the Fourier transform is computable on the dense rational Hermite span by its diagonal action, and extension uses unitarity. For bounded computable multipliers with known bound, truncate Hermite tails and approximate on compact boxes. Computable continuous Hilbert-valued functions on compact simplexes admit effective Riemann sums by compactness. For the full evolution use \eqref{cutoff} on the Hermite span and extend by unitarity to any computable $L^2$ input. Sharp box masks also act computably by approximating Hermite sums and integrating over boxes with computable endpoints. This last step allows the second evolution to start from a projected vector without any Sobolev assumption on it.
+\end{proof}
+
+\begin{theorem}[Joint choice and optimality]\label{optimal}
+Suppose that along $h=2^{-k}$ the pure states or finite mixtures are uniformly computable in $k$, and that their initial Husimi laws converge weakly to the Gaussian launch law in mass coordinates. Assume the successive-observation theorem of \cite[Theorem 8.1]{V}. For every pair of radius sequences as in Theorem~\ref{two} there is a computable strictly decreasing dyadic sequence $h_N\to0$ such that
+\[
+ \sup_{1/N\le t\le N}|Q_{N,h_N}(t)-P_N(t)|<2^{-N}\qquad(N\ge1).
+\]
+Under \eqref{hyp} this gives locally uniformly on $t>0$
+\begin{equation}\label{joint}
+ \frac{W(t)-Q_{N,h_N}(t)}{\Delta_N}\longrightarrow c(t).
+\end{equation}
+Under the same randomness hypothesis, at each computable $t>0$ every uniformly computable real sequence $b_N$ satisfies
+\[
+ \limsup_N\frac{|W(t)-b_N|}{\Delta_N}\ge |c(t)|.
+\]
+If this limsup is finite and $c(t)\ne0$, even the liminf is at least $|c(t)|$.
+\end{theorem}
+
+\begin{proof}
+The classical paths are good almost surely in the sense of \cite{V}, by the same endpoint and nullity results used in Section~\ref{intro}. The two full position boxes have null finite faces. Their complements contain infinity in the interior on the one-point compactification. Thus for fixed $N$ the cited theorem gives convergence to $P_N$ uniformly on the specified compact interval. Both probabilities are computable continuous functions there by Lemma~\ref{fixed} and the proof of Theorem~\ref{two}. Their absolute difference has a computable maximum by effective compactness. Dovetail the strict tests over dyadic candidates below the preceding value and $2^{-N}$. At least one test terminates successfully. This search uses no survival oracle. Equation~\eqref{joint} follows from \eqref{diag} and $2^{-N}=o(\Delta_N)$.
+
+For optimality take $c(t)\ne0$ and change signs if necessary, writing $\alpha$ for the signed target, $p_N$ for the signed classical approximations and $b_N$ for the signed competitor. Then $\ddo\alpha=c=|c(t)|>0$ and $(\alpha-p_N)/\Delta_N\to c$. Suppose the competitor has bounded absolute error in these units. For a sufficiently small fixed rational $0<w<1$,
+\[
+ m_N=(1-w)p_N+wb_N
+\]
+is eventually below $\alpha$, since the positive margin of $p_N$ dominates the possible overshoot. Take the running maximum of $m_N$ from any such fixed cutoff onward. It converges to $\alpha$ from below, so its error divided by $\Delta_N$ tends to $c$ by \eqref{miller}. Its error is at most $\alpha-m_N$. Rearrangement gives
+$\liminf_N(\alpha-b_N)/\Delta_N\ge c$. This proves both bounds, since an infinite absolute limsup already gives the first.
+\end{proof}
+
+The hypotheses on the states can be met even by pure products. For each particle at $h=2^{-k}$ discretize its Gaussian law in the $2d$ mass coordinates on $[-k,k]^{2d}$ with mesh $1/k$, conditioning on the cube. Put the cell masses at their centers. Superpose normalized coherent packets there with square-root weights and normalize. Distinct centers are separated by $1/k$. By the Gaussian overlap calculation following Theorem 1.1 of \cite{V}, the integrated absolute cross terms are bounded by twice the number of cells times $\exp(-2^k/(8k^2))$. This tends to zero. The diagonal part is the grid law smoothed by a Gaussian of covariance $hI$. The normalization tends to one, and tensoring the particle states gives the required limit. The packets are computable Gaussian functions. One may use a single packet for any initial indices before the cross-term bound is less than half.
+
+Under \eqref{hyp} the same joint choice is optimal uniformly on any nondegenerate compact interval $J\subset(0,\infty)$. More precisely, among sequences of uniformly computable real functions $b_N$ on the positive axis,
+\[
+ \inf_{(b_N)}\limsup_N
+ \frac{\sup_{t\in J}|W(t)-b_N(t)|}{\Delta_N}
+ =\max_{t\in J}|c(t)|>0 .
+\]
+Indeed, test the pointwise lower bound at the dense computable times in $J$. Continuity and the isolated-zero theorem give the positive right side. Uniform convergence in \eqref{joint} attains it. Even the classical two-box approximations attain it, without the semiclassical input.
+
+The joint choice depends on the input family. It gives no computable modulus for the final limit when $c(t)\ne0$ at a computable time. In fact it attains the least possible normalized limsup there. The comparison is with all computable numerical approximations and uses no monotonicity of their errors. It leaves open whether the actual gravitational law has any computable cancellation scale for a fixed pair of clocks.
+
+\begin{thebibliography}{99}
+\bibitem{BLP} G.~Barmpalias and A.~Lewis-Pye, \href{https://doi.org/10.1016/j.jcss.2017.06.002}{Differences of halting probabilities}, J. Comput. System Sci. \textbf{89} (2017), 349--360.
+\bibitem{Col} M.~J. Colbrook, \href{https://doi.org/10.1137/21M1398616}{Computing semigroups with error control}, SIAM J. Numer. Anal. \textbf{60} (2022), 396--422.
+\bibitem{FK} S.~Fleischer and A.~Knauf, \href{https://arxiv.org/abs/1802.08564}{Improbability of collisions in $n$-body systems}, arXiv:1802.08564 (2018).
+\bibitem{McG} R.~McGehee, Von Zeipel's theorem on singularities in celestial mechanics, Expo. Math. \textbf{4} (1986), 335--345.
+\bibitem{Miller} J.~S. Miller, \href{https://doi.org/10.1007/978-3-319-50062-1_39}{On work of Barmpalias and Lewis-Pye: a derivation on the d.c.e. reals}, in \emph{Computability and Complexity}, Lecture Notes in Computer Science \textbf{10010} (2017), 644--659.
+\bibitem{I} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Sharp-phase-volume-thresholds-for-Newtonian-explosion-and-superhyperbolic-escape-December-29-2026/paper.pdf}{Sharp phase-volume thresholds for Newtonian explosion and superhyperbolic escape}, Paper I, 29 December 2026, released 31 December 2026.
+\bibitem{IV} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/paper.pdf}{Universal computation and algorithmic randomness in Newtonian gravity}, Paper IV, 29 December 2026, released 31 December 2026.
+\bibitem{V} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/paper.pdf}{Newtonian explosions and superlinear escape in the semiclassical limit}, Paper V, 29 December 2026, released 31 December 2026.
+\bibitem{Tanaka} T.~Tanaka (sponsor and submitter), \href{https://hexagonmath.org/pdf/2612.03496v1}{Almost-everywhere global classical motion for five Newtonian bodies}, Hexagon 2612.03496v1 (2026).
+\bibitem{VL} M.~van Lambalgen, \href{https://doi.org/10.2307/2274480}{The axiomatization of randomness}, J. Symbolic Logic \textbf{55} (1990), 1143--1167.
+\end{thebibliography}
+\end{document}

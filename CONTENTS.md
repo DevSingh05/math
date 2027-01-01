@@ -103,3 +103,4 @@
 | 97 | [Which points acquire positive probability?](https://devsingh05.github.io/math/results/late-law-spectrum/) | Probability / Analysis | Conditional result | Lean 4 · selected steps | Related prior work |
 | 98 | [How large are the level sets in launch space?](https://devsingh05.github.io/math/results/phase-space-spectrum/) | Probability / Analysis / Geometry | Conditional result | Lean 4 · selected steps | Related prior work |
 | 99 | [Can an atom lie beyond the halting problem?](https://devsingh05.github.io/math/results/atom-characterization/) | Probability / Analysis | Proof | Lean 4 · selected steps | Related prior work |
+| 100 | [Can a point beyond the jump take all the mass?](https://devsingh05.github.io/math/results/pure-derivatives/) | Probability / Analysis | Proof | Lean 4 · selected steps | Related prior work |

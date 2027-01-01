@@ -1,0 +1,251 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=25mm,bottom=24mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={The limiting law of Newtonian launches that explode arbitrarily late}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Om}{\Omega}
+\newcommand{\ddo}{\partial_{\Omega}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Late Newtonian explosions]{The limiting law of Newtonian launches that explode arbitrarily late}
+\author{Dev Pratap Singh}
+\date{1 January 2027}
+\subjclass[2020]{Primary 70F10, 03D32. Secondary 60B10, 37N05}
+\keywords{Newtonian gravity, conditional limit laws, algorithmic randomness, singular continuous measures}
+\begin{document}
+\begin{abstract}
+Draw a Newtonian initial state from the standard Gaussian and retain it if it explodes after a large time but still in finite time. We study the distribution of the initial state as the cutoff tends to infinity. Assuming the programmable delays of a December 2026 preprint, we prove weak convergence to a law giving full mass to forward complete motions. On a fixed interval the limiting distribution of a conserved scalar has dense atoms, a density positive almost everywhere and a nonzero singular continuous part. The last part gives positive mass even to a compact set of Hausdorff dimension zero. The proof constructs measures from relative approximation errors and transfers them, one at a time, to a single Newtonian limit. Conversely these measures determine all null sets of the projection on that interval, independently of the masses, body count and dimension.
+\end{abstract}
+\maketitle
+
+\section{Waiting for an explosion}\label{intro}
+
+Take six equal masses in space. Among launches which eventually escape to infinity in finite time, keep only those that last longer than a year. Now increase the waiting time without bound. What distribution of \emph{initial} states does this select? The limit can give probability zero to the very event used in the selection.
+
+Use the ordinary Newtonian equations with $n\ge6$ computable positive masses summing to one, gravitational constant one, and $d=2$ or $3$. Put $m=nd$. Let $\gamma$ be standard Gaussian probability on $\R^{2m}$ in position and velocity coordinates $(q,v)$. Write $T$ for the maximal forward lifetime, stopped at the first singularity. Set $T=0$ on initial collisions. We allow $T=\infty$. Almost surely a finite end has diameter tending to infinity by collision nullity \cite[Theorem 2.5]{FK} and von Zeipel's theorem \cite{McG}. Write
+\begin{equation}\label{laws}
+ F=\{T<\infty\},\quad \beta=\gamma(F),\quad
+ p_t=\gamma\{t<T<\infty\},\quad
+ \nu_t=\frac{\mathbf{1}_{\{t<T<\infty\}}\gamma}{p_t}.
+\end{equation}
+The conserved scalar of Paper IV \cite{IV} and its normalization are
+\[
+ Z=H_c |J_c|^2,\qquad X=(Z-z_0)/z_1 ,
+\]
+where $z_0,z_1$ are fixed rationals with $z_1>0$. With $Q,V$ the center of mass and its velocity, the centered energy and angular momentum are
+\[
+ H_c=\tfrac12\sum_i m_i|v_i-V|^2-\sum_{i<j}\frac{m_i m_j}{|q_i-q_j|},
+ \qquad
+ J_c=\sum_i m_i(q_i-Q)\wedge(v_i-V).
+\]
+Use the Euclidean exterior norm. Set $X=0$ on initial collisions.
+
+\begin{theorem}[Late launches]\label{main}
+Assume the delay hypothesis of Section~\ref{delay}, with its one fixed normalization $X$. Then $p_t>0$ for every $t>0$, and $\nu_t$ converges weakly as $t\to\infty$ to a probability $\nu$ with $\nu(T=\infty)=1$. On $(0,1)$ the projection $X_*\nu$ has all three of the following properties.
+\begin{enumerate}
+\item Every real in the interval that is random and either left-c.e.\ or right-c.e., all relative to the halting problem, is an atom. These atoms are dense.
+\item Its absolutely continuous part has density positive almost everywhere.
+\item Its singular continuous part gives positive mass to a compact set of Hausdorff dimension zero.
+\end{enumerate}
+The full law $\nu$ on phase space has both a nonzero absolutely continuous part and a nonzero singular part.
+\end{theorem}
+
+Paper IV \cite[Theorem 15.1]{IV} asserts that $\beta$ is a random halting probability relative to the halting problem. We prove convergence and completeness using just this assertion. The finer conclusions use access to the conserved input in the proof of that theorem. We isolate the precise hypothesis below. We have not independently verified the gravitational coding construction.
+
+Theorem~\ref{universal} below shows that varying the system cannot change which Borel subsets of $(0,1)$ have projected measure zero. Its proof codes overlaps by the number of successes in a sequence of events. A second moment estimate makes the resulting infinite sum compatible with error ratios.
+
+The related paper \cite{Early} conditions on surviving a fixed horizon but missing a growing detector. Its limit is concentrated on launches that explode by the horizon. Here the condition excludes all forward complete launches at every finite stage, and the limit gives them full mass.
+
+\section{Error ratios and the limiting initial state}\label{limit}
+
+Let $B$ denote the halting problem. Unless specified otherwise, computability and effectiveness refer to this oracle. A left-c.e.\ real is a limit of computable increasing rational stages. A right-c.e.\ real is the negative of one. Randomness means Martin-L\"of randomness, namely avoidance of every test of uniformly effectively open sets with measures bounded by $2^{-k}$ at level $k$. For reals we use Lebesgue measure.
+
+Fix a random left-c.e.\ real $\alpha$ and computable increasing stages $\alpha_j\to\alpha$. For a left-c.e.\ $u$ with computable increasing stages $u_j$ the limit
+\begin{equation}\label{derivative}
+ D_\alpha u=\lim_j\frac{u-u_j}{\alpha-\alpha_j}
+\end{equation}
+exists, is finite, is independent of the approximations and is positive exactly when $u$ is random. These are the relativized error-ratio results of Barmpalias and Lewis-Pye \cite{BLP} and Miller \cite[Theorem 2.3]{Miller}. Uniformly computable real stages suffice. Approximate from below within $2^{-j}$ and take running maxima. The errors introduced are negligible since $2^{-j}=o(\alpha-\alpha_j)$ by randomness, using test intervals of radius $k2^{-j}$ about the stages for each positive integer $k$.
+
+Put $D_j=\{T\le j\}$ for integer $j\ge1$. These sets are effectively closed even without $B$. The ordinary flow admits effective local bounds away from collisions. Finite chains of rational boxes with strict Picard and endpoint margins enumerate the open set of launches surviving past a given rational time \cite[Lemma 2.6]{IV}. Thus $\gamma(D_j)$ is right-c.e.\ without $B$ and uniformly computable with $B$. The same holds for the mass under a Gaussian of positive rational variance and zero mean, and for integrals against the standard Gaussian of nonnegative bounded ordinary computable continuous tests with a given bound. For the latter, subtract the lower approximation on the open complement from the computable total. A single jump computes a monotone rational limit with known bounds. In particular $\beta$ is left-c.e.\ in $B$.
+
+\begin{proposition}\label{weak}
+Assume $\beta$ is random relative to $B$. Then $p_t>0$ for all $t>0$, $\nu_t$ has a weak limit $\nu$ concentrated on $\{T=\infty\}$, and for every nonnegative compactly supported ordinary computable continuous function $f$ with a known support box,
+\begin{equation}\label{tail}
+ \int f\,d\nu = D_\beta\left(\int_F f\,d\gamma\right).
+\end{equation}
+Also $p_{at+b}/p_t\to1$ for all fixed $a>0$ and real $b$.
+\end{proposition}
+
+\begin{proof}
+No $\gamma(D_j)$ can equal $\beta$, since it is computable in $B$. Apply \eqref{derivative} along integers with denominator stages $\gamma(D_j)$. For any increasing unbounded computable sequence of positive integer indices $k_j$, the approximations $\gamma(D_{k_j})$ to the same real give $p_{k_j}/p_j\to1$. Squeezing between integer indices with fixed positive rational slopes below and above $a$ proves the last assertion for arbitrary real $t\to\infty$, using $p_{j+1}/p_j\to1$.
+
+For integer times the proposed test limits in \eqref{tail} follow immediately. To see tightness use a Gaussian of variance two in every coordinate. Its late mass divided by $p_j$ stays bounded by \eqref{derivative}, and the ratio of the original density to this broader density tends to zero at infinity. Rational piecewise linear compactly supported tests determine the limit. For $j\le t\le j+1$ the conditioning events are nested, and the total variation distance from $\nu_j$ is at most $1-p_{j+1}/p_j$. This proves convergence for real times.
+
+A weak limit can charge a closed set missed by every approximant. Fix $K=D_l$ and construct uniformly effective open sets $G_k\supset K$ with $\gamma(G_k\setminus K)\le2^{-k}$. Inside the open complement of $K$ enumerate finite unions of closed rational boxes until the mass is within $2^{-k}$ of the known complement mass, then take complements. Set
+\[
+ f=\sum_{k\ge1}\mathbf{1}_{G_k\setminus K}.
+\]
+This lower semicomputable function has finite integral. To apply \eqref{derivative} to $\int_F f\,d\gamma$ we need computable lower stages in $B$. With this oracle $\gamma|_{D_j}$ is a computable finite measure. Its mass is known and its integrals against ordinary rational tent functions are uniformly computable by the preceding argument. Hence one can approximate the integral on $D_j$ from below by finite sums of rational piecewise linear ramps, taking maxima within each open set. At stage $j$ use the first $j$ steps of these enumerations and the first $j$ summands. These increasing computable stages have errors at least $p_j\int f\,d\nu_j$. Thus $\sup_j\int f\,d\nu_j<\infty$.
+
+For each integer $r$ the open-set inequality gives
+\[
+ r\nu(K)\le\sum_{k=1}^r\nu(G_k)
+ \le\liminf_{j\to\infty}\sum_{k=1}^r\nu_j(G_k)
+ \le\sup_j\int f\,d\nu_j .
+\]
+The last step uses $\nu_j(K)=0$ for $j\ge l$. Let $r\to\infty$ and then take the countable union over $l$. This proves completeness.
+
+The integral bound just proved applies to a sum of indicators of any $B$-Martin-L\"of test for $\gamma$, by the same ramp construction. Lower semicontinuity makes its integral under $\nu$ finite. Since there are countably many such tests, $\nu$ gives full mass to launches random relative to $B$ for $\gamma$.
+\end{proof}
+
+In particular $p_t$ decays more slowly than every negative power. Indeed $p_{2t}/p_t\to1$ and monotonicity give this by iteration. All positive moments of the lifetime restricted to $F$ diverge.
+
+\subsection{A locally invariant measure}
+There is a useful way to remove the Gaussian weight. Write $w$ for its density and set $d\eta=w^{-1}d\nu$. Let $\Phi_s$ denote ordinary time translation by $s$ on its open domain of regular flow from time zero to time $s$. Let $A_u(q,v)=(u^{2/3}q,u^{-1/3}v)$ for $u>0$. Then for Borel sets $E$ in the respective domains,
+\[
+ \eta(\Phi_s E)=\eta(E),\qquad \eta(A_u E)=u^{m/3}\eta(E).
+\]
+Indeed $w^{-1}\nu_t$ converges against continuous compactly supported tests to $\eta$. Under $\Phi_s$ the volume is unchanged and the forward lifetime becomes $T-s$. For a test supported compactly inside the image domain one can pull it back and extend by zero. Change variables before taking the limit, using $p_{t-s}/p_t\to1$. For $A_u$ the Jacobian is $u^{m/3}$ and the lifetime becomes $uT$, so the same argument uses $p_{ut}/p_t\to1$. The first equality asserts local invariance on those domains only.
+
+\section{The delay hypothesis and its consequence}\label{delay}
+
+Write $\lambda$ for fair-coin probability on Cantor space and $\pi$ for the binary map onto $[0,1]$. Discard both expansions of dyadics when specifying inputs. The next hypothesis uses programs \emph{without} the halting oracle.
+
+\subsection{Programmable delay}
+There is a single rational affine normalization $X$ as above such that for each uniformly effectively closed increasing sequence $K_1,K_2,\ldots$ of bit sets, specified without an oracle, there are a compact set $L$ of initially collision-free launches and constants $c,b>0$ with the following property. Write
+\[
+ e(\omega)=\min\{j:\omega\in K_j\},
+\]
+with the empty minimum infinite. For every Borel set $U$ of nondyadic inputs with finite $e$, the Gaussian probability of launches in $L$ with input $\omega\in U$ and $be(\omega)\le T<\infty$ is at least $c\lambda(U)$. Here the input is the expansion of $X$. The constants and $L$ can depend on the sequence but must work simultaneously for every $U$.
+
+This is the part of \cite[Proposition 14.1 and Section 15.3]{IV} needed here. At candidate $j$ issue one delay command, then search for a certificate of $\omega\notin K_j$ before proceeding to $j+1$. Each search uses only the digits of the input. The pulse rule in Section 15.3 prints $1/2$ on each command, has a summable baseline and gives a total extra weight between $e/2$ and $2e$ for a finite command count. Proposition 14.1 is used for this single schedule with the whole launch space as observation region. Its normalization precedes the choice of program. Its compact set and uniform lower bound over Borel targets are important here. We take this delay conclusion as a hypothesis.
+
+\subsection{Transferring a measure}
+
+Let $O$ be any open subset of Cantor space enumerable relative to $B$. It is a union of increasing closed sets $K_j$ as in the hypothesis. List all finite proposed computations enumerating a cylinder, together with halting witnesses for positive oracle answers. Negative answers have a closed validity test, since a false negative has a finite counterexample. A record therefore contributes its cylinder if valid and the empty set otherwise, uniformly effectively closed without an oracle. Take the first $j$ records together. For each clopen cylinder $A$, $\lambda(K_j\cap A)$ is uniformly computable in $B$.
+
+\begin{lemma}\label{transfer}
+The delay hypothesis implies randomness of $\beta$ relative to $B$. For any such $O$ there is a finite measure $\sigma_O$ on Cantor space determined on cylinders by
+\[
+ \sigma_O(A)=D_\beta\lambda(O\cap A).
+\]
+For some $c>0$ and compact collision-free $L$ depending on $O$,
+\begin{equation}\label{domination}
+ X_*(\nu|_L)\ \ge\ c\,\pi_*\sigma_O
+\end{equation}
+as measures on the real line.
+\end{lemma}
+
+\begin{proof}
+For $j$ sufficiently large, $bj^2>j$. The hypothesis gives
+\[
+ p_j\ge c\,\lambda(O\setminus K_{j^2}).
+\]
+Choose a random left-c.e.\ $\alpha\in(0,1)$ relative to $B$, for instance the halting probability of a universal prefix-free machine with that oracle. Take $O=\{\pi<\alpha\}$. Dividing by $\alpha-\lambda(K_{j^2})$ in \eqref{derivative} shows $D_\alpha\beta\ge c>0$. Hence Proposition~\ref{weak} applies.
+
+For general $O$, the measures $\lambda|_{O\setminus K_{j^2}}/p_j$ converge on every cylinder by \eqref{derivative}, including on the whole space. Compactness and uniform approximation by locally constant functions give weak convergence to $\sigma_O$. In particular any other uniformly $B$-computable increasing clopen exhaustion of $O$ gives the same limit with the same denominator. The discarded dyadics cost zero at each finite stage.
+
+Apply the delay bound on subsets of $O\setminus K_{j^2}$. It gives the finite-stage version of \eqref{domination}. For nonnegative bounded continuous $\varphi$ on the line, $\mathbf{1}_L\varphi(X)$ is upper semicontinuous on launch space, since $L$ is compact and $X$ is continuous there. The upper semicontinuous inequality for weak convergence gives \eqref{domination}.
+\end{proof}
+
+\section{Three parts of one projected law}\label{parts}
+
+\subsection{Atoms and thin continuous measures}
+Take $O=\{\pi<\alpha\}$ as in Lemma~\ref{transfer}. For a cylinder whose binary interval contains $\alpha$ in its interior the derivative is $D_\beta\alpha$, since the interval's left endpoint is dyadic. For every other cylinder of the same depth it is zero. Thus the projection has an atom at $\alpha$. Reflection treats right-c.e.\ random reals. Dyadic translation and scaling of one such random real into every dyadic interval prove density of the atoms.
+
+Now split the binary positions, numbered from one, into two increasing infinite computable lists. Require the real formed from the first list alone to be less than $\beta$. On a cylinder fixing $a$ digits of the first list and $b$ of the second, both initial segments, the derivative is $2^{-b}$ if the first $a$ digits match $\beta$, and zero otherwise. Thus $\sigma_O$ freezes the first list to the digits of $\beta$ and leaves the second fair. The image is nonatomic since infinitely many digits remain fair. If the free positions are powers of two, the compact image is covered at level $l$ by at most $2l$ intervals of length $2^{-l}$. It has Hausdorff dimension zero. Removing the countable set of projected atoms costs this image measure nothing, so the singular continuous part of $X_*\nu$ charges the compact set.
+
+\subsection{Independent successes}
+Choose increasing dyadics $r_j$ tending to $\beta$, computable in $B$, with $r_0=0$. On successive disjoint finite blocks of digits arrange independent successes with probabilities $d_i=r_i-r_{i-1}$, $i\ge1$. Each block has length at least one, long enough for the indicated dyadic proportion. Write $A_j$ for no success through block $j$, $A=\bigcap_j A_j$, and $O=A^c$. Put $P_j=\lambda(A_j)$ and $P=\lambda(A)$. The union bound gives $P\ge1-\beta>0$. Telescoping gives
+\begin{equation}\label{product}
+ P(\beta-r_j)\le P_j-P=\sum_{i>j}P_{i-1}d_i\le P_j(\beta-r_j).
+\end{equation}
+For a fixed cylinder $I$, once the first $j$ blocks include its digits, independence gives
+\[
+ \lambda(I\cap(A_j\setminus A))
+   =\lambda(I\cap A_j)(P_j-P)/P_j .
+\]
+Use $A_j^c$ as the clopen exhaustion of $O$. Since $(\beta-r_j)/p_j\to1$, we get $\sigma_O=\lambda|_A$ exactly. Apply the same argument after any finite set of bit flips. The union of the flipped copies of $A$ is invariant under every finite bit change. It is a Borel tail event of positive measure and therefore has full measure by the zero--one law. Lemma~\ref{transfer} for this countable family shows that Lebesgue measure restricted to $(0,1)$ is absolutely continuous with respect to $X_*\nu$. This is equivalent to positivity almost everywhere of the density of its absolutely continuous part there.
+
+\subsection{Lifting to launch space}
+Having an absolutely continuous projection is insufficient by itself to conclude absolute continuity of any part of a joint law. We retain a restriction of the launches before taking the limit. Use the preceding no-success construction and its compact set $L$ in the delay hypothesis. Set $E_j=O\setminus K_{j^2}$ in the original oracle-free closed exhaustion. The measures $\lambda|_{E_j}/p_j$ converge weakly to $\lambda|_A$ by Lemma~\ref{transfer} and its proof. Here $E_j$ may differ from $A_j\setminus A$.
+
+The values $X(L\cap\{dX=0\})$ form a compact null set by Sard's theorem. Choose a closed interval $J\subset(0,1)$ avoiding them with $(\pi_*(\lambda|_A))(J)>0$. This is possible by absolute continuity, and its endpoints have zero mass. Omit the inputs representing dyadics. Restrict $\nu_j$ to
+\[
+ L\cap\{X\in J\cap\pi(E_j)\}.
+\]
+These restrictions have positive lower limiting mass by the delay bound. Along a subsequence they converge weakly to a nonzero measure dominated by $\nu$, supported on $L\cap X^{-1}(J)$.
+
+Cover this compact set by finitely many relatively compact coordinate neighborhoods with coordinates $(X,y)$, using nonsingularity of the differential. On smaller neighborhoods the original Gaussian density in these coordinates is bounded. Against any nonnegative continuous test supported compactly in such a chart the restricted measure is bounded above by the integral against a constant times
+\[
+ \pi_*(\lambda|_{E_j}/p_j)\otimes dy.
+\]
+This follows by dropping the late-lifetime condition and the compact restriction. The bounding integrals converge by integrating in $y$ first. Their limits are absolutely continuous in the chart. Hence the nonzero limiting submeasure is absolutely continuous in phase space.
+
+For the singular part, every fixed level of $X$ has phase volume zero. Indeed $X$ is nonconstant real analytic on the connected collision-free domain. To see variation, choose a configuration and a velocity with nonzero centered angular momentum and scale the velocity. The resulting polynomial in the scale has nonzero fourth-degree coefficient. The projected atoms thus give positive mass on a phase-null set. This completes the proof of Theorem~\ref{main}.
+
+\section{The same null sets for different masses}\label{class}
+
+We now reverse the measure comparison. The reversal uses only the error ratios and local smoothness. It needs no schedule construction.
+
+\begin{theorem}[A common measure class]\label{universal}
+Under the delay hypothesis, a Borel set $E\subset(0,1)$ satisfies $(X_*\nu)(E)=0$ if and only if $(\pi_*\sigma_O)(E)=0$ for every $B$-effectively open $O$ in Cantor space. Consequently the projected limiting laws on the normalized interval have the same null sets for all systems satisfying the hypothesis, even with different numbers of bodies, masses or dimensions.
+\end{theorem}
+
+\begin{proof}
+One direction is Lemma~\ref{transfer}. For the other we first localize. Every compact effectively closed Gaussian null set has zero $\nu$ mass, since the argument of Proposition~\ref{weak} bounds integrals of lower semicomputable tests of finite Gaussian integral, and one can sum indicators of open covers with summable masses. This works relative to $B$. In particular the critical set of $X$ is $\nu$-null. Indeed it is covered by countably many effectively closed null pieces in rational boxes away from collisions, by analyticity and nonconstancy. The same holds for dyadic levels of $X$ and rational box faces.
+
+It suffices to work on any closed rational box $Q$ in the collision-free domain mapping into $(0,1)$ on which a fixed partial derivative of $X$ is bounded away from zero. Countably many such boxes cover the regular points of interest. By changing that one coordinate and bounding the Gaussian density,
+\[
+ X_*(\gamma|_Q)\le C\,dx
+\]
+for some positive integer $C$. Lift this image to Cantor space by the binary expansion, denoted by $\iota$ off the dyadics. With $D_0=\varnothing$ put
+\[
+ \mu_i=C^{-1}(\iota\circ X)_*\left(\gamma|_{Q\cap(D_i\setminus D_{i-1})}\right),
+ \qquad i\ge1 .
+\]
+These finite measures sum to at most $\lambda$. Their cylinder masses are uniformly $B$-computable. In fact intersect $Q\cap D_i$ with the inverse image of the closed dyadic interval. This set is effectively closed without $B$, its Gaussian mass is computable in $B$, and the choice of endpoints costs zero.
+
+Construct clopen events $V_i$ computably in $B$. At stage $i$ take a depth $l_i\ge i$ large enough that all earlier events are unions of cylinders of that depth. Within each depth-$l_i$ cylinder $I$ select a clopen part of mass at most $\mu_i(I)$ with shortfall at most $2^{-i-l_i}$. This uses dyadic lower approximations and $\mu_i(I)\le\lambda(I)$. Their union is $V_i$. Earlier events are visible at depth $l_i$, so for every $i$
+\[
+ \sum_{j>i}\lambda(V_i\cap V_j)
+ \le\sum_{j>i}\mu_j(V_i)\le\lambda(V_i).
+\]
+Thus the count $N=\sum_i\mathbf{1}_{V_i}$ has finite second moment since $\sum_i\lambda(V_i)\le1$.
+
+Let $O_k$ denote at least $k$ successes and $O_{k,j}$ at least $k$ through stage $j$. These are $B$-effectively open sets with their increasing clopen approximations. For each fixed cylinder $I$, once $j$ exceeds its depth,
+\begin{equation}\label{count}
+ \sum_{k\ge1}\lambda\big(I\cap(O_k\setminus O_{k,j})\big)
+ =\sum_{i>j}\lambda(I\cap V_i)
+ =\sum_{i>j}\mu_i(I)+O(2^{-j}).
+\end{equation}
+The first equality counts excess successes pointwise. The last error is the sum of the allocation losses.
+
+Divide by $p_j$. Each term on the left converges to $\sigma_{O_k}(I)$. To pass the limit through the sum apply \eqref{derivative} to the finite real $\sum_{k\ge1}k\lambda(O_k)=\E_\lambda[N(N+1)/2]$, using the increasing computable stages $\sum_{k\le j}k\lambda(O_{k,j})$. The normalized remainder is bounded. Therefore the normalized tail in \eqref{count} beyond $k=M$ is uniformly $O(1/M)$. On the right $2^{-j}=o(p_j)$, and the remaining normalized mass is the corresponding cylinder mass for $C^{-1}(\iota\circ X)_*(\nu_j|_Q)$. It converges to that for $\nu$ since the relevant faces and levels are $\nu$-null. Equality on cylinders proves
+\begin{equation}\label{reverse}
+ X_*(\nu|_Q)= C\sum_{k\ge1}\pi_*\sigma_{O_k}.
+\end{equation}
+This proves the converse. Finally changing the random left-c.e.\ benchmark in \eqref{derivative} rescales all the measures by one strictly positive constant, by taking a ratio of the two errors. The null sets are independent of the system.
+\end{proof}
+
+The normalized interval matters. The argument gives a comparison of null sets there, with constants in \eqref{domination} that may depend on the program. It gives neither equality of the probability laws nor a uniform numerical comparison. It also leaves open a characterization of all atoms beyond the random one-sided examples above.
+
+\begin{thebibliography}{99}
+\bibitem{BLP} G.~Barmpalias and A.~Lewis-Pye, \href{https://doi.org/10.1016/j.jcss.2017.06.002}{Differences of halting probabilities}, J. Comput. System Sci. \textbf{89} (2017), 349--360.
+\bibitem{FK} S.~Fleischer and A.~Knauf, \href{https://arxiv.org/abs/1802.08564}{Improbability of collisions in $n$-body systems}, arXiv:1802.08564 (2018).
+\bibitem{McG} R.~McGehee, Von Zeipel's theorem on singularities in celestial mechanics, Expo. Math. \textbf{4} (1986), 335--345.
+\bibitem{Miller} J.~S. Miller, \href{https://doi.org/10.1007/978-3-319-50062-1_39}{On work of Barmpalias and Lewis-Pye: a derivation on the d.c.e. reals}, in \emph{Computability and Complexity}, Lecture Notes in Computer Science \textbf{10010} (2017), 644--659.
+\bibitem{IV} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/paper.pdf}{Universal computation and algorithmic randomness in Newtonian gravity}, Paper IV, 29 December 2026, released 31 December 2026.
+\bibitem{Early} D.~P. Singh, \href{https://devsingh05.github.io/math/results/newtonian-lifetimes/}{Small-time bounds and algorithmic randomness for Newtonian lifetimes}, preprint, 1 January 2027, Propositions 4 and 9 and Theorem 10.
+\end{thebibliography}
+\end{document}

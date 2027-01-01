@@ -105,3 +105,4 @@
 | 99 | [Can an atom lie beyond the halting problem?](https://devsingh05.github.io/math/results/atom-characterization/) | Probability / Analysis | Proof | Lean 4 · selected steps | Related prior work |
 | 100 | [Can a point beyond the jump take all the mass?](https://devsingh05.github.io/math/results/pure-derivatives/) | Probability / Analysis | Proof | Lean 4 · selected steps | Related prior work |
 | 101 | [Which vacuum futures can tidal readings distinguish?](https://devsingh05.github.io/math/results/tidal-information/) | Probability / Analysis / Algebra | Conditional result | Lean 4 · selected steps | Related prior work |
+| 102 | [The smallest k for which y² = x³ + k has rank 8](https://devsingh05.github.io/math/results/mordell-rank-records/) | Number theory | Conditional result | Exact certificates | Related prior work |

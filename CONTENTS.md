@@ -104,3 +104,4 @@
 | 98 | [How large are the level sets in launch space?](https://devsingh05.github.io/math/results/phase-space-spectrum/) | Probability / Analysis / Geometry | Conditional result | Lean 4 · selected steps | Related prior work |
 | 99 | [Can an atom lie beyond the halting problem?](https://devsingh05.github.io/math/results/atom-characterization/) | Probability / Analysis | Proof | Lean 4 · selected steps | Related prior work |
 | 100 | [Can a point beyond the jump take all the mass?](https://devsingh05.github.io/math/results/pure-derivatives/) | Probability / Analysis | Proof | Lean 4 · selected steps | Related prior work |
+| 101 | [Which vacuum futures can tidal readings distinguish?](https://devsingh05.github.io/math/results/tidal-information/) | Probability / Analysis / Algebra | Conditional result | Lean 4 · selected steps | Related prior work |

@@ -109,3 +109,4 @@
 | 103 | [What can tidal readings reveal at the crossing?](https://devsingh05.github.io/math/results/crossing-information/) | Probability / Analysis | Conditional result | Lean 4 · selected steps | Related prior work |
 | 104 | [How fast can vacuum futures separate?](https://devsingh05.github.io/math/results/vacuum-separation/) | Analysis / Probability | Conditional result | Lean 4 · selected steps | Related prior work |
 | 105 | [Five scales for the Weyl tensor](https://devsingh05.github.io/math/results/weyl-hierarchy/) | Analysis / Algebra | Conditional result | Lean 4 · selected steps | Related prior work |
+| 106 | [An infinite curvature record](https://devsingh05.github.io/math/results/curvature-records/) | Analysis / Probability | Conditional result | Lean 4 · selected steps | Related prior work |

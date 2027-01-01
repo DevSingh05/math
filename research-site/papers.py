@@ -35,6 +35,7 @@ MACHINES = 'extended-machines'
 BASIS_CONTAINERS = 'container-bases'
 RANK_THREE = 'asymptotic-rank-three'
 MORDELL = 'mordell-rank-records'
+VACUUM_RATE = 'vacuum-separation'
 CROSSING_INFO = 'crossing-information'
 TIDAL_INFO = 'tidal-information'
 PURE_POINT = 'pure-derivatives'
@@ -47,8 +48,8 @@ LIFETIMES = 'newtonian-lifetimes'
 CENTRAL_VALUES = 'twisted-central-values'
 BORSUK = 'borsuk-projectors'
 PALINDROMES = 'palindromic-subsequences'
-AMSART_PAPERS = {CROSSING_INFO, MORDELL, TIDAL_INFO, PURE_POINT, ATOM_CLASS, PHASE_SPECTRUM, LAW_SPECTRUM, ISOGENY, LATE_LAW, LIFETIMES, CENTRAL_VALUES, BORSUK, PALINDROMES, RANK_THREE, BASIS_CONTAINERS, MACHINES, GROWTH_35142, GROWTH_25314, PERMUTATION_RANKS, SELMER_RANKS, SELMER_FOUR, JOINT_TWISTS, CONDUCTORS, SPIN_FAMILIES, SEL_PRESCRIPTION, SHARP_SUPPORT, JACOBI, PAIRED_SHA, JACOBI_TOWERS}
-LOCAL_TEX = {CROSSING_INFO: 'Horizon.tex', MORDELL: 'Mordell.tex', TIDAL_INFO: 'Tides.tex', PURE_POINT: 'Pure.tex', ATOM_CLASS: 'Criterion.tex', PHASE_SPECTRUM: 'Phase.tex', LAW_SPECTRUM: 'Atoms.tex', ISOGENY: 'Isogeny.tex', LATE_LAW: 'Late.tex', LIFETIMES: 'Lifetimes.tex', CENTRAL_VALUES: 'Central-Values.tex', BORSUK: 'Projectors.tex', PALINDROMES: 'Palindromes.tex', RANK_THREE: 'Rank-Three.tex', BASIS_CONTAINERS: 'Bases.tex', MACHINES: 'Machines.tex', GROWTH_35142: 'Frontier.tex', GROWTH_25314: 'Growth.tex', PERMUTATION_RANKS: 'Ranks.tex', PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
+AMSART_PAPERS = {VACUUM_RATE, CROSSING_INFO, MORDELL, TIDAL_INFO, PURE_POINT, ATOM_CLASS, PHASE_SPECTRUM, LAW_SPECTRUM, ISOGENY, LATE_LAW, LIFETIMES, CENTRAL_VALUES, BORSUK, PALINDROMES, RANK_THREE, BASIS_CONTAINERS, MACHINES, GROWTH_35142, GROWTH_25314, PERMUTATION_RANKS, SELMER_RANKS, SELMER_FOUR, JOINT_TWISTS, CONDUCTORS, SPIN_FAMILIES, SEL_PRESCRIPTION, SHARP_SUPPORT, JACOBI, PAIRED_SHA, JACOBI_TOWERS}
+LOCAL_TEX = {VACUUM_RATE: 'Rate.tex', CROSSING_INFO: 'Horizon.tex', MORDELL: 'Mordell.tex', TIDAL_INFO: 'Tides.tex', PURE_POINT: 'Pure.tex', ATOM_CLASS: 'Criterion.tex', PHASE_SPECTRUM: 'Phase.tex', LAW_SPECTRUM: 'Atoms.tex', ISOGENY: 'Isogeny.tex', LATE_LAW: 'Late.tex', LIFETIMES: 'Lifetimes.tex', CENTRAL_VALUES: 'Central-Values.tex', BORSUK: 'Projectors.tex', PALINDROMES: 'Palindromes.tex', RANK_THREE: 'Rank-Three.tex', BASIS_CONTAINERS: 'Bases.tex', MACHINES: 'Machines.tex', GROWTH_35142: 'Frontier.tex', GROWTH_25314: 'Growth.tex', PERMUTATION_RANKS: 'Ranks.tex', PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
              JOINT_TWISTS: 'Joint-Twists.tex',
              SELMER_FOUR: 'Selmer-Four.tex',
@@ -64,6 +65,7 @@ SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
     MORDELL: ('102', 'The smallest Mordell curves of rank 8 and 9', '1 January 2027', 'Number theory'),
+    VACUUM_RATE: ('104', 'How fast can vacuum futures separate at a smooth Cauchy horizon?', '1 January 2027', 'Analysis'),
     CROSSING_INFO: ('103', 'Tidal records at a Cauchy horizon and two notions of Gaussian recovery', '1 January 2027', 'Probability'),
     TIDAL_INFO: ('101', 'Which vacuum futures can tidal readings distinguish?', '1 January 2027', 'Probability'),
     PURE_POINT: ('100', 'When can a derivative measure be a point mass?', '1 January 2027', 'Probability'),
@@ -465,7 +467,8 @@ class Edition:
         if first_interpolation or self.slug in AMSART_PAPERS or self.slug == PROGRESSION:
             counts = (self.total, len(self.contents), len(doc.xpath('.//section[@class="statement"]')),
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
-            expected = {CROSSING_INFO: (9, 14, 7, 18, 31, 4),
+            expected = {VACUUM_RATE: (12, 22, 9, 22, 40, 5),
+                        CROSSING_INFO: (9, 14, 7, 18, 31, 4),
                         MORDELL: (9, 16, 11, 0, 22, 16),
                         TIDAL_INFO: (9, 14, 7, 16, 29, 7),
                         PURE_POINT: (9, 12, 8, 16, 31, 10),

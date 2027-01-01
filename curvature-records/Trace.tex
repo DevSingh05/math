@@ -1,0 +1,455 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=24mm,bottom=23mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Prescribing infinite curvature records at a smooth Cauchy horizon}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ML}{\operatorname{MLR}}
+\newcommand{\CC}{\mathcal C}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Infinite curvature records]{Prescribing infinite curvature records at a smooth Cauchy horizon}
+\author{Dev Pratap Singh}
+\date{1 January 2027}
+\subjclass[2020]{Primary 83C75, 35L05. Secondary 46E35, 41A05, 62M40}
+\keywords{Vacuum Einstein equations, Cauchy horizons, Weyl tensor, interpolation, Sobolev traces, exact recovery}
+\begin{document}
+\begin{abstract}
+Can one smooth vacuum perturbation prescribe an infinite record of curvature changes for one freely falling observer? In the smooth one-way passage construction of Paper~I we prove that, on geometrically separated times tending to the crossing, the cost is comparable to the square-sum norm after the single-event normalization. Smooth targets must also decay faster than every power of time. We characterize both spacing conditions for the independent sample bounds, recover uniform estimates for bounded clusters using divided differences, and prove a separate criterion for prescribing every rapidly decreasing record on a tail. The latter requires precisely a power lower bound on successive gaps. We also give a weighted energy test for Gaussian observations.
+\end{abstract}
+\maketitle
+
+\section{Three questions about one observer}\label{intro}
+Measure curvature at times $2^{-1},2^{-2},\ldots$ after a smooth crossing, starting as late in this list as necessary. Suppose each requested change costs one unit in the natural scale of its event. How much would $N$ such changes cost together? And what could one smooth perturbation do at infinitely many times?
+
+The answer to the first question, after scaling down into a small neighborhood, is order $\sqrt N$. The answer to the second involves two distinct restrictions. A finite data budget puts a square-sum bound on the normalized changes. Smoothness at the crossing forces them to decay faster than every power of the observation time. On separated times there are no further local restrictions, up to constants in the budget. One construction works simultaneously for the electric and magnetic curvature and any fixed finite number of their successive proper-time derivatives.
+
+The distinction between a bound and an interpolation theorem matters. An upper estimate needs only boundedly many samples per octave. Independent interpolation with the matching cost needs uniform relative separation. But to prescribe every rapidly decreasing record on a sufficiently late tail, it suffices that consecutive gaps are bounded below by a power of time. We prove all three converses.
+
+Paper~I \cite[Section 7]{Vacuum} establishes qualitative rank at one event. The crossing construction in \cite{Horizon} allows a product of small intervals of scalar readings with widths chosen during the construction. Our single-event result \cite{Weyl} determines five sharp scales for the full Weyl tensor. It leaves open how the costs at distinct events combine. The argument below uses new estimates between events, in particular a cancellation along the moving observer and a gain obtained by averaging constraint errors before repairing the data.
+
+\subsection{Setting and measurements}
+Assume the smooth one-way passage of \cite[Hypothesis 7.1]{Vacuum}. A connected maximal globally hyperbolic development of smooth vacuum data in four spacetime dimensions has a strongly causal smooth vacuum extension through a relatively open smooth null patch of the future Cauchy horizon. Locally the development occupies the past side, the overlap is to the future of the initial surface, and future causal curves cannot reenter the development after leaving. We use the short experiment of \cite[Section 7.2]{Vacuum}, with a fixed earlier spacelike slice a positive time away, a common harmonic chart, strip and support set. Work with an interior compact box of regular crossing states with bounded velocities and relative support margins at the generator feet. Fix one such launch and one smooth admissible base, allowing uniform constants over these boxes and compact smooth sets of bases. A control used for one launch need not work at a different launch.
+
+The raw increment $w$ is a smooth change in the variables
+$(H,K)=((\det g_S)g_S^{-1},\chi^{ij}-g_S^{ij}\operatorname{tr}_{g_S}\chi)$
+of the slice metric $g_S$ and second form $\chi$. It is supported inside the allowed compact set on the nonnegative side of the slice depth $y^1$. Write
+\[
+ p_a(w)=\|w\|_{H^a\times H^{a-1}}
+\]
+using the sum of squared integer derivative norms under the square root. Keep the total control within the strict level-$40$ bound. Apply the directed correction to solve the constraints before evolving. Disjointness of support will be used on raw data and on local differential expressions before this correction.
+
+Write $u$ for the base optical function with slice value $y^1$, nondecreasing on future causal curves, and $d(t)$ for its value on the base observer at proper time $t$ from crossing. Shrink the experiment so that
+\begin{equation}\label{speed}
+ d(0)=0,\qquad 0<c_0\le d'(t)\le C_0.
+\end{equation}
+Use the same crossing data and initial parallel rest frame in every solution. At each time rotate the frame once in both histories so that the third spatial vector $e_3$ in the base points along the optical generator in the observer's sky. Hold this rotation fixed in taking derivatives. With $e_0$ the velocity and $C$ the Weyl tensor, set
+\[
+ W=E+iB,\quad E_{ij}=C_{0i0j},\qquad
+ B_{ij}=-\tfrac12\epsilon_{ikl}C_{kl0j},\quad \epsilon_{123}=1.
+\]
+For $p=e_1+i e_2$, express each matrix in the five complex coefficient matrices of the polynomial
+\[
+ (p-2z e_3-z^2\bar p)(p-2z e_3-z^2\bar p)^{\mathsf T}.
+\]
+They form a basis of symmetric trace-free matrices \cite[Equation (3)]{Weyl}. Let $F_{j,k}(t,w)$ be coefficient $j$ of the \emph{change from the base} in the $k$th proper-time derivative of $W$ in these matched frames. The index $j$ runs from zero to four and $0\le k\le m$. The array space $V$ has the maximum norm, denoted $|\cdot|$. Write $L_t=D_w F(t,0)$.
+
+Fix an integer $a\ge m+40$. For any width $s>0$ define
+\begin{equation}\label{scale}
+ \beta_{jk}=a-3+j/2-k,\qquad
+ (D_s v)_{jk}=s^{-\beta_{jk}}v_{jk}.
+\end{equation}
+For strictly decreasing positive times $t_n\to0$, indexed from zero, let
+\begin{equation}\label{record}
+ Y_n(w)=D_{t_n} F(t_n,w),\quad
+ \|y\|_{2,q;t}^2=\sum_{n\ge0}t_n^{-2q}|y_n|^2,\quad
+ \|y\|_2=\|y\|_{2,0;t}.
+\end{equation}
+Write $\mathcal S_t$ for the rapidly decreasing arrays, those with $\sup_n t_n^{-q}|y_n|<\infty$ for every nonnegative integer $q$. Multiplication or division by a fixed power of time preserves this class. The matched histories agree to every order at zero. Hence their raw and normalized differences are rapid. This uses only boundedness of the frame rotations at the sample times.
+
+\subsection{Main results}
+A schedule is separated if $t_{n+1}\le\rho t_n$ for some fixed $0<\rho<1$. Bounded octave multiplicity means that some integer $D$ bounds the number of samples in every $[s,2s]$, $s>0$. All local assertions allow passing to a sufficiently late tail and reindexing. Finite initial segments do not affect either spacing condition.
+
+\begin{theorem}\label{main}
+On separated schedules there are $c,C,r_0,t_*>0$ such that for $t_0\le t_*$ and $0<r\le r_0$,
+\begin{equation}\label{sandwich}
+ \mathcal S_t\cap B_2(cr)
+ \ \subset\ \{Y(w):w\text{ smooth},\ p_a(w)\le r\}
+ \ \subset\ \mathcal S_t\cap B_2(Cr),
+\end{equation}
+where $B_2$ denotes the closed square-sum ball about zero. Constants may depend on $\rho$, the orders and the fixed experiment. A single section $H$ of $Y$ on the inner set takes zero to zero and satisfies, for each integer $q\ge0$,
+\begin{equation}\label{tame}
+ p_{a+q}(H y-H z)\le C_q\|y-z\|_{2,q;t},\qquad
+ \|Y(w)-Y(v)\|_{2,q;t}\le C_q p_{a+q}(w-v)
+\end{equation}
+with the second estimate on the small smooth ball. The inner inclusion requires separation, even if tested only on finite targets at one positive radius. The outer inclusion alone holds precisely for bounded octave multiplicity, with constants then allowed to depend on that bound.
+\end{theorem}
+
+The section satisfies $Y(H y)=y$. The input $H y$ is a single smooth increment. For example take $t_n=2^{-n}$ on a sufficiently late tail, $m=0$ and $a=40$. One can prescribe
+\[
+ F_{4,0}(t_n,w)=\varepsilon\,2^{-39n-n^2},\qquad
+ F_{j,0}(t_n,w)=0\quad (j<4)
+\]
+at every remaining time for sufficiently small $\varepsilon$. The normalized nonzero coordinate is $\varepsilon\,2^{-n^2}$. A finite target may be padded with zeros, which then hold exactly at all remaining samples. For small rapid records the infimum data cost is comparable to $\|y\|_2$. Thus, among unweighted sequence norms after \eqref{scale}, only exponent two gives both uniform estimates. Test $N$ equal nonzero entries of arbitrarily small common amplitude and let $N$ grow. The factors $N^{1/p}$ and $\sqrt N$ are comparable uniformly only when $p=2$. Rapid decay is an independent issue. On dyadic times a single normalized coordinate $1/(n+1)$ is square summable but is impossible for smooth data at any nonzero multiple.
+
+\begin{theorem}\label{power}
+On an arbitrary schedule the following are equivalent.
+\begin{enumerate}
+\item For every raw target $f\in\mathcal S_t$ and every $\varepsilon>0$, for all sufficiently large $N$ there exists one smooth admissible increment $w$ with $p_a(w)\le\varepsilon$ and $F(t_n,w)=f_n$ for every $n\ge N$.
+\item For some $c>0$ and integer $d\ge1$, eventually
+\begin{equation}\label{gap}
+                 t_n-t_{n+1}\ge c\,t_n^d .
+\end{equation}
+\end{enumerate}
+If the gap condition fails, one rapid target with just one real component active defeats every nonzero rescaling on every tail.
+\end{theorem}
+
+For $t_n=1/(n+1)$ the gaps are at least $t_n^2/2$. Theorem~\ref{power} applies although the unweighted outer bound in Theorem~\ref{main} fails. By contrast, insert one extra time $2^{-n}(1-2^{-n^2})$ just below each $2^{-n}$ for $n\ge2$. This schedule has bounded octave multiplicity but fails \eqref{gap}. Section~\ref{blocks} gives a sharp square-sum test for such clusters by replacing independent entries with divided differences. Section~\ref{noise} treats weighted measurements.
+
+\section{Local inputs and the upper estimate}\label{upper}
+We specify what is imported from \cite{Vacuum,Rate,Weyl}. Directed repair preserves agreement of raw inputs through any specified depth. If the past cones of an observer segment in the first solution meet the earlier slice strictly below that depth, the metrics agree around that segment by Cauchy uniqueness with the first principal operator. The geodesic, parallel frame and all measured jets agree there. All small admissible inputs have a common optical upper bound $C_1t$ on the segment through proper time $t$.
+
+For the differential at the smooth base, \cite[Proposition 3]{Weyl} gives the sharp estimate
+\begin{equation}\label{lin}
+ |(L_t w)_{jk}|\le C_b p_b(w)t^{b-3+j/2-k}.
+\end{equation}
+We will use this for $b\ge a-1$ and $k\le m+1$. Here and below one extra row may be used just to compare nearby readings. To be precise about orders, in that linear proof the metric estimate through order $b-2$ uses a fixed smooth background and pair-level-four absorption for the repair. The cap trace leaves one vertical integration at the highest order. After two curvature derivatives and four transverse Bianchi steps the estimate holds through order $b-8$. The motion and frame calculation uses no higher input order. Thus $b\ge m+39$ more than suffices. This lowering by one concerns the linear input norm only. The actual controls still satisfy the level-$40$ requirement.
+
+Put $\mathcal R_t(w)=F(t,w)-L_t w$. On the small level-$a$ ball we have
+\begin{equation}\label{low}
+ |(\mathcal R_t(w)-\mathcal R_t(v))_{jk}|
+ \le C(p_{k+12}(w)+p_{k+12}(v))p_{k+12}(w-v).
+\end{equation}
+This is the lower-order estimate of \cite[Section 6]{Weyl}. We give the order check also for $k=m+1$. The correction inverse is uniformly bounded at level four. The gain of one level on its lower terms lets one bound first and second variations at level $k+12$ using that order on the directions. The second source uses products of the two variations in $H^{k+10}$. Harmonic initialization gives first-order wave state level $k+11$. On the bounded level-$(a-1)$ background, linear energy estimates give state levels $k+10,k+9$ for first and second variations. The forced second equation uses products of first variations with at most one spatial derivative or bounded background factors. The initial second variation is included. Recovering time derivatives leaves spacetime $C^{k+6}$ control. The observer equations use one derivative and the jet uses at most $k+2$. The second variation estimate and integration on segments give \eqref{low}. All these orders fit within $a\ge m+40$. This argument also gives a $C^1$ metric difference bound by $C p_{12}(w)$, by integrating the first variation.
+
+Let $\chi_t$ be a smooth cutoff equal to one through depth $2C_1t$ and zero past $3C_1t$, obtained by rescaling a fixed profile. It does not change the measurement at $t$, including its derivatives, by the strict cone margin. Scaling the direction gives the same fact for linearization. The zero-side support and integration in depth give
+\begin{equation}\label{cut}
+ p_b(\chi_t w)\le C_{b,l}t^{l-b}p_l(w),\qquad 4\le b\le l .
+\end{equation}
+In the product rule each derivative on the cutoff costs one reciprocal power of $t$, and each missing derivative of input gains one power by integration from the zero side. Shrink the input radius to keep these cutoffs admissible.
+
+\subsection{Adding the squares}
+For $q\ge0$ integral, apply \eqref{lin} at $b=a+q-1$ to the truncated input. The linear part of $t_n^{-q}Y_n$ is bounded by
+\[
+ C_q t_n^{-1}p_{a+q-1}(\chi_{t_n}w).
+\]
+We need the sum of its squares. For a block of order $l=a+q$ or $a+q-1$, the product rule reduces this to finitely many sums of terms
+\begin{equation}\label{hardyterm}
+ t_n^{-2p}\int_{0<s<Kt_n}|\partial^\alpha f(s,z)|^2\,ds\,dz,
+ \qquad p\ge1,\quad |\alpha|+p\le l .
+\end{equation}
+Here $s$ denotes slice depth, $z$ the lateral coordinates, $K=3C_1$, and $p-1$ derivatives hit the cutoff. Suppose an octave contains at most $D$ samples. At a fixed $s>0$, dyadic summation over $t_n\ge s/K$ bounds the sum of the weights by $C_{p,K}D s^{-2p}$.
+
+For a smooth $g$ flat at zero, integration by parts on $[0,L]$ and Cauchy--Schwarz give
+\begin{equation}\label{hardy}
+ \int_0^L |g|^2s^{-2p}\,ds
+ \le \frac{4}{(2p-1)^2}\int_0^L |g'|^2s^{-2(p-1)}\,ds .
+\end{equation}
+Indeed the upper endpoint contributes a nonpositive term and the lower endpoint vanishes. Apply this $p$ times along vertical lines to $\partial^\alpha f$ and integrate in $z$. This bounds the sum of \eqref{hardyterm} by $C_{a,q,D}p_{a+q}(w)^2$.
+
+For the nonlinear difference apply \eqref{low} to the cutoffs, using level $a$ in \eqref{cut} for the first factor and $a+q$ for the difference. After all weights the resulting bound at sample $n$ is
+\begin{equation}\label{scalederror}
+ t_n^{-q}|D_{t_n}(\mathcal R_{t_n}(w)-\mathcal R_{t_n}(v))|
+ \le C_q r t_n^{a-m-23}p_{a+q}(w-v).
+\end{equation}
+The exponent is at least $17$. Every positive power of time is summable under bounded octave multiplicity. This proves the outer bound and the direct estimate in \eqref{tame}. The same proof works with suprema over short intervals $[t_n/2,t_n]$ taken before summing, with derivatives through $m+1$. For the extra row use exponent $a-m-24\ge16$ in \eqref{scalederror}. Indeed the depth cutoff at $t_n$ covers that entire interval. All times in it are comparable to $t_n$.
+
+\subsection{Two different obstructions}
+For any sufficiently small $s$ the single-event result \cite[Theorem 1]{Weyl} supplies a smooth input of cost at most $r$ with unrotated matrix change of Frobenius norm at least $c r s^{a-3}$ at $s$. Equations \eqref{lin}--\eqref{cut} give a first derivative bound $C r t^{a-4}$ in the common parallel frame for all small $t$. Thus this change remains at least half as large for $|t-s|\le\eta s$, for a fixed small $\eta>0$. Rotations preserve the matrix norm and $|Y_n|$ dominates a constant times $t_n^{3-a}$ times that norm. A fixed finite number of such relative neighborhoods covers an octave. If the sample count per octave is unbounded, a single input in a dense part of one octave therefore makes the normalized square sum arbitrarily large.
+
+Conversely, suppose consecutive ratios approach one on a subsequence. Put a fixed positive normalized amplitude in component $(0,0)$ at the first index of one such pair and zero everywhere else. This finite target is rapid. Fitting it in a fixed small ball would require
+\[
+ c' t_n^{a-3}\le C r t_n^{a-4}(t_n-t_{n+1}).
+\]
+Here the matrix change vanishes at the second time in every frame. Division by $t_n^{a-3}$ gives a contradiction. These arguments prove the necessity assertions of Theorem~\ref{main}.
+
+\section{Localizing in a much thinner depth band}\label{thin}
+It is useful to let the physical time and the width used for the control differ. Choose a positive nonincreasing sequence $s_n$ with
+\begin{equation}\label{width}
+ s_n\le \kappa(t_n-t_{n+1})
+\end{equation}
+for a sufficiently small fixed $\kappa$. Such widths always exist, for example a small multiple of the running minimum of the gaps. In particular $\sum s_n\le\kappa t_0$. For now replace $Y_n$ by
+\[
+ Z_n(w)=D_{s_n} F(t_n,w),\qquad B_n=D_{s_n} L_{t_n}.
+\]
+The following inner bound makes no restriction on the ratios of the times.
+
+\begin{theorem}\label{allwidths}
+There exist $c,r_0,t_*>0$ uniform over all schedules and widths satisfying \eqref{width} such that, for $t_0\le t_*$ and $0<r\le r_0$,
+\[
+ \mathcal S_s\cap B_2(cr)\ \subset\
+       \{ Z(w):w\text{ smooth},\ p_a(w)\le r\}.
+\]
+A single section on the indicated set satisfies the first estimate of \eqref{tame} with $s$ in place of $t$, with uniform constants $C_q$. Here the rapid condition is in the widths, and no upper bound on the entire width-normalized image is asserted.
+\end{theorem}
+
+\subsection{Translation of the local experiment}
+Fix an index and abbreviate $t=t_n$, $s=s_n$. On the existing base take
+\[
+ \lambda=d(t-s),\qquad u'=u-\lambda,\qquad (y^1)'=y^1-\lambda .
+\]
+There is no assertion of a second global horizon. The optical gradient and generator are unchanged. A variation supported above depth $\lambda$ fixes the geometry through the translated sheet by directed repair and uniqueness in the base cones. Its linearized observer state has zero data at $t-s$. At the observation event the new depth is $d(t)-d(t-s)\asymp s$.
+
+We record why the linear construction of \cite[Sections 2--5]{Weyl} applies uniformly. The earlier slice stays a positive time away from the whole short collar. The graph of the past cone on the slice, in optical coordinates using lateral generator feet, has the same nondegenerate height maximum after subtracting $\lambda$ from both sides. The cap now has lateral radius $O(\sqrt s)$. The data trace estimate starts at $\lambda$ since the corrected data vanish in variation below it. The four Bianchi transport equations have the same coefficients and zero initial variation on this sheet. The observer motion estimate integrates only over length $s$. In particular for the linear directions supported above $\lambda$, \eqref{lin} holds with $s$ in place of $t$. The angular slopes, packet widths and support margins there can all be chosen uniformly in the translation.
+
+Consequently we have real linear maps $H_n:V\to\{\text{smooth raw increments}\}$ with
+\begin{equation}\label{columns}
+ B_n H_n=1,\qquad
+ p_{a+q}(H_n v)\le C_q s_n^{-q}|v|\quad(q\ge0),\qquad
+ \operatorname{supp}H_n v\subset\{|y^1-d(t_n)|\le A s_n\}.
+\end{equation}
+Here $H_n$ is the normalized inverse, including the factor $s_n^{a-3}$, and $A$ is fixed. Choose $\kappa$ so small that the bands are disjoint with strict slack by \eqref{speed}. Then $B_i H_n=0$ if $t_i<t_n$. For any $l$ with $12\le l\le a$ we also have
+\begin{equation}\label{lowcolumn}
+ p_l(H_n v)\le C s_n^{a-l}|v|.
+\end{equation}
+Indeed integrate from the lower edge of the band in each raw block before the constraint correction.
+
+For the interaction in the other direction the particular inverse matters. Each column before the factor $s^{a-3}$ is a bounded combination of averages of raw packets. Each average uses $N\ge c/s$ disjoint balls of radius $\varepsilon=\theta s$ about null feet of the event at $t$. The angular disks about five distinct slopes have radii proportional to $\sqrt s$. First choose the disks and a broad radius for packing, then use the narrow radius in \cite[Equation (24)]{Weyl}. The time jet rows there are scaled by powers of this width, and the finite row conversion has constants depending only on the chosen parameters. The compact support margin persists for $t_0$ small, even for $s\ll t$. By making the fixed fraction $\theta$ small the whole ball can be kept as near the cone as needed below.
+
+\subsection{Response after a packet has passed}
+\begin{lemma}\label{leak}
+Uniformly for $i<n$,
+\begin{equation}\label{leakbound}
+ |(B_i H_n v)_{jk}|\le
+ C s_n\,s_i^{2-j/2}(s_n/s_i)^{a-1-k}|v|
+ \le C s_n |v| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $T=t_i>t=t_n$, $s=s_n$. The earlier gap and \eqref{width} give $T-t\ge s/\kappa$. We first work with an unnormalized packet. Split the first variation into the compact raw wave and the wave from the directed repair, both evolved by the same linearized reduced operator. Use the linear Riemann contractions for these pieces. Only their sum must satisfy the vacuum identities.
+
+Let $\sigma$ denote half the signed squared distance, negative on timelike pairs, and put $g(\tau,y)=\sigma(X(\tau),y)$ for the base trajectory $X$ and earlier slice point $y$. At the center $y_0$ of the packet, $g(t,y_0)=0$. Uniformly for all points of the ball and $0\le\tau\le t_0$,
+\[
+ -\partial_\tau g\ge c_1>0,\qquad |d_y g|\le c_2 .
+\]
+This follows first at the central null ray by the positive slice separation and timelike transversality, then on the collar by compactness and shortness. Choose $c_2\theta$ small enough relative to $c_1$. Every such point has a unique root $\tau(y)$ in $(0,T)$ with $|\tau(y)-t|\le c_2\varepsilon/c_1$. The endpoint margins can shrink with $s$.
+
+Use the local forward kernel of \cite[Section 2.5]{BGP} as in \cite[Section 2]{Weyl}, with a causal remainder of sufficiently high fixed joint regularity. The cone term is a smooth amplitude times $\delta(\sigma)$, and the interior term a smooth amplitude times a step function. The displacement kernel can use one extra input derivative. The compact raw displacement and velocity are $O(\varepsilon^2)$ and $O(1)$ by \cite[Equation (17) and Section 4.2]{Weyl}. At $T$ the full support is strictly interior. All cone distributions vanish there, including those from differentiating the step. Thus the raw fixed-event contribution through $k+2$ metric derivatives is $O(s^3)$ by volume alone.
+
+The observer passed through the cone, so its motion needs a different estimate. The endpoint variation of position, velocity and parallel frame is an integral of the metric variation and its first derivatives against smooth weights, by variation of constants in the linearized ordinary equations. The needed derivatives of these weights are uniformly bounded, also for short segments. A cone contribution for one slice datum $f$ is of the form
+\begin{equation}\label{pairing}
+ \int f(y)\int_0^T a(T,\tau,y)\,\delta^{(l)}(g(\tau,y))\,d\tau\,dy,\qquad 0\le l\le2 .
+\end{equation}
+Keep any input derivative on the kernel. Integrate in observer time first. The inner distributional integral equals
+\[
+ (-1)^l\left[
+   \left(\frac{1}{\partial_\tau g}\partial_\tau\right)^l
+     \frac{a(T,\tau,y)}{|\partial_\tau g|}
+ \right]_{\tau=\tau(y)} .
+\]
+This is bounded independently of the endpoint margins. Indeed for each fixed pair of times insert a smooth time cutoff identically one near the compact set of roots on the support and vanishing near both endpoints. Change variables from $(\tau,y)$ to $(g(\tau,y),y)$. All derivatives of the cutoff vanish at the roots. The spatial conormal is nonzero there as well, so the same pairing results by the original fixed-time cone formula, or by mollification in the $g$ coordinate followed by this change of variables. Ordinary integration handles the interior and regular remainders. Since $\|f\|_1=O(s^3)$, the raw endpoint motion is $O(s^3)$. A bound on the absolute value before this time integration would lose the cancellation.
+
+In each proper-time row the measurement is a contraction of the $k$th covariant derivative of curvature with velocity and frame. The endpoint motion multiplies smooth background jets. Thus the total raw contribution is $O(s^3)$ in every fixed row.
+
+For the repair use the local constraint residuals $R_l$ of the compact packets \emph{before} the directed inverse. The three compact cancellations in \cite[Section 4.1]{Weyl} give $\|R_l\|_{H^{k+2}}\le C s^{5/2-k}$. These residuals and their derivatives have disjoint supports within one average, since the constraint linearization is differential. Hence
+\begin{equation}\label{packing}
+ \left\|N^{-1}\sum_{l=1}^N R_l\right\|_{H^{k+2}}
+      \le C N^{-1/2}s^{5/2-k}\le C' s^{3-k}.
+\end{equation}
+Apply the derivative of the directed inverse to this average just once. The level-four contraction and higher estimates give the bound $O(s^{3-k})$ at pair level $k+4$. Harmonic initialization, energy and Sobolev point evaluation give the same bound through $k+2$ output derivatives. For motion on the whole segment use the level-four bound $O(s^3)$. No disjointness of repairs is required.
+
+The raw averages satisfy the original $O(s^3)$ bound by the triangle inequality. Finally include the bounded column coefficients, the factor $s^{a-3}$ and the receiver normalization $s_i^{3-a+k-j/2}$. This gives \eqref{leakbound}. The gain in \eqref{packing} is essential here. An error of order $\sqrt{s_n}$ after normalization need not be summable.
+\end{proof}
+
+\section{One smooth input for the whole record}\label{inverse}
+For finitely supported $x\in\ell^2(V)$ write
+\[
+ P_n x=(\mathbf{1}_{i\ge n}x_i)_i,\qquad
+ Ux=\sum_i H_i x_i .
+\]
+By disjointness of the raw bands,
+\begin{equation}\label{synthesis}
+ p_{a+q}(Ux)\le B_q\|x\|_{2,q;s},\qquad
+ p_l(UP_n x)\le C s_n^{a-l}\|P_n x\|_2\quad(12\le l\le a).
+\end{equation}
+The second estimate uses \eqref{lowcolumn} and monotonicity of the widths. Take $B_0\ge1$ and work on $\|x\|_2\le r/B_0$.
+
+\subsection{Why discarding a prefix is exact}
+\begin{lemma}\label{causal}
+On this finite-input ball,
+\begin{equation}\label{triangle}
+ P_n Z(Ux)=P_n Z(UP_n x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the metric $g'$ with the retained tail $UP_n x$ alone as the first solution in the cone comparison. Let $g$ be the base metric, $\delta=p_{12}(UP_n x)\le C r s_n^{a-12}$. By the low-order estimate preceding \eqref{cut}, $g'-g$ is bounded in $C^1$ by $C\delta$. The geodesic equations give the same bound on the coordinate displacement of the observer from the base trajectory on the short segment. Only the retained tail enters this smallness estimate.
+
+Here is a barrier that avoids differentiating a moving optical foliation. Let $\tau$ be harmonic time from the earlier slice. On the enlarged working chart,
+\[
+ (g')^{-1}(du,du)\le C\delta,\qquad
+ (g')^{-1}(du,d\tau)\le-c<0,\qquad
+ (g')^{-1}(d\tau,d\tau)<0.
+\]
+These follow from the null property of $du$ for $g$, time orientation and the common chart margins. Thus $u+K\delta\tau$ has past-directed causal gradient for $g'$ for fixed $2Kc>C$, and is nondecreasing on future causal curves. On the earlier slice its value is the depth. Every slice foot for the tail observer through $t_n$ therefore has depth at most $d(t_n)+C'\delta$.
+
+For $j<n$ the lower edge of band $j$ exceeds $d(t_n)$ by at least
+\[
+ c_0(t_j-t_n)-A s_j
+ \ \ge\ (c_0-A\kappa)(t_j-t_n)
+ \ \ge\ (c_0-A\kappa)s_n/\kappa .
+\]
+The last inequality uses $s_n\le s_j$. This exceeds $C'\delta$ with strict slack for small $r,t_0$. Directed repair and uniqueness using $g'$ as principal metric now give agreement around the whole segment. In particular derivatives at the sample events agree. This works even if $s_n$ is smaller than every power of $t_n$.
+\end{proof}
+
+\subsection{A contraction on the sequence space}
+Put $E(x)=Z(Ux)-x$. For finite $x$ the result is finite by \eqref{triangle}. Lemma~\ref{leak} controls the off-diagonal linear contribution, with exactly the identity on the diagonal. In the nonlinear remainder at index $i$ use only the retained inputs for $x$ and $y$, by \eqref{triangle} and its linearization. By \eqref{low} and \eqref{synthesis} the normalized error difference in row $(j,k)$ is bounded by
+\[
+ C r s_i^{2a-2k-24-\beta_{jk}}\|P_i(x-y)\|_2
+ \le C r s_i^{a-m-23}\|x-y\|_2 .
+\]
+Since $a-m-23\ge17$ and $s_i\le1$, we obtain
+\begin{equation}\label{defect}
+ |E(x)_i-E(y)_i|\le
+ C\sum_{j>i}s_j|x_j-y_j|+C s_i\|x-y\|_2 .
+\end{equation}
+
+Both row and column sums of the nonnegative matrix $C\mathbf{1}_{j>i}s_j$ are bounded by $C\sum s_j$, using $j s_j\le\sum_{i<j}s_i$. Cauchy--Schwarz with the matrix entries as weights, followed by summation in $i$, bounds its square-sum operator norm by this same number. The second term costs at most $C\sum s_i$ as well. Since $\sum s_i\le\kappa t_0$, take each bound at most $1/4$. Then $E(0)=0$ and $E$ is $1/2$-Lipschitz.
+
+Extend $E$ by continuity from finite sequences to the closed $\ell^2$ ball of radius $r/B_0$ using prefix truncations. This is a completion of a map on coefficients. No solution of the Einstein equations on nonsmooth data is needed. The identities $P_n E(x)=P_n E(P_n x)$ persist by continuity. For $\|y\|_2\le r/(2B_0)$ the map $x\mapsto y-E(x)$ is a contraction of the ball into itself. Its fixed point $x=x(y)$ is unique there. This uniqueness concerns our selected coefficient space.
+
+\subsection{Simultaneous control at every order}
+Let $x,x'$ correspond to $y,y'$. By the tail identity,
+\begin{equation}\label{tail}
+ \tfrac12\|P_n(x-x')\|_2\le \|P_n(y-y')\|_2
+          \le\tfrac32\|P_n(x-x')\|_2 .
+\end{equation}
+For any nonnegative nondecreasing weights $w_i$,
+\[
+ \sum_i w_i |v_i|^2 =
+ w_0\|v\|_2^2+\sum_{n\ge1}(w_n-w_{n-1})\|P_n v\|_2^2 .
+\]
+This holds also with infinite values by nonnegative summation. Consequently \eqref{tail} gives the same two constants for every such weighted norm. In particular
+\[
+ \|x-x'\|_{2,q;s}\le2\|y-y'\|_{2,q;s}.
+\]
+The rapid class $\mathcal S_s$ is the intersection of all these weighted square-sum spaces because $\sum s_i<\infty$. Indeed each weighted norm bounds the individual terms, and rapid decay with one more power gives a square-summable majorant. Taking $y'=0$ proves that $x$ is rapid whenever $y$ is.
+
+\begin{proof}[Proof of Theorem~\ref{allwidths}]
+The synthesis series now converges in every $p_{a+q}$ by \eqref{synthesis} and the weighted estimate. Its limit is smooth, supported in the allowed compact set and flat on the boundary by Sobolev embedding. Continuity of the actual measurements at each fixed index identifies its record with the completed sequence map, hence with $y$. The same argument applied to differences gives the section estimate with constant $2B_q$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For a separated schedule use $s_n=\kappa(1-\rho)t_n$. The two sets of normalized coordinates then differ by fixed positive factors for each component and row, and the two rapid classes coincide. The upper estimate and both obstructions were proved in Section~\ref{upper}.
+\end{proof}
+
+As a consequence the square-sum statement alone holds in the norm completion. More precisely, the trace extends by the upper Lipschitz bound to the $p_a$ completion of the small smooth ball. The section extends by its Lipschitz bound from finite targets to the inner square-sum ball, still as a right inverse. This follows by truncating the target and taking limits. The completion statement makes no additional spacetime regularity claim.
+
+\section{A power gap and exact interpolation on tails}\label{qualitative}
+\begin{proof}[Proof of Theorem~\ref{power}]
+Assume \eqref{gap}. On a tail take $s_n=\kappa c\,t_n^d$. These widths satisfy \eqref{width}. A raw target $f\in\mathcal S_t$ remains rapid in the widths after applying $D_{s_n}$ because all exponents are fixed and $s_n$ is a fixed power of $t_n$ times a constant. Its width-normalized square-sum norm therefore tends to zero on tails. Given any positive budget, apply Theorem~\ref{allwidths} with a radius at most that budget. The constants are uniform on all sufficiently late tails. No rescaling of the target is needed.
+
+Conversely suppose no such power lower bound holds. For $l=1,2,\ldots$ choose indices $n_l$ with $n_{l+1}\ge n_l+2$, $t_{n_l}\le1/2$ and
+\[
+ t_{n_l}-t_{n_l+1}< t_{n_l}^{2l}.
+\]
+Put $t_{n_l}^l$ in the real part of coordinate $(0,0)$ at $n_l$ and zero everywhere else, including at $n_l+1$. This raw target is rapid and square summable. In a common parallel frame a smooth matrix difference has a bounded first derivative near zero. Its norm at each spike after any fixed nonzero rescaling would be at least $c' t_{n_l}^l$, and it must vanish at the next sample. This forces $c' t_{n_l}^l\le C t_{n_l}^{2l}$ on a tail, which is impossible.
+\end{proof}
+
+\section{The square-sum cost when samples coalesce}\label{blocks}
+Assume the octave multiplicity is at most $D$. Choose $0<\rho<1$ with $\rho^D>1/2$. Start a new block whenever the ratio of the next time to the present one is at most $\rho$. A block has at most $D$ times, since $D+1$ consecutive members would fit in one octave. Write $T$ for the first time of a block and $u_*$ for its last. Thus $u_*>T/2$, and the next block's leader is at most $\rho u_*$. We write $T_b$ for the successive leaders.
+
+Use a single parallel frame rotation in each block, chosen at $T$. To prescribe changes, first undo the separate event rotations and express all supplied jets in this frame. For $1/2\le z\le1$ the underlying normalized curve in component $j$ is
+\begin{equation}\label{curve}
+ g_j(z)=T^{3-a-j/2}F^{[T]}_{j,0}(Tz,w),
+\end{equation}
+where the superscript indicates the common block rotation. Its derivative of order $k$ uses the $k$th row with the extra factor $T^k$. Form a list $z_1,\ldots,z_N$ of the normalized times in descending order, each repeated $m+1$ times, so $N\le M=D(m+1)$. For each component take the leading Newton divided differences
+\begin{equation}\label{newton}
+ [z_1]g_j,\quad [z_1,z_2]g_j,\quad\ldots,\quad [z_1,\ldots,z_N]g_j .
+\end{equation}
+At repeated arguments use the corresponding derivative divided by its factorial. Write $A_b$ for this array and $|A_b|$ for its maximum modulus. These numbers are determined by the supplied jets alone.
+
+\begin{theorem}\label{cluster}
+Let $a\ge M+39$. In the coordinates \eqref{newton}, the two inclusions and both estimates of Theorem~\ref{main} hold with block times $T_b$, with constants depending also on $D,\rho$. Here $\|A\|_2^2=\sum_b |A_b|^2$ and rapid decay is in $T_b$. No lower bound on a gap inside a block is needed.
+\end{theorem}
+
+For example two nearly coincident order-zero measurements give the two entries $g_j(1)$ and $(g_j(1)-g_j(1-\epsilon))/\epsilon$ in a two-time block. Their cost controls a slope as the gap shrinks. Divided differences also occur in the trace theory of functions on subsets of the real line \cite{Shv}. Here the extension has to come from constrained vacuum evolution.
+
+\begin{proof}
+We first explain why linear responses in \eqref{curve} are bounded in $C^M([1/2,1])$ by $C p_a(w)$ for a direction $w$. Choose a smooth base generator frame along the trajectory on the short interval. A different rotation about the generator changes the five coordinates by phases. In the parallel frame the rotation converting the axes at $Tz$ to those at $T$ has $(j,i)$ entry $O(T^{|j-i|})$. Indeed the infinitesimal rotation on the five coordinates couples only adjacent indices by \cite[Equation (10)]{Weyl}. Its transition matrix at coincident times is the identity. Differentiating the matrix equation $l$ times gives zero outside $|j-i|\le l$ at coincidence, and Taylor's theorem gives the claim. The same estimate holds for the inverse. Consequently conjugation by the angular weights $T^{-j/2}$ leaves both changes of basis uniformly bounded. The powers for $T$ and $Tz$ differ only by bounded factors. Apply \eqref{lin} to each frozen derivative row. The frame is converted after evaluating that row, so no differentiation of the event-by-event frame choices is needed.
+
+For an order-$l$ divided difference the simplex formula \cite{deBoor} is
+\begin{equation}\label{simplex}
+ [x_0,\ldots,x_l]g
+   =\int_{\Delta_l}g^{(l)}\left(\sum_{i=0}^l u_i x_i\right)\,du .
+\end{equation}
+Here $u_i\ge0$, $\sum_i u_i=1$ and the mass is $1/l!$ in the first $l$ free coordinates, with the point-mass convention at $l=0$. The identity follows by integrating the difference quotient along one simplex coordinate and induction, then by continuity at repeated nodes. In particular the norm is bounded by $\sup|g^{(l)}|/l!$. Moving the nodes by at most $\delta$ costs at most $\delta\sup|g^{(l+1)}|/l!$.
+
+For the upper bound take suprema on $[T/2,T]$ through derivative order $M-1$ in the proof of Section~\ref{upper}. The frame comparison just proved preserves the bounds. Apply \eqref{simplex} and sum over separated leaders. Flatness of every derivative of the matched reading at zero gives rapid decrease of the block arrays by the same formula. Only the linear perturbation comparison between node lists below requires the extra derivative $M$. The nonlinear estimates and the synthesis use at most $M-1$, with $a\ge(M-1)+40$.
+
+\textbf{A local inverse near a collision.}
+For a fixed block length $d\le D$, take the compact set of ordered normalized time patterns with first entry one, last at least $\rho^{D-1}$, and equality allowed. Fix a pattern in this set. At each distinct normalized time $\xi$ of this pattern request jets at $T\xi$ through order $r_\xi-1$, where $r_\xi$ is its total multiplicity in the repeated list. The normalized derivatives of \eqref{curve} there are equivalent by bounded invertible maps to the single-event normalization at $T\xi$. Use the packet construction in \eqref{columns} with widths a sufficiently small fixed fraction of $T$ to separate these finitely many distinct times. The same derivative estimate and the proof of Lemma~\ref{leak} give an exact finite right inverse with cost $O(1)$ at order $a$ and $O_q(T^{-q})$ at level $a+q$. In detail the diagonal blocks are identities after the row conversions, contributions toward smaller times vanish and the remaining triangular blocks are bounded. Invert by a finite sum since the strict triangular part is nilpotent.
+
+The map from these jets to the leading divided differences at the fixed pattern is an isomorphism. Hermite evaluation on polynomials of degree less than $N$ is invertible by the root multiplicities. Leading divided differences are the coefficients in the monic Newton basis of that polynomial space. Thus one can prescribe the $N$ entries even at a total collision by using higher derivatives there. We have obtained inverse columns for the fixed pattern at all sufficiently small $T$.
+
+For nearby patterns use these same raw columns. By the uniform $C^M$ estimate on their linear responses and \eqref{simplex}, the new matrix of leading differences on these columns differs from the identity by at most a pattern-dependent constant times the change in nodes. Take this below $1/2$ in operator norm. Right multiplication of the synthesis by the inverse matrix restores exact interpolation with at most twice the cost, independently of $T$.
+
+\textbf{Uniform margins across blocks.}
+Write $\gamma=d'(0)>0$. Choose $\eta>0$ so small that $(1+\eta)\rho<1-\eta$. At a fixed pattern with last normalized time $\xi_*$, choose its widths so small that all its raw supports have depths between
+$(1-\eta/4)\gamma T\xi_*$ and $(1+\eta/4)\gamma T$, by $d(t)=\gamma t+O(t^2)$. Shrink the pattern neighborhood so that $\xi_*\ge(1-\eta/4)u_*/T$. Thus the supports for an actual block lie strictly inside
+\[
+ [(1-\eta)\gamma u_*,(1+\eta)\gamma T].
+\]
+This gives disjoint bands and strict uniform relative gaps between blocks. A finite subcover for each of the finitely many lengths gives common constants, including a common time bound. No continuous choice of the columns as the pattern varies is required.
+
+For the influence of a smaller block led by $S$ on a larger block $[u_*,T]$, all its packet center times are at most $S\le\rho u_*$. Use the off-event proof on the \emph{actual receiving interval} $[u_*,T]$. The larger comparison interval $[T/2,T]$ need not have this separation. One may choose the original packet widths small enough throughout the finite-cover construction to meet this extra gap constraint. The raw endpoint and path estimates and the local residual averaging in Lemma~\ref{leak} give $O(S^{3-k})$ before the factor of order $S^{a-3}$ for the normalized source columns. At each receiving time take the full unweighted matrix in the chosen block rotation, then multiply by at most $T^{1-a+k}$. The bound is $C S(S/T)^{a-1-k}\le C S$ through order $M-1$. Formula \eqref{simplex} therefore gives the required off-block bound. In the other direction the strict depth margins freeze the receiving segment exactly.
+
+On retaining the blocks from leader $T$ onward, the level-$l$ norm in \eqref{synthesis} is at most $C T^{a-l}$ times the coefficient norm since each source band has length $O(T)$ or smaller. The optical barrier of Lemma~\ref{causal} moves by $O(rT^{a-12})$ against a gap at least a fixed multiple of $T$. Thus the nonlinear tail identity holds for whole blocks. Apply \eqref{low} through order $M-1$ on the receiving interval to the retained inputs. The nonlinear part in \eqref{defect} is at most $C r T^{a-(M-1)-23}$ times the coefficient difference norm, by \eqref{simplex}. The proof of Section~\ref{inverse} now applies with the leader sequence. Blocks of different finite sizes can be padded by zero coordinates, working on the resulting closed subspace. Finally the leading divided differences recover the actual prescribed data uniquely by the same Hermite isomorphism. This proves the theorem.
+\end{proof}
+
+\section{A weighted information threshold}\label{noise}
+Choose one real part of one component and derivative order, with exponent $\beta=\beta_{jk}$ in \eqref{scale}. Write $f_n(w)$ for its change. Suppose independent centered Gaussian errors have positive standard deviations $\sigma_n$, with no monotonicity requirement. Consider
+\begin{equation}\label{mass}
+ M_\beta=\sup_{s>0}\sum_{s\le t_n\le2s}t_n^{2\beta}/\sigma_n^2 .
+\end{equation}
+
+\begin{theorem}\label{energy}
+There exist $c,C,r_0,t_*>0$ such that for every schedule with $t_0\le t_*$, every positive noise sequence and every $0<r\le r_0$, the worst finite-record squared signal in noise units satisfies
+\begin{equation}\label{worst}
+ c r^2 M_\beta\ \le\
+ \sup_{p_a(w)\le r}\ \sup_N \sum_{n=0}^N f_n(w)^2/\sigma_n^2
+ \ \le\ C r^2 M_\beta .
+\end{equation}
+Infinite values are allowed. For each $0<r\le r_0$ there exists a single smooth perturbation with $p_a(w)<r$ whose entire observation law is singular to the base law if and only if
+\begin{equation}\label{singular}
+ \sum_n t_n^{2d}/\sigma_n^2=\infty
+           \qquad\text{for every integer }d\ge0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $v_n=t_n^{2\beta}/\sigma_n^2$. For the upper bound start with a finite set of indices. Select the largest remaining $|f_n|/t_n^\beta$ and remove all times within a factor two of that sample, including itself. Iterate until empty. Each removed group has mass at most $2M_\beta$ and the selected indices form a separated list. Theorem~\ref{main} bounds the sum of squared selected normalized values by $C r^2$, with an absolute choice of separation. This proves the upper bound.
+
+For the lower bound use smooth generator frames on the short observer segment. The normalized complex component of order $k$ varies at speed at most $C r/t$. Indeed differentiating the parallel history costs the next row. Differentiating the rotation mixes only neighbors by \cite[Equation (10)]{Weyl}, with loss at most a half power, and the normalization itself costs at most one power. These estimates use Section~\ref{upper} for order $k+1$. At the largest sample in a sufficiently short relative interval, choose two controls realizing real and imaginary increments $c r$ and $i c r$ in this normalized component by the single-event theorem. Both remain within $c r/4$ of their respective values throughout the interval. An arbitrary choice of azimuth at each sample only multiplies this component by a unit complex number, by the basis polynomial. The sum of the two squared real projections is therefore at least a fixed multiple of $r^2$ at every such sample. Cover one octave by a bounded number of these relative intervals. Some interval contains a fixed fraction of its mass, and one of its two witnesses captures at least half the combined energy. Take suprema. This proves \eqref{worst}.
+
+For two Gaussian product laws with equal variances the shift is singular precisely when the squared signal in noise units has divergent sum \cite{Kakutani}. If one moment in \eqref{singular} is finite, smooth flatness gives equivalence for every pair. For the converse fix any small $p_a$ ball and work in its interior in the smooth topology of supported inputs, a Baire space. For each positive integer $L$, exceeding energy $L$ on some finite prefix is open. We show density.
+
+In any nonempty open neighborhood choose an increment vanishing through some positive depth, by smooth cutoff approximation using flatness of the raw data on the boundary. It suffices to add a perturbation sufficiently small at some fixed level $b\ge a$ to remain in the neighborhood. At sufficiently early events the old input has no effect even after this addition. Use the added perturbation alone as comparison base and the common optical bound, as in the proof of Lemma~\ref{causal}. For $\beta'=b-3+j/2-k$, the mass $M_{\beta'}$ is infinite on every tail. Otherwise summing the octave bounds with the extra factor $t_n^{2(d-\beta')}$ for any integer $d>\beta'$ would contradict \eqref{singular}. Apply the lower bound of \eqref{worst} at level $b$ on this early tail. This gives a perturbation in the neighborhood with energy above $L$. Baire's theorem yields a single smooth perturbation with divergent energy.
+\end{proof}
+
+For separated times with $\sigma_n=t_n^p$ the supremum in \eqref{worst} is finite exactly for $p\le\beta$, including equality. Yet for every finite $p$ all individual smooth pairs have equivalent laws. The supremum can be infinite because the optimizing input can vary with the prefix. The sum in \eqref{worst} is twice the finite-prefix relative entropy with respect to the base. Theorem~\ref{energy} is a statement about alternatives to a marked base. It does not assume a prior or recover an arbitrary unknown family of solutions.
+
+\section{Scope and checks}\label{scope}
+The geometric statements are conditional on smooth one-way passage and the short fixed-slice construction of \cite{Vacuum}. We use the response estimates and the specific packet synthesis from \cite{Weyl}. The result concerns one marked launch and changes from a known base. It gives no lower bound separating two preassigned smooth continuations. It does not address a continuum of observation times or give a complete trace norm for arbitrary dense clusters of unbounded size.
+
+Lean checks the one-dimensional Hardy and overlap estimates, costs of disjoint averaging, the barrier comparison from its local hypotheses, the matrix bound, completion and inverse on square-summable sequences, and the estimates at higher weights. It also checks spacing obstructions, the power-gap criterion under a packet hypothesis, finite-cover stability for clusters, the weighted energy test and the Baire argument from local response bounds. The geometric estimates, construction of the packet families, full simplex representation for divided differences, application to the vacuum equations and use of the Gaussian shift criterion are written arguments. The finite arithmetic tests do not simulate a spacetime.
+
+\begin{thebibliography}{99}
+\bibitem{BGP} C.~B\"ar, N.~Ginoux and F.~Pf\"affle, \href{https://arxiv.org/pdf/0806.1036#page=63}{Wave Equations on Lorentzian Manifolds and Quantization}, ESI Lectures in Mathematics and Physics, European Mathematical Society, 2007.
+\bibitem{deBoor} C.~de Boor, \href{https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf}{Divided Differences}, Surveys in Approximation Theory \textbf{1} (2005), 46--69.
+\bibitem{Kakutani} S.~Kakutani, \href{https://doi.org/10.2307/1969123}{On equivalence of infinite product measures}, Ann. of Math. \textbf{49} (1948), 214--224.
+\bibitem{Vacuum} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf}{Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum}, 30 December 2026, released 31 December 2026.
+\bibitem{Shv} P.~Shvartsman, \href{https://arxiv.org/abs/1808.01467}{Sobolev functions on closed subsets of the real line}, long version, arXiv:1808.01467.
+\bibitem{Horizon} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/5c03147785ba91843717d1b17c0bfd724030e84c/crossing-information/Horizon.pdf}{Tidal records at a Cauchy horizon and two notions of Gaussian recovery}, preprint, 1 January 2027.
+\bibitem{Rate} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/a39f72fa1699b4efe0188ebee7cfcffe30472b8a/vacuum-separation/Rate.pdf}{How fast can vacuum futures separate at a smooth Cauchy horizon?}, preprint, 1 January 2027.
+\bibitem{Weyl} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/edd80e34d2cbe85f097781666498ba427b2aee04/weyl-hierarchy/Weyl.pdf}{Five sharp scales for the Weyl tensor at a smooth Cauchy horizon}, preprint, 1 January 2027.
+\end{thebibliography}
+\end{document}

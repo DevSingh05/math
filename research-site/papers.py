@@ -34,11 +34,12 @@ GROWTH_35142 = 'growth-35142'
 MACHINES = 'extended-machines'
 BASIS_CONTAINERS = 'container-bases'
 RANK_THREE = 'asymptotic-rank-three'
+LIFETIMES = 'newtonian-lifetimes'
 CENTRAL_VALUES = 'twisted-central-values'
 BORSUK = 'borsuk-projectors'
 PALINDROMES = 'palindromic-subsequences'
-AMSART_PAPERS = {CENTRAL_VALUES, BORSUK, PALINDROMES, RANK_THREE, BASIS_CONTAINERS, MACHINES, GROWTH_35142, GROWTH_25314, PERMUTATION_RANKS, SELMER_RANKS, SELMER_FOUR, JOINT_TWISTS, CONDUCTORS, SPIN_FAMILIES, SEL_PRESCRIPTION, SHARP_SUPPORT, JACOBI, PAIRED_SHA, JACOBI_TOWERS}
-LOCAL_TEX = {CENTRAL_VALUES: 'Central-Values.tex', BORSUK: 'Projectors.tex', PALINDROMES: 'Palindromes.tex', RANK_THREE: 'Rank-Three.tex', BASIS_CONTAINERS: 'Bases.tex', MACHINES: 'Machines.tex', GROWTH_35142: 'Frontier.tex', GROWTH_25314: 'Growth.tex', PERMUTATION_RANKS: 'Ranks.tex', PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
+AMSART_PAPERS = {LIFETIMES, CENTRAL_VALUES, BORSUK, PALINDROMES, RANK_THREE, BASIS_CONTAINERS, MACHINES, GROWTH_35142, GROWTH_25314, PERMUTATION_RANKS, SELMER_RANKS, SELMER_FOUR, JOINT_TWISTS, CONDUCTORS, SPIN_FAMILIES, SEL_PRESCRIPTION, SHARP_SUPPORT, JACOBI, PAIRED_SHA, JACOBI_TOWERS}
+LOCAL_TEX = {LIFETIMES: 'Lifetimes.tex', CENTRAL_VALUES: 'Central-Values.tex', BORSUK: 'Projectors.tex', PALINDROMES: 'Palindromes.tex', RANK_THREE: 'Rank-Three.tex', BASIS_CONTAINERS: 'Bases.tex', MACHINES: 'Machines.tex', GROWTH_35142: 'Frontier.tex', GROWTH_25314: 'Growth.tex', PERMUTATION_RANKS: 'Ranks.tex', PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
              JOINT_TWISTS: 'Joint-Twists.tex',
              SELMER_FOUR: 'Selmer-Four.tex',
@@ -53,6 +54,7 @@ GLOBAL_NUMBERING = {BALLS, AUTO, PROGRESSION} | REED_MULLER_PAPERS | AMSART_PAPE
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    LIFETIMES: ('94', 'Small-time bounds and algorithmic randomness for Newtonian lifetimes', '1 January 2027', 'Probability'),
     CENTRAL_VALUES: ('93', 'Prescribed valuations of twisted central values in cyclic towers of prime power degree', '31 December 2026', 'Number theory'),
     BORSUK: ('92', 'The Borsuk number of the projector set of five-dimensional space, and bounds for the projector sets of higher-dimensional spaces', '31 December 2026', 'Geometry'),
     PALINDROMES: ('91', 'Palindromic subsequences of binary words with no three equal consecutive letters: exact minima up to length 114 and the lengths at which the three-quarters bound holds', '31 December 2026', 'Combinatorics'),
@@ -445,7 +447,8 @@ class Edition:
         if first_interpolation or self.slug in AMSART_PAPERS or self.slug == PROGRESSION:
             counts = (self.total, len(self.contents), len(doc.xpath('.//section[@class="statement"]')),
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
-            expected = {CENTRAL_VALUES: (15, 26, 12, 7, 26, 31),
+            expected = {LIFETIMES: (10, 11, 12, 11, 29, 10),
+                        CENTRAL_VALUES: (15, 26, 12, 7, 26, 31),
                         BORSUK: (12, 21, 15, 2, 26, 28),
                         PALINDROMES: (10, 17, 10, 3, 17, 3),
                         RANK_THREE: (16, 20, 21, 11, 37, 24),

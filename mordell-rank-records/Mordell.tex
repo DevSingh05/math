@@ -1,0 +1,705 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,array,microtype,xcolor}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=27mm,bottom=24.8mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={The smallest Mordell curves of rank 8 and 9}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[The smallest Mordell curves of rank 8 and 9]{The smallest Mordell curves of rank 8 and 9}
+\author{Dev Pratap Singh}
+\date{1 January 2027}
+\subjclass[2020]{Primary 11G05. Secondary 11Y50, 11M41, 11G40}
+\keywords{Mordell curves, rank of elliptic curves, explicit formula, analytic rank, integral points}
+\begin{document}
+\begin{abstract}
+For a nonzero integer $k$ let $E_k$ be the curve $y^2=x^3+k$. We show that
+$E_{925219837}$ has eight independent rational points; the smallest previously
+published $k>0$ of rank $8$ was $1632201497$. Assuming two recently announced
+theorems that have not yet been refereed, the Riemann hypothesis for $L(E,s)$
+and the inequality between algebraic and analytic rank for elliptic curves over
+$\Q$ (equivalently, assuming the Riemann hypothesis for the functions $L(E_k,s)$
+and that the rank of $E_k(\Q)$ is at most the analytic rank), we prove that this
+value is the true minimum: the smallest $k>0$ with $\rk E_k(\Q)=8$ is
+$925219837$, and the smallest $k>0$ with $\rk E_{-k}(\Q)=8$ is Womack's
+$2520963512$. Under the same assumptions the two values of rank $9$ found by
+Elkies in 2009, $k=105464265721$ and $k=-44865147851$, are the minima for rank
+$9$. We also list all $730$ sixth-power-free $k$ with $|k|\le 2520963512$ for
+which $E_k$ has rank at least $7$. The proof evaluates an explicit-formula
+bound for the analytic rank on about $6.4\cdot 10^{11}$ curves; the computation
+takes a few hours on one machine and is checked by a second, independent
+implementation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a nonzero integer $k$ write $E_k$ for the Mordell curve $y^2=x^3+k$. The
+curves $E_k$ and $E_{u^6k}$ are isomorphic over $\Q$, so only sixth-power-free
+$k$ need to be considered. The question of the smallest $k$ for which $E_k$ has
+a given rank goes back to the tables of Gebel, Peth\H{o} and Zimmer
+\cite{GPZ}, which settle ranks $0$ to $5$. Womack \cite{WoWeb,WoThesis} ran a
+$2$-descent on every $k$ with $-10^6<k<1.4\cdot10^6$, which settles rank $6$,
+and recorded the smallest values he and Elkies had found for ranks $7$ to $12$
+by sieving for curves with many integral points. He estimated \cite{WoWeb} that an
+exhaustive search for rank $7$ would take about one year on $500$ computers.
+In December 2009 Elkies \cite{El09} announced smaller values for ranks $9$ to $12$ and the first curves of ranks $13$ to $15$,
+among them $-44865147851$ and $105464265721$ for rank $9$, each with nine
+independent integral points; see also the table of Sutherland in
+\cite[Table 4.1]{KMS}.
+In September 2026 Guillochon \cite{Gu} proved, without any hypothesis, that
+Womack's rank $7$ values $47550317$ and $-56877643$ are the minima; his method
+bounds the Selmer group of the $3$-isogeny $E_k\to E_{-27k}$ for every $k$ and
+finishes with $2$-descents whose class groups are certified. The three
+sequences A031507, A031508 and A373795 of the OEIS \cite{OEIS} record these
+minima for $k>0$, for $k<0$, and for $|k|$; their data end at rank $6$, with
+upper bounds for ranks $7$ to $12$ in the comments of the first two. The OEIS
+entries do not record the values of \cite{El09}.
+
+This paper treats ranks $8$ and $9$. There are two kinds of statement. The
+first needs no hypothesis.
+
+\begin{theorem}\label{thm:points}
+\begin{enumerate}
+\item Each of the five curves $E_k$ with
+\[
+k\in\{925219837,\ 1546290924,\ 1632201497,\ 2396616764,\ -2520963512\}
+\]
+has rank at least $8$.
+\item Each of the nine curves $E_k$ with
+\begin{align*}
+k\in\{&{-}44865147851,\ -66089033896,\ 105464265721,\ 185418133372,\ -282989396036,\\
+&{-}350163902827,\ -387465402692,\ -425397468836,\ -463066403167\}
+\end{align*}
+has rank at least $9$.
+\item There are $725$ further sixth-power-free integers $k$ with $|k|\le 2520963512$,
+listed in the accompanying files, for which $E_k$ has rank at least $7$.
+\end{enumerate}
+\end{theorem}
+
+Of the values in Theorem \ref{thm:points}, $1632201497$ (Elkies, 1999),
+$-2520963512$, $185418133372$ and $-463066403167$ (Womack, 2000) appear in
+\cite{WoWeb,WoThesis,OEIS}, and $-44865147851$ and $105464265721$ are due to
+Elkies \cite{El09}. The values $925219837$, $1546290924$ and $2396616764$ for
+rank $8$ and $-66089033896$, $-282989396036$, $-350163902827$, $-387465402692$
+and $-425397468836$ for rank $9$ seem to be new. So the smallest known positive
+$k$ of rank at least $8$ drops from $1632201497$ to $925219837$; for rank $9$
+the smallest known values remain those of Elkies.
+
+The second kind of statement says that nothing smaller exists. It rests on two
+theorems announced in December 2026, which we use as stated:
+\begin{itemize}
+\item[(RH)] for every elliptic curve $E$ over $\Q$, every zero of the completed
+$L$-function $\Lambda(E,s)$ has real part $1$ \cite[Theorem 1.1]{RH};
+\item[(BSD)] for every elliptic curve $E$ over $\Q$, $\rk E(\Q)=\ord_{s=1}L(E,s)$
+\cite[Theorem 1.1]{BSD}. Only the inequality $\rk E(\Q)\le \ord_{s=1}L(E,s)$
+\cite[Theorem 1.2]{BSD} is used.
+\end{itemize}
+Both are preprints that have not been refereed. A reader who prefers may read
+Theorems \ref{thm:eight} and \ref{thm:nine} as conditional on the Riemann
+hypothesis for the functions $L(E_k,s)$ and on the inequality in (BSD).
+
+\begin{theorem}\label{thm:eight}
+Assume (RH) and (BSD). Among the $4955975240$ sixth-power-free integers $k$ with
+$1\le |k|\le 2520963512$:
+\begin{enumerate}
+\item exactly $730$ have $\rk E_k(\Q)\ge 7$, of which $380$ are positive and $350$ negative;
+\item exactly five have rank $8$, namely those of Theorem \ref{thm:points}(1), and none has rank $9$ or more;
+\item the other $725$ have rank exactly $7$, and all remaining $k$ have rank at most $6$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:nine}
+Assume (RH) and (BSD). Among the $637429556240$ sixth-power-free integers $k$ with
+$0<k\le 185418133372$ or $-463066403167\le k<0$, exactly nine have
+$\rk E_k(\Q)\ge 9$, namely those of Theorem \ref{thm:points}(2). Each of them has rank
+exactly $9$.
+\end{theorem}
+
+For $k=-44865147851$ the equality $\rk E_k(\Q)=9$ is stated without hypothesis
+in \cite[Table 4.1]{KMS}, where it was obtained by a $2$-descent.
+
+\begin{corollary}\label{cor:oeis}
+Assume (RH) and (BSD). The smallest $k>0$ with $\rk E_k(\Q)=8$ is $925219837$, and the
+smallest $k>0$ with $\rk E_{-k}(\Q)=8$ is $2520963512$. The smallest $k>0$ with
+$\rk E_k(\Q)=9$ is $105464265721$, and the smallest $k>0$ with $\rk E_{-k}(\Q)=9$ is
+$44865147851$. In the notation of \cite{OEIS},
+\begin{align*}
+\mathrm{A031507}(8)&=925219837, & \mathrm{A031508}(8)&=2520963512, & \mathrm{A373795}(8)&=925219837,\\
+\mathrm{A031507}(9)&=105464265721, & \mathrm{A031508}(9)&=44865147851, & \mathrm{A373795}(9)&=44865147851.
+\end{align*}
+\end{corollary}
+
+So the value $925219837$ for rank $8$ is new and is the minimum, Womack's
+value for rank $8$ with $k<0$ is the minimum, and for rank $9$ the two values of
+Elkies are the minima. The census in Theorem \ref{thm:eight} contains no $k$
+with $0<k<47550317$ or $-56877643<k<0$, in agreement with \cite{Gu}.
+
+The method is the explicit-formula bound for the analytic rank, which goes back
+to Mestre \cite{Me} and was used by Bober \cite{Bo} for curves of very large
+rank. Under (RH) it gives, for every $\Delta>0$, an upper bound
+$B(E,\Delta)$ for $\ord_{s=1}L(E,s)$ that is a finite sum over prime powers up to
+$e^{2\pi\Delta}$. For Mordell curves the Frobenius trace $a_p$ depends only on
+$k$ modulo $p$, so the sum can be evaluated for all $k$ in an interval at once
+by adding periodic tables, at a cost of a few hundred additions per curve. This is why $6.4\cdot10^{11}$ curves
+are within reach. Elkies and Rogers \cite{ER} used analytic bounds in the same
+spirit, conditionally, for the curves $x^3+y^3=k$. That Bober's bound becomes a
+theorem under (RH) and (BSD) was noted in \cite{Pr} for the known curves of rank
+$20$ to $32$.
+
+Section \ref{sec:formula} recalls the bound. Section \ref{sec:local} gives the
+local data of $E_k$ at every prime. Section \ref{sec:comp} describes the
+computation, its coverage and its error control. Section \ref{sec:points}
+proves Theorem \ref{thm:points}, Section \ref{sec:proofs} proves the other
+statements, and Sections \ref{sec:checks} and \ref{sec:repro} describe the
+independent checks and the files needed to rerun everything.
+
+\section{The explicit formula bound}\label{sec:formula}
+
+Let $E$ be an elliptic curve over $\Q$ of conductor $N$, with
+$L(E,s)=\sum a_nn^{-s}$ and $\Lambda(E,s)=N^{s/2}(2\pi)^{-s}\Gamma(s)L(E,s)$.
+By modularity $\Lambda(E,s)$ is entire and satisfies $\Lambda(E,s)=\pm\Lambda(E,2-s)$;
+for the curves $E_k$, which have complex multiplication, this is classical.
+Write
+\[
+-\frac{L'}{L}(E,s)=\sum_{p}\sum_{m\ge1}(\log p)\,s_m(p)\,p^{-ms},
+\]
+so that $s_m(p)=\alpha_p^m+\beta_p^m$ with $\alpha_p+\beta_p=a_p$, $\alpha_p\beta_p=p$
+at primes of good reduction, and $s_m(p)=a_p^m$ at primes of bad reduction.
+
+For $\Delta>0$ put $L=2\pi\Delta$ and
+\[
+f_\Delta(t)=\Bigl(\frac{\sin \pi\Delta t}{\pi\Delta t}\Bigr)^2 .
+\]
+The Fourier transform of $f_\Delta$ is a triangle supported on $[-L,L]$.
+Let $\gamma_0$ denote Euler's constant and $\Li_2(z)=\sum_{n\ge1}z^n/n^2$.
+
+\begin{proposition}\label{prop:formula}
+Let the sum on the left run over all zeros $1+i\gamma$ of $\Lambda(E,s)$, with multiplicity. Then
+\begin{align*}
+\sum_{\gamma}f_\Delta(\gamma)=B(E,\Delta):={}&\frac{\log N-2\log 2\pi-2\gamma_0}{L}
++\frac{2}{L^2}\Bigl(\frac{\pi^2}{6}-\Li_2(e^{-L})\Bigr)\\
+&-\frac{2}{L}\sum_{p^m\le e^{L}}\frac{(\log p)\,s_m(p)}{p^m}\Bigl(1-\frac{m\log p}{L}\Bigr).
+\end{align*}
+If every $\gamma$ is real, then $\ord_{s=1}L(E,s)\le B(E,\Delta)$ for every $\Delta>0$.
+\end{proposition}
+
+\begin{proof}
+The explicit formula of Weil in the form of Mestre \cite[Section I.2]{Me}, applied to the
+pair $(f_\Delta,\widehat{f_\Delta})$ as in \cite[Section 2]{Bo}, gives
+\[
+\sum_{\gamma}f_\Delta(\gamma)=\frac{\log N-2\log 2\pi}{L}
++\frac1\pi\int_{-\infty}^{\infty}\operatorname{Re}\psi(1+it)\,f_\Delta(t)\,dt
+-\frac{2}{L}\sum_{p^m\le e^{L}}\frac{(\log p)\,s_m(p)}{p^m}\Bigl(1-\frac{m\log p}{L}\Bigr),
+\]
+where $\psi=\Gamma'/\Gamma$. To evaluate the integral, use
+$\operatorname{Re}\psi(1+it)=-\gamma_0+\sum_{n\ge1}\bigl(\frac1n-\frac{n}{n^2+t^2}\bigr)$,
+$\int f_\Delta=2\pi/L$, and
+\[
+\int_{-\infty}^{\infty}\frac{n}{n^2+t^2}f_\Delta(t)\,dt
+=\frac{2\pi}{L}\int_0^{L}e^{-nx}\Bigl(1-\frac xL\Bigr)dx
+=\frac{2\pi}{L}\Bigl(\frac1n-\frac{1-e^{-nL}}{n^2L}\Bigr).
+\]
+Summing over $n$ gives
+$\frac1\pi\int\operatorname{Re}\psi(1+it)f_\Delta(t)\,dt=-\frac{2\gamma_0}{L}+\frac{2}{L^2}\sum_{n\ge1}\frac{1-e^{-nL}}{n^2}$,
+which is the stated closed form. If every $\gamma$ is real then every term
+$f_\Delta(\gamma)$ is nonnegative, and the zero at $s=1$ contributes
+$f_\Delta(0)=1$ for each unit of multiplicity.
+\end{proof}
+
+\begin{corollary}\label{cor:bound}
+Assume (RH) and (BSD). Then $\rk E(\Q)\le B(E,\Delta)$ for every elliptic curve
+$E$ over $\Q$ and every $\Delta>0$.
+\end{corollary}
+
+The bound decreases towards the analytic rank as $\Delta$ grows, while the
+number of primes needed grows like $e^{2\pi\Delta}$. In this paper
+$1.3\le\Delta\le2.5$.
+
+\section{Local data for Mordell curves}\label{sec:local}
+
+Let $k$ be a nonzero sixth-power-free integer. For a prime $p$ write $v_p=v_p(k)$
+and $u_p=k/p^{v_p}$.
+
+\begin{lemma}\label{lem:cond}
+The conductor of $E_k$ is $N=2^{f_2}3^{f_3}\prod_{p\mid k,\ p\ge5}p^2$, where
+\begin{align*}
+f_2&=\begin{cases}6&\text{if } v_2 \text{ is odd},\\ 4&\text{if } v_2 \text{ is even and } u_2\equiv3 \pmod 4,\\ 2&\text{if } v_2\in\{0,2\} \text{ and } u_2\equiv1\pmod4,\\ 0&\text{if } v_2=4 \text{ and } u_2\equiv1\pmod 4,\end{cases}\\
+f_3&=\begin{cases}2&\text{if } v_3\in\{0,3\}\text{ and } u_3\equiv\pm1\pmod 9,\\ 3&\text{if } v_3\in\{0,3\}\text{ and } u_3\not\equiv\pm1\pmod 9,\\ 5&\text{if } v_3\in\{1,2,4,5\}.\end{cases}
+\end{align*}
+Every prime dividing $N$ is a prime of additive reduction. The curve has good
+reduction at $2$ exactly when $v_2=4$ and $u_2\equiv1\pmod4$, and then $a_2=0$.
+\end{lemma}
+
+\begin{proof}
+For $p\ge5$ dividing $k$ the equation $y^2=x^3+k$ is minimal at $p$, because its
+discriminant $-432k^2$ has valuation $2v_p<12$; since $c_4=0$ the reduction is
+additive, and the conductor exponent of an additive prime $p\ge5$ is $2$. For
+$p\in\{2,3\}$ the isomorphism class of $E_k$ over $\Q_p$ depends only on the class of
+$k$ in $\Q_p^\times/\Q_p^{\times6}$, and so do $f_p$, the reduction type and $a_p$.
+Since $\Z_2^{\times6}=1+8\Z_2$ and $\Z_3^{\times6}=1+9\Z_3$, this class is determined
+by $v_2$ modulo $6$ and $u_2$ modulo $8$, respectively by $v_3$ modulo $6$ and
+$u_3$ modulo $9$. The table in the statement was obtained by running Tate's algorithm,
+as implemented in PARI/GP \cite{PARI}, on every sixth-power-free $k$ with
+$|k|<60000$; these cover every class many times, and the results are constant on each
+class (script \texttt{local23.py}). A curve with $j=0$ and good reduction at $2$ is
+supersingular there, so $a_2=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:ap}
+Let $p\ge5$ be a prime not dividing $k$. If $p\equiv2\pmod3$ then $a_p(E_k)=0$.
+If $p\equiv1\pmod3$, write $p=\pi\bar{\pi}$ in $\Z[\omega]$, $\omega=e^{2\pi i/3}$, with
+$\pi=a+b\omega$, $a\equiv2$ and $b\equiv0\pmod3$, and let $\chi$ be the sextic
+residue character modulo $\pi$, so that $\chi(n)\equiv n^{(p-1)/6}\pmod\pi$. Then
+\[
+a_p(E_k)=-\Tr\bigl(\overline{\chi(4k)}\,\pi\bigr).
+\]
+In particular $a_p(E_k)$ depends only on $k$ modulo $p$, and takes at most six
+values.
+\end{lemma}
+
+\begin{proof}
+This is \cite[Chapter 18, Section 3, Theorem 4]{IR}. The program recomputes
+$a_p$ by counting points for every $p\equiv1\pmod 3$ below $4000$ and every
+residue class of $k$, and the two agree in all $506436$ cases.
+\end{proof}
+
+By Lemmas \ref{lem:cond} and \ref{lem:ap} the quantity $B(E_k,\Delta)$ is
+determined by the factorisation of $k$ and by the residues of $k$ modulo the primes
+$p\le e^{2\pi\Delta}$ with $p\equiv1\pmod3$, together with a contribution of the
+good primes $p\equiv2\pmod 3$ with $p^2\le e^{2\pi\Delta}$ that depends only on whether
+$p$ divides $k$. Bad primes contribute nothing to the sum over prime powers,
+since $a_p=0$ at an additive prime.
+
+\section{The computation}\label{sec:comp}
+
+The program \texttt{mordell.c} has two modes.
+
+\subsection{The scan}
+
+The mode \texttt{scan} treats all $k$ of one sign in an interval. For each
+prime $5\le p\le e^{L}$ that contributes, it holds a table of length $p$ whose entry at
+$r\ne0$ is the total contribution to $B$ of the prime powers of $p$ for
+$k\equiv r\pmod p$, and whose entry at $0$ is $0$. Two further tables, of period
+$2^9$ and $3^8$, hold the contributions of $2^{f_2}$ and $3^{f_3}$ to $\log N$
+and of the prime $2$ when the reduction is good. For a block of $8192$
+consecutive $k$ the program adds, for each table, the cyclically shifted table
+to an array of single-precision numbers. Integers divisible by a sixth power of
+a prime are marked and not counted.
+
+The conductor is not computed in this mode. Instead $\log N$ is replaced by the
+upper bound
+\[
+\log N\le f_2\log2+f_3\log3+2\log\frac{|k|}{2^{v_2}3^{v_3}},
+\]
+and $|k|$ is replaced by the largest absolute value in the block. Since $B$
+increases with $N$, the number $B^+(k,\Delta)$ computed by the scan satisfies
+$B^+(k,\Delta)\ge B(E_k,\Delta)$, with equality up to the block rounding when the part of $k$ prime to $6$
+is squarefree. The scan writes out every $k$ with $B^+\ge T$ for a threshold $T$.
+
+\subsection{The exact mode}
+
+The mode \texttt{deep} treats a list of $k$. It factors each $k$ by trial
+division, computes $N$ from Lemma \ref{lem:cond}, finds $\pi$ for each prime
+$p\equiv1\pmod3$ by Cornacchia's algorithm, evaluates $\chi(4k)$ by modular
+exponentiation, and accumulates the sum in double precision with compensated
+(Neumaier) summation.
+
+\subsection{Stages}
+
+Tables \ref{tab:eight} and \ref{tab:nine} give the stages for the two ranges.
+
+\begin{table}[ht]
+\centering
+\caption{Stages of the computation for $1\le|k|\le2520963512$.}\label{tab:eight}
+\begin{tabular}{llrr}
+\toprule
+stage & parameters & curves in & curves kept\\
+\midrule
+scan & $\Delta=1.5$, primes up to $12391$, keep $B^+\ge6.99$ & $4955975240$ & $8438$\\
+exact & $\Delta=2.0$, primes up to $286751$, keep $B\ge6.999$ & $8438$ & $732$\\
+exact & $\Delta=2.5$, primes up to $6635623$, keep $B\ge6.999$ & $732$ & $730$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Stages of the computation for $0<k\le185418133372$ and $-463066403167\le k<0$.}\label{tab:nine}
+\begin{tabular}{llrr}
+\toprule
+stage & parameters & curves in & curves kept\\
+\midrule
+scan & $\Delta=1.3$, primes up to $3526$, keep $B^+\ge8.99$ & $637429556240$ & $41501$\\
+exact & $\Delta=2.0$, primes up to $286751$, keep $B\ge8.999$ & $41501$ & $9$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the first range, the $8438$ values of $B(E_k,2.0)$ fall into two groups: five
+curves have $B\in[8.262,8.331]$ and all others have $B\le7.441$. Of the $732$
+curves with $B(E_k,2.0)\ge6.999$, all but two have $B(E_k,2.5)\ge7.095$; the two
+exceptions, $k=-2422051862$ and $k=2416820423$, have $B(E_k,2.5)=6.537$ and
+$6.641$. The largest value of $B(E_k,2.0)$ below the threshold is $6.9917$, at
+$k=865378627$.
+
+In the second range, nine curves have $B(E_k,2.0)\in[9.325,9.445]$ and the other
+$41492$ have $B(E_k,2.0)\le8.632$.
+
+The scan of the first range takes $200$ seconds per sign on one core of a
+laptop. The second range was split into $66$ intervals of length at most
+$10^{10}$, each taking about $213$ seconds, for $3.9$ hours of processor time
+in total. The exact stages take under a minute.
+
+Every scan was run twice, the second time with a separately compiled binary:
+the two scans of the first range and all $66$ scans of the second. In both
+cases the second run reproduces the logs and the lists of values written out
+byte for byte.
+
+\subsection{Coverage}
+
+For each scanned interval $[a,b]$ the program reports the number of
+sixth-power-free integers it processed. The script \texttt{check\_coverage.py}
+compares this number with the exact count
+$Q(b)-Q(a-1)$, $Q(x)=\sum_{d\ge1}\mu(d)\lfloor x/d^6\rfloor$, and checks that the
+intervals of each sign start at $1$ and are contiguous. All $68$ intervals of the two ranges pass. The totals are
+$2477987620$ for each sign in the first range, and $182257234852$ and
+$455172321388$ in the second.
+
+\subsection{Rounding errors}
+
+In the scan with $\Delta=1.5$ each entry of the array receives at most $747$
+single-precision additions. The sum of the largest absolute values of the tables is
+below $10$ (below $7$ for $\Delta=1.3$) and the starting value is below $7$, so every
+partial sum is below $32$ in absolute value and each addition has a rounding error of
+at most $2^{-20}$. Rounding the table entries to single precision adds less than
+$10^{-5}$ in total. The computed value therefore differs from $B^+(k,1.5)$ by less than
+$0.0008$, and a curve that is not written out has $B(E_k,1.5)<6.991$. For
+$\Delta=1.3$ there are at most $253$ additions and the same argument gives an error
+below $0.0004$, so a curve that is not written out has $B(E_k,1.3)<8.991$. These are
+worst-case bounds; the largest deviation observed in the comparisons of Section
+\ref{sec:checks} is $2.2\cdot10^{-5}$.
+
+In the exact mode the terms are computed in double precision from exact
+integers $a_p$, and the compensated sum of at most $5\cdot10^5$ terms of total
+absolute value below $10^4$ has an error below $10^{-9}$. Every comparison used in the proofs below has a margin of at least $0.008$.
+
+\section{Rank lower bounds}\label{sec:points}
+
+\begin{lemma}\label{lem:indep}
+Let $k$ be an integer that is not a cube, let $P_1,\dots,P_r\in E_k(\Q)$ be
+affine points, and suppose that there are pairs $(p_j,e_j)$, $1\le j\le r$,
+where $p_j\ge5$ is a prime not dividing $k$ nor the denominator of any $x(P_i)$,
+$e_j$ is an integer with $e_j^3+k\equiv0\pmod{p_j}$, no $x(P_i)-e_j$ is divisible by $p_j$, and the $r\times r$
+matrix over $\F_2$ with entries
+\[
+m_{ji}=\begin{cases}0&\text{if } x(P_i)-e_j \text{ is a square modulo } p_j,\\ 1&\text{otherwise}\end{cases}
+\]
+is invertible. Then $P_1,\dots,P_r$ are independent and $\rk E_k(\Q)\ge r$.
+\end{lemma}
+
+\begin{proof}
+Fix $j$ and write $p=p_j$, $e=e_j$. Reduction modulo $p$ is a homomorphism
+$E_k(\Q)\to \widetilde{E}(\F_p)$, and $(e,0)$ is a point of order $2$ on the
+reduction. The map $\mu\colon\widetilde{E}(\F_p)\to\F_p^\times/\F_p^{\times2}$ that
+sends a point $P\ne O,(e,0)$ to the class of $x(P)-e$, the point $O$ to $1$ and
+$(e,0)$ to the class of $3e^2$, is a homomorphism; this is the descent map of
+the $2$-isogeny with kernel generated by $(e,0)$ \cite[Proposition X.4.9]{Si},
+after the translation $x\mapsto x-e$. For three points none of which is $O$ or
+$(e,0)$ one sees it directly: if a line $y=\lambda x+\nu$ meets the curve in
+$P,Q,R$, then $x^3+k-(\lambda x+\nu)^2=(x-x_P)(x-x_Q)(x-x_R)$, and putting $x=e$
+shows that $(x_P-e)(x_Q-e)(x_R-e)$ is a square. Its target has exponent $2$, so the
+composite $E_k(\Q)\to\{\pm1\}$ vanishes on $2E_k(\Q)$. The hypotheses say that
+the images of the $P_i$ under the $r$ composites are given by the matrix
+$(m_{ji})$, which is invertible, so no nonempty subset of the $P_i$ sums to an element of
+$2E_k(\Q)$. As $k$ is not a cube, $E_k(\Q)$ has no point of order $2$, hence
+$E_k(\Q)/2E_k(\Q)$ has dimension $\rk E_k(\Q)$ over $\F_2$, and the $P_i$ are
+independent in this quotient.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:points}]
+The files \texttt{points\_ellrank.json} and \texttt{points\_rank9.json} contain,
+for each of the $730+9$ values of $k$, a list of $7$, $8$ or $9$ rational points
+and the same number of pairs $(p_j,e_j)$ with the matrix $(m_{ji})$. The script
+\texttt{verify\_points.py}, which uses exact integer and rational arithmetic
+only, checks that $k$ is not a cube, that each point lies on $E_k$, and all hypotheses of Lemma
+\ref{lem:indep}, including the rank of the matrix over $\F_2$. The points were found with the
+$2$-descent of PARI/GP and, for about half of the curves, also by a search for
+integral points with $x\le2\cdot10^6$; how they were found plays no role in the proof.
+\end{proof}
+
+For the new rank $8$ minimum, integral points suffice. Eight independent points on
+$E_{925219837}$ are
+\begin{align*}
+&({-}681, 24686),\ (-361, 29634),\ (123, 30448),\ (183, 30518),\\
+&(503, 32442),\ (683, 35268),\ (1067, 46260),\ (2039, 96966).
+\end{align*}
+The nine independent integral points on $E_{-44865147851}$ given by Elkies \cite{El09} are
+\begin{align*}
+&(3651, 61660),\ (3695, 74718),\ (4623, 232246),\ (5315, 324468),\ (10563, 1064764),\\
+&(13455, 1546282),\ (17603, 2325876),\ (24003, 3712724),\ (1015251, 1022963480),
+\end{align*}
+and those on $E_{105464265721}$ are
+\begin{align*}
+&({-}4653, 68738),\ (-4230, 172561),\ (-3540, 247189),\ (-1566, 318785),\ (-1005, 323186),\\
+&({-}816, 323915),\ (3159, 370120),\ (3252, 373973),\ (7782, 759433).
+\end{align*}
+The canonical height regulators of these three sets of points, computed with PARI/GP, are $785559.4$,
+$21006193.3$ and $12196312.8$.
+
+\begin{remark}\label{rem:sieve}
+In the range $-10400\le x\le 2^{20}$ used in \cite{WoThesis}, the curve $E_K$
+has $12$, $21$ and $29$ integral points with $y>0$ for $K=925219837$,
+$K=2^6\cdot925219837$ and $K=-27\cdot925219837$. The search described in
+\cite{WoWeb} covered all $|K|<2^{40}$ with at least $20$ such points, so this
+curve was within its stated scope; we do not know why it is absent from the
+table there.
+\end{remark}
+
+\section{Proofs of the theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem \ref{thm:eight}]
+Assume (RH) and (BSD). Let $k$ be sixth-power-free with $1\le|k|\le2520963512$.
+By the coverage check, $k$ was processed by the scan. If it was not written
+out, then $B(E_k,1.5)<6.991$ by the error analysis, so $\rk E_k(\Q)\le6$ by
+Corollary \ref{cor:bound}. Of the $8438$ values written out, $7706$ have
+$B(E_k,2.0)<6.992$ and two more have $B(E_k,2.5)<6.65$, so these $7708$ curves also
+have rank at most $6$. The remaining $730$ have rank at least $7$ by Theorem
+\ref{thm:points}. Of these, $725$ have $B(E_k,2.0)\le7.441<8$, hence rank
+exactly $7$, and the five curves of Theorem \ref{thm:points}(1) have
+$B(E_k,2.0)\le8.331<9$ and rank at least $8$, hence rank exactly $8$. Counting
+signs in the list gives $380$ positive and $350$ negative values.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:nine}]
+Assume (RH) and (BSD). Every sixth-power-free $k$ in the range was processed by the
+scan with $\Delta=1.3$. If it was not written out, $B(E_k,1.3)<8.991$ and the rank
+is at most $8$. Of the $41501$ values written out, $41492$ have
+$B(E_k,2.0)\le8.632$ and rank at most $8$. The remaining nine have
+$B(E_k,2.0)\le9.445<10$ and rank at least $9$ by Theorem \ref{thm:points}(2).
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:oeis}]
+By Theorem \ref{thm:eight} the positive $k\le2520963512$ with $\rk E_k(\Q)=8$ are
+$925219837$, $1546290924$, $1632201497$ and $2396616764$, and the only negative
+one with $|k|\le2520963512$ is $-2520963512$. By Theorem \ref{thm:nine} the smallest positive $k$ of rank $9$ is
+$105464265721$ and the negative $k$ of rank $9$ with smallest absolute value is
+$-44865147851$. A value of $k$ that is not sixth-power-free gives the same curve as a
+smaller sixth-power-free value, so it cannot be a minimum.
+\end{proof}
+
+Table \ref{tab:curves} lists the fourteen curves of rank $8$ and $9$.
+
+\begin{table}[ht]
+\centering
+\caption{The curves of rank 8 and 9 in the two ranges, with the factorisation of $|k|$ and the bound at $\Delta=2$.}\label{tab:curves}
+\begin{tabular}{rlrr}
+\toprule
+$k$ & $|k|$ & rank & $B(E_k,2.0)$\\
+\midrule
+$925219837$ & $12953\cdot71429$ & $8$ & $8.2625$\\
+$1546290924$ & $2^2\cdot3\cdot191\cdot674647$ & $8$ & $8.2980$\\
+$1632201497$ & $10891\cdot149867$ & $8$ & $8.3303$\\
+$2396616764$ & $2^2\cdot269\cdot2227339$ & $8$ & $8.3035$\\
+$-2520963512$ & $2^3\cdot311\cdot1013249$ & $8$ & $8.3096$\\
+\midrule
+$-44865147851$ & $1433\cdot31308547$ & $9$ & $9.3959$\\
+$-66089033896$ & $2^3\cdot41\cdot907\cdot222151$ & $9$ & $9.3255$\\
+$105464265721$ & $223\cdot472933927$ & $9$ & $9.4148$\\
+$185418133372$ & $2^2\cdot11467\cdot4042429$ & $9$ & $9.3602$\\
+$-282989396036$ & $2^2\cdot70747349009$ & $9$ & $9.4396$\\
+$-350163902827$ & $4691\cdot74645897$ & $9$ & $9.3702$\\
+$-387465402692$ & $2^2\cdot96866350673$ & $9$ & $9.3742$\\
+$-425397468836$ & $2^2\cdot22787\cdot4667107$ & $9$ & $9.4038$\\
+$-463066403167$ & $269\cdot1721436443$ & $9$ & $9.4449$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first values of $k>0$ with $\rk E_k(\Q)\ge7$ are
+\begin{align*}
+&47550317,\ 63229253,\ 66567068,\ 71949237,\ 76721389,\ 110540545,\\
+&115750013,\ 120249853,\ 121528249,\ 156818348,\ 157753592,\ 170406609,
+\end{align*}
+and the first values of $k>0$ with $\rk E_{-k}(\Q)\ge7$ are
+\begin{align*}
+&56877643,\ 58917044,\ 61263451,\ 78051887,\ 89466479,\ 104540167,\\
+&112121876,\ 115915967,\ 141073183,\ 165978523,\ 191852891,\ 201184687.
+\end{align*}
+Table \ref{tab:counts} gives the number of such values up to several bounds.
+The full list is in the file \texttt{census\_rank\_ge7.txt}.
+
+\begin{table}[ht]
+\centering
+\caption{Number of sixth-power-free $k$ with $|k|\le X$ and rank at least 7, by sign.}\label{tab:counts}
+\begin{tabular}{rrr}
+\toprule
+$X$ & $k>0$ & $k<0$\\
+\midrule
+$10^8$ & $5$ & $5$\\
+$5\cdot10^8$ & $52$ & $51$\\
+$10^9$ & $126$ & $116$\\
+$2\cdot10^9$ & $288$ & $260$\\
+$2520963512$ & $380$ & $350$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Checks}\label{sec:checks}
+
+The following checks were made. Each is a script with saved output.
+
+\begin{enumerate}
+\item The formula of Proposition \ref{prop:formula} was compared with the sum of
+$f_\Delta$ over the zeros computed by PARI/GP up to a height between $60$ and $400$ for
+$k\in\{2,-11,16,113,2089\}$ and $\Delta\in\{0.5,1\}$. After adding the expected
+contribution of the zeros above that height, the two sides agree to within
+$2.3\cdot 10^{-4}$ in every case, and to within $8\cdot10^{-5}$ when the height is
+at least $100$.
+
+\item A second program, written in Python, recomputes $B(E_k,2.0)$ with the traces $a_p$
+and conductors taken from PARI/GP and with exactly rounded summation. It shares no code with \texttt{mordell.c}. On all
+$8438$ curves of the first range and on the $138$ curves of the second range
+with $B\ge8.45$, the largest difference from the values of the exact mode is
+$5.0\cdot10^{-10}$, which is the precision of the printed output. The two curves decided at
+$\Delta=2.5$ agree to $3.3\cdot10^{-10}$.
+
+\item A third program recomputes the scan on windows of consecutive $k$ with
+tables built from the traces of PARI/GP, conductors from PARI/GP for every curve,
+and double precision. On $131239$ curves in seven windows of the first range and
+$65408$ curves in five windows of the second, including the windows containing
+$925219837$, $1632201497$, $-2520963512$, $185418133372$ and $-463066403167$, the
+scan value equals the exact bound plus the known excess coming from the
+conductor bound, to within $2.2\cdot10^{-5}$.
+
+\item For the $8438$ curves written out by the first scan, the scan value is never
+smaller than the exact value at the same $\Delta$ by more than $1.8\cdot10^{-5}$.
+
+\item The $2$-descent of PARI/GP was run on all $8438$ curves. Its lower and upper bounds
+coincide for every curve: they give rank at most $6$ for $7708$ curves, rank $7$ for $725$
+and rank $8$ for five, which is the classification of Theorem \ref{thm:eight}. The
+upper bounds of this descent assume the Riemann hypothesis for the Dedekind zeta
+function of a cubic field and are not used in any proof here. The value
+$B(E_k,2.0)$ is never below the proven lower bound; for the curves of rank $6$,
+$7$ and $8$ the difference $B(E_k,2.0)-\rk$ lies in $[0.13,1.09]$, $[0.16,0.44]$
+and $[0.26,0.33]$. The descent also gives rank exactly $9$ for the nine curves of
+Theorem \ref{thm:nine}.
+
+\item The curves $E_k$ and $E_{-27k}$ are isogenous and have the same $L$-function.
+Ten such pairs lie in the census, for instance $47550317$ and $-1283858559$. The two
+members of each pair have different residues and different local data, and they
+receive the same bound to all nine printed decimals.
+
+\item With threshold $6$ in place of $7$ and $|k|\le1.4\cdot10^6$, the scan keeps
+exactly $k=1358556$ and $k=-975379$, the known minima for rank $6$ \cite{WoWeb}.
+The census of Theorem \ref{thm:eight} starts at $47550317$ and $-56877643$, the
+minima for rank $7$ proved in \cite{Gu}.
+
+\item An independent search for $k$ with at least nine integral points with
+$|x|\le1361$ and $y\le50209$ produced $2217$ values of $k$ in the first range; PARI/GP
+finds $27$ of them of rank at least $7$, and all $27$ are in the census with the same rank.
+\end{enumerate}
+
+\section{Reproducing the computation}\label{sec:repro}
+
+The folder \texttt{cert} that accompanies this paper contains the C program, the
+scripts named above, the logs of all scans, the lists of values written out by each
+stage with their bounds, the census, and the point certificates. The file
+\texttt{README.txt} gives the commands. Three scripts cover the proofs:
+\texttt{run\_quick.sh} reruns the exact stages, the coverage check and the point
+certificates in about one minute; \texttt{run\_rank8.sh} reruns the whole first
+range in about ten minutes and compares every output with the saved files;
+\texttt{run\_rank9.sh} reruns the second range in about four hours and does the same comparison. The outputs of these reruns are the files \texttt{rank8\_run.log} and \texttt{rank9\_rerun.log}. They need a C compiler and a
+Python interpreter. The independent checks of Section \ref{sec:checks}
+additionally need PARI/GP.
+
+\begin{remark}\label{rem:without}
+Without (RH) and (BSD), Theorem \ref{thm:points} stands as stated. Theorems
+\ref{thm:eight} and \ref{thm:nine} then become statements about the numbers
+$B(E_k,\Delta)$, which are unconditional: for instance, $B(E_k,1.5)<7$ for all
+but $8438$ of the $k$ in the first range. The same method applies to other
+one-parameter families of twists in which $a_p$ depends only on the parameter
+modulo $p$, such as $x^3+y^3=k$ and $y^2=x^3+kx$.
+\end{remark}
+
+\section*{Acknowledgment}
+The author used AI tools to perform computations and help draft the paper.
+
+\begin{thebibliography}{99}
+\bibitem{Bo} J.~W.~Bober,
+\emph{Conditionally bounding analytic ranks of elliptic curves},
+ANTS X, Open Book Series 1 (2013), 135--144.
+\href{https://arxiv.org/abs/1112.1503}{arXiv:1112.1503}.
+\bibitem{El09} N.~D.~Elkies,
+\emph{$j=0$, rank $15$; also $3$-rank $6$ and $7$ in real and imaginary quadratic fields},
+posting to the Number Theory List, 30 December 2009,
+\href{https://listserv.nodak.edu/cgi-bin/wa.exe?A2=NMBRTHRY;6a3fad67.0912}{listserv.nodak.edu, NMBRTHRY archives}.
+\bibitem{ER} N.~D.~Elkies and N.~F.~Rogers,
+\emph{Elliptic curves $x^3+y^3=k$ of high rank},
+ANTS VI, Lecture Notes in Computer Science 3076 (2004), 184--193.
+\href{https://arxiv.org/abs/math/0403116}{arXiv:math/0403116}.
+\bibitem{GPZ} J.~Gebel, A.~Peth\H{o} and H.~G.~Zimmer,
+\emph{On Mordell's equation},
+Compositio Mathematica 110 (1998), 335--367.
+\bibitem{Gu} J.~Guillochon,
+\emph{A031507 and A031508: smallest $k$ such that $y^2=x^3+k$, respectively $y^2=x^3-k$, has rank $n$},
+28 September 2026,
+\href{https://github.com/guillochon/oeis-results/tree/main/A031507}{github.com/guillochon/oeis-results, folder A031507}.
+\bibitem{IR} K.~Ireland and M.~Rosen,
+\emph{A classical introduction to modern number theory},
+second edition, Graduate Texts in Mathematics 84, Springer, 1990.
+\bibitem{KMS} S.~Kim and M.~R.~Murty,
+\emph{From the Birch and Swinnerton-Dyer conjecture to Nagao's conjecture},
+with an appendix by A.~V.~Sutherland,
+Mathematics of Computation 92 (2023), 385--408.
+\href{https://arxiv.org/abs/2105.10805}{arXiv:2105.10805}.
+\bibitem{Me} J.-F.~Mestre,
+\emph{Formules explicites et minorations de conducteurs de vari\'et\'es alg\'ebriques},
+Compositio Mathematica 58 (1986), 209--232.
+\bibitem{OEIS} OEIS Foundation Inc.,
+\emph{The On-Line Encyclopedia of Integer Sequences},
+entries \href{https://oeis.org/A031507}{A031507}, \href{https://oeis.org/A031508}{A031508} and \href{https://oeis.org/A373795}{A373795}, consulted 31 December 2026.
+\bibitem{BSD} OpenAI,
+\emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\mathbf Q$},
+preprint, 19 December 2026, folder
+\texttt{On-\allowbreak the-\allowbreak Birch-\allowbreak and-\allowbreak Swinnerton-\allowbreak Dyer-\allowbreak Conjecture-\allowbreak for-\allowbreak elliptic-\allowbreak curves-\allowbreak over-\allowbreak Q-\allowbreak December-\allowbreak 19-\allowbreak 2026}
+of \href{https://github.com/openai/math/tree/main/preprints}{github.com/openai/math, preprints}.
+\bibitem{RH} OpenAI,
+\emph{The Riemann hypothesis for elliptic curves over $\mathbf Q$ and their symmetric powers},
+preprint, 19 December 2026, folder
+\texttt{The-\allowbreak Riemann-\allowbreak hypothesis-\allowbreak for-\allowbreak elliptic-\allowbreak curves-\allowbreak over-\allowbreak Q-\allowbreak and-\allowbreak their-\allowbreak symmetric-\allowbreak powers-\allowbreak December-\allowbreak 19-\allowbreak 2026}
+of \href{https://github.com/openai/math/tree/main/preprints}{github.com/openai/math, preprints}.
+\bibitem{PARI} The PARI Group,
+\emph{PARI/GP version 2.15.4}, Universit\'e de Bordeaux, 2023,
+\href{https://pari.math.u-bordeaux.fr}{pari.math.u-bordeaux.fr}.
+\bibitem{Pr} M.~V.~Prizmic,
+\emph{Exact ranks of record elliptic curves},
+note, 27 December 2026,
+\href{https://github.com/markprizmic1-source/oeis-conjecture-proofs}{github.com/markprizmic1-source/oeis-conjecture-proofs}.
+\bibitem{Si} J.~H.~Silverman,
+\emph{The arithmetic of elliptic curves},
+second edition, Graduate Texts in Mathematics 106, Springer, 2009.
+\bibitem{WoThesis} T.~Womack,
+\emph{Explicit descent on elliptic curves},
+PhD thesis, University of Nottingham, 2003.
+\bibitem{WoWeb} T.~Womack,
+\emph{Minimal-known positive and negative $k$ for Mordell curves of given rank},
+web page, 2002; archived copy of January 2017 at
+\href{https://web.archive.org/web/20170120143936/http://www.tom.womack.net/maths/mordellc.htm}{web.archive.org}.
+\end{thebibliography}
+\end{document}

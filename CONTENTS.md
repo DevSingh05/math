@@ -102,3 +102,4 @@
 | 96 | [How many primes tell two elliptic curves apart?](https://devsingh05.github.io/math/results/isogeny-criterion/) | Number theory / Analysis | Conditional result | Exact certificates | Related prior work |
 | 97 | [Which points acquire positive probability?](https://devsingh05.github.io/math/results/late-law-spectrum/) | Probability / Analysis | Conditional result | Lean 4 · selected steps | Related prior work |
 | 98 | [How large are the level sets in launch space?](https://devsingh05.github.io/math/results/phase-space-spectrum/) | Probability / Analysis / Geometry | Conditional result | Lean 4 · selected steps | Related prior work |
+| 99 | [Can an atom lie beyond the halting problem?](https://devsingh05.github.io/math/results/atom-characterization/) | Probability / Analysis | Proof | Lean 4 · selected steps | Related prior work |

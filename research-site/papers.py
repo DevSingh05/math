@@ -34,6 +34,7 @@ GROWTH_35142 = 'growth-35142'
 MACHINES = 'extended-machines'
 BASIS_CONTAINERS = 'container-bases'
 RANK_THREE = 'asymptotic-rank-three'
+ATOM_CLASS = 'atom-characterization'
 PHASE_SPECTRUM = 'phase-space-spectrum'
 LAW_SPECTRUM = 'late-law-spectrum'
 ISOGENY = 'isogeny-criterion'
@@ -42,8 +43,8 @@ LIFETIMES = 'newtonian-lifetimes'
 CENTRAL_VALUES = 'twisted-central-values'
 BORSUK = 'borsuk-projectors'
 PALINDROMES = 'palindromic-subsequences'
-AMSART_PAPERS = {PHASE_SPECTRUM, LAW_SPECTRUM, ISOGENY, LATE_LAW, LIFETIMES, CENTRAL_VALUES, BORSUK, PALINDROMES, RANK_THREE, BASIS_CONTAINERS, MACHINES, GROWTH_35142, GROWTH_25314, PERMUTATION_RANKS, SELMER_RANKS, SELMER_FOUR, JOINT_TWISTS, CONDUCTORS, SPIN_FAMILIES, SEL_PRESCRIPTION, SHARP_SUPPORT, JACOBI, PAIRED_SHA, JACOBI_TOWERS}
-LOCAL_TEX = {PHASE_SPECTRUM: 'Phase.tex', LAW_SPECTRUM: 'Atoms.tex', ISOGENY: 'Isogeny.tex', LATE_LAW: 'Late.tex', LIFETIMES: 'Lifetimes.tex', CENTRAL_VALUES: 'Central-Values.tex', BORSUK: 'Projectors.tex', PALINDROMES: 'Palindromes.tex', RANK_THREE: 'Rank-Three.tex', BASIS_CONTAINERS: 'Bases.tex', MACHINES: 'Machines.tex', GROWTH_35142: 'Frontier.tex', GROWTH_25314: 'Growth.tex', PERMUTATION_RANKS: 'Ranks.tex', PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
+AMSART_PAPERS = {ATOM_CLASS, PHASE_SPECTRUM, LAW_SPECTRUM, ISOGENY, LATE_LAW, LIFETIMES, CENTRAL_VALUES, BORSUK, PALINDROMES, RANK_THREE, BASIS_CONTAINERS, MACHINES, GROWTH_35142, GROWTH_25314, PERMUTATION_RANKS, SELMER_RANKS, SELMER_FOUR, JOINT_TWISTS, CONDUCTORS, SPIN_FAMILIES, SEL_PRESCRIPTION, SHARP_SUPPORT, JACOBI, PAIRED_SHA, JACOBI_TOWERS}
+LOCAL_TEX = {ATOM_CLASS: 'Criterion.tex', PHASE_SPECTRUM: 'Phase.tex', LAW_SPECTRUM: 'Atoms.tex', ISOGENY: 'Isogeny.tex', LATE_LAW: 'Late.tex', LIFETIMES: 'Lifetimes.tex', CENTRAL_VALUES: 'Central-Values.tex', BORSUK: 'Projectors.tex', PALINDROMES: 'Palindromes.tex', RANK_THREE: 'Rank-Three.tex', BASIS_CONTAINERS: 'Bases.tex', MACHINES: 'Machines.tex', GROWTH_35142: 'Frontier.tex', GROWTH_25314: 'Growth.tex', PERMUTATION_RANKS: 'Ranks.tex', PRIME: 'Prime-Digits.tex', AUTO: 'Automatic-Progressions.tex',
              STEINER: 'Steiner-Matching.tex', NIEUWLAND: 'main.tex',
              JOINT_TWISTS: 'Joint-Twists.tex',
              SELMER_FOUR: 'Selmer-Four.tex',
@@ -58,6 +59,7 @@ GLOBAL_NUMBERING = {BALLS, AUTO, PROGRESSION} | REED_MULLER_PAPERS | AMSART_PAPE
 SECTION_EQUATIONS = {PRIME, STEINER, NIEUWLAND}
 ENDPOINT = 'erdos-177'
 PAPERS = {
+    ATOM_CLASS: ('99', 'K-triviality and the atoms of derivative measures', '1 January 2027', 'Probability'),
     PHASE_SPECTRUM: ('98', 'Joint local dimensions in the phase space of late Newtonian explosions', '1 January 2027', 'Probability'),
     LAW_SPECTRUM: ('97', 'Atoms and local dimensions in the limiting law of late Newtonian explosions', '1 January 2027', 'Probability'),
     ISOGENY: ('96', 'An explicit isogeny criterion for elliptic curves over the rationals', '31 December 2026', 'Number theory'),
@@ -455,7 +457,8 @@ class Edition:
         if first_interpolation or self.slug in AMSART_PAPERS or self.slug == PROGRESSION:
             counts = (self.total, len(self.contents), len(doc.xpath('.//section[@class="statement"]')),
                       len(doc.xpath('.//div[@class="numbers"]/a')), len(self.labels), len(self.bib))
-            expected = {PHASE_SPECTRUM: (9, 17, 6, 14, 27, 12),
+            expected = {ATOM_CLASS: (8, 12, 9, 14, 30, 10),
+                        PHASE_SPECTRUM: (9, 17, 6, 14, 27, 12),
                         LAW_SPECTRUM: (10, 20, 9, 14, 30, 10),
                         ISOGENY: (20, 27, 19, 23, 57, 39),
                         LATE_LAW: (7, 13, 4, 7, 16, 6),

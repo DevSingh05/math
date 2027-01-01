@@ -1,0 +1,368 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=25mm,bottom=24mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={Atoms and local dimensions in the limiting law of late Newtonian explosions}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ML}{\operatorname{MLR}}
+\newcommand{\CC}{\mathcal C}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Atoms and local dimensions]{Atoms and local dimensions in the limiting law of late Newtonian explosions}
+\author{Dev Pratap Singh}
+\date{1 January 2027}
+\subjclass[2020]{Primary 03D32, 28A80. Secondary 70F10, 03D78}
+\keywords{Algorithmic randomness, local dimension, atoms, Kolmogorov complexity, Newtonian gravitation}
+\begin{document}
+\begin{abstract}
+Which individual values of a conserved quantity can acquire positive probability when a Newtonian explosion is required to occur arbitrarily late? We study the measures obtained from ratios of errors in approximating the mass of open sets. Among points computable in the jump of the base oracle, their possible atoms are exactly the Martin-L\"of random points for the base oracle. Every atom is K-trivial relative to the jump. We also determine a joint spectrum. In each open subinterval of $(0,1)$, points with prescribed lower and upper local dimensions $a,b$ have Hausdorff dimension $a$ and packing dimension $b$ for every $0\le a\le b\le1$, even with a randomness restriction. The joint distribution of the two dimensions under the singular continuous part dominates a positive multiple of every probability law on this triangle computable in the second jump of the base oracle. The application to Newtonian motion assumes the programmable delays in the companion paper.
+\end{abstract}
+\maketitle
+
+\section{Two questions about a limiting law}\label{intro}
+
+For six equal masses in space, retain just the launches that explode after time $t$ but still in finite time. As $t$ tends to infinity their initial states have a limiting distribution under the hypothesis of \cite{Late}. A conserved quantity that had a continuous distribution before selection now has a dense set of atoms. Which real numbers occur as atoms? And how does the probability of a small interval about a point decay with the radius?
+
+We answer these questions for an abstract class of measures. The application to gravity is conditional. The proofs about binary sequences are independent of the dynamical construction.
+
+\subsection{The measures}
+Fix an oracle $B$. Its jump $B'$ is the halting problem relative to $B$, and $B''$ is the next jump. Use fair-coin measure $\lambda$ on $\CC=\{0,1\}^{\mathbb N}$ and write $[\tau]$ for the cylinder of a finite binary word $\tau$. The binary expansion map is $\pi:\CC\to[0,1]$. A $B$-effectively open set is a union of cylinders enumerable using $B$. A point is $B$-random if it avoids the intersection of every uniformly $B$-effectively open sequence with measures at most $2^{-k}$ at level $k$. Write $\ML^B$ for these points, using the same notation on the interval. Binary expansion identifies the two notions off dyadics.
+
+A $B$-left-c.e.\ real has a $B$-computable increasing rational approximation. Fix such a real $\beta\in(0,1)$ that is $B$-random. For another $B$-left-c.e.\ real $u$ and any such approximations put
+\begin{equation}\label{ratio}
+ D_\beta u=\lim_j\frac{u-u_j}{\beta-\beta_j}.
+\end{equation}
+We use the relativized ratio theorem of Barmpalias and Lewis-Pye \cite{BLP} and Miller \cite[Theorem 2.3]{Miller}. The limit exists, is finite and independent of the approximations, and is positive precisely when $u$ is $B$-random. In particular it is additive on sums of left-c.e.\ reals, vanishes on computable constants and respects nonnegative rational scaling.
+
+For every $B$-effectively open $O$ define a finite measure by its cylinder masses
+\begin{equation}\label{meas}
+ \sigma_O[\tau]=D_\beta\lambda(O\cap[\tau]).
+\end{equation}
+Additivity gives consistency, hence existence and uniqueness. If $O_j$ is a uniformly $B$-computable increasing clopen exhaustion of $O$, these are the limits on cylinders of $\lambda|_{O\setminus O_j}/(\beta-\beta_j)$.
+
+\begin{lemma}\label{random}
+Each $\sigma_O$ gives full mass to $\ML^B$.
+\end{lemma}
+\begin{proof}
+For a test $(G_i)$ with $i\ge1$ put $u=\sum_i\lambda(O\cap G_i)\le1$. This is $B$-left-c.e. For any clopen $A\subset G_i$,
+$\sigma_O(A)\le D_\beta\lambda(O\cap G_i)$, since the difference of the arguments is the mass of an effectively open set. Exhaust $G_i$ by clopens. Summing up to any finite cutoff and using the left-c.e.\ remainder gives $\sum_i\sigma_O(G_i)\le D_\beta u<\infty$. A countable union over tests finishes the proof.
+\end{proof}
+
+Consider a nonzero finite Borel measure $\rho$ on $(0,1)$ with the following two properties.
+\begin{enumerate}
+\item For each $O$ there is a constant $c_O>0$ such that $\rho\ge c_O\pi_*\sigma_O$.
+\item If a Borel set is null for every $\pi_*\sigma_O$, it is null for $\rho$.
+\end{enumerate}
+We call these the comparison hypotheses. They hold, for instance, for a sum over the countably many $O$ of their projected measures with strictly positive summable weights chosen to make the sum finite. There is a nonzero term by taking $\pi<\beta$. By Lemma~\ref{random}, $\rho$ charges no dyadic and is concentrated on $B$-random points. We freely use its binary lift. Changing the benchmark multiplies all $\sigma_O$ by one positive constant by \eqref{ratio}.
+
+\subsection{Statements}
+Let $K^A$ be prefix-free Kolmogorov complexity for a fixed universal oracle machine, with fixed effective encodings of integers and pairs. A sequence is K-trivial relative to $A$ if $K^A(x\upharpoonright n)\le K^A(n)+O(1)$ at every length $n$. All logarithms are binary.
+
+\begin{theorem}[Atoms]\label{atoms}
+Under the comparison hypotheses,
+\begin{equation}\label{sandwich}
+ \ML^B\cap\{x:x\le_T B'\}
+ \ \subseteq\ \{x:\rho\{x\}>0\}
+ \ \subseteq\ \ML^B\cap\{x:x\text{ is K-trivial relative to }B'\}.
+\end{equation}
+In fact for every $x$ on the left there is one $B$-effectively open $O$ with $\sigma_O$ a positive multiple of the point mass at the binary expansion of $x$.
+\end{theorem}
+
+This is a characterization among $B'$-computable points. It does not give a decision procedure. It does not identify the entire atom set. The lower inclusion goes beyond the one-sided examples in \cite{Late}. For instance, take the even digits of $\beta$. They form a $B$-random point by van Lambalgen's theorem \cite{VL}. They cannot, together with $B$, compute $B'$, since then the odd digits would be computable from them and $B$, contradicting relative randomness of the odd digits. A random left-c.e.\ real relative to $B$ computes $B'$ together with $B$, by the halting probability characterization \cite{CHKW,KS}. Reflection gives the same conclusion for a right-c.e.\ random real.
+
+For a point of the support let $L_\rho(x)$ be the pair consisting of the lower and upper limits, as $r\downarrow0$, of
+\[
+ \frac{\log\rho((x-r,x+r))}{\log r}.
+\]
+Use the triangle $\Delta=\{(a,b):0\le a\le b\le1\}$. The map is Borel, as one may take dyadic radii. Its values belong to $\Delta$ almost everywhere by the estimates below. Set it equal to $(0,0)$ off the support or outside this range when taking a pushforward. Level sets below use actual limits on the support. Write $\rho_{\mathrm{sc}}$ for the singular continuous part.
+
+\begin{theorem}[Local dimensions]\label{spectrum}
+Let $J\subset(0,1)$ be any nonempty open interval and assume the comparison hypotheses.
+\begin{enumerate}
+\item For every $B''$-computable Borel probability $P$ on $\Delta$ there is $c>0$ such that
+\begin{equation}\label{law}
+ (L_\rho)_*(\rho_{\mathrm{sc}}|_J)\ge cP.
+\end{equation}
+One may take $c=c_J2^{-K^{B''}(P)}$ using the description convention in Section~\ref{simulation}.
+\item For \emph{every} real pair $(a,b)\in\Delta$, the set in $J$ where $L_\rho(x)=(a,b)$ has Hausdorff dimension $a$ and packing dimension $b$. Both equalities persist if one also requires $x\in\ML^B$ and
+\begin{equation}\label{simultaneous}
+ \liminf_n \frac{K^{B'}(x\upharpoonright n)}n=a,\qquad
+ \limsup_n \frac{K^{B'}(x\upharpoonright n)}n=b .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+For instance, in every such interval the pair $(0,1)$ occurs on a set of positive singular continuous mass. The same distribution of pairs also dominates a positive multiple of planar area on the whole triangle. No positive constant independent of the target could work for every point mass.
+
+Barral \cite[Theorem 1.3 and equation (1.6)]{Barral} already gives the unrestricted joint dimensions in a constructed measure, taking the spectrum equal to the identity on $[0,1]$. The point here is that the specified measure class has these level sets even within the random points, as well as the distributional conclusion \eqref{law}. The latter distinguishes measuring the size of a level set geometrically from giving it mass.
+
+\subsection{Application to gravity}
+In \cite{Late} take $n\ge6$ computable positive masses summing to one, in dimension two or three, with gravitational constant one. Use independent standard normal coordinates for positions and velocities. Let $T$ be the first singular time, possibly infinite. Let $\nu$ denote the weak limit of the initial law conditioned on $t<T<\infty$. For the centered energy $H_c$ and centered angular momentum $J_c$, take
+\[
+ X=(H_c|J_c|^2-z_0)/z_1
+\]
+with the fixed rational normalization of the delay hypothesis there. Under that hypothesis the restriction of $X_*\nu$ to $(0,1)$ satisfies both comparisons by \cite[Lemma 3 and Theorem 4]{Late} with $B$ the ordinary halting problem. Thus $B'$ and $B''$ in our results are respectively the second and third jumps of the empty oracle. We use the programmable delays drawn from \cite[Proposition 14.1 and Section 15.3]{IV} through the stated hypothesis of \cite{Late}. Randomness of the single finite-lifetime probability alone does not supply this comparison.
+
+\section{Allocating disjoint clopen sets}\label{realization}
+
+\begin{proposition}[One point]\label{point}
+For every $B$-random $x\le_T B'$ in binary space, there is a $B$-effectively open $O$ with $\sigma_O=c\delta_x$ for some $c>0$.
+\end{proposition}
+\begin{proof}
+Choose a $B$-computable increasing sequence of dyadics $\beta_j\uparrow\beta$ with $\beta_0=0$, and set $d_j=\beta_{j+1}-\beta_j$. Let $x_j$ be $B$-computable guesses converging prefix by prefix to $x$. To get them simulate a $B'$ computation of the bits for $j$ steps using the finite-stage approximation to $B'$, filling unknown bits by zeros. Each fixed computation eventually sees its correct finite answers.
+
+For each $k\ge0$ run a separate construction with $c=2^{-k-1}$. Before stage $j$ let $U_j$ be the union of the clopens already allocated. Take the longest prefix of $x_j$ of length at most $j$ whose cylinder $I$ satisfies
+\begin{equation}\label{eligible}
+ \lambda(I)\ge 2cd_j,\qquad \lambda(I\cap U_j)\le\lambda(I)/2 .
+\end{equation}
+The empty prefix qualifies since the whole budget $c\beta$ is less than $1/2$. Inside $I\setminus U_j$ take a clopen $V_j$ of measure exactly $cd_j$. Resolve the available clopen into cylinders at a common depth, refine by the denominator exponent of the dyadic request and take the required number of words in lexicographic order. Put $U_{j+1}=U_j\cup V_j$ and $O_k=\bigcup_j V_j$. Zero requests give the empty set.
+
+Let $G_k$ be the union of all cylinders where the second inequality in \eqref{eligible} ever fails. This open set is uniformly enumerable in $B$. Its inclusion-maximal witnessing cylinders are disjoint, and their union is $G_k$. Each is more than half occupied in $O_k$, so
+\[
+ \lambda(G_k)\le 2\lambda(O_k)=2c\beta\le2^{-k}.
+\]
+This estimate does not require an effective enumeration of the maximal cylinders.
+
+Choose $k$ with $x\notin G_k$. Every fixed prefix of $x$ eventually qualifies at every stage, since the guesses stabilize on it and $d_j\to0$. Hence all sufficiently late $V_j$ lie in its cylinder $I$. For every sufficiently large $s$,
+\[
+ \lambda((O_k\setminus U_s)\cap I)=c(\beta-\beta_s).
+\]
+The ratio is exactly $c$, including at the empty prefix. Continuity from above gives the full mass $c$ at $x$. The first comparison now proves the lower inclusion of Theorem~\ref{atoms}.
+\end{proof}
+
+\subsection{A distribution in place of a point}
+
+We will use a simple observation twice. Suppose oracular finite-stage simulations give guesses $v_{m,j}$ for vertices $v_m$ in a compact metric space, with each fixed coordinate eventually correct, and $\operatorname{dist}(v_m,y)\le2^{-m}$. At stage $j$ take the longest available initial segment through $m\le j$ satisfying all pairwise distance bounds $2^{-i}+2^{-l}$ at positions $i,l$. Use the last guess, with a fixed fallback for an empty segment. Equivalently start at index zero with a fixed dummy vertex within distance one of every possible target. Fill missing suffix entries by repeating the last available vertex. Every fixed initial segment eventually qualifies. Once coordinate $i$ has stabilized and is included, the distance to $y$ is at most $3\cdot 2^{-i}$. Thus the outputs converge to $y$. We use this observation for rational vertices with decidable comparisons.
+
+\begin{proposition}\label{ac}
+For every $B'$-computable probability $P$ on binary space,
+\[
+ P\ll\rho\quad\Longleftrightarrow\quad P(\ML^B)=1 .
+\]
+Here $\rho$ denotes its binary lift.
+\end{proposition}
+
+\begin{proof}
+Necessity follows from Lemma~\ref{random} and the second comparison. For sufficiency approximate each cylinder probability by a convergent $B$-computable array of rational guesses. Indeed use the preceding observation on successive precision requests to the $B'$ program, simulating the jump by finite stages. At stage $j$ obtain a probability vector on length-$j$ words by successive conditional splits. At each parent divide the estimated mass of its zero child by the estimated parent mass, clip to $[0,1]$ and round to a dyadic within $2^{-j}$. Split equally if the denominator is nonpositive. These vectors $P_j$ converge on each fixed cylinder by induction. At a zero-mass parent use the bound on each child by its parent.
+
+Repeat \eqref{eligible} for all length-$j$ words using the same $U_j$ throughout the stage and the same total threshold $2cd_j$. Allocate disjoint pieces of masses $cd_jP_j[\tau]$ in their selected cylinders, avoiding $U_j$ and earlier allocations in the stage. Each selected cylinder has at least the entire stage budget free at the start, so no allocation fails. The same bad-set proof applies.
+
+If a cylinder $I$ meets $G_k^c$, it eventually qualifies for every word extending its defining prefix. The portion of the stage in $I$ is then at least $cd_jP_j(I)$. Summing the tail and using convergence on $I$ gives $\sigma_{O_k}(I)\ge cP(I)$. Consequently $\sigma_{O_k}\ge cP|_{G_k^c}$ on every cylinder and hence on Borel sets by finite additivity on clopens and regularity. The sets $G_k^c$ cover the random points. The first comparison proves $P\ll\rho$.
+\end{proof}
+
+\section{A code made from moving intervals}\label{code}
+
+We prove the other inclusion of Theorem~\ref{atoms}. A bound on the number of heavy words at any one length would be insufficient, since their list need not be computable in $B'$. We instead pay for descriptions of heavy words at all lengths at once, using a single integral test.
+
+\begin{proposition}[Heavy cylinders]\label{heavy}
+Let $\sigma_O\ne0$ and let $\mu$ be its normalization to a probability. Use a fixed effective pairing of integers. For every word $\tau$ of length $n$ and $k\ge1$,
+\begin{equation}\label{heavycode}
+ \mu[\tau]>2^{-k}\quad\Longrightarrow\quad
+ K^{B'}(\tau)\le k+K^{B'}(n,k)+O(1),
+\end{equation}
+with one constant for this $O$.
+\end{proposition}
+
+\begin{proof}
+Put $\alpha=\lambda(O)$. Since $D_\beta\alpha>0$, $\alpha$ is $B$-random and $B\oplus\alpha$ has the degree of $B'$ by \cite{CHKW,KS}. Let $O_i$ be a uniformly $B$-computable increasing clopen exhaustion starting with $O_0=\varnothing$. Put
+\[
+ r_i=\lambda(O_i),\qquad
+ d_i(\tau)=\lambda([\tau]\cap(O_{i+1}\setminus O_i)).
+\]
+The sum of the $d_i(\tau)$ over words of length $n$ is $r_{i+1}-r_i$. Taking ratios in \eqref{ratio} gives
+\begin{equation}\label{relative}
+ \lim_s\frac{\sum_{i\ge s}d_i(\tau)}{\alpha-r_s}=\mu[\tau].
+\end{equation}
+
+Use a universal prefix-free oracle machine with outputs $(n,k)$. For each program $p$ enumerate its finite halting computations with oracle $B\oplus z$ as $z$ varies. Partition their domain into disjoint binary cylinders on each of which the output is fixed. This is effective in $B$ by subtracting the earlier cylinders for the same $p$ from each newly discovered one. Write $J$ for the corresponding dyadic interval. Ignore outputs with $k=0$.
+
+For a record $(p,J,n,k)$ scan the increments $[r_i,r_{i+1}]$ contained in the interior of $J$, in order from the beginning, even for a late discovery of the record. For each word $\tau$ of length $n$ start an endpoint $b_\tau$ at the left end of $J$. At each selected increment put
+\[
+ u=\max(b_\tau,r_i),\qquad
+ W=(u,u+2^k d_i(\tau)),\qquad b_\tau\gets u+2^k d_i(\tau).
+\]
+Retain every interval occurrence, allowing it to extend outside $J$. This uses the moving-endpoint idea in \cite[Lemma 1.1]{Miller}.
+
+Let $H$ be the sum of the indicators of these intervals with weight $2^{-|p|-k}$ per occurrence. It is lower semicomputable in $B$. For a fixed record, the lengths summed over all words and increments are at most $2^k|J|$. Indeed the selected increments have disjoint interiors. Thus
+\begin{equation}\label{integral}
+ \int_{\R} H \le \sum_{p,J}2^{-|p|}|J|
+ \le \int_0^1\sum_{p\text{ halting at } B\oplus z}2^{-|p|}\,dz\le1 .
+\end{equation}
+The last inequality is pointwise Kraft. Hence $H(\alpha)<\infty$ by the tests $H>2^m$.
+
+Take a program for $(n,k)$ at the true oracle and a word satisfying the strict inequality in \eqref{heavycode}. The record containing $\alpha$ includes every sufficiently late increment. By \eqref{relative} choose $s$ after that point with
+$\sum_{i\ge s} d_i(\tau)>2^{-k}(\alpha-r_s)$.
+After scanning through index $t\ge s$, the endpoint is at least
+\[
+ r_s+2^k\sum_{i=s}^t d_i(\tau).
+\]
+It eventually exceeds $\alpha$. At the first crossing in the entire scan, the open interval contains $\alpha$ strictly, since all endpoints are rational and every $r_i<\alpha$.
+
+With oracle $B\oplus\alpha$ enumerate all interval occurrences containing $\alpha$. For each, request a description of the associated word of length $|p|+k+c$. For one fixed nonnegative integer $c$, the total request weight $2^{-c}H(\alpha)$ is at most one. This choice is nonuniform. The relativized Kraft--Chaitin theorem \cite{Chaitin} assigns a prefix-free machine to these requests. Taking a shortest $p$ at the true oracle and replacing that oracle by its Turing equivalent $B'$ proves \eqref{heavycode}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{atoms}]
+By the second comparison, any atom is an atom of some $\pi_*\sigma_O$. It is nondyadic and $B$-random by Lemma~\ref{random}. Choose $k$ with $2^{-k}$ below its mass in the normalized measure. Apply \eqref{heavycode} to every prefix with this fixed $k$. Since $K^{B'}(n,k)\le K^{B'}(n)+O_k(1)$, we get K-triviality relative to $B'$.
+\end{proof}
+
+\begin{corollary}[Information at ordinary points]\label{information}
+For $\rho$-almost every $x$, writing $I_n(x)$ for the half-open dyadic cell of length $2^{-n}$ containing $x$,
+\[
+ K^{B'}(x\upharpoonright n)=-\log\rho(I_n(x))+O_x(\log(n+2)).
+\]
+In particular the lower and upper complexity rates agree with the two local dimensions almost everywhere.
+\end{corollary}
+
+\begin{proof}
+First take $\mu$ as in Proposition~\ref{heavy}. For $l=-\log\mu[\tau]\le n$ use $k=\lfloor l\rfloor+1$. Once $n$ is known, $k$ costs at most $\lceil\log(n+2)\rceil$ extra bits. If $l>n$, encode the word literally after $n$. These give the upper estimate with $\mu$ in place of $\rho$. By the first comparison $\rho\ge c\pi_*\mu$, and at $\mu$-almost every point $\rho(I_n)\le(n+1)^2\mu(I_n)$ eventually. Indeed the exceptional cells at depth $n$ have total $\mu$-mass at most $\rho((0,1))/(n+1)^2$. Apply Borel--Cantelli. The second comparison transfers the resulting upper estimate to $\rho$-almost every point, using the countable union of these good sets.
+
+Conversely, for any finite measure and any fixed oracle, the mass where some prefix has complexity less than the negative logarithm of its cell mass minus $t$ is at most $2^{-t}$. Sum over the offending cells and use Kraft on shortest descriptions of the words. This proves the lower estimate. The ball comparison in Lemma~\ref{balls} below with all three measures equal to $\rho$ proves the final assertion.
+\end{proof}
+
+\section{How to prescribe a distribution of exponents}\label{simulation}
+
+The following elementary comparison will be used both for a full distribution and for a single choice of its parameters. Write $B_r(x)=(x-r,x+r)$, restricting all measures to the interval when needed.
+
+\begin{lemma}[Two comparison measures]\label{balls}
+Let $\rho,\zeta,\xi$ be finite measures on $(0,1)$ with $\rho\ge c\zeta$ for some $c>0$. Then for $\xi$-almost every $x$, eventually in $n$,
+\begin{equation}\label{ballsineq}
+ c\zeta(I_n(x))\le \rho(B_{2^{-n}}(x))\le (n+1)^2\xi(I_n(x)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The ball contains the half-open cell and is contained in that cell and its two neighbors. Each cell contributes to at most three such enlargements. Thus the cells failing the upper inequality for the enlarged mass have combined $\xi$-mass at most $3\rho((0,1))/(n+1)^2$. Sum over $n$.
+\end{proof}
+
+Taking all three measures equal, this proves equality of the dyadic information rates and local dimensions almost everywhere by squeezing between consecutive dyadic radii. These dimensions lie in $\Delta$ almost everywhere, since cells of mass less than $2^{-n(1+\epsilon)}$ have combined mass at most $2^{-n\epsilon}$ for every $\epsilon>0$.
+
+\subsection{A sampler with an extra jump}
+A computable probability on the compact triangle is given by a program computing integrals of rational piecewise affine functions to requested precision. This is equivalent to the usual weak representation by uniform approximation. We use $K^{B''}(P)$ for the shortest prefix-free program, relative to $B''$, outputting an index for such a name in a fixed enumeration of oracle algorithms. Validity of a name is not required to be decidable.
+
+We need a $B'$ procedure that from a fair control stream $C$ produces rational pairs in $\Delta$ tending almost surely to a pair of law $P$. No rate of convergence is required. We first use $B''$ to produce fast approximations. Triangulate $\Delta$ at mesh $2^{-i}$ and let $\phi_{i,v}$ be the piecewise affine hat at vertex $v$, equal to one there and zero at the other vertices. They form a partition of unity and vanish outside sup-distance $2^{-i}$ of the corresponding vertex. Give finite words of vertices the probabilities
+\begin{equation}\label{hats}
+ \Pr(V_1=v_1,\ldots,V_j=v_j)=
+ \int_\Delta\prod_{i=1}^j\phi_{i,v_i}(y)\,dP(y).
+\end{equation}
+The probabilities are consistent and computable in $B''$, using effective piecewise affine approximation of the product. At a positive-mass prefix divide by its probability to sample the next vertex with a fresh fair uniform. A computable partition of the control digits supplies the uniforms. Strict comparisons with cumulative probabilities finish almost surely, even if the target has atoms.
+
+Equivalently draw $y$ with law $P$ and then independently round at each level using the hats at $y$. This proves that the vertex limit has law $P$ and the error at level $i$ is at most $2^{-i}$ almost surely. Simulate the $B''$ program for $j$ steps at stage $j$ with finite-stage $B'$ guesses for the halting set $B''$. For each fixed control tape on which all true computations terminate, each fixed output is eventually correct. Use the longest consistent initial segment rule from Section~\ref{realization}. This proves the required convergence with only $B'$.
+
+One procedure covers every $P$. Using $B''$, dovetail the universal machine on all finite prefixes of the control tape until a halting prefix gives the index of a name. Prefix freeness ensures uniqueness. Use exactly the remaining fair digits for sampling. Include a separate branch for the decoder of Section~\ref{levels}. A single leading bit suffices to distinguish the two branches. Simulate this whole procedure by the same finite-stage rule, with default $(0,0)$ when necessary. Clamp invalid outputs into $\Delta$ by coordinate clipping and sorting. No correctness is needed on invalid names. For a shortest valid program the control event has probability $2^{-1-K^{B''}(P)}$.
+
+\subsection{Reading three streams}
+The oracle $B\oplus\beta$ computes $B'$. This lets a rule with only $B$ run longer and longer finite parts of the preceding procedure as it learns more digits of $\beta$.
+
+Read binary sequences by assigning each successive position one of three roles, decided from earlier digits using $B$. The roles are control, frozen and free. A useful equivalent experiment supplies three independent input tapes $C,F,U$ and writes the next unused digit from the tape named by the rule. For any output prefix $\tau$ its preimage is the product of the three prescribed prefix cylinders, of total length $|\tau|$ in digits. The output is therefore fair. Require infinitely many positions of each role, guaranteed by the schedule below.
+
+Let $O$ be the event that the real formed from the frozen digits is below $\beta$. It is $B$-effectively open, since $\beta$ is left-c.e.\ in $B$ and every finite part of the frozen tape is recoverable. Write $\eta$ for the frozen subword of $\tau$, $u(\tau)$ for the number of its other digits, and $I_\eta$ for the binary interval for $\eta$. Then
+\begin{equation}\label{frozen}
+ \lambda(O\cap[\tau])=2^{-u(\tau)}|I_\eta\cap[0,\beta)|.
+\end{equation}
+If $\eta$ is a prefix of $\beta$ the derivative is $2^{-u(\tau)}$, since the overlap length is $\beta$ minus a rational. Otherwise it is zero. Thus $\sigma_O$ is exactly the probability law obtained by fixing $F$ to the digits of $\beta$ and leaving $C,U$ fair and independent. Equation~\eqref{frozen} proves this without conditioning on a null event.
+
+\subsection{The schedule}
+Use blocks $(N_j,N_{j+1}]$ with $N_j=2^{j^2}$. The first two positions may be free. For $j\ge1$ give the first three positions in the block the roles control, frozen and free, in that order. For the block target, simulate the sequential $B'$ approximation procedure from its start on the available control digits, using $B$ and the available frozen digits in place of $\beta$. Run at most $j$ steps, counting the reduction's own steps and stopping before an unavailable digit is needed. Take the last completed pair, with the same default as above. At the true frozen tape, each fixed finite amount of computation with the actual control stream is eventually available. Thus on the valid branch the completed pairs converge almost surely to the required pair $(a,b)$.
+
+Let $\theta_j$ be the first coordinate at even $j$ and the second at odd $j$. On the remaining positions $i=1,2,\ldots$ within that block, write a free digit when
+\[
+ \lfloor i\theta_j\rfloor-\lfloor(i-1)\theta_j\rfloor=1
+\]
+and a frozen digit otherwise. The rule never uses past free digits to make a decision. With $u_n$ the number of nonfrozen positions through $n$, in every block
+\[
+ |u_n-u_{N_j}-(n-N_j)\theta_j|\le2,\qquad N_j\le n\le N_{j+1}.
+\]
+Indeed after the first three positions the count added is $2+\lfloor(n-N_j-3)\theta_j\rfloor$. At block ends the densities differ from $\theta_j$ by $o(1)$ because $N_j/N_{j+1}\to0$. At intermediate positions the density is a convex combination of the preceding endpoint density and the current target up to $O(1/n)$. Thus
+\begin{equation}\label{frequencies}
+ \liminf_n u_n/n=a,\qquad \limsup_n u_n/n=b .
+\end{equation}
+
+\subsection{The distributional conclusion}
+For localization, first fix a word $w$ whose closed dyadic interval lies inside $J$. Use the open event requiring this prefix and the rule above on the subsequent tape. This multiplies the derivative mass by $2^{-|w|}$ and prepends $w$ to the previous distribution. Write $\zeta$ for its normalized projection. It is nonatomic because infinitely many fair free digits remain. It is singular since the set where the recovered frozen digits equal $\beta$ has fair measure zero. The first comparison gives $\rho\ge c\zeta$ for a constant independent of the requested law, since the schedule is fixed. On a null carrier for $\zeta$ remove the countably many atoms of $\rho$. The remaining restriction sees only its singular continuous part, so $\rho_{\mathrm{sc}}|_J\ge c\zeta$ as well.
+
+For $\zeta$-almost every point from the valid branch, the negative logarithm of its depth-$n$ cell mass is $u_{n-|w|}$ by \eqref{frozen}. Lemma~\ref{balls} with $\xi=\zeta$ gives $L_\rho=(a,b)$ there by \eqref{frequencies}. The control event for a shortest program has the probability computed above and its conditional target has law $P$. This proves \eqref{law} with $c_J=c/2$.
+
+\section{One prescribed pair, without a computability assumption}\label{levels}
+
+Fix any $(a,b)\in\Delta$. A control tape coding that pair might have probability zero, so the preceding almost-sure argument cannot simply be specialized to that tape.
+
+\subsection{Choosing a random control}
+There is a positive effectively closed class relative to $B'$ consisting entirely of $B'$-random sequences, by taking the complement of one level of a universal test. Its extendible nodes are decidable by $B''$, since emptiness above any word is semidecidable in $B'$ by compactness. There are two incomparable extendible descendants of each extendible node. Otherwise the sole path above it could be computed in $B'$ by eliminating empty subtrees.
+
+Use $B''$ to find two such descendants at each step in a fixed order. Encode a binary name of $(a,b)$ by the successive choices down this tree, interleaving the digits of the coordinates. Use all ones to name one. The resulting random tape and $B''$ suffice to reconstruct the choices and output rational approximations with sup error at most $2^{-i}$ at level $i$. Prepend the branch bit reserved for this decoder. A fixed prefix preserves randomness by pulling back tests and shifting their indices. Call the resulting control $C$. As before, the bounded simulations converge to $(a,b)$ with $F=\beta$.
+
+\subsection{The law on one fiber}
+Keep this $C$ fixed and use just the fair free tape $U$. Denote the projected probability after prepending $w$ by $\xi_C$. The roles are now deterministic. Let $f_n,h_n$ count the free and control positions in the first $n-|w|$ routed digits. The number of controls is $O(\log(n+2))$. On this fiber, for $n\ge |w|$,
+\begin{equation}\label{fiber}
+ \xi_C(I_n)=2^{-f_n},\qquad \zeta(I_n)=2^{-f_n-h_n}
+\end{equation}
+almost surely, where $I_n$ denotes the point's own cell. The law $\xi_C$ is nonatomic because of the mandatory free positions. Since $h_n=o(n)$, the lower and upper limits of $f_n/n$ are $a,b$.
+
+Almost every free tape is random relative to $B\oplus\beta\oplus C$. As $C$ is random relative to $B\oplus\beta$, van Lambalgen's theorem \cite{VL} gives joint $B$-randomness of the three tapes. The fair-output calculation shows that the routing map preserves this randomness by pulling back tests. Thus $\xi_C$ gives full mass to $\ML^B$.
+
+Apply Lemma~\ref{balls} with $\xi=\xi_C$ and the original $\zeta$. By \eqref{fiber} the ball mass is eventually between $c2^{-f_n-h_n}$ and $(n+1)^2 2^{-f_n}$ almost surely. This proves $L_\rho(x)=(a,b)$ for $\xi_C$-almost all $x$. No absolute continuity of $\xi_C$ with respect to $\rho$ was used.
+
+Also for $\xi_C$-almost every $x$ we have \eqref{simultaneous}. Indeed $B'$ computes the frozen tape. A description of $n$, the control prefix and the $f_n$ free digits suffices to reconstruct the word. The control count is known from $n$, and the decoder can then compute the roles before reading the free digits. This gives the upper bound $f_n+O(\log(n+2))$. The lower bound $f_n-O_x(1)$ almost surely follows from Kraft applied to $\xi_C$ as in Corollary~\ref{information}.
+
+\subsection{Sharp dimensions}
+Any set of full $\xi_C$-measure has Hausdorff dimension at least $a$. For each $0<s<a$ every sufficiently fine dyadic cell has mass at most $2^{-sn}$, and an interval of comparable length meets at most three such cells. The bound for $a=0$ follows from nonemptiness. The packing dimension is at least $b$. In any countable cover of the full-measure set, some member has positive outer $\xi_C$-measure. At depth $n$ this requires at least a constant times $2^{f_n}$ cells, so that member has upper box dimension at least $b$. Use the countable-cover characterization of packing dimension \cite{Tricot}. This argument still works after removing all atoms of $\rho$.
+
+For the upper bounds, points with lower local dimension $a$ have ball mass at least $2^{-n(a+\epsilon)}$ at infinitely many dyadic scales. The enlarged cells used in Lemma~\ref{balls} cover such points at each qualifying scale with at most $3\rho((0,1))2^{n(a+\epsilon)}$ cells. Summing the covering costs for any power greater than $a+\epsilon$ bounds Hausdorff dimension. For upper local dimension $b$, the corresponding bound with $b+\epsilon$ holds eventually at all scales. Partition by the starting scale and apply the same countable-cover characterization to get the packing bound. Let $\epsilon$ decrease to zero. This completes the proof of Theorem~\ref{spectrum}.
+
+\section{Returning to phase space}\label{phase}
+
+Let $D=2nd$ and $S(a,b)=(D-1+a,D-1+b)$. Use $L_\nu$ for the two local dimensions with Euclidean balls in the full launch space and $\nu_{\mathrm{sc}}$ for the nonatomic part singular to phase volume.
+
+\begin{corollary}[A phase-space distribution]\label{lift}
+In the Newtonian setting of Section~\ref{intro}, under the same delay hypothesis, for every $J$ and $P$ of Theorem~\ref{spectrum} there is $c>0$ with
+\[
+ (L_\nu)_*(\nu_{\mathrm{sc}}|_{X^{-1}(J)})\ge c\,S_*P.
+\]
+\end{corollary}
+
+\begin{proof}
+We need a comparison before projection. Take the localized routing event $O$ for $J$ and write $\zeta$ for the normalized scalar law as before. Use the actual increasing closed exhaustion $K_i$ in the delay program for $O$ from \cite[Section 3]{Late}, and its compact set $L$ of initially collision-free launches. Recall its two properties. The first index $e$ with input in $K_e$ commands a lifetime at least $be$ but finite for finite $e$ on the selected launches, with $b>0$. The launch probability of these selections over any Borel subset of finite-index inputs is bounded below by a fixed positive multiple of its fair measure. The same $L$ works for all such subsets.
+
+Let $E_j=O\setminus K_{j^2}$ with dyadic expansions removed and put $p_j=\Pr(j<T<\infty)$. The measures $\zeta_j=\pi_*(\lambda|_{E_j})/p_j$ converge weakly to a positive multiple of $\zeta$ by \cite[Lemma 3]{Late}, taking the benchmark to be the finite-lifetime probability. Put $\nu_j$ for the corresponding conditional launch law, and restrict it to $L\cap X^{-1}(\pi(E_j))$ to get $\theta_j$. The image is Borel by the inverse digit map off dyadics. Since $bj^2>j$ eventually, the delay comparison gives $X_*\theta_j\ge c_0\zeta_j$ for all large $j$ with $c_0>0$. Along a subsequence $\theta_j$ converges weakly to $\theta\le\nu$, and $X_*\theta\ge c_1\zeta$ for some $c_1>0$ by continuity on $L$.
+
+The critical set is $\nu$-null by \cite[proof of Theorem 4]{Late}. On a relatively compact regular coordinate neighborhood with coordinates $(X,y)$ and bounded Jacobian for the inverse chart, the original Gaussian density is bounded by a constant $M$. Off the dyadics $d\zeta_j=\mathbf{1}_{\pi(E_j)}\,dx/p_j$. Dropping the lifetime and compact restrictions gives, in this chart,
+\[
+ \theta_j\le M\,\zeta_j\otimes dy .
+\]
+Here the factor $1/p_j$ is already in $\zeta_j$. Test against nonnegative continuous functions compactly supported in the chart, integrating in $y$ first. Thus $\theta$ is locally absolutely continuous with respect to $\zeta\otimes dy$. Such charts cover the regular part countably, and $X_*\theta\ll\zeta$. Since $\zeta$ is nonatomic and carried by a Lebesgue-null set, $\theta$ is nonatomic and carried by a phase-null set. In particular $\theta\le\nu_{\mathrm{sc}}$.
+
+For finite Borel measures $\xi\ll m$ in Euclidean space, differentiation by balls gives a positive finite limit of $\xi(B_r)/m(B_r)$ at $\xi$-almost every center. This follows from the differentiation theorem applied to the Radon--Nikodym derivative. The two local dimensions therefore agree there. Apply this first to $\theta\ll\nu$ and then to $\theta$ and the chart product on smaller neighborhoods. The coordinate maps are locally bi-Lipschitz. Comparing balls with product boxes adds exactly $D-1$ to both scalar dimensions. Hence
+\[
+ L_\nu=S\circ L_\zeta\circ X\qquad\theta\text{-almost everywhere}.
+\]
+By Lemma~\ref{balls} with all measures equal to $\zeta$, the frequencies also give $L_\zeta$ almost surely. Now use $X_*\theta\ge c_1\zeta$ and the sampling conclusion for $\zeta$ in Section~\ref{simulation}. This proves the assertion. The argument concerns the distribution of local dimensions. It does not compute the size of every phase-space level set.
+\end{proof}
+
+\section{Verification and limits}\label{open}
+The accompanying Lean development checks the disjoint allocation from dyadic data, the test bounds and the concentration implication in Proposition~\ref{point}. In particular it constructs the clopens without using the target limit. It also checks exclusion of atoms from test intersections given the ratio estimates, the moving-interval and weighted Kraft estimates, the consistent simulation limit, the deterministic block frequency bounds and the ball comparison with a separate fiber law. The proof of effectiveness, the randomness and coding theorems, the probabilistic routing, the dimension arguments and the application to gravity are on paper. The formal statements do not assume or verify a gravitational orbit construction.
+
+
+The atom criterion in Theorem~\ref{atoms} characterizes the atoms among $B'$-computable points, including examples with neither one-sided approximation in $B$. Whether all atoms are computable in $B'$, or whether randomness in $B$ together with K-triviality in $B'$ suffices for membership, remains open here. Our use of the jump in coding heavy words does not give a computable rate of convergence of the error ratios.
+
+\begin{thebibliography}{99}
+\bibitem{BLP} G.~Barmpalias and A.~Lewis-Pye, \href{https://doi.org/10.1016/j.jcss.2017.06.002}{Differences of halting probabilities}, J. Comput. System Sci. \textbf{89} (2017), 349--360.
+\bibitem{Barral} J.~Barral, \href{https://doi.org/10.24033/asens.2274}{Inverse problems in multifractal analysis of measures}, Ann. Sci. \'Ec. Norm. Sup\'er. \textbf{48} (2015), 1457--1510.
+\bibitem{CHKW} C.~S. Calude, P.~H. Hertling, B.~Khoussainov and Y.~Wang, \href{https://doi.org/10.1016/S0304-3975(99)00159-0}{Recursively enumerable reals and Chaitin $\Omega$ numbers}, Theoret. Comput. Sci. \textbf{255} (2001), 125--149.
+\bibitem{Chaitin} G.~J. Chaitin, \href{https://doi.org/10.1145/321892.321894}{A theory of program size formally identical to information theory}, J. ACM \textbf{22} (1975), 329--340.
+\bibitem{KS} A.~Ku\v{c}era and T.~A. Slaman, \href{https://doi.org/10.1137/S0097539799357441}{Randomness and recursive enumerability}, SIAM J. Comput. \textbf{31} (2001), 199--211.
+\bibitem{Miller} J.~S. Miller, \href{https://doi.org/10.1007/978-3-319-50062-1_39}{On work of Barmpalias and Lewis-Pye: a derivation on the d.c.e. reals}, in \emph{Computability and Complexity}, Lecture Notes in Computer Science \textbf{10010} (2017), 644--659.
+\bibitem{IV} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/paper.pdf}{Universal computation and algorithmic randomness in Newtonian gravity}, Paper IV, 29 December 2026, released 31 December 2026.
+\bibitem{Late} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/7df760d82caa803cf6cbaf393366b594483caec6/late-newtonian-explosions/Late.pdf}{The limiting law of Newtonian launches that explode arbitrarily late}, preprint, 1 January 2027.
+\bibitem{Tricot} C.~Tricot, \href{https://doi.org/10.1017/S0305004100059119}{Two definitions of fractional dimension}, Math. Proc. Cambridge Philos. Soc. \textbf{91} (1982), 57--74.
+\bibitem{VL} M.~van Lambalgen, \href{https://doi.org/10.2307/2274480}{The axiomatization of randomness}, J. Symbolic Logic \textbf{55} (1990), 1143--1167.
+\end{thebibliography}
+\end{document}

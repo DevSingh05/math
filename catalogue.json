@@ -4069,7 +4069,7 @@
       "Analysis"
     ],
     "origin": "Paper",
-    "teaser": "Can one moving view work for every way the poles cross the equator? Six boundary cases decide the test for a triangular opening.",
+    "teaser": "Which triangular targets fit every opening formed by two crossing diagonals? After normalization, two placements decide.",
     "related": [
       "tetrahedron-nieuwland"
     ],
@@ -4078,6 +4078,20 @@
     "supplements": 1,
     "credit": "",
     "evidence": [
+      "v22 retains the uniform excess of 1e-24. The normalized opening is the convex hull of (0,0), (1,0), (X,−r) and (X,1−r). Folding puts X and r between 0 and 1/2.",
+      "For a target with vertices (0,0), (b,0) and (c,A), assume 0 ≤ c ≤ b ≤ 1 and A ≥ 0. A translation exists for each folded opening exactly when the target fits at both (X,r) = (1/2,1/2) and (0,1/2). Each placement may use a different translation.",
+      "The two necessary and sufficient inequalities are A + b − 1 ≤ c and 2(A + b − 1) ≤ b − c. The adaptive tests project the moving copy along the pole line and use the host quadrilateral. A successful test gives a passage number strictly above 697/692.",
+      "For fixed views, translating the five moving points into a convex host is equivalent to translating each of the ten triples separately. The translations for the triples may differ.",
+      "In one explicit pentagonal opening, the best scale for the specified views is 2067/1915. Removing any one of the five host vertices forces the scale below one. The fixed-view optimum gives a lower bound on the unrestricted passage number of that solid.",
+      "The folded quadrilateral comparison requires a pole length greater than twice the equatorial altitude times (697/692)². This area limit excludes the method throughout 35,565,634 pending boxes. These remain in the total.",
+      "All 4,096 new sample points fit strictly at 1.00722384 in exact rational checks. The sample includes 3,072 points in boxes beyond the area limit.",
+      "In one eight-dimensional box, both opposite faces and all 256 corners fit strictly at 1.00722384 with the same views and translation. At the center the best scale in those views is exactly 1, even with free translation.",
+      "The uniform floor on the six pole coordinate tolerances rises from 0.00005 to 0.000113 for a longest equatorial side of length one and altitude at least 0.0086.",
+      "In the ordered central region, take apex abscissa from 0.4994 to 0.5, altitude at least 0.8656854 and pole deviations at most 0.000113. Every fit at scale at least 1.007 separates the projected poles by more than 0.288 before enlargement.",
+      "Of 317,580,935 representative cells, the refined lifting test clears 8,595,212. The first quadrilateral test adds 77,953,332, leaving 231,032,391.",
+      "On that common input, rotating the host clears 22,747,322 cells and subdividing the crossing ranges clears 35,840,671. The overlap is 17,132,068. The union clears 41,455,925 and leaves 189,576,466.",
+      "Combining changes of view and target adds 5,560,959 cells, leaving 184,015,507. Dividing each folded coordinate into four intervals clears another 15,660,297.",
+      "Overall, the external checks clear 149,225,725 additional cells. The 168,355,210 remaining cells occupy 0.061247268604% of the raw chart, which includes inadmissible parameters. This fraction does not measure proof completion.",
       "v21 retains the uniform excess of 1e-24. For a fixed moving view into the equatorial triangle, the exact support test reduces to three choices of crossing vertex and two choices of which pole lies in the equator. These six endpoints include degenerate configurations.",
       "Lean proves a limit of the six tests. If the altitude is h, the scale is s and the projected pole distance is D before enlargement, passing requires s(h + D) ≤ 1. This excludes all fixed moving views in the ordered central region.",
       "For separated views, the signs of the horizontal and vertical rows can depend on the crossing point and height split. The projected poles stay at least their total height apart before scaling.",
@@ -4192,8 +4206,8 @@
       "The capped tetrahedron keeps the regular value for 1/3 < b ≤ 251/750. Every square-base pyramid, including arbitrary apex offsets, has passage number at least 1.00723."
     ],
     "case": null,
-    "lean_link": "https://github.com/DevSingh05/math/blob/158a4031f7457d5de35f92217fee41f4a1a8f33c/five-vertex-nieuwland/v21/Lean/Broad13Boost.lean",
-    "lean_scope": "Lean checks the six endpoint equivalence, the adaptive signs for separated views, the corrected corner test and explicit closed regions. The 1244 modules include the uniform bound, attainment, local rigidity, the pole tolerance, single_iff and uniform_iff. Separate integer checks verify the grid counts outside Lean.",
+    "lean_link": "https://github.com/DevSingh05/math/blob/64a16d4008ef128c420e6281e1c9b0b833da1daa/five-vertex-nieuwland/v22/Lean/Broad13Boost.lean",
+    "lean_scope": "Lean checks the two-placement criterion, the adaptive opening tests, a counterexample to raw corner testing, the full pentagon example and the increased pole tolerance. The 1294 modules include attainment, the uniform bound, local rigidity, single_iff and uniform_iff. Independent integer checks verify the grid counts outside Lean.",
     "overlap": "Bence Hervay proposed the triangular bipyramid and proved its fixed-solid value. Tom Murphy VII and the Noperts contributors supplied the qualitative passage theorem.",
     "series": null,
     "tracked_bound": {
@@ -4202,7 +4216,7 @@
       "symbol": "c",
       "direction": "lower",
       "formula": "\\nu(K)>1+c,\\quad c=10^{-24}",
-      "explanation": "Version 13 proved the universal excess of 10^(-24). The larger scale 1.00722384 applies to the certified regions. A proof for all five-vertex solids at the conjectured minimum remains open."
+      "explanation": "Version 13 established the universal excess of 10^(-24). The larger bounds apply to certified families. Whether Hervay’s bipyramid attains the minimum remains open."
     },
     "bound_versions": [
       {
@@ -4520,6 +4534,21 @@
           "Verification": "https://github.com/DevSingh05/math/blob/158a4031f7457d5de35f92217fee41f4a1a8f33c/five-vertex-nieuwland/v21/Verification.txt"
         },
         "source": "https://github.com/DevSingh05/math/blob/158a4031f7457d5de35f92217fee41f4a1a8f33c/five-vertex-nieuwland/v21/README.md"
+      },
+      {
+        "edition": "v22",
+        "date": "2027-01-01",
+        "pin": "64a16d4008ef128c420e6281e1c9b0b833da1daa",
+        "value": "1e-24",
+        "previous": "1e-24",
+        "change": "Bound unchanged",
+        "pdf": "https://github.com/DevSingh05/math/blob/64a16d4008ef128c420e6281e1c9b0b833da1daa/five-vertex-nieuwland/v22/Global-five.pdf",
+        "detail": "Bound unchanged. Two placements decide the normalized triangle test. Adaptive openings and refined lifting cover 149,225,725 more cells, leaving 168,355,210 pending. The common pole tolerance rises to 0.000113.",
+        "links": {
+          "Lean proof": "https://github.com/DevSingh05/math/blob/64a16d4008ef128c420e6281e1c9b0b833da1daa/five-vertex-nieuwland/v22/Lean/Broad13Boost.lean",
+          "Verification": "https://github.com/DevSingh05/math/blob/64a16d4008ef128c420e6281e1c9b0b833da1daa/five-vertex-nieuwland/v22/Verification.txt"
+        },
+        "source": "https://github.com/DevSingh05/math/blob/64a16d4008ef128c420e6281e1c9b0b833da1daa/five-vertex-nieuwland/v22/README.md"
       }
     ]
   },

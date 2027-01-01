@@ -1,0 +1,341 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\microtypesetup{expansion=false}
+\usepackage[a4paper,margin=26mm,top=25mm,bottom=24mm,headsep=14pt,headheight=14pt]{geometry}
+\definecolor{link}{HTML}{115069}
+\usepackage[unicode,colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,bookmarksnumbered,pdfauthor={Dev Pratap Singh},pdftitle={K-triviality and the atoms of derivative measures}]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ML}{\operatorname{MLR}}
+\newcommand{\CC}{\mathcal C}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[K-triviality and atoms]{K-triviality and the atoms of derivative measures}
+\author{Dev Pratap Singh}
+\date{1 January 2027}
+\subjclass[2020]{Primary 03D32. Secondary 03D28, 28A12, 70F10}
+\keywords{K-triviality, algorithmic randomness, derivative measures, Turing cones, Newtonian gravitation}
+\begin{document}
+\begin{abstract}
+Which binary sequences can receive positive mass from the last part of an enumeration of an open set? Normalize the remaining fair-coin mass by the error in approximating a random left-c.e. real, relative to an oracle $B$. A point is an atom for some such derivative measure exactly when it is Martin-L\"of random relative to $B$ and K-trivial relative to $B'$. The characterization includes points beyond the reach of $B'$. We construct a nonatomic probability under which the chance of computing a given sequence with the help of $B'$ is one for all sequences K-trivial relative to $B'$ and zero for all others. We also give a criterion using only the complexities relative to $B$ of finite words. The application to the limiting law of late Newtonian explosions assumes programmable delays.
+\end{abstract}
+\maketitle
+
+\section{Which points carry mass?}\label{intro}
+
+Suppose an open set is revealed a little at a time. Can a positive fraction of the mass still to come keep gathering in every neighborhood of a single point? A convergent sequence of guesses for the point would help. What if even the halting problem cannot compute the point?
+
+The question arose for a conserved quantity in a limiting distribution of Newtonian launches. The earlier bounds \cite[Theorem 2]{Atoms} leave a gap between computability in a jump and K-triviality relative to that jump. We close the gap. The key is to replace convergence by a positive share of the remaining weight, with one lower bound for all precisions. The proof of this prediction result works for all relative K-trivials, including those that fail the randomness requirement for an atom.
+
+\subsection{Definitions}
+Fix any oracle $B$ and let $B'$ be its Turing jump. Write $\CC=\{0,1\}^{\mathbb N}$, with fair-coin measure $\lambda$. A finite word $u$ specifies the cylinder $[u]$ of its extensions. Prefixes include equality. Write $x\upharpoonright n$ for the first $n$ bits of $x$. An open set is $B$-effectively open if its cylinders can be enumerated using $B$. Write $\ML^B$ for Martin-L\"of randomness relative to $B$, meaning avoidance of the intersection of each uniformly $B$-effectively open test of measures at most $2^{-k}$ at levels $k\ge1$. Use binary expansion for reals in $(0,1)$, with terminating digits at dyadics.
+
+Let $K^A$ denote optimal prefix-free complexity with oracle $A$, using fixed codes for words and integers. All machines used for complexity have prefix-free domain at every oracle. Put
+\[
+ \mathcal T^A=\{x\in\CC:\exists b\in\mathbb N\ \forall n\quad
+ K^A(x\upharpoonright n)\le K^A(n)+b\}.
+\]
+These are the sequences K-trivial relative to $A$. Turing equivalent oracles give the same class.
+
+Fix $\beta\in(0,1)$ in $\ML^B$ that is $B$-left-c.e., meaning the limit of an increasing $B$-computable sequence of rationals. For any $B$-left-c.e.\ real $v$ define
+\begin{equation}\label{deriv}
+ D_\beta v=\lim_j\frac{v-v_j}{\beta-\beta_j}
+\end{equation}
+using such approximations. By the relativized ratio theorem of Barmpalias and Lewis-Pye \cite{BLP} and Miller \cite[Theorem 2.3]{Miller} this limit exists, is finite, is independent of the approximations and is positive exactly for $B$-random $v$. Additivity follows by taking sums. We use also the halting probability characterization \cite{CHKW,KS}, giving $B\oplus\beta\equiv_T B'$.
+
+For each $B$-effectively open $O$ define the finite Borel measure
+\begin{equation}\label{open}
+ \sigma_O[u]=D_\beta\lambda(O\cap[u]).
+\end{equation}
+These cylinder masses are consistent by additivity. A change of random left-c.e.\ benchmark multiplies all these measures by a common positive factor.
+
+\begin{theorem}[Exact atom criterion]\label{atoms}
+For every $x\in\CC$,
+\begin{equation}\label{criterion}
+ (\exists O\ B\text{-effectively open})\ \sigma_O\{x\}>0
+ \quad\Longleftrightarrow\quad x\in\ML^B\cap\mathcal T^{B'}.
+\end{equation}
+In particular any finite measure $\rho$ whose null sets are precisely the common null sets of the $\sigma_O$ has exactly this atom set. Every cylinder contains such an atom with $x\not\le_T B'$.
+\end{theorem}
+
+For example take a sum of the $\sigma_O$ with strictly positive weights chosen for finiteness. At least one term is nonzero, since the set of binary reals below $\beta$ has mass $\beta$. The quantifier over $O$ matters. Every $\sigma_O$ vanishes on $O$ itself, by exhausting $O$ with clopens inside it. No single open set can realize the entire dense atom set.
+
+\subsection{A prediction problem}
+Take increasing $B$-computable dyadics $\beta_s$ tending to $\beta$ with $\beta_0=0$, and write $d_s=\beta_{s+1}-\beta_s$. Call a uniformly $B$-computable sequence of words $v_s$ of length $s$ a successful prediction of $x$ if some $p>0$ satisfies
+\begin{equation}\label{predict}
+ \forall u\prec x\quad\forall\text{ sufficiently large }j\quad
+ \sum_{s\ge j,\ u\preceq v_s}d_s>p(\beta-\beta_j).
+\end{equation}
+Here $u\prec x$ ranges over finite prefixes. The starting stage may depend on $u$.
+
+\begin{theorem}[Prediction and computation]\label{compute}
+A sequence has a successful prediction if and only if it belongs to $\mathcal T^{B'}$. There is a single nonatomic Borel probability $\mu$ on $\CC$ such that for every $x$,
+\begin{equation}\label{cone}
+ \mu\{Y:x\le_T B'\oplus Y\}=
+ \begin{cases}
+ 1 & x\in\mathcal T^{B'},\\
+ 0 & x\notin\mathcal T^{B'}.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+The measure comes from running short programs against provisional digits of $\beta$. A short description seen this way can be spurious. We show that, with high probability under the resulting law, infinitely many lengths have sufficiently accurate complexity estimates. On those lengths we adapt the bounded-list argument of Simpson and Stephan \cite[Lemmas 3.6--3.10 and Theorem 3.11]{SS}. We prove the properties of the estimates directly. We do not assume the degree hypotheses of their theorem for the sampled oracle.
+
+\section{A bound for any system of labels}\label{upper}
+
+We give the moving-interval bound from \cite[Proposition 6]{Atoms} in a form allowing changing labels. We use the relativized Kraft--Chaitin theorem \cite{Chaitin}. An enumerable list of requests for descriptions of specified outputs at specified lengths can be met by a prefix-free machine if the sum of the corresponding binary weights is at most one. Optimality then costs a fixed additive constant. For a fixed oracle the budget need only hold at that oracle. A uniform allocator can skip requests that would exceed its budget elsewhere.
+
+\begin{lemma}[Labels]\label{labels}
+Suppose $r_s$ are increasing $B$-computable rationals starting at zero with $B$-random limit $\alpha\in(0,1)$. For each input $n$ distribute $r_{s+1}-r_s$ over labels $w$ by uniformly $B$-computable nonnegative rational weights $a_s(n,w)$ summing to that increment. A countable effective label space is allowed. Suppose there is a fixed rational $q>0$ such that for each $n$ a label $w_n$ satisfies
+\begin{equation}\label{condition}
+ \sum_{s\ge j}a_s(n,w_n)>q(\alpha-r_j)
+ \quad\text{for arbitrarily large }j.
+\end{equation}
+Then $K^{B'}(w_n)\le K^{B'}(n)+O(1)$ uniformly in $n$.
+\end{lemma}
+
+\begin{proof}
+Use an optimal oracle machine for integers. For each program $p$, partition the oracles $z$ for which the computation at $B\oplus z$ halts into disjoint cylinders $J$ with fixed output $n$ on each. These records $(p,J,n)$ are enumerable in $B$. At each finite computation remove the finitely many cylinders previously recorded for $p$ and partition the clopen difference. Identify $J$ with its dyadic interval, ignoring endpoints for integration.
+
+For every record and label $w$, scan all stages in order, starting from the beginning regardless of when the record appeared. Keep an endpoint $L$ initialized at the left end of $J$. At stages with $[r_s,r_{s+1}]$ inside the interior of $J$, set
+\[
+ u=\max(L,r_s),\qquad I=(u,u+a_s(n,w)/q),\qquad L=u+a_s(n,w)/q.
+\]
+Enumerate $I$ with weight $2^{-|p|}$, dovetailing the scans. The intervals can extend past $J$. Sum the weighted indicators with multiplicity to obtain a $B$-lower semicomputable function $F$. For one record the total length over all labels is at most $|J|/q$. Thus
+\[
+ \int_0^1 F(z)\,dz\le q^{-1}\sum_{p,J}2^{-|p|}|J|\le q^{-1},
+\]
+by Kraft's inequality at each oracle. The superlevel sets at $2^k/q$ form a test. Hence $F(\alpha)$ is finite.
+
+Take a shortest program for $n$ at $B\oplus\alpha$ and its record containing $\alpha$. All sufficiently late stages qualify since $\alpha$ is irrational. Choose $j$ in \eqref{condition} past that point. Starting at least at $r_j$, the endpoint for $w_n$ must eventually pass $\alpha$. The first crossing in the whole scan puts $\alpha$ strictly inside an interval since its endpoints are rational. With $B\oplus\alpha$ enumerate every interval occurrence containing $\alpha$ and request its label at length $|p|+c$. One integer $c$ suffices since $2^{-c}F(\alpha)\le1$ for large $c$. This constant need not be found effectively. Kraft--Chaitin and $B\oplus\alpha\equiv_T B'$ give the claim.
+\end{proof}
+
+In particular \eqref{predict} implies $x\in\mathcal T^{B'}$ by taking $\alpha=\beta$ and assigning $d_s$ to the length-$n$ prefix of $v_s$ padded with zeros. A rational threshold strictly below $p$ works at every $n$.
+
+For an atom of $\sigma_O$ take a $B$-computable increasing clopen exhaustion $O_s$ from the empty set. Here $\alpha=\lambda(O)$ is random by \eqref{deriv} since $D_\beta\alpha>0$. Put $r_s=\lambda(O_s)$ and use masses of the pieces of $O_{s+1}\setminus O_s$ in length-$n$ cylinders. For $w_n=x\upharpoonright n$ the quotient of the left side of \eqref{condition} by $\alpha-r_j$ tends to $\sigma_O[w_n]/D_\beta\alpha$. Any positive rational below $\sigma_O\{x\}/D_\beta\alpha$ works.
+
+Finally $\sigma_O$ is concentrated on $\ML^B$ as in \cite[Lemma 1]{Atoms}. Indeed, for any uniformly $B$-effectively open sequence $(G_i)$ with summable measures,
+\begin{equation}\label{loss}
+ \sum_i\sigma_O(G_i)\le\sum_i D_\beta\lambda(O\cap G_i)
+ \le D_\beta\Big(\sum_i\lambda(O\cap G_i)\Big)<\infty.
+\end{equation}
+Exhaust each $G_i$ from within by clopens. The difference in masses before differentiation is left-c.e.\ relative to $B$, as is the remainder after each finite partial sum. This gives both inequalities. Apply the estimate to each of the countably many tests. This proves necessity in Theorem~\ref{atoms}.
+
+\section{A probability on tables of description lengths}\label{tables}
+
+Put $Z=B\oplus\beta$ and, until Section~\ref{tails}, write $K=K^Z$. At stage $s$ simulate all programs of length at most $s$ for $s$ steps at $B\oplus\beta_s$. For output $n$ take the shortest length seen, $h_s(n)$, with $\infty$ for an empty search. Use a computable pairing to form the binary table
+\[
+ Y_s(n,l)=\mathbf{1}_{\{h_s(n)\le l\}}.
+\]
+The streams $Y_s$ are uniformly $B$-computable. All programs at one stage use the same oracle, so
+\begin{equation}\label{kraft}
+ \sum_n 2^{-h_s(n)}\le1,\qquad 2^{-\infty}=0.
+\end{equation}
+Every fixed shortest true computation eventually reappears at all stages, since it uses only finitely many digits and $\beta$ is nondyadic. Hence eventually $h_s(n)\le K(n)$ for each $n$. We need no eventual equality.
+
+For a clopen set $C$ of tables put
+\begin{equation}\label{law}
+ \mu(C)=D_\beta\left(\sum_{s:Y_s\in C}d_s\right)
+ =\lim_j\frac{\sum_{s\ge j,\ Y_s\in C}d_s}{\beta-\beta_j}.
+\end{equation}
+This gives a probability on the clopen algebra and hence a unique Borel probability, by compactness. Almost every $Y$ has nondecreasing rows with finite first one $h_Y(n)\le K(n)$ for every $n$. A failure of monotonicity is witnessed by a forbidden pair of bits. A zero at $(n,K(n))$ has probability zero by eventual reproduction. The exceptions form a countable union of null sets. Also $\sum_n 2^{-h_Y(n)}\le1$ almost surely, since any strict violation has a finite witness excluded by \eqref{kraft}.
+
+\begin{lemma}[Accuracy]\label{accurate}
+For each rational $0<q<1$ there is an integer $a\ge0$ such that simultaneously for every $n,l$,
+\begin{equation}\label{median}
+ \mu\{Y:Y(n,l)=1\}>q\quad\Longrightarrow\quad K(n)\le l+a.
+\end{equation}
+With probability at least $1-q$, infinitely many $n$ satisfy $K(n)\le h_Y(n)+a$.
+\end{lemma}
+
+\begin{proof}
+For every pair $(n,l)$ start an endpoint at zero. When $h_s(n)\le l$, start at the larger of the endpoint and $\beta_s$, issue an open interval of length $d_s/q$, and move the endpoint to its right end. Otherwise leave it alone. Weight each such interval by $2^{-l}$. The sum $H$ of the weighted indicators, retaining multiplicity, is lower semicomputable using $B$ by dovetailing. By \eqref{kraft},
+\[
+ \int_0^1 H(z)\,dz\le q^{-1}\sum_s d_s\sum_n\sum_{l\ge h_s(n)}2^{-l}
+ \le 2\beta/q.
+\]
+Thus $H(\beta)<\infty$. Under the premise of \eqref{median}, some tail of the selected increments exceeds $q(\beta-\beta_j)$ by \eqref{law}. As in Lemma~\ref{labels}, the first crossing puts $\beta$ strictly inside one of the intervals for this pair. Enumerate the hits in $Z$ and request $n$ at length $l+c$, with $2^{-c}H(\beta)\le1$. This proves \eqref{median} with a uniform machine overhead absorbed into $a$.
+
+For a given $n$ with $K(n)>a$, apply \eqref{median} at $l=K(n)-a-1$. Except on a set of measure at most $q$, the first one occurs strictly later than this column. For $K(n)\le a$ the desired inequality is automatic. Every tail union of the accuracy events has measure at least $1-q$. Intersect those decreasing unions.
+\end{proof}
+
+For $q=1/2$ this gives enough probability for prediction. Taking $q=2^{-k}$ for $k\ge1$ and allowing $a$ to vary gives the following stronger fact. On a single set of probability one, every table satisfies the row and Kraft conditions above and admits some $a$ with infinitely many accurate lengths. There is no independence assumption on the rows.
+
+\section{Recovery and prediction}\label{recovery}
+
+\begin{lemma}[Bounded lists]\label{list}
+Every table $Y$ in this probability-one set satisfies $x\le_T Z\oplus Y$ for every $x\in\mathcal T^Z$.
+\end{lemma}
+
+\begin{proof}
+Fix $Y$ and a corresponding $a$. Put $h=h_Y$. Fix $x$ and a constant $b$ for its K-triviality. Using $Z\oplus Y$, enumerate the infinite set and the associated lists
+\[
+ E=\{n:K(n)\le h(n)+a\},\qquad
+ L_n=\{w:|w|=n,\ K(w)\le h(n)+a+b\}.
+\]
+Indeed $h(n)$ can be read by searching for the first one, and a short program is a positive witness. For $n\in E$ the list contains $x\upharpoonright n$.
+
+We have $\sum_{|w|=n}2^{-K(w)}\le C2^{-K(n)}$ for one constant $C$. To see this, call the sum $Q(n)$ and request $n$ at length $l+2$ once $Q(n)>2^{-l}$, for each $l\ge0$. These requests are enumerable in $Z$ and have total weight at most $\sum_n Q(n)/2\le1/2$. Optimality gives the bound by using the least qualifying $l$. Since $h(n)\le K(n)$, each word on the list contributes at least $2^{-K(n)-a-b}$. Therefore
+\begin{equation}\label{width}
+ |L_n|\le C2^{a+b}.
+\end{equation}
+
+Choose the largest size $d$ occurring infinitely often on $E$, and a cutoff $t$ after which sizes on $E$ never exceed $d$. Dovetail searches for $n\ge t$ in $E$ with $d$ distinct entries seen, each time requiring a larger $n$ than the last. There are infinitely many successes, and each retained list is complete at discovery. No decision about an unfinished list is required.
+
+At most $d$ paths meet all retained lists, since any $d+1$ distinct paths separate at some finite length. Choose a prefix isolating $x$ among these paths. For each bit position, finitely many retained lists together with that prefix force the correct bit by compactness. A single search algorithm with constants $a,b,d,t$ and the prefix suffices. Search for a finite set of eligible lengths at which $d$ entries have appeared and all compatible strings extending the isolating prefix agree at that bit. This last check is finite by going to the largest length needed. The search terminates, and $x$ passes every list used in any such certificate. The constants may depend on the table and the path. This proves the lemma.
+\end{proof}
+
+\begin{lemma}[Transfer to predictions]\label{transfer}
+If $\mu\{Y:x\le_T Z\oplus Y\}>0$, then $x$ has a successful prediction.
+\end{lemma}
+\begin{proof}
+By countability there are a single functional $\Gamma$ and a rational $p>0$ such that
+\[
+ \mu\{Y:\Gamma^{Z\oplus Y}=x\}>p.
+\]
+The equality means total agreement, a countable intersection of open conditions. At stage $s$ use $B\oplus\beta_s\oplus Y_s$ to run this functional for $s$ steps per bit on the first $s$ inputs, padding unanswered bits by zero. Call the resulting word $v_s$.
+
+Fix $u\prec x$. Agreement on $u$ at the true oracle is open in $Y$ and has mass greater than $p$. Take finitely many witnessing cylinders with union $C$ still of mass greater than $p$. These computations have bounded time and use only finitely many bits of $\beta$. For all sufficiently large $s$, membership $Y_s\in C$ therefore implies $u\preceq v_s$. Equation~\eqref{law} gives \eqref{predict}. Neither the finite union nor the starting stage needs to be chosen effectively.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{compute}]
+Lemmas~\ref{list} and~\ref{transfer} and the prediction consequence of Lemma~\ref{labels} give both equivalences in the theorem, including \eqref{cone}.
+
+Suppose $Y$ were an atom of $\mu$. It satisfies the row and Kraft conditions. For $k\ge1$ let $f(k)$ be the least $n$ with $h_Y(n)\ge k$. Such an $n$ exists by Kraft and $K(f(k))\ge k$. At stage $s$ assign weight $d_s$ on input $k$ to the first row with a zero in column $k-1$ of $Y_s$. There is one since only finitely many programs were run. The event of selecting $f(k)$ is clopen and contains $Y$. By \eqref{law}, Lemma~\ref{labels} applies with any fixed rational strictly between zero and the atom mass. For input zero use a constant label. We obtain $k\le K(f(k))\le K(k)+O(1)$ for every $k\ge1$, impossible since $K(k)=O(\log(k+2))$.
+\end{proof}
+
+\section{From predictions to atoms}\label{allocate}
+
+\begin{proof}[Completion of Theorem~\ref{atoms}]
+Suppose $x\in\ML^B\cap\mathcal T^{B'}$. Take predictions from Theorem~\ref{compute} with constant $p$. For each $k\ge0$ put $c=2^{-k-1}$ and build an increasing clopen sequence $U_s$ from the empty set. Maintain $\lambda(U_s)=c\beta_s$. At a positive increment choose the longest prefix of $v_s$ whose cylinder $I$ satisfies
+\begin{equation}\label{space}
+ \lambda(I)\ge2cd_s,\qquad \lambda(U_s\cap I)\le\lambda(I)/2.
+\end{equation}
+The empty prefix qualifies. Add a clopen piece of $I\setminus U_s$ of measure $cd_s$. For a request of size $m/2^e$, resolve the available clopen set at its least possible depth, subdivide another $e$ levels and take the required number of cells in lexicographic order. At a zero increment do nothing. Write $O_k=\bigcup_s U_s$.
+
+Let $G_k$ consist of points with some prefix cylinder more than half occupied at some stage. These events are uniformly $B$-effectively open. The maximal witnessing cylinders are disjoint, so $\lambda(G_k)\le2\lambda(O_k)\le 2^{-k}$. Choose $k$ with $x\notin G_k$.
+
+Fix $u\prec x$. For all sufficiently large $s$ with $u\preceq v_s$, the cylinder $[u]$ qualifies in \eqref{space}, since $d_s\to0$. The chosen cylinder is contained in it. For every sufficiently late $j$ this gives
+\[
+ \lambda((O_k\setminus U_j)\cap[u])
+ \ge c\sum_{s\ge j,\ u\preceq v_s}d_s>cp(\beta-\beta_j).
+\]
+Consequently $\sigma_{O_k}[u]\ge cp$. Continuity from above gives $\sigma_{O_k}\{x\}\ge cp>0$. The assertion about common null sets follows by testing singletons.
+
+For strictness take $A\in\mathcal T^{B'}$ with $A\not\le_T B'$, by the relativization of Downey, Hirschfeldt, Nies and Stephan \cite[Theorem 3.1]{DHNS}. In any prescribed cylinder take a nonempty $B$-effectively closed subclass of randoms, by removing a sufficiently small level of a universal test. There are no isolated members. An isolated member of such a closed class would be $B$-computable by fixing an isolating prefix and eliminating empty subtrees.
+
+Using $B'$ decide whether a cylinder meets the class, since emptiness has a finite cover witness enumerable in $B$. Starting with the prescribed cylinder, recursively choose two incompatible proper extensions meeting the class at each node. Follow $A$ through this splitting tree to obtain $x$. Then $x\in\ML^B$ by closure, and $A\le_T B'\oplus x$. The first $n$ choices determine at least $n$ output bits, so $K^{B'}(x\upharpoonright n)\le K^{B'}(A\upharpoonright n)+O(1)$, with $n$ read from the input word length. Thus $x$ is an atom outside the $B'$-computable points.
+\end{proof}
+
+For these last atoms even a convergent $B$-computable sequence of word predictions would be too much. If the predictions stabilized at every bit, $B'$ could find a last change bound for each bit by asking whether some later bit differed.
+
+\begin{corollary}[Enlarging the oracle]\label{preserve}
+If $\beta$ is still random relative to $B\oplus D$, then $\mathcal T^{B'}\subseteq\mathcal T^{B'\oplus D}$. Every $B$-random member of $\mathcal T^{B'}$ also stays random relative to $B\oplus D$.
+\end{corollary}
+\begin{proof}
+Use the same approximations and predictions at the enlarged base. Theorem~\ref{compute} applies and $(B\oplus D)'\equiv_T B\oplus D\oplus\beta\equiv_T B'\oplus D$. For a random member, the witnessing open set and all its cylinder ratios are unchanged. Apply Theorem~\ref{atoms} at the enlarged base.
+\end{proof}
+
+\section{A criterion using only finite words}\label{tails}
+
+In this section write $K=K^B$, with the original oracle. For a finite word $w$ put
+\[
+ m(w)=2^{-K(w)},\qquad
+ d(w)=\max\big(\{0\}\cup\{|v|-K(v):v\preceq w\}\big).
+\]
+Define the weight of all long words, and two variants restricted to extensions of $u$, by
+\begin{equation}\label{sums}
+ T_n=\sum_{|w|\ge n}m(w),\qquad
+ T_n(u)=\sum_{\substack{|w|\ge n\\u\preceq w}}m(w),\qquad
+ W_n(u)=\sum_{\substack{|w|\ge n\\u\preceq w}}2^{-d(w)}m(w).
+\end{equation}
+All denominators $T_n$ are positive and at most one. The penalty in $W_n$ depends on the most compressible prefix, measured by the saving in bits.
+
+\begin{theorem}[Long words]\label{static}
+For every sequence $x$ one has
+\[
+ x\in\mathcal T^{B'} \ \Longleftrightarrow\
+ \lim_{j\to\infty}\sup_{n\ge j}\frac{T_n(x\upharpoonright j)}{T_n}>0,
+\]
+\[
+ x\in\ML^B\cap\mathcal T^{B'} \ \Longleftrightarrow\
+ \lim_{j\to\infty}\sup_{n\ge j}\frac{W_n(x\upharpoonright j)}{T_n}>0 .
+\]
+The displayed suprema decrease with $j$. In both tests one can equivalently require a single $\epsilon>0$ such that for each $j$ the quotient exceeds $\epsilon$ for all sufficiently large $n$.
+\end{theorem}
+
+For example the constant zero sequence passes the first test. It fails the second since $K(0^j)\le K(j)+O(1)$ and the penalty then tends to zero on all extensions. The limits test positivity. They need not give the mass assigned by a particular comparison measure.
+
+\begin{proof}
+Put $b_n=\beta-\beta_n$ and $M=\sum_w m(w)$. Approximate $M$ from below by finite dyadic sums $M_n$ using only words of length strictly less than $n$ and programs seen within stage $n$. Use one shortest length found per word, with the program lengths searched bounded by $n$. Then
+\begin{equation}\label{comparison}
+ c_1 b_n\le T_n\le M-M_n\le c_2 b_n
+\end{equation}
+for fixed positive constants. The last inequality follows from \eqref{deriv}. For the first, at each $s$ with $d_s>0$ request a description of $0^s$ of length $\lceil-\log_2 d_s\rceil$. The request weight lies between $d_s/2$ and $d_s$. By Kraft--Chaitin at $B$ and optimality, $m(0^s)\ge c_1d_s$. The words have different lengths, so summing proves the bound. In particular $D_\beta M>0$ and $M$ is random, hence in $(0,1)$.
+
+If $x\in\mathcal T^{B'}$, use its predicted word $v_s$ instead of $0^s$ in these requests. Again the lengths distinguish the words. By \eqref{predict} and \eqref{comparison}, for every prefix $u$,
+\[
+ T_n(u)\ge c\sum_{s\ge n,\ u\preceq v_s}d_s>cp b_n\ge (cp/c_2)T_n
+\]
+eventually, for a fixed $c>0$.
+
+For the converse, positivity of the first limit gives some $\epsilon>0$ such that for every prefix $u$ there are arbitrarily large $n$ with $T_n(u)>\epsilon T_n$. Indeed one can first extend $u$ along $x$ to any greater length. Take $r_s=M_s$ in Lemma~\ref{labels}. For input $j$ assign each increase of a word's weight to the length-$j$ prefix of that word padded with zeros. At stage $n$ no word of length at least $n$ has yet contributed to $M_n$. Hence for $u=x\upharpoonright j$ the remaining weight for label $u$ is at least $T_n(u)$ when $n\ge j$. Along the chosen indices it exceeds $\epsilon c_1(M-M_n)/c_2$. Lemma~\ref{labels} gives $x\in\mathcal T^{B'}$.
+
+Positivity in the second test implies positivity in the first. Also $W_n(u)/T_n\le2^{-d(u)}$, so all prefixes of $x$ have bounded deficiency. This gives $B$-randomness by the Levin--Schnorr theorem. To see the implication directly, a failed test would cover $x$ at every level $2i$ by a uniformly enumerable disjoint cylinder decomposition of mass at most $2^{-2i}$. Request each defining word $w$ at length $|w|-i$ for $i\ge1$. Total weight is at most $\sum_{i\ge1}2^{-i}=1$, contradicting bounded deficiency.
+
+It remains to prove the eventual lower bound with the penalty. By Theorem~\ref{atoms} choose $O$ with $a=\sigma_O\{x\}>0$. Let $G_l$ consist of paths with a prefix $v$ satisfying $|v|-K(v)>l$. These uniformly $B$-effectively open sets have measures at most $2^{-l-1}$ by Kraft. By \eqref{loss} choose $l$ with $D_\beta\lambda(O\cap G_l)<a/2$.
+
+Use increasing $B$-computable clopen exhaustions $O_s,G_{l,s}$ starting from the empty set. Partition every $O_{s+1}\setminus O_s$ into cylinders with defining words of length at least $s$. Over all stages these words are prefix-free and enumerable in $B$, so the machine returning each such word on itself gives $m(w)\ge c_O 2^{-|w|}$ for a fixed $c_O>0$. If $d(w)>l$, its whole cylinder lies in $G_l$, even when this becomes known much later. Consequently for $n\ge |u|$,
+\[
+ W_n(u)\ge 2^{-l} c_O\Big(
+ \lambda((O\setminus O_n)\cap[u])
+ -\big(\lambda(O\cap G_l)-\lambda(O_n\cap G_{l,n})\big)\Big).
+\]
+For $u\prec x$ divide by $b_n$. The right side tends to a value at least $2^{-l}c_O a/2$, uniformly bounded below in $u$. The starting index for a strict smaller bound may depend on $u$. Now use \eqref{comparison}. Both families of suprema are decreasing by nesting of prefixes and of the index ranges. This completes the proof.
+\end{proof}
+
+\section{A conserved quantity in a late explosion}\label{physics}
+
+Consider $n\ge6$ bodies in dimension two or three, with computable positive masses summing to one and gravitational constant one. Start the positions and velocities with independent standard normal coordinates. Write $T$ for the first singular time, allowing infinity. Assume the programmable delays of \cite[Section 3.1]{Late}, drawn from \cite[Proposition 14.1 and Section 15.3]{IV}. Let $\nu$ be the weak limit of the initial law conditioned on $t<T<\infty$ as $t\to\infty$. Use the centered energy $H_c$, centered angular momentum $J_c$ and fixed rational normalization of that hypothesis to form
+\[
+ X=(H_c|J_c|^2-z_0)/z_1 .
+\]
+Let $\pi$ be binary expansion from $\CC$ to $[0,1]$.
+
+\begin{corollary}[Atoms of the conserved quantity]\label{application}
+Under the stated delay hypothesis, for $y\in(0,1)$ one has
+\[
+ \nu\{X=y\}>0\quad\Longleftrightarrow\quad
+ y\in\pi\big(\ML^{\emptyset'}\cap\mathcal T^{\emptyset''}\big).
+\]
+Every nonempty open subinterval contains such a $y$ uncomputable even with the second jump.
+\end{corollary}
+\begin{proof}
+By \cite[Proposition 2, Lemma 3 and Theorem 4]{Late} the limit exists and the scalar law restricted to $(0,1)$ has exactly the common null sets of the projected measures $\pi_*\sigma_O$ for $B=\emptyset'$, the ordinary halting problem. Equation~\eqref{loss} excludes dyadics. Apply Theorem~\ref{atoms} and take a binary cylinder inside the given interval.
+\end{proof}
+
+For six equal masses in space the event here is a level of one scalar function of 36 launch coordinates. Its positive mass does not assert positive probability for any one launch. The argument identifies the levels with positive mass inside the normalization interval. It gives no uniform procedure for evaluating their probabilities. The abstract results are independent of the delay hypothesis.
+
+\subsection{Scope of verification}
+The accompanying Lean development derives the sufficient condition for positive mass from the table and coding inputs. It includes the median estimate, recovery by finite certificates, passage to finite predictions and disjoint allocation. In the other direction it gives the prefix complexity bound from a normalized atom, oracle program records and the coding and ratio hypotheses. It checks exclusion on a test intersection and estimates for the finite-word test. The effective implementation of the oracle machines and tests, the cited results on randomness and coding, the full equivalences and the application to gravity use written proofs. The accompanying finite computations check examples of the estimates with exact arithmetic.
+
+\begin{thebibliography}{99}
+\bibitem{BLP} G.~Barmpalias and A.~Lewis-Pye, \href{https://doi.org/10.1016/j.jcss.2017.06.002}{Differences of halting probabilities}, J. Comput. System Sci. \textbf{89} (2017), 349--360.
+\bibitem{CHKW} C.~S. Calude, P.~H. Hertling, B.~Khoussainov and Y.~Wang, \href{https://doi.org/10.1016/S0304-3975(99)00159-0}{Recursively enumerable reals and Chaitin $\Omega$ numbers}, Theoret. Comput. Sci. \textbf{255} (2001), 125--149.
+\bibitem{Chaitin} G.~J. Chaitin, \href{https://doi.org/10.1145/321892.321894}{A theory of program size formally identical to information theory}, J. ACM \textbf{22} (1975), 329--340.
+\bibitem{DHNS} R.~G. Downey, D.~R. Hirschfeldt, A.~Nies and F.~Stephan, \href{https://www.cs.auckland.ac.nz/~nies/papers_till_09/DowneyHirschfeldtEA_TrivialReals.pdf}{Trivial reals}, in \emph{Proceedings of the 7th and 8th Asian Logic Conferences} (2003), 103--131.
+\bibitem{KS} A.~Ku\v{c}era and T.~A. Slaman, \href{https://doi.org/10.1137/S0097539799357441}{Randomness and recursive enumerability}, SIAM J. Comput. \textbf{31} (2001), 199--211.
+\bibitem{Miller} J.~S. Miller, \href{https://doi.org/10.1007/978-3-319-50062-1_39}{On work of Barmpalias and Lewis-Pye: a derivation on the d.c.e. reals}, in \emph{Computability and Complexity}, Lecture Notes in Computer Science \textbf{10010} (2017), 644--659.
+\bibitem{IV} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/paper.pdf}{Universal computation and algorithmic randomness in Newtonian gravity}, Paper IV, 29 December 2026, released 31 December 2026.
+\bibitem{SS} S.~G. Simpson and F.~Stephan, \href{https://doi.org/10.1016/j.apal.2015.03.001}{Cone avoidance and randomness preservation}, Ann. Pure Appl. Logic \textbf{166} (2015), 713--728.
+\bibitem{Late} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/7df760d82caa803cf6cbaf393366b594483caec6/late-newtonian-explosions/Late.pdf}{The limiting law of Newtonian launches that explode arbitrarily late}, preprint, 1 January 2027.
+\bibitem{Atoms} D.~P. Singh, \href{https://github.com/DevSingh05/math/blob/66261496bf0662a85457a41e0acc6f735eae0f6d/late-law-spectrum/Atoms.pdf}{Atoms and local dimensions in the limiting law of late Newtonian explosions}, preprint, 1 January 2027.
+\end{thebibliography}
+\end{document}
